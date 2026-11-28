@@ -2,7 +2,7 @@
 
 # P04-FEATURE-CODE-050 — چرخهٔ دو لایهٔ قابلیت در Theme و Plugin
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / FEATURE / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -29,9 +29,9 @@
 
 ## Completion record
 
-- Started at:
-- Completed at:
-- Evidence paths:
-- Final status: TODO
+- Started at: 2026-11-28T20:00:23+03:30
+- Completed at: 2026-11-28T20:04:47+03:30
+- Evidence paths: docs/evidence/P04-FEATURE-CODE-050/summary.md
+- Final status: DONE
 
 </div>
