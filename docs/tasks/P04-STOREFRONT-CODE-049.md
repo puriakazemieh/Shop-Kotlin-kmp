@@ -2,7 +2,7 @@
 
 # P04-STOREFRONT-CODE-049 — قرارداد طراحی فروشگاه در Theme مستقل
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / STOREFRONT / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -29,9 +29,9 @@ Theme مستقل، فروشگاه Woo را با token و قرارداد قابل
 
 ## Completion record
 
-- Started at:
-- Completed at:
-- Evidence paths:
-- Final status: TODO
+- Started at: 2026-11-28T19:53:37+03:30
+- Completed at: 2026-11-28T19:55:06+03:30
+- Evidence paths: docs/evidence/P04-STOREFRONT-CODE-049/summary.md
+- Final status: DONE
 
 </div>
