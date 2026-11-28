@@ -10,6 +10,7 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 cp -R carmilla-bridge "$stage/carmilla-bridge"
 mkdir -p "$stage/carmilla-bridge/packages"
+rm -rf "$stage/carmilla-bridge/packages/carmilla-core"
 cp -R packages/carmilla-core "$stage/carmilla-bridge/packages/carmilla-core"
 mkdir -p "$(dirname "$OUT")"
 rm -f "$OUT"

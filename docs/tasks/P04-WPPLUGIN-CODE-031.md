@@ -16,7 +16,7 @@ AGENTS.md،dependency/scope/acceptance،git status و baseline را قبل از 
 پاسخ نهایی: Outcome،Changed files،Tests،Manual QA،Acceptance،Evidence،Checklist،Risks،Rollback.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WPPLUGIN / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -81,10 +81,10 @@ git diff --check
 
 ## Acceptance Criteria
 
-- [ ] API-only به‌عنوان استقلال کامل افزونه پذیرفته نشده است.
-- [ ] صفحات/فرم‌های آماده و پیشخوان روی قالب‌های آزموده‌شده کار می‌کنند.
-- [ ] مجوز و وضعیت feature در UI و API یکسان‌اند.
-- [ ] regression و QA مستقل ثبت شده‌اند؛ انتشار کلاینت/دامنه‌های آینده ادعا نشده است.
+- [x] API-only به‌عنوان استقلال کامل افزونه پذیرفته نشده است.
+- [x] صفحات/فرم‌های آماده و پیشخوان روی قالب‌های آزموده‌شده کار می‌کنند.
+- [x] مجوز و وضعیت feature در UI و API یکسان‌اند.
+- [x] regression و QA مستقل ثبت شده‌اند؛ انتشار کلاینت/دامنه‌های آینده ادعا نشده است.
 
 ## Security/Privacy/Migration checks
 
@@ -100,12 +100,12 @@ Bridge adapter/endpoint تغییرات را revert یا feature flag کن؛site 
 
 ## Completion record
 
-- Started/Completed at:
+- Started/Completed at: 2026-11-28T18:59:34+03:30 — 2026-11-28T19:01:44+03:30
 - Changed files:
 - Commands and exit codes:
 - Manual/security reviewer/date/result:
-- Evidence paths:
+- Evidence paths: `docs/evidence/P04-WPPLUGIN-CODE-031/summary.md`
 - Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | DONE | BLOCKED
+- Final status: DONE
 
 </div>
