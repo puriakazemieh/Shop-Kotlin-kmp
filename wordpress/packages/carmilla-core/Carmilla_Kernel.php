@@ -48,6 +48,8 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Interactions/InteractionRestController.php';
     require_once __DIR__ . '/inc/Builder/BuilderPairingService.php';
     require_once __DIR__ . '/inc/Builder/BuilderPairingRestController.php';
+    require_once __DIR__ . '/inc/Builder/BuilderJobService.php';
+    require_once __DIR__ . '/inc/Builder/BuilderJobRestController.php';
     require_once __DIR__ . '/inc/Import/Carmilla_Importer.php';
 
 /**

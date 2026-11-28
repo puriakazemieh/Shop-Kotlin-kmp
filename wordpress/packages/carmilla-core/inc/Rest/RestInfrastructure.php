@@ -162,6 +162,11 @@ class RestInfrastructure {
         if ( class_exists( '\Carmilla\Core\Builder\BuilderPairingRestController' ) ) {
             \Carmilla\Core\Builder\BuilderPairingRestController::register_routes();
         }
+
+        // Register shared builder job lifecycle & mock artifact endpoints (P04-WORDPRESS-CODE-033A)
+        if ( class_exists( '\Carmilla\Core\Builder\BuilderJobRestController' ) ) {
+            \Carmilla\Core\Builder\BuilderJobRestController::register_routes();
+        }
     }
 
     /**
