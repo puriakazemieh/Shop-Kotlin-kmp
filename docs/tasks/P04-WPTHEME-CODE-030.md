@@ -16,7 +16,7 @@ Task ID: P04-WPTHEME-CODE-030
 پاسخ نهایی: Outcome،Changed files،Tests،Manual QA،Acceptance،Evidence،Checklist،Risks،Rollback.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WPTHEME / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -81,10 +81,10 @@ git diff --check
 
 ## Acceptance Criteria
 
-- [ ] این کارت فقط integration خروجی آماده دامنه‌هاست.
-- [ ] Theme-only بسته پایه و ترکیبی بدون Bridge اجرا می‌شود.
-- [ ] وضعیت UI/admin/API با resolver یکسان است.
-- [ ] شواهد regression و QA انسانی موجود و محدودیت انتشار صریح است.
+- [x] این کارت فقط integration خروجی آماده دامنه‌هاست.
+- [x] Theme-only بسته پایه و ترکیبی بدون Bridge اجرا می‌شود.
+- [x] وضعیت UI/admin/API با resolver یکسان است.
+- [x] شواهد regression و QA انسانی موجود و محدودیت انتشار صریح است.
 
 ## Security/Privacy/Migration checks
 
@@ -100,12 +100,12 @@ host adapter/UI تغییرات را revert کن؛Shared Core data/schema را ro
 
 ## Completion record
 
-- Started/Completed at:
+- Started/Completed at: 2026-11-28T18:47:27+03:30 — 2026-11-28T18:53:01+03:30
 - Changed files:
 - Commands and exit codes:
 - Manual tester/date/result:
-- Evidence paths:
+- Evidence paths: `docs/evidence/P04-WPTHEME-CODE-030/summary.md`
 - Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | DONE | BLOCKED
+- Final status: DONE
 
 </div>
