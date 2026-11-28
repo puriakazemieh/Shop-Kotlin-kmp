@@ -55,6 +55,9 @@ function carmilla_render_admin_dashboard() {
 	}
 	$cards[] = array( 'بنرهای خانه', carmilla_admin_count( 'cb_banner' ), admin_url( 'edit.php?post_type=cb_banner' ), 'مدیریت بنر', 'dashicons-images-alt2' );
 	$cards[] = array( 'ظاهر و برند', null, admin_url( 'customize.php' ), 'رنگ، لوگو، فعال/غیرفعال بخش‌ها', 'dashicons-art' );
+	if ( current_user_can( 'manage_options' ) ) {
+		$cards[] = array( 'اپ‌ساز (پوسته)', null, admin_url( 'admin.php?page=carmilla-theme-builder' ), 'اتصال و ساخت آزمایشی بدون نیاز به Bridge', 'dashicons-smartphone' );
+	}
 
 	echo '<div class="wrap"><h1 style="display:flex;align-items:center;gap:8px"><span class="dashicons dashicons-store"></span> ' . esc_html__( 'مدیریت کارمیلا', 'carmilla' ) . '</h1>';
 	echo '<p class="description">' . esc_html__( 'میان‌بر به همه‌ی بخش‌های سایت. بخش‌های خاموش‌شده در «ظاهر و برند ← تنظیمات کارمیلا» اینجا نمایش داده نمی‌شوند.', 'carmilla' ) . '</p>';
