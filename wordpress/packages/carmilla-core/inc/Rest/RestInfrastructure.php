@@ -157,6 +157,11 @@ class RestInfrastructure {
         if ( class_exists( '\Carmilla\Core\Interactions\InteractionRestController' ) ) {
             \Carmilla\Core\Interactions\InteractionRestController::register_routes();
         }
+
+        // Register shared builder identity & pairing endpoints (P04-WPPLUGIN-CODE-033)
+        if ( class_exists( '\Carmilla\Core\Builder\BuilderPairingRestController' ) ) {
+            \Carmilla\Core\Builder\BuilderPairingRestController::register_routes();
+        }
     }
 
     /**

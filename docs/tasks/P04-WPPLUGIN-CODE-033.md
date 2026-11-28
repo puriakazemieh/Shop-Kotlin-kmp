@@ -16,7 +16,7 @@ AGENTS.md،ADR،dependency/scope/acceptance،git status و baseline را قبل 
 پاسخ نهایی: Outcome،Changed files،Tests،Manual QA،Acceptance،Evidence،Checklist،Risks،Rollback.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WPPLUGIN / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -82,10 +82,10 @@ git diff --check
 
 ## Acceptance Criteria
 
-- [ ] قرارداد pairing در kernel واحد و هر دو host قابل استفاده است.
-- [ ] site/product provenance و origin مجاز اعمال می‌شوند.
-- [ ] cross-site،replay و token lifecycle آزموده‌اند.
-- [ ] WordPress ابزار native/signing key ندارد؛ fake runner آماده‌بودن خروجی تجاری نیست.
+- [x] قرارداد pairing در kernel واحد و هر دو host قابل استفاده است.
+- [x] site/product provenance و origin مجاز اعمال می‌شوند.
+- [x] cross-site،replay و token lifecycle آزموده‌اند.
+- [x] WordPress ابزار native/signing key ندارد؛ fake runner آماده‌بودن خروجی تجاری نیست.
 
 ## Security/Privacy/Migration checks
 
@@ -101,12 +101,12 @@ git diff --check
 
 ## Completion record
 
-- Started/Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual/security reviewer/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | DONE | BLOCKED
+- Started/Completed at: 2026-11-28T19:26:25+03:30
+- Changed files: wordpress/packages/carmilla-core/inc/Builder/BuilderPairingService.php, wordpress/packages/carmilla-core/inc/Builder/BuilderPairingRestController.php, wordpress/packages/carmilla-core/Carmilla_Kernel.php, wordpress/packages/carmilla-core/inc/Rest/RestInfrastructure.php, wordpress/packages/carmilla-core/tests/test-builder-pairing-033.php, docs/evidence/P04-WPPLUGIN-CODE-033/summary.md, docs/tasks/P04-WPPLUGIN-CODE-033.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker compose config -q (0); bash wordpress/build-bridge-zip.sh (0, sha256 8b6f8b9109db93cf49851b1b7181a2973a3f3d320ca4a490b4ed42d3261e41e7); php -l x4 (0); php test-builder-pairing-033.php (0, 17 passed, 0 failed); php verify-all-phase04-real-wp.php (0, 78 passed); git diff --check (0)
+- Manual/security reviewer/date/result: Agent automated + behavioral real-WP verification / 2026-11-28 / PASS (Theme-only, Plugin-only, SSRF/origin allowlist, anti-replay, cross-site, rotation, revocation)
+- Evidence paths: docs/evidence/P04-WPPLUGIN-CODE-033/summary.md
+- Remaining risks/blockers: Build job queue/status/cancel/download is deferred to P04-WORDPRESS-CODE-033A; fake runner is non-commercial contract only.
+- Final status: DONE
 
 </div>
