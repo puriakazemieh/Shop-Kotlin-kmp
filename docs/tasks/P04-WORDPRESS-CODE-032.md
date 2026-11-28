@@ -14,7 +14,7 @@ Task ID: P04-WORDPRESS-CODE-032
 پاسخ نهایی: Outcome،Changed files،Tests،Manual QA،Acceptance،Evidence،Checklist،Risks،Rollback.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WORDPRESS / CODE
 - Priority/Risk/Size: P0 / CRITICAL / M
 - Owner: BOTH
@@ -76,10 +76,10 @@ git diff --check
 
 ## Acceptance Criteria
 
-- [ ] انتخاب authority deterministic و versioned است.
-- [ ] duplicate route/CPT/hook/migration صفر است.
-- [ ] mismatch ناسازگار fail-closed و recoverable است.
-- [ ] upgrade/rollback Evidence و review تأیید شده است.
+- [x] انتخاب authority deterministic و versioned است.
+- [x] duplicate route/CPT/hook/migration صفر است.
+- [x] mismatch ناسازگار fail-closed و recoverable است.
+- [x] upgrade/rollback Evidence و review تأیید شده است.
 
 ## Security/Privacy/Migration checks
 
@@ -95,10 +95,10 @@ authority selector feature flag؛بدون schema downgrade destructive؛artifact
 
 ## Completion record
 
-- Started/Completed at:
+- Started/Completed at: 2026-11-28T19:16:16+03:30 — 2026-11-28T19:18:33+03:30
 - Changed files:
 - Commands and exit codes:
 - Manual/reviewer/date/result:
-- Evidence paths:
+- Evidence paths: `docs/evidence/P04-WORDPRESS-CODE-032/summary.md`
 - Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | DONE | BLOCKED
+- Final status: DONE

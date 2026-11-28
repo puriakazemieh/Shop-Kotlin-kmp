@@ -18,6 +18,7 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Health/HealthChecker.php';
     require_once __DIR__ . '/inc/Lifecycle/LifecycleManager.php';
     require_once __DIR__ . '/inc/Lifecycle/HostAdoptionService.php';
+    require_once __DIR__ . '/inc/Lifecycle/KernelArbitrator.php';
     require_once __DIR__ . '/inc/Privacy/PrivacyManager.php';
     require_once __DIR__ . '/inc/Settings/SettingsService.php';
     require_once __DIR__ . '/inc/Settings/MessageSettings.php';
@@ -58,10 +59,15 @@ class Carmilla_Kernel {
     private static $version = '1.0.0';
 
     /**
-     * Boot the shared kernel. 
+     * Boot the shared kernel.
      * Can be called by 'plugin' or 'theme'.
      */
-    public static function boot(string $context, string $product_version) {
+    public static function boot(string $context, string $product_version, array $meta = []) {
+        $arbitration = \Carmilla\Core\Lifecycle\KernelArbitrator::register_candidate($context, $product_version, $meta);
+        if (empty($arbitration['compatible'])) {
+            return; // Fail-closed on incompatible host/kernel/schema mismatch
+        }
+
         self::$booted_by[$context] = $product_version;
 
         // Register boot checkpoint
@@ -69,6 +75,10 @@ class Carmilla_Kernel {
             // First time this request boots the kernel
             self::init_core();
         }
+    }
+
+    public static function get_arbitration_report(): array {
+        return \Carmilla\Core\Lifecycle\KernelArbitrator::get_report();
     }
 
     private static function init_core() {
@@ -226,6 +236,9 @@ class Carmilla_Kernel {
         global $carmilla_active_features, $carmilla_feature_matrix;
         $carmilla_active_features = null;
         $carmilla_feature_matrix  = null;
+        if (class_exists('\Carmilla\Core\Lifecycle\KernelArbitrator')) {
+            \Carmilla\Core\Lifecycle\KernelArbitrator::reset();
+        }
         if (class_exists('\Carmilla\Core\Migration\SchemaRunner')) {
             \Carmilla\Core\Migration\SchemaRunner::reset_checkpoints();
         }
