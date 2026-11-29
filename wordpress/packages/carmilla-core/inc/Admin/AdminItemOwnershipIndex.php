@@ -41,6 +41,11 @@ class AdminItemOwnershipIndex {
 		return $wpdb->prefix . 'carmilla_admin_item_ownership';
 	}
 
+	public static function resolve_item_type_for_meta_key( string $meta_key ): ?string {
+		$flip = array_flip( self::META_KEY_MAP );
+		return $flip[ $meta_key ] ?? null;
+	}
+
 	/**
 	 * Creates or upgrades the ownership index table idempotently.
 	 */

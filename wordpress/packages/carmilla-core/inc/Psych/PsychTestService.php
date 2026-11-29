@@ -533,10 +533,17 @@ class PsychTestService {
 	 * @return true|\WP_Error
 	 */
 	public static function interpret_attempt( int $attempt_id, string $text ) {
-		$text  = sanitize_textarea_field( $text );
-		$users = get_users( [ 'meta_key' => 'cb_psych_attempts', 'number' => 500 ] );
-		foreach ( $users as $u ) {
-			$list    = self::raw_attempts( (int) $u->ID );
+		$text     = sanitize_textarea_field( $text );
+		$owner_id = class_exists( '\Carmilla\Core\Admin\AdminItemOwnershipIndex' )
+			? \Carmilla\Core\Admin\AdminItemOwnershipIndex::resolve_owner(
+				\Carmilla\Core\Admin\AdminItemOwnershipIndex::TYPE_PSYCH_ATTEMPT,
+				$attempt_id,
+				true
+			)
+			: null;
+
+		if ( null !== $owner_id ) {
+			$list    = self::raw_attempts( $owner_id );
 			$changed = false;
 			foreach ( $list as &$a ) {
 				if ( (int) ( $a['id'] ?? 0 ) === $attempt_id ) {
@@ -547,10 +554,11 @@ class PsychTestService {
 			}
 			unset( $a );
 			if ( $changed ) {
-				self::save_attempts( (int) $u->ID, $list );
+				self::save_attempts( $owner_id, $list );
 				return true;
 			}
 		}
+
 		return new \WP_Error( 'NOT_FOUND', 'آزمون یافت نشد', [ 'status' => 404 ] );
 	}
 

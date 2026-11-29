@@ -456,27 +456,38 @@ class CB_Admin_Controller {
 		$id     = (int) $request['id'];
 		$body   = $request->get_json_params();
 		$status = sanitize_text_field( (string) ( $body['status'] ?? 'APPROVED' ) );
-		$users  = get_users( array( 'meta_key' => 'cb_returns', 'number' => 500 ) );
-		foreach ( $users as $u ) {
-			$list    = (array) get_user_meta( $u->ID, 'cb_returns', true );
+
+		$owner_id = class_exists( '\Carmilla\Core\Admin\AdminItemOwnershipIndex' )
+			? \Carmilla\Core\Admin\AdminItemOwnershipIndex::resolve_owner(
+				\Carmilla\Core\Admin\AdminItemOwnershipIndex::TYPE_RETURN,
+				$id,
+				true
+			)
+			: null;
+
+		if ( null !== $owner_id ) {
+			$u       = get_userdata( $owner_id );
+			$list    = (array) get_user_meta( $owner_id, 'cb_returns', true );
 			$changed = false;
+			$updated = null;
 			foreach ( $list as &$r ) {
-				if ( (int) $r['id'] === $id ) {
+				if ( is_array( $r ) && (int) ( $r['id'] ?? 0 ) === $id ) {
 					$r['status']     = $status;
 					$r['adminNote']  = isset( $body['adminNote'] ) ? sanitize_text_field( (string) $body['adminNote'] ) : null;
 					$r['resolvedAt'] = gmdate( 'c' );
-					$r['userId']     = (int) $u->ID;
-					$r['userName']   = $u->display_name;
+					$r['userId']     = (int) $owner_id;
+					$r['userName']   = $u ? $u->display_name : '';
 					$changed         = true;
 					$updated         = $r;
 				}
 			}
 			unset( $r );
 			if ( $changed ) {
-				update_user_meta( $u->ID, 'cb_returns', $list );
+				update_user_meta( $owner_id, 'cb_returns', $list );
 				return cb_response( $updated );
 			}
 		}
+
 		return cb_error( 'درخواست یافت نشد', 404, 'NOT_FOUND', 'api/admin/return-requests' );
 	}
 }

@@ -769,12 +769,20 @@ class CB_Admin_Content_Controller {
 	public function interpret( WP_REST_Request $request ): WP_REST_Response {
 		$attempt_id = (int) $request['uid'];
 		$text       = sanitize_textarea_field( (string) ( $request->get_json_params()['interpretation'] ?? '' ) );
-		$users      = get_users( array( 'meta_key' => 'cb_psych_attempts', 'number' => 500 ) );
-		foreach ( $users as $u ) {
-			$list    = (array) get_user_meta( $u->ID, 'cb_psych_attempts', true );
+
+		$owner_id = class_exists( '\Carmilla\Core\Admin\AdminItemOwnershipIndex' )
+			? \Carmilla\Core\Admin\AdminItemOwnershipIndex::resolve_owner(
+				\Carmilla\Core\Admin\AdminItemOwnershipIndex::TYPE_PSYCH_ATTEMPT,
+				$attempt_id,
+				true
+			)
+			: null;
+
+		if ( null !== $owner_id ) {
+			$list    = (array) get_user_meta( $owner_id, 'cb_psych_attempts', true );
 			$changed = false;
 			foreach ( $list as &$a ) {
-				if ( (int) $a['id'] === $attempt_id ) {
+				if ( is_array( $a ) && (int) ( $a['id'] ?? 0 ) === $attempt_id ) {
 					$a['interpretation'] = $text;
 					$a['status']         = 'COMPLETED';
 					$changed             = true;
@@ -782,10 +790,11 @@ class CB_Admin_Content_Controller {
 			}
 			unset( $a );
 			if ( $changed ) {
-				update_user_meta( $u->ID, 'cb_psych_attempts', $list );
+				update_user_meta( $owner_id, 'cb_psych_attempts', $list );
 				return cb_response( null, 200 );
 			}
 		}
+
 		return cb_error( 'آزمون یافت نشد', 404, 'NOT_FOUND', 'api/admin/psych-tests' );
 	}
 
@@ -865,15 +874,21 @@ class CB_Admin_Content_Controller {
 	// ---- shared review helper (user-meta lists with approve/reject) ---------
 
 	private function review_user_meta_list( string $key, int $id, WP_REST_Request $request, string $path ): WP_REST_Response {
-		$b        = $request->get_json_params();
-		$approve  = ! empty( $b['approve'] );
-		$note     = isset( $b['adminNote'] ) ? sanitize_text_field( (string) $b['adminNote'] ) : null;
-		$users    = get_users( array( 'meta_key' => $key, 'number' => 500 ) );
-		foreach ( $users as $u ) {
-			$list    = (array) get_user_meta( $u->ID, $key, true );
+		$b         = $request->get_json_params();
+		$approve   = ! empty( $b['approve'] );
+		$note      = isset( $b['adminNote'] ) ? sanitize_text_field( (string) $b['adminNote'] ) : null;
+		$item_type = class_exists( '\Carmilla\Core\Admin\AdminItemOwnershipIndex' )
+			? \Carmilla\Core\Admin\AdminItemOwnershipIndex::resolve_item_type_for_meta_key( $key )
+			: null;
+		$owner_id  = null !== $item_type
+			? \Carmilla\Core\Admin\AdminItemOwnershipIndex::resolve_owner( $item_type, $id, true )
+			: null;
+
+		if ( null !== $owner_id ) {
+			$list    = (array) get_user_meta( $owner_id, $key, true );
 			$changed = false;
 			foreach ( $list as &$r ) {
-				if ( (int) $r['id'] === $id ) {
+				if ( is_array( $r ) && (int) ( $r['id'] ?? 0 ) === $id ) {
 					$r['status']     = $approve ? 'APPROVED' : 'REJECTED';
 					$r['adminNote']  = $note;
 					$r['resolvedAt'] = gmdate( 'c' );
@@ -882,10 +897,11 @@ class CB_Admin_Content_Controller {
 			}
 			unset( $r );
 			if ( $changed ) {
-				update_user_meta( $u->ID, $key, $list );
+				update_user_meta( $owner_id, $key, $list );
 				return cb_response( null, 200 );
 			}
 		}
+
 		return cb_error( 'یافت نشد', 404, 'NOT_FOUND', $path );
 	}
 }
