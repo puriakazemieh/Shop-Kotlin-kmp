@@ -4,7 +4,7 @@
 
 # P04-WORDPRESS-CODE-051 — قرارداد canonical WordPress برای کلاینت Kotlin
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WORDPRESS / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -32,9 +32,9 @@ Theme-only،Plugin-only و co-install همان REST/manifest canonical را مس
 
 ## Completion record
 
-- Started at:
-- Completed at:
-- Evidence paths:
-- Final status: TODO
+- Started at: 2026-11-28T20:10:22+03:30
+- Completed at: 2026-11-29T16:02:16+03:30
+- Evidence paths: docs/evidence/P04-WORDPRESS-CODE-051/summary.md
+- Final status: DONE
 
 </div>

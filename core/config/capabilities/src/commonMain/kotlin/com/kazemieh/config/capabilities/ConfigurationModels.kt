@@ -17,7 +17,17 @@ enum class BackendKind {
 enum class WordPressHostMode {
     THEME_ONLY,
     PLUGIN_ONLY,
-    CO_INSTALL
+    CO_INSTALL;
+
+    companion object {
+        /** نگاشت حالت‌های wire وردپرس ('theme', 'plugin', 'co-install') و نام enum به WordPressHostMode. */
+        fun fromWire(raw: String): WordPressHostMode? = when (raw.trim()) {
+            "THEME_ONLY", "theme" -> THEME_ONLY
+            "PLUGIN_ONLY", "plugin" -> PLUGIN_ONLY
+            "CO_INSTALL", "co-install" -> CO_INSTALL
+            else -> null
+        }
+    }
 }
 
 /** هویت tenant مستقل از backend و branding؛ در cache و manifest namespace می‌شود. */

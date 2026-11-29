@@ -9,6 +9,7 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 import kotlinx.coroutines.withTimeout
 
 /** درخواست transport را از policy manifest جدا می‌کند تا timeout و cache قابل تست بمانند. */
@@ -52,6 +53,7 @@ private data class RemoteFeatureManifestPayload(
     val backendProfile: String,
     val tenantId: String,
     val hostMode: String? = null,
+    val providerMetadata: JsonObject? = null,
     val minimumAppVersion: String = "",
     val issuedAt: String = "",
     val expiresAt: String = "",
@@ -123,7 +125,8 @@ class RemoteFeatureManifestClient(
         if (profile.kind == BackendKind.SPRING) {
             require(payload.hostMode == null) { "Spring manifest must not specify hostMode." }
         } else if (profile.wordPressHostMode != null && payload.hostMode != null) {
-            require(payload.hostMode == profile.wordPressHostMode.name) {
+            val resolvedMode = WordPressHostMode.fromWire(payload.hostMode)
+            require(resolvedMode == profile.wordPressHostMode) {
                 "Manifest host mode mismatch: expected ${profile.wordPressHostMode.name}, got ${payload.hostMode}."
             }
         }
