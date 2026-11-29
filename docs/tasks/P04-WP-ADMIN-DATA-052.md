@@ -1,6 +1,6 @@
 # P04-WP-ADMIN-DATA-052 — Index admin request/attempt ownership
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress Admin / DATA
 - Priority/Risk/Size: P1 / HIGH / M
 - Owner: AI
@@ -13,4 +13,6 @@ Design and add a durable mapping from refund, therapist-switch, psych-attempt an
 
 ## Completion record
 
-- Final status: TODO
+- Started/Completed at: 2026-11-29T16:29:22+03:30 / 2026-11-29T16:30:31+03:30
+- Evidence paths: docs/evidence/P04-WP-ADMIN-DATA-052/summary.md
+- Final status: DONE
