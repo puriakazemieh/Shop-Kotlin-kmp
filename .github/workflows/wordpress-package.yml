@@ -13,6 +13,10 @@ on:
         type: choice
         default: both
         options: [both, theme, plugin]
+      skus:
+        description: 'Comma-separated SKUs (optional)'
+        type: string
+        default: ''
   push:
     branches: [develop]
     paths:
@@ -36,6 +40,10 @@ jobs:
       - name: Lint PHP (fail fast on syntax errors)
         run: |
           find wordpress -name '*.php' -print0 | xargs -0 -n1 php -l >/dev/null
+
+      - name: Verify 16-builder SKU closure matrix
+        run: |
+          node tools/wordpress-packaging/assemble-sku-zip.cjs --verify-matrix
 
       - name: Build zips
         id: build

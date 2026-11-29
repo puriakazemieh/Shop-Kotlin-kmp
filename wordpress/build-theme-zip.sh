@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build an installable WordPress theme zip with optional immutable feature ceiling.
+# Build an installable WordPress theme zip with optional immutable feature ceiling & deterministic timestamps.
 set -euo pipefail
 cd "$( dirname "$0" )"
 
@@ -22,22 +22,31 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
     [ -n "$_JSON_LIST" ] && _JSON_LIST="$_JSON_LIST,"
     _JSON_LIST="$_JSON_LIST\"$_f\""
   done
-  printf '{"contractVersion":1,"host":"theme","features":[%s]}\n' "$_JSON_LIST" > "$stage/carmilla-theme/packages/carmilla-core/packaging-ceiling.json"
+  _BUILDERS_JSON="${CARMILLA_PACKAGED_BUILDERS:-{}}"
+  printf '{"contractVersion":1,"host":"theme","features":[%s],"builders":%s}\n' "$_JSON_LIST" "$_BUILDERS_JSON" > "$stage/carmilla-theme/packages/carmilla-core/packaging-ceiling.json"
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",psych.tests,"* ]]; then
     rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Psych"
   fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",academy.core,"* ]]; then
     rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Academy"
   fi
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* ]]; then
+    rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Clinic"
+  fi
+fi
+
+if [ "${CARMILLA_REPRODUCIBLE:-0}" = "1" ]; then
+  find "$stage" -exec touch -t 202601010000.00 {} +
 fi
 
 mkdir -p "$(dirname "$OUT")"
 rm -f "$OUT"
-( cd "$stage" && zip -rq "$OUT" carmilla-theme \
-  -x '*/tests/*' '*/node_modules/*' '*/.DS_Store' \
-     'carmilla-theme/preview.html' \
-     'carmilla-theme/preview-pages.html' \
-     'carmilla-theme/PARITY.md' )
+( cd "$stage" && find carmilla-theme -type f \
+  ! -path '*/tests/*' ! -path '*/node_modules/*' ! -name '.DS_Store' \
+  ! -path 'carmilla-theme/preview.html' \
+  ! -path 'carmilla-theme/preview-pages.html' \
+  ! -path 'carmilla-theme/PARITY.md' \
+  | LC_ALL=C sort | zip -X -q -@ "$OUT" )
 unzip -Z1 "$OUT" | grep -Fx 'carmilla-theme/packages/carmilla-core/Carmilla_Kernel.php' >/dev/null
 
 echo "Built $OUT"

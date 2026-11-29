@@ -1,0 +1,74 @@
+#!/usr/bin/env node
+/**
+ * Behavioral & Reproducibility Test for P04-CI-CODE-043 SKU ZIP Assembler.
+ */
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const {
+  resolveSkuClosure,
+  verifyAll16BuilderCombinations,
+  assembleZip,
+} = require('./assemble-sku-zip.cjs');
+
+let passed = 0;
+function check(cond, msg) {
+  assert(cond, msg);
+  passed++;
+}
+
+// 1. Verify all 16 builder combinations for theme & plugin
+const theme16 = verifyAll16BuilderCombinations('theme');
+const plugin16 = verifyAll16BuilderCombinations('plugin');
+check(theme16.length === 16, 'Theme supports all 16 builder combinations');
+check(plugin16.length === 16, 'Plugin supports all 16 builder combinations');
+
+// 2. Unknown SKU & host mismatch fail closed
+assert.throws(() => resolveSkuClosure('theme', ['sku_theme_base', 'sku_nonexistent']), /Unknown SKU/);
+assert.throws(() => resolveSkuClosure('theme', ['sku_plugin_base']), /requires base SKU/);
+passed += 2;
+
+// 3. Build Base, Single-Feature (sku_academy), Combined (sku_academy + sku_psych), and Plugin Base in temp dir
+const tmpDir = fs.mkdtempSync(path.join(path.resolve(__dirname, '..', '..'), 'build-tmp-043-'));
+try {
+  const baseZip = path.join(tmpDir, 'theme-base.zip');
+  const baseZip2 = path.join(tmpDir, 'theme-base-2.zip');
+  const acadZip = path.join(tmpDir, 'theme-academy.zip');
+  const combZip = path.join(tmpDir, 'theme-combined.zip');
+  const plugZip = path.join(tmpDir, 'plugin-base.zip');
+
+  const invBase1 = assembleZip({ host: 'theme', skus: ['sku_theme_base'], outZip: baseZip });
+  const invBase2 = assembleZip({ host: 'theme', skus: ['sku_theme_base'], outZip: baseZip2 });
+  const invAcad = assembleZip({ host: 'theme', skus: ['sku_theme_base', 'sku_academy'], outZip: acadZip });
+  const invComb = assembleZip({ host: 'theme', skus: ['sku_theme_base', 'sku_academy', 'sku_psych', 'sku_builder_android'], outZip: combZip });
+  const invPlug = assembleZip({ host: 'plugin', skus: ['sku_plugin_base'], outZip: plugZip });
+
+  // Reproducibility: identical inputs -> identical SHA-256
+  check(invBase1.zipSha256 === invBase2.zipSha256, 'Reproducible build: identical inputs produce identical SHA-256');
+
+  // Different SKU combinations produce genuinely different ZIPs
+  check(invBase1.zipSha256 !== invAcad.zipSha256, 'Base vs single-feature ZIPs differ');
+  check(invAcad.zipSha256 !== invComb.zipSha256, 'Single-feature vs combined ZIPs differ');
+
+  // Inspect actual ZIP entries
+  const toBash = (p) => process.platform === 'win32'
+    ? p.replace(/\\/g, '/').replace(/^([A-Za-z]):\//, (_, d) => `/mnt/${d.toLowerCase()}/`)
+    : p;
+  const listEntries = (z) => execFileSync('bash', ['-c', `unzip -Z1 "${toBash(z)}"`], { encoding: 'utf8' });
+  const baseList = listEntries(baseZip);
+  const acadList = listEntries(acadZip);
+  const combList = listEntries(combZip);
+  const plugList = listEntries(plugZip);
+
+  check(!baseList.includes('inc/Academy/') && !baseList.includes('inc/Psych/'), 'Base ZIP excludes Academy & Psych');
+  check(baseList.includes('inc/Builder/BuilderPairingService.php'), 'Base ZIP retains Builder Pairing API as core service');
+  check(acadList.includes('inc/Academy/') && !acadList.includes('inc/Psych/'), 'Single-feature ZIP includes Academy only');
+  check(combList.includes('inc/Academy/') && combList.includes('inc/Psych/'), 'Combined ZIP includes Academy + Psych');
+  check(plugList.includes('inc/Builder/BuilderPairingService.php') && !plugList.includes('inc/Academy/'), 'Plugin Base ZIP retains core Builder API and excludes Academy');
+} finally {
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+}
+
+console.log(`P04-CI-CODE-043 (Node Packager): ${passed} passed, 0 failed.`);

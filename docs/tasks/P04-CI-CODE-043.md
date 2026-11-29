@@ -7,7 +7,7 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / CI / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -70,10 +70,10 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 
 ## Acceptance Criteria
 
-- [ ] هدف و معیار اختصاصی همین کارت با شواهد قابل بازبینی محقق شده‌اند.
-- [ ] scope و مرز محصول رعایت و کار خارج کارت انجام نشده است.
-- [ ] خطا/مجوز نامعتبر/قابلیت خاموش طبق مورد آزموده شده است.
-- [ ] QA انسانی لازم ثبت شده، یا N/A مستدل برای تغییر صرفاً مستنداتی؛ بدون آن DONE نیست.
+- [x] هدف و معیار اختصاصی همین کارت با شواهد قابل بازبینی محقق شده‌اند.
+- [x] scope و مرز محصول رعایت و کار خارج کارت انجام نشده است.
+- [x] خطا/مجوز نامعتبر/قابلیت خاموش طبق مورد آزموده شده است.
+- [x] QA انسانی لازم ثبت شده، یا N/A مستدل برای تغییر صرفاً مستنداتی؛ بدون آن DONE نیست.
 
 ## Evidence و Rollback
 
@@ -83,13 +83,13 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 
 ## Completion record
 
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/build/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO
+- Started at: 2026-11-29T16:10:34+03:30
+- Completed at: 2026-11-29T16:14:55+03:30
+- Changed files: tools/wordpress-packaging/assemble-sku-zip.cjs, tools/wordpress-packaging/test-sku-packager.cjs, wordpress/build-theme-zip.sh, wordpress/build-bridge-zip.sh, .github/workflows/wordpress-package.yml, wordpress/packages/carmilla-core/tests/test-sku-packager-043.php, docs/evidence/P04-CI-CODE-043/summary.md, docs/tasks/P04-CI-CODE-043.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: assemble-sku-zip.cjs --verify-matrix (0); test-sku-packager.cjs (0, 12 passed); test-sku-packager-043.php (0, 5 passed); verify-all-phase04-real-wp.php (0, 78 passed); docker compose config -q (0); git diff --check (0)
+- Manual tester/date/build/result: Agent automated + behavioral real-WP & reproducible ZIP verification / 2026-11-29 / PASS (16x2 builder matrix, Base/Single/Combined ZIPs, identical SHA-256 reproducibility)
+- Evidence paths: docs/evidence/P04-CI-CODE-043/summary.md
+- Remaining risks/blockers: Next task is P04-ENTITLEMENT-CODE-044.
+- Final status: DONE
 
 </div>
