@@ -524,30 +524,13 @@ class CB_Catalog_Controller {
 	}
 
 	public function banners( WP_REST_Request $request ) {
-		$posts = get_posts( array(
-			'post_type'   => 'cb_banner',
-			'post_status' => 'publish',
-			'numberposts' => -1,
-			'orderby'     => 'meta_value_num',
-			'meta_key'    => 'sort_order',
-			'order'       => 'ASC',
-		) );
-		$out = array();
-		foreach ( $posts as $b ) {
-			if ( get_post_meta( $b->ID, 'is_active', true ) === '0' ) {
-				continue;
+		if ( class_exists( '\Carmilla\Core\Catalog\CatalogService' ) ) {
+			$res = \Carmilla\Core\Catalog\CatalogService::list_banners( $request->get_params() );
+			if ( isset( $res['items'], $res['total'], $res['page'], $res['perPage'] ) ) {
+				return \Carmilla\Core\Rest\RestInfrastructure::paginated_response( $res['items'], $res['total'], $res['page'], $res['perPage'] );
 			}
-			$cat = get_post_meta( $b->ID, 'category_id', true );
-			$out[] = array(
-				'id'        => (int) $b->ID,
-				'title'     => $b->post_title,
-				'subtitle'  => get_post_meta( $b->ID, 'subtitle', true ) ?: null,
-				'imageUrl'  => get_post_meta( $b->ID, 'image_url', true ) ?: get_the_post_thumbnail_url( $b->ID, 'full' ) ?: null,
-				'categoryId'=> $cat !== '' ? (int) $cat : null,
-				'sortOrder' => (int) get_post_meta( $b->ID, 'sort_order', true ),
-				'isActive'  => true,
-			);
+			return cb_response( $res, 200 );
 		}
-		return cb_response( $out, 200 );
+		return cb_response( array(), 200 );
 	}
 }

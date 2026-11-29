@@ -353,18 +353,47 @@ class CatalogService {
 	/**
 	 * @return array<int, array<string, mixed>>
 	 */
-	public static function list_banners(): array {
-		$posts = get_posts( [
-			'post_type'   => 'cb_banner',
-			'post_status' => 'publish',
-			'numberposts' => -1,
-			'orderby'     => 'meta_value_num',
-			'meta_key'    => 'sort_order',
-			'order'       => 'ASC',
+	/**
+	 * Lists active banners with SQL-level active filtering, deterministic sorting,
+	 * and opt-in bounded pagination (`page` / `per_page` / `size` / `paginated=1`).
+	 * Legacy unpaginated calls are capped at 100 items to prevent unbounded -1 scans.
+	 *
+	 * @param array<string, mixed> $params
+	 * @return array<int|string, mixed>
+	 */
+	public static function list_banners( array $params = [] ): array {
+		$is_paginated = isset( $params['page'] ) || isset( $params['per_page'] ) || isset( $params['size'] ) || '1' === (string) ( $params['paginated'] ?? '' );
+		$page         = max( 0, (int) ( $params['page'] ?? 0 ) );
+		$per_page     = min( 100, max( 1, (int) ( $params['per_page'] ?? ( $params['size'] ?? 100 ) ) ) );
+
+		$query = new \WP_Query( [
+			'post_type'              => 'cb_banner',
+			'post_status'            => 'publish',
+			'posts_per_page'         => $per_page,
+			'paged'                  => $is_paginated ? ( $page + 1 ) : 1,
+			'no_found_rows'          => ! $is_paginated,
+			'update_post_term_cache' => false,
+			'meta_key'               => 'sort_order',
+			'orderby'                => [
+				'meta_value_num' => 'ASC',
+				'ID'             => 'ASC',
+			],
+			'meta_query'             => [
+				'relation' => 'OR',
+				[
+					'key'     => 'is_active',
+					'compare' => 'NOT EXISTS',
+				],
+				[
+					'key'     => 'is_active',
+					'value'   => '0',
+					'compare' => '!=',
+				],
+			],
 		] );
 
 		$out = [];
-		foreach ( $posts as $b ) {
+		foreach ( $query->posts as $b ) {
 			if ( '0' === get_post_meta( $b->ID, 'is_active', true ) ) {
 				continue;
 			}
@@ -379,7 +408,17 @@ class CatalogService {
 				'isActive'   => true,
 			];
 		}
-		return $out;
+
+		if ( ! $is_paginated ) {
+			return $out;
+		}
+
+		return [
+			'items'   => $out,
+			'total'   => (int) $query->found_posts,
+			'page'    => $page,
+			'perPage' => $per_page,
+		];
 	}
 
 	/**

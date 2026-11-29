@@ -136,8 +136,13 @@ class CatalogRestController {
 		return new \WP_REST_Response( CatalogService::active_campaign(), 200 );
 	}
 
-	public static function banners(): \WP_REST_Response {
-		return new \WP_REST_Response( CatalogService::list_banners(), 200 );
+	public static function banners( \WP_REST_Request $request ): \WP_REST_Response {
+		$params = $request->get_params();
+		$res    = CatalogService::list_banners( is_array( $params ) ? $params : [] );
+		if ( isset( $res['items'], $res['total'], $res['page'], $res['perPage'] ) ) {
+			return RestInfrastructure::paginated_response( $res['items'], $res['total'], $res['page'], $res['perPage'] );
+		}
+		return new \WP_REST_Response( $res, 200 );
 	}
 
 	/**

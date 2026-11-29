@@ -1,6 +1,6 @@
 # P04-WP-CONTENT-PERF-CODE-056 — Bound banner listing
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress Content / CODE
 - Priority/Risk/Size: P2 / MEDIUM / M
 - Owner: AI
@@ -13,4 +13,6 @@ Replace the unbounded `CB_Catalog_Controller::banners` read/sort with stable bou
 
 ## Completion record
 
-- Final status: TODO
+- Started/Completed at: 2026-11-29T17:02:31+03:30 / 2026-11-29T17:04:00+03:30
+- Evidence paths: docs/evidence/P04-WP-CONTENT-PERF-CODE-056/summary.md
+- Final status: DONE
