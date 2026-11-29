@@ -155,15 +155,16 @@ class CB_Catalog_Controller {
 		}
 		$min = $request->get_param( 'minPrice' );
 		$max = $request->get_param( 'maxPrice' );
-		if ( $min !== null || $max !== null ) {
-			$args['meta_query'] = array(
-				array(
-					'key'     => '_price',
-					'value'   => array( $min !== null ? (float) $min : 0, $max !== null ? (float) $max : PHP_INT_MAX ),
-					'compare' => 'BETWEEN',
-					'type'    => 'NUMERIC',
-				),
-			);
+		if ( ( null !== $min && '' !== $min ) || ( null !== $max && '' !== $max ) ) {
+			if ( class_exists( '\Carmilla\Core\Catalog\CatalogService' ) ) {
+				\Carmilla\Core\Catalog\CatalogService::register_price_filter_hook();
+			}
+			if ( null !== $min && '' !== $min ) {
+				$args['carmilla_min_price'] = (float) $min;
+			}
+			if ( null !== $max && '' !== $max ) {
+				$args['carmilla_max_price'] = (float) $max;
+			}
 		}
 		$this->apply_sort( $args, (string) $request->get_param( 'sort' ) );
 

@@ -33,6 +33,61 @@ class CatalogService {
 	 *
 	 * @return \WP_Error|null
 	 */
+	private static bool $price_hook_registered = false;
+
+	public static function register_price_filter_hook(): void {
+		if ( ! self::$price_hook_registered && function_exists( 'add_filter' ) ) {
+			self::$price_hook_registered = true;
+			add_filter( 'woocommerce_product_data_store_cpt_get_products_query', [ self::class, 'apply_price_range_to_wc_query' ], 10, 2 );
+		}
+	}
+
+	/**
+	 * Maps `carmilla_min_price` / `carmilla_max_price` wc_get_products() query vars
+	 * into WC_Product_Data_Store_CPT WP_Query meta_query clauses.
+	 *
+	 * @param array<string, mixed> $query
+	 * @param array<string, mixed> $query_vars
+	 * @return array<string, mixed>
+	 */
+	public static function apply_price_range_to_wc_query( array $query, array $query_vars ): array {
+		$has_min = isset( $query_vars['carmilla_min_price'] ) && '' !== $query_vars['carmilla_min_price'];
+		$has_max = isset( $query_vars['carmilla_max_price'] ) && '' !== $query_vars['carmilla_max_price'];
+
+		if ( ! $has_min && ! $has_max ) {
+			return $query;
+		}
+
+		if ( ! isset( $query['meta_query'] ) || ! is_array( $query['meta_query'] ) ) {
+			$query['meta_query'] = [];
+		}
+
+		if ( $has_min && $has_max ) {
+			$query['meta_query'][] = [
+				'key'     => '_price',
+				'value'   => [ (float) $query_vars['carmilla_min_price'], (float) $query_vars['carmilla_max_price'] ],
+				'compare' => 'BETWEEN',
+				'type'    => 'DECIMAL(18,2)',
+			];
+		} elseif ( $has_min ) {
+			$query['meta_query'][] = [
+				'key'     => '_price',
+				'value'   => (float) $query_vars['carmilla_min_price'],
+				'compare' => '>=',
+				'type'    => 'DECIMAL(18,2)',
+			];
+		} else {
+			$query['meta_query'][] = [
+				'key'     => '_price',
+				'value'   => (float) $query_vars['carmilla_max_price'],
+				'compare' => '<=',
+				'type'    => 'DECIMAL(18,2)',
+			];
+		}
+
+		return $query;
+	}
+
 	public static function ensure_woo() {
 		if ( WooCommerceAdapter::is_available() && function_exists( 'wc_get_products' ) ) {
 			return null;
@@ -124,15 +179,14 @@ class CatalogService {
 
 		$min = $params['minPrice'] ?? null;
 		$max = $params['maxPrice'] ?? null;
-		if ( null !== $min || null !== $max ) {
-			$args['meta_query'] = [
-				[
-					'key'     => '_price',
-					'value'   => [ null !== $min ? (float) $min : 0, null !== $max ? (float) $max : PHP_INT_MAX ],
-					'compare' => 'BETWEEN',
-					'type'    => 'NUMERIC',
-				],
-			];
+		if ( ( null !== $min && '' !== $min ) || ( null !== $max && '' !== $max ) ) {
+			self::register_price_filter_hook();
+			if ( null !== $min && '' !== $min ) {
+				$args['carmilla_min_price'] = (float) $min;
+			}
+			if ( null !== $max && '' !== $max ) {
+				$args['carmilla_max_price'] = (float) $max;
+			}
 		}
 
 		self::apply_sort( $args, (string) ( $params['sort'] ?? '' ) );

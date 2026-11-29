@@ -1,6 +1,6 @@
 # P04-WP-CATALOG-CODE-055 — Apply catalog price range correctly
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress Catalog / CODE
 - Priority/Risk/Size: P1 / HIGH / M
 - Owner: AI
@@ -13,4 +13,6 @@ Fix `CB_Catalog_Controller::products` so `minPrice`/`maxPrice` actually restrict
 
 ## Completion record
 
-- Final status: TODO
+- Started/Completed at: 2026-11-29T16:53:01+03:30 / 2026-11-29T16:55:43+03:30
+- Evidence paths: docs/evidence/P04-WP-CATALOG-CODE-055/summary.md
+- Final status: DONE
