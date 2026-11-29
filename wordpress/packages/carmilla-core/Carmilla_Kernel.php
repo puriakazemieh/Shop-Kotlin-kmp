@@ -52,6 +52,7 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Builder/BuilderJobRestController.php';
     require_once __DIR__ . '/inc/Storefront/StorefrontDesignContract.php';
     require_once __DIR__ . '/inc/Entitlement/FeatureLifecycleService.php';
+    require_once __DIR__ . '/inc/Entitlement/SkuUpgradeAndUpdaterService.php';
     require_once __DIR__ . '/inc/Import/Carmilla_Importer.php';
 
 /**
