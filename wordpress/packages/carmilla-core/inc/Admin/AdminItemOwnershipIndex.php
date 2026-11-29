@@ -249,6 +249,131 @@ class AdminItemOwnershipIndex {
 		];
 	}
 
+	/**
+	 * Returns bounded, deterministically ordered items for an admin list without
+	 * the 500-user cap of get_users(meta_key).
+	 *
+	 * @param callable|null $item_filter Optional filter fn(array $item): bool.
+	 * @return array{items: array<int, array<string, mixed>>, total: int, page: int, perPage: int, totalPages: int}
+	 */
+	public static function list_paginated_items( string $item_type, int $page = 0, int $per_page = 50, ?callable $item_filter = null ): array {
+		global $wpdb;
+		if ( ! isset( self::META_KEY_MAP[ $item_type ] ) ) {
+			return [ 'items' => [], 'total' => 0, 'page' => 0, 'perPage' => $per_page, 'totalPages' => 0 ];
+		}
+		self::ensure_table();
+		$table    = self::table_name();
+		$meta_key = self::META_KEY_MAP[ $item_type ];
+		$page     = max( 0, $page );
+		$per_page = max( 1, min( 100, $per_page ) );
+
+		// Fast path when no per-item filter is needed: SQL COUNT + LIMIT/OFFSET on indexed table
+		if ( null === $item_filter ) {
+			$total = (int) $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$table} WHERE item_type = %s",
+					$item_type
+				)
+			);
+			$offset = $page * $per_page;
+			$rows   = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT item_id, user_id FROM {$table} WHERE item_type = %s ORDER BY id ASC LIMIT %d OFFSET %d",
+					$item_type,
+					$per_page,
+					$offset
+				)
+			);
+			$items = self::hydrate_rows( is_array( $rows ) ? $rows : [], $meta_key );
+			return [
+				'items'      => $items,
+				'total'      => $total,
+				'page'       => $page,
+				'perPage'    => $per_page,
+				'totalPages' => $total > 0 ? (int) ceil( $total / $per_page ) : 0,
+			];
+		}
+
+		// Filtered path (e.g. AWAITING_INTERPRETATION): stream in bounded keyset chunks
+		$matched = [];
+		$last_id = 0;
+		while ( true ) {
+			$chunk = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT id, item_id, user_id FROM {$table} WHERE item_type = %s AND id > %d ORDER BY id ASC LIMIT 200",
+					$item_type,
+					$last_id
+				)
+			);
+			if ( empty( $chunk ) ) {
+				break;
+			}
+			$last_id  = (int) end( $chunk )->id;
+			$hydrated = self::hydrate_rows( $chunk, $meta_key );
+			foreach ( $hydrated as $item ) {
+				if ( $item_filter( $item ) ) {
+					$matched[] = $item;
+				}
+			}
+			if ( count( $chunk ) < 200 ) {
+				break;
+			}
+		}
+
+		$total = count( $matched );
+		$slice = array_slice( $matched, $page * $per_page, $per_page );
+		return [
+			'items'      => array_values( $slice ),
+			'total'      => $total,
+			'page'       => $page,
+			'perPage'    => $per_page,
+			'totalPages' => $total > 0 ? (int) ceil( $total / $per_page ) : 0,
+		];
+	}
+
+	/**
+	 * @param array<int, object> $rows
+	 * @return array<int, array<string, mixed>>
+	 */
+	private static function hydrate_rows( array $rows, string $meta_key ): array {
+		$by_user = [];
+		foreach ( $rows as $r ) {
+			$uid = (int) $r->user_id;
+			$iid = (int) $r->item_id;
+			$by_user[ $uid ][ $iid ] = true;
+		}
+
+		$user_lists = [];
+		$user_names = [];
+		foreach ( array_keys( $by_user ) as $uid ) {
+			$raw = get_user_meta( $uid, $meta_key, true );
+			$map = [];
+			if ( is_array( $raw ) ) {
+				foreach ( $raw as $entry ) {
+					if ( is_array( $entry ) && ! empty( $entry['id'] ) ) {
+						$map[ (int) $entry['id'] ] = $entry;
+					}
+				}
+			}
+			$user_lists[ $uid ] = $map;
+			$udata              = get_userdata( $uid );
+			$user_names[ $uid ] = $udata ? (string) $udata->display_name : '';
+		}
+
+		$out = [];
+		foreach ( $rows as $r ) {
+			$uid = (int) $r->user_id;
+			$iid = (int) $r->item_id;
+			if ( isset( $user_lists[ $uid ][ $iid ] ) ) {
+				$entry             = $user_lists[ $uid ][ $iid ];
+				$entry['userId']   = $uid;
+				$entry['userName'] = $user_names[ $uid ];
+				$out[]             = $entry;
+			}
+		}
+		return $out;
+	}
+
 	private static function user_owns_item( int $user_id, string $meta_key, int $item_id ): bool {
 		$list = get_user_meta( $user_id, $meta_key, true );
 		if ( ! is_array( $list ) ) {

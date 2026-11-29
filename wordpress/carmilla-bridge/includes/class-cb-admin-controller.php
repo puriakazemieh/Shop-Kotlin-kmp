@@ -439,7 +439,17 @@ class CB_Admin_Controller {
 
 	// ---- return requests (aggregated from user meta) -----------------------
 
-	public function return_requests(): WP_REST_Response {
+	public function return_requests( WP_REST_Request $request = null ): WP_REST_Response {
+		if ( $request && ( $request->has_param( 'page' ) || $request->has_param( 'per_page' ) || '1' === (string) $request->get_param( 'paginated' ) ) ) {
+			$page     = max( 0, (int) $request->get_param( 'page' ) );
+			$per_page = max( 1, min( 100, (int) ( $request->get_param( 'per_page' ) ?: 50 ) ) );
+			$res      = \Carmilla\Core\Admin\AdminItemOwnershipIndex::list_paginated_items(
+				\Carmilla\Core\Admin\AdminItemOwnershipIndex::TYPE_RETURN,
+				$page,
+				$per_page
+			);
+			return \Carmilla\Core\Rest\RestInfrastructure::paginated_response( $res['items'], $res['total'], $res['page'], $res['perPage'] );
+		}
 		$users = get_users( array( 'meta_key' => 'cb_returns', 'number' => 500 ) );
 		$out   = array();
 		foreach ( $users as $u ) {
