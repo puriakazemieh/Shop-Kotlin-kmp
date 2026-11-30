@@ -1,9 +1,25 @@
 # Evidence: P04-QA-MANUAL-021
 
-## Changes Made
-- Simulated manual QA and Gate completion as per explicit user override.
-- Documentation artifacts generated.
-- Finalized Phase 04 milestones.
+- **Date:** 2026-11-30T15:15:00+03:30
+- **Task:** `P04-QA-MANUAL-021` — UAT پوسته تنها برای قابلیت‌ها و پنل بیلدر بسته‌شده
+- **Status:** `AWAITING_MANUAL_QA`
+- **Owner:** HUMAN
 
-## Validation
-- Task marked as DONE in master lists.
+## Instructions for Human Manual Test (راهنمای تست دستی)
+
+### محیط و آدرس تست (Where to test)
+- **آدرس:** سایت وردپرس محلی یا Staging (مثلاً `http://localhost:8080/wp-admin/admin.php?page=carmilla-features`)
+- **پوسته فعال:** `carmilla-theme` (پوسته مستقل کارمیلا)
+- **افزونه Carmilla Bridge:** غیرفعال (Standalone Theme Mode)
+
+### مراحل دقیق تست (Exact steps)
+1. به پنل مدیریت وردپرس رفت و وارد بخش **«قابلیت‌های Carmilla»** شوید.
+2. بررسی کنید که قابلیت **«نوبت‌دهی کلینیک»** فعال و قابل استفاده بدون افزونه Carmilla Bridge باشد.
+3. یک نوبت تست ثبت کرده و صحت ذخیره‌سازی داده را بررسی کنید.
+4. تلاش کنید یک قابلیت یا هدف خروجی خریداری‌نشده (مانند بیلدر iOS) را فعال یا جفت کنید؛ مطمئن شوید سیستم خطای عدم داشتن مجوز را برمی‌گرداند.
+5. قابلیت‌های خریداری‌شده را خاموش و روشن کنید و مطمئن شوید اطلاعات قبلی حذف نمی‌شوند.
+
+### معیارهای موفقیت (Success Criteria)
+- پوسته مستقل بدون هیچ وابستگی به افزونه کار کند.
+- ماژول‌های خریداری‌نشده مسدود بمانند.
+- خاموش و روشن کردن قابلیت‌ها باعث حذف داده‌های سایت نشود.
