@@ -8,7 +8,7 @@ final class CB_Local_QA_OTP_Sink {
 
 	public static function boot(): void {
 		if ( ! self::is_local() || ! get_option( self::OPTION, false ) ) { return; }
-		add_filter( 'cb_send_otp_override', array( __CLASS__, 'capture' ), 10, 4 );
+		add_filter( 'carmilla_bridge_send_otp_override', array( __CLASS__, 'capture' ), 10, 4 );
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 30 );
 	}
 

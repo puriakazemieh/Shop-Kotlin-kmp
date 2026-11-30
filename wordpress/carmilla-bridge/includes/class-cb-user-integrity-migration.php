@@ -2,7 +2,7 @@
 /** Explicit migration core; no activation or request hook calls this class. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-final class CB_User_Integrity_Migration {
+final class Carmilla_Bridge_User_Integrity_Migration {
 	/** DDL is not transactional. A failed second ALTER leaves a partial state for operator recovery. */
 	public static function install( ?array $tables = null ): array {
 		global $wpdb;

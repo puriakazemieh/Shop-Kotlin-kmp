@@ -49,7 +49,7 @@ try {
 
 	remove_filter( 'rest_request_before_callbacks', [ \Carmilla\Core\Rest\RestInfrastructure::class, 'guard_rest_request' ], 10 );
 	remove_filter( 'rest_pre_dispatch', [ 'CB_Manifest_Controller', 'guard_rest_request' ], 10 );
-	add_filter( 'cb_enable_health_lms', '__return_true' );
+	add_filter( 'carmilla_bridge_enable_health_lms', '__return_true' );
 	( new CB_Admin_Content_Controller() )->register_routes();
 
 	// Seed 3,000 synthetic users with cb_returns

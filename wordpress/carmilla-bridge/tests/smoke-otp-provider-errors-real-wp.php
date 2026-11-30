@@ -33,15 +33,15 @@ $without_cooldown = static function ( string $mobile ) use ( $check ): void {
 $override_mobile = '09120000061';
 $clear( $override_mobile );
 $failure = static function () { return new WP_Error( 'synthetic_failure', 'secret-provider-marker https://private.example.test' ); };
-add_filter( 'cb_send_otp_override', $failure );
+add_filter( 'carmilla_bridge_send_otp_override', $failure );
 $assert_safe( $send( $override_mobile ), 'override failure' );
 $without_cooldown( $override_mobile );
-remove_filter( 'cb_send_otp_override', $failure );
+remove_filter( 'carmilla_bridge_send_otp_override', $failure );
 $success = static function () { return true; };
-add_filter( 'cb_send_otp_override', $success );
+add_filter( 'carmilla_bridge_send_otp_override', $success );
 $retry = $send( $override_mobile );
 $check( $retry->get_status() === 200, 'override failure can retry immediately' );
-remove_filter( 'cb_send_otp_override', $success );
+remove_filter( 'carmilla_bridge_send_otp_override', $success );
 $clear( $override_mobile );
 
 $adapter_mobile = '09120000062';

@@ -18,13 +18,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // 1. Load Shared Core if not already loaded by the Theme
 if ( ! class_exists( 'Carmilla_Kernel' ) ) {
-    $core_path = plugin_dir_path( __FILE__ ) . 'packages/carmilla-core/Carmilla_Kernel.php';
-    if ( ! file_exists( $core_path ) ) {
-        $core_path = dirname( plugin_dir_path( __FILE__ ) ) . '/packages/carmilla-core/Carmilla_Kernel.php';
-    }
-    if ( file_exists( $core_path ) ) {
-        require_once $core_path;
-    }
+	( static function () {
+		$core_path = plugin_dir_path( __FILE__ ) . 'packages/carmilla-core/Carmilla_Kernel.php';
+		if ( ! file_exists( $core_path ) ) {
+			$core_path = dirname( plugin_dir_path( __FILE__ ) ) . '/packages/carmilla-core/Carmilla_Kernel.php';
+		}
+		if ( file_exists( $core_path ) ) {
+			require_once $core_path;
+		}
+	} )();
 }
 
 // 2. Load standalone bootloader

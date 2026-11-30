@@ -1,6 +1,6 @@
 # P04-WP-PREFIX-CODE-058B — Migrate Bridge hooks, user-integrity class/CLI, and file-scope globals
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress / CODE
 - Priority/Risk/Size: P2 / MEDIUM / M
 - Owner: AI
@@ -19,4 +19,4 @@ Verify with `php -l`, user-integrity/OTP/CORS/LMS tests, and `verify-all-phase04
 
 ## Completion record
 
-- Final status: TODO (decomposed from `P04-WP-PREFIX-CODE-058`).
+- Final status: DONE on 2026-11-30; all 6 public hooks, `Carmilla_Bridge_User_Integrity_Migration`, `carmilla_bridge_user_integrity_command`, and file-scope globals migrated/isolated (`the_content` preserved). Verified via `php -l`, `smoke-security.php`, `test-admin-direct-resolve-053.php`, `test-admin-pagination-054.php`, runtime hook/class probe, and `verify-all-phase04-real-wp.php` (78/78). Evidence: `docs/evidence/P04-WP-PREFIX-CODE-058B/summary.md`.

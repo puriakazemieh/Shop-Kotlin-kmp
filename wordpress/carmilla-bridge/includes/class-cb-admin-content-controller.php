@@ -18,7 +18,7 @@ class CB_Admin_Content_Controller {
 		$ns    = CB_REST_NAMESPACE;
 		$admin = array( 'CB_Plugin', 'require_admin' );
 		// Phase 3 & 4: LMS, Clinic, Psych tests (Disabled by default until Phase 13/14).
-		if ( apply_filters( 'cb_enable_health_lms', false ) ) {
+		if ( apply_filters( 'carmilla_bridge_enable_health_lms', false ) ) {
 			// Courses.
 			register_rest_route( $ns, '/api/admin/courses', array(
 				array( 'methods' => 'GET', 'callback' => array( $this, 'list_courses' ), 'permission_callback' => $admin ),

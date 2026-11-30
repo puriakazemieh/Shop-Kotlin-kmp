@@ -112,7 +112,7 @@ https://<your-site>/wp-json/carmilla/v1/
 ### پرداخت — درگاه ZarinPal
 | POST `api/payment/request` (`{orderId}`) → `{paymentUrl}` | GET `api/payment/verify` → ۳۰۲ به دیپ‌لینکِ اپ |
 
-تنظیمات (option در wp-admin یا ثابت در wp-config): `cb_zarinpal_merchant`، `cb_zarinpal_sandbox="1"`، `cb_app_return_url` (پیش‌فرض `carmilla://payment/result`). مبلغ پیش‌فرض تومان×۱۰ (ریال)، با فیلترِ `cb_zarinpal_amount` قابل‌تغییر.
+تنظیمات (option در wp-admin یا ثابت در wp-config): `cb_zarinpal_merchant`، `cb_zarinpal_sandbox="1"`، `cb_app_return_url` (پیش‌فرض `carmilla://payment/result`). مبلغ پیش‌فرض تومان×۱۰ (ریال)، با فیلترِ `carmilla_bridge_zarinpal_amount` قابل‌تغییر.
 
 ### کیف‌پول (Bearer) — user-meta `cb_wallet_balance` + `cb_wallet_txns`
 `GET api/wallet/balance` · `GET api/wallet/transactions?page&size` · `POST api/wallet/top-up {amount}` (شارژ با ZarinPal) · `POST api/wallet/withdraw {amount,iban}`
@@ -272,7 +272,7 @@ php tests/smoke-phase6.php   # رفت‌وبرگشتِ سازنده‌ی کوی�
 
 بعد از یک بازبینیِ سرتاسری (تطبیقِ ۲۰۰ مسیرِ اپ با مسیرهای پلاگین)، شکاف‌های **کاربرـرو** رفع شد:
 
-- **احراز هویتِ کامل:** `api/auth/forgot-password`, `send-login-otp`, `login-with-otp`, `reset-password`, `reset-password-with-otp` — OTPِ ۶رقمی با ترنزینتِ ۵دقیقه‌ای؛ ارسالِ پیامک از طریقِ اکشنِ `cb_send_otp` (بدونِ گیت‌وی هم قابلِ تست با آپشنِ `cb_otp_debug`). ورودِ اولِ OTP، حسابِ موبایلی می‌سازد.
+- **احراز هویتِ کامل:** `api/auth/forgot-password`, `send-login-otp`, `login-with-otp`, `reset-password`, `reset-password-with-otp` — OTPِ ۶رقمی با ترنزینتِ ۵دقیقه‌ای؛ ارسالِ پیامک از طریقِ اکشنِ `carmilla_bridge_send_otp` (بدونِ گیت‌وی هم قابلِ تست با آپشنِ `cb_otp_debug`). ورودِ اولِ OTP، حسابِ موبایلی می‌سازد.
 - **درخواستِ دوره (کامل):** `GET api/course-requests` (+`liked`)، `GET api/course-requests/mine`، `POST api/course-requests`، `POST api/course-requests/{id}/like` (CPTِ `cb_course_request`، لایک در متایِ `cb_likers`).
 - **بازبینیِ ادمین:** `api/admin/reviews`, `api/admin/questions` (صفحه‌بندی + پرچمِ `isNew`)، `api/admin/therapists/{id}/slots`, `api/admin/therapists/match-questions`, `api/admin/courses/{id}/waitlist` + `notify-next`.
 

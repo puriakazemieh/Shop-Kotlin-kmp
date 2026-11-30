@@ -64,7 +64,7 @@ try {
 		$issued_codes[ $mobile ] = $code;
 		return true;
 	};
-	add_filter( 'cb_send_otp_override', $otp_override, 10, 3 );
+	add_filter( 'carmilla_bridge_send_otp_override', $otp_override, 10, 3 );
 	$otp_mobile = '09120000004';
 	$send_otp = new WP_REST_Request( 'POST' ); $send_otp->set_param( 'mobile', $otp_mobile );
 	$send_response = $controller->send_login_otp( $send_otp );
@@ -82,7 +82,7 @@ try {
 	$cache_request = new WP_REST_Request( 'POST' ); $cache_request->set_param( 'mobile', '09120000006' );
 	$cache_response = $controller->send_login_otp( $cache_request ); wp_using_ext_object_cache( false );
 	$check( $cache_response->get_status() === 503 && ! isset( $issued_codes['09120000006'] ), 'OTP issuance fails closed when a persistent object cache is active' );
-	remove_filter( 'cb_send_otp_override', $otp_override, 10 );
+	remove_filter( 'carmilla_bridge_send_otp_override', $otp_override, 10 );
 	global $wp_version; echo "Checks: {$checks}; failures: {$failures}.\n";
 	if ( ! $failures ) { echo 'PASS supported identity writer WP ' . $wp_version . ' PHP ' . PHP_VERSION . "\n"; }
 	exit( $failures ? 1 : 0 );

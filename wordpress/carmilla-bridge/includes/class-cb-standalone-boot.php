@@ -216,7 +216,7 @@ class CB_Standalone_Boot {
 
 		// Enable health & LMS features in standalone mode so courses, therapists,
 		// and psych tests are exposed via REST API without requiring Carmilla theme.
-		add_filter( 'cb_enable_health_lms', '__return_true', 1 );
+		add_filter( 'carmilla_bridge_enable_health_lms', '__return_true', 1 );
 
 		// Provide theme function stubs to prevent fatal errors if third-party plugins
 		// or integrations attempt to call Carmilla theme helper functions.

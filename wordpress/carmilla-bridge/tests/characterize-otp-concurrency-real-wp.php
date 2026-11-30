@@ -43,7 +43,7 @@ try {
 	$user = shared_user( 'otp_synthetic', 'otp_synthetic@example.test' );
 	shared_check( add_user_meta( $user, 'cb_mobile', $task_mobile ) !== false, 'create synthetic mobile identity' );
 	$code = null;
-	add_filter( 'cb_send_otp_override', static function ( $override, $number, $generated, $purpose ) use ( &$code, $task_mobile ) {
+	add_filter( 'carmilla_bridge_send_otp_override', static function ( $override, $number, $generated, $purpose ) use ( &$code, $task_mobile ) {
 		if ( $number === $task_mobile && $purpose === 'login' ) { $code = $generated; }
 		return true;
 	}, 10, 4 );

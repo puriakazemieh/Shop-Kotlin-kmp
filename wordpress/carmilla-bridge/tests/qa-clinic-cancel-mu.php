@@ -7,7 +7,7 @@ if ( ! file_exists( '/tmp/carmilla-qa-clinic-cancel-enabled' ) ) {
 	return;
 }
 
-add_filter( 'cb_enable_health_lms', '__return_true' );
+add_filter( 'carmilla_bridge_enable_health_lms', '__return_true' );
 add_filter( 'wp_is_application_passwords_available', '__return_true' );
 add_filter( 'pre_option_cb_manifest_features', static function () {
 	return array( 'clinic.booking' => true );

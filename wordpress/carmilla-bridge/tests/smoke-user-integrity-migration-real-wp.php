@@ -29,15 +29,15 @@ $fixture = static function ( string $kind ) use ( $wpdb, $check ): void {
 			$filter = static function ( string $sql ) use ( $needle ): string { return strpos( $sql, $needle ) === 0 ? 'ALTER TABLE cb_qa_missing_migration ADD COLUMN bad INT' : $sql; };
 			add_filter( 'query', $filter );
 		}
-		$result = CB_User_Integrity_Migration::install( $t );
+		$result = Carmilla_Bridge_User_Integrity_Migration::install( $t );
 		if ( $filter ) { remove_filter( 'query', $filter ); $filter = null; }
 		if ( $kind === 'orphan' ) {
 			$check( $result['status'] === 'refused' && CB_User_Integrity::inspect( $t )['state'] === 'unsupported', 'legacy orphan refuses without DDL' );
 		} elseif ( $kind === 'interrupted' ) {
-			$check( $result['status'] === 'failed' && $result['state'] === 'partial' && CB_User_Integrity_Migration::install( $t )['status'] === 'refused', 'interrupted DDL remains partial and fails closed' );
+			$check( $result['status'] === 'failed' && $result['state'] === 'partial' && Carmilla_Bridge_User_Integrity_Migration::install( $t )['status'] === 'refused', 'interrupted DDL remains partial and fails closed' );
 		} else {
 			$check( $result === array( 'status' => 'installed', 'changed' => true ) && CB_User_Integrity::inspect( $t )['state'] === 'installed', $kind . ' installs both constraints' );
-			$check( CB_User_Integrity_Migration::install( $t ) === array( 'status' => 'installed', 'changed' => false ), $kind . ' rerun is idempotent' );
+			$check( Carmilla_Bridge_User_Integrity_Migration::install( $t ) === array( 'status' => 'installed', 'changed' => false ), $kind . ' rerun is idempotent' );
 			if ( $kind === 'legacy' ) {
 				$wpdb->last_error = '';
 				$bad = $wpdb->query( "INSERT INTO `{$t['comments']}` (ID,user_id) VALUES (2,99)" );

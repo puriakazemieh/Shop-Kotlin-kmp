@@ -464,7 +464,7 @@ function carmilla_bridge_zp_startpay( string $authority ): string {
 
 /** Toman total -> Rial amount for the gateway (filterable for Rial stores). */
 function carmilla_bridge_zp_amount( float $total ): int {
-	return (int) apply_filters( 'cb_zarinpal_amount', (int) round( $total * 10 ), $total );
+	return (int) apply_filters( 'carmilla_bridge_zarinpal_amount', (int) round( $total * 10 ), $total );
 }
 
 /** Create a payment request; returns the authority string or null on failure. */

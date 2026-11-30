@@ -22,7 +22,7 @@ class CB_CPT {
 		register_post_type( 'cb_story', self::args( 'Story', 'Stories', 'dashicons-format-image', array( 'title', 'thumbnail' ) ) );
 		register_post_type( 'cb_banner', self::args( 'Banner', 'Banners', 'dashicons-images-alt2', array( 'title', 'thumbnail' ) ) );
 		register_post_type( 'cb_campaign', self::args( 'Campaign', 'Campaigns', 'dashicons-megaphone', array( 'title', 'thumbnail' ) ) );
-		if ( apply_filters( 'cb_enable_health_lms', false ) ) {
+		if ( apply_filters( 'carmilla_bridge_enable_health_lms', false ) ) {
 			// Academy course. Guarded so it coexists with the Carmilla theme's own
 			// cb_course registration (whichever loads first wins; meta keys match).
 			if ( ! post_type_exists( 'cb_course' ) ) {

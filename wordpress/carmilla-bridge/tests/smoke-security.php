@@ -26,7 +26,7 @@ ob_start();
 CB_CPT::register();
 $output = ob_get_clean();
 
-// By default cb_enable_health_lms is false (test task 018)
+// By default carmilla_bridge_enable_health_lms is false (test task 018)
 global $mock_registered_cpts;
 $mock_registered_cpts = [];
 function register_post_type( $type, $args ) {

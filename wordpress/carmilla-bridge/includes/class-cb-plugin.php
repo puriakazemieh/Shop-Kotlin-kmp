@@ -48,7 +48,7 @@ class CB_Plugin {
 		// routes so the app needs no client-side change.
 		add_action( 'parse_request', array( $this, 'maybe_root_alias' ) );
 		// Allow the app (web/desktop build served from another origin) to call the
-		// REST API cross-origin. Filterable via `cb_enable_cors` (default: on).
+		// REST API cross-origin. Filterable via `carmilla_bridge_enable_cors` (default: on).
 		add_action( 'rest_api_init', array( $this, 'enable_cors' ), 15 );
 	}
 
@@ -57,10 +57,10 @@ class CB_Plugin {
 	 * build hosted on a different origin can read and manage the site. Echoes the
 	 * request Origin (with credentials) so JWT Authorization headers pass. This is
 	 * expected for a headless "bridge" plugin; disable with:
-	 *   add_filter( 'cb_enable_cors', '__return_false' );
+	 *   add_filter( 'carmilla_bridge_enable_cors', '__return_false' );
 	 */
 	public function enable_cors(): void {
-		if ( ! apply_filters( 'cb_enable_cors', true ) ) {
+		if ( ! apply_filters( 'carmilla_bridge_enable_cors', true ) ) {
 			return;
 		}
 		remove_filter( 'rest_pre_serve_request', 'rest_send_cors_headers' );
@@ -69,7 +69,7 @@ class CB_Plugin {
 			$allowed = false;
 			if ( $origin ) {
 				$origin_clean = untrailingslashit( $origin );
-				$allowed_origins = apply_filters( 'cb_allowed_origins', array(
+				$allowed_origins = apply_filters( 'carmilla_bridge_allowed_origins', array(
 					untrailingslashit( get_site_url() ),
 					// Local PWA deployments served by XAMPP normally use port 80.
 					'http://localhost',
@@ -157,7 +157,7 @@ class CB_Plugin {
 		( new CB_Account_Controller() )->register_routes();
 		( new CB_Interaction_Controller() )->register_routes();
 		// Phase 3 & 4: LMS, Clinic, Psych tests (Disabled by default until Phase 13/14).
-		if ( apply_filters( 'cb_enable_health_lms', false ) ) {
+		if ( apply_filters( 'carmilla_bridge_enable_health_lms', false ) ) {
 			( new CB_Academy_Controller() )->register_routes();
 			( new CB_Clinic_Controller() )->register_routes();
 			( new CB_Psychtest_Controller() )->register_routes();

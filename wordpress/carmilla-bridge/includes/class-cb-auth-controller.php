@@ -92,7 +92,7 @@ class CB_Auth_Controller {
 		delete_transient( 'cb_otp_attempts_' . $hash_key );
 
 		// Allow override via filter
-		$override = apply_filters( 'cb_send_otp_override', null, $mobile, $code, $purpose );
+		$override = apply_filters( 'carmilla_bridge_send_otp_override', null, $mobile, $code, $purpose );
 		if ( $override !== null ) {
 			if ( is_wp_error( $override ) ) {
 				delete_transient( 'cb_otp_cooldown_' . $hash_key );
@@ -115,7 +115,7 @@ class CB_Auth_Controller {
 			}
 		}
 
-		do_action( 'cb_send_otp', $mobile, $code, $purpose ); // legacy hook
+		do_action( 'carmilla_bridge_send_otp', $mobile, $code, $purpose ); // legacy hook
 		return $code;
 	}
 
