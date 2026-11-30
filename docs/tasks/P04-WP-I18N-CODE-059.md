@@ -2,9 +2,9 @@
 
 - Status: TODO
 - Phase/Area/Type: P04 / WordPress / CODE
-- Priority/Risk/Size: P2 / MEDIUM / L (decompose before coding)
+- Priority/Risk/Size: P2 / MEDIUM / L (decomposed into 059A, 059B, 059C)
 - Owner: AI
-- Depends on: P04-WP-ADMIN-CODE-054
+- Depends on: P04-WP-I18N-CODE-059C
 - Blocks: P04-CI-CODE-019
 
 ## Scope and acceptance
@@ -13,4 +13,4 @@ Resolve P02 C3B3B i18n findings for the independently installable Theme and Brid
 
 ## Completion record
 
-- Final status: TODO; ownership transferred from P02 i18n triage.
+- Final status: TODO; decomposed into ordered subtasks `P04-WP-I18N-CODE-059A` (S), `P04-WP-I18N-CODE-059B` (M), `P04-WP-I18N-CODE-059C` (M) per `docs/evidence/P04-WP-I18N-CODE-059/plan.md`.
