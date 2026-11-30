@@ -1,4 +1,10 @@
-# Carmilla Bridge (WordPress plugin)
+# Carmilla Bridge
+
+**Tested up to:** 6.4 | **Requires at least:** 6.3 | **Requires PHP:** 7.4 | **Stable tag:** 1.0.0 | **License:** GPLv2 or later
+
+*REST API bridge connecting WordPress and WooCommerce content to Carmilla native apps and headless clients.*
+
+---
 
 پلی که محتوای **WordPress + WooCommerce** را با همان قرارداد API که اپ Carmilla (KMP) از قبل می‌شناسد در اختیار اپ می‌گذارد. اپ می‌تواند محصول و مقاله را **بخواند و مستقیم روی وردپرس مدیریت کند** (افزودن/ویرایش/حذف)، و احراز هویت با JWT انجام می‌شود.
 

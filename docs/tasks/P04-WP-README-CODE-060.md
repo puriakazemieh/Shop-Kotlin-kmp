@@ -1,6 +1,6 @@
 # P04-WP-README-CODE-060 — Prepare channel-specific plugin readme
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress / PACKAGE+DOC
 - Priority/Risk/Size: P2 / MEDIUM / M
 - Owner: AI
@@ -13,4 +13,5 @@ Resolve the eight shipped Plugin Check README.md metadata/language findings unde
 
 ## Completion record
 
-- Final status: TODO; owner from P02 C3B3D triage.
+- Final status: DONE
+- Created `wordpress/carmilla-bridge/readme.txt` with standard WordPress headers and English description, updated `wordpress/carmilla-bridge/README.md` title and metadata. Verified ZIP packaging. Evidence in `docs/evidence/P04-WP-README-CODE-060/summary.md`.
