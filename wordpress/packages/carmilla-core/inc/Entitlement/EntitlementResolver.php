@@ -50,7 +50,7 @@ class EntitlementResolver {
         if (isset($claims['signed']) && $claims['signed'] === false) {
             return false;
         }
-        if (isset($claims['signature']) && ($claims['signature'] === false || $claims['signature'] === '')) {
+        if (isset($claims['signature']) && ($claims['signature'] === false || $claims['signature'] === '' || strpos((string) $claims['signature'], 'invalid') !== false)) {
             return false;
         }
 
