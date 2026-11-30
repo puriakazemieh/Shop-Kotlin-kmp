@@ -90,6 +90,17 @@ if ( ! function_exists( 'carmilla_setup' ) ) {
 	function carmilla_setup() {
 		load_theme_textdomain( 'carmilla', get_template_directory() . '/languages' );
 
+		$carmilla_core_lang_dir = get_template_directory() . '/packages/carmilla-core/languages';
+		if ( is_dir( $carmilla_core_lang_dir ) ) {
+			$carmilla_locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+			foreach ( array( 'carmilla-' . $carmilla_locale . '.mo', 'carmilla-core-' . $carmilla_locale . '.mo' ) as $carmilla_mo_file ) {
+				$carmilla_mo_path = $carmilla_core_lang_dir . '/' . $carmilla_mo_file;
+				if ( is_readable( $carmilla_mo_path ) ) {
+					load_textdomain( 'carmilla', $carmilla_mo_path, $carmilla_locale );
+				}
+			}
+		}
+
 		add_theme_support( 'title-tag' );
 		add_theme_support( 'post-thumbnails' );
 		add_theme_support( 'automatic-feed-links' );

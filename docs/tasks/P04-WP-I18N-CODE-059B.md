@@ -1,6 +1,6 @@
 # P04-WP-I18N-CODE-059B — Implement dual-host text-domain loading and Bridge ZIP alignment
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress / CODE
 - Priority/Risk/Size: P2 / MEDIUM / M
 - Owner: AI
@@ -18,4 +18,4 @@ Verify with `php -l`, `test-sku-packager.cjs`, `test-kernel-bootstrap-004.php`, 
 
 ## Completion record
 
-- Final status: TODO (decomposed from `P04-WP-I18N-CODE-059`).
+- Final status: DONE on 2026-11-30; implemented dual-host text-domain loading in `carmilla-theme/functions.php` and `carmilla-bridge/carmilla-bridge.php` plus packaging-time text-domain alignment in `wordpress/build-bridge-zip.sh`. Verified via `php -l`, `test-sku-packager.cjs` (12/12), ZIP inspection (`old_carmilla_count=0`, `new_bridge_count=41`), `test-i18n-escaping-018.php` (15/15), and `verify-all-phase04-real-wp.php` (78/78). Evidence: `docs/evidence/P04-WP-I18N-CODE-059B/summary.md`.

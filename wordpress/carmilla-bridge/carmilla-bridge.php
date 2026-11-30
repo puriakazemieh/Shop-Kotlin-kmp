@@ -59,4 +59,14 @@ function carmilla_bridge_load_textdomains() {
     if ( ! is_textdomain_loaded('carmilla') ) {
         load_plugin_textdomain('carmilla', false, dirname(plugin_basename(__FILE__)) . '/packages/carmilla-core/languages');
     }
+    $core_lang_dir = plugin_dir_path(__FILE__) . 'packages/carmilla-core/languages';
+    if ( is_dir($core_lang_dir) ) {
+        $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+        foreach ( array( 'carmilla-bridge-' . $locale . '.mo', 'carmilla-core-' . $locale . '.mo' ) as $mo_file ) {
+            $mo_path = $core_lang_dir . '/' . $mo_file;
+            if ( is_readable($mo_path) ) {
+                load_textdomain('carmilla-bridge', $mo_path, $locale);
+            }
+        }
+    }
 }

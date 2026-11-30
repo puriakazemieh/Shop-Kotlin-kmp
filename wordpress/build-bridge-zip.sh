@@ -13,6 +13,21 @@ mkdir -p "$stage/carmilla-bridge/packages"
 rm -rf "$stage/carmilla-bridge/packages/carmilla-core"
 cp -R packages/carmilla-core "$stage/carmilla-bridge/packages/carmilla-core"
 
+# Align bundled shared-core text domain to 'carmilla-bridge' in the standalone plugin package.
+find "$stage/carmilla-bridge/packages/carmilla-core" -maxdepth 4 -type f -name '*.php' ! -path '*/tests/*' -print0 \
+  | xargs -0 perl -0777 -i -pe "s/,\s*'carmilla'\s*\)/, 'carmilla-bridge' )/g"
+if [ -d "$stage/carmilla-bridge/packages/carmilla-core/languages" ]; then
+  for _lang_f in "$stage/carmilla-bridge/packages/carmilla-core/languages"/carmilla-core-* "$stage/carmilla-bridge/packages/carmilla-core/languages"/carmilla-*; do
+    [ -e "$_lang_f" ] || continue
+    _base="$(basename "$_lang_f")"
+    case "$_base" in
+      carmilla-bridge-*) ;;
+      carmilla-core-*) cp "$_lang_f" "$stage/carmilla-bridge/packages/carmilla-core/languages/carmilla-bridge-${_base#carmilla-core-}" ;;
+      carmilla-*) cp "$_lang_f" "$stage/carmilla-bridge/packages/carmilla-core/languages/carmilla-bridge-${_base#carmilla-}" ;;
+    esac
+  done
+fi
+
 if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
   IFS=',' read -ra _FEATS <<< "$CARMILLA_PACKAGED_FEATURES"
   _JSON_LIST=""
