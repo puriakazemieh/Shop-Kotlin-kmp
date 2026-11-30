@@ -1,6 +1,6 @@
 # P04-WP-PREFIX-CODE-058 — Migrate short Bridge global prefix
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress / CODE
 - Priority/Risk/Size: P2 / MEDIUM / L (decomposed into 058A, 058B, 058C)
 - Owner: AI
@@ -13,4 +13,4 @@ Resolve the short `cb_` public function/hook and other Bridge global naming find
 
 ## Completion record
 
-- Final status: TODO; decomposed into ordered subtasks `P04-WP-PREFIX-CODE-058A` (M), `P04-WP-PREFIX-CODE-058B` (M), `P04-WP-PREFIX-CODE-058C` (S) per `docs/evidence/P04-WP-PREFIX-CODE-058/plan.md`.
+- Final status: DONE on 2026-11-30; completed via `P04-WP-PREFIX-CODE-058A`, `P04-WP-PREFIX-CODE-058B`, and `P04-WP-PREFIX-CODE-058C`. Evidence: `docs/evidence/P04-WP-PREFIX-CODE-058/summary.md`.

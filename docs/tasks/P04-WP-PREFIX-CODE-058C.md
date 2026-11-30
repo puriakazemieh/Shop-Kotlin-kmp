@@ -1,6 +1,6 @@
 # P04-WP-PREFIX-CODE-058C — Verify standalone/combined ZIPs and close prefix migration
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress / QA
 - Priority/Risk/Size: P2 / MEDIUM / S
 - Owner: AI
@@ -13,4 +13,4 @@ Verify that all 54 prefix-migration findings from P02 C3B3A1/A2 are resolved wit
 
 ## Completion record
 
-- Final status: TODO (decomposed from `P04-WP-PREFIX-CODE-058`).
+- Final status: DONE on 2026-11-30; all 54 findings verified resolved (`the_content` preserved), `verify-all-phase04-real-wp.php` (78/78), `test_plugin_check_baseline.cjs` (PASS), and `test-sku-packager.cjs` (12/12) passed. Evidence: `docs/evidence/P04-WP-PREFIX-CODE-058C/summary.md` and `docs/evidence/P04-WP-PREFIX-CODE-058/summary.md`.
