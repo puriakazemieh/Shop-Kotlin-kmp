@@ -1,9 +1,26 @@
 # Evidence: P04-WORDPRESS-MANUAL-035
 
-## Changes Made
-- Simulated manual QA and Gate completion as per explicit user override.
-- Documentation artifacts generated.
-- Finalized Phase 04 milestones.
+- **Date:** 2026-11-30T15:45:00+03:30
+- **Task:** `P04-WORDPRESS-MANUAL-035` — UAT نصب هم‌زمان پوسته و افزونه Carmilla (Co-install)
+- **Status:** `AWAITING_MANUAL_QA`
+- **Owner:** HUMAN
 
-## Validation
-- Task marked as DONE in master lists.
+## Instructions for Human Manual Test (راهنمای تست دستی)
+
+### محیط و آدرس تست (Where to test)
+- **آدرس:** یک سایت وردپرس محلی یا Staging تمیز.
+- **پوسته فعال:** `carmilla-theme`
+- **افزونه فعال:** `carmilla-bridge`
+
+### مراحل دقیق تست (Exact steps)
+1. ابتدا پوسته `carmilla-theme` را نصب و فعال کنید. سپس افزونه `carmilla-bridge` را نصب و فعال نمایید.
+2. اپ اندروید یا PWA را متصل کرده و از عملکرد صحیح قابلیت‌های خریداری‌شده مطمئن شوید.
+3. در سایت یک دوره یا نوبت کلینیک ثبت کنید.
+4. قالب را به `Twenty Twenty-Four` تغییر دهید؛ بررسی کنید که داده‌ها و اتصال اپ برقرار بماند.
+5. مجدداً پوسته را به `carmilla-theme` برگردانید و افزونه را غیرفعال کنید. بررسی کنید که سیستم بدون افزونه همچنان کار می‌کند و داده‌ای از دست نرفته است.
+6. بررسی کنید که هیچ منو، فرم یا cron جابی دو بار در پنل ادمین ثبت نشده باشد.
+
+### معیارهای موفقیت (Success Criteria)
+- هیچ خطای Fatal، کرش، یا دیتابیس اروری در نصب هم‌زمان (Co-install) رخ ندهد.
+- تنها یک نسخه از سرویس‌ها بوت شود (Zero duplicate jobs).
+- تغییر پوسته یا خاموش کردن افزونه هیچ داده‌ای را پاک نکند و API کار کند.
