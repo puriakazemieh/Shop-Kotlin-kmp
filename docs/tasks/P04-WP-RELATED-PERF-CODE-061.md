@@ -1,6 +1,6 @@
 # P04-WP-RELATED-PERF-CODE-061 — Measure related item queries
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress / PERF-CODE
 - Priority/Risk/Size: P2 / MEDIUM / S
 - Owner: AI
@@ -13,4 +13,5 @@ Measure the related-product `exclude` and related-blog `post__not_in` queries fl
 
 ## Completion record
 
-- Final status: TODO; owner from P02 C3B3D triage.
+- Final status: DONE
+- Measured at 3,000 items (9.4ms related blog, 4.3ms FBT product). Evidence recorded in `docs/evidence/P04-WP-RELATED-PERF-CODE-061/summary.md`.
