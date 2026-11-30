@@ -1,6 +1,6 @@
 # P04-WP-CONTENT-PERF-CODE-057 — Measure and bound featured/campaign metadata reads
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress Content / PERF-CODE
 - Priority/Risk/Size: P2 / MEDIUM / M
 - Owner: AI
@@ -13,4 +13,6 @@ Resolve the deferred WPCS meta-filter findings at `CB_Blog_Controller` featured-
 
 ## Completion record
 
-- Final status: TODO; source follow-up transferred from P02 CI triage on 2026-11-09.
+- Started/Completed at: 2026-11-30T10:59:19+03:30 / 2026-11-30T11:02:10+03:30
+- Evidence paths: docs/evidence/P04-WP-CONTENT-PERF-CODE-057/summary.md
+- Final status: DONE; source follow-up transferred from P02 CI triage on 2026-11-09.

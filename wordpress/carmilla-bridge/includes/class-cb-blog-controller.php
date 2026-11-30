@@ -142,19 +142,28 @@ class CB_Blog_Controller {
 	}
 
 	public function featured( WP_REST_Request $request ) {
+		$page  = max( 0, (int) $request->get_param( 'page' ) );
 		$size  = min( 100, max( 1, (int) ( $request->get_param( 'size' ) ?: 10 ) ) );
 		$query = new WP_Query( array(
-			'post_type'      => 'post',
-			'post_status'    => 'publish',
-			'posts_per_page' => $size,
-			'meta_key'       => 'cb_is_featured',
-			'meta_value'     => '1',
+			'post_type'              => 'post',
+			'post_status'            => 'publish',
+			'posts_per_page'         => $size,
+			'paged'                  => $page + 1,
+			'update_post_term_cache' => false,
+			'orderby'                => array(
+				'date' => 'DESC',
+				'ID'   => 'DESC',
+			),
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded (1..100) paginated featured-post query measured at 3,000 posts; see P04-WP-CONTENT-PERF-CODE-057.
+			'meta_key'               => 'cb_is_featured',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			'meta_value'             => '1',
 		) );
 		$items = array();
 		foreach ( $query->posts as $post ) {
 			$items[] = $this->blog_response( $post, false );
 		}
-		return cb_response( cb_page( $items, 0, $size, (int) $query->found_posts, (int) $query->max_num_pages ), 200 );
+		return cb_response( cb_page( $items, $page, $size, (int) $query->found_posts, (int) $query->max_num_pages ), 200 );
 	}
 
 	public function get_blog( WP_REST_Request $request ) {

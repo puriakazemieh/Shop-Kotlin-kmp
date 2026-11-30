@@ -489,13 +489,22 @@ class CB_Catalog_Controller {
 	// ---- campaigns & banners (custom post types) ----------------------------
 
 	public function active_campaign( WP_REST_Request $request ) {
-		$posts = get_posts( array(
-			'post_type'   => 'cb_campaign',
-			'post_status' => 'publish',
-			'numberposts' => 1,
-			'meta_key'    => 'is_active',
-			'meta_value'  => '1',
+		$query = new WP_Query( array(
+			'post_type'              => 'cb_campaign',
+			'post_status'            => 'publish',
+			'posts_per_page'         => 1,
+			'no_found_rows'          => true,
+			'update_post_term_cache' => false,
+			'orderby'                => array(
+				'date' => 'DESC',
+				'ID'   => 'DESC',
+			),
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Bounded LIMIT 1 active-campaign lookup with no_found_rows=true measured at 3,000 campaigns; see P04-WP-CONTENT-PERF-CODE-057.
+			'meta_key'               => 'is_active',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded LIMIT 1 active-campaign lookup; see P04-WP-CONTENT-PERF-CODE-057.
+			'meta_value'             => '1',
 		) );
+		$posts = $query->posts;
 		if ( empty( $posts ) ) {
 			return cb_response( null, 200 );
 		}
@@ -505,7 +514,7 @@ class CB_Catalog_Controller {
 
 		$products = array();
 		if ( cb_woo_active() ) {
-			$ids = array_filter( array_map( 'intval', explode( ',', (string) get_post_meta( $c->ID, 'product_ids', true ) ) ) );
+			$ids = array_slice( array_filter( array_map( 'intval', explode( ',', (string) get_post_meta( $c->ID, 'product_ids', true ) ) ) ), 0, 50 );
 			foreach ( $ids as $pid ) {
 				$p = wc_get_product( $pid );
 				if ( $p ) {
