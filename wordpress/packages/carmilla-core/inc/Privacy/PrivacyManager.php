@@ -240,19 +240,19 @@ class PrivacyManager {
 	 * @return string
 	 */
 	public static function get_privacy_policy_content(): string {
-		return '<h2>Carmilla Platform Privacy Policy Guide</h2>' .
-			'<p>Carmilla processes user personal data to deliver integrated commerce, academic learning (LMS), psychological testing, and clinic appointment booking services.</p>' .
-			'<h3>What Personal Data We Collect and Why</h3>' .
+		return '<h2>' . __( 'Carmilla Platform Privacy Policy Guide', 'carmilla' ) . '</h2>' .
+			'<p>' . __( 'Carmilla processes user personal data to deliver integrated commerce, academic learning (LMS), psychological testing, and clinic appointment booking services.', 'carmilla' ) . '</p>' .
+			'<h3>' . __( 'What Personal Data We Collect and Why', 'carmilla' ) . '</h3>' .
 			'<ul>' .
-			'<li><strong>Commerce & Orders:</strong> Billing details, shipping addresses, phone numbers, and payment transaction metadata are collected to fulfill purchases and prevent fraud.</li>' .
-			'<li><strong>Clinic & Appointments:</strong> Consultation requests, booked therapist slots, and optional medical intake notes are processed to provide specialized clinical services.</li>' .
-			'<li><strong>Psychological Testing:</strong> Test answers, computed scores, and interpretive assessments are stored securely for diagnostic evaluation and user review.</li>' .
-			'<li><strong>Academy & Courses:</strong> Course enrollments, lesson completion status, quiz scores, and issued certificates are tracked to manage educational progress.</li>' .
+			'<li><strong>' . __( 'Commerce & Orders:', 'carmilla' ) . '</strong> ' . __( 'Billing details, shipping addresses, phone numbers, and payment transaction metadata are collected to fulfill purchases and prevent fraud.', 'carmilla' ) . '</li>' .
+			'<li><strong>' . __( 'Clinic & Appointments:', 'carmilla' ) . '</strong> ' . __( 'Consultation requests, booked therapist slots, and optional medical intake notes are processed to provide specialized clinical services.', 'carmilla' ) . '</li>' .
+			'<li><strong>' . __( 'Psychological Testing:', 'carmilla' ) . '</strong> ' . __( 'Test answers, computed scores, and interpretive assessments are stored securely for diagnostic evaluation and user review.', 'carmilla' ) . '</li>' .
+			'<li><strong>' . __( 'Academy & Courses:', 'carmilla' ) . '</strong> ' . __( 'Course enrollments, lesson completion status, quiz scores, and issued certificates are tracked to manage educational progress.', 'carmilla' ) . '</li>' .
 			'</ul>' .
-			'<h3>Data Retention and Financial Compliance</h3>' .
-			'<p>Financial transaction records, invoices, and purchase histories are retained in accordance with statutory accounting and tax regulations (typically between 5 and 10 years depending on local law). When a user requests data erasure, financial ledger records are strictly anonymized rather than deleted, ensuring personal identifying details are removed while accounting integrity is maintained.</p>' .
-			'<h3>User Rights</h3>' .
-			'<p>Under GDPR and applicable privacy legislation, registered users have the right to request a complete export of their personal data or request anonymization and erasure of their profile records.</p>';
+			'<h3>' . __( 'Data Retention and Financial Compliance', 'carmilla' ) . '</h3>' .
+			'<p>' . __( 'Financial transaction records, invoices, and purchase histories are retained in accordance with statutory accounting and tax regulations (typically between 5 and 10 years depending on local law). When a user requests data erasure, financial ledger records are strictly anonymized rather than deleted, ensuring personal identifying details are removed while accounting integrity is maintained.', 'carmilla' ) . '</p>' .
+			'<h3>' . __( 'User Rights', 'carmilla' ) . '</h3>' .
+			'<p>' . __( 'Under GDPR and applicable privacy legislation, registered users have the right to request a complete export of their personal data or request anonymization and erasure of their profile records.', 'carmilla' ) . '</p>';
 	}
 
 	/**
@@ -475,6 +475,7 @@ class PrivacyManager {
 			wp_update_post( array(
 				'ID'          => $post->ID,
 				'post_author' => 0,
+				/* translators: %d: appointment post ID */
 				'post_title'  => sprintf( __( 'Anonymized Appointment #%d', 'carmilla' ), $post->ID ),
 			) );
 

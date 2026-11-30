@@ -78,7 +78,11 @@ class CB_Manifest_Controller {
 		<div class="wrap">
 			<h1><?php echo esc_html__( 'Carmilla Feature Manifest', 'carmilla-bridge' ); ?></h1>
 			<?php if ( null !== $manifest_error ) : ?>
-				<div class="notice notice-error"><p><?php echo esc_html( sprintf( __( 'Saved nothing. These features need an enabled parent: %s', 'carmilla-bridge' ), $manifest_error ) ); ?></p></div>
+				<?php
+				/* translators: %s: comma-separated list of missing parent feature keys */
+				$manifest_error_msg = sprintf( __( 'Saved nothing. These features need an enabled parent: %s', 'carmilla-bridge' ), $manifest_error );
+				?>
+				<div class="notice notice-error"><p><?php echo esc_html( $manifest_error_msg ); ?></p></div>
 			<?php elseif ( isset( $_GET['cb_manifest_updated'] ) ) : ?>
 				<div class="notice notice-success"><p><?php echo esc_html__( 'Manifest updated.', 'carmilla-bridge' ); ?></p></div>
 			<?php endif; ?>

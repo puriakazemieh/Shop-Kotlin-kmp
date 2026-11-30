@@ -15,7 +15,7 @@ class CB_Integrations_Controller {
 
     public function handle_test_message() {
         if (!$this->can_manage_integrations()) {
-            wp_die(__('You do not have sufficient permissions to access this page.'));
+            wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'carmilla-bridge' ) );
         }
 
         check_admin_referer('carmilla_test_message', 'carmilla_test_message_nonce');

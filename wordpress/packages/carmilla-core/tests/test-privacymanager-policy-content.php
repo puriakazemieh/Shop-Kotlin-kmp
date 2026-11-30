@@ -65,13 +65,13 @@ $sourceFile = $coreDir . '/inc/Privacy/PrivacyManager.php';
 assert_true(file_exists($sourceFile), 'PrivacyManager.php exists');
 $source = file_get_contents($sourceFile);
 
-// Check that get_privacy_policy_content does not invoke __() on concatenated HTML string
+// Check that get_privacy_policy_content does not invoke __() on a concatenated string.
 $methodBody = '';
 if (preg_match('/function get_privacy_policy_content\(\)[^{]*\{(.*?)\n\t\}/s', $source, $m)) {
     $methodBody = $m[1];
 }
 assert_true(!empty($methodBody), 'Extracted get_privacy_policy_content() method body');
-assert_true(strpos($methodBody, '__(') === false, 'get_privacy_policy_content() does not wrap concatenated HTML in __()');
+assert_true(!preg_match('/__\(\s*[\'"][^\'"]*[\'"]\s*\./', $methodBody), 'get_privacy_policy_content() does not pass concatenated strings to __()');
 
 // 3. Theme Check TextDomain_Check token simulation
 echo "\n3. Theme Check TextDomain_Check token simulation:\n";

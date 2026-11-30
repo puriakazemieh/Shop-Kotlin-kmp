@@ -1,6 +1,6 @@
 # P04-WP-I18N-CODE-059A — Fix Bridge-local i18n findings and PrivacyManager string literals
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress / CODE
 - Priority/Risk/Size: P2 / MEDIUM / S
 - Owner: AI
@@ -19,4 +19,4 @@ Verify with `php -l`, `test-i18n-escaping-018.php`, and `test-privacymanager-pol
 
 ## Completion record
 
-- Final status: READY (decomposed from `P04-WP-I18N-CODE-059`).
+- Final status: DONE on 2026-11-30; fixed Bridge-local `MissingArgDomain` and `MissingTranslatorsComment` plus `PrivacyManager` singular translatable strings and `translators:` comment. Verified via `php -l`, `test-i18n-escaping-018.php` (15/15), `test-privacymanager-policy-content.php` (14/14), and `test-privacy-retention-013.php` (21/21). Evidence: `docs/evidence/P04-WP-I18N-CODE-059A/summary.md`.
