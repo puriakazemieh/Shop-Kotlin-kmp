@@ -30,7 +30,7 @@ $questions = array(
 		array( 'text' => '۴', 'correct' => true ),
 	) ),
 );
-$lines  = cb_build_quiz_lines( $questions );
+$lines  = carmilla_bridge_build_quiz_lines( $questions );
 $parsed = CB_Academy_Controller::parse_quiz_lines( $lines, true );
 check( count( $parsed ) === 2, 'quiz round-trip: two questions' );
 check( $parsed[0]['text'] === 'پایتخت؟', 'quiz round-trip: text preserved' );
@@ -45,12 +45,12 @@ $tq = array(
 		array( 'text' => 'زیاد', 'score' => 2 ),
 	) ),
 );
-$tlines  = cb_build_test_question_lines( $tq );
+$tlines  = carmilla_bridge_build_test_question_lines( $tq );
 $tparsed = CB_Psychtest_Controller::parse_questions( $tlines );
 check( $tparsed[0]['options'][1]['text'] === 'زیاد' && $tparsed[0]['options'][1]['score'] === 2, 'test round-trip: label + score' );
 check( $tparsed[0]['options'][0]['score'] === 0, 'test round-trip: zero score' );
 
-$rlines  = cb_build_range_lines( array(
+$rlines  = carmilla_bridge_build_range_lines( array(
 	array( 'minScore' => 0, 'maxScore' => 3, 'interpretation' => 'کم' ),
 	array( 'minScore' => 4, 'maxScore' => 10, 'interpretation' => 'زیاد' ),
 ) );
@@ -59,12 +59,12 @@ check( count( $rparsed ) === 2, 'range round-trip: two ranges' );
 check( CB_Psychtest_Controller::interpret( $rparsed, 5 ) === 'زیاد', 'range round-trip: score 5 -> زیاد' );
 
 // ---- order status mapping (app -> WooCommerce) ----
-check( cb_app_status_to_wc( 'COMPLETED' ) === 'completed', 'COMPLETED -> completed' );
-check( cb_app_status_to_wc( 'CANCELLED' ) === 'cancelled', 'CANCELLED -> cancelled' );
-check( cb_app_status_to_wc( 'SHIPPED' ) === 'processing', 'SHIPPED -> processing' );
-check( cb_app_status_to_wc( 'PROCESSING' ) === 'processing', 'PROCESSING -> processing' );
-check( cb_app_status_to_wc( 'PLACED' ) === 'on-hold', 'PLACED -> on-hold' );
-check( cb_app_status_to_wc( 'AWAITING_PAYMENT' ) === 'pending', 'AWAITING_PAYMENT -> pending' );
+check( carmilla_bridge_app_status_to_wc( 'COMPLETED' ) === 'completed', 'COMPLETED -> completed' );
+check( carmilla_bridge_app_status_to_wc( 'CANCELLED' ) === 'cancelled', 'CANCELLED -> cancelled' );
+check( carmilla_bridge_app_status_to_wc( 'SHIPPED' ) === 'processing', 'SHIPPED -> processing' );
+check( carmilla_bridge_app_status_to_wc( 'PROCESSING' ) === 'processing', 'PROCESSING -> processing' );
+check( carmilla_bridge_app_status_to_wc( 'PLACED' ) === 'on-hold', 'PLACED -> on-hold' );
+check( carmilla_bridge_app_status_to_wc( 'AWAITING_PAYMENT' ) === 'pending', 'AWAITING_PAYMENT -> pending' );
 
 echo "\n" . ( $fail === 0 ? 'ALL PASSED' : "$fail FAILED" ) . "\n";
 exit( $fail === 0 ? 0 : 1 );

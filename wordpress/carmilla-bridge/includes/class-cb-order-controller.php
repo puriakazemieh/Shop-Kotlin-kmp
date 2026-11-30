@@ -44,8 +44,8 @@ class CB_Order_Controller {
 	}
 
 	private function guard_woo() {
-		if ( ! cb_woo_active() ) {
-			return cb_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/orders' );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/orders' );
 		}
 		return null;
 	}
@@ -73,7 +73,7 @@ class CB_Order_Controller {
 		foreach ( $orders as $order ) {
 			$out[] = $this->order_summary( $order );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function get_order( WP_REST_Request $request ): WP_REST_Response {
@@ -82,9 +82,9 @@ class CB_Order_Controller {
 		}
 		$order = $this->owned_order( (int) $request['id'] );
 		if ( ! $order ) {
-			return cb_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/orders' );
+			return carmilla_bridge_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/orders' );
 		}
-		return cb_response( $this->order_detail( $order ) );
+		return carmilla_bridge_response( $this->order_detail( $order ) );
 	}
 
 	public function create_order( WP_REST_Request $request ): WP_REST_Response {
@@ -97,19 +97,19 @@ class CB_Order_Controller {
 
 		// Fall back to the server cart when no explicit items are supplied.
 		if ( empty( $items ) ) {
-			foreach ( cb_cart_lines( $uid ) as $line ) {
+			foreach ( carmilla_bridge_cart_lines( $uid ) as $line ) {
 				if ( empty( $line['saved'] ) ) {
 					$items[] = array( 'variantId' => (int) $line['variantId'], 'qty' => (int) $line['qty'] );
 				}
 			}
 		}
 		if ( empty( $items ) ) {
-			return cb_error( 'سبد خرید خالی است', 400, 'EMPTY_CART', 'api/orders' );
+			return carmilla_bridge_error( 'سبد خرید خالی است', 400, 'EMPTY_CART', 'api/orders' );
 		}
 
 		$order = wc_create_order( array( 'customer_id' => $uid ) );
 		if ( is_wp_error( $order ) ) {
-			return cb_error( 'ساخت سفارش ناموفق بود', 500, 'ORDER_FAILED', 'api/orders' );
+			return carmilla_bridge_error( 'ساخت سفارش ناموفق بود', 500, 'ORDER_FAILED', 'api/orders' );
 		}
 
 		foreach ( $items as $it ) {
@@ -125,7 +125,7 @@ class CB_Order_Controller {
 		// Address snapshot from a stored address (physical orders).
 		$address_id = isset( $body['addressId'] ) ? (int) $body['addressId'] : 0;
 		if ( $address_id ) {
-			$addr = cb_find_address( $uid, $address_id );
+			$addr = carmilla_bridge_find_address( $uid, $address_id );
 			if ( $addr ) {
 				$order->set_address( array(
 					'first_name' => $addr['receiverName'] ?? '',
@@ -156,13 +156,13 @@ class CB_Order_Controller {
 
 		// Clear the purchased items from the cart.
 		if ( empty( $body['items'] ) ) {
-			$remaining = array_filter( cb_cart_lines( $uid ), function ( $l ) {
+			$remaining = array_filter( carmilla_bridge_cart_lines( $uid ), function ( $l ) {
 				return ! empty( $l['saved'] );
 			} );
-			cb_save_cart_lines( $uid, $remaining );
+			carmilla_bridge_save_cart_lines( $uid, $remaining );
 		}
 
-		return cb_response( $this->order_detail( $order ), 201 );
+		return carmilla_bridge_response( $this->order_detail( $order ), 201 );
 	}
 
 	public function cancel_order( WP_REST_Request $request ): WP_REST_Response {
@@ -171,13 +171,13 @@ class CB_Order_Controller {
 		}
 		$order = $this->owned_order( (int) $request['id'] );
 		if ( ! $order ) {
-			return cb_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/orders' );
+			return carmilla_bridge_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/orders' );
 		}
 		if ( in_array( $order->get_status(), array( 'completed', 'cancelled', 'refunded' ), true ) ) {
-			return cb_error( 'این سفارش قابل لغو نیست', 409, 'NOT_CANCELLABLE', 'api/orders' );
+			return carmilla_bridge_error( 'این سفارش قابل لغو نیست', 409, 'NOT_CANCELLABLE', 'api/orders' );
 		}
 		$order->update_status( 'cancelled', 'لغو توسط کاربر', true );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	public function track_order( WP_REST_Request $request ): WP_REST_Response {
@@ -186,7 +186,7 @@ class CB_Order_Controller {
 		}
 		$order = $this->owned_order( (int) $request['id'] );
 		if ( ! $order ) {
-			return cb_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/orders' );
+			return carmilla_bridge_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/orders' );
 		}
 		$created  = $order->get_date_created() ? $order->get_date_created()->date( 'c' ) : gmdate( 'c' );
 		$paid     = $order->get_date_paid() ? $order->get_date_paid()->date( 'c' ) : null;
@@ -204,9 +204,9 @@ class CB_Order_Controller {
 			$history[] = array( 'status' => 'COMPLETED', 'at' => $done );
 		}
 
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'id'           => (int) $order->get_id(),
-			'status'       => cb_order_status( $order->get_status() ),
+			'status'       => carmilla_bridge_order_status( $order->get_status() ),
 			'trackingCode' => $order->get_meta( '_cb_tracking_code' ) ?: null,
 			'orderedAt'    => $created,
 			'shippedAt'    => $shipped,
@@ -220,10 +220,10 @@ class CB_Order_Controller {
 		}
 		$order = $this->owned_order( (int) $request['id'] );
 		if ( ! $order ) {
-			return cb_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/orders' );
+			return carmilla_bridge_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/orders' );
 		}
 		$uid     = get_current_user_id();
-		$lines   = cb_cart_lines( $uid );
+		$lines   = carmilla_bridge_cart_lines( $uid );
 		$skipped = array();
 		foreach ( $order->get_items() as $item ) {
 			$variant_id = $item->get_variation_id() ?: $item->get_product_id();
@@ -243,12 +243,12 @@ class CB_Order_Controller {
 			}
 			unset( $line );
 			if ( ! $merged ) {
-				$lines[] = array( 'id' => cb_cart_next_id( $uid ), 'variantId' => (int) $variant_id, 'qty' => (int) $qty, 'saved' => false );
+				$lines[] = array( 'id' => carmilla_bridge_cart_next_id( $uid ), 'variantId' => (int) $variant_id, 'qty' => (int) $qty, 'saved' => false );
 			}
 		}
-		cb_save_cart_lines( $uid, $lines );
-		return cb_response( array(
-			'cart'          => cb_cart_response( $uid ),
+		carmilla_bridge_save_cart_lines( $uid, $lines );
+		return carmilla_bridge_response( array(
+			'cart'          => carmilla_bridge_cart_response( $uid ),
 			'skippedTitles' => array_values( $skipped ),
 		) );
 	}
@@ -262,7 +262,7 @@ class CB_Order_Controller {
 		}
 		return array(
 			'id'            => (int) $order->get_id(),
-			'status'        => cb_order_status( $order->get_status() ),
+			'status'        => carmilla_bridge_order_status( $order->get_status() ),
 			'subtotalPrice' => (float) $order->get_subtotal(),
 			'shippingPrice' => (float) $order->get_shipping_total(),
 			'totalPrice'    => (float) $order->get_total(),
@@ -306,12 +306,12 @@ class CB_Order_Controller {
 
 		return array(
 			'id'                => (int) $order->get_id(),
-			'status'            => cb_order_status( $order->get_status() ),
+			'status'            => carmilla_bridge_order_status( $order->get_status() ),
 			'subtotalPrice'     => (float) $order->get_subtotal(),
 			'shippingPrice'     => (float) $order->get_shipping_total(),
 			'totalPrice'        => (float) $order->get_total(),
 			'createdAt'         => $order->get_date_created() ? $order->get_date_created()->date( 'c' ) : gmdate( 'c' ),
-			'address'           => cb_address_snapshot( $addr ),
+			'address'           => carmilla_bridge_address_snapshot( $addr ),
 			'items'             => $items,
 			'shippingCarrier'   => $order->get_meta( '_cb_shipping_carrier' ) ?: null,
 			'trackingCode'      => $order->get_meta( '_cb_tracking_code' ) ?: null,

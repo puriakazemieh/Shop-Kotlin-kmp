@@ -9,7 +9,7 @@
  *   GET  api/payment/verify    -> 302 redirect to the app's result deep link
  *
  * Configure in wp-admin (option keys): cb_zarinpal_merchant, cb_zarinpal_sandbox,
- * cb_app_return_url (deep link base, e.g. carmilla://payment/result).
+ * carmilla_bridge_app_return_url (deep link base, e.g. carmilla://payment/result).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -36,40 +36,40 @@ class CB_Payment_Controller {
 	}
 
 	public function request_payment( WP_REST_Request $request ): WP_REST_Response {
-		if ( ! cb_woo_active() ) {
-			return cb_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/payment/request' );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/payment/request' );
 		}
-		if ( ! cb_zp_merchant() ) {
-			return cb_error( 'درگاه پرداخت پیکربندی نشده است', 503, 'GATEWAY_NOT_CONFIGURED', 'api/payment/request' );
+		if ( ! carmilla_bridge_zp_merchant() ) {
+			return carmilla_bridge_error( 'درگاه پرداخت پیکربندی نشده است', 503, 'GATEWAY_NOT_CONFIGURED', 'api/payment/request' );
 		}
 		$order_id = (int) ( $request->get_json_params()['orderId'] ?? 0 );
 		$order    = wc_get_order( $order_id );
 		if ( ! $order || (int) $order->get_customer_id() !== get_current_user_id() ) {
-			return cb_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/payment/request' );
+			return carmilla_bridge_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/payment/request' );
 		}
 		if ( $order->is_paid() ) {
-			return cb_error( 'این سفارش قبلاً پرداخت شده است', 409, 'ALREADY_PAID', 'api/payment/request' );
+			return carmilla_bridge_error( 'این سفارش قبلاً پرداخت شده است', 409, 'ALREADY_PAID', 'api/payment/request' );
 		}
 
 		$due = (float) $order->get_total();
 		if ( $due <= 0 ) {
 			$order->payment_complete();
 			$order->update_status( 'processing' );
-			return cb_response( array( 'paymentUrl' => cb_app_return_url( array( 'order' => $order_id, 'status' => 'success' ) ) ) );
+			return carmilla_bridge_response( array( 'paymentUrl' => carmilla_bridge_app_return_url( array( 'order' => $order_id, 'status' => 'success' ) ) ) );
 		}
 
-		$amount    = cb_zp_amount( $due );
+		$amount    = carmilla_bridge_zp_amount( $due );
 		$callback  = add_query_arg( 'order', $order_id, rest_url( CB_REST_NAMESPACE . '/api/payment/verify' ) );
-		$authority = cb_zp_request( $amount, $callback, 'سفارش #' . $order_id );
+		$authority = carmilla_bridge_zp_request( $amount, $callback, 'سفارش #' . $order_id );
 		if ( ! $authority ) {
-			return cb_error( 'ایجاد تراکنش ناموفق بود', 502, 'GATEWAY_REJECTED', 'api/payment/request' );
+			return carmilla_bridge_error( 'ایجاد تراکنش ناموفق بود', 502, 'GATEWAY_REJECTED', 'api/payment/request' );
 		}
 
 		$order->update_meta_data( '_cb_zp_authority', $authority );
 		$order->update_meta_data( '_cb_zp_amount', $amount );
 		$order->save();
 
-		return cb_response( array( 'paymentUrl' => cb_zp_startpay( $authority ) ) );
+		return carmilla_bridge_response( array( 'paymentUrl' => carmilla_bridge_zp_startpay( $authority ) ) );
 	}
 
 	public function verify_payment( WP_REST_Request $request ) {
@@ -79,38 +79,38 @@ class CB_Payment_Controller {
 		$order     = wc_get_order( $order_id );
 
 		if ( ! $order ) {
-			return $this->redirect( cb_app_return_url( array( 'order' => $order_id, 'status' => 'failed' ) ) );
+			return $this->redirect( carmilla_bridge_app_return_url( array( 'order' => $order_id, 'status' => 'failed' ) ) );
 		}
 		if ( $order->is_paid() ) {
-			return $this->redirect( cb_app_return_url( array( 'order' => $order_id, 'status' => 'success' ) ) );
+			return $this->redirect( carmilla_bridge_app_return_url( array( 'order' => $order_id, 'status' => 'success' ) ) );
 		}
 		if ( strtoupper( $status ) !== 'OK' ) {
 			$order->update_status( 'failed', 'لغو پرداخت توسط کاربر یا بانک.' );
-			return $this->redirect( cb_app_return_url( array( 'order' => $order_id, 'status' => 'failed' ) ) );
+			return $this->redirect( carmilla_bridge_app_return_url( array( 'order' => $order_id, 'status' => 'failed' ) ) );
 		}
 
 		$saved_authority = (string) $order->get_meta( '_cb_zp_authority' );
 		if ( ! $saved_authority || $saved_authority !== $authority ) {
 			$order->update_status( 'failed', 'خطای امنیتی: عدم تطابق شناسه پرداخت.' );
-			return $this->redirect( cb_app_return_url( array( 'order' => $order_id, 'status' => 'failed' ) ) );
+			return $this->redirect( carmilla_bridge_app_return_url( array( 'order' => $order_id, 'status' => 'failed' ) ) );
 		}
 
-		$expected_amount = cb_zp_amount( (float) $order->get_total() );
+		$expected_amount = carmilla_bridge_zp_amount( (float) $order->get_total() );
 		$saved_amount    = (int) $order->get_meta( '_cb_zp_amount' );
 		if ( $saved_amount !== $expected_amount ) {
 			$order->update_status( 'failed', 'خطای امنیتی: تغییر مبلغ سفارش.' );
-			return $this->redirect( cb_app_return_url( array( 'order' => $order_id, 'status' => 'failed' ) ) );
+			return $this->redirect( carmilla_bridge_app_return_url( array( 'order' => $order_id, 'status' => 'failed' ) ) );
 		}
 
-		$ref = cb_zp_verify( $expected_amount, $authority );
+		$ref = carmilla_bridge_zp_verify( $expected_amount, $authority );
 		if ( $ref !== null ) {
 			$order->payment_complete( $ref );
 			$order->add_order_note( 'پرداخت ZarinPal موفق. کد پیگیری: ' . $ref );
-			return $this->redirect( cb_app_return_url( array( 'order' => $order_id, 'status' => 'success' ) ) );
+			return $this->redirect( carmilla_bridge_app_return_url( array( 'order' => $order_id, 'status' => 'success' ) ) );
 		}
 
 		$order->update_status( 'failed', 'تأیید پرداخت ناموفق بود' );
-		return $this->redirect( cb_app_return_url( array( 'order' => $order_id, 'status' => 'failed' ) ) );
+		return $this->redirect( carmilla_bridge_app_return_url( array( 'order' => $order_id, 'status' => 'failed' ) ) );
 	}
 
 	private function redirect( string $url ) {

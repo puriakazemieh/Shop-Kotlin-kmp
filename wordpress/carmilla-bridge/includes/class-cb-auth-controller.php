@@ -151,26 +151,26 @@ class CB_Auth_Controller {
 	public function send_login_otp( WP_REST_Request $request ) {
 		$mobile = trim( (string) $request->get_param( 'mobile' ) );
 		if ( $mobile === '' ) {
-			return cb_error( 'شماره موبایل الزامی است.', 400, 'VALIDATION' );
+			return carmilla_bridge_error( 'شماره موبایل الزامی است.', 400, 'VALIDATION' );
 		}
 		if ( wp_using_ext_object_cache() ) {
-			return cb_error( 'ورود با کد تأیید موقتاً در دسترس نیست.', 503, 'OTP_UNAVAILABLE' );
+			return carmilla_bridge_error( 'ورود با کد تأیید موقتاً در دسترس نیست.', 503, 'OTP_UNAVAILABLE' );
 		}
 		try {
 			$this->issue_otp( $mobile, 'login' );
 		} catch ( RuntimeException $e ) {
-			return cb_error( $e->getMessage(), 503, 'OTP_UNAVAILABLE' );
+			return carmilla_bridge_error( $e->getMessage(), 503, 'OTP_UNAVAILABLE' );
 		} catch ( Exception $e ) {
-			return cb_error( $e->getMessage(), 429, 'RATE_LIMIT' );
+			return carmilla_bridge_error( $e->getMessage(), 429, 'RATE_LIMIT' );
 		}
-		return cb_response( array( 'sent' => true ), 200 );
+		return carmilla_bridge_response( array( 'sent' => true ), 200 );
 	}
 
 	public function login_with_otp( WP_REST_Request $request ) {
 		$mobile = trim( (string) $request->get_param( 'mobile' ) );
 		$code   = (string) $request->get_param( 'otpCode' );
 		if ( ! $this->verify_otp( $mobile, $code, 'login' ) ) {
-			return cb_error( 'کد تأیید نادرست یا منقضی است.', 401, 'BAD_OTP' );
+			return carmilla_bridge_error( 'کد تأیید نادرست یا منقضی است.', 401, 'BAD_OTP' );
 		}
 		$user = self::user_by_mobile( $mobile );
 		if ( ! $user ) {
@@ -181,7 +181,7 @@ class CB_Auth_Controller {
 			}
 			$user = get_user_by( 'id', $uid );
 		}
-		return cb_response( self::auth_response( $user ), 200 );
+		return carmilla_bridge_response( self::auth_response( $user ), 200 );
 	}
 
 	public function forgot_password( WP_REST_Request $request ) {
@@ -201,7 +201,7 @@ class CB_Auth_Controller {
 			}
 		} elseif ( $mobile !== '' ) {
 			if ( wp_using_ext_object_cache() ) {
-				return cb_error( 'بازیابی با کد تأیید موقتاً در دسترس نیست.', 503, 'OTP_UNAVAILABLE' );
+				return carmilla_bridge_error( 'بازیابی با کد تأیید موقتاً در دسترس نیست.', 503, 'OTP_UNAVAILABLE' );
 			}
 			try {
 				$this->issue_otp( $mobile, 'reset' ); // reuse OTP channel for mobile reset
@@ -210,30 +210,30 @@ class CB_Auth_Controller {
 				// we just ignore it. But it's better to just proceed and return 200.
 			}
 		} else {
-			return cb_error( 'ایمیل یا موبایل الزامی است.', 400, 'VALIDATION' );
+			return carmilla_bridge_error( 'ایمیل یا موبایل الزامی است.', 400, 'VALIDATION' );
 		}
 		// Always 200 so we don't leak which accounts exist.
-		return cb_response( array( 'sent' => true ), 200 );
+		return carmilla_bridge_response( array( 'sent' => true ), 200 );
 	}
 
 	public function reset_password( WP_REST_Request $request ) {
 		$token    = (string) $request->get_param( 'token' );
 		$password = (string) $request->get_param( 'newPassword' );
 		if ( strlen( $password ) < 6 ) {
-			return cb_error( 'رمز عبور حداقل ۶ نویسه باشد.', 400, 'WEAK_PASSWORD' );
+			return carmilla_bridge_error( 'رمز عبور حداقل ۶ نویسه باشد.', 400, 'WEAK_PASSWORD' );
 		}
 		$key = 'cb_reset_' . hash( 'sha256', $token );
 		$login = get_transient( $key );
 		if ( ! is_string( $login ) || $login === '' ) {
-			return cb_error( 'توکن نامعتبر یا منقضی است.', 400, 'INVALID_TOKEN' );
+			return carmilla_bridge_error( 'توکن نامعتبر یا منقضی است.', 400, 'INVALID_TOKEN' );
 		}
 		$user = check_password_reset_key( $token, $login );
 		if ( is_wp_error( $user ) || ! $user instanceof WP_User || ! ( new CB_Reset_Atomic_Consumer() )->consume( $key, $login ) ) {
-			return cb_error( 'توکن نامعتبر یا منقضی است.', 400, 'INVALID_TOKEN' );
+			return carmilla_bridge_error( 'توکن نامعتبر یا منقضی است.', 400, 'INVALID_TOKEN' );
 		}
 		reset_password( $user, $password );
 		CB_JWT::revoke_for_user( $user->ID );
-		return cb_response( array( 'reset' => true ), 200 );
+		return carmilla_bridge_response( array( 'reset' => true ), 200 );
 	}
 
 	public function reset_password_with_otp( WP_REST_Request $request ) {
@@ -241,18 +241,18 @@ class CB_Auth_Controller {
 		$code     = (string) $request->get_param( 'otpCode' );
 		$password = (string) $request->get_param( 'newPassword' );
 		if ( strlen( $password ) < 6 ) {
-			return cb_error( 'رمز عبور حداقل ۶ نویسه باشد.', 400, 'WEAK_PASSWORD' );
+			return carmilla_bridge_error( 'رمز عبور حداقل ۶ نویسه باشد.', 400, 'WEAK_PASSWORD' );
 		}
 		if ( ! $this->verify_otp( $mobile, $code, 'reset' ) ) {
-			return cb_error( 'کد تأیید نادرست یا منقضی است.', 401, 'BAD_OTP' );
+			return carmilla_bridge_error( 'کد تأیید نادرست یا منقضی است.', 401, 'BAD_OTP' );
 		}
 		$user = self::user_by_mobile( $mobile );
 		if ( ! $user ) {
-			return cb_error( 'کاربر یافت نشد.', 404, 'USER_NOT_FOUND' );
+			return carmilla_bridge_error( 'کاربر یافت نشد.', 404, 'USER_NOT_FOUND' );
 		}
 		reset_password( $user, $password );
 		CB_JWT::revoke_for_user( $user->ID );
-		return cb_response( array( 'reset' => true ), 200 );
+		return carmilla_bridge_response( array( 'reset' => true ), 200 );
 	}
 
 	public function login( WP_REST_Request $request ) {
@@ -260,21 +260,21 @@ class CB_Auth_Controller {
 		$password = (string) $request->get_param( 'password' );
 
 		if ( $username === '' || $password === '' ) {
-			return cb_error( 'نام کاربری و رمز عبور الزامی است.', 400, 'VALIDATION' );
+			return carmilla_bridge_error( 'نام کاربری و رمز عبور الزامی است.', 400, 'VALIDATION' );
 		}
 
 		// Allow login by email, username, or mobile (billing phone / cb_mobile meta).
 		$login = self::resolve_login( $username );
 		if ( is_wp_error( $login ) ) {
-			return cb_error( 'نام کاربری یا رمز عبور نادرست است.', 401, 'BAD_CREDENTIALS' );
+			return carmilla_bridge_error( 'نام کاربری یا رمز عبور نادرست است.', 401, 'BAD_CREDENTIALS' );
 		}
 
 		$user = wp_authenticate( $login, $password );
 		if ( is_wp_error( $user ) ) {
-			return cb_error( 'نام کاربری یا رمز عبور نادرست است.', 401, 'BAD_CREDENTIALS' );
+			return carmilla_bridge_error( 'نام کاربری یا رمز عبور نادرست است.', 401, 'BAD_CREDENTIALS' );
 		}
 
-		return cb_response( self::auth_response( $user ), 200 );
+		return carmilla_bridge_response( self::auth_response( $user ), 200 );
 	}
 
 	public function register( WP_REST_Request $request ) {
@@ -284,14 +284,14 @@ class CB_Auth_Controller {
 		$password = (string) $request->get_param( 'password' );
 
 		if ( $raw_email !== '' && ( ! is_email( $raw_email ) || $email !== $raw_email ) ) {
-			return cb_error( 'ایمیل نامعتبر است.', 400, 'INVALID_INPUT' );
+			return carmilla_bridge_error( 'ایمیل نامعتبر است.', 400, 'INVALID_INPUT' );
 		}
 		if ( $password === '' || ( $email === '' && $mobile === '' ) ) {
-			return cb_error( 'ایمیل یا موبایل به‌همراه رمز عبور الزامی است.', 400, 'VALIDATION' );
+			return carmilla_bridge_error( 'ایمیل یا موبایل به‌همراه رمز عبور الزامی است.', 400, 'VALIDATION' );
 		}
 
 		if ( strlen( $password ) < 6 ) {
-			return cb_error( 'رمز عبور حداقل ۶ نویسه باشد.', 400, 'WEAK_PASSWORD' );
+			return carmilla_bridge_error( 'رمز عبور حداقل ۶ نویسه باشد.', 400, 'WEAK_PASSWORD' );
 		}
 
 		$login = $email !== '' ? $email : $mobile;
@@ -300,7 +300,7 @@ class CB_Auth_Controller {
 			return $this->registration_error( $user_id );
 		}
 
-		return cb_response( self::auth_response( get_user_by( 'id', $user_id ) ), 201 );
+		return carmilla_bridge_response( self::auth_response( get_user_by( 'id', $user_id ) ), 201 );
 	}
 
 	public function refresh( WP_REST_Request $request ) {
@@ -308,14 +308,14 @@ class CB_Auth_Controller {
 		$payload = CB_JWT::decode( $token );
 
 		if ( ! $payload || ( $payload['typ'] ?? '' ) !== 'refresh' ) {
-			return cb_error( 'توکن نامعتبر یا منقضی‌شده است.', 401, 'INVALID_REFRESH_TOKEN' );
+			return carmilla_bridge_error( 'توکن نامعتبر یا منقضی‌شده است.', 401, 'INVALID_REFRESH_TOKEN' );
 		}
 		$user = get_user_by( 'id', (int) ( $payload['uid'] ?? 0 ) );
 		if ( ! $user ) {
-			return cb_error( 'کاربر یافت نشد.', 401, 'USER_NOT_FOUND' );
+			return carmilla_bridge_error( 'کاربر یافت نشد.', 401, 'USER_NOT_FOUND' );
 		}
 
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'accessToken'  => CB_JWT::issue( $user, 'access' ),
 			'refreshToken' => CB_JWT::issue( $user, 'refresh' ),
 		), 200 );
@@ -324,9 +324,9 @@ class CB_Auth_Controller {
 	public function me( WP_REST_Request $request ) {
 		$user = CB_Plugin::current_user( $request );
 		if ( ! $user ) {
-			return cb_error( 'احراز هویت لازم است.', 401, 'UNAUTHORIZED' );
+			return carmilla_bridge_error( 'احراز هویت لازم است.', 401, 'UNAUTHORIZED' );
 		}
-		return cb_response( self::user_response( $user ), 200 );
+		return carmilla_bridge_response( self::user_response( $user ), 200 );
 	}
 
 	// ---- helpers ------------------------------------------------------------
@@ -346,12 +346,12 @@ class CB_Auth_Controller {
 	private function registration_error( WP_Error $error ) {
 		$code = $error->get_error_code();
 		if ( $code === 'cb_identity_exists' ) {
-			return cb_error( 'این حساب قبلاً ثبت شده است.', 409, 'EMAIL_ALREADY_EXISTS' );
+			return carmilla_bridge_error( 'این حساب قبلاً ثبت شده است.', 409, 'EMAIL_ALREADY_EXISTS' );
 		}
 		if ( $code === 'cb_identity_invalid' ) {
-			return cb_error( 'اطلاعات ثبت‌نام نامعتبر است.', 400, 'INVALID_INPUT' );
+			return carmilla_bridge_error( 'اطلاعات ثبت‌نام نامعتبر است.', 400, 'INVALID_INPUT' );
 		}
-		return cb_error( 'سرویس ثبت‌نام موقتاً در دسترس نیست.', 503, 'UNAVAILABLE' );
+		return carmilla_bridge_error( 'سرویس ثبت‌نام موقتاً در دسترس نیست.', 503, 'UNAVAILABLE' );
 	}
 
 	private function identity_status( WP_Error $error ): int {

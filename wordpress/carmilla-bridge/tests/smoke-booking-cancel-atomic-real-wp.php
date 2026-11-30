@@ -6,7 +6,7 @@ require_once ABSPATH . 'wp-admin/includes/user.php';
 require_once '/var/www/html/wp-content/plugins/carmilla-bridge/includes/helpers.php';
 require_once '/var/www/html/wp-content/plugins/carmilla-bridge/includes/class-cb-clinic-controller.php';
 global $wpdb;
-cb_create_tables();
+carmilla_bridge_create_tables();
 $failures = 0;
 $check = static function ( bool $ok, string $label ) use ( &$failures ): void { if ( ! $ok ) { ++$failures; } echo ( $ok ? 'PASS ' : 'FAIL ' ) . $label . "\n"; };
 $suffix = bin2hex( random_bytes( 5 ) );
@@ -19,7 +19,7 @@ $appointment = wp_insert_post( array( 'post_type' => 'cb_appointment', 'post_sta
 if ( ! is_int( $therapist ) || ! is_int( $appointment ) ) { exit( 2 ); }
 $slot = gmdate( 'Y-m-d H:i:s', time() + 86400 );
 foreach ( array( 'cb_user_id' => $user, 'cb_therapist_id' => $therapist, 'cb_slot' => $slot, 'cb_status' => 'PENDING' ) as $key => $value ) { update_post_meta( $appointment, $key, $value ); }
-$table = cb_bookings_table();
+$table = carmilla_bridge_bookings_table();
 $wpdb->insert( $table, array( 'therapist_id' => $therapist, 'slot_time' => $slot, 'appointment_id' => $appointment, 'user_id' => $user, 'created_at' => current_time( 'mysql', true ) ) );
 $controller = new CB_Clinic_Controller();
 $request = new WP_REST_Request( 'POST', '/api/clinic/appointments/' . $appointment . '/cancel' );

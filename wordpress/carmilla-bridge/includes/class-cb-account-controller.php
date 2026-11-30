@@ -65,14 +65,14 @@ class CB_Account_Controller {
 			'postalCode' => is_numeric( $postcode ) ? (int) $postcode : null,
 			'role'      => class_exists( 'CB_JWT' ) ? CB_JWT::primary_role( $user ) : ( $user->roles[0] ?? 'customer' ),
 			'active'    => true,
-			'createdAt' => cb_iso( $user->user_registered ),
-			'updatedAt' => cb_iso( $user->user_registered ),
+			'createdAt' => carmilla_bridge_iso( $user->user_registered ),
+			'updatedAt' => carmilla_bridge_iso( $user->user_registered ),
 		);
 	}
 
 	public function get_profile(): WP_REST_Response {
 		$user = wp_get_current_user();
-		return cb_response( $this->profile_dto( $user ) );
+		return carmilla_bridge_response( $this->profile_dto( $user ) );
 	}
 
 	public function update_profile( WP_REST_Request $request ): WP_REST_Response {
@@ -93,37 +93,37 @@ class CB_Account_Controller {
 		if ( array_key_exists( 'postalCode', $body ) && $body['postalCode'] !== null ) {
 			update_user_meta( $uid, 'billing_postcode', preg_replace( '/\D/', '', (string) $body['postalCode'] ) );
 		}
-		return cb_response( $this->profile_dto( wp_get_current_user() ) );
+		return carmilla_bridge_response( $this->profile_dto( wp_get_current_user() ) );
 	}
 
 	// ---- addresses ----------------------------------------------------------
 
 	public function list_addresses(): WP_REST_Response {
-		$out = array_map( 'cb_address_dto', cb_addresses( get_current_user_id() ) );
-		return cb_response( array_values( $out ) );
+		$out = array_map( 'carmilla_bridge_address_dto', carmilla_bridge_addresses( get_current_user_id() ) );
+		return carmilla_bridge_response( array_values( $out ) );
 	}
 
 	public function default_address(): WP_REST_Response {
-		foreach ( cb_addresses( get_current_user_id() ) as $a ) {
+		foreach ( carmilla_bridge_addresses( get_current_user_id() ) as $a ) {
 			if ( ! empty( $a['default'] ) ) {
-				return cb_response( cb_address_dto( $a ) );
+				return carmilla_bridge_response( carmilla_bridge_address_dto( $a ) );
 			}
 		}
-		return cb_error( 'آدرس پیش‌فرض یافت نشد', 404, 'NOT_FOUND', 'api/addresses/default' );
+		return carmilla_bridge_error( 'آدرس پیش‌فرض یافت نشد', 404, 'NOT_FOUND', 'api/addresses/default' );
 	}
 
 	public function get_address( WP_REST_Request $request ): WP_REST_Response {
-		$a = cb_find_address( get_current_user_id(), (int) $request['id'] );
+		$a = carmilla_bridge_find_address( get_current_user_id(), (int) $request['id'] );
 		if ( ! $a ) {
-			return cb_error( 'آدرس یافت نشد', 404, 'NOT_FOUND', 'api/addresses' );
+			return carmilla_bridge_error( 'آدرس یافت نشد', 404, 'NOT_FOUND', 'api/addresses' );
 		}
-		return cb_response( cb_address_dto( $a ) );
+		return carmilla_bridge_response( carmilla_bridge_address_dto( $a ) );
 	}
 
 	public function create_address( WP_REST_Request $request ): WP_REST_Response {
 		$uid   = get_current_user_id();
 		$body  = $request->get_json_params();
-		$lines = cb_addresses( $uid );
+		$lines = carmilla_bridge_addresses( $uid );
 		$seq   = (int) get_user_meta( $uid, 'cb_addr_seq', true ) + 1;
 		update_user_meta( $uid, 'cb_addr_seq', $seq );
 
@@ -148,15 +148,15 @@ class CB_Account_Controller {
 			'createdAt'     => gmdate( 'c' ),
 		);
 		$lines[] = $addr;
-		cb_save_addresses( $uid, $lines );
-		return cb_response( cb_address_dto( $addr ), 201 );
+		carmilla_bridge_save_addresses( $uid, $lines );
+		return carmilla_bridge_response( carmilla_bridge_address_dto( $addr ), 201 );
 	}
 
 	public function update_address( WP_REST_Request $request ): WP_REST_Response {
 		$uid   = get_current_user_id();
 		$id    = (int) $request['id'];
 		$body  = $request->get_json_params();
-		$lines = cb_addresses( $uid );
+		$lines = carmilla_bridge_addresses( $uid );
 		$found = null;
 		foreach ( $lines as &$a ) {
 			if ( (int) $a['id'] === $id ) {
@@ -170,26 +170,26 @@ class CB_Account_Controller {
 		}
 		unset( $a );
 		if ( ! $found ) {
-			return cb_error( 'آدرس یافت نشد', 404, 'NOT_FOUND', 'api/addresses' );
+			return carmilla_bridge_error( 'آدرس یافت نشد', 404, 'NOT_FOUND', 'api/addresses' );
 		}
-		cb_save_addresses( $uid, $lines );
-		return cb_response( cb_address_dto( $found ) );
+		carmilla_bridge_save_addresses( $uid, $lines );
+		return carmilla_bridge_response( carmilla_bridge_address_dto( $found ) );
 	}
 
 	public function delete_address( WP_REST_Request $request ): WP_REST_Response {
 		$uid   = get_current_user_id();
 		$id    = (int) $request['id'];
-		$lines = array_values( array_filter( cb_addresses( $uid ), function ( $a ) use ( $id ) {
+		$lines = array_values( array_filter( carmilla_bridge_addresses( $uid ), function ( $a ) use ( $id ) {
 			return (int) $a['id'] !== $id;
 		} ) );
-		cb_save_addresses( $uid, $lines );
-		return cb_response( null, 204 );
+		carmilla_bridge_save_addresses( $uid, $lines );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	public function set_default_address( WP_REST_Request $request ): WP_REST_Response {
 		$uid   = get_current_user_id();
 		$id    = (int) $request['id'];
-		$lines = cb_addresses( $uid );
+		$lines = carmilla_bridge_addresses( $uid );
 		$found = null;
 		foreach ( $lines as &$a ) {
 			$a['default'] = ( (int) $a['id'] === $id );
@@ -199,9 +199,9 @@ class CB_Account_Controller {
 		}
 		unset( $a );
 		if ( ! $found ) {
-			return cb_error( 'آدرس یافت نشد', 404, 'NOT_FOUND', 'api/addresses' );
+			return carmilla_bridge_error( 'آدرس یافت نشد', 404, 'NOT_FOUND', 'api/addresses' );
 		}
-		cb_save_addresses( $uid, $lines );
-		return cb_response( cb_address_dto( $found ) );
+		carmilla_bridge_save_addresses( $uid, $lines );
+		return carmilla_bridge_response( carmilla_bridge_address_dto( $found ) );
 	}
 }

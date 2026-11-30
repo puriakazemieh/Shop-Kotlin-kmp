@@ -92,7 +92,7 @@ class CB_Catalog_Controller {
 	}
 
 	private function ensure_woo() {
-		return cb_woo_active() ? null : cb_error( 'WooCommerce فعال نیست.', 503, 'WOOCOMMERCE_INACTIVE' );
+		return carmilla_bridge_woo_active() ? null : carmilla_bridge_error( 'WooCommerce فعال نیست.', 503, 'WOOCOMMERCE_INACTIVE' );
 	}
 
 	// ---- categories ---------------------------------------------------------
@@ -103,14 +103,14 @@ class CB_Catalog_Controller {
 		}
 		$terms = get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) );
 		if ( is_wp_error( $terms ) ) {
-			return cb_response( array(), 200 );
+			return carmilla_bridge_response( array(), 200 );
 		}
 
 		$by_parent = array();
 		foreach ( $terms as $t ) {
 			$by_parent[ (int) $t->parent ][] = $t;
 		}
-		return cb_response( $this->build_category_tree( $by_parent, 0 ), 200 );
+		return carmilla_bridge_response( $this->build_category_tree( $by_parent, 0 ), 200 );
 	}
 
 	private function build_category_tree( array $by_parent, int $parent ): array {
@@ -174,7 +174,7 @@ class CB_Catalog_Controller {
 			$items[] = $this->product_summary( $product );
 		}
 
-		return cb_response( cb_page( $items, $page, $size, (int) $result->total, (int) $result->max_num_pages ), 200 );
+		return carmilla_bridge_response( carmilla_bridge_page( $items, $page, $size, (int) $result->total, (int) $result->max_num_pages ), 200 );
 	}
 
 	private function apply_sort( array &$args, string $sort ): void {
@@ -211,13 +211,13 @@ class CB_Catalog_Controller {
 		$slug = rawurldecode( (string) $request['slug'] );
 		$post = get_page_by_path( $slug, OBJECT, 'product' );
 		if ( ! $post ) {
-			return cb_error( 'محصول یافت نشد.', 404, 'PRODUCT_NOT_FOUND' );
+			return carmilla_bridge_error( 'محصول یافت نشد.', 404, 'PRODUCT_NOT_FOUND' );
 		}
 		$product = wc_get_product( $post->ID );
 		if ( ! $product ) {
-			return cb_error( 'محصول یافت نشد.', 404, 'PRODUCT_NOT_FOUND' );
+			return carmilla_bridge_error( 'محصول یافت نشد.', 404, 'PRODUCT_NOT_FOUND' );
 		}
-		return cb_response( $this->product_detail_dto( $product ), 200 );
+		return carmilla_bridge_response( $this->product_detail_dto( $product ), 200 );
 	}
 
 	public function admin_product_by_id( WP_REST_Request $request ) {
@@ -226,9 +226,9 @@ class CB_Catalog_Controller {
 		}
 		$product = wc_get_product( (int) $request['id'] );
 		if ( ! $product ) {
-			return cb_error( 'محصول یافت نشد.', 404, 'PRODUCT_NOT_FOUND' );
+			return carmilla_bridge_error( 'محصول یافت نشد.', 404, 'PRODUCT_NOT_FOUND' );
 		}
-		return cb_response( $this->product_detail_dto( $product ), 200 );
+		return carmilla_bridge_response( $this->product_detail_dto( $product ), 200 );
 	}
 
 	// ---- admin write --------------------------------------------------------
@@ -241,7 +241,7 @@ class CB_Catalog_Controller {
 		$this->apply_product_fields( $product, $request, true );
 		$product->save();
 
-		return cb_response( $this->product_detail_dto( $product ), 201 );
+		return carmilla_bridge_response( $this->product_detail_dto( $product ), 201 );
 	}
 
 	public function update_product( WP_REST_Request $request ) {
@@ -250,12 +250,12 @@ class CB_Catalog_Controller {
 		}
 		$product = wc_get_product( (int) $request['id'] );
 		if ( ! $product ) {
-			return cb_error( 'محصول یافت نشد.', 404, 'PRODUCT_NOT_FOUND' );
+			return carmilla_bridge_error( 'محصول یافت نشد.', 404, 'PRODUCT_NOT_FOUND' );
 		}
 		$this->apply_product_fields( $product, $request, false );
 		$product->save();
 
-		return cb_response( $this->product_detail_dto( $product ), 200 );
+		return carmilla_bridge_response( $this->product_detail_dto( $product ), 200 );
 	}
 
 	public function delete_product( WP_REST_Request $request ) {
@@ -264,7 +264,7 @@ class CB_Catalog_Controller {
 		}
 		$product = wc_get_product( (int) $request['id'] );
 		if ( ! $product ) {
-			return cb_error( 'محصول یافت نشد.', 404, 'PRODUCT_NOT_FOUND' );
+			return carmilla_bridge_error( 'محصول یافت نشد.', 404, 'PRODUCT_NOT_FOUND' );
 		}
 		$product->delete( true );
 		return new WP_REST_Response( null, 204 );
@@ -377,7 +377,7 @@ class CB_Catalog_Controller {
 			'images'          => $images,
 			'videos'          => array(),
 			'variants'        => $this->variants( $product ),
-			'createdAt'       => cb_iso( $product->get_date_created() ? $product->get_date_created()->date( 'c' ) : '' ),
+			'createdAt'       => carmilla_bridge_iso( $product->get_date_created() ? $product->get_date_created()->date( 'c' ) : '' ),
 			'basePrice'       => $prices['minReg'],
 			'discountedPrice' => $prices['minSale'],
 			'isFavorite'      => false,
@@ -441,7 +441,7 @@ class CB_Catalog_Controller {
 					'id'              => $v->get_id(),
 					'sku'             => $v->get_sku() ?: (string) $v->get_id(),
 					'price'           => (float) $v->get_regular_price(),
-					'discountedPrice' => cb_price( $v->get_sale_price() ),
+					'discountedPrice' => carmilla_bridge_price( $v->get_sale_price() ),
 					'compareAtPrice'  => null,
 					'options'         => (object) $options,
 					'availableQty'    => $v->get_manage_stock() ? (int) $v->get_stock_quantity() : ( $v->is_in_stock() ? 999 : 0 ),
@@ -454,7 +454,7 @@ class CB_Catalog_Controller {
 				'id'              => $product->get_id(),
 				'sku'             => $product->get_sku() ?: (string) $product->get_id(),
 				'price'           => (float) $product->get_regular_price(),
-				'discountedPrice' => cb_price( $product->get_sale_price() ),
+				'discountedPrice' => carmilla_bridge_price( $product->get_sale_price() ),
 				'compareAtPrice'  => null,
 				'options'         => (object) array(),
 				'availableQty'    => $product->get_manage_stock() ? (int) $product->get_stock_quantity() : ( $product->is_in_stock() ? 999 : 0 ),
@@ -481,8 +481,8 @@ class CB_Catalog_Controller {
 				'maxSale' => $sale ? (float) max( $sale ) : null,
 			);
 		}
-		$reg  = cb_price( $product->get_regular_price() );
-		$sale = cb_price( $product->get_sale_price() );
+		$reg  = carmilla_bridge_price( $product->get_regular_price() );
+		$sale = carmilla_bridge_price( $product->get_sale_price() );
 		return array( 'minReg' => $reg, 'maxReg' => $reg, 'minSale' => $sale, 'maxSale' => $sale );
 	}
 
@@ -506,14 +506,14 @@ class CB_Catalog_Controller {
 		) );
 		$posts = $query->posts;
 		if ( empty( $posts ) ) {
-			return cb_response( null, 200 );
+			return carmilla_bridge_response( null, 200 );
 		}
 		$c        = $posts[0];
 		$ends_at  = (string) get_post_meta( $c->ID, 'ends_at', true );
 		$remaining = $ends_at ? max( 0, strtotime( $ends_at ) - time() ) : 0;
 
 		$products = array();
-		if ( cb_woo_active() ) {
+		if ( carmilla_bridge_woo_active() ) {
 			$ids = array_slice( array_filter( array_map( 'intval', explode( ',', (string) get_post_meta( $c->ID, 'product_ids', true ) ) ) ), 0, 50 );
 			foreach ( $ids as $pid ) {
 				$p = wc_get_product( $pid );
@@ -523,10 +523,10 @@ class CB_Catalog_Controller {
 			}
 		}
 
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'id'               => (int) $c->ID,
 			'title'            => $c->post_title,
-			'endsAt'           => $ends_at ? cb_iso( $ends_at ) : '',
+			'endsAt'           => $ends_at ? carmilla_bridge_iso( $ends_at ) : '',
 			'remainingSeconds' => (int) $remaining,
 			'products'         => $products,
 		), 200 );
@@ -538,8 +538,8 @@ class CB_Catalog_Controller {
 			if ( isset( $res['items'], $res['total'], $res['page'], $res['perPage'] ) ) {
 				return \Carmilla\Core\Rest\RestInfrastructure::paginated_response( $res['items'], $res['total'], $res['page'], $res['perPage'] );
 			}
-			return cb_response( $res, 200 );
+			return carmilla_bridge_response( $res, 200 );
 		}
-		return cb_response( array(), 200 );
+		return carmilla_bridge_response( array(), 200 );
 	}
 }

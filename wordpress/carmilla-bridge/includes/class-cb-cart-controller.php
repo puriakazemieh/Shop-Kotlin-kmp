@@ -80,7 +80,7 @@ class CB_Cart_Controller {
 	}
 
 	private function ok(): WP_REST_Response {
-		return cb_response( cb_cart_response( $this->uid() ) );
+		return carmilla_bridge_response( carmilla_bridge_cart_response( $this->uid() ) );
 	}
 
 	public function get_cart(): WP_REST_Response {
@@ -88,14 +88,14 @@ class CB_Cart_Controller {
 	}
 
 	public function clear(): WP_REST_Response {
-		cb_save_cart_lines( $this->uid(), array() );
+		carmilla_bridge_save_cart_lines( $this->uid(), array() );
 		delete_user_meta( $this->uid(), 'cb_cart_coupon' );
 		return $this->ok();
 	}
 
 	public function add_item( WP_REST_Request $request ): WP_REST_Response {
-		if ( ! cb_woo_active() ) {
-			return cb_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/cart/items' );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/cart/items' );
 		}
 		$body       = $request->get_json_params();
 		$qty        = max( 1, (int) ( $body['qty'] ?? 1 ) );
@@ -106,16 +106,16 @@ class CB_Cart_Controller {
 		if ( ! $variant_id && $product_id ) {
 			$p = wc_get_product( $product_id );
 			if ( $p && $p->is_type( 'variable' ) ) {
-				return cb_error( 'برای محصولِ متغیر باید variantId بفرستید', 400, 'VARIANT_REQUIRED', 'api/cart/items' );
+				return carmilla_bridge_error( 'برای محصولِ متغیر باید variantId بفرستید', 400, 'VARIANT_REQUIRED', 'api/cart/items' );
 			}
 			$variant_id = $product_id;
 		}
-		if ( ! cb_variant_parts( $variant_id ) ) {
-			return cb_error( 'محصول یافت نشد', 404, 'NOT_FOUND', 'api/cart/items' );
+		if ( ! carmilla_bridge_variant_parts( $variant_id ) ) {
+			return carmilla_bridge_error( 'محصول یافت نشد', 404, 'NOT_FOUND', 'api/cart/items' );
 		}
 
 		$uid   = $this->uid();
-		$lines = cb_cart_lines( $uid );
+		$lines = carmilla_bridge_cart_lines( $uid );
 		$merged = false;
 		foreach ( $lines as &$line ) {
 			if ( (int) $line['variantId'] === $variant_id && empty( $line['saved'] ) ) {
@@ -127,13 +127,13 @@ class CB_Cart_Controller {
 		unset( $line );
 		if ( ! $merged ) {
 			$lines[] = array(
-				'id'        => cb_cart_next_id( $uid ),
+				'id'        => carmilla_bridge_cart_next_id( $uid ),
 				'variantId' => $variant_id,
 				'qty'       => $qty,
 				'saved'     => false,
 			);
 		}
-		cb_save_cart_lines( $uid, $lines );
+		carmilla_bridge_save_cart_lines( $uid, $lines );
 		return $this->ok();
 	}
 
@@ -148,10 +148,10 @@ class CB_Cart_Controller {
 	public function remove( WP_REST_Request $request ): WP_REST_Response {
 		$item_id = (int) $request['id'];
 		$uid     = $this->uid();
-		$lines   = array_filter( cb_cart_lines( $uid ), function ( $l ) use ( $item_id ) {
+		$lines   = array_filter( carmilla_bridge_cart_lines( $uid ), function ( $l ) use ( $item_id ) {
 			return (int) $l['id'] !== $item_id;
 		} );
-		cb_save_cart_lines( $uid, $lines );
+		carmilla_bridge_save_cart_lines( $uid, $lines );
 		return $this->ok();
 	}
 
@@ -159,7 +159,7 @@ class CB_Cart_Controller {
 		$variant_id = (int) $request['id'];
 		$qty        = max( 0, (int) ( $request->get_json_params()['qty'] ?? 0 ) );
 		$uid        = $this->uid();
-		$lines      = cb_cart_lines( $uid );
+		$lines      = carmilla_bridge_cart_lines( $uid );
 		$found      = false;
 		foreach ( $lines as &$line ) {
 			if ( (int) $line['variantId'] === $variant_id && empty( $line['saved'] ) ) {
@@ -169,14 +169,14 @@ class CB_Cart_Controller {
 			}
 		}
 		unset( $line );
-		if ( ! $found && $qty > 0 && cb_variant_parts( $variant_id ) ) {
-			$lines[] = array( 'id' => cb_cart_next_id( $uid ), 'variantId' => $variant_id, 'qty' => $qty, 'saved' => false );
+		if ( ! $found && $qty > 0 && carmilla_bridge_variant_parts( $variant_id ) ) {
+			$lines[] = array( 'id' => carmilla_bridge_cart_next_id( $uid ), 'variantId' => $variant_id, 'qty' => $qty, 'saved' => false );
 		}
 		// A zero quantity removes the line.
 		$lines = array_filter( $lines, function ( $l ) {
 			return (int) $l['qty'] > 0;
 		} );
-		cb_save_cart_lines( $uid, $lines );
+		carmilla_bridge_save_cart_lines( $uid, $lines );
 		return $this->ok();
 	}
 
@@ -184,7 +184,7 @@ class CB_Cart_Controller {
 		$variant_id = (int) $request['id'];
 		$delta      = (int) ( $request->get_json_params()['delta'] ?? 0 );
 		$uid        = $this->uid();
-		$lines      = cb_cart_lines( $uid );
+		$lines      = carmilla_bridge_cart_lines( $uid );
 		$found      = false;
 		foreach ( $lines as &$line ) {
 			if ( (int) $line['variantId'] === $variant_id && empty( $line['saved'] ) ) {
@@ -194,13 +194,13 @@ class CB_Cart_Controller {
 			}
 		}
 		unset( $line );
-		if ( ! $found && $delta > 0 && cb_variant_parts( $variant_id ) ) {
-			$lines[] = array( 'id' => cb_cart_next_id( $uid ), 'variantId' => $variant_id, 'qty' => $delta, 'saved' => false );
+		if ( ! $found && $delta > 0 && carmilla_bridge_variant_parts( $variant_id ) ) {
+			$lines[] = array( 'id' => carmilla_bridge_cart_next_id( $uid ), 'variantId' => $variant_id, 'qty' => $delta, 'saved' => false );
 		}
 		$lines = array_filter( $lines, function ( $l ) {
 			return (int) $l['qty'] > 0;
 		} );
-		cb_save_cart_lines( $uid, $lines );
+		carmilla_bridge_save_cart_lines( $uid, $lines );
 		return $this->ok();
 	}
 
@@ -219,12 +219,12 @@ class CB_Cart_Controller {
 	public function apply_discount( WP_REST_Request $request ): WP_REST_Response {
 		$code = trim( (string) ( $request->get_json_params()['code'] ?? '' ) );
 		if ( $code === '' ) {
-			return cb_error( 'کد تخفیف خالی است', 400, 'EMPTY_CODE', 'api/cart/discount' );
+			return carmilla_bridge_error( 'کد تخفیف خالی است', 400, 'EMPTY_CODE', 'api/cart/discount' );
 		}
-		if ( cb_woo_active() && class_exists( 'WC_Coupon' ) ) {
+		if ( carmilla_bridge_woo_active() && class_exists( 'WC_Coupon' ) ) {
 			$coupon = new WC_Coupon( $code );
 			if ( ! $coupon->get_id() ) {
-				return cb_error( 'کد تخفیف نامعتبر است', 404, 'INVALID_COUPON', 'api/cart/discount' );
+				return carmilla_bridge_error( 'کد تخفیف نامعتبر است', 404, 'INVALID_COUPON', 'api/cart/discount' );
 			}
 		}
 		update_user_meta( $this->uid(), 'cb_cart_coupon', $code );
@@ -241,7 +241,7 @@ class CB_Cart_Controller {
 	 */
 	private function mutate_by_line_id( int $item_id, callable $fn ): WP_REST_Response {
 		$uid   = $this->uid();
-		$lines = cb_cart_lines( $uid );
+		$lines = carmilla_bridge_cart_lines( $uid );
 		foreach ( $lines as &$line ) {
 			if ( (int) $line['id'] === $item_id ) {
 				$fn( $line );
@@ -249,7 +249,7 @@ class CB_Cart_Controller {
 			}
 		}
 		unset( $line );
-		cb_save_cart_lines( $uid, $lines );
+		carmilla_bridge_save_cart_lines( $uid, $lines );
 		return $this->ok();
 	}
 }

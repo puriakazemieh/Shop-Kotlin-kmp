@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Return a WP_REST_Response with the given payload and status.
  */
-function cb_response( $data, int $status = 200 ) {
+function carmilla_bridge_response( $data, int $status = 200 ) {
 	return new WP_REST_Response( $data, $status );
 }
 
@@ -19,7 +19,7 @@ function cb_response( $data, int $status = 200 ) {
  * ({ message, status, code, errorCode, path, timestamp }) so the app's
  * ApiException decoder keeps working unchanged.
  */
-function cb_error( string $message, int $status = 400, string $error_code = 'ERROR', string $path = '' ) {
+function carmilla_bridge_error( string $message, int $status = 400, string $error_code = 'ERROR', string $path = '' ) {
 	if ( class_exists( '\Carmilla\Core\Rest\RestInfrastructure' ) ) {
 		return \Carmilla\Core\Rest\RestInfrastructure::error_response( $error_code, $message, $status, $path );
 	}
@@ -39,7 +39,7 @@ function cb_error( string $message, int $status = 400, string $error_code = 'ERR
 /**
  * Cast a WooCommerce price string to a nullable float (null when empty).
  */
-function cb_price( $value ) {
+function carmilla_bridge_price( $value ) {
 	if ( $value === '' || $value === null ) {
 		return null;
 	}
@@ -49,7 +49,7 @@ function cb_price( $value ) {
 /**
  * ISO-8601 timestamp from a WP date string / post.
  */
-function cb_iso( $date ): string {
+function carmilla_bridge_iso( $date ): string {
 	if ( empty( $date ) ) {
 		return gmdate( 'c' );
 	}
@@ -60,7 +60,7 @@ function cb_iso( $date ): string {
 /**
  * Standard Spring-style Page<T> wrapper: { content, page:{size,number,totalElements,totalPages} }.
  */
-function cb_page( array $content, int $page, int $size, int $total_elements, int $total_pages ): array {
+function carmilla_bridge_page( array $content, int $page, int $size, int $total_elements, int $total_pages ): array {
 	if ( class_exists( '\Carmilla\Core\Rest\RestInfrastructure' ) ) {
 		$res = \Carmilla\Core\Rest\RestInfrastructure::paginated_response( $content, $total_elements, $page, $size );
 		return is_array( $res ) ? $res : $res->get_data();
@@ -82,14 +82,14 @@ function cb_page( array $content, int $page, int $size, int $total_elements, int
 /**
  * Whether WooCommerce is active.
  */
-function cb_woo_active(): bool {
+function carmilla_bridge_woo_active(): bool {
 	return class_exists( 'WooCommerce' );
 }
 
 /**
  * Current effective unit price for a product or variation (sale price if set).
  */
-function cb_effective_price( WC_Product $p ): float {
+function carmilla_bridge_effective_price( WC_Product $p ): float {
 	$sale = $p->get_sale_price();
 	if ( $sale !== '' && $sale !== null ) {
 		return (float) $sale;
@@ -104,7 +104,7 @@ function cb_effective_price( WC_Product $p ): float {
 /**
  * Available quantity for a product/variation (unmanaged stock => 999 when in stock).
  */
-function cb_available_qty( WC_Product $p ): int {
+function carmilla_bridge_available_qty( WC_Product $p ): int {
 	if ( $p->get_manage_stock() ) {
 		return max( 0, (int) $p->get_stock_quantity() );
 	}
@@ -116,7 +116,7 @@ function cb_available_qty( WC_Product $p ): int {
  * product id or a variation post id (see catalog controller's variants()).
  * Returns [ WC_Product $variant, WC_Product|null $owner, int $product_id ] or null.
  */
-function cb_variant_parts( int $variant_id ) {
+function carmilla_bridge_variant_parts( int $variant_id ) {
 	$p = wc_get_product( $variant_id );
 	if ( ! $p ) {
 		return null;
@@ -130,7 +130,7 @@ function cb_variant_parts( int $variant_id ) {
 /**
  * Variation attribute label => value map for a variation product.
  */
-function cb_variation_options( WC_Product $p ): array {
+function carmilla_bridge_variation_options( WC_Product $p ): array {
 	$options = array();
 	if ( $p->is_type( 'variation' ) ) {
 		foreach ( $p->get_variation_attributes() as $name => $value ) {
@@ -147,15 +147,15 @@ function cb_variation_options( WC_Product $p ): array {
  *
  * @param array $line ['id'=>int,'variantId'=>int,'qty'=>int,'saved'=>bool]
  */
-function cb_cart_item_dto( array $line ) {
+function carmilla_bridge_cart_item_dto( array $line ) {
 	$variant_id = (int) ( $line['variantId'] ?? 0 );
-	$parts      = cb_variant_parts( $variant_id );
+	$parts      = carmilla_bridge_variant_parts( $variant_id );
 	if ( ! $parts ) {
 		return null;
 	}
 	list( $variant, $owner, $product_id ) = $parts;
 	$qty     = max( 1, (int) ( $line['qty'] ?? 1 ) );
-	$price   = cb_effective_price( $variant );
+	$price   = carmilla_bridge_effective_price( $variant );
 	$regular = (float) $variant->get_regular_price();
 	$img_id  = $variant->get_image_id();
 	if ( ! $img_id && $owner ) {
@@ -171,10 +171,10 @@ function cb_cart_item_dto( array $line ) {
 		'productSlug'    => $owner ? $owner->get_slug() : $variant->get_slug(),
 		'imageUrl'       => $img_id ? wp_get_attachment_url( $img_id ) : null,
 		// Cast to object so an empty map serializes as {} (not []) for kotlinx Map.
-		'options'        => (object) cb_variation_options( $variant ),
+		'options'        => (object) carmilla_bridge_variation_options( $variant ),
 		'price'          => $price,
 		'compareAtPrice' => ( $regular > $price ) ? $regular : null,
-		'availableQty'   => cb_available_qty( $variant ),
+		'availableQty'   => carmilla_bridge_available_qty( $variant ),
 		'savedForLater'  => (bool) ( $line['saved'] ?? false ),
 		'active'         => ( $owner ? $owner->get_status() === 'publish' : true ) && $variant->is_in_stock(),
 		'lineTotal'      => $price * $qty,
@@ -184,7 +184,7 @@ function cb_cart_item_dto( array $line ) {
 /**
  * Read the current user's stored cart lines (user meta cb_cart).
  */
-function cb_cart_lines( int $user_id ): array {
+function carmilla_bridge_cart_lines( int $user_id ): array {
 	$lines = get_user_meta( $user_id, 'cb_cart', true );
 	return is_array( $lines ) ? array_values( $lines ) : array();
 }
@@ -192,7 +192,7 @@ function cb_cart_lines( int $user_id ): array {
 /**
  * Persist cart lines for a user.
  */
-function cb_save_cart_lines( int $user_id, array $lines ): void {
+function carmilla_bridge_save_cart_lines( int $user_id, array $lines ): void {
 	update_user_meta( $user_id, 'cb_cart', array_values( $lines ) );
 	update_user_meta( $user_id, 'cb_cart_updated', gmdate( 'c' ) );
 }
@@ -200,7 +200,7 @@ function cb_save_cart_lines( int $user_id, array $lines ): void {
 /**
  * Next monotonic cart line id for a user.
  */
-function cb_cart_next_id( int $user_id ): int {
+function carmilla_bridge_cart_next_id( int $user_id ): int {
 	$seq = (int) get_user_meta( $user_id, 'cb_cart_seq', true );
 	$seq++;
 	update_user_meta( $user_id, 'cb_cart_seq', $seq );
@@ -210,8 +210,8 @@ function cb_cart_next_id( int $user_id ): int {
 /**
  * Compute a coupon's discount amount against a subtotal (best-effort, headless).
  */
-function cb_coupon_discount( $code, float $subtotal, int $qty ): float {
-	if ( ! $code || ! cb_woo_active() || ! class_exists( 'WC_Coupon' ) ) {
+function carmilla_bridge_coupon_discount( $code, float $subtotal, int $qty ): float {
+	if ( ! $code || ! carmilla_bridge_woo_active() || ! class_exists( 'WC_Coupon' ) ) {
 		return 0.0;
 	}
 	$coupon = new WC_Coupon( $code );
@@ -233,12 +233,12 @@ function cb_coupon_discount( $code, float $subtotal, int $qty ): float {
 /**
  * Build a full CartResponse array for a user from stored lines + coupon.
  */
-function cb_cart_response( int $user_id ): array {
-	$lines  = cb_cart_lines( $user_id );
+function carmilla_bridge_cart_response( int $user_id ): array {
+	$lines  = carmilla_bridge_cart_lines( $user_id );
 	$items  = array();
 	$saved  = array();
 	foreach ( $lines as $line ) {
-		$dto = cb_cart_item_dto( $line );
+		$dto = carmilla_bridge_cart_item_dto( $line );
 		if ( ! $dto ) {
 			continue;
 		}
@@ -257,7 +257,7 @@ function cb_cart_response( int $user_id ): array {
 	}
 
 	$code     = get_user_meta( $user_id, 'cb_cart_coupon', true ) ?: null;
-	$discount = cb_coupon_discount( $code ? (string) $code : null, $subtotal, $total_qty );
+	$discount = carmilla_bridge_coupon_discount( $code ? (string) $code : null, $subtotal, $total_qty );
 
 	return array(
 		'items'               => $items,
@@ -274,7 +274,7 @@ function cb_cart_response( int $user_id ): array {
 /**
  * Map a WooCommerce order status to the app's status vocabulary.
  */
-function cb_order_status( string $wc_status ): string {
+function carmilla_bridge_order_status( string $wc_status ): string {
 	$wc_status = ltrim( $wc_status, 'w' ); // 'wc-processing' safety
 	$wc_status = str_replace( 'wc-', '', $wc_status );
 	switch ( $wc_status ) {
@@ -300,9 +300,9 @@ function cb_order_status( string $wc_status ): string {
  * SHIPPED, which WooCommerce has no native status for) wins over the mapping
  * from the WooCommerce status.
  */
-function cb_effective_order_status( WC_Order $order ): string {
+function carmilla_bridge_effective_order_status( WC_Order $order ): string {
 	$app = $order->get_meta( '_cb_app_status' );
-	return $app ?: cb_order_status( $order->get_status() );
+	return $app ?: carmilla_bridge_order_status( $order->get_status() );
 }
 
 /**
@@ -310,7 +310,7 @@ function cb_effective_order_status( WC_Order $order ): string {
  * (questions: [{text, options:[{text, correct}]}]). The correct option gets a
  * trailing "*". Inverse of CB_Academy_Controller::parse_quiz_lines.
  */
-function cb_build_quiz_lines( array $questions ): string {
+function carmilla_bridge_build_quiz_lines( array $questions ): string {
 	$lines = array();
 	foreach ( $questions as $q ) {
 		$parts = array( trim( (string) ( $q['text'] ?? '' ) ) );
@@ -327,7 +327,7 @@ function cb_build_quiz_lines( array $questions ): string {
  * Build line-based cb_questions meta for a psych test from an admin payload
  * (questions: [{text, options:[{text, score}]}]) -> «text | label=score , ...».
  */
-function cb_build_test_question_lines( array $questions ): string {
+function carmilla_bridge_build_test_question_lines( array $questions ): string {
 	$lines = array();
 	foreach ( $questions as $q ) {
 		$opts = array();
@@ -340,7 +340,7 @@ function cb_build_test_question_lines( array $questions ): string {
 }
 
 /** Build line-based cb_ranges meta -> «min | max | interpretation». */
-function cb_build_range_lines( array $ranges ): string {
+function carmilla_bridge_build_range_lines( array $ranges ): string {
 	$lines = array();
 	foreach ( $ranges as $r ) {
 		$lines[] = (int) ( $r['minScore'] ?? 0 ) . ' | ' . (int) ( $r['maxScore'] ?? 0 ) . ' | ' . trim( (string) ( $r['interpretation'] ?? '' ) );
@@ -352,7 +352,7 @@ function cb_build_range_lines( array $ranges ): string {
  * Therapist match questions — admin-managed (option cb_match_questions) with a
  * sensible default set when none are configured.
  */
-function cb_match_questions(): array {
+function carmilla_bridge_match_questions(): array {
 	$v = get_option( 'cb_match_questions', array() );
 	if ( is_array( $v ) && ! empty( $v ) ) {
 		return array_values( $v );
@@ -366,7 +366,7 @@ function cb_match_questions(): array {
 }
 
 /** Map an app order-status string to the closest WooCommerce status. */
-function cb_app_status_to_wc( string $status ): string {
+function carmilla_bridge_app_status_to_wc( string $status ): string {
 	switch ( strtoupper( $status ) ) {
 		case 'COMPLETED':
 		case 'DELIVERED':
@@ -388,17 +388,17 @@ function cb_app_status_to_wc( string $status ): string {
 
 // ---- addresses (user meta cb_addresses) -------------------------------------
 
-function cb_addresses( int $user_id ): array {
+function carmilla_bridge_addresses( int $user_id ): array {
 	$list = get_user_meta( $user_id, 'cb_addresses', true );
 	return is_array( $list ) ? array_values( $list ) : array();
 }
 
-function cb_save_addresses( int $user_id, array $list ): void {
+function carmilla_bridge_save_addresses( int $user_id, array $list ): void {
 	update_user_meta( $user_id, 'cb_addresses', array_values( $list ) );
 }
 
-function cb_find_address( int $user_id, int $id ) {
-	foreach ( cb_addresses( $user_id ) as $a ) {
+function carmilla_bridge_find_address( int $user_id, int $id ) {
+	foreach ( carmilla_bridge_addresses( $user_id ) as $a ) {
 		if ( (int) $a['id'] === $id ) {
 			return $a;
 		}
@@ -409,7 +409,7 @@ function cb_find_address( int $user_id, int $id ) {
 /**
  * Shape a stored address array into an AddressResponse.
  */
-function cb_address_dto( array $a ): array {
+function carmilla_bridge_address_dto( array $a ): array {
 	return array(
 		'id'            => (int) ( $a['id'] ?? 0 ),
 		'receiverName'  => (string) ( $a['receiverName'] ?? '' ),
@@ -429,7 +429,7 @@ function cb_address_dto( array $a ): array {
  * Shape a stored address into the order's AddressSnapshotResponse (all fields
  * present; snapshot is embedded in the order and never null on the app side).
  */
-function cb_address_snapshot( $a ) {
+function carmilla_bridge_address_snapshot( $a ) {
 	$a = is_array( $a ) ? $a : array();
 	return array(
 		'receiverName'  => (string) ( $a['receiverName'] ?? '' ),
@@ -445,35 +445,35 @@ function cb_address_snapshot( $a ) {
 
 // ---- ZarinPal gateway (shared by payment + wallet top-up) -------------------
 
-function cb_zp_merchant(): string {
+function carmilla_bridge_zp_merchant(): string {
 	return (string) get_option( 'cb_zarinpal_merchant', defined( 'CB_ZARINPAL_MERCHANT' ) ? CB_ZARINPAL_MERCHANT : '' );
 }
 
-function cb_zp_is_sandbox(): bool {
+function carmilla_bridge_zp_is_sandbox(): bool {
 	return get_option( 'cb_zarinpal_sandbox', '' ) === '1';
 }
 
-function cb_zp_base(): string {
-	return cb_zp_is_sandbox() ? 'https://sandbox.zarinpal.com' : 'https://api.zarinpal.com';
+function carmilla_bridge_zp_base(): string {
+	return carmilla_bridge_zp_is_sandbox() ? 'https://sandbox.zarinpal.com' : 'https://api.zarinpal.com';
 }
 
-function cb_zp_startpay( string $authority ): string {
-	$base = cb_zp_is_sandbox() ? 'https://sandbox.zarinpal.com/pg/StartPay/' : 'https://www.zarinpal.com/pg/StartPay/';
+function carmilla_bridge_zp_startpay( string $authority ): string {
+	$base = carmilla_bridge_zp_is_sandbox() ? 'https://sandbox.zarinpal.com/pg/StartPay/' : 'https://www.zarinpal.com/pg/StartPay/';
 	return $base . $authority;
 }
 
 /** Toman total -> Rial amount for the gateway (filterable for Rial stores). */
-function cb_zp_amount( float $total ): int {
+function carmilla_bridge_zp_amount( float $total ): int {
 	return (int) apply_filters( 'cb_zarinpal_amount', (int) round( $total * 10 ), $total );
 }
 
 /** Create a payment request; returns the authority string or null on failure. */
-function cb_zp_request( int $amount, string $callback, string $description ) {
-	$merchant = cb_zp_merchant();
+function carmilla_bridge_zp_request( int $amount, string $callback, string $description ) {
+	$merchant = carmilla_bridge_zp_merchant();
 	if ( ! $merchant ) {
 		return null;
 	}
-	$response = wp_remote_post( cb_zp_base() . '/pg/v4/payment/request.json', array(
+	$response = wp_remote_post( carmilla_bridge_zp_base() . '/pg/v4/payment/request.json', array(
 		'headers' => array( 'Content-Type' => 'application/json', 'Accept' => 'application/json' ),
 		'timeout' => 20,
 		'body'    => wp_json_encode( array(
@@ -495,12 +495,12 @@ function cb_zp_request( int $amount, string $callback, string $description ) {
 }
 
 /** Verify a payment; returns the ref_id string on success, null otherwise. */
-function cb_zp_verify( int $amount, string $authority ) {
-	$response = wp_remote_post( cb_zp_base() . '/pg/v4/payment/verify.json', array(
+function carmilla_bridge_zp_verify( int $amount, string $authority ) {
+	$response = wp_remote_post( carmilla_bridge_zp_base() . '/pg/v4/payment/verify.json', array(
 		'headers' => array( 'Content-Type' => 'application/json', 'Accept' => 'application/json' ),
 		'timeout' => 20,
 		'body'    => wp_json_encode( array(
-			'merchant_id' => cb_zp_merchant(),
+			'merchant_id' => carmilla_bridge_zp_merchant(),
 			'amount'      => $amount,
 			'authority'   => $authority,
 		) ),
@@ -517,7 +517,7 @@ function cb_zp_verify( int $amount, string $authority ) {
 }
 
 /** Deep-link URL back into the app after a gateway round-trip. */
-function cb_app_return_url( array $args ): string {
+function carmilla_bridge_app_return_url( array $args ): string {
 	$base = get_option( 'cb_app_return_url', 'carmilla://payment/result' );
 	return add_query_arg( $args, $base );
 }
@@ -527,7 +527,7 @@ function cb_app_return_url( array $args ): string {
  * (therapist_id, slot_time) so concurrent bookings of the same slot are
  * rejected at the database level — the atomic slot lock the clinic relies on.
  */
-function cb_create_tables(): void {
+function carmilla_bridge_create_tables(): void {
 	global $wpdb;
 	$charset = $wpdb->get_charset_collate();
 	$table   = $wpdb->prefix . 'cb_bookings';
@@ -544,7 +544,7 @@ function cb_create_tables(): void {
 	) $charset;" );
 }
 
-function cb_bookings_table(): string {
+function carmilla_bridge_bookings_table(): string {
 	global $wpdb;
 	return $wpdb->prefix . 'cb_bookings';
 }
@@ -554,7 +554,7 @@ function cb_bookings_table(): string {
  * favorites, recently-viewed, bundles and frequently-bought-together).
  * Favorites are read from user meta cb_wishlist (theme-compatible).
  */
-function cb_product_summary_dto( WC_Product $product, int $user_id = 0 ): array {
+function carmilla_bridge_product_summary_dto( WC_Product $product, int $user_id = 0 ): array {
 	$cats   = $product->get_category_ids();
 	$cat_id = $cats ? (int) $cats[0] : null;
 

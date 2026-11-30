@@ -371,15 +371,15 @@ class CB_Academy_Controller {
 		foreach ( $posts as $c ) {
 			$out[] = $this->summary_dto( $c, $uid );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function get_course( WP_REST_Request $request ): WP_REST_Response {
 		$course = get_page_by_path( sanitize_title( $request['slug'] ), OBJECT, 'cb_course' );
 		if ( ! $course ) {
-			return cb_error( 'دوره یافت نشد', 404, 'NOT_FOUND', 'api/courses' );
+			return carmilla_bridge_error( 'دوره یافت نشد', 404, 'NOT_FOUND', 'api/courses' );
 		}
-		return cb_response( $this->detail_dto( $course, get_current_user_id() ) );
+		return carmilla_bridge_response( $this->detail_dto( $course, get_current_user_id() ) );
 	}
 
 	public function my_courses(): WP_REST_Response {
@@ -391,14 +391,14 @@ class CB_Academy_Controller {
 				$out[] = $this->summary_dto( $c, $uid );
 			}
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function enroll( WP_REST_Request $request ): WP_REST_Response {
 		$id     = (int) $request['id'];
 		$course = get_post( $id );
 		if ( ! $course || $course->post_type !== 'cb_course' ) {
-			return cb_error( 'دوره یافت نشد', 404, 'NOT_FOUND', 'api/academy' );
+			return carmilla_bridge_error( 'دوره یافت نشد', 404, 'NOT_FOUND', 'api/academy' );
 		}
 		$uid = get_current_user_id();
 		// Free course: mark enrolled by seeding an (empty) progress record.
@@ -408,14 +408,14 @@ class CB_Academy_Controller {
 				update_user_meta( $uid, "cb_course_prog_$id", array() );
 			}
 		}
-		return cb_response( $this->detail_dto( $course, $uid ) );
+		return carmilla_bridge_response( $this->detail_dto( $course, $uid ) );
 	}
 
 	public function lesson_progress( WP_REST_Request $request ): WP_REST_Response {
 		list( $course_id, $index ) = self::decode_lesson( (int) $request['lid'] );
 		$course = get_post( $course_id );
 		if ( ! $course || $course->post_type !== 'cb_course' ) {
-			return cb_error( 'درس یافت نشد', 404, 'NOT_FOUND', 'api/academy/lessons' );
+			return carmilla_bridge_error( 'درس یافت نشد', 404, 'NOT_FOUND', 'api/academy/lessons' );
 		}
 		$uid       = get_current_user_id();
 		$completed = $request->get_json_params()['completed'] ?? null;
@@ -427,7 +427,7 @@ class CB_Academy_Controller {
 		}
 		update_user_meta( $uid, "cb_course_prog_$course_id", array_values( $done ) );
 		$total = count( $this->lessons( $course_id ) );
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'courseId'         => $course_id,
 			'totalLessons'     => $total,
 			'completedLessons' => count( $done ),
@@ -444,7 +444,7 @@ class CB_Academy_Controller {
 			unset( $q['_correct'] );
 		}
 		unset( $q );
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'courseId'      => $id,
 			'title'         => 'آزمونِ پایانِ دوره',
 			'passScore'     => $this->pass_score( $id ),
@@ -460,7 +460,7 @@ class CB_Academy_Controller {
 		$answers   = (array) ( $request->get_json_params()['answers'] ?? array() );
 		$questions = $this->quiz_questions( $id, true );
 		if ( empty( $questions ) ) {
-			return cb_error( 'این دوره آزمون ندارد', 400, 'NO_QUIZ', 'api/academy' );
+			return carmilla_bridge_error( 'این دوره آزمون ندارد', 400, 'NO_QUIZ', 'api/academy' );
 		}
 		$correct = 0;
 		foreach ( $questions as $q ) {
@@ -477,7 +477,7 @@ class CB_Academy_Controller {
 			update_user_meta( $uid, "cb_quiz_passed_$id", 1 );
 			$cert = $this->issue_certificate( $id, $uid );
 		}
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'courseId'          => $id,
 			'score'             => $score,
 			'passed'            => $passed,
@@ -496,7 +496,7 @@ class CB_Academy_Controller {
 			unset( $q['_correct'] );
 		}
 		unset( $q );
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'lessonId'      => $lid,
 			'title'         => is_array( $stored ) ? ( $stored['title'] ?? 'آزمونِ این درس' ) : 'آزمونِ این درس',
 			'passScore'     => is_array( $stored ) ? (int) ( $stored['passScore'] ?? 60 ) : 60,
@@ -525,7 +525,7 @@ class CB_Academy_Controller {
 		if ( $passed ) {
 			update_user_meta( get_current_user_id(), "cb_lquiz_passed_{$course_id}_{$index}", 1 );
 		}
-		return cb_response( array( 'lessonId' => $lid, 'score' => $score, 'passed' => $passed, 'passScore' => $pass ) );
+		return carmilla_bridge_response( array( 'lessonId' => $lid, 'score' => $score, 'passed' => $passed, 'passScore' => $pass ) );
 	}
 
 	public function certificates(): WP_REST_Response {
@@ -542,21 +542,21 @@ class CB_Academy_Controller {
 				'userName'    => $c['userName'] ?? null,
 			);
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function verify_certificate( WP_REST_Request $request ): WP_REST_Response {
 		$number = (string) $request['num'];
 		$index  = get_option( 'cb_cert_index', array() );
 		if ( isset( $index[ $number ] ) ) {
-			return cb_response( array(
+			return carmilla_bridge_response( array(
 				'valid'       => true,
 				'courseTitle' => $index[ $number ]['courseTitle'] ?? null,
 				'certNumber'  => $number,
 				'issuedAt'    => $index[ $number ]['issuedAt'] ?? null,
 			) );
 		}
-		return cb_response( array( 'valid' => false, 'courseTitle' => null, 'certNumber' => $number, 'issuedAt' => null ) );
+		return carmilla_bridge_response( array( 'valid' => false, 'courseTitle' => null, 'certNumber' => $number, 'issuedAt' => null ) );
 	}
 
 	public function waitlist( WP_REST_Request $request ): WP_REST_Response {
@@ -568,7 +568,7 @@ class CB_Academy_Controller {
 			$list[] = $uid;
 			update_option( $key, $list, false );
 		}
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'courseId' => $id,
 			'joined'   => true,
 			'position' => array_search( $uid, array_values( $list ), true ) + 1,
@@ -577,7 +577,7 @@ class CB_Academy_Controller {
 
 	public function mark_update_seen( WP_REST_Request $request ): WP_REST_Response {
 		update_user_meta( get_current_user_id(), 'cb_course_seen_' . (int) $request['id'], gmdate( 'c' ) );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	// ---- placement quiz -----------------------------------------------------
@@ -594,13 +594,13 @@ class CB_Academy_Controller {
 	}
 
 	public function placement_quiz(): WP_REST_Response {
-		return cb_response( array( 'questions' => $this->placement_defaults() ) );
+		return carmilla_bridge_response( array( 'questions' => $this->placement_defaults() ) );
 	}
 
 	public function placement_submit( WP_REST_Request $request ): WP_REST_Response {
 		$answers = (array) ( $request->get_json_params()['answers'] ?? array() );
 		$total = array_sum( array_map( "intval", $answers ) );
-		return cb_response( self::placement_level( $total ) );
+		return carmilla_bridge_response( self::placement_level( $total ) );
 	}
 
 	// ---- project assessment (option-backed submissions) ---------------------
@@ -656,26 +656,26 @@ class CB_Academy_Controller {
 		$body = $request->get_json_params();
 		$url  = esc_url_raw( (string) ( $body['fileUrl'] ?? '' ) );
 		if ( ! $url ) {
-			return cb_error( 'لینکِ فایل نامعتبر است', 400, 'INVALID_URL', 'api/academy' );
+			return carmilla_bridge_error( 'لینکِ فایل نامعتبر است', 400, 'INVALID_URL', 'api/academy' );
 		}
-		return cb_response( $this->submission_dto( $this->store_submission( $id, get_current_user_id(), $url, isset( $body['note'] ) ? sanitize_text_field( (string) $body['note'] ) : null ) ), 201 );
+		return carmilla_bridge_response( $this->submission_dto( $this->store_submission( $id, get_current_user_id(), $url, isset( $body['note'] ) ? sanitize_text_field( (string) $body['note'] ) : null ) ), 201 );
 	}
 
 	public function submit_project_file( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( empty( $_FILES['file'] ) ) {
-			return cb_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/academy' );
+			return carmilla_bridge_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/academy' );
 		}
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		$attachment_id = media_handle_upload( 'file', 0 );
 		if ( is_wp_error( $attachment_id ) ) {
-			return cb_error( 'آپلود ناموفق بود', 400, 'UPLOAD_FAILED', 'api/academy' );
+			return carmilla_bridge_error( 'آپلود ناموفق بود', 400, 'UPLOAD_FAILED', 'api/academy' );
 		}
 		$url  = wp_get_attachment_url( $attachment_id );
 		$note = $request->get_param( 'note' );
-		return cb_response( $this->submission_dto( $this->store_submission( $id, get_current_user_id(), (string) $url, $note ? sanitize_text_field( (string) $note ) : null ) ), 201 );
+		return carmilla_bridge_response( $this->submission_dto( $this->store_submission( $id, get_current_user_id(), (string) $url, $note ? sanitize_text_field( (string) $note ) : null ) ), 201 );
 	}
 
 	public function my_project( WP_REST_Request $request ): WP_REST_Response {
@@ -683,10 +683,10 @@ class CB_Academy_Controller {
 		$uid = get_current_user_id();
 		foreach ( $this->submissions() as $s ) {
 			if ( (int) $s['courseId'] === $id && (int) $s['userId'] === $uid ) {
-				return cb_response( array( 'found' => true, 'submission' => $this->submission_dto( $s ) ) );
+				return carmilla_bridge_response( array( 'found' => true, 'submission' => $this->submission_dto( $s ) ) );
 			}
 		}
-		return cb_response( array( 'found' => false, 'submission' => null ) );
+		return carmilla_bridge_response( array( 'found' => false, 'submission' => null ) );
 	}
 
 	public function peer_submissions( WP_REST_Request $request ): WP_REST_Response {
@@ -698,7 +698,7 @@ class CB_Academy_Controller {
 				$out[] = $this->submission_dto( $s );
 			}
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	// ---- peer comments (option-backed by submission id) ---------------------
@@ -706,14 +706,14 @@ class CB_Academy_Controller {
 	public function peer_comments( WP_REST_Request $request ): WP_REST_Response {
 		$sid  = (int) $request['sid'];
 		$list = (array) get_option( "cb_peer_comments_$sid", array() );
-		return cb_response( array_values( $list ) );
+		return carmilla_bridge_response( array_values( $list ) );
 	}
 
 	public function add_peer_comment( WP_REST_Request $request ): WP_REST_Response {
 		$sid     = (int) $request['sid'];
 		$comment = sanitize_text_field( (string) ( $request->get_json_params()['comment'] ?? '' ) );
 		if ( $comment === '' ) {
-			return cb_error( 'متنِ نقد خالی است', 400, 'EMPTY', 'api/academy/project' );
+			return carmilla_bridge_error( 'متنِ نقد خالی است', 400, 'EMPTY', 'api/academy/project' );
 		}
 		$key   = "cb_peer_comments_$sid";
 		$list  = (array) get_option( $key, array() );
@@ -727,7 +727,7 @@ class CB_Academy_Controller {
 		);
 		$list[] = $entry;
 		update_option( $key, $list, false );
-		return cb_response( $entry, 201 );
+		return carmilla_bridge_response( $entry, 201 );
 	}
 
 	// ---- lesson questions (comments on the course, tagged by lesson) --------
@@ -743,10 +743,10 @@ class CB_Academy_Controller {
 				'userName'  => $c->comment_author ?: null,
 				'content'   => $c->comment_content,
 				'parentId'  => $c->comment_parent ? (int) $c->comment_parent : null,
-				'createdAt' => cb_iso( $c->comment_date_gmt ),
+				'createdAt' => carmilla_bridge_iso( $c->comment_date_gmt ),
 			);
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function create_lesson_question( WP_REST_Request $request ): WP_REST_Response {
@@ -764,17 +764,17 @@ class CB_Academy_Controller {
 			'comment_approved' => 1,
 		) );
 		if ( ! $cid ) {
-			return cb_error( 'ثبت پرسش ناموفق بود', 400, 'CREATE_FAILED', 'api/academy/lessons' );
+			return carmilla_bridge_error( 'ثبت پرسش ناموفق بود', 400, 'CREATE_FAILED', 'api/academy/lessons' );
 		}
 		add_comment_meta( $cid, 'lesson_index', $index );
 		$c = get_comment( $cid );
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'id'        => (int) $c->comment_ID,
 			'userId'    => (int) $c->user_id,
 			'userName'  => $c->comment_author ?: null,
 			'content'   => $c->comment_content,
 			'parentId'  => $c->comment_parent ? (int) $c->comment_parent : null,
-			'createdAt' => cb_iso( $c->comment_date_gmt ),
+			'createdAt' => carmilla_bridge_iso( $c->comment_date_gmt ),
 		), 201 );
 	}
 
@@ -799,11 +799,11 @@ class CB_Academy_Controller {
 		);
 		$list[] = $entry;
 		update_user_meta( $uid, 'cb_course_refunds', $list );
-		return cb_response( $entry, 201 );
+		return carmilla_bridge_response( $entry, 201 );
 	}
 
 	public function refund_mine(): WP_REST_Response {
 		$list = get_user_meta( get_current_user_id(), 'cb_course_refunds', true );
-		return cb_response( is_array( $list ) ? array_values( $list ) : array() );
+		return carmilla_bridge_response( is_array( $list ) ? array_values( $list ) : array() );
 	}
 }

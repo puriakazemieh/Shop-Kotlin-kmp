@@ -383,8 +383,8 @@ class CartOrderService {
 		}
 
 		$address_id = isset( $body['addressId'] ) ? (int) $body['addressId'] : 0;
-		if ( $address_id && function_exists( 'cb_find_address' ) ) {
-			$addr = cb_find_address( $user_id, $address_id );
+		if ( $address_id && function_exists( 'carmilla_bridge_find_address' ) ) {
+			$addr = carmilla_bridge_find_address( $user_id, $address_id );
 			if ( $addr ) {
 				$order->set_address( [
 					'first_name' => $addr['receiverName'] ?? '',

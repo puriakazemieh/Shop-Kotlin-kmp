@@ -25,7 +25,7 @@ class CB_Media_Controller {
 	public function upload( WP_REST_Request $request ) {
 		$files = $request->get_file_params();
 		if ( empty( $files['file'] ) ) {
-			return cb_error( 'فایلی ارسال نشده است.', 400, 'NO_FILE' );
+			return carmilla_bridge_error( 'فایلی ارسال نشده است.', 400, 'NO_FILE' );
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -37,9 +37,9 @@ class CB_Media_Controller {
 		$attachment_id  = media_handle_upload( 'file', 0 );
 
 		if ( is_wp_error( $attachment_id ) ) {
-			return cb_error( $attachment_id->get_error_message(), 400, 'UPLOAD_FAILED' );
+			return carmilla_bridge_error( $attachment_id->get_error_message(), 400, 'UPLOAD_FAILED' );
 		}
 
-		return cb_response( array( 'url' => wp_get_attachment_url( $attachment_id ) ), 200 );
+		return carmilla_bridge_response( array( 'url' => wp_get_attachment_url( $attachment_id ) ), 200 );
 	}
 }

@@ -38,19 +38,19 @@ class CB_Admin_Bundle_Controller {
 	}
 
 	public function list_bundles(): WP_REST_Response {
-		if ( ! cb_woo_active() ) {
-			return cb_response( array() );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_response( array() );
 		}
 		$out = array();
 		foreach ( wc_get_products( array( 'type' => 'grouped', 'status' => array( 'publish', 'draft' ), 'limit' => 100 ) ) as $g ) {
 			$out[] = $this->dto( $g );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function create_bundle( WP_REST_Request $request ): WP_REST_Response {
-		if ( ! cb_woo_active() ) {
-			return cb_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/admin/bundles' );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/admin/bundles' );
 		}
 		$b = $request->get_json_params();
 		$g = new WC_Product_Grouped();
@@ -60,13 +60,13 @@ class CB_Admin_Bundle_Controller {
 		$g->set_children( array_map( 'intval', (array) ( $b['memberProductIds'] ?? array() ) ) );
 		$g->set_status( ( isset( $b['isActive'] ) && ! $b['isActive'] ) ? 'draft' : 'publish' );
 		$g->save();
-		return cb_response( array( 'id' => (int) $g->get_id() ), 201 );
+		return carmilla_bridge_response( array( 'id' => (int) $g->get_id() ), 201 );
 	}
 
 	public function update_bundle( WP_REST_Request $request ): WP_REST_Response {
-		$g = cb_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
+		$g = carmilla_bridge_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
 		if ( ! $g || ! $g->is_type( 'grouped' ) ) {
-			return cb_error( 'مجموعه یافت نشد', 404, 'NOT_FOUND', 'api/admin/bundles' );
+			return carmilla_bridge_error( 'مجموعه یافت نشد', 404, 'NOT_FOUND', 'api/admin/bundles' );
 		}
 		$b = $request->get_json_params();
 		if ( isset( $b['title'] ) ) {
@@ -82,14 +82,14 @@ class CB_Admin_Bundle_Controller {
 			$g->set_status( $b['isActive'] ? 'publish' : 'draft' );
 		}
 		$g->save();
-		return cb_response( $this->dto( $g ) );
+		return carmilla_bridge_response( $this->dto( $g ) );
 	}
 
 	public function delete_bundle( WP_REST_Request $request ): WP_REST_Response {
-		$g = cb_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
+		$g = carmilla_bridge_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
 		if ( $g && $g->is_type( 'grouped' ) ) {
 			$g->delete( true );
 		}
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 }

@@ -1,6 +1,6 @@
 # P04-WP-PREFIX-CODE-058A — Migrate Bridge global helper functions to `carmilla_bridge_`
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress / CODE
 - Priority/Risk/Size: P2 / MEDIUM / M
 - Owner: AI
@@ -13,4 +13,4 @@ Rename all 39 global `cb_*` helper functions in `wordpress/carmilla-bridge/inclu
 
 ## Completion record
 
-- Final status: READY (decomposed from `P04-WP-PREFIX-CODE-058`).
+- Final status: DONE on 2026-11-30; all 39 global helper functions in `includes/helpers.php`, internal callers across 35 Bridge PHP files, and 2 shared `carmilla-core` callers migrated to `carmilla_bridge_*`. Verified via `php -l`, `smoke-phase2/6/7`, `test-admin-pagination-054.php` (6/6), and `verify-all-phase04-real-wp.php` (78/78). Evidence: `docs/evidence/P04-WP-PREFIX-CODE-058A/summary.md`.

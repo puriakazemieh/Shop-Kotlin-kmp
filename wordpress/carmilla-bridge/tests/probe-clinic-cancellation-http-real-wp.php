@@ -40,7 +40,7 @@ require_once '/var/www/html/wp-content/plugins/carmilla-bridge/includes/helpers.
 require_once '/var/www/html/wp-content/plugins/carmilla-bridge/includes/class-cb-jwt.php';
 
 global $wpdb;
-cb_create_tables();
+carmilla_bridge_create_tables();
 
 $failed = 0;
 $check = static function ( bool $ok, string $label ) use ( &$failed ): void {
@@ -98,7 +98,7 @@ update_post_meta( $appointment_id, 'cb_therapist_id', $therapist_id );
 update_post_meta( $appointment_id, 'cb_slot', $slot );
 update_post_meta( $appointment_id, 'cb_status', 'PENDING' );
 
-$table = cb_bookings_table();
+$table = carmilla_bridge_bookings_table();
 $wpdb->insert( $table, array(
 	'therapist_id'   => $therapist_id,
 	'slot_time'      => $slot,

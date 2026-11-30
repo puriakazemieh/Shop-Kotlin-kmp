@@ -71,18 +71,18 @@ class CB_Interaction_Controller {
 	// ---- reviews ------------------------------------------------------------
 
 	public function list_reviews( WP_REST_Request $request ): WP_REST_Response {
-		return cb_response( $this->tree( (int) $request['id'], self::T_REVIEW, true ) );
+		return carmilla_bridge_response( $this->tree( (int) $request['id'], self::T_REVIEW, true ) );
 	}
 
 	public function create_review( WP_REST_Request $request ): WP_REST_Response {
 		$body       = $request->get_json_params();
 		$product_id = (int) ( $body['productId'] ?? 0 );
 		if ( ! get_post( $product_id ) ) {
-			return cb_error( 'محصول یافت نشد', 404, 'NOT_FOUND', 'api/reviews' );
+			return carmilla_bridge_error( 'محصول یافت نشد', 404, 'NOT_FOUND', 'api/reviews' );
 		}
 		$id = $this->insert_comment( $product_id, self::T_REVIEW, (string) ( $body['comment'] ?? '' ), (int) ( $body['parentId'] ?? 0 ) );
 		if ( ! $id ) {
-			return cb_error( 'ثبت نظر ناموفق بود', 400, 'CREATE_FAILED', 'api/reviews' );
+			return carmilla_bridge_error( 'ثبت نظر ناموفق بود', 400, 'CREATE_FAILED', 'api/reviews' );
 		}
 		if ( isset( $body['rating'] ) && $body['rating'] !== null ) {
 			add_comment_meta( $id, 'rating', max( 1, min( 5, (int) $body['rating'] ) ) );
@@ -93,20 +93,20 @@ class CB_Interaction_Controller {
 				add_comment_meta( $id, 'verified', 1 );
 			}
 		}
-		return cb_response( $this->review_dto( get_comment( $id ), true ), 201 );
+		return carmilla_bridge_response( $this->review_dto( get_comment( $id ), true ), 201 );
 	}
 
 	public function update_review( WP_REST_Request $request ): WP_REST_Response {
 		$comment = $this->owned_comment( (int) $request['id'], self::T_REVIEW );
 		if ( ! $comment ) {
-			return cb_error( 'نظر یافت نشد', 404, 'NOT_FOUND', 'api/reviews' );
+			return carmilla_bridge_error( 'نظر یافت نشد', 404, 'NOT_FOUND', 'api/reviews' );
 		}
 		$body = $request->get_json_params();
 		wp_update_comment( array( 'comment_ID' => $comment->comment_ID, 'comment_content' => sanitize_textarea_field( (string) ( $body['comment'] ?? $comment->comment_content ) ) ) );
 		if ( array_key_exists( 'rating', $body ) && $body['rating'] !== null ) {
 			update_comment_meta( $comment->comment_ID, 'rating', max( 1, min( 5, (int) $body['rating'] ) ) );
 		}
-		return cb_response( $this->review_dto( get_comment( $comment->comment_ID ), true ) );
+		return carmilla_bridge_response( $this->review_dto( get_comment( $comment->comment_ID ), true ) );
 	}
 
 	public function delete_review( WP_REST_Request $request ): WP_REST_Response {
@@ -116,39 +116,39 @@ class CB_Interaction_Controller {
 	public function helpful( WP_REST_Request $request ): WP_REST_Response {
 		$comment = get_comment( (int) $request['id'] );
 		if ( ! $comment ) {
-			return cb_error( 'نظر یافت نشد', 404, 'NOT_FOUND', 'api/reviews' );
+			return carmilla_bridge_error( 'نظر یافت نشد', 404, 'NOT_FOUND', 'api/reviews' );
 		}
 		$count = (int) get_comment_meta( $comment->comment_ID, 'cb_helpful', true ) + 1;
 		update_comment_meta( $comment->comment_ID, 'cb_helpful', $count );
-		return cb_response( $this->review_dto( $comment, true ) );
+		return carmilla_bridge_response( $this->review_dto( $comment, true ) );
 	}
 
 	// ---- questions ----------------------------------------------------------
 
 	public function list_questions( WP_REST_Request $request ): WP_REST_Response {
-		return cb_response( $this->tree( (int) $request['id'], self::T_QNA, false ) );
+		return carmilla_bridge_response( $this->tree( (int) $request['id'], self::T_QNA, false ) );
 	}
 
 	public function create_question( WP_REST_Request $request ): WP_REST_Response {
 		$body       = $request->get_json_params();
 		$product_id = (int) ( $body['productId'] ?? 0 );
 		if ( ! get_post( $product_id ) ) {
-			return cb_error( 'محصول یافت نشد', 404, 'NOT_FOUND', 'api/questions' );
+			return carmilla_bridge_error( 'محصول یافت نشد', 404, 'NOT_FOUND', 'api/questions' );
 		}
 		$id = $this->insert_comment( $product_id, self::T_QNA, (string) ( $body['content'] ?? '' ), (int) ( $body['parentId'] ?? 0 ) );
 		if ( ! $id ) {
-			return cb_error( 'ثبت پرسش ناموفق بود', 400, 'CREATE_FAILED', 'api/questions' );
+			return carmilla_bridge_error( 'ثبت پرسش ناموفق بود', 400, 'CREATE_FAILED', 'api/questions' );
 		}
-		return cb_response( $this->question_dto( get_comment( $id ), true ), 201 );
+		return carmilla_bridge_response( $this->question_dto( get_comment( $id ), true ), 201 );
 	}
 
 	public function update_question( WP_REST_Request $request ): WP_REST_Response {
 		$comment = $this->owned_comment( (int) $request['id'], self::T_QNA );
 		if ( ! $comment ) {
-			return cb_error( 'پرسش یافت نشد', 404, 'NOT_FOUND', 'api/questions' );
+			return carmilla_bridge_error( 'پرسش یافت نشد', 404, 'NOT_FOUND', 'api/questions' );
 		}
 		wp_update_comment( array( 'comment_ID' => $comment->comment_ID, 'comment_content' => sanitize_textarea_field( (string) ( $request->get_json_params()['content'] ?? $comment->comment_content ) ) ) );
-		return cb_response( $this->question_dto( get_comment( $comment->comment_ID ), true ) );
+		return carmilla_bridge_response( $this->question_dto( get_comment( $comment->comment_ID ), true ) );
 	}
 
 	public function delete_question( WP_REST_Request $request ): WP_REST_Response {
@@ -187,10 +187,10 @@ class CB_Interaction_Controller {
 	private function delete_comment( int $id, string $type, string $path ): WP_REST_Response {
 		$comment = $this->owned_comment( $id, $type );
 		if ( ! $comment ) {
-			return cb_error( 'یافت نشد', 404, 'NOT_FOUND', $path );
+			return carmilla_bridge_error( 'یافت نشد', 404, 'NOT_FOUND', $path );
 		}
 		wp_delete_comment( $comment->comment_ID, true );
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	/** Build the top-level list with nested replies for a product + type. */
@@ -237,7 +237,7 @@ class CB_Interaction_Controller {
 			'rating'            => $rating !== '' ? (int) $rating : null,
 			'comment'           => $comment->comment_content,
 			'replies'           => $with_replies ? $this->replies( $comment, true ) : array(),
-			'createdAt'         => cb_iso( $comment->comment_date_gmt ),
+			'createdAt'         => carmilla_bridge_iso( $comment->comment_date_gmt ),
 			'isSupport'         => $this->is_support( $comment ),
 			'verifiedPurchase'  => (bool) get_comment_meta( $comment->comment_ID, 'verified', true ),
 		);
@@ -250,7 +250,7 @@ class CB_Interaction_Controller {
 			'userName'  => $comment->comment_author ?: 'کاربر',
 			'content'   => $comment->comment_content,
 			'replies'   => $with_replies ? $this->replies( $comment, false ) : array(),
-			'createdAt' => cb_iso( $comment->comment_date_gmt ),
+			'createdAt' => carmilla_bridge_iso( $comment->comment_date_gmt ),
 			'isSupport' => $this->is_support( $comment ),
 		);
 	}

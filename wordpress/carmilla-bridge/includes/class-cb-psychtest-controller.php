@@ -230,15 +230,15 @@ class CB_Psychtest_Controller {
 		foreach ( $posts as $t ) {
 			$out[] = $this->summary_dto( $t, $uid );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function test_detail( WP_REST_Request $request ): WP_REST_Response {
 		$t = get_page_by_path( sanitize_title( $request['slug'] ), OBJECT, 'cb_psychtest' );
 		if ( ! $t ) {
-			return cb_error( 'تست یافت نشد', 404, 'NOT_FOUND', 'api/psych-tests' );
+			return carmilla_bridge_error( 'تست یافت نشد', 404, 'NOT_FOUND', 'api/psych-tests' );
 		}
-		return cb_response( $this->detail_dto( $t, get_current_user_id() ) );
+		return carmilla_bridge_response( $this->detail_dto( $t, get_current_user_id() ) );
 	}
 
 	public function my_tests(): WP_REST_Response {
@@ -263,7 +263,7 @@ class CB_Psychtest_Controller {
 			}
 		}
 		$this->save_attempts( $uid, $attempts );
-		return cb_response( array_map( array( $this, 'attempt_dto' ), $attempts ) );
+		return carmilla_bridge_response( array_map( array( $this, 'attempt_dto' ), $attempts ) );
 	}
 
 	private function next_attempt_id( int $uid ): int {
@@ -285,13 +285,13 @@ class CB_Psychtest_Controller {
 		$uid = get_current_user_id();
 		$a   = $this->find_attempt( $uid, (int) $request['id'] );
 		if ( ! $a ) {
-			return cb_error( 'آزمون یافت نشد', 404, 'NOT_FOUND', 'api/my-psych-tests' );
+			return carmilla_bridge_error( 'آزمون یافت نشد', 404, 'NOT_FOUND', 'api/my-psych-tests' );
 		}
 		$t = get_post( (int) $a['testId'] );
 		if ( ! $t ) {
-			return cb_error( 'تست یافت نشد', 404, 'NOT_FOUND', 'api/my-psych-tests' );
+			return carmilla_bridge_error( 'تست یافت نشد', 404, 'NOT_FOUND', 'api/my-psych-tests' );
 		}
-		return cb_response( $this->detail_dto( $t, $uid ) );
+		return carmilla_bridge_response( $this->detail_dto( $t, $uid ) );
 	}
 
 	public function submit( WP_REST_Request $request ): WP_REST_Response {
@@ -306,7 +306,7 @@ class CB_Psychtest_Controller {
 			}
 		}
 		if ( $idx === null ) {
-			return cb_error( 'آزمون یافت نشد', 404, 'NOT_FOUND', 'api/my-psych-tests' );
+			return carmilla_bridge_error( 'آزمون یافت نشد', 404, 'NOT_FOUND', 'api/my-psych-tests' );
 		}
 		$test_id   = (int) $attempts[ $idx ]['testId'];
 		$answers   = (array) ( $request->get_json_params()['answers'] ?? array() );
@@ -325,6 +325,6 @@ class CB_Psychtest_Controller {
 		}
 		$attempts[ $idx ]['totalScore'] = $score;
 		$this->save_attempts( $uid, $attempts );
-		return cb_response( $this->attempt_dto( $attempts[ $idx ] ) );
+		return carmilla_bridge_response( $this->attempt_dto( $attempts[ $idx ] ) );
 	}
 }

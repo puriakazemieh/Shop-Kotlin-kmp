@@ -109,11 +109,11 @@ class CB_Blog_Controller {
 	// ---- public read --------------------------------------------------------
 
 	public function list_blogs( WP_REST_Request $request ) {
-		return cb_response( $this->query_blogs( $request, array( 'publish' ) ), 200 );
+		return carmilla_bridge_response( $this->query_blogs( $request, array( 'publish' ) ), 200 );
 	}
 
 	public function admin_list( WP_REST_Request $request ) {
-		return cb_response( $this->query_blogs( $request, array( 'publish', 'draft', 'pending', 'private' ) ), 200 );
+		return carmilla_bridge_response( $this->query_blogs( $request, array( 'publish', 'draft', 'pending', 'private' ) ), 200 );
 	}
 
 	private function query_blogs( WP_REST_Request $request, array $statuses ): array {
@@ -138,7 +138,7 @@ class CB_Blog_Controller {
 		foreach ( $query->posts as $post ) {
 			$items[] = $this->blog_response( $post, false );
 		}
-		return cb_page( $items, $page, $size, (int) $query->found_posts, (int) $query->max_num_pages );
+		return carmilla_bridge_page( $items, $page, $size, (int) $query->found_posts, (int) $query->max_num_pages );
 	}
 
 	public function featured( WP_REST_Request $request ) {
@@ -163,33 +163,33 @@ class CB_Blog_Controller {
 		foreach ( $query->posts as $post ) {
 			$items[] = $this->blog_response( $post, false );
 		}
-		return cb_response( cb_page( $items, $page, $size, (int) $query->found_posts, (int) $query->max_num_pages ), 200 );
+		return carmilla_bridge_response( carmilla_bridge_page( $items, $page, $size, (int) $query->found_posts, (int) $query->max_num_pages ), 200 );
 	}
 
 	public function get_blog( WP_REST_Request $request ) {
 		$post = $this->find_post( (string) $request['slug'], array( 'publish' ) );
 		if ( ! $post ) {
-			return cb_error( 'مقاله یافت نشد.', 404, 'BLOG_NOT_FOUND' );
+			return carmilla_bridge_error( 'مقاله یافت نشد.', 404, 'BLOG_NOT_FOUND' );
 		}
 		// Increment view count.
 		$views = (int) get_post_meta( $post->ID, 'cb_view_count', true );
 		update_post_meta( $post->ID, 'cb_view_count', $views + 1 );
 
-		return cb_response( $this->blog_response( $post, true ), 200 );
+		return carmilla_bridge_response( $this->blog_response( $post, true ), 200 );
 	}
 
 	public function admin_get( WP_REST_Request $request ) {
 		$post = $this->find_post( (string) $request['slug'], array( 'publish', 'draft', 'pending', 'private' ) );
 		if ( ! $post ) {
-			return cb_error( 'مقاله یافت نشد.', 404, 'BLOG_NOT_FOUND' );
+			return carmilla_bridge_error( 'مقاله یافت نشد.', 404, 'BLOG_NOT_FOUND' );
 		}
-		return cb_response( $this->blog_response( $post, true ), 200 );
+		return carmilla_bridge_response( $this->blog_response( $post, true ), 200 );
 	}
 
 	public function related( WP_REST_Request $request ) {
 		$post = $this->find_post( (string) $request['slug'], array( 'publish' ) );
 		if ( ! $post ) {
-			return cb_response( array(), 200 );
+			return carmilla_bridge_response( array(), 200 );
 		}
 		$cats  = wp_get_post_categories( $post->ID );
 		$query = new WP_Query( array(
@@ -203,7 +203,7 @@ class CB_Blog_Controller {
 		foreach ( $query->posts as $p ) {
 			$out[] = $this->blog_response( $p, false );
 		}
-		return cb_response( $out, 200 );
+		return carmilla_bridge_response( $out, 200 );
 	}
 
 	public function categories( WP_REST_Request $request ) {
@@ -221,7 +221,7 @@ class CB_Blog_Controller {
 				);
 			}
 		}
-		return cb_response( $out, 200 );
+		return carmilla_bridge_response( $out, 200 );
 	}
 
 	// ---- admin write --------------------------------------------------------
@@ -229,7 +229,7 @@ class CB_Blog_Controller {
 	public function create_blog( WP_REST_Request $request ) {
 		$title = (string) $request->get_param( 'title' );
 		if ( trim( $title ) === '' ) {
-			return cb_error( 'عنوان مقاله الزامی است.', 400, 'VALIDATION' );
+			return carmilla_bridge_error( 'عنوان مقاله الزامی است.', 400, 'VALIDATION' );
 		}
 		$blocks = $request->get_param( 'content' );
 		$blocks = is_array( $blocks ) ? $blocks : array();
@@ -243,17 +243,17 @@ class CB_Blog_Controller {
 		), true );
 
 		if ( is_wp_error( $post_id ) ) {
-			return cb_error( $post_id->get_error_message(), 400, 'CREATE_FAILED' );
+			return carmilla_bridge_error( $post_id->get_error_message(), 400, 'CREATE_FAILED' );
 		}
 		$this->apply_blog_meta( $post_id, $request, true );
 
-		return cb_response( $this->blog_response( get_post( $post_id ), true ), 201 );
+		return carmilla_bridge_response( $this->blog_response( get_post( $post_id ), true ), 201 );
 	}
 
 	public function update_blog( WP_REST_Request $request ) {
 		$post = get_post( (int) $request['id'] );
 		if ( ! $post || $post->post_type !== 'post' ) {
-			return cb_error( 'مقاله یافت نشد.', 404, 'BLOG_NOT_FOUND' );
+			return carmilla_bridge_error( 'مقاله یافت نشد.', 404, 'BLOG_NOT_FOUND' );
 		}
 		$update = array( 'ID' => $post->ID );
 
@@ -272,13 +272,13 @@ class CB_Blog_Controller {
 		wp_update_post( $update );
 		$this->apply_blog_meta( $post->ID, $request, false );
 
-		return cb_response( $this->blog_response( get_post( $post->ID ), true ), 200 );
+		return carmilla_bridge_response( $this->blog_response( get_post( $post->ID ), true ), 200 );
 	}
 
 	public function delete_blog( WP_REST_Request $request ) {
 		$post = get_post( (int) $request['id'] );
 		if ( ! $post || $post->post_type !== 'post' ) {
-			return cb_error( 'مقاله یافت نشد.', 404, 'BLOG_NOT_FOUND' );
+			return carmilla_bridge_error( 'مقاله یافت نشد.', 404, 'BLOG_NOT_FOUND' );
 		}
 		wp_delete_post( $post->ID, true );
 		return new WP_REST_Response( null, 204 );
@@ -311,15 +311,15 @@ class CB_Blog_Controller {
 	public function create_category( WP_REST_Request $request ) {
 		$name = (string) $request->get_param( 'name' );
 		if ( trim( $name ) === '' ) {
-			return cb_error( 'نام دسته الزامی است.', 400, 'VALIDATION' );
+			return carmilla_bridge_error( 'نام دسته الزامی است.', 400, 'VALIDATION' );
 		}
 		$result = wp_insert_term( sanitize_text_field( $name ), 'category', array(
 			'description' => sanitize_textarea_field( (string) $request->get_param( 'description' ) ),
 		) );
 		if ( is_wp_error( $result ) ) {
-			return cb_error( $result->get_error_message(), 400, 'CATEGORY_FAILED' );
+			return carmilla_bridge_error( $result->get_error_message(), 400, 'CATEGORY_FAILED' );
 		}
-		return cb_response( $this->category_response( get_term( $result['term_id'], 'category' ) ), 201 );
+		return carmilla_bridge_response( $this->category_response( get_term( $result['term_id'], 'category' ) ), 201 );
 	}
 
 	public function update_category( WP_REST_Request $request ) {
@@ -333,9 +333,9 @@ class CB_Blog_Controller {
 		}
 		$result = wp_update_term( $id, 'category', $fields );
 		if ( is_wp_error( $result ) ) {
-			return cb_error( $result->get_error_message(), 400, 'CATEGORY_FAILED' );
+			return carmilla_bridge_error( $result->get_error_message(), 400, 'CATEGORY_FAILED' );
 		}
-		return cb_response( $this->category_response( get_term( $id, 'category' ) ), 200 );
+		return carmilla_bridge_response( $this->category_response( get_term( $id, 'category' ) ), 200 );
 	}
 
 	public function delete_category( WP_REST_Request $request ) {
@@ -389,8 +389,8 @@ class CB_Blog_Controller {
 			'status'             => $this->map_status_out( $post->post_status ),
 			'metaTitle'          => get_post_meta( $post->ID, 'cb_meta_title', true ) ?: null,
 			'metaDescription'    => get_post_meta( $post->ID, 'cb_meta_description', true ) ?: null,
-			'createdAt'          => cb_iso( $post->post_date_gmt ),
-			'updatedAt'          => cb_iso( $post->post_modified_gmt ),
+			'createdAt'          => carmilla_bridge_iso( $post->post_date_gmt ),
+			'updatedAt'          => carmilla_bridge_iso( $post->post_modified_gmt ),
 		);
 
 		if ( $with_content ) {

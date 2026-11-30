@@ -50,9 +50,9 @@ class CB_Story_Controller {
 				'categoryId' => ( $cid = (int) get_post_meta( $id, 'category_id', true ) ) ? $cid : null,
 				'blogSlug'   => get_post_meta( $id, 'blog_slug', true ) ?: null,
 				'title'      => get_the_title( $p ) ?: null,
-				'createdAt'  => cb_iso( $p->post_date_gmt ),
+				'createdAt'  => carmilla_bridge_iso( $p->post_date_gmt ),
 			);
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 }

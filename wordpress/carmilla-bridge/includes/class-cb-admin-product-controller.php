@@ -58,7 +58,7 @@ class CB_Admin_Product_Controller {
 	}
 
 	private function woo_or_404( string $path ) {
-		return cb_woo_active() ? null : cb_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', $path );
+		return carmilla_bridge_woo_active() ? null : carmilla_bridge_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', $path );
 	}
 
 	// ---- images -------------------------------------------------------------
@@ -85,7 +85,7 @@ class CB_Admin_Product_Controller {
 			$aid = $url ? attachment_url_to_postid( $url ) : 0;
 		}
 		if ( ! $aid ) {
-			return cb_error( 'تصویر نامعتبر است', 400, 'INVALID_IMAGE', 'api/admin/products' );
+			return carmilla_bridge_error( 'تصویر نامعتبر است', 400, 'INVALID_IMAGE', 'api/admin/products' );
 		}
 		$product = wc_get_product( $pid );
 		if ( ! $product->get_image_id() ) {
@@ -97,7 +97,7 @@ class CB_Admin_Product_Controller {
 		}
 		$product->save();
 		$order = count( $product->get_gallery_image_ids() );
-		return cb_response( array( 'id' => $aid, 'url' => wp_get_attachment_url( $aid ), 'sortOrder' => $order ), 201 );
+		return carmilla_bridge_response( array( 'id' => $aid, 'url' => wp_get_attachment_url( $aid ), 'sortOrder' => $order ), 201 );
 	}
 
 	public function reorder_images( WP_REST_Request $request ): WP_REST_Response {
@@ -124,7 +124,7 @@ class CB_Admin_Product_Controller {
 		foreach ( array_merge( array( $product->get_image_id() ), $product->get_gallery_image_ids() ) as $iid ) {
 			$out[] = array( 'id' => (int) $iid, 'url' => wp_get_attachment_url( $iid ), 'sortOrder' => $order++ );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function delete_image( WP_REST_Request $request ): WP_REST_Response {
@@ -138,7 +138,7 @@ class CB_Admin_Product_Controller {
 		}
 		$product->set_gallery_image_ids( array_values( array_diff( $product->get_gallery_image_ids(), array( $img ) ) ) );
 		$product->save();
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	// ---- videos (product meta cb_videos) -----------------------------------
@@ -148,7 +148,7 @@ class CB_Admin_Product_Controller {
 		$aid  = $this->upload_attachment( $pid );
 		$url  = $aid ? wp_get_attachment_url( $aid ) : esc_url_raw( (string) ( $request->get_json_params()['url'] ?? '' ) );
 		if ( ! $url ) {
-			return cb_error( 'ویدیو نامعتبر است', 400, 'INVALID_VIDEO', 'api/admin/products' );
+			return carmilla_bridge_error( 'ویدیو نامعتبر است', 400, 'INVALID_VIDEO', 'api/admin/products' );
 		}
 		$list = array_values( (array) get_post_meta( $pid, 'cb_videos', true ) );
 		$id   = (int) ( get_post_meta( $pid, 'cb_video_seq', true ) ) + 1;
@@ -156,7 +156,7 @@ class CB_Admin_Product_Controller {
 		$entry = array( 'id' => $id, 'url' => $url, 'sortOrder' => count( $list ) );
 		$list[] = $entry;
 		update_post_meta( $pid, 'cb_videos', $list );
-		return cb_response( $entry, 201 );
+		return carmilla_bridge_response( $entry, 201 );
 	}
 
 	public function delete_video( WP_REST_Request $request ): WP_REST_Response {
@@ -166,7 +166,7 @@ class CB_Admin_Product_Controller {
 			return (int) $v['id'] !== $vid;
 		} ) );
 		update_post_meta( $pid, 'cb_videos', $list );
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	// ---- variants -----------------------------------------------------------
@@ -207,7 +207,7 @@ class CB_Admin_Product_Controller {
 		$pid     = (int) $request['id'];
 		$product = wc_get_product( $pid );
 		if ( ! $product ) {
-			return cb_error( 'محصول یافت نشد', 404, 'NOT_FOUND', 'api/admin/products' );
+			return carmilla_bridge_error( 'محصول یافت نشد', 404, 'NOT_FOUND', 'api/admin/products' );
 		}
 		$b       = $request->get_json_params();
 		$options = (array) ( $b['options'] ?? array() );
@@ -257,13 +257,13 @@ class CB_Admin_Product_Controller {
 		$variation->set_stock_quantity( (int) ( $b['initialOnHand'] ?? 0 ) );
 		$variation->set_status( ( isset( $b['isActive'] ) && ! $b['isActive'] ) ? 'private' : 'publish' );
 		$variation->save();
-		return cb_response( $this->variant_dto( $variation ), 201 );
+		return carmilla_bridge_response( $this->variant_dto( $variation ), 201 );
 	}
 
 	public function update_variant( WP_REST_Request $request ): WP_REST_Response {
-		$v = cb_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
+		$v = carmilla_bridge_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
 		if ( ! $v || ! $v->is_type( 'variation' ) ) {
-			return cb_error( 'تنوع یافت نشد', 404, 'NOT_FOUND', 'api/admin/variants' );
+			return carmilla_bridge_error( 'تنوع یافت نشد', 404, 'NOT_FOUND', 'api/admin/variants' );
 		}
 		$b = $request->get_json_params();
 		if ( isset( $b['sku'] ) ) {
@@ -279,25 +279,25 @@ class CB_Admin_Product_Controller {
 			$v->set_status( $b['isActive'] ? 'publish' : 'private' );
 		}
 		$v->save();
-		return cb_response( $this->variant_dto( $v ) );
+		return carmilla_bridge_response( $this->variant_dto( $v ) );
 	}
 
 	public function delete_variant( WP_REST_Request $request ): WP_REST_Response {
-		$v = cb_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
+		$v = carmilla_bridge_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
 		if ( $v && $v->is_type( 'variation' ) ) {
 			$v->delete( true );
 		}
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	// ---- inventory (optimistic version in _cb_inv_version) -----------------
 
 	public function get_inventory( WP_REST_Request $request ): WP_REST_Response {
-		$v = cb_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
+		$v = carmilla_bridge_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
 		if ( ! $v ) {
-			return cb_error( 'تنوع یافت نشد', 404, 'NOT_FOUND', 'api/admin/variants' );
+			return carmilla_bridge_error( 'تنوع یافت نشد', 404, 'NOT_FOUND', 'api/admin/variants' );
 		}
-		return cb_response( $this->inventory_dto( $v ) );
+		return carmilla_bridge_response( $this->inventory_dto( $v ) );
 	}
 
 	private function bump_version( WC_Product $v ): void {
@@ -305,42 +305,42 @@ class CB_Admin_Product_Controller {
 	}
 
 	public function set_inventory( WP_REST_Request $request ): WP_REST_Response {
-		$v = cb_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
+		$v = carmilla_bridge_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
 		if ( ! $v ) {
-			return cb_error( 'تنوع یافت نشد', 404, 'NOT_FOUND', 'api/admin/variants' );
+			return carmilla_bridge_error( 'تنوع یافت نشد', 404, 'NOT_FOUND', 'api/admin/variants' );
 		}
 		$b = $request->get_json_params();
 		if ( isset( $b['version'] ) && (int) $b['version'] !== (int) $v->get_meta( '_cb_inv_version' ) ) {
-			return cb_error( 'نسخه‌ی موجودی قدیمی است', 409, 'STALE_VERSION', 'api/admin/variants' );
+			return carmilla_bridge_error( 'نسخه‌ی موجودی قدیمی است', 409, 'STALE_VERSION', 'api/admin/variants' );
 		}
 		$v->set_manage_stock( true );
 		$v->set_stock_quantity( (int) ( $b['onHand'] ?? 0 ) );
 		$this->bump_version( $v );
 		$v->save();
-		return cb_response( $this->inventory_dto( $v ) );
+		return carmilla_bridge_response( $this->inventory_dto( $v ) );
 	}
 
 	public function adjust_inventory( WP_REST_Request $request ): WP_REST_Response {
-		$v = cb_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
+		$v = carmilla_bridge_woo_active() ? wc_get_product( (int) $request['id'] ) : null;
 		if ( ! $v ) {
-			return cb_error( 'تنوع یافت نشد', 404, 'NOT_FOUND', 'api/admin/variants' );
+			return carmilla_bridge_error( 'تنوع یافت نشد', 404, 'NOT_FOUND', 'api/admin/variants' );
 		}
 		$b = $request->get_json_params();
 		if ( isset( $b['version'] ) && (int) $b['version'] !== (int) $v->get_meta( '_cb_inv_version' ) ) {
-			return cb_error( 'نسخه‌ی موجودی قدیمی است', 409, 'STALE_VERSION', 'api/admin/variants' );
+			return carmilla_bridge_error( 'نسخه‌ی موجودی قدیمی است', 409, 'STALE_VERSION', 'api/admin/variants' );
 		}
 		$v->set_manage_stock( true );
 		$v->set_stock_quantity( max( 0, (int) $v->get_stock_quantity() + (int) ( $b['delta'] ?? 0 ) ) );
 		$this->bump_version( $v );
 		$v->save();
-		return cb_response( $this->inventory_dto( $v ) );
+		return carmilla_bridge_response( $this->inventory_dto( $v ) );
 	}
 
 	// ---- global attributes (options) ---------------------------------------
 
 	public function list_options(): WP_REST_Response {
 		if ( ! function_exists( 'wc_get_attribute_taxonomies' ) ) {
-			return cb_response( array() );
+			return carmilla_bridge_response( array() );
 		}
 		$out = array();
 		foreach ( wc_get_attribute_taxonomies() as $tax ) {
@@ -353,36 +353,36 @@ class CB_Admin_Product_Controller {
 			}
 			$out[] = array( 'id' => (int) $tax->attribute_id, 'name' => $tax->attribute_label, 'values' => $values );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function create_option_type( WP_REST_Request $request ): WP_REST_Response {
 		$name = sanitize_text_field( (string) ( $request->get_json_params()['name'] ?? '' ) );
 		if ( $name === '' || ! function_exists( 'wc_create_attribute' ) ) {
-			return cb_error( 'نام نامعتبر است', 400, 'VALIDATION', 'api/admin/options' );
+			return carmilla_bridge_error( 'نام نامعتبر است', 400, 'VALIDATION', 'api/admin/options' );
 		}
 		$id = wc_create_attribute( array( 'name' => $name, 'slug' => wc_sanitize_taxonomy_name( $name ) ) );
 		if ( is_wp_error( $id ) ) {
-			return cb_error( $id->get_error_message(), 400, 'CREATE_FAILED', 'api/admin/options' );
+			return carmilla_bridge_error( $id->get_error_message(), 400, 'CREATE_FAILED', 'api/admin/options' );
 		}
-		return cb_response( array( 'id' => (int) $id, 'name' => $name, 'values' => array() ), 201 );
+		return carmilla_bridge_response( array( 'id' => (int) $id, 'name' => $name, 'values' => array() ), 201 );
 	}
 
 	public function update_option_type( WP_REST_Request $request ): WP_REST_Response {
 		$id   = (int) $request['id'];
 		$name = sanitize_text_field( (string) ( $request->get_json_params()['name'] ?? '' ) );
 		if ( ! function_exists( 'wc_update_attribute' ) ) {
-			return cb_error( 'ناموجود', 400, 'WOO_INACTIVE', 'api/admin/options' );
+			return carmilla_bridge_error( 'ناموجود', 400, 'WOO_INACTIVE', 'api/admin/options' );
 		}
 		wc_update_attribute( $id, array( 'name' => $name, 'slug' => wc_sanitize_taxonomy_name( $name ) ) );
-		return cb_response( array( 'id' => $id, 'name' => $name, 'values' => array() ) );
+		return carmilla_bridge_response( array( 'id' => $id, 'name' => $name, 'values' => array() ) );
 	}
 
 	public function delete_option_type( WP_REST_Request $request ): WP_REST_Response {
 		if ( function_exists( 'wc_delete_attribute' ) ) {
 			wc_delete_attribute( (int) $request['id'] );
 		}
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	private function taxonomy_for_attribute( int $attribute_id ) {
@@ -398,25 +398,25 @@ class CB_Admin_Product_Controller {
 		$b   = $request->get_json_params();
 		$tax = $this->taxonomy_for_attribute( (int) ( $b['optionTypeId'] ?? 0 ) );
 		if ( ! $tax ) {
-			return cb_error( 'ویژگی یافت نشد', 404, 'NOT_FOUND', 'api/admin/options/values' );
+			return carmilla_bridge_error( 'ویژگی یافت نشد', 404, 'NOT_FOUND', 'api/admin/options/values' );
 		}
 		$res = wp_insert_term( sanitize_text_field( (string) ( $b['value'] ?? '' ) ), $tax );
 		if ( is_wp_error( $res ) ) {
-			return cb_error( 'افزودن مقدار ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/options/values' );
+			return carmilla_bridge_error( 'افزودن مقدار ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/options/values' );
 		}
 		$term = get_term( $res['term_id'] );
-		return cb_response( array( 'id' => (int) $term->term_id, 'value' => $term->name ), 201 );
+		return carmilla_bridge_response( array( 'id' => (int) $term->term_id, 'value' => $term->name ), 201 );
 	}
 
 	public function update_option_value( WP_REST_Request $request ): WP_REST_Response {
 		$id   = (int) $request['id'];
 		$term = get_term( $id );
 		if ( ! $term || is_wp_error( $term ) ) {
-			return cb_error( 'مقدار یافت نشد', 404, 'NOT_FOUND', 'api/admin/options/values' );
+			return carmilla_bridge_error( 'مقدار یافت نشد', 404, 'NOT_FOUND', 'api/admin/options/values' );
 		}
 		wp_update_term( $id, $term->taxonomy, array( 'name' => sanitize_text_field( (string) ( $request->get_json_params()['value'] ?? $term->name ) ) ) );
 		$term = get_term( $id );
-		return cb_response( array( 'id' => $id, 'value' => $term->name ) );
+		return carmilla_bridge_response( array( 'id' => $id, 'value' => $term->name ) );
 	}
 
 	public function delete_option_value( WP_REST_Request $request ): WP_REST_Response {
@@ -425,6 +425,6 @@ class CB_Admin_Product_Controller {
 		if ( $term && ! is_wp_error( $term ) ) {
 			wp_delete_term( $id, $term->taxonomy );
 		}
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 }

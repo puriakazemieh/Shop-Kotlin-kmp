@@ -5,7 +5,7 @@ require '/var/www/html/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/user.php';
 require_once '/var/www/html/wp-content/plugins/carmilla-bridge/includes/helpers.php';
 global $wpdb;
-cb_create_tables();
+carmilla_bridge_create_tables();
 $failed = 0;
 $check = static function ( bool $ok, string $label ) use ( &$failed ): void {
 	if ( ! $ok ) { ++$failed; }
@@ -39,22 +39,22 @@ try {
 	$check( ! is_wp_error( $unauthorized ) && in_array( wp_remote_retrieve_response_code( $unauthorized ), array( 401, 403 ), true ), 'HTTP unauthenticated request denied' );
 	list( $status, $body ) = $fetch();
 	$check( $status === 200 && is_array( $body ) && count( $body ) === 1 && $body[0]['booked'] === false, 'HTTP admin free slot' );
-	$wpdb->insert( cb_bookings_table(), array( 'therapist_id' => $id, 'slot_time' => $slot, 'user_id' => $user, 'created_at' => current_time( 'mysql', true ) ) );
+	$wpdb->insert( carmilla_bridge_bookings_table(), array( 'therapist_id' => $id, 'slot_time' => $slot, 'user_id' => $user, 'created_at' => current_time( 'mysql', true ) ) );
 	list( $status, $body ) = $fetch();
 	$check( $status === 200 && is_array( $body ) && count( $body ) === 1 && $body[0]['booked'] === true, 'HTTP admin booked slot' );
-	$wpdb->delete( cb_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
+	$wpdb->delete( carmilla_bridge_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
 	list( $status, $body ) = $fetch( true );
 	$check( $status === 503 && ( $body['errorCode'] ?? '' ) === 'AVAILABILITY_UNAVAILABLE', 'HTTP admin DB failure fails closed' );
 	list( $status, $body ) = $fetch();
 	$check( $status === 200 && is_array( $body ) && count( $body ) === 1 && $body[0]['booked'] === false, 'HTTP admin recovered slot' );
 } finally {
-	$wpdb->delete( cb_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
+	$wpdb->delete( carmilla_bridge_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
 	wp_delete_post( $id, true );
 	wp_delete_user( $user );
 }
 $remaining = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->users} WHERE ID=%d", $user ) )
 	+ (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE ID=%d", $id ) )
-	+ (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . cb_bookings_table() . ' WHERE therapist_id=%d', $id ) );
+	+ (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . carmilla_bridge_bookings_table() . ' WHERE therapist_id=%d', $id ) );
 $check( $remaining === 0, 'synthetic HTTP fixture cleaned' );
 echo "Failures: $failed.\n";
 exit( $failed ? 1 : 0 );

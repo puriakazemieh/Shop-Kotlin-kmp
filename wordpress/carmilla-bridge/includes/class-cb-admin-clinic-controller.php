@@ -60,7 +60,7 @@ class CB_Admin_Clinic_Controller {
 	public function list_notes( WP_REST_Request $request ): WP_REST_Response {
 		$aid  = (int) $request['aid'];
 		$list = (array) get_post_meta( $aid, 'cb_notes_list', true );
-		return cb_response( array_values( $list ) );
+		return carmilla_bridge_response( array_values( $list ) );
 	}
 
 	public function add_note( WP_REST_Request $request ): WP_REST_Response {
@@ -75,7 +75,7 @@ class CB_Admin_Clinic_Controller {
 		);
 		$list[] = $note;
 		update_post_meta( $aid, 'cb_notes_list', $list );
-		return cb_response( array( 'id' => $note['id'] ), 201 );
+		return carmilla_bridge_response( array( 'id' => $note['id'] ), 201 );
 	}
 
 	// ---- patients -----------------------------------------------------------
@@ -112,11 +112,11 @@ class CB_Admin_Clinic_Controller {
 				'userName'          => $u ? $u->display_name : 'کاربر',
 				'therapistId'       => $tid,
 				'appointmentCount'  => $info['count'],
-				'lastAppointmentAt' => $info['last'] ? cb_iso( $info['last'] ) : null,
+				'lastAppointmentAt' => $info['last'] ? carmilla_bridge_iso( $info['last'] ) : null,
 				'tags'              => $this->tags( $tid, $uid ),
 			);
 		}
-		return cb_response( array_values( $out ) );
+		return carmilla_bridge_response( array_values( $out ) );
 	}
 
 	public function patient_file( WP_REST_Request $request ): WP_REST_Response {
@@ -149,7 +149,7 @@ class CB_Admin_Clinic_Controller {
 				);
 			}
 		}
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'userId'       => $uid,
 			'userName'     => $u ? $u->display_name : 'کاربر',
 			'therapistId'  => $tid,
@@ -164,7 +164,7 @@ class CB_Admin_Clinic_Controller {
 		$uid  = (int) $request['uid'];
 		$tags = array_map( 'sanitize_text_field', (array) ( $request->get_json_params()['tags'] ?? array() ) );
 		update_user_meta( $uid, "cb_patient_tags_$tid", array_values( $tags ) );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	// ---- messaging with a patient (cb_msg comments on the therapist) --------
@@ -178,10 +178,10 @@ class CB_Admin_Clinic_Controller {
 				'id'         => (int) $c->comment_ID,
 				'senderType' => user_can( (int) $c->user_id, 'edit_posts' ) ? 'THERAPIST' : 'PATIENT',
 				'body'       => $c->comment_content,
-				'createdAt'  => cb_iso( $c->comment_date_gmt ),
+				'createdAt'  => carmilla_bridge_iso( $c->comment_date_gmt ),
 			);
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function send_message( WP_REST_Request $request ): WP_REST_Response {
@@ -189,12 +189,12 @@ class CB_Admin_Clinic_Controller {
 		$uid  = (int) $request['uid'];
 		$body = sanitize_textarea_field( (string) ( $request->get_json_params()['body'] ?? '' ) );
 		if ( $body === '' ) {
-			return cb_error( 'متن پیام خالی است', 400, 'EMPTY', 'api/admin/therapists' );
+			return carmilla_bridge_error( 'متن پیام خالی است', 400, 'EMPTY', 'api/admin/therapists' );
 		}
 		$me  = wp_get_current_user();
 		$cid = wp_insert_comment( array( 'comment_post_ID' => $tid, 'comment_type' => 'cb_msg', 'comment_content' => $body, 'user_id' => $me->ID, 'comment_author' => $me->display_name, 'comment_approved' => 1 ) );
 		add_comment_meta( $cid, 'cb_user_id', $uid ); // thread belongs to the patient
-		return cb_response( array( 'id' => (int) $cid, 'senderType' => 'THERAPIST', 'body' => $body, 'createdAt' => gmdate( 'c' ) ), 201 );
+		return carmilla_bridge_response( array( 'id' => (int) $cid, 'senderType' => 'THERAPIST', 'body' => $body, 'createdAt' => gmdate( 'c' ) ), 201 );
 	}
 
 	// ---- homework / journal -------------------------------------------------
@@ -205,7 +205,7 @@ class CB_Admin_Clinic_Controller {
 		$out = array_values( array_filter( (array) get_user_meta( $uid, 'cb_homework', true ), function ( $h ) use ( $tid ) {
 			return (int) ( $h['therapistId'] ?? 0 ) === $tid;
 		} ) );
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function assign_homework( WP_REST_Request $request ): WP_REST_Response {
@@ -226,7 +226,7 @@ class CB_Admin_Clinic_Controller {
 		);
 		$list[] = $hw;
 		update_user_meta( $uid, 'cb_homework', $list );
-		return cb_response( $hw, 201 );
+		return carmilla_bridge_response( $hw, 201 );
 	}
 
 	public function shared_journal( WP_REST_Request $request ): WP_REST_Response {
@@ -235,18 +235,18 @@ class CB_Admin_Clinic_Controller {
 		$out = array_values( array_filter( (array) get_user_meta( $uid, 'cb_journal', true ), function ( $j ) use ( $tid ) {
 			return (int) ( $j['sharedWithTherapistId'] ?? 0 ) === $tid;
 		} ) );
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	// ---- match questions (option cb_match_questions) -----------------------
 
 	public function list_match_questions(): WP_REST_Response {
-		return cb_response( cb_match_questions() );
+		return carmilla_bridge_response( carmilla_bridge_match_questions() );
 	}
 
 	public function create_match_question( WP_REST_Request $request ): WP_REST_Response {
 		$b    = $request->get_json_params();
-		$list = cb_match_questions();
+		$list = carmilla_bridge_match_questions();
 		$id   = (int) get_option( 'cb_match_seq', count( $list ) ) + 1;
 		update_option( 'cb_match_seq', $id, false );
 		$q = array(
@@ -256,16 +256,16 @@ class CB_Admin_Clinic_Controller {
 		);
 		$list[] = $q;
 		update_option( 'cb_match_questions', $list, false );
-		return cb_response( $q, 201 );
+		return carmilla_bridge_response( $q, 201 );
 	}
 
 	public function delete_match_question( WP_REST_Request $request ): WP_REST_Response {
 		$qid  = (int) $request['qid'];
-		$list = array_values( array_filter( cb_match_questions(), function ( $q ) use ( $qid ) {
+		$list = array_values( array_filter( carmilla_bridge_match_questions(), function ( $q ) use ( $qid ) {
 			return (int) $q['id'] !== $qid;
 		} ) );
 		update_option( 'cb_match_questions', $list, false );
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	// ---- clinic seats (option cb_clinic_seats) -----------------------------
@@ -277,7 +277,7 @@ class CB_Admin_Clinic_Controller {
 
 	public function list_clinic_seats( WP_REST_Request $request ): WP_REST_Response {
 		$org = (int) $request['id'];
-		return cb_response( array_values( array_filter( $this->clinic_seats(), function ( $s ) use ( $org ) {
+		return carmilla_bridge_response( array_values( array_filter( $this->clinic_seats(), function ( $s ) use ( $org ) {
 			return (int) $s['organizationId'] === $org;
 		} ) ) );
 	}
@@ -298,7 +298,7 @@ class CB_Admin_Clinic_Controller {
 			$made[]  = $seat;
 		}
 		update_option( 'cb_clinic_seats', $seats, false );
-		return cb_response( $made, 201 );
+		return carmilla_bridge_response( $made, 201 );
 	}
 
 	public function assign_clinic_seat( WP_REST_Request $request ): WP_REST_Response {
@@ -317,9 +317,9 @@ class CB_Admin_Clinic_Controller {
 
 				}
 				update_option( 'cb_clinic_seats', $seats, false );
-				return cb_response( $s );
+				return carmilla_bridge_response( $s );
 			}
 		}
-		return cb_error( 'صندلی خالی موجود نیست', 409, 'NO_FREE_SEAT', 'api/admin/organizations' );
+		return carmilla_bridge_error( 'صندلی خالی موجود نیست', 409, 'NO_FREE_SEAT', 'api/admin/organizations' );
 	}
 }

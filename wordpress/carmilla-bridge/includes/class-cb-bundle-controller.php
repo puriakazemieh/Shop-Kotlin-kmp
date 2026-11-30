@@ -20,8 +20,8 @@ class CB_Bundle_Controller {
 	}
 
 	public function list_bundles(): WP_REST_Response {
-		if ( ! cb_woo_active() ) {
-			return cb_response( array() );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_response( array() );
 		}
 		$uid      = get_current_user_id();
 		$products = wc_get_products( array( 'type' => 'grouped', 'status' => 'publish', 'limit' => 100 ) );
@@ -32,36 +32,36 @@ class CB_Bundle_Controller {
 				'title'       => $g->get_name(),
 				'slug'        => $g->get_slug(),
 				'description' => $g->get_short_description() ?: null,
-				'product'     => cb_product_summary_dto( $g, $uid ),
+				'product'     => carmilla_bridge_product_summary_dto( $g, $uid ),
 				'memberCount' => count( $g->get_children() ),
 			);
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function get_bundle( WP_REST_Request $request ): WP_REST_Response {
-		if ( ! cb_woo_active() ) {
-			return cb_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/bundles' );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/bundles' );
 		}
 		$g = get_page_by_path( sanitize_title( $request['slug'] ), OBJECT, 'product' );
 		$product = $g ? wc_get_product( $g->ID ) : null;
 		if ( ! $product || ! $product->is_type( 'grouped' ) ) {
-			return cb_error( 'مجموعه یافت نشد', 404, 'NOT_FOUND', 'api/bundles' );
+			return carmilla_bridge_error( 'مجموعه یافت نشد', 404, 'NOT_FOUND', 'api/bundles' );
 		}
 		$uid     = get_current_user_id();
 		$members = array();
 		foreach ( $product->get_children() as $cid ) {
 			$child = wc_get_product( $cid );
 			if ( $child ) {
-				$members[] = cb_product_summary_dto( $child, $uid );
+				$members[] = carmilla_bridge_product_summary_dto( $child, $uid );
 			}
 		}
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'id'          => (int) $product->get_id(),
 			'title'       => $product->get_name(),
 			'slug'        => $product->get_slug(),
 			'description' => $product->get_short_description() ?: null,
-			'product'     => cb_product_summary_dto( $product, $uid ),
+			'product'     => carmilla_bridge_product_summary_dto( $product, $uid ),
 			'members'     => $members,
 		) );
 	}

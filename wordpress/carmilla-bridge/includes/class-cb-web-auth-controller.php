@@ -114,8 +114,8 @@ final class CB_Web_Auth_Controller {
 		if ( $status >= 400 ) {
 			$map = array( 'request_denied' => array( 'درخواست مرورگر مجاز نیست.', 'WEB_REQUEST_DENIED' ), 'invalid_input' => array( 'اطلاعات ورود نامعتبر است.', 'INVALID_INPUT' ), 'invalid_credentials' => array( 'ایمیل یا رمز عبور اشتباه است.', 'BAD_CREDENTIALS' ), 'identity_unavailable' => array( 'این ایمیل یا شماره موبایل قبلاً استفاده شده است.', 'IDENTITY_UNAVAILABLE' ), 'invalid_session' => array( 'نشست ورود نامعتبر یا منقضی شده است.', 'INVALID_SESSION' ), 'account_recovery_required' => array( 'ایجاد حساب کامل نشد؛ دوباره تلاش کنید.', 'ACCOUNT_RECOVERY_REQUIRED' ), 'authentication_unavailable' => array( 'ورود موقتاً در دسترس نیست. دوباره تلاش کنید.', 'AUTH_UNAVAILABLE' ) );
 			$item = $map[$body['error'] ?? ''] ?? array( 'درخواست قابل انجام نیست.', 'WEB_AUTH_ERROR' );
-			$response = cb_error( $item[0], $status, $item[1] );
-		} else { $response = cb_response( $body, $status ); }
+			$response = carmilla_bridge_error( $item[0], $status, $item[1] );
+		} else { $response = carmilla_bridge_response( $body, $status ); }
 		$response->header( 'Cache-Control', 'no-store' );
 		$cors = $this->policy->cors_for_post( 'POST', $request_headers ?? $this->headers_from_server(), $this->server() );
 		if ( is_array( $cors ) ) { foreach ( $cors as $name => $value ) { $response->header( $name, $value ); } }

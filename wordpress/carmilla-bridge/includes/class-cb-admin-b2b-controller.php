@@ -41,7 +41,7 @@ class CB_Admin_B2B_Controller {
 	}
 
 	public function list_orgs(): WP_REST_Response {
-		return cb_response( array_values( $this->orgs() ) );
+		return carmilla_bridge_response( array_values( $this->orgs() ) );
 	}
 
 	public function create_org( WP_REST_Request $request ): WP_REST_Response {
@@ -57,7 +57,7 @@ class CB_Admin_B2B_Controller {
 		);
 		$list[] = $org;
 		update_option( 'cb_organizations', $list, false );
-		return cb_response( $org, 201 );
+		return carmilla_bridge_response( $org, 201 );
 	}
 
 	public function list_seats( WP_REST_Request $request ): WP_REST_Response {
@@ -65,7 +65,7 @@ class CB_Admin_B2B_Controller {
 		$out = array_values( array_filter( $this->seats(), function ( $s ) use ( $org ) {
 			return (int) $s['organizationId'] === $org;
 		} ) );
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function buy_seats( WP_REST_Request $request ): WP_REST_Response {
@@ -83,7 +83,7 @@ class CB_Admin_B2B_Controller {
 			$made[]  = $seat;
 		}
 		update_option( 'cb_seats', $seats, false );
-		return cb_response( $made, 201 );
+		return carmilla_bridge_response( $made, 201 );
 	}
 
 	public function assign_seat( WP_REST_Request $request ): WP_REST_Response {
@@ -105,9 +105,9 @@ class CB_Admin_B2B_Controller {
 					}
 				}
 				update_option( 'cb_seats', $seats, false );
-				return cb_response( $s );
+				return carmilla_bridge_response( $s );
 			}
 		}
-		return cb_error( 'صندلی خالی موجود نیست', 409, 'NO_FREE_SEAT', 'api/admin/organizations' );
+		return carmilla_bridge_error( 'صندلی خالی موجود نیست', 409, 'NO_FREE_SEAT', 'api/admin/organizations' );
 	}
 }

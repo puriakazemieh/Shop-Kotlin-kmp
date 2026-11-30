@@ -35,7 +35,7 @@ require '/var/www/html/wp-load.php';
 require_once '/var/www/html/wp-content/plugins/carmilla-bridge/includes/helpers.php';
 
 global $wpdb;
-cb_create_tables();
+carmilla_bridge_create_tables();
 
 $failed = 0;
 $check = static function ( bool $ok, string $label ) use ( &$failed ): void {
@@ -124,7 +124,7 @@ try {
 	);
 
 	// 2. Booked slot is hidden from public availability
-	$wpdb->insert( cb_bookings_table(), array(
+	$wpdb->insert( carmilla_bridge_bookings_table(), array(
 		'therapist_id' => $id,
 		'slot_time'    => $slot,
 		'user_id'      => 1,
@@ -137,7 +137,7 @@ try {
 		'HTTP GET /api/therapists/{slug} hides booked slot (count = 0)'
 	);
 
-	$wpdb->delete( cb_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
+	$wpdb->delete( carmilla_bridge_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
 
 	// 3. Inject DB failure: all endpoints MUST fail closed with HTTP 503 AVAILABILITY_UNAVAILABLE
 	list( $status_fail_list, $body_fail_list ) = $http_get( '/api/therapists', true );
@@ -168,7 +168,7 @@ try {
 	);
 
 } finally {
-	$wpdb->delete( cb_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
+	$wpdb->delete( carmilla_bridge_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
 	wp_delete_post( $id, true );
 	if ( $created_marker && file_exists( $marker ) ) {
 		unlink( $marker );
@@ -179,7 +179,7 @@ try {
 }
 
 $cleanup_posts = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE ID = %d", $id ) );
-$cleanup_bookings = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . cb_bookings_table() . ' WHERE therapist_id = %d', $id ) );
+$cleanup_bookings = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . carmilla_bridge_bookings_table() . ' WHERE therapist_id = %d', $id ) );
 $check( $cleanup_posts === 0 && $cleanup_bookings === 0, 'Synthetic fixtures cleaned up completely' );
 
 echo "Failures: $failed.\n";

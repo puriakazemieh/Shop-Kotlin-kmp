@@ -44,7 +44,7 @@ class CB_Course_Request_Controller {
 			'likeCount'     => count( $likers ),
 			'liked'         => $uid && in_array( $uid, $likers, true ),
 			'fulfilled'     => (bool) get_post_meta( $p->ID, 'cb_fulfilled', true ),
-			'createdAt'     => cb_iso( $p->post_date_gmt ),
+			'createdAt'     => carmilla_bridge_iso( $p->post_date_gmt ),
 		);
 	}
 
@@ -55,7 +55,7 @@ class CB_Course_Request_Controller {
 		foreach ( $posts as $p ) {
 			$out[] = $this->dto( $p, $uid );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function mine(): WP_REST_Response {
@@ -65,14 +65,14 @@ class CB_Course_Request_Controller {
 		foreach ( $posts as $p ) {
 			$out[] = $this->dto( $p, $uid );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function create( WP_REST_Request $request ): WP_REST_Response {
 		$b     = $request->get_json_params();
 		$title = trim( (string) ( $b['title'] ?? '' ) );
 		if ( $title === '' ) {
-			return cb_error( 'عنوان الزامی است', 400, 'VALIDATION', 'api/course-requests' );
+			return carmilla_bridge_error( 'عنوان الزامی است', 400, 'VALIDATION', 'api/course-requests' );
 		}
 		$id = wp_insert_post( array(
 			'post_type'    => 'cb_course_request',
@@ -82,15 +82,15 @@ class CB_Course_Request_Controller {
 			'post_author'  => get_current_user_id(),
 		) );
 		if ( is_wp_error( $id ) ) {
-			return cb_error( 'ثبت درخواست ناموفق بود', 400, 'CREATE_FAILED', 'api/course-requests' );
+			return carmilla_bridge_error( 'ثبت درخواست ناموفق بود', 400, 'CREATE_FAILED', 'api/course-requests' );
 		}
-		return cb_response( $this->dto( get_post( $id ), get_current_user_id() ), 201 );
+		return carmilla_bridge_response( $this->dto( get_post( $id ), get_current_user_id() ), 201 );
 	}
 
 	public function toggle_like( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_course_request' ) {
-			return cb_error( 'درخواست یافت نشد', 404, 'NOT_FOUND', 'api/course-requests' );
+			return carmilla_bridge_error( 'درخواست یافت نشد', 404, 'NOT_FOUND', 'api/course-requests' );
 		}
 		$uid    = get_current_user_id();
 		$likers = $this->likers( $id );
@@ -102,6 +102,6 @@ class CB_Course_Request_Controller {
 			$liked    = true;
 		}
 		update_post_meta( $id, 'cb_likers', $likers );
-		return cb_response( array( 'liked' => $liked, 'likeCount' => count( $likers ) ) );
+		return carmilla_bridge_response( array( 'liked' => $liked, 'likeCount' => count( $likers ) ) );
 	}
 }

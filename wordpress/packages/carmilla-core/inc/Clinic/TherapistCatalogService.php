@@ -127,8 +127,8 @@ class TherapistCatalogService {
 			return [];
 		}
 		$table = $wpdb->prefix . 'cb_bookings';
-		if ( function_exists( 'cb_bookings_table' ) ) {
-			$table = cb_bookings_table();
+		if ( function_exists( 'carmilla_bridge_bookings_table' ) ) {
+			$table = carmilla_bridge_bookings_table();
 		}
 		$exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
 		if ( $exists !== $table ) {

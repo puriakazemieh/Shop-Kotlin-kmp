@@ -62,7 +62,7 @@ class CB_Support_Controller {
 
 	public function list_tickets(): WP_REST_Response {
 		$out = array_map( array( $this, 'summary_dto' ), $this->tickets( get_current_user_id() ) );
-		return cb_response( array_values( $out ) );
+		return carmilla_bridge_response( array_values( $out ) );
 	}
 
 	public function get_ticket( WP_REST_Request $request ): WP_REST_Response {
@@ -70,10 +70,10 @@ class CB_Support_Controller {
 		$id  = (int) $request['id'];
 		foreach ( $this->tickets( $uid ) as $t ) {
 			if ( (int) $t['id'] === $id ) {
-				return cb_response( $this->detail_dto( $t, $uid ) );
+				return carmilla_bridge_response( $this->detail_dto( $t, $uid ) );
 			}
 		}
-		return cb_error( 'تیکت یافت نشد', 404, 'NOT_FOUND', 'api/support/tickets' );
+		return carmilla_bridge_error( 'تیکت یافت نشد', 404, 'NOT_FOUND', 'api/support/tickets' );
 	}
 
 	public function create_ticket( WP_REST_Request $request ): WP_REST_Response {
@@ -96,7 +96,7 @@ class CB_Support_Controller {
 		);
 		$list[] = $ticket;
 		update_user_meta( $uid, 'cb_tickets', $list );
-		return cb_response( $this->detail_dto( $ticket, $uid ), 201 );
+		return carmilla_bridge_response( $this->detail_dto( $ticket, $uid ), 201 );
 	}
 
 	public function post_message( WP_REST_Request $request ): WP_REST_Response {
@@ -121,9 +121,9 @@ class CB_Support_Controller {
 		}
 		unset( $t );
 		if ( ! $found ) {
-			return cb_error( 'تیکت یافت نشد', 404, 'NOT_FOUND', 'api/support/tickets' );
+			return carmilla_bridge_error( 'تیکت یافت نشد', 404, 'NOT_FOUND', 'api/support/tickets' );
 		}
 		update_user_meta( $uid, 'cb_tickets', $list );
-		return cb_response( $this->detail_dto( $found, $uid ) );
+		return carmilla_bridge_response( $this->detail_dto( $found, $uid ) );
 	}
 }

@@ -134,15 +134,15 @@ class CB_Admin_Content_Controller {
 		foreach ( $posts as $p ) {
 			$out[] = array( 'id' => (int) $p->ID, 'title' => get_the_title( $p ), 'slug' => $p->post_name, 'price' => (float) get_post_meta( $p->ID, 'cb_price', true ), 'isPublished' => $p->post_status === 'publish' );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function course_detail( WP_REST_Request $request ): WP_REST_Response {
 		$dto = ( new CB_Academy_Controller() )->detail_by_id( (int) $request['id'], get_current_user_id() );
 		if ( ! $dto ) {
-			return cb_error( 'دوره یافت نشد', 404, 'NOT_FOUND', 'api/admin/courses' );
+			return carmilla_bridge_error( 'دوره یافت نشد', 404, 'NOT_FOUND', 'api/admin/courses' );
 		}
-		return cb_response( $dto );
+		return carmilla_bridge_response( $dto );
 	}
 
 	public function create_course( WP_REST_Request $request ): WP_REST_Response {
@@ -155,10 +155,10 @@ class CB_Admin_Content_Controller {
 			'post_content' => wp_kses_post( (string) ( $b['description'] ?? '' ) ),
 		) );
 		if ( is_wp_error( $id ) ) {
-			return cb_error( 'ساخت دوره ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/courses' );
+			return carmilla_bridge_error( 'ساخت دوره ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/courses' );
 		}
 		$this->apply_course_meta( $id, $b );
-		return cb_response( array( 'id' => (int) $id ), 201 );
+		return carmilla_bridge_response( array( 'id' => (int) $id ), 201 );
 	}
 
 	private function apply_course_meta( int $id, array $b ): void {
@@ -191,7 +191,7 @@ class CB_Admin_Content_Controller {
 	public function update_course( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_course' ) {
-			return cb_error( 'دوره یافت نشد', 404, 'NOT_FOUND', 'api/admin/courses' );
+			return carmilla_bridge_error( 'دوره یافت نشد', 404, 'NOT_FOUND', 'api/admin/courses' );
 		}
 		$b   = $request->get_json_params();
 		$upd = array( 'ID' => $id );
@@ -206,24 +206,24 @@ class CB_Admin_Content_Controller {
 		}
 		wp_update_post( $upd );
 		$this->apply_course_meta( $id, $b );
-		return cb_response( array( 'id' => $id ) );
+		return carmilla_bridge_response( array( 'id' => $id ) );
 	}
 
 	public function delete_course( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_course' ) {
-			return cb_error( 'دوره یافت نشد', 404, 'NOT_FOUND', 'api/admin/courses' );
+			return carmilla_bridge_error( 'دوره یافت نشد', 404, 'NOT_FOUND', 'api/admin/courses' );
 		}
 		wp_delete_post( $id, true );
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	public function upsert_course_quiz( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		$b  = $request->get_json_params();
-		update_post_meta( $id, 'cb_quiz', cb_build_quiz_lines( (array) ( $b['questions'] ?? array() ) ) );
+		update_post_meta( $id, 'cb_quiz', carmilla_bridge_build_quiz_lines( (array) ( $b['questions'] ?? array() ) ) );
 		update_post_meta( $id, 'cb_pass_score', (int) ( $b['passScore'] ?? 60 ) );
-		return cb_response( array( 'id' => $id ) );
+		return carmilla_bridge_response( array( 'id' => $id ) );
 	}
 
 	public function add_lesson( WP_REST_Request $request ): WP_REST_Response {
@@ -238,7 +238,7 @@ class CB_Admin_Content_Controller {
 		}
 		$raw = trim( (string) get_post_meta( $id, 'cb_lessons', true ) );
 		update_post_meta( $id, 'cb_lessons', $raw === '' ? $line : $raw . "\n" . $line );
-		return cb_response( array( 'id' => $id ), 201 );
+		return carmilla_bridge_response( array( 'id' => $id ), 201 );
 	}
 
 	public function course_projects( WP_REST_Request $request ): WP_REST_Response {
@@ -250,7 +250,7 @@ class CB_Admin_Content_Controller {
 				$out[] = $s;
 			}
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function review_project( WP_REST_Request $request ): WP_REST_Response {
@@ -268,7 +268,7 @@ class CB_Admin_Content_Controller {
 		}
 		unset( $s );
 		update_option( 'cb_submissions', $all, false );
-		return isset( $updated ) ? cb_response( $updated ) : cb_error( 'یافت نشد', 404, 'NOT_FOUND', 'api/admin/courses/projects' );
+		return isset( $updated ) ? carmilla_bridge_response( $updated ) : carmilla_bridge_error( 'یافت نشد', 404, 'NOT_FOUND', 'api/admin/courses/projects' );
 	}
 
 	public function course_waitlist( WP_REST_Request $request ): WP_REST_Response {
@@ -287,7 +287,7 @@ class CB_Admin_Content_Controller {
 			);
 			$i++;
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function notify_next( WP_REST_Request $request ): WP_REST_Response {
@@ -297,13 +297,13 @@ class CB_Admin_Content_Controller {
 			if ( ! get_user_meta( (int) $uid, "cb_waitlist_notified_$id", true ) ) {
 				update_user_meta( (int) $uid, "cb_waitlist_notified_$id", gmdate( 'c' ) );
 				$u = get_userdata( (int) $uid );
-				return cb_response( array(
+				return carmilla_bridge_response( array(
 					'found' => true,
 					'entry' => array( 'id' => (int) $uid, 'userId' => (int) $uid, 'notified' => true, 'createdAt' => gmdate( 'c' ), 'notifiedAt' => gmdate( 'c' ) ),
 				) );
 			}
 		}
-		return cb_response( array( 'found' => false, 'entry' => null ) );
+		return carmilla_bridge_response( array( 'found' => false, 'entry' => null ) );
 	}
 
 	public function refund_requests( WP_REST_Request $request = null ): WP_REST_Response {
@@ -326,7 +326,7 @@ class CB_Admin_Content_Controller {
 				$out[]         = $r;
 			}
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function review_refund( WP_REST_Request $request ): WP_REST_Response {
@@ -341,7 +341,7 @@ class CB_Admin_Content_Controller {
 		foreach ( $posts as $p ) {
 			$out[] = array( 'id' => (int) $p->ID, 'name' => get_the_title( $p ), 'slug' => $p->post_name, 'specialty' => get_post_meta( $p->ID, 'cb_specialty', true ) ?: null, 'sessionPrice' => (float) get_post_meta( $p->ID, 'cb_session_price', true ) );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function create_therapist( WP_REST_Request $request ): WP_REST_Response {
@@ -354,10 +354,10 @@ class CB_Admin_Content_Controller {
 			'post_content' => wp_kses_post( (string) ( $b['bio'] ?? '' ) ),
 		) );
 		if ( is_wp_error( $id ) ) {
-			return cb_error( 'ساخت درمانگر ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/therapists' );
+			return carmilla_bridge_error( 'ساخت درمانگر ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/therapists' );
 		}
 		$this->apply_therapist_meta( $id, $b );
-		return cb_response( array( 'id' => (int) $id ), 201 );
+		return carmilla_bridge_response( array( 'id' => (int) $id ), 201 );
 	}
 
 	private function apply_therapist_meta( int $id, array $b ): void {
@@ -387,7 +387,7 @@ class CB_Admin_Content_Controller {
 	public function update_therapist( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_therapist' ) {
-			return cb_error( 'درمانگر یافت نشد', 404, 'NOT_FOUND', 'api/admin/therapists' );
+			return carmilla_bridge_error( 'درمانگر یافت نشد', 404, 'NOT_FOUND', 'api/admin/therapists' );
 		}
 		$b   = $request->get_json_params();
 		$upd = array( 'ID' => $id );
@@ -399,16 +399,16 @@ class CB_Admin_Content_Controller {
 		}
 		wp_update_post( $upd );
 		$this->apply_therapist_meta( $id, $b );
-		return cb_response( array( 'id' => $id ) );
+		return carmilla_bridge_response( array( 'id' => $id ) );
 	}
 
 	public function delete_therapist( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_therapist' ) {
-			return cb_error( 'درمانگر یافت نشد', 404, 'NOT_FOUND', 'api/admin/therapists' );
+			return carmilla_bridge_error( 'درمانگر یافت نشد', 404, 'NOT_FOUND', 'api/admin/therapists' );
 		}
 		wp_delete_post( $id, true );
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	public function generate_slots( WP_REST_Request $request ): WP_REST_Response {
@@ -418,7 +418,7 @@ class CB_Admin_Content_Controller {
 		$end   = strtotime( (string) ( $b['windowEnd'] ?? '' ) );
 		$mins  = max( 15, (int) ( $b['slotMinutes'] ?? 45 ) );
 		if ( ! $start || ! $end || $end <= $start ) {
-			return cb_error( 'بازه‌ی زمانی نامعتبر است', 400, 'INVALID_WINDOW', 'api/admin/therapists' );
+			return carmilla_bridge_error( 'بازه‌ی زمانی نامعتبر است', 400, 'INVALID_WINDOW', 'api/admin/therapists' );
 		}
 		$existing = (string) get_post_meta( $id, 'cb_slots', true );
 		$lines    = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', $existing ) ) );
@@ -431,7 +431,7 @@ class CB_Admin_Content_Controller {
 			}
 		}
 		update_post_meta( $id, 'cb_slots', implode( "\n", $lines ) );
-		return cb_response( array( 'created' => $created ), 201 );
+		return carmilla_bridge_response( array( 'created' => $created ), 201 );
 	}
 
 	public function appointments(): WP_REST_Response {
@@ -454,23 +454,23 @@ class CB_Admin_Content_Controller {
 				'mode'         => get_post_meta( $tid, 'cb_mode', true ) ?: 'ONLINE',
 			);
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function confirm_appointment( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_appointment' ) {
-			return cb_error( 'نوبت یافت نشد', 404, 'NOT_FOUND', 'api/admin/therapists/appointments' );
+			return carmilla_bridge_error( 'نوبت یافت نشد', 404, 'NOT_FOUND', 'api/admin/therapists/appointments' );
 		}
 		$url = esc_url_raw( (string) ( $request->get_json_params()['videoRoomUrl'] ?? '' ) );
 		update_post_meta( $id, 'cb_video_url', $url );
 		update_post_meta( $id, 'cb_status', 'CONFIRMED' );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	public function complete_appointment( WP_REST_Request $request ): WP_REST_Response {
 		update_post_meta( (int) $request['id'], 'cb_status', 'COMPLETED' );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	public function therapist_slots( WP_REST_Request $request ): WP_REST_Response {
@@ -480,9 +480,9 @@ class CB_Admin_Content_Controller {
 		$minutes  = (int) get_post_meta( $id, 'cb_duration', true ) ?: 45;
 		global $wpdb;
 		$wpdb->last_error = '';
-		$booked   = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM ' . cb_bookings_table() . ' WHERE therapist_id = %d', $id ) );
+		$booked   = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM ' . carmilla_bridge_bookings_table() . ' WHERE therapist_id = %d', $id ) );
 		if ( $wpdb->last_error !== '' || ! is_array( $booked ) ) {
-			return cb_error( 'زمان‌های آزاد فعلاً در دسترس نیست', 503, 'AVAILABILITY_UNAVAILABLE', 'api/admin/therapists' );
+			return carmilla_bridge_error( 'زمان‌های آزاد فعلاً در دسترس نیست', 503, 'AVAILABILITY_UNAVAILABLE', 'api/admin/therapists' );
 		}
 		$out      = array();
 		foreach ( $lines as $i => $s ) {
@@ -496,7 +496,7 @@ class CB_Admin_Content_Controller {
 				'bookedCount' => in_array( $s, $booked, true ) ? 1 : 0,
 			);
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function add_slot( WP_REST_Request $request ): WP_REST_Response {
@@ -504,7 +504,7 @@ class CB_Admin_Content_Controller {
 		$b     = $request->get_json_params();
 		$start = trim( (string) ( $b['startTime'] ?? '' ) );
 		if ( ! strtotime( $start ) ) {
-			return cb_error( 'زمان نامعتبر است', 400, 'INVALID_TIME', 'api/admin/therapists' );
+			return carmilla_bridge_error( 'زمان نامعتبر است', 400, 'INVALID_TIME', 'api/admin/therapists' );
 		}
 		$slot  = gmdate( 'Y-m-d\TH:i', strtotime( $start ) );
 		$raw   = (string) get_post_meta( $id, 'cb_slots', true );
@@ -513,23 +513,23 @@ class CB_Admin_Content_Controller {
 			$lines[] = $slot;
 			update_post_meta( $id, 'cb_slots', implode( "\n", $lines ) );
 		}
-		return cb_response( array( 'id' => CB_Clinic_Controller::slot_id( $id, count( $lines ) - 1 ) ), 201 );
+		return carmilla_bridge_response( array( 'id' => CB_Clinic_Controller::slot_id( $id, count( $lines ) - 1 ) ), 201 );
 	}
 
 	// ---- course media / sections / lesson files / lesson quiz --------------
 
 	public function upload_media( WP_REST_Request $request ): WP_REST_Response {
 		if ( empty( $_FILES['file'] ) ) {
-			return cb_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/admin/courses/media/upload' );
+			return carmilla_bridge_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/admin/courses/media/upload' );
 		}
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		$aid = media_handle_upload( 'file', 0 );
 		if ( is_wp_error( $aid ) ) {
-			return cb_error( 'آپلود ناموفق بود', 400, 'UPLOAD_FAILED', 'api/admin/courses/media/upload' );
+			return carmilla_bridge_error( 'آپلود ناموفق بود', 400, 'UPLOAD_FAILED', 'api/admin/courses/media/upload' );
 		}
-		return cb_response( (string) wp_get_attachment_url( $aid ), 201 );
+		return carmilla_bridge_response( (string) wp_get_attachment_url( $aid ), 201 );
 	}
 
 	public function add_section( WP_REST_Request $request ): WP_REST_Response {
@@ -539,7 +539,7 @@ class CB_Admin_Content_Controller {
 		$lines = $raw === '' ? array() : preg_split( '/\r\n|\r|\n/', $raw );
 		$lines[] = $title;
 		update_post_meta( $id, 'cb_sections', implode( "\n", $lines ) );
-		return cb_response( array( 'id' => count( $lines ) ), 201 ); // 1-based section id
+		return carmilla_bridge_response( array( 'id' => count( $lines ) ), 201 ); // 1-based section id
 	}
 
 	/** Lessons are flat in cb_lessons; sectionId is accepted but not grouped. */
@@ -554,7 +554,7 @@ class CB_Admin_Content_Controller {
 
 	public function lesson_files( WP_REST_Request $request ): WP_REST_Response {
 		$key = $this->lesson_files_key( (int) $request['lid'] );
-		return cb_response( array_values( (array) get_post_meta( (int) $request['id'], $key, true ) ) );
+		return carmilla_bridge_response( array_values( (array) get_post_meta( (int) $request['id'], $key, true ) ) );
 	}
 
 	private function append_lesson_file( int $course_id, int $lesson_id, array $file ): int {
@@ -567,18 +567,18 @@ class CB_Admin_Content_Controller {
 
 	public function add_lesson_file( WP_REST_Request $request ): WP_REST_Response {
 		if ( empty( $_FILES['file'] ) ) {
-			return cb_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/admin/courses' );
+			return carmilla_bridge_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/admin/courses' );
 		}
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		$aid = media_handle_upload( 'file', 0 );
 		if ( is_wp_error( $aid ) ) {
-			return cb_error( 'آپلود ناموفق بود', 400, 'UPLOAD_FAILED', 'api/admin/courses' );
+			return carmilla_bridge_error( 'آپلود ناموفق بود', 400, 'UPLOAD_FAILED', 'api/admin/courses' );
 		}
 		$name = $request->get_param( 'displayName' ) ?: get_the_title( $aid );
 		$idx  = $this->append_lesson_file( (int) $request['id'], (int) $request['lid'], array( 'name' => (string) $name, 'url' => (string) wp_get_attachment_url( $aid ), 'sizeLabel' => size_format( filesize( get_attached_file( $aid ) ) ?: 0 ) ) );
-		return cb_response( array( 'index' => $idx ), 201 );
+		return carmilla_bridge_response( array( 'index' => $idx ), 201 );
 	}
 
 	public function add_lesson_file_link( WP_REST_Request $request ): WP_REST_Response {
@@ -588,7 +588,7 @@ class CB_Admin_Content_Controller {
 			'url'       => esc_url_raw( (string) ( $b['url'] ?? '' ) ),
 			'sizeLabel' => isset( $b['sizeLabel'] ) ? sanitize_text_field( (string) $b['sizeLabel'] ) : null,
 		) );
-		return cb_response( array( 'index' => $idx ), 201 );
+		return carmilla_bridge_response( array( 'index' => $idx ), 201 );
 	}
 
 	public function delete_lesson_file( WP_REST_Request $request ): WP_REST_Response {
@@ -599,7 +599,7 @@ class CB_Admin_Content_Controller {
 			array_splice( $list, $index, 1 );
 			update_post_meta( (int) $request['id'], $key, $list );
 		}
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	public function get_lesson_quiz( WP_REST_Request $request ): WP_REST_Response {
@@ -607,9 +607,9 @@ class CB_Admin_Content_Controller {
 		list( , $index ) = CB_Academy_Controller::decode_lesson( $lid );
 		$stored = get_post_meta( (int) $request['id'], 'cb_lesson_quiz_' . $index, true );
 		if ( ! is_array( $stored ) || empty( $stored['questions'] ) ) {
-			return cb_response( array( 'found' => false, 'quiz' => null ) );
+			return carmilla_bridge_response( array( 'found' => false, 'quiz' => null ) );
 		}
-		return cb_response( array( 'found' => true, 'quiz' => array(
+		return carmilla_bridge_response( array( 'found' => true, 'quiz' => array(
 			'lessonId'      => $lid,
 			'title'         => $stored['title'] ?? 'آزمونِ این درس',
 			'passScore'     => (int) ( $stored['passScore'] ?? 60 ),
@@ -625,9 +625,9 @@ class CB_Admin_Content_Controller {
 		update_post_meta( (int) $request['id'], 'cb_lesson_quiz_' . $index, array(
 			'title'     => sanitize_text_field( (string) ( $b['title'] ?? 'آزمونِ این درس' ) ),
 			'passScore' => (int) ( $b['passScore'] ?? 60 ),
-			'questions' => cb_build_quiz_lines( (array) ( $b['questions'] ?? array() ) ),
+			'questions' => carmilla_bridge_build_quiz_lines( (array) ( $b['questions'] ?? array() ) ),
 		) );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	public function switch_requests( WP_REST_Request $request = null ): WP_REST_Response {
@@ -650,7 +650,7 @@ class CB_Admin_Content_Controller {
 				$out[]         = $r;
 			}
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function review_switch( WP_REST_Request $request ): WP_REST_Response {
@@ -665,14 +665,14 @@ class CB_Admin_Content_Controller {
 		foreach ( $posts as $p ) {
 			$out[] = array( 'id' => (int) $p->ID, 'title' => get_the_title( $p ), 'slug' => $p->post_name, 'resultMode' => get_post_meta( $p->ID, 'cb_result_mode', true ) ?: 'AUTO', 'published' => $p->post_status === 'publish' );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function test_detail( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		$p  = get_post( $id );
 		if ( ! $p || $p->post_type !== 'cb_psychtest' ) {
-			return cb_error( 'تست یافت نشد', 404, 'NOT_FOUND', 'api/admin/psych-tests' );
+			return carmilla_bridge_error( 'تست یافت نشد', 404, 'NOT_FOUND', 'api/admin/psych-tests' );
 		}
 		// Admin sees questions WITH option scores + score ranges (for editing).
 		$questions = array();
@@ -689,7 +689,7 @@ class CB_Admin_Content_Controller {
 		}
 		$slug = get_post_meta( $id, 'cb_product_slug', true );
 		$d    = get_post_meta( $id, 'cb_discounted_price', true );
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'id'              => $id,
 			'title'           => get_the_title( $p ),
 			'slug'            => $p->post_name,
@@ -714,10 +714,10 @@ class CB_Admin_Content_Controller {
 			'post_content' => wp_kses_post( (string) ( $b['description'] ?? '' ) ),
 		) );
 		if ( is_wp_error( $id ) ) {
-			return cb_error( 'ساخت تست ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/psych-tests' );
+			return carmilla_bridge_error( 'ساخت تست ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/psych-tests' );
 		}
 		$this->apply_test_meta( $id, $b );
-		return cb_response( array( 'id' => (int) $id ), 201 );
+		return carmilla_bridge_response( array( 'id' => (int) $id ), 201 );
 	}
 
 	private function apply_test_meta( int $id, array $b ): void {
@@ -734,17 +734,17 @@ class CB_Admin_Content_Controller {
 			update_post_meta( $id, 'cb_product_slug', $this->product_slug_from_id( $b['productId'] ) );
 		}
 		if ( isset( $b['questions'] ) && is_array( $b['questions'] ) ) {
-			update_post_meta( $id, 'cb_questions', cb_build_test_question_lines( $b['questions'] ) );
+			update_post_meta( $id, 'cb_questions', carmilla_bridge_build_test_question_lines( $b['questions'] ) );
 		}
 		if ( isset( $b['ranges'] ) && is_array( $b['ranges'] ) ) {
-			update_post_meta( $id, 'cb_ranges', cb_build_range_lines( $b['ranges'] ) );
+			update_post_meta( $id, 'cb_ranges', carmilla_bridge_build_range_lines( $b['ranges'] ) );
 		}
 	}
 
 	public function update_test( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_psychtest' ) {
-			return cb_error( 'تست یافت نشد', 404, 'NOT_FOUND', 'api/admin/psych-tests' );
+			return carmilla_bridge_error( 'تست یافت نشد', 404, 'NOT_FOUND', 'api/admin/psych-tests' );
 		}
 		$b   = $request->get_json_params();
 		$upd = array( 'ID' => $id );
@@ -759,16 +759,16 @@ class CB_Admin_Content_Controller {
 		}
 		wp_update_post( $upd );
 		$this->apply_test_meta( $id, $b );
-		return cb_response( array( 'id' => $id ) );
+		return carmilla_bridge_response( array( 'id' => $id ) );
 	}
 
 	public function delete_test( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_psychtest' ) {
-			return cb_error( 'تست یافت نشد', 404, 'NOT_FOUND', 'api/admin/psych-tests' );
+			return carmilla_bridge_error( 'تست یافت نشد', 404, 'NOT_FOUND', 'api/admin/psych-tests' );
 		}
 		wp_delete_post( $id, true );
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	public function pending_interpretations( WP_REST_Request $request = null ): WP_REST_Response {
@@ -794,7 +794,7 @@ class CB_Admin_Content_Controller {
 				}
 			}
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function interpret( WP_REST_Request $request ): WP_REST_Response {
@@ -822,11 +822,11 @@ class CB_Admin_Content_Controller {
 			unset( $a );
 			if ( $changed ) {
 				update_user_meta( $owner_id, 'cb_psych_attempts', $list );
-				return cb_response( null, 200 );
+				return carmilla_bridge_response( null, 200 );
 			}
 		}
 
-		return cb_error( 'آزمون یافت نشد', 404, 'NOT_FOUND', 'api/admin/psych-tests' );
+		return carmilla_bridge_error( 'آزمون یافت نشد', 404, 'NOT_FOUND', 'api/admin/psych-tests' );
 	}
 
 	// ---- stories ------------------------------------------------------------
@@ -842,10 +842,10 @@ class CB_Admin_Content_Controller {
 				'linkType'  => get_post_meta( $p->ID, 'link_type', true ) ?: 'NONE',
 				'productId' => ( $pid = (int) get_post_meta( $p->ID, 'product_id', true ) ) ? $pid : null,
 				'title'     => get_the_title( $p ) ?: null,
-				'createdAt' => cb_iso( $p->post_date_gmt ),
+				'createdAt' => carmilla_bridge_iso( $p->post_date_gmt ),
 			);
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function create_story( WP_REST_Request $request ): WP_REST_Response {
@@ -856,10 +856,10 @@ class CB_Admin_Content_Controller {
 			'post_title'  => sanitize_text_field( (string) ( $b['title'] ?? 'استوری' ) ),
 		) );
 		if ( is_wp_error( $id ) ) {
-			return cb_error( 'ساخت استوری ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/stories' );
+			return carmilla_bridge_error( 'ساخت استوری ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/stories' );
 		}
 		$this->apply_story_meta( $id, $b );
-		return cb_response( array( 'id' => (int) $id ), 201 );
+		return carmilla_bridge_response( array( 'id' => (int) $id ), 201 );
 	}
 
 	private function apply_story_meta( int $id, array $b ): void {
@@ -883,23 +883,23 @@ class CB_Admin_Content_Controller {
 	public function update_story( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_story' ) {
-			return cb_error( 'استوری یافت نشد', 404, 'NOT_FOUND', 'api/admin/stories' );
+			return carmilla_bridge_error( 'استوری یافت نشد', 404, 'NOT_FOUND', 'api/admin/stories' );
 		}
 		$b = $request->get_json_params();
 		if ( isset( $b['title'] ) ) {
 			wp_update_post( array( 'ID' => $id, 'post_title' => sanitize_text_field( (string) $b['title'] ) ) );
 		}
 		$this->apply_story_meta( $id, $b );
-		return cb_response( array( 'id' => $id ) );
+		return carmilla_bridge_response( array( 'id' => $id ) );
 	}
 
 	public function delete_story( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_story' ) {
-			return cb_error( 'استوری یافت نشد', 404, 'NOT_FOUND', 'api/admin/stories' );
+			return carmilla_bridge_error( 'استوری یافت نشد', 404, 'NOT_FOUND', 'api/admin/stories' );
 		}
 		wp_delete_post( $id, true );
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	// ---- shared review helper (user-meta lists with approve/reject) ---------
@@ -929,10 +929,10 @@ class CB_Admin_Content_Controller {
 			unset( $r );
 			if ( $changed ) {
 				update_user_meta( $owner_id, $key, $list );
-				return cb_response( null, 200 );
+				return carmilla_bridge_response( null, 200 );
 			}
 		}
 
-		return cb_error( 'یافت نشد', 404, 'NOT_FOUND', $path );
+		return carmilla_bridge_error( 'یافت نشد', 404, 'NOT_FOUND', $path );
 	}
 }

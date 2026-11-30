@@ -6,7 +6,7 @@ require_once '/var/www/html/wp-content/plugins/carmilla-bridge/includes/helpers.
 require_once '/var/www/html/wp-content/plugins/carmilla-bridge/includes/class-cb-clinic-controller.php';
 
 global $wpdb;
-cb_create_tables();
+carmilla_bridge_create_tables();
 $failed = 0;
 $check = static function ( bool $ok, string $label ) use ( &$failed ): void {
 	if ( ! $ok ) { ++$failed; }
@@ -23,7 +23,7 @@ $detail_request->set_param( 'slug', get_post( $id )->post_name );
 $match_request = new WP_REST_Request( 'POST', '/api/clinic/therapist-match/submit' );
 $match_request->set_body( wp_json_encode( array( 'selectedTags' => array( 'synthetic-anxiety' ) ) ) );
 $match_request->set_header( 'content-type', 'application/json' );
-$needle = 'SELECT slot_time FROM ' . cb_bookings_table() . ' WHERE therapist_id = ' . (int) $id;
+$needle = 'SELECT slot_time FROM ' . carmilla_bridge_bookings_table() . ' WHERE therapist_id = ' . (int) $id;
 $inject = static function ( string $sql ) use ( $needle ): string {
 	return strpos( $sql, $needle ) !== false ? 'SELECT slot_time FROM cb_synthetic_missing_bookings' : $sql;
 };
@@ -37,10 +37,10 @@ try {
 	$match = $controller->submit_match( $match_request );
 	$matches = array_values( array_filter( $match->get_data(), static function ( $row ) use ( $id ) { return $row['therapist']['id'] === $id; } ) );
 	$check( $match->get_status() === 200 && count( $matches ) === 1 && $matches[0]['therapist']['availableSlotCount'] === 1, 'healthy match reports one free slot' );
-	$wpdb->insert( cb_bookings_table(), array( 'therapist_id' => $id, 'slot_time' => $slot, 'user_id' => 1, 'created_at' => current_time( 'mysql', true ) ) );
+	$wpdb->insert( carmilla_bridge_bookings_table(), array( 'therapist_id' => $id, 'slot_time' => $slot, 'user_id' => 1, 'created_at' => current_time( 'mysql', true ) ) );
 	$booked = $controller->therapist_detail( $detail_request );
 	$check( $booked->get_status() === 200 && count( $booked->get_data()['slots'] ) === 0, 'healthy detail hides booked slot' );
-	$wpdb->delete( cb_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
+	$wpdb->delete( carmilla_bridge_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
 	add_filter( 'query', $inject );
 	foreach ( array( 'detail' => $controller->therapist_detail( $detail_request ), 'list' => $controller->list_therapists(), 'match' => $controller->submit_match( $match_request ) ) as $name => $response ) {
 		$data = $response->get_data();
@@ -51,7 +51,7 @@ try {
 	$check( $recovered->get_status() === 200 && count( $recovered->get_data()['slots'] ) === 1, 'healthy availability recovers without stale result' );
 } finally {
 	remove_filter( 'query', $inject );
-	$wpdb->delete( cb_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
+	$wpdb->delete( carmilla_bridge_bookings_table(), array( 'therapist_id' => $id ), array( '%d' ) );
 	wp_delete_post( $id, true );
 }
 echo "Failures: {$failed}.\n";

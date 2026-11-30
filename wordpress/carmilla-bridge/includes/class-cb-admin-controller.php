@@ -82,10 +82,10 @@ class CB_Admin_Controller {
 				'content'      => $c->comment_content,
 				'rating'       => ( $r = get_comment_meta( $c->comment_ID, 'rating', true ) ) !== '' ? (int) $r : null,
 				'isNew'        => strtotime( $c->comment_date_gmt ) >= $week,
-				'createdAt'    => cb_iso( $c->comment_date_gmt ),
+				'createdAt'    => carmilla_bridge_iso( $c->comment_date_gmt ),
 			);
 		}
-		return cb_response( cb_page( $items, $page, $size, $total, (int) ceil( $total / $size ) ) );
+		return carmilla_bridge_response( carmilla_bridge_page( $items, $page, $size, $total, (int) ceil( $total / $size ) ) );
 	}
 
 	public function reviews( WP_REST_Request $request ): WP_REST_Response {
@@ -106,7 +106,7 @@ class CB_Admin_Controller {
 		$weekly       = array();
 		$low_stock    = 0;
 
-		if ( cb_woo_active() ) {
+		if ( carmilla_bridge_woo_active() ) {
 			$orders = wc_get_orders( array( 'limit' => -1, 'status' => array( 'processing', 'completed', 'on-hold' ) ) );
 			$today  = gmdate( 'Y-m-d' );
 			$buckets = array();
@@ -138,7 +138,7 @@ class CB_Admin_Controller {
 			}
 		}
 
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'totalRevenue'   => $revenue,
 			'totalOrders'    => $total_orders,
 			'totalProducts'  => (int) wp_count_posts( 'product' )->publish,
@@ -160,15 +160,15 @@ class CB_Admin_Controller {
 	// ---- orders -------------------------------------------------------------
 
 	public function orders( WP_REST_Request $request ): WP_REST_Response {
-		if ( ! cb_woo_active() ) {
-			return cb_response( cb_page( array(), 0, 20, 0, 0 ) );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_response( carmilla_bridge_page( array(), 0, 20, 0, 0 ) );
 		}
 		$page   = max( 0, (int) $request->get_param( 'page' ) );
 		$size   = max( 1, (int) ( $request->get_param( 'size' ) ?: 20 ) );
 		$status = $request->get_param( 'status' );
 		$args   = array( 'limit' => $size, 'paged' => $page + 1, 'orderby' => 'date', 'order' => 'DESC', 'paginate' => true );
 		if ( $status ) {
-			$args['status'] = strtolower( cb_app_status_to_wc( (string) $status ) );
+			$args['status'] = strtolower( carmilla_bridge_app_status_to_wc( (string) $status ) );
 		}
 		if ( $request->get_param( 'userId' ) ) {
 			$args['customer_id'] = (int) $request->get_param( 'userId' );
@@ -178,7 +178,7 @@ class CB_Admin_Controller {
 		foreach ( $result->orders as $o ) {
 			$items[] = $this->order_summary( $o );
 		}
-		return cb_response( cb_page( $items, $page, $size, (int) $result->total, (int) $result->max_num_pages ) );
+		return carmilla_bridge_response( carmilla_bridge_page( $items, $page, $size, (int) $result->total, (int) $result->max_num_pages ) );
 	}
 
 	private function order_summary( WC_Order $o ): array {
@@ -187,16 +187,16 @@ class CB_Admin_Controller {
 			'id'         => (int) $o->get_id(),
 			'userId'     => (int) $o->get_customer_id(),
 			'userEmail'  => $user ? $user->user_email : $o->get_billing_email(),
-			'status'     => cb_effective_order_status( $o ),
+			'status'     => carmilla_bridge_effective_order_status( $o ),
 			'totalPrice' => (float) $o->get_total(),
 			'createdAt'  => $o->get_date_created() ? $o->get_date_created()->date( 'c' ) : null,
 		);
 	}
 
 	public function order_detail( WP_REST_Request $request ): WP_REST_Response {
-		$o = cb_woo_active() ? wc_get_order( (int) $request['id'] ) : null;
+		$o = carmilla_bridge_woo_active() ? wc_get_order( (int) $request['id'] ) : null;
 		if ( ! $o ) {
-			return cb_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/admin/orders' );
+			return carmilla_bridge_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/admin/orders' );
 		}
 		$items = array();
 		foreach ( $o->get_items() as $item ) {
@@ -218,11 +218,11 @@ class CB_Admin_Controller {
 			);
 		}
 		$user = $o->get_user();
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'id'            => (int) $o->get_id(),
 			'userId'        => (int) $o->get_customer_id(),
 			'userEmail'     => $user ? $user->user_email : $o->get_billing_email(),
-			'status'        => cb_effective_order_status( $o ),
+			'status'        => carmilla_bridge_effective_order_status( $o ),
 			'subtotalPrice' => (float) $o->get_subtotal(),
 			'shippingPrice' => (float) $o->get_shipping_total(),
 			'totalPrice'    => (float) $o->get_total(),
@@ -243,21 +243,21 @@ class CB_Admin_Controller {
 	}
 
 	public function update_order_status( WP_REST_Request $request ): WP_REST_Response {
-		$o = cb_woo_active() ? wc_get_order( (int) $request['id'] ) : null;
+		$o = carmilla_bridge_woo_active() ? wc_get_order( (int) $request['id'] ) : null;
 		if ( ! $o ) {
-			return cb_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/admin/orders' );
+			return carmilla_bridge_error( 'سفارش یافت نشد', 404, 'NOT_FOUND', 'api/admin/orders' );
 		}
 		$status = strtoupper( (string) ( $request->get_json_params()['status'] ?? '' ) );
 		if ( $status === '' ) {
-			return cb_error( 'وضعیت نامعتبر است', 400, 'INVALID_STATUS', 'api/admin/orders' );
+			return carmilla_bridge_error( 'وضعیت نامعتبر است', 400, 'INVALID_STATUS', 'api/admin/orders' );
 		}
 		$o->update_meta_data( '_cb_app_status', $status );
 		if ( $status === 'SHIPPED' ) {
 			$o->update_meta_data( '_cb_shipped_at', gmdate( 'c' ) );
 		}
-		$o->set_status( cb_app_status_to_wc( $status ) );
+		$o->set_status( carmilla_bridge_app_status_to_wc( $status ) );
 		$o->save();
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	// ---- categories (product_cat) ------------------------------------------
@@ -277,7 +277,7 @@ class CB_Admin_Controller {
 		foreach ( ( is_array( $terms ) ? $terms : array() ) as $t ) {
 			$out[] = $this->category_dto( $t );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function create_category( WP_REST_Request $request ): WP_REST_Response {
@@ -287,9 +287,9 @@ class CB_Admin_Controller {
 			'parent' => (int) ( $body['parentId'] ?? 0 ),
 		) );
 		if ( is_wp_error( $res ) ) {
-			return cb_error( 'ساخت دسته ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/categories' );
+			return carmilla_bridge_error( 'ساخت دسته ناموفق بود', 400, 'CREATE_FAILED', 'api/admin/categories' );
 		}
-		return cb_response( $this->category_dto( get_term( $res['term_id'], 'product_cat' ) ), 201 );
+		return carmilla_bridge_response( $this->category_dto( get_term( $res['term_id'], 'product_cat' ) ), 201 );
 	}
 
 	public function update_category( WP_REST_Request $request ): WP_REST_Response {
@@ -307,14 +307,14 @@ class CB_Admin_Controller {
 		}
 		$res = wp_update_term( $id, 'product_cat', $args );
 		if ( is_wp_error( $res ) ) {
-			return cb_error( 'ویرایش ناموفق بود', 400, 'UPDATE_FAILED', 'api/admin/categories' );
+			return carmilla_bridge_error( 'ویرایش ناموفق بود', 400, 'UPDATE_FAILED', 'api/admin/categories' );
 		}
-		return cb_response( $this->category_dto( get_term( $id, 'product_cat' ) ) );
+		return carmilla_bridge_response( $this->category_dto( get_term( $id, 'product_cat' ) ) );
 	}
 
 	public function delete_category( WP_REST_Request $request ): WP_REST_Response {
 		wp_delete_term( (int) $request['id'], 'product_cat' );
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	// ---- discounts (WooCommerce coupons) -----------------------------------
@@ -337,20 +337,20 @@ class CB_Admin_Controller {
 	}
 
 	public function list_discounts(): WP_REST_Response {
-		if ( ! cb_woo_active() ) {
-			return cb_response( array() );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_response( array() );
 		}
 		$posts = get_posts( array( 'post_type' => 'shop_coupon', 'post_status' => 'publish', 'numberposts' => 100 ) );
 		$out   = array();
 		foreach ( $posts as $p ) {
 			$out[] = $this->discount_dto( new WC_Coupon( $p->ID ) );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function create_discount( WP_REST_Request $request ): WP_REST_Response {
-		if ( ! cb_woo_active() ) {
-			return cb_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/admin/discounts' );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_error( 'WooCommerce غیرفعال است', 400, 'WOO_INACTIVE', 'api/admin/discounts' );
 		}
 		$body   = $request->get_json_params();
 		$coupon = new WC_Coupon();
@@ -367,17 +367,17 @@ class CB_Admin_Controller {
 			$coupon->set_date_expires( strtotime( (string) $body['endDate'] ) );
 		}
 		$coupon->save();
-		return cb_response( $this->discount_dto( $coupon ), 201 );
+		return carmilla_bridge_response( $this->discount_dto( $coupon ), 201 );
 	}
 
 	public function update_discount( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
-		if ( ! cb_woo_active() || get_post_type( $id ) !== 'shop_coupon' ) {
-			return cb_error( 'کد تخفیف یافت نشد', 404, 'NOT_FOUND', 'api/admin/discounts' );
+		if ( ! carmilla_bridge_woo_active() || get_post_type( $id ) !== 'shop_coupon' ) {
+			return carmilla_bridge_error( 'کد تخفیف یافت نشد', 404, 'NOT_FOUND', 'api/admin/discounts' );
 		}
 		$coupon = new WC_Coupon( $id );
 		if ( ! $coupon || ! $coupon->get_id() ) {
-			return cb_error( 'کد تخفیف یافت نشد', 404, 'NOT_FOUND', 'api/admin/discounts' );
+			return carmilla_bridge_error( 'کد تخفیف یافت نشد', 404, 'NOT_FOUND', 'api/admin/discounts' );
 		}
 		$body = $request->get_json_params();
 		if ( isset( $body['value'] ) ) {
@@ -396,16 +396,16 @@ class CB_Admin_Controller {
 			$coupon->set_date_expires( $body['endDate'] ? strtotime( (string) $body['endDate'] ) : null );
 		}
 		$coupon->save();
-		return cb_response( $this->discount_dto( $coupon ) );
+		return carmilla_bridge_response( $this->discount_dto( $coupon ) );
 	}
 
 	public function delete_discount( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'shop_coupon' ) {
-			return cb_error( 'کد تخفیف یافت نشد', 404, 'NOT_FOUND', 'api/admin/discounts' );
+			return carmilla_bridge_error( 'کد تخفیف یافت نشد', 404, 'NOT_FOUND', 'api/admin/discounts' );
 		}
 		wp_delete_post( $id, true );
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 
@@ -422,19 +422,19 @@ class CB_Admin_Controller {
 				'body'      => $p->post_content,
 				'likes'     => (int) get_post_meta( $p->ID, 'cb_likes', true ),
 				'userId'    => (int) $p->post_author,
-				'createdAt' => cb_iso( $p->post_date_gmt ),
+				'createdAt' => carmilla_bridge_iso( $p->post_date_gmt ),
 			);
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function delete_course_request( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
 		if ( get_post_type( $id ) !== 'cb_course_request' ) {
-			return cb_error( 'درخواست یافت نشد', 404, 'NOT_FOUND', 'api/admin/course-requests' );
+			return carmilla_bridge_error( 'درخواست یافت نشد', 404, 'NOT_FOUND', 'api/admin/course-requests' );
 		}
 		wp_delete_post( $id, true );
-		return cb_response( null, 204 );
+		return carmilla_bridge_response( null, 204 );
 	}
 
 	// ---- return requests (aggregated from user meta) -----------------------
@@ -459,7 +459,7 @@ class CB_Admin_Controller {
 				$out[]         = $r;
 			}
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 
 	public function update_return( WP_REST_Request $request ): WP_REST_Response {
@@ -494,10 +494,10 @@ class CB_Admin_Controller {
 			unset( $r );
 			if ( $changed ) {
 				update_user_meta( $owner_id, 'cb_returns', $list );
-				return cb_response( $updated );
+				return carmilla_bridge_response( $updated );
 			}
 		}
 
-		return cb_error( 'درخواست یافت نشد', 404, 'NOT_FOUND', 'api/admin/return-requests' );
+		return carmilla_bridge_error( 'درخواست یافت نشد', 404, 'NOT_FOUND', 'api/admin/return-requests' );
 	}
 }

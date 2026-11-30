@@ -78,7 +78,7 @@ class CB_Extras_Controller {
 		$uid     = get_current_user_id();
 		$expires = get_user_meta( $uid, 'cb_membership_expires', true );
 		$active  = self::membership_active( $expires );
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'isActive'        => (bool) $active,
 			'tier'            => $active ? 'VIP' : null,
 			'expiresAt'       => $active ? $expires : null,
@@ -88,7 +88,7 @@ class CB_Extras_Controller {
 	}
 
 	public function membership_subscribe(): WP_REST_Response {
-		return cb_error( 'کیف پول غیرفعال است', 400, 'WALLET_DISABLED', 'api/membership/buy' );
+		return carmilla_bridge_error( 'کیف پول غیرفعال است', 400, 'WALLET_DISABLED', 'api/membership/buy' );
 	}
 
 	// ---- referral -----------------------------------------------------------
@@ -100,7 +100,7 @@ class CB_Extras_Controller {
 			$code = self::referral_code( $uid, wp_salt() );
 			update_user_meta( $uid, 'cb_referral_code', $code );
 		}
-		return cb_response( array(
+		return carmilla_bridge_response( array(
 			'code'          => $code,
 			'referredCount' => (int) get_user_meta( $uid, 'cb_referred_count', true ),
 			'totalEarned'   => (float) get_user_meta( $uid, 'cb_referral_earned', true ),
@@ -117,7 +117,7 @@ class CB_Extras_Controller {
 	public function favorites( WP_REST_Request $request ): WP_REST_Response {
 		$uid  = get_current_user_id();
 		$ids  = $this->wishlist( $uid );
-		return cb_response( $this->paged_products( $ids, $request, $uid ) );
+		return carmilla_bridge_response( $this->paged_products( $ids, $request, $uid ) );
 	}
 
 	public function add_favorite( WP_REST_Request $request ): WP_REST_Response {
@@ -128,14 +128,14 @@ class CB_Extras_Controller {
 			$ids[] = $pid;
 			update_user_meta( $uid, 'cb_wishlist', $ids );
 		}
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	public function remove_favorite( WP_REST_Request $request ): WP_REST_Response {
 		$uid = get_current_user_id();
 		$pid = (int) $request['pid'];
 		update_user_meta( $uid, 'cb_wishlist', array_values( array_diff( $this->wishlist( $uid ), array( $pid ) ) ) );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	// ---- recently viewed (user meta cb_recently_viewed) --------------------
@@ -143,7 +143,7 @@ class CB_Extras_Controller {
 	public function recently_viewed( WP_REST_Request $request ): WP_REST_Response {
 		$uid = get_current_user_id();
 		$ids = (array) get_user_meta( $uid, 'cb_recently_viewed', true );
-		return cb_response( $this->paged_products( array_map( 'intval', $ids ), $request, $uid ) );
+		return carmilla_bridge_response( $this->paged_products( array_map( 'intval', $ids ), $request, $uid ) );
 	}
 
 	public function record_view( WP_REST_Request $request ): WP_REST_Response {
@@ -153,7 +153,7 @@ class CB_Extras_Controller {
 		$ids = array_values( array_diff( $ids, array( $pid ) ) );
 		array_unshift( $ids, $pid );
 		update_user_meta( $uid, 'cb_recently_viewed', array_slice( $ids, 0, 40 ) );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	/** Page a list of product ids into PageResponse<ProductSummaryResponse>. */
@@ -164,12 +164,12 @@ class CB_Extras_Controller {
 		$slice = array_slice( $ids, $page * $size, $size );
 		$items = array();
 		foreach ( $slice as $pid ) {
-			$product = cb_woo_active() ? wc_get_product( $pid ) : null;
+			$product = carmilla_bridge_woo_active() ? wc_get_product( $pid ) : null;
 			if ( $product ) {
-				$items[] = cb_product_summary_dto( $product, $uid );
+				$items[] = carmilla_bridge_product_summary_dto( $product, $uid );
 			}
 		}
-		return cb_page( $items, $page, $size, $total, (int) ceil( $total / $size ) );
+		return carmilla_bridge_page( $items, $page, $size, $total, (int) ceil( $total / $size ) );
 	}
 
 	// ---- returns (user meta cb_returns) ------------------------------------
@@ -182,7 +182,7 @@ class CB_Extras_Controller {
 		$item_id = (int) ( $body['orderItemId'] ?? 0 );
 		$title = '';
 		$order_id = 0;
-		if ( cb_woo_active() ) {
+		if ( carmilla_bridge_woo_active() ) {
 			$item = new WC_Order_Item_Product( $item_id );
 			$title = $item->get_name();
 			$order_id = (int) $item->get_order_id();
@@ -201,12 +201,12 @@ class CB_Extras_Controller {
 		);
 		$list[] = $entry;
 		update_user_meta( $uid, 'cb_returns', $list );
-		return cb_response( $entry, 201 );
+		return carmilla_bridge_response( $entry, 201 );
 	}
 
 	public function my_returns(): WP_REST_Response {
 		$list = (array) get_user_meta( get_current_user_id(), 'cb_returns', true );
-		return cb_response( array_values( $list ) );
+		return carmilla_bridge_response( array_values( $list ) );
 	}
 
 	// ---- recurring orders (user meta cb_recurring) -------------------------
@@ -227,12 +227,12 @@ class CB_Extras_Controller {
 		);
 		$list[] = $entry;
 		update_user_meta( $uid, 'cb_recurring', $list );
-		return cb_response( $entry, 201 );
+		return carmilla_bridge_response( $entry, 201 );
 	}
 
 	public function my_recurring(): WP_REST_Response {
 		$list = (array) get_user_meta( get_current_user_id(), 'cb_recurring', true );
-		return cb_response( array_values( $list ) );
+		return carmilla_bridge_response( array_values( $list ) );
 	}
 
 	public function cancel_recurring( WP_REST_Request $request ): WP_REST_Response {
@@ -246,7 +246,7 @@ class CB_Extras_Controller {
 		}
 		unset( $r );
 		update_user_meta( $uid, 'cb_recurring', $list );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	// ---- stock / price alerts (user meta) ----------------------------------
@@ -261,7 +261,7 @@ class CB_Extras_Controller {
 			'createdAt' => gmdate( 'c' ),
 		);
 		update_user_meta( $uid, 'cb_stock_notifs', $list );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	public function price_alert( WP_REST_Request $request ): WP_REST_Response {
@@ -275,23 +275,23 @@ class CB_Extras_Controller {
 			'createdAt'   => gmdate( 'c' ),
 		);
 		update_user_meta( $uid, 'cb_price_alerts', $list );
-		return cb_response( null, 200 );
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	// ---- frequently bought together ----------------------------------------
 
 	public function fbt( WP_REST_Request $request ): WP_REST_Response {
-		if ( ! cb_woo_active() ) {
-			return cb_response( array() );
+		if ( ! carmilla_bridge_woo_active() ) {
+			return carmilla_bridge_response( array() );
 		}
 		$pid     = (int) $request['pid'];
 		$product = wc_get_product( $pid );
 		if ( ! $product ) {
-			return cb_response( array() );
+			return carmilla_bridge_response( array() );
 		}
 		$cats = $product->get_category_ids();
 		if ( ! $cats ) {
-			return cb_response( array() );
+			return carmilla_bridge_response( array() );
 		}
 		$related = wc_get_products( array(
 			'category' => wp_list_pluck( array_map( 'get_term', $cats ), 'slug' ),
@@ -302,8 +302,8 @@ class CB_Extras_Controller {
 		$uid = get_current_user_id();
 		$out = array();
 		foreach ( $related as $p ) {
-			$out[] = cb_product_summary_dto( $p, $uid );
+			$out[] = carmilla_bridge_product_summary_dto( $p, $uid );
 		}
-		return cb_response( $out );
+		return carmilla_bridge_response( $out );
 	}
 }
