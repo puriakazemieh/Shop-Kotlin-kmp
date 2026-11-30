@@ -2,9 +2,9 @@
 
 - Status: TODO
 - Phase/Area/Type: P04 / WordPress / CODE
-- Priority/Risk/Size: P2 / MEDIUM / L (must decompose before coding)
+- Priority/Risk/Size: P2 / MEDIUM / L (decomposed into 058A, 058B, 058C)
 - Owner: AI
-- Depends on: P04-WP-ADMIN-CODE-054
+- Depends on: P04-WP-PREFIX-CODE-058C
 - Blocks: P04-CI-CODE-019
 
 ## Scope and acceptance
@@ -13,4 +13,4 @@ Resolve the short `cb_` public function/hook and other Bridge global naming find
 
 ## Completion record
 
-- Final status: TODO; ownership transferred from P02 naming triage.
+- Final status: TODO; decomposed into ordered subtasks `P04-WP-PREFIX-CODE-058A` (M), `P04-WP-PREFIX-CODE-058B` (M), `P04-WP-PREFIX-CODE-058C` (S) per `docs/evidence/P04-WP-PREFIX-CODE-058/plan.md`.
