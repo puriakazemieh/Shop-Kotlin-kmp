@@ -1,6 +1,6 @@
 # P04-WP-I18N-CODE-059C — Verify dual-host i18n with synthetic catalogs and close 059
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress / QA
 - Priority/Risk/Size: P2 / MEDIUM / M
 - Owner: AI
@@ -13,4 +13,5 @@ Write and run a real WordPress verification test using synthetic `.mo`/`.l10n.ph
 
 ## Completion record
 
-- Final status: TODO (decomposed from `P04-WP-I18N-CODE-059`).
+- Final status: DONE
+- Verification: Passed `test-dual-host-i18n-059c.php` (12/12) and `verify-all-phase04-real-wp.php` (78/78). Evidence in `docs/evidence/P04-WP-I18N-CODE-059C/summary.md`.

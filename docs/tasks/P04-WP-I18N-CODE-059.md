@@ -1,6 +1,6 @@
 # P04-WP-I18N-CODE-059 — Localize independent Theme and Bridge
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WordPress / CODE
 - Priority/Risk/Size: P2 / MEDIUM / L (decomposed into 059A, 059B, 059C)
 - Owner: AI
@@ -13,4 +13,5 @@ Resolve P02 C3B3B i18n findings for the independently installable Theme and Brid
 
 ## Completion record
 
-- Final status: TODO; decomposed into ordered subtasks `P04-WP-I18N-CODE-059A` (S), `P04-WP-I18N-CODE-059B` (M), `P04-WP-I18N-CODE-059C` (M) per `docs/evidence/P04-WP-I18N-CODE-059/plan.md`.
+- Final status: DONE
+- Completed via subtasks `P04-WP-I18N-CODE-059A`, `P04-WP-I18N-CODE-059B`, and `P04-WP-I18N-CODE-059C`. Evidence recorded in `docs/evidence/P04-WP-I18N-CODE-059/summary.md`.

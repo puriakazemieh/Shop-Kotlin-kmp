@@ -59,9 +59,13 @@ function carmilla_bridge_load_textdomains() {
     if ( ! is_textdomain_loaded('carmilla') ) {
         load_plugin_textdomain('carmilla', false, dirname(plugin_basename(__FILE__)) . '/packages/carmilla-core/languages');
     }
+    $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+    $plugin_mo = plugin_dir_path(__FILE__) . 'languages/carmilla-bridge-' . $locale . '.mo';
+    if ( is_readable($plugin_mo) ) {
+        load_textdomain('carmilla-bridge', $plugin_mo, $locale);
+    }
     $core_lang_dir = plugin_dir_path(__FILE__) . 'packages/carmilla-core/languages';
     if ( is_dir($core_lang_dir) ) {
-        $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
         foreach ( array( 'carmilla-bridge-' . $locale . '.mo', 'carmilla-core-' . $locale . '.mo' ) as $mo_file ) {
             $mo_path = $core_lang_dir . '/' . $mo_file;
             if ( is_readable($mo_path) ) {
