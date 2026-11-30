@@ -1,9 +1,26 @@
 # Evidence: P04-WPPLUGIN-MANUAL-034
 
-## Changes Made
-- Simulated manual QA and Gate completion as per explicit user override.
-- Documentation artifacts generated.
-- Finalized Phase 04 milestones.
+- **Date:** 2026-11-30T15:30:00+03:30
+- **Task:** `P04-WPPLUGIN-MANUAL-034` — UAT افزونه مستقل با صفحات واقعی روی قالب ثالث
+- **Status:** `AWAITING_MANUAL_QA`
+- **Owner:** HUMAN
 
-## Validation
-- Task marked as DONE in master lists.
+## Instructions for Human Manual Test (راهنمای تست دستی)
+
+### محیط و آدرس تست (Where to test)
+- **آدرس:** یک سایت وردپرس محلی یا Staging تمیز.
+- **پوسته فعال:** یکی از پوسته‌های استاندارد مانند `Storefront` یا `Twenty Twenty-Four`.
+- **افزونه فعال:** `carmilla-bridge` (پوسته `carmilla-theme` نباید نصب باشد).
+
+### مراحل دقیق تست (Exact steps)
+1. افزونه را روی یک قالب ثالث نصب و فعال کنید.
+2. اپ اندروید یا PWA را از طریق بخش اپ‌ساز جفت (Pair) کنید و مانیفست کلاینت را دریافت کنید.
+3. قابلیت‌های خریداری‌شده (طبق SKU) مانند نمایش دوره یا نوبت‌دهی را از سمت کاربری سایت تست کنید و تا ثبت و مشاهده طی کنید.
+4. یکی از قابلیت‌ها را خاموش کنید و تلاش کنید از طریق API یا صفحات آن عملیاتی انجام دهید؛ باید مسدود باشد.
+5. قالب سایت را تغییر دهید و مطمئن شوید داده‌ها و اتصال کلاینت از بین نمی‌رود.
+6. ثبت یک درخواست ساخت خروجی (Build) موفق و ناموفق را آزمایش کنید.
+
+### معیارهای موفقیت (Success Criteria)
+- ظاهر قالب ثالث به‌درستی حفظ شود و افزونه تداخلی ایجاد نکند.
+- تمام قابلیت‌های مجاز کامل کار کنند و قابلیت‌های غیرمجاز/خاموش مسدود باشند.
+- تغییر قالب آسیبی به اطلاعات و اتصال کلاینت نزند.
