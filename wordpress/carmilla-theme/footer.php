@@ -29,7 +29,7 @@ $nav_items = carmilla_bottom_nav_items();
 			</div>
 			<div>
 				<div style="font-weight:700;font-size:13px;color:var(--ink);margin-bottom:12px;">دسترسی سریع</div>
-				<div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--ink-soft);">
+				<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--ink-soft);">
 					<?php
 					if ( has_nav_menu( 'footer' ) ) {
 						wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'items_wrap' => '%3$s', 'depth' => 1, 'fallback_cb' => false, 'link_before' => '', 'walker' => null ) );
@@ -37,7 +37,7 @@ $nav_items = carmilla_bottom_nav_items();
 						wp_list_pages( array( 'title_li' => '', 'depth' => 1 ) );
 					}
 					?>
-				</div>
+				</ul>
 			</div>
 			<div>
 				<div style="font-weight:700;font-size:13px;color:var(--ink);margin-bottom:12px;"><?php esc_html_e( 'جستجو', 'carmilla' ); ?></div>

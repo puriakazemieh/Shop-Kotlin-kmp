@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 </head>
 <body <?php body_class( 'carmilla-blank' ); ?>>
 <?php wp_body_open(); ?>
-<div dir="<?php echo esc_attr( is_rtl() ? 'rtl' : 'ltr' ); ?>" style="min-height:100vh;background:var(--bg);color:var(--ink);">
+<div dir="<?php echo esc_attr( function_exists( 'carmilla_text_dir' ) ? carmilla_text_dir() : ( is_rtl() ? 'rtl' : 'ltr' ) ); ?>" style="min-height:100vh;background:var(--bg);color:var(--ink);">
 	<main id="content" tabindex="-1">
 	<?php
 	while ( have_posts() ) :

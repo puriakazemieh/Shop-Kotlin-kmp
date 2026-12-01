@@ -45,7 +45,7 @@ if ( function_exists( 'get_terms' ) && function_exists( 'wc_get_page_permalink' 
 <body <?php body_class( 'has-bottom-nav' ); ?>>
 <?php wp_body_open(); ?>
 
-<div class="dc-root" dir="<?php echo esc_attr( is_rtl() ? 'rtl' : 'ltr' ); ?>" style="min-height:100vh;background:var(--bg);color:var(--ink);transition:background .25s,color .25s;">
+<div class="dc-root" dir="<?php echo esc_attr( function_exists( 'carmilla_text_dir' ) ? carmilla_text_dir() : ( is_rtl() ? 'rtl' : 'ltr' ) ); ?>" style="min-height:100vh;background:var(--bg);color:var(--ink);transition:background .25s,color .25s;">
 	<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'پرش به محتوای اصلی', 'carmilla' ); ?></a>
 
 	<!-- ===== HEADER ===== -->
@@ -55,14 +55,14 @@ if ( function_exists( 'get_terms' ) && function_exists( 'wc_get_page_permalink' 
 		?>
 	<div class="dc-header" style="position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.1);">
 		<div style="max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:clamp(10px,2vw,18px);padding:11px clamp(14px,4vw,28px);">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" style="display:flex;align-items:center;gap:10px;flex-shrink:0;min-width:0;">
 				<?php if ( has_custom_logo() ) : ?>
 					<?php the_custom_logo(); ?>
 				<?php else : ?>
-					<div style="width:38px;height:38px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;"><?php echo esc_html( $brand_init ); ?></div>
-					<div style="line-height:1;">
-						<div style="font-weight:800;font-size:21px;color:var(--ink);letter-spacing:-.5px;"><?php echo esc_html( $brand_name ); ?></div>
-						<div style="font-size:9.5px;color:var(--ink-soft);letter-spacing:1px;margin-top:2px;"><?php echo esc_html( $brand_sub ); ?></div>
+					<div style="width:38px;height:38px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex-shrink:0;"><?php echo esc_html( $brand_init ); ?></div>
+					<div style="line-height:1;min-width:0;max-width:44vw;">
+						<div style="font-weight:800;font-size:clamp(15px,4.2vw,21px);color:var(--ink);letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?php echo esc_html( $brand_name ); ?></div>
+						<div style="font-size:9.5px;color:var(--ink-soft);letter-spacing:1px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?php echo esc_html( $brand_sub ); ?></div>
 					</div>
 				<?php endif; ?>
 			</a>

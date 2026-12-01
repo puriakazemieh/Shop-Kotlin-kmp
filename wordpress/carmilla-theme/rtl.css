@@ -3,6 +3,7 @@ Theme Name: Carmilla Theme
 Description: RTL/LTR directional overrides for Carmilla Theme (token-backed for light/dark parity).
 */
 
+html[dir="rtl"] body,
 body.rtl,
 [dir="rtl"] {
     direction: rtl;
@@ -10,6 +11,8 @@ body.rtl,
     text-align: start;
 }
 
+html[dir="ltr"] body,
+body.ltr,
 [dir="ltr"] {
     direction: ltr;
     unicode-bidi: embed;

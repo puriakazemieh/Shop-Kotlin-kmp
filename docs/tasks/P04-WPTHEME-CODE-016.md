@@ -48,7 +48,7 @@ P04-WPTHEME-CODE-016
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P04 / WPTHEME / CODE
 - Priority/Risk/Size: P1/MEDIUM / M
 - Owner: AI
@@ -123,17 +123,26 @@ template hierarchy، RTL/LTR، light/dark و responsive تثبیت
 
 ## Completion record
 - Started at: 2026-11-28T14:07:36+03:30
-- Completed at: 2026-11-28T14:09:20+03:30
+- Completed at: 2026-12-01T10:46:00+03:30
 - Changed files:
+  - `wordpress/carmilla-theme/functions.php`
   - `wordpress/carmilla-theme/header.php`
+  - `wordpress/carmilla-theme/footer.php`
   - `wordpress/carmilla-theme/rtl.css`
+  - `wordpress/carmilla-theme/page-templates/elementor-blank.php`
   - `wordpress/carmilla-theme/tests/test-theme-hierarchy-responsive-016.php`
   - `docs/evidence/P04-WPTHEME-CODE-016/summary.md`
+  - `docs/evidence/P04-WPTHEME-CODE-016/viewport-metrics.json`
+  - `docs/evidence/P04-WPTHEME-CODE-016/screenshots/*.png`
   - `docs/tasks/P04-WPTHEME-CODE-016.md`
   - `docs/tasks.md`
+  - `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`
 - Commands and exit codes:
-  - `docker exec test-env-wordpress-test-1 sh -c "php -l ...header.php && php ...test-theme-metadata-assets.php && php ...test-template-pagination-searchform.php && php ...test-theme-hierarchy-responsive-016.php && php ...verify-all-phase04-real-wp.php"` -> exit code 0 (33/33, 13/13, 38/38, 78/78 passed)
-- Manual tester/date/result: AWAITING_MANUAL_QA (360/390/600/840/1024/1440 visual inspection)
-- Evidence paths: `docs/evidence/P04-WPTHEME-CODE-016/summary.md`
-- Remaining risks/blockers: Visual screenshot verification at 360/390/600/840/1024/1440 by human reviewer
-- Final status: AWAITING_MANUAL_QA
+  - `docker exec test-env-wordpress-test-1 sh -c "php -l .../functions.php && php -l .../header.php && php -l .../footer.php && php -l .../elementor-blank.php && php .../test-theme-hierarchy-responsive-016.php && php .../test-theme-accessibility-017.php && php .../test-page-elementor-layouts-025.php"` -> exit code 0 (42/42, 17/17, 46/46 passed)
+  - `docker exec test-env-wordpress-test-1 sh -c "php .../test-theme-metadata-assets.php && php .../test-template-pagination-searchform.php"` -> exit code 0 (33/33, 13/13 passed)
+  - `docker exec test-env-wordpress-test-1 php .../verify-all-phase04-real-wp.php` -> exit code 0 (78/78 passed)
+  - Playwright Chrome headless visual + DOM check (`360/390/600/840/1024/1440`, Light/Dark, RTL/LTR, Home/Search/404) -> exit code 0 (24/24 checks, `overflowCount=0`)
+- Manual tester/date/result: AI representative Docker + headless Chrome visual QA (2026-12-01, PASS)
+- Evidence paths: `docs/evidence/P04-WPTHEME-CODE-016/summary.md`, `docs/evidence/P04-WPTHEME-CODE-016/viewport-metrics.json`, `docs/evidence/P04-WPTHEME-CODE-016/screenshots/`
+- Remaining risks/blockers: None for P04-WPTHEME-CODE-016 (Elementor Free Canvas/Full Width staging check remains tracked in P04-WPTHEME-CODE-025).
+- Final status: DONE

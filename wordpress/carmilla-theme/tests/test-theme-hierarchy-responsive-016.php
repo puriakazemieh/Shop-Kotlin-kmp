@@ -84,8 +84,18 @@ foreach ($required_templates as $tpl) {
 echo "\nGroup 2: Dynamic RTL / LTR Directionality\n";
 
 $header_src = file_get_contents($theme_dir . '/header.php');
-assert_check(strpos($header_src, "is_rtl() ? 'rtl' : 'ltr'") !== false, 'header.php dynamically switches dir="rtl" / dir="ltr" via is_rtl()');
+assert_check(strpos($header_src, 'carmilla_text_dir') !== false && strpos($header_src, "'rtl' : 'ltr'") !== false, 'header.php dynamically switches dir="rtl" / dir="ltr" via carmilla_text_dir()');
 assert_check(strpos($header_src, "localStorage.getItem('cb_theme')") !== false, 'header.php applies saved light/dark theme before paint');
+
+$functions_src = file_get_contents($theme_dir . '/functions.php');
+assert_check(strpos($functions_src, 'function carmilla_is_rtl()') !== false && strpos($functions_src, 'function carmilla_text_dir()') !== false, 'functions.php defines canonical carmilla_is_rtl() and carmilla_text_dir() helpers');
+assert_check(carmilla_text_dir() === 'rtl', 'Default document direction resolves to rtl');
+
+add_filter('carmilla_is_rtl', '__return_false', 99);
+$ltr_attrs = carmilla_html_dir('lang="en-US"');
+$ltr_dir   = carmilla_text_dir();
+remove_filter('carmilla_is_rtl', '__return_false', 99);
+assert_check($ltr_dir === 'ltr' && strpos($ltr_attrs, 'dir="ltr"') !== false, 'carmilla_is_rtl filter switches both <html> and carmilla_text_dir() to ltr');
 
 $rtl_css = file_get_contents($theme_dir . '/rtl.css');
 assert_check(strpos($rtl_css, '[dir="ltr"]') !== false && strpos($rtl_css, '[dir="rtl"]') !== false, 'rtl.css handles both [dir="rtl"] and [dir="ltr"]');
@@ -132,7 +142,8 @@ foreach ($urls as $label => $url) {
         assert_check($code === $expected_code, "{$label} returned expected HTTP {$expected_code} (got {$code})");
         assert_check(strpos($body, 'Fatal error') === false, "{$label} rendered with zero PHP Fatal errors");
         if ($label === 'Home') {
-            assert_check(strpos($body, 'dc-root') !== false && strpos($body, 'dir="rtl"') !== false, 'Home HTML contains dc-root with dir="rtl"');
+            assert_check(preg_match('/<html[^>]*\bdir="rtl"/', $body) === 1, 'Home HTML <html> carries dir="rtl"');
+            assert_check(preg_match('/<div[^>]*class="dc-root"[^>]*\bdir="rtl"/', $body) === 1, 'Home HTML .dc-root carries matching dir="rtl"');
             assert_check(strpos($body, 'tokens.css') !== false, 'Home HTML enqueues tokens.css');
         }
     }

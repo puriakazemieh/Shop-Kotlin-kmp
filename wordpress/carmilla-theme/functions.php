@@ -288,11 +288,24 @@ add_action( 'wp_enqueue_scripts', 'carmilla_enqueue_assets' );
 /**
  * Mirror the app's RTL default: force an RTL <html> even before user locale kicks in.
  */
+function carmilla_is_rtl() {
+	$default_rtl = is_rtl() ? true : (bool) apply_filters( 'carmilla_default_rtl', true );
+	return (bool) apply_filters( 'carmilla_is_rtl', $default_rtl );
+}
+
+/**
+ * Return the canonical HTML dir attribute ('rtl' or 'ltr').
+ */
+function carmilla_text_dir() {
+	return carmilla_is_rtl() ? 'rtl' : 'ltr';
+}
+
 function carmilla_html_dir( $output ) {
-	if ( ! is_rtl() && strpos( $output, 'dir=' ) === false ) {
-		$output .= ' dir="rtl"';
+	$dir = carmilla_text_dir();
+	if ( preg_match( '/\bdir=(?:"rtl"|"ltr"|\x27rtl\x27|\x27ltr\x27)/', $output ) ) {
+		return preg_replace( '/\bdir=(?:"rtl"|"ltr"|\x27rtl\x27|\x27ltr\x27)/', 'dir="' . esc_attr( $dir ) . '"', $output, 1 );
 	}
-	return $output;
+	return $output . ' dir="' . esc_attr( $dir ) . '"';
 }
 add_filter( 'language_attributes', 'carmilla_html_dir' );
 
@@ -337,9 +350,7 @@ function carmilla_theme_setup() {
 add_action( 'wp_enqueue_scripts', 'carmilla_theme_scripts' );
 function carmilla_theme_scripts() {
     wp_enqueue_style( 'carmilla-style', get_stylesheet_uri(), [], CARMILLA_THEME_VERSION );
-    
-    // Add RTL support dynamically
-    if ( is_rtl() ) {
-        wp_enqueue_style( 'carmilla-rtl', get_template_directory_uri() . '/rtl.css', ['carmilla-style'], CARMILLA_THEME_VERSION );
-    }
+
+    // Load directional RTL/LTR and token-backed parity rules whenever active.
+    wp_enqueue_style( 'carmilla-rtl', get_template_directory_uri() . '/rtl.css', ['carmilla-style'], CARMILLA_THEME_VERSION );
 }
