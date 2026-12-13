@@ -49,10 +49,13 @@ echo "====================================================================\n\n";
 $theme_dir = get_template_directory();
 
 $base_css       = file_get_contents($theme_dir . '/assets/css/base.css');
+$tokens_css     = file_get_contents($theme_dir . '/assets/css/tokens.css');
 $components_css = file_get_contents($theme_dir . '/assets/css/components.css');
 $woo_css        = file_get_contents($theme_dir . '/assets/css/woocommerce.css');
 $header_php     = file_get_contents($theme_dir . '/header.php');
 $search_php     = file_get_contents($theme_dir . '/searchform.php');
+$dc_php         = file_get_contents($theme_dir . '/inc/dc.php');
+$single_php     = file_get_contents($theme_dir . '/woocommerce/single-product.php');
 $login_php      = file_get_contents($theme_dir . '/woocommerce/myaccount/form-login.php');
 
 // -------------------------------------------------------------------------
@@ -61,20 +64,26 @@ $login_php      = file_get_contents($theme_dir . '/woocommerce/myaccount/form-lo
 echo "Group 1: Keyboard Focus & Skip Link\n";
 
 assert_check(strpos($base_css, ':focus-visible') !== false, 'base.css defines :focus-visible outline ring');
-assert_check(strpos($base_css, '.skip-link:focus') !== false, 'base.css styles .skip-link:focus for keyboard users');
+assert_check(strpos($base_css, '.skip-link:focus') !== false && strpos($base_css, 'width: fit-content;') !== false, 'base.css styles .skip-link:focus with compact width for keyboard users');
 assert_check(strpos($components_css, 'outline: none') === false, 'components.css does NOT suppress focus outlines');
 assert_check(strpos($woo_css, 'outline: none') === false, 'woocommerce.css does NOT suppress focus outlines');
 assert_check(strpos($header_php, 'class="skip-link screen-reader-text" href="#content"') !== false, 'header.php renders skip-link pointing to #content');
 assert_check(strpos($header_php, 'id="content" tabindex="-1"') !== false, 'header.php sets tabindex="-1" on #content landmark');
 
 // -------------------------------------------------------------------------
-// Group 2: ARIA Labels & Form Control Associations
+// Group 2: ARIA Labels, Contrast Tokens & Form Control Associations
 // -------------------------------------------------------------------------
-echo "\nGroup 2: ARIA Labels & Form Labels (Menu, Search, Account)\n";
+echo "\nGroup 2: ARIA Labels, Contrast Tokens & Form Labels (Menu, Search, Account, Product)\n";
 
 assert_check(strpos($header_php, 'aria-label="') !== false, 'header.php includes aria-label attributes on icon buttons/links');
 assert_check(strpos($header_php, '<nav aria-label=') !== false, 'header.php uses <nav aria-label=...> for category navigation');
 assert_check(strpos($search_php, 'aria-label=') !== false, 'searchform.php includes aria-label on search input');
+assert_check(strpos($dc_php, 'cb_wish') !== false && substr_count($dc_php, 'aria-label=') >= 3, 'inc/dc.php provides aria-label on product link, wishlist, and quick-add controls');
+assert_check(strpos($single_php, 'name="quantity"') !== false && substr_count($single_php, 'aria-label=') >= 2, 'single-product.php provides aria-label on quantity input and wishlist control');
+
+assert_check(strpos($tokens_css, '--ink-soft:         #5B6175;') !== false, 'tokens.css light --ink-soft meets WCAG AA contrast (>= 4.5:1)');
+assert_check(strpos($tokens_css, '--accent:          #839AD9;') !== false && strpos($tokens_css, '--on-accent:       #0B0E18;') !== false, 'tokens.css dark --accent / --on-accent meet WCAG AA contrast (>= 4.5:1)');
+assert_check(strpos($woo_css, 'color: var(--ink);') !== false && strpos($woo_css, '.show-password-input') !== false, 'woocommerce.css enforces dark-safe input and password-toggle colors');
 
 assert_check(strpos($login_php, '<label for="cb_login_username"') !== false && strpos($login_php, 'id="cb_login_username"') !== false, 'form-login.php associates label with cb_login_username');
 assert_check(strpos($login_php, '<label for="cb_login_password"') !== false && strpos($login_php, 'id="cb_login_password"') !== false, 'form-login.php associates label with cb_login_password');

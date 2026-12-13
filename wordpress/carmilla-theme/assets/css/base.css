@@ -49,9 +49,11 @@ img { max-width: 100%; height: auto; display: block; }
 .skip-link:focus {
   clip: auto !important;
   clip-path: none;
-  display: block;
+  display: inline-block;
   height: auto;
-  width: auto;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  margin: 0;
   position: fixed;
   top: 12px;
   inset-inline-start: 12px;

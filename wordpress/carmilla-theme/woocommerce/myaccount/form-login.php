@@ -20,7 +20,7 @@ $can_register = 'yes' === get_option( 'woocommerce_enable_myaccount_registration
 <div class="cb-auth" style="animation:fadeUp .35s both;min-height:70vh;display:flex;align-items:flex-start;justify-content:center;padding-top:24px;">
 	<div style="width:100%;max-width:400px;">
 		<div style="text-align:center;margin-bottom:26px;">
-			<div style="width:64px;height:64px;border-radius:19px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:32px;margin:0 auto 16px;"><?php echo esc_html( $brand_init ); ?></div>
+			<div style="width:64px;height:64px;border-radius:19px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent);font-weight:800;font-size:32px;margin:0 auto 16px;"><?php echo esc_html( $brand_init ); ?></div>
 			<h1 style="font-size:24px;font-weight:800;margin:0 0 8px;">ورود به <?php bloginfo( 'name' ); ?></h1>
 			<p style="font-size:13px;color:var(--ink-soft);margin:0;line-height:1.8;">برای ادامه وارد شوید یا حساب جدید بسازید</p>
 		</div>
@@ -41,7 +41,7 @@ $can_register = 'yes' === get_option( 'woocommerce_enable_myaccount_registration
 				</label>
 
 				<?php wp_nonce_field( 'woocommerce-login', 'woocommerce-login-nonce' ); ?>
-				<button type="submit" class="woocommerce-button button woocommerce-form-login__submit" name="login" value="ورود" style="width:100%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;padding:15px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;">ورود به حساب</button>
+				<button type="submit" class="woocommerce-button button woocommerce-form-login__submit" name="login" value="ورود" style="width:100%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:15px;padding:15px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;">ورود به حساب</button>
 
 				<p style="text-align:center;margin:14px 0 0;font-size:12px;"><a href="<?php echo esc_url( wp_lostpassword_url() ); ?>" style="color:var(--accent);">گذرواژه‌ام را فراموش کرده‌ام</a></p>
 				<?php do_action( 'woocommerce_login_form_end' ); ?>

@@ -52,17 +52,17 @@ $rings = array( 'linear-gradient(45deg,#B08D57,#E7A93B)', 'linear-gradient(45deg
 	<?php endif; ?>
 
 	<!-- hero -->
-	<div style="position:relative;border-radius:24px;overflow:hidden;margin-top:14px;min-height:clamp(220px,38vw,400px);background:var(--accent);">
+	<div style="position:relative;border-radius:24px;overflow:hidden;margin-top:14px;min-height:clamp(220px,38vw,400px);background:#1B274B;">
 		<div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--accent),var(--accent-2));"></div>
 		<div style="position:absolute;inset:0;background:radial-gradient(120% 100% at 90% 10%,rgba(176,141,87,.35),transparent 60%);"></div>
-		<div style="position:absolute;inset:0;background:linear-gradient(270deg,rgba(15,18,32,0),rgba(15,18,32,.62));"></div>
+		<div style="position:absolute;inset:0;background:linear-gradient(270deg,rgba(15,18,32,.35),rgba(15,18,32,.72));"></div>
 		<div style="position:relative;padding:clamp(24px,5vw,52px);max-width:560px;color:#fff;height:100%;display:flex;flex-direction:column;justify-content:center;">
-			<div style="display:inline-flex;width:max-content;align-items:center;gap:7px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);padding:6px 13px;border-radius:30px;font-size:12px;font-weight:600;margin-bottom:16px;"><?php echo esc_html( $hero_badge ); ?></div>
+			<div style="display:inline-flex;width:max-content;align-items:center;gap:7px;background:rgba(15,18,32,.5);backdrop-filter:blur(6px);padding:6px 13px;border-radius:30px;font-size:12px;font-weight:600;margin-bottom:16px;"><?php echo esc_html( $hero_badge ); ?></div>
 			<h1 style="font-size:clamp(26px,5vw,46px);font-weight:800;line-height:1.18;margin:0 0 12px;letter-spacing:-1px;"><?php echo nl2br( esc_html( $hero_title ) ); ?></h1>
-			<p style="font-size:clamp(13px,2vw,16px);opacity:.9;margin:0 0 24px;line-height:1.7;max-width:380px;"><?php echo esc_html( $hero_sub ); ?></p>
+			<p style="font-size:clamp(13px,2vw,16px);opacity:.94;margin:0 0 24px;line-height:1.7;max-width:380px;"><?php echo esc_html( $hero_sub ); ?></p>
 			<div style="display:flex;gap:12px;flex-wrap:wrap;">
-				<a href="<?php echo esc_url( $shop_url ); ?>" style="background:#fff;color:var(--accent);font-weight:700;font-size:14px;padding:13px 26px;border-radius:13px;">مشاهده کالکشن</a>
-				<a href="<?php echo esc_url( add_query_arg( 'on_sale', '1', $shop_url ) ); ?>" style="background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:14px;padding:13px 24px;border-radius:13px;border:1px solid rgba(255,255,255,.3);">پیشنهاد شگفت‌انگیز</a>
+				<a href="<?php echo esc_url( $shop_url ); ?>" style="background:#fff;color:#20305C;font-weight:700;font-size:14px;padding:13px 26px;border-radius:13px;">مشاهده کالکشن</a>
+				<a href="<?php echo esc_url( add_query_arg( 'on_sale', '1', $shop_url ) ); ?>" style="background:rgba(15,18,32,.52);color:#fff;font-weight:600;font-size:14px;padding:13px 24px;border-radius:13px;border:1px solid rgba(255,255,255,.35);">پیشنهاد شگفت‌انگیز</a>
 			</div>
 		</div>
 	</div>

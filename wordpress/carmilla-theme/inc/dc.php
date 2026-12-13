@@ -127,8 +127,8 @@ function carmilla_dc_product_card( $product ) {
 			<?php elseif ( $badge ) : ?>
 				<div style="position:absolute;top:10px;right:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:9px;"><?php echo esc_html( $badge ); ?></div>
 			<?php endif; ?>
-			<a href="<?php echo $wish_url; // phpcs:ignore ?>" style="position:absolute;top:9px;left:9px;z-index:3;width:32px;height:32px;border-radius:10px;background:var(--surface);display:grid;place-items:center;color:var(--ink-soft);box-shadow:0 3px 8px rgba(0,0,0,.08);">
-				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.4-9A5 5 0 0112 5a5 5 0 019.4 7C19 16.4 12 21 12 21z"/></svg>
+			<a href="<?php echo $wish_url; // phpcs:ignore ?>" aria-label="<?php echo esc_attr( sprintf( __( 'افزودن %s به علاقه‌مندی‌ها', 'carmilla' ), $name ) ); ?>" style="position:absolute;top:9px;left:9px;z-index:3;width:32px;height:32px;border-radius:10px;background:var(--surface);display:grid;place-items:center;color:var(--ink-soft);box-shadow:0 3px 8px rgba(0,0,0,.08);">
+				<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.4-9A5 5 0 0112 5a5 5 0 019.4 7C19 16.4 12 21 12 21z"/></svg>
 			</a>
 		</div>
 		<div style="padding:12px 13px 14px;">
@@ -147,8 +147,8 @@ function carmilla_dc_product_card( $product ) {
 					<div style="font-size:15px;font-weight:800;color:var(--ink);"><?php echo esc_html( carmilla_dc_num( $price ) ); ?> <span style="font-size:10px;font-weight:500;color:var(--ink-soft);">تومان</span></div>
 				</div>
 				<?php if ( $in_stock ) : ?>
-				<a href="<?php echo $add_url; // phpcs:ignore ?>" style="position:relative;z-index:3;width:34px;height:34px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#fff;flex-shrink:0;">
-					<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+				<a href="<?php echo $add_url; // phpcs:ignore ?>" aria-label="<?php echo esc_attr( sprintf( __( 'افزودن %s به سبد خرید', 'carmilla' ), $name ) ); ?>" style="position:relative;z-index:3;width:34px;height:34px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent);flex-shrink:0;">
+					<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
 				</a>
 				<?php endif; ?>
 			</div>

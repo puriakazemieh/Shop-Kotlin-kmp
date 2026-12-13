@@ -17,12 +17,12 @@
   --line:             #E7E4DD;
   --outline-variant:  #D9D5CC;
   --ink:              #192038;
-  --ink-soft:         #6B7184;
+  --ink-soft:         #5B6175;
 
   /* ---- semantic ---- */
   --sale:             #D8453B;
   --star:             #E7A93B;
-  --ok:               #1F9D6B;
+  --ok:               #147A52;
 
   /* ---- category accents ---- */
   --cat-yellow: #F5B041;
@@ -73,8 +73,8 @@
 /* Dark theme — via system preference … */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --accent:          #5E73AD;
-    --accent-2:        #7689BE;
+    --accent:          #839AD9;
+    --accent-2:        #93A8E0;
     --accent-soft:     #262C44;
     --gold:            #C9A86A;
     --gold-soft:       #3A2F1C;
@@ -88,7 +88,7 @@
     --sale:            #E0584E;
     --star:            #E7A93B;
     --ok:              #33B57F;
-    --on-accent:       #0F1320;
+    --on-accent:       #0B0E18;
     --on-gold:         #F3E6CF;
     --el-sm: 0 2px 6px rgba(0, 0, 0, .35);
     --el-md: 0 8px 24px rgba(0, 0, 0, .45);
@@ -100,8 +100,8 @@
    Also matches nested [data-theme="dark"] containers so dark sections work. */
 :root[data-theme="dark"],
 [data-theme="dark"] {
-  --accent:          #5E73AD;
-  --accent-2:        #7689BE;
+  --accent:          #839AD9;
+  --accent-2:        #93A8E0;
   --accent-soft:     #262C44;
   --gold:            #C9A86A;
   --gold-soft:       #3A2F1C;
@@ -115,7 +115,7 @@
   --sale:            #E0584E;
   --star:            #E7A93B;
   --ok:              #33B57F;
-  --on-accent:       #0F1320;
+  --on-accent:       #0B0E18;
   --on-gold:         #F3E6CF;
   --el-sm: 0 2px 6px rgba(0, 0, 0, .35);
   --el-md: 0 8px 24px rgba(0, 0, 0, .45);

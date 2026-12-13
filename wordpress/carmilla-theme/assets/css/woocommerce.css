@@ -43,6 +43,41 @@
 .wp-block-woocommerce-checkout {
   direction: rtl;
   text-align: right;
+  color: var(--ink);
+}
+.wp-block-woocommerce-checkout .wc-blocks-components-select__container,
+.wp-block-woocommerce-cart .wc-blocks-components-select__container,
+.wp-block-woocommerce-checkout .wc-block-components-text-input input,
+.wp-block-woocommerce-checkout .wc-block-components-textarea,
+.wp-block-woocommerce-checkout .wc-blocks-components-select__select,
+.wp-block-woocommerce-checkout .wc-block-components-combobox-control input.components-combobox-control__input,
+.wp-block-woocommerce-cart .wc-block-components-text-input input,
+.wp-block-woocommerce-cart .wc-blocks-components-select__select {
+  background-color: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.wp-block-woocommerce-checkout .wc-block-components-text-input label,
+.wp-block-woocommerce-checkout .wc-blocks-components-select__label,
+.wp-block-woocommerce-checkout .wc-block-components-combobox-control label,
+.wp-block-woocommerce-cart .wc-block-components-text-input label,
+.wp-block-woocommerce-cart .wc-blocks-components-select__label {
+  color: var(--ink-soft) !important;
+  background-color: transparent !important;
+}
+.wp-block-woocommerce-checkout .wc-block-components-order-summary,
+.wp-block-woocommerce-cart .wc-block-components-totals-wrapper {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.wp-block-woocommerce-checkout .wc-block-components-order-summary-item__quantity,
+.wp-block-woocommerce-checkout .wc-block-components-order-summary-item__quantity *,
+.wp-block-woocommerce-cart .wc-block-components-order-summary-item__quantity,
+.wp-block-woocommerce-cart .wc-block-components-order-summary-item__quantity * {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--surface) !important;
 }
 
 /* ---- prices ---- */
@@ -94,12 +129,18 @@
 /* ---- forms ---- */
 .woocommerce form .form-row input.input-text,
 .woocommerce form .form-row textarea,
+.woocommerce form .form-row select,
 .woocommerce .select2-container .select2-selection--single,
 .woocommerce table.cart td.actions .coupon .input-text {
   border-radius: var(--r-sm) !important;
   border: 1px solid var(--line) !important;
   padding: 10px 12px !important;
   min-height: 44px;
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.woocommerce-form .show-password-input {
+  color: var(--ink-soft);
 }
 
 /* ---- cart / checkout tables ---- */
@@ -264,7 +305,7 @@
 .cb-checkout #payment div.payment_box::before { display: none; }
 .cb-checkout #place_order,
 .cb-checkout button.button.alt {
-  width: 100%; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px;
+  width: 100%; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 15px;
   padding: 16px; border-radius: 14px; border: none; cursor: pointer; margin-top: 6px; font-family: var(--font-fa);
 }
 .cb-checkout .woocommerce-privacy-policy-text { font-size: 11.5px; color: var(--ink-soft); }

@@ -1,0 +1,620 @@
+{
+  "keyboard": [
+    {
+      "route": "home",
+      "skipState": {
+        "isSkipLink": true,
+        "tag": "A",
+        "text": "پرش به محتوای اصلی",
+        "href": "#content",
+        "rect": {
+          "x": 1276.078125,
+          "y": 12,
+          "w": 151.921875,
+          "h": 42
+        },
+        "visibleInViewport": true,
+        "outline": "2px solid"
+      },
+      "afterSkip": {
+        "url": "http://localhost:8080/#content",
+        "activeId": "content",
+        "activeTag": "DIV"
+      },
+      "tabStopsCount": 12,
+      "focusRingMissingCount": 0,
+      "sampleStops": [
+        {
+          "tag": "a",
+          "cls": "skip-link screen-reader-text",
+          "aria": "",
+          "text": "پرش به محتوای اصلی",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "C\nCarmilla P00 QA\nCARMILLA",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "جستجو در میان هزاران محصول…",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "aria": "تغییر تم روشن یا تاریک",
+          "text": "",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "علاقه‌مندی‌ها",
+          "text": "",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "سبد خرید",
+          "text": "۱",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "ورود / ثبت‌نام",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "Uncategorized",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        }
+      ]
+    },
+    {
+      "route": "product",
+      "skipState": {
+        "isSkipLink": true,
+        "tag": "A",
+        "text": "پرش به محتوای اصلی",
+        "href": "#content",
+        "rect": {
+          "x": 1276.078125,
+          "y": 12,
+          "w": 151.921875,
+          "h": 42
+        },
+        "visibleInViewport": true,
+        "outline": "2px solid"
+      },
+      "afterSkip": {
+        "url": "http://localhost:8080/product/carmilla-p00-qa-product/#content",
+        "activeId": "content",
+        "activeTag": "DIV"
+      },
+      "tabStopsCount": 12,
+      "focusRingMissingCount": 0,
+      "sampleStops": [
+        {
+          "tag": "a",
+          "cls": "skip-link screen-reader-text",
+          "aria": "",
+          "text": "پرش به محتوای اصلی",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "C\nCarmilla P00 QA\nCARMILLA",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "جستجو در میان هزاران محصول…",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "aria": "تغییر تم روشن یا تاریک",
+          "text": "",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "علاقه‌مندی‌ها",
+          "text": "",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "سبد خرید",
+          "text": "۱",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "ورود / ثبت‌نام",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "Uncategorized",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        }
+      ]
+    },
+    {
+      "route": "myaccount",
+      "skipState": {
+        "isSkipLink": true,
+        "tag": "A",
+        "text": "پرش به محتوای اصلی",
+        "href": "#content",
+        "rect": {
+          "x": 1276.078125,
+          "y": 12,
+          "w": 151.921875,
+          "h": 42
+        },
+        "visibleInViewport": true,
+        "outline": "2px solid"
+      },
+      "afterSkip": {
+        "url": "http://localhost:8080/my-account/#content",
+        "activeId": "content",
+        "activeTag": "DIV"
+      },
+      "tabStopsCount": 12,
+      "focusRingMissingCount": 0,
+      "sampleStops": [
+        {
+          "tag": "a",
+          "cls": "skip-link screen-reader-text",
+          "aria": "",
+          "text": "پرش به محتوای اصلی",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "C\nCarmilla P00 QA\nCARMILLA",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "جستجو در میان هزاران محصول…",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "aria": "تغییر تم روشن یا تاریک",
+          "text": "",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "علاقه‌مندی‌ها",
+          "text": "",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "سبد خرید",
+          "text": "۱",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "ورود / ثبت‌نام",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "Uncategorized",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        }
+      ]
+    },
+    {
+      "route": "checkout",
+      "skipState": {
+        "isSkipLink": true,
+        "tag": "A",
+        "text": "پرش به محتوای اصلی",
+        "href": "#content",
+        "rect": {
+          "x": 1276.078125,
+          "y": 12,
+          "w": 151.921875,
+          "h": 42
+        },
+        "visibleInViewport": true,
+        "outline": "2px solid"
+      },
+      "afterSkip": {
+        "url": "http://localhost:8080/checkout/#content",
+        "activeId": "content",
+        "activeTag": "DIV"
+      },
+      "tabStopsCount": 12,
+      "focusRingMissingCount": 0,
+      "sampleStops": [
+        {
+          "tag": "a",
+          "cls": "skip-link screen-reader-text",
+          "aria": "",
+          "text": "پرش به محتوای اصلی",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "C\nCarmilla P00 QA\nCARMILLA",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "جستجو در میان هزاران محصول…",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "aria": "تغییر تم روشن یا تاریک",
+          "text": "",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "علاقه‌مندی‌ها",
+          "text": "",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "سبد خرید",
+          "text": "۱",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "ورود / ثبت‌نام",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "Uncategorized",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        }
+      ]
+    },
+    {
+      "route": "search",
+      "skipState": {
+        "isSkipLink": true,
+        "tag": "A",
+        "text": "پرش به محتوای اصلی",
+        "href": "#content",
+        "rect": {
+          "x": 1276.078125,
+          "y": 12,
+          "w": 151.921875,
+          "h": 42
+        },
+        "visibleInViewport": true,
+        "outline": "2px solid"
+      },
+      "afterSkip": {
+        "url": "http://localhost:8080/?s=carmilla#content",
+        "activeId": "content",
+        "activeTag": "DIV"
+      },
+      "tabStopsCount": 12,
+      "focusRingMissingCount": 0,
+      "sampleStops": [
+        {
+          "tag": "a",
+          "cls": "skip-link screen-reader-text",
+          "aria": "",
+          "text": "پرش به محتوای اصلی",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "C\nCarmilla P00 QA\nCARMILLA",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "جستجو در میان هزاران محصول…",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "aria": "تغییر تم روشن یا تاریک",
+          "text": "",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "علاقه‌مندی‌ها",
+          "text": "",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "سبد خرید",
+          "text": "۱",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "ورود / ثبت‌نام",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        },
+        {
+          "tag": "a",
+          "cls": "",
+          "aria": "",
+          "text": "Uncategorized",
+          "outlineWidth": 2,
+          "outlineStyle": "solid",
+          "focusVisible": true
+        }
+      ]
+    }
+  ],
+  "labelsAndAria": [
+    {
+      "route": "home",
+      "missingInputs": [],
+      "missingButtons": []
+    },
+    {
+      "route": "product",
+      "missingInputs": [],
+      "missingButtons": []
+    },
+    {
+      "route": "myaccount",
+      "missingInputs": [],
+      "missingButtons": []
+    },
+    {
+      "route": "checkout",
+      "missingInputs": [],
+      "missingButtons": []
+    },
+    {
+      "route": "search",
+      "missingInputs": [],
+      "missingButtons": []
+    }
+  ],
+  "contrastIssues": [
+    {
+      "route": "home",
+      "mode": "light",
+      "count": 0,
+      "issues": []
+    },
+    {
+      "route": "product",
+      "mode": "light",
+      "count": 0,
+      "issues": []
+    },
+    {
+      "route": "myaccount",
+      "mode": "light",
+      "count": 0,
+      "issues": []
+    },
+    {
+      "route": "checkout",
+      "mode": "light",
+      "count": 0,
+      "issues": []
+    },
+    {
+      "route": "search",
+      "mode": "light",
+      "count": 0,
+      "issues": []
+    },
+    {
+      "route": "home",
+      "mode": "dark",
+      "count": 0,
+      "issues": []
+    },
+    {
+      "route": "product",
+      "mode": "dark",
+      "count": 0,
+      "issues": []
+    },
+    {
+      "route": "myaccount",
+      "mode": "dark",
+      "count": 0,
+      "issues": []
+    },
+    {
+      "route": "checkout",
+      "mode": "dark",
+      "count": 0,
+      "issues": []
+    },
+    {
+      "route": "search",
+      "mode": "dark",
+      "count": 0,
+      "issues": []
+    }
+  ],
+  "zoom200": [
+    {
+      "route": "home",
+      "viewport": "640px (1280px@200%)",
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "overflowX": false
+    },
+    {
+      "route": "product",
+      "viewport": "640px (1280px@200%)",
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "overflowX": false
+    },
+    {
+      "route": "myaccount",
+      "viewport": "640px (1280px@200%)",
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "overflowX": false
+    },
+    {
+      "route": "checkout",
+      "viewport": "640px (1280px@200%)",
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "overflowX": false
+    },
+    {
+      "route": "search",
+      "viewport": "640px (1280px@200%)",
+      "scrollWidth": 640,
+      "clientWidth": 640,
+      "overflowX": false
+    }
+  ]
+}

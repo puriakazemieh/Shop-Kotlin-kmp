@@ -59,7 +59,7 @@ if ( function_exists( 'get_terms' ) && function_exists( 'wc_get_page_permalink' 
 				<?php if ( has_custom_logo() ) : ?>
 					<?php the_custom_logo(); ?>
 				<?php else : ?>
-					<div style="width:38px;height:38px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex-shrink:0;"><?php echo esc_html( $brand_init ); ?></div>
+					<div style="width:38px;height:38px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent);font-weight:800;font-size:20px;flex-shrink:0;"><?php echo esc_html( $brand_init ); ?></div>
 					<div style="line-height:1;min-width:0;max-width:44vw;">
 						<div style="font-weight:800;font-size:clamp(15px,4.2vw,21px);color:var(--ink);letter-spacing:-.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?php echo esc_html( $brand_name ); ?></div>
 						<div style="font-size:9.5px;color:var(--ink-soft);letter-spacing:1px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><?php echo esc_html( $brand_sub ); ?></div>
@@ -83,7 +83,7 @@ if ( function_exists( 'get_terms' ) && function_exists( 'wc_get_page_permalink' 
 					</a>
 					<a href="<?php echo esc_url( $cart_url ); ?>" aria-label="<?php esc_attr_e( 'سبد خرید', 'carmilla' ); ?>" style="position:relative;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--ink-soft);">
 						<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.6 9H7.5z M6 6L5 3H2 M9 20a1 1 0 100 .1 M18 20a1 1 0 100 .1"/></svg>
-						<?php if ( $cart_count > 0 ) : ?><div style="position:absolute;top:5px;left:5px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:9px;display:grid;place-items:center;padding:0 3px;"><?php echo esc_html( carmilla_to_persian_digits( $cart_count ) ); ?></div><?php endif; ?>
+						<?php if ( $cart_count > 0 ) : ?><div style="position:absolute;top:5px;left:5px;background:var(--accent);color:var(--on-accent);font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:9px;display:grid;place-items:center;padding:0 3px;"><?php echo esc_html( carmilla_to_persian_digits( $cart_count ) ); ?></div><?php endif; ?>
 					</a>
 					<a href="<?php echo esc_url( $account_url ); ?>" style="display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px 14px;color:var(--ink);margin-right:2px;">
 						<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
