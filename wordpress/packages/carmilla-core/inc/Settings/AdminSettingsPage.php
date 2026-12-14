@@ -6,6 +6,7 @@ use Carmilla\Core\Entitlement\EntitlementResolver;
 use Carmilla\Core\Entitlement\FeatureToggleService;
 use Carmilla\Core\Health\HealthChecker;
 use Carmilla\Core\Lifecycle\LifecycleManager;
+use Carmilla\Core\Payment\SettlementLedgerService;
 
 class AdminSettingsPage {
 
@@ -260,6 +261,77 @@ class AdminSettingsPage {
                     <br><br>
                     <button type="submit" class="button button-secondary">پاک‌سازی صریح تنظیمات کارمیلا</button>
                 </form>
+            <?php endif; ?>
+
+            <?php if ( class_exists( SettlementLedgerService::class ) ) :
+                $ledger_view = SettlementLedgerService::query_ledger( [ 'limit' => 25 ] );
+                $s_sum       = (array) ( $ledger_view['summary'] ?? [] );
+                $s_items     = (array) ( $ledger_view['items'] ?? [] );
+            ?>
+            <hr style="margin: 24px 0;">
+            <section class="carmilla-settlement-ledger" aria-label="دفتر تسویه حساب مالی">
+                <h2>دفتر کل تسویه پرداخت‌ها و خروجی/ورودی CSV (Settlement Ledger)</h2>
+                <p>
+                    <strong>تعداد رکورد:</strong> <code><?php echo esc_html( (string) (int) ( $s_sum['entryCount'] ?? 0 ) ); ?></code> |
+                    <strong>جمع ناخالص (Gross):</strong> <code><?php echo esc_html( number_format( (int) ( $s_sum['totalGrossIrr'] ?? 0 ) ) ); ?> ریال</code> |
+                    <strong>جمع کارمزد (Fee):</strong> <code><?php echo esc_html( number_format( (int) ( $s_sum['totalFeeIrr'] ?? 0 ) ) ); ?> ریال</code> |
+                    <strong>جمع ذخیره (Reserve):</strong> <code><?php echo esc_html( number_format( (int) ( $s_sum['totalReserveIrr'] ?? 0 ) ) ); ?> ریال</code> |
+                    <strong>جمع خالص (Net):</strong> <code><?php echo esc_html( number_format( (int) ( $s_sum['totalNetIrr'] ?? 0 ) ) ); ?> ریال</code>
+                </p>
+
+                <p>
+                    <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=carmilla_settlement_csv_export' ), SettlementLedgerService::NONCE_CSV_EXPORT ) ); ?>" class="button button-secondary">دانلود خروجی CSV تسویه (CSV Export)</a>
+                </p>
+
+                <div class="carmilla-table-scroll">
+                <table class="widefat fixed striped">
+                    <thead>
+                        <tr>
+                            <th>شناسه تسویه</th>
+                            <th>سفارش / درگاه</th>
+                            <th>بچ (Batch)</th>
+                            <th>ناخالص (Gross ریال)</th>
+                            <th>کارمزد (Fee ریال)</th>
+                            <th>ذخیره (Reserve ریال)</th>
+                            <th>خالص (Net ریال)</th>
+                            <th>وضعیت و تاریخ تسویه</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if ( empty( $s_items ) ) : ?>
+                            <tr><td colspan="8">هنوز رکورد تسویه‌ای ثبت نشده است.</td></tr>
+                        <?php else : ?>
+                            <?php foreach ( $s_items as $st ) : ?>
+                            <tr>
+                                <td><code><?php echo esc_html( (string) $st['settlementId'] ); ?></code></td>
+                                <td>#<?php echo esc_html( (string) (int) $st['orderId'] ); ?> (<code><?php echo esc_html( (string) $st['providerId'] ); ?></code>)</td>
+                                <td><code><?php echo esc_html( (string) $st['batchId'] ); ?></code></td>
+                                <td><?php echo esc_html( number_format( (int) $st['grossIrr'] ) ); ?></td>
+                                <td><?php echo esc_html( number_format( (int) $st['feeIrr'] ) ); ?></td>
+                                <td><?php echo esc_html( number_format( (int) $st['reserveIrr'] ) ); ?></td>
+                                <td><strong><?php echo esc_html( number_format( (int) $st['netIrr'] ) ); ?></strong></td>
+                                <td><code><?php echo esc_html( (string) $st['status'] ); ?></code> — <?php echo esc_html( (string) $st['settledAt'] ); ?></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+                </div>
+
+                <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top: 12px; padding: 12px; background: #fff; border: 1px solid #dcdcde;">
+                    <?php wp_nonce_field( SettlementLedgerService::NONCE_CSV_IMPORT ); ?>
+                    <input type="hidden" name="action" value="carmilla_settlement_csv_import">
+                    <label for="carmilla_settlement_provider"><strong>ورود فایل/متن CSV تسویه بانکی (Fallback):</strong></label>
+                    <select id="carmilla_settlement_provider" name="provider_id">
+                        <option value="zarinpal">zarinpal</option>
+                        <option value="carmilla_wallet">carmilla_wallet</option>
+                    </select>
+                    <br><br>
+                    <textarea name="settlement_csv_payload" rows="4" class="large-text code" dir="ltr" placeholder="batch_id,provider_ref,gross_irr,fee_irr,reserve_irr,net_irr,settled_at,status"></textarea>
+                    <br><br>
+                    <button type="submit" class="button button-secondary">واردکردن CSV تسویه</button>
+                </form>
+            </section>
             <?php endif; ?>
         </div>
         <?php

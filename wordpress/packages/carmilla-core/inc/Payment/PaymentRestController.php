@@ -127,6 +127,31 @@ final class PaymentRestController {
             'callback'            => [ self::class, 'resolve_mismatch' ],
             'permission_callback' => [ self::class, 'require_payment_admin' ],
         ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/settlements', [
+            [
+                'methods'             => 'GET',
+                'callback'            => [ self::class, 'list_settlements' ],
+                'permission_callback' => [ self::class, 'require_payment_admin' ],
+            ],
+            [
+                'methods'             => 'POST',
+                'callback'            => [ self::class, 'record_settlement' ],
+                'permission_callback' => [ self::class, 'require_payment_admin' ],
+            ],
+        ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/settlements/export', [
+            'methods'             => 'GET',
+            'callback'            => [ self::class, 'export_settlements_csv' ],
+            'permission_callback' => [ self::class, 'require_payment_admin' ],
+        ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/settlements/import-csv', [
+            'methods'             => 'POST',
+            'callback'            => [ self::class, 'import_settlements_csv' ],
+            'permission_callback' => [ self::class, 'require_payment_admin' ],
+        ] );
     }
 
     public static function require_payment_admin(): bool {
@@ -354,6 +379,62 @@ final class PaymentRestController {
         $note = sanitize_text_field( (string) ( $body['note'] ?? '' ) );
 
         $res = PaymentReconciliationService::resolve_mismatch( $key, get_current_user_id(), $note );
+        if ( is_wp_error( $res ) ) {
+            return self::to_error_response( $res, (string) $request->get_route() );
+        }
+        return new \WP_REST_Response( $res, 200 );
+    }
+
+    public static function list_settlements( \WP_REST_Request $request ): \WP_REST_Response {
+        $filters = [
+            'providerId' => (string) ( $request->get_param( 'providerId' ) ?? '' ),
+            'batchId'    => (string) ( $request->get_param( 'batchId' ) ?? '' ),
+            'status'     => (string) ( $request->get_param( 'status' ) ?? '' ),
+            'dateFrom'   => (string) ( $request->get_param( 'dateFrom' ) ?? '' ),
+            'dateTo'     => (string) ( $request->get_param( 'dateTo' ) ?? '' ),
+            'limit'      => (int) ( $request->get_param( 'limit' ) ?? 100 ),
+        ];
+        return new \WP_REST_Response( SettlementLedgerService::query_ledger( $filters ), 200 );
+    }
+
+    public static function record_settlement( \WP_REST_Request $request ): \WP_REST_Response {
+        $body = (array) $request->get_json_params();
+        $res  = SettlementLedgerService::record_settlement(
+            (string) ( $body['intentId'] ?? '' ),
+            (int) ( $body['feeIrr'] ?? 0 ),
+            (int) ( $body['reserveIrr'] ?? 0 ),
+            (string) ( $body['batchId'] ?? '' ),
+            isset( $body['settledAt'] ) ? (string) $body['settledAt'] : null,
+            (string) ( $body['status'] ?? 'SETTLED' )
+        );
+        if ( is_wp_error( $res ) ) {
+            return self::to_error_response( $res, (string) $request->get_route() );
+        }
+        return new \WP_REST_Response( $res, 200 );
+    }
+
+    public static function export_settlements_csv( \WP_REST_Request $request ): \WP_REST_Response {
+        $filters = [
+            'providerId' => (string) ( $request->get_param( 'providerId' ) ?? '' ),
+            'batchId'    => (string) ( $request->get_param( 'batchId' ) ?? '' ),
+            'dateFrom'   => (string) ( $request->get_param( 'dateFrom' ) ?? '' ),
+            'dateTo'     => (string) ( $request->get_param( 'dateTo' ) ?? '' ),
+        ];
+        $csv = SettlementLedgerService::export_csv( $filters );
+        return new \WP_REST_Response( [
+            'ok'       => true,
+            'filename' => 'carmilla-settlements-' . gmdate( 'Y-m-d' ) . '.csv',
+            'mimeType' => 'text/csv',
+            'csv'      => $csv,
+        ], 200 );
+    }
+
+    public static function import_settlements_csv( \WP_REST_Request $request ): \WP_REST_Response {
+        $body     = (array) $request->get_json_params();
+        $provider = (string) ( $body['providerId'] ?? 'zarinpal' );
+        $csv      = (string) ( $body['csv'] ?? '' );
+
+        $res = SettlementLedgerService::import_csv( $csv, $provider );
         if ( is_wp_error( $res ) ) {
             return self::to_error_response( $res, (string) $request->get_route() );
         }

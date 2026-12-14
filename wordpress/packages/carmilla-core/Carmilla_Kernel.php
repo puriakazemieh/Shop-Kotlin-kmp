@@ -39,6 +39,7 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Payment/ZarinPalProvider.php';
     require_once __DIR__ . '/inc/Payment/ZarinPalRefundWorkflowService.php';
     require_once __DIR__ . '/inc/Payment/PaymentReconciliationService.php';
+    require_once __DIR__ . '/inc/Payment/SettlementLedgerService.php';
     require_once __DIR__ . '/inc/Payment/CarmillaGatewayBootstrap.php';
     require_once __DIR__ . '/inc/Payment/HostedRedirectService.php';
     require_once __DIR__ . '/inc/Payment/PaymentLockIdempotencyService.php';
@@ -208,6 +209,9 @@ class Carmilla_Kernel {
         }
         if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_reconciliation_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentReconciliationService' ) ) {
             \Carmilla\Core\Payment\PaymentReconciliationService::init();
+        }
+        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_settlement_init' ) && class_exists( '\Carmilla\Core\Payment\SettlementLedgerService' ) ) {
+            \Carmilla\Core\Payment\SettlementLedgerService::register_admin_post_handlers();
         }
 
         // Register shared lifecycle handlers (theme switch + explicit cleanup)
