@@ -48,7 +48,7 @@ P05-PAYMENT-MANUAL-015
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: BLOCKED
 - Phase/Area/Type: P05 / PAYMENT / MANUAL
 - Priority/Risk/Size: P1/HIGH / S
 - Owner: HUMAN/EXTERNAL
@@ -126,11 +126,11 @@ P05-PAYMENT-MANUAL-015
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
+- Started at: 2026-12-14T15:29:00Z
 - Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Changed files: docs/evidence/P05-PAYMENT-MANUAL-015/summary.md, docs/tasks.md
+- Commands and exit codes: `./gradlew.bat :composeApp:compileKotlinJvm` (0)
+- Manual tester/date/result: Pending HUMAN/EXTERNAL DigiPay merchant contract document (no values fabricated or hardcoded).
+- Evidence paths: docs/evidence/P05-PAYMENT-MANUAL-015/summary.md
+- Remaining risks/blockers: Missing official DigiPay merchant schedule defining per-SKU `deliver` trigger timing, settlement SLA, and refund cutoffs (`OD-P05-02`).
+- Final status: BLOCKED
