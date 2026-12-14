@@ -340,6 +340,18 @@ final class CallbackVerifierService {
             $order->add_order_note( sprintf( 'پرداخت (%s) با تایید سروری S2S تکمیل شد. کد پیگیری: %s', $clean_provider, $provider_ref ) );
         }
 
+        // Durable outbox enqueue BEFORE any entitlement grant or crash point (P05-PAYMENT-CODE-009).
+        if ( class_exists( OutboxFulfillmentService::class ) ) {
+            OutboxFulfillmentService::enqueue_grant_for_intent( $intent_id, $order );
+            OutboxFulfillmentService::trigger_fault( 'after_verify_before_grant' );
+            OutboxFulfillmentService::process_intent_outbox( $intent_id, true );
+        }
+
+        $refreshed = self::find_intent_by_session_token( $session_token );
+        $final_status = is_array( $refreshed ) && ! empty( $refreshed['status'] )
+            ? (string) $refreshed['status']
+            : PaymentStateMachine::STATE_VERIFIED;
+
         return [
             'ok'           => true,
             'verified'     => true,
@@ -349,7 +361,7 @@ final class CallbackVerifierService {
             'orderId'      => $order_id,
             'providerId'   => $clean_provider,
             'providerRef'  => $provider_ref,
-            'status'       => PaymentStateMachine::STATE_VERIFIED,
+            'status'       => $final_status,
             'redirectUrl'  => HostedRedirectService::build_opaque_result_url( $session_token ),
         ];
     }

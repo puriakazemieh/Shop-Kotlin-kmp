@@ -129,6 +129,12 @@ final class PaymentLockIdempotencyService {
                     $order->add_order_note( 'بازیابی خودکار وضعیت پرداخت پس از وقفه (Crash Recovery).' );
                     $healed_order = true;
                 }
+                if ( class_exists( OutboxFulfillmentService::class )
+                    && ! in_array( $status, [ PaymentStateMachine::STATE_REFUNDED, PaymentStateMachine::STATE_REVERSED ], true )
+                ) {
+                    OutboxFulfillmentService::enqueue_grant_for_intent( $intent_id, ( $order instanceof \WC_Order ) ? $order : null );
+                    OutboxFulfillmentService::process_intent_outbox( $intent_id, true );
+                }
             }
 
             return [
@@ -423,6 +429,11 @@ final class PaymentLockIdempotencyService {
             );
 
             self::record_event( $intent_id, $event_type, $cur_status, $next_intent, $host_mode, $amount_irr, $now );
+
+            if ( PaymentStateMachine::STATE_REFUNDED === $next_intent && class_exists( OutboxFulfillmentService::class ) ) {
+                OutboxFulfillmentService::enqueue_revoke_for_intent( $intent_id, $reason ?: 'full_refund' );
+                OutboxFulfillmentService::process_intent_outbox( $intent_id, true );
+            }
 
             return [
                 'ok'          => true,

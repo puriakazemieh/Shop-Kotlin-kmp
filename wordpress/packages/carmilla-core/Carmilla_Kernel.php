@@ -39,6 +39,7 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Payment/CarmillaGatewayBootstrap.php';
     require_once __DIR__ . '/inc/Payment/HostedRedirectService.php';
     require_once __DIR__ . '/inc/Payment/PaymentLockIdempotencyService.php';
+    require_once __DIR__ . '/inc/Payment/OutboxFulfillmentService.php';
     require_once __DIR__ . '/inc/Payment/CallbackVerifierService.php';
     require_once __DIR__ . '/inc/Payment/CheckoutSessionService.php';
     require_once __DIR__ . '/inc/Payment/PaymentRestController.php';
