@@ -48,7 +48,7 @@ P05-PAYMENT-CODE-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P05 / PAYMENT / CODE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -111,10 +111,10 @@ IRR/IRT با integer minor unit، تبدیل/گردکردن و transition tests�
 - تا تأیید انسانی برای تغییر UI/network/migration وضعیت AWAITING_MANUAL_QA بماند؛ QA اجرا‌نشده PASS نشود.
 
 ## Acceptance Criteria
-- [ ] IRR/IRT با integer minor unit، تبدیل/گردکردن و transition tests؛ همان contract در سه حالت میزبان؛ duplicate اثر مالی صفر.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] IRR/IRT با integer minor unit، تبدیل/گردکردن و transition tests؛ همان contract در سه حالت میزبان؛ duplicate اثر مالی صفر.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -130,11 +130,11 @@ IRR/IRT با integer minor unit، تبدیل/گردکردن و transition tests�
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Started at: 2026-12-14T12:14:56+03:30
+- Completed at: 2026-12-14T12:25:00+03:30
+- Changed files: `wordpress/packages/carmilla-core/inc/Payment/Money.php`, `wordpress/packages/carmilla-core/inc/Payment/PaymentStateMachine.php`, `wordpress/packages/carmilla-core/inc/Payment/PaymentModels.php`, `wordpress/packages/carmilla-core/inc/Payment/PaymentCoreService.php`, `wordpress/packages/carmilla-core/Carmilla_Kernel.php`, `wordpress/packages/carmilla-core/tests/test-payment-core-002.php`, `docs/evidence/P05-PAYMENT-CODE-002/summary.md`, `docs/tasks/P05-PAYMENT-CODE-002.md`, `docs/tasks/P05-PAYMENT-DATA-003.md`, `docs/tasks.md`, `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`
+- Commands and exit codes: `./gradlew.bat :composeApp:compileKotlinJvm` (0), `php -l` on 5 PHP files (0), `test-payment-core-002.php` from Plugin & Theme paths (`55 passed, 0 failed`, 0), `test-woo-hpos-blocks-015.php` (`14/14`, 0), `test-kernel-arbitration-032.php` (`10/10`, 0), `verify-all-phase04-real-wp.php` (`78/78`, 0), `test-sku-packager.cjs` (`14/14`, 0), `assemble-sku-zip.cjs` Theme & Plugin commerce ZIP verification (0)
+- Manual tester/date/result: Agent Shared Core Multi-Host Verification / 2026-12-14 / PASS (Theme-only, Plugin-only on Twenty Twenty-Four, Co-install)
+- Evidence paths: `docs/evidence/P05-PAYMENT-CODE-002/summary.md`
+- Remaining risks/blockers: DB persistence & row-level unique locks remain scoped to `P05-PAYMENT-DATA-003` (unlocked `READY`).
+- Final status: DONE

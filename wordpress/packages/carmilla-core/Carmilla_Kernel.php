@@ -30,6 +30,10 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Catalog/CatalogRestController.php';
     require_once __DIR__ . '/inc/Commerce/CartOrderService.php';
     require_once __DIR__ . '/inc/Commerce/CartOrderRestController.php';
+    require_once __DIR__ . '/inc/Payment/Money.php';
+    require_once __DIR__ . '/inc/Payment/PaymentStateMachine.php';
+    require_once __DIR__ . '/inc/Payment/PaymentModels.php';
+    require_once __DIR__ . '/inc/Payment/PaymentCoreService.php';
     $carmilla_optional_modules = [
         '/inc/Academy/CourseCatalogService.php',
         '/inc/Academy/CourseCatalogRestController.php',
@@ -179,6 +183,11 @@ class Carmilla_Kernel {
         // Initialize unified REST infrastructure
         \Carmilla\Core\Rest\RestInfrastructure::init();
 
+        // Register single shared payment write-path checkpoint (P05-PAYMENT-CODE-002)
+        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_core_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentCoreService' ) ) {
+            \Carmilla\Core\Payment\PaymentCoreService::instance();
+        }
+
         // Register shared lifecycle handlers (theme switch + explicit cleanup)
         \Carmilla\Core\Lifecycle\LifecycleManager::register_theme_switch_handler();
         \Carmilla\Core\Lifecycle\LifecycleManager::register_admin_cleanup_handler();
@@ -322,6 +331,9 @@ class Carmilla_Kernel {
         }
         if (class_exists('\Carmilla\Core\Privacy\PrivacyManager')) {
             \Carmilla\Core\Privacy\PrivacyManager::reset_state();
+        }
+        if (class_exists('\Carmilla\Core\Payment\PaymentCoreService')) {
+            \Carmilla\Core\Payment\PaymentCoreService::reset_state();
         }
     }
 }
