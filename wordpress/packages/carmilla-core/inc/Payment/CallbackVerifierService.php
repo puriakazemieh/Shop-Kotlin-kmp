@@ -149,6 +149,45 @@ final class CallbackVerifierService {
             return new \WP_Error( 'SESSION_EXPIRED', 'Payment session has expired.', [ 'status' => 410 ] );
         }
 
+        $intent_id = (string) ( $intent['intent_id'] ?? '' );
+
+        return PaymentLockIdempotencyService::with_intent_lock(
+            $intent_id,
+            static function () use ( $session_token, $clean_provider, $authority, $cb_status, $params, $raw_body, $webhook_hmac ) {
+                return self::process_locked_callback(
+                    $session_token,
+                    $clean_provider,
+                    $authority,
+                    $cb_status,
+                    $params,
+                    $raw_body,
+                    $webhook_hmac
+                );
+            }
+        );
+    }
+
+    /**
+     * Executes callback recording & S2S verify while holding the intent lock, preventing race conditions
+     * and late out-of-order regressions.
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>|\WP_Error
+     */
+    private static function process_locked_callback(
+        string $session_token,
+        string $clean_provider,
+        string $authority,
+        string $cb_status,
+        array $params,
+        string $raw_body,
+        ?string $webhook_hmac
+    ) {
+        $intent = self::find_intent_by_session_token( $session_token );
+        if ( null === $intent ) {
+            return new \WP_Error( 'SESSION_NOT_FOUND', 'Checkout session not found.', [ 'status' => 404 ] );
+        }
+
         $intent_id  = (string) ( $intent['intent_id'] ?? '' );
         $order_id   = (int) ( $intent['order_id'] ?? 0 );
         $amount_irr = (int) ( $intent['amount_irr'] ?? 0 );
@@ -168,6 +207,13 @@ final class CallbackVerifierService {
         );
 
         if ( PaymentStateMachine::isVerifiedOrBeyond( $cur_status ) ) {
+            // Heal interrupted order completion if crashed between DB intent verify & WC_Order complete.
+            if ( function_exists( 'wc_get_order' ) && $order_id > 0 ) {
+                $ord = wc_get_order( $order_id );
+                if ( $ord instanceof \WC_Order && ! $ord->is_paid() ) {
+                    $ord->payment_complete( (string) ( $intent['provider_ref'] ?? '' ) );
+                }
+            }
             self::record_event(
                 $intent_id,
                 PaymentStateMachine::EVENT_DUPLICATE_SUPPRESSED,
