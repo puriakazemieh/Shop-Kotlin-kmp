@@ -108,18 +108,47 @@ try {
     assert_check(strpos(file_get_contents(get_template_directory() . '/page-templates/elementor-blank.php'), 'wp_head()') !== false, 'elementor-blank.php calls wp_head()');
     assert_check(strpos(file_get_contents(get_template_directory() . '/page-templates/elementor-blank.php'), 'wp_footer()') !== false, 'elementor-blank.php calls wp_footer()');
 
+    assert_check(strpos(file_get_contents(get_template_directory() . '/header.php'), "is_page_template( 'elementor_header_footer' )") !== false, 'header.php grants edge-to-edge #content width for Elementor Full Width (elementor_header_footer)');
+
+    $has_elementor = class_exists('\Elementor\Plugin');
+    $page_el_canvas = 0;
+    $page_el_full   = 0;
+    if ($has_elementor) {
+        $page_el_canvas = wp_insert_post([
+            'post_title'   => 'QA025 Elementor Canvas Page',
+            'post_content' => $synthetic_html,
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+            'meta_input'   => ['_wp_page_template' => 'elementor_canvas'],
+        ]);
+        $created_pages[] = $page_el_canvas;
+
+        $page_el_full = wp_insert_post([
+            'post_title'   => 'QA025 Elementor Full Width Page',
+            'post_content' => $synthetic_html,
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+            'meta_input'   => ['_wp_page_template' => 'elementor_header_footer'],
+        ]);
+        $created_pages[] = $page_el_full;
+    }
+
     // -------------------------------------------------------------------------
     // Group 2: Live HTTP Layout Matrix (Bridge OFF vs Bridge ON)
     // -------------------------------------------------------------------------
-    $verify_mode = function(string $mode_label) use ($page_default, $page_full, $page_blank, $created_post, $marker_heading, $marker_text, $marker_btn) {
+    $verify_mode = function(string $mode_label) use ($page_default, $page_full, $page_blank, $created_post, $has_elementor, $page_el_canvas, $page_el_full, $marker_heading, $marker_text, $marker_btn) {
         echo "\n--- Testing Layout Matrix ({$mode_label}) ---\n";
 
         $targets = [
-            'Default Page'    => ['url' => str_replace('http://localhost:8080', 'http://127.0.0.1', get_permalink($page_default)), 'expect_header' => true],
-            'Full Width Page' => ['url' => str_replace('http://localhost:8080', 'http://127.0.0.1', get_permalink($page_full)), 'expect_header' => true],
-            'Blank Canvas'    => ['url' => str_replace('http://localhost:8080', 'http://127.0.0.1', get_permalink($page_blank)), 'expect_header' => false],
-            'Regular Post'    => ['url' => str_replace('http://localhost:8080', 'http://127.0.0.1', get_permalink($created_post)), 'expect_header' => true],
+            'Default Page'    => ['url' => str_replace('http://localhost:8080', 'http://127.0.0.1', get_permalink($page_default)), 'expect_header' => true, 'expect_full_width' => false],
+            'Full Width Page' => ['url' => str_replace('http://localhost:8080', 'http://127.0.0.1', get_permalink($page_full)), 'expect_header' => true, 'expect_full_width' => true],
+            'Blank Canvas'    => ['url' => str_replace('http://localhost:8080', 'http://127.0.0.1', get_permalink($page_blank)), 'expect_header' => false, 'expect_full_width' => false],
+            'Regular Post'    => ['url' => str_replace('http://localhost:8080', 'http://127.0.0.1', get_permalink($created_post)), 'expect_header' => true, 'expect_full_width' => false],
         ];
+        if ($has_elementor) {
+            $targets['Elementor Canvas']     = ['url' => str_replace('http://localhost:8080', 'http://127.0.0.1', get_permalink($page_el_canvas)), 'expect_header' => false, 'expect_full_width' => false];
+            $targets['Elementor Full Width'] = ['url' => str_replace('http://localhost:8080', 'http://127.0.0.1', get_permalink($page_el_full)), 'expect_header' => true, 'expect_full_width' => true];
+        }
 
         foreach ($targets as $name => $cfg) {
             $resp = wp_remote_get($cfg['url'], ['timeout' => 10, 'headers' => ['Host' => 'localhost:8080']]);
@@ -132,9 +161,12 @@ try {
                 if ($cfg['expect_header']) {
                     assert_check($has_header, "{$mode_label} | {$name}: includes theme header chrome");
                     assert_check(substr_count($body, 'class="dc-header"') === 1, "{$mode_label} | {$name}: zero duplicate headers");
+                    if ($cfg['expect_full_width']) {
+                        assert_check(strpos($body, 'id="content" tabindex="-1" class="route-pad" style="padding:0 0 120px;min-height:60vh;"') !== false, "{$mode_label} | {$name}: uses edge-to-edge full-width #content");
+                    }
                 } else {
                     assert_check(!$has_header, "{$mode_label} | {$name}: Canvas/Blank omits theme header chrome");
-                    assert_check(strpos($body, 'carmilla-blank') !== false, "{$mode_label} | {$name}: body_class contains carmilla-blank");
+                    assert_check(strpos($body, 'carmilla-blank') !== false || strpos($body, 'elementor-template-canvas') !== false, "{$mode_label} | {$name}: body_class identifies canvas/blank layout");
                 }
             }
         }

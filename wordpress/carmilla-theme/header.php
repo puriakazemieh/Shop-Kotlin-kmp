@@ -107,7 +107,7 @@ if ( function_exists( 'get_terms' ) && function_exists( 'wc_get_page_permalink' 
 	// The «کارمیلا — تمام‌عرض (المنتور)» template gets an edge-to-edge content
 	// area (Elementor sections handle their own widths); everything else keeps
 	// the standard 1240px container.
-	$cb_content_style = is_page_template( 'page-templates/elementor-full-width.php' )
+	$cb_content_style = ( is_page_template( 'page-templates/elementor-full-width.php' ) || is_page_template( 'elementor_header_footer' ) )
 		? 'padding:0 0 120px;min-height:60vh;'
 		: 'max-width:1240px;margin:0 auto;padding:0 clamp(14px,4vw,28px) 120px;min-height:60vh;';
 	?>
