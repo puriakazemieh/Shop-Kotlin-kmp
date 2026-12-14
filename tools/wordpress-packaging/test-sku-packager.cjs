@@ -57,10 +57,16 @@ try {
     ? p.replace(/\\/g, '/').replace(/^([A-Za-z]):\//, (_, d) => `/mnt/${d.toLowerCase()}/`)
     : p;
   const listEntries = (z) => execFileSync('bash', ['-c', `unzip -Z1 "${toBash(z)}"`], { encoding: 'utf8' });
+  const readCeiling = (z, prefix) => JSON.parse(execFileSync('bash', ['-c', `unzip -p "${toBash(z)}" "${prefix}/packages/carmilla-core/packaging-ceiling.json"`], { encoding: 'utf8' }));
   const baseList = listEntries(baseZip);
   const acadList = listEntries(acadZip);
   const combList = listEntries(combZip);
   const plugList = listEntries(plugZip);
+
+  const combCeiling = readCeiling(combZip, 'carmilla-theme');
+  check(combCeiling.builders && combCeiling.builders.android === true && combCeiling.builders.ios === false, 'Combined ZIP packaging-ceiling.json is valid JSON with expected builders');
+  const plugCeiling = readCeiling(plugZip, 'carmilla-bridge');
+  check(plugCeiling.host === 'plugin' && plugCeiling.builders && plugCeiling.builders.android === false, 'Plugin ZIP packaging-ceiling.json is valid JSON');
 
   check(!baseList.includes('inc/Academy/') && !baseList.includes('inc/Psych/'), 'Base ZIP excludes Academy & Psych');
   check(baseList.includes('inc/Builder/BuilderPairingService.php'), 'Base ZIP retains Builder Pairing API as core service');

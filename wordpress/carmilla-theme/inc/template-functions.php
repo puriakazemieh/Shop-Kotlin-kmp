@@ -122,3 +122,54 @@ function carmilla_cart_count() {
 	}
 	return 0;
 }
+
+if ( ! function_exists( 'carmilla_therapist_credits' ) ) {
+	/** Remaining session credits for a therapist and user (defaults to current user). */
+	function carmilla_therapist_credits( $therapist_id, $user_id = 0 ) {
+		$uid = (int) ( $user_id ?: get_current_user_id() );
+		if ( $uid <= 0 ) {
+			return 0;
+		}
+		$credits = get_user_meta( $uid, '_cb_therapist_credits_' . (int) $therapist_id, true );
+		return max( 0, (int) $credits );
+	}
+}
+
+if ( ! function_exists( 'carmilla_therapist_accessible' ) ) {
+	/** Free unless a product slug is set; then requires session credits > 0. */
+	function carmilla_therapist_accessible( $therapist_id ) {
+		$slug = get_post_meta( (int) $therapist_id, 'cb_product_slug', true );
+		if ( ! $slug ) {
+			return true;
+		}
+		if ( ! is_user_logged_in() ) {
+			return false;
+		}
+		return carmilla_therapist_credits( (int) $therapist_id ) > 0;
+	}
+}
+
+if ( ! function_exists( 'carmilla_available_slots' ) ) {
+	/** Available future unbooked slot strings from Shared Core TherapistCatalogService. */
+	function carmilla_available_slots( $therapist_id ) {
+		if ( ! carmilla_feature_enabled( 'clinic.booking' ) || ! class_exists( '\Carmilla\Core\Clinic\TherapistCatalogService' ) ) {
+			return array();
+		}
+		$future = \Carmilla\Core\Clinic\TherapistCatalogService::future_slots( (int) $therapist_id );
+		$booked = \Carmilla\Core\Clinic\TherapistCatalogService::booked_slot_times( (int) $therapist_id );
+		return array_values( array_diff( $future, $booked ) );
+	}
+}
+
+if ( ! function_exists( 'carmilla_match_concerns' ) ) {
+	/** Concern filters displayed on the therapist archive match widget. */
+	function carmilla_match_concerns() {
+		return array(
+			'anxiety'    => __( 'اضطراب و استرس', 'carmilla' ),
+			'depression' => __( 'افسردگی', 'carmilla' ),
+			'relation'   => __( 'رابطه و زوج', 'carmilla' ),
+			'family'     => __( 'خانواده و فرزند', 'carmilla' ),
+			'self'       => __( 'اعتماد‌به‌نفس و رشد فردی', 'carmilla' ),
+		);
+	}
+}

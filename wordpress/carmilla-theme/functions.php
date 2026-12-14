@@ -301,6 +301,9 @@ function carmilla_text_dir() {
 }
 
 function carmilla_html_dir( $output ) {
+	if ( is_admin() ) {
+		return $output;
+	}
 	$dir = carmilla_text_dir();
 	if ( preg_match( '/\bdir=(?:"rtl"|"ltr"|\x27rtl\x27|\x27ltr\x27)/', $output ) ) {
 		return preg_replace( '/\bdir=(?:"rtl"|"ltr"|\x27rtl\x27|\x27ltr\x27)/', 'dir="' . esc_attr( $dir ) . '"', $output, 1 );

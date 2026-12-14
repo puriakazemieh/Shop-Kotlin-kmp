@@ -37,7 +37,10 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
     [ -n "$_JSON_LIST" ] && _JSON_LIST="$_JSON_LIST,"
     _JSON_LIST="$_JSON_LIST\"$_f\""
   done
-  _BUILDERS_JSON="${CARMILLA_PACKAGED_BUILDERS:-{}}"
+  _BUILDERS_JSON="${CARMILLA_PACKAGED_BUILDERS:-}"
+  if [ -z "$_BUILDERS_JSON" ]; then
+    _BUILDERS_JSON='{}'
+  fi
   printf '{"contractVersion":1,"host":"plugin","features":[%s],"builders":%s}\n' "$_JSON_LIST" "$_BUILDERS_JSON" > "$stage/carmilla-bridge/packages/carmilla-core/packaging-ceiling.json"
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",psych.tests,"* ]]; then
     rm -rf "$stage/carmilla-bridge/packages/carmilla-core/inc/Psych"

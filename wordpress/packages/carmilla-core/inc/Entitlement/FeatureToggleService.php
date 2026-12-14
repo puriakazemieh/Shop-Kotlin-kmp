@@ -77,7 +77,9 @@ class FeatureToggleService {
                 'status'          => $row['status'],
                 'badge'           => $badge,
                 'is_active'       => !empty($row['is_active']),
-                'admin_enabled'   => array_key_exists($f_id, $saved_toggles) ? (bool) $saved_toggles[$f_id] : !empty($row['admin_enabled']),
+                'admin_enabled'   => (!$code_present || !$entitled)
+                    ? false
+                    : (array_key_exists($f_id, $saved_toggles) ? (bool) $saved_toggles[$f_id] : !empty($row['admin_enabled'])),
                 'entitled'        => $entitled,
                 'code_present'    => $code_present,
                 'can_toggle'      => $can_toggle,
@@ -104,6 +106,10 @@ class FeatureToggleService {
      * @return array<string, array<string, mixed>>
      */
     public static function get_builders_state(?array $matrix_args = null): array {
+        $ceiling = class_exists(FeatureLifecycleService::class)
+            ? FeatureLifecycleService::get_packaging_ceiling()
+            : null;
+        $has_builder_ceiling = is_array($ceiling) && isset($ceiling['builders']) && is_array($ceiling['builders']);
         $claims = $matrix_args['entitlements'] ?? (function_exists('get_option') ? get_option('carmilla_license_claims', null) : null);
         $saved_builders = function_exists('get_option') ? get_option(self::BUILDERS_OPTION, []) : [];
         if (!is_array($saved_builders)) {
@@ -112,16 +118,18 @@ class FeatureToggleService {
 
         $result = [];
         foreach (self::BUILDER_TARGETS as $target) {
-            $entitled = true;
-            if (is_array($claims) && isset($claims['builders']) && is_array($claims['builders'])) {
+            $packaged = $has_builder_ceiling ? !empty($ceiling['builders'][$target]) : true;
+            $entitled = $packaged;
+            if ($entitled && is_array($claims) && isset($claims['builders']) && is_array($claims['builders'])) {
                 $entitled = !empty($claims['builders'][$target]);
             }
             $enabled = array_key_exists($target, $saved_builders) ? (bool) $saved_builders[$target] : $entitled;
             $result[$target] = [
-                'target'     => $target,
-                'entitled'   => $entitled,
-                'enabled'    => $entitled ? $enabled : false,
-                'can_toggle' => $entitled,
+                'target'       => $target,
+                'code_present' => $packaged,
+                'entitled'     => $entitled,
+                'enabled'      => $entitled ? $enabled : false,
+                'can_toggle'   => $entitled,
             ];
         }
         return $result;
@@ -219,6 +227,8 @@ class FeatureToggleService {
                     ];
                 }
                 $candidate[$f_id] = $want_enable;
+            } elseif (empty($meta['code_present']) || empty($meta['entitled'])) {
+                $candidate[$f_id] = false;
             } else {
                 $candidate[$f_id] = array_key_exists($f_id, $existing_saved)
                     ? (bool) $existing_saved[$f_id]
@@ -283,6 +293,9 @@ class FeatureToggleService {
             update_option(self::FEATURES_OPTION, $candidate, false);
             if (!empty($submitted_builders)) {
                 update_option(self::BUILDERS_OPTION, $candidate_builders, false);
+            }
+            if (function_exists('delete_option')) {
+                delete_option('rewrite_rules');
             }
         }
 

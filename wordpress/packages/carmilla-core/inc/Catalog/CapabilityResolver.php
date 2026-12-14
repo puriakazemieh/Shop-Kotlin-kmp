@@ -60,12 +60,46 @@ class CapabilityResolver {
     public static function resolve_matrix(array $args = []): array {
         $manifest = EntitlementSchema::get_feature_manifest();
 
-        // 1. Resolve Package Code presence
+        // 1. Resolve Package Code presence (explicit args -> option -> packaged ZIP ceiling)
         $package_code_input = $args['package_code'] ?? null;
         if ($package_code_input === null && function_exists('get_option')) {
             $stored_pkg = get_option('carmilla_package_manifest', null);
             if (!empty($stored_pkg) && is_array($stored_pkg)) {
                 $package_code_input = $stored_pkg['features'] ?? $stored_pkg;
+            }
+        }
+
+        $ceiling_strict_allowlist = false;
+        if ($package_code_input === null && class_exists('\Carmilla\Core\Entitlement\FeatureLifecycleService')) {
+            $ceiling = \Carmilla\Core\Entitlement\FeatureLifecycleService::get_packaging_ceiling();
+            if (is_array($ceiling) && isset($ceiling['features']) && is_array($ceiling['features'])) {
+                $ceiling_strict_allowlist = true;
+                $packaged_set = array_fill_keys($ceiling['features'], true);
+                $packaged_builders = isset($ceiling['builders']) && is_array($ceiling['builders']) ? $ceiling['builders'] : null;
+                $package_code_input = [];
+
+                foreach ($manifest as $f_id => $meta) {
+                    $present = !empty($packaged_set[$f_id]);
+                    if (!$present) {
+                        if (in_array($f_id, ['content.stories', 'content.banners', 'content.support'], true) && !empty($packaged_set['content.core'])) {
+                            $present = true;
+                        } elseif ('clinic.therapists' === $f_id && !empty($packaged_set['clinic.booking'])) {
+                            $present = true;
+                        } elseif (in_array($f_id, ['academy.courses', 'academy.quizzes', 'academy.certificates'], true) && !empty($packaged_set['academy.core'])) {
+                            $present = true;
+                        } elseif ('psych.results' === $f_id && !empty($packaged_set['psych.tests'])) {
+                            $present = true;
+                        } elseif (in_array($f_id, ['commerce.cart', 'commerce.payment', 'commerce.wallet'], true) && !empty($packaged_set['commerce.core'])) {
+                            $present = true;
+                        } elseif (0 === strpos($f_id, 'builder.target.') && is_array($packaged_builders)) {
+                            $target_key = substr($f_id, strlen('builder.target.'));
+                            $present = !empty($packaged_builders[$target_key]);
+                        } elseif (in_array($f_id, ['builder.core', 'builder.ui', 'builder.config'], true) && is_array($packaged_builders)) {
+                            $present = !empty(array_filter($packaged_builders));
+                        }
+                    }
+                    $package_code_input[$f_id] = $present;
+                }
             }
         }
 
@@ -78,7 +112,7 @@ class CapabilityResolver {
                 } elseif (array_key_exists($canonical_f, $package_code_input)) {
                     $package_code_map[$f_id] = (bool) $package_code_input[$canonical_f];
                 } else {
-                    $package_code_map[$f_id] = true;
+                    $package_code_map[$f_id] = !$ceiling_strict_allowlist;
                 }
             } else {
                 $package_code_map[$f_id] = true;

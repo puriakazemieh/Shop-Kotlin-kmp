@@ -1,0 +1,197 @@
+{
+  "task": "P04-QA-MANUAL-021",
+  "baseUrl": "http://localhost:8088",
+  "sku": "sku_theme_base + sku_clinic_booking + sku_builder_android + sku_builder_pwa",
+  "executedAt": "2026-12-14T06:48:58.698Z",
+  "checks": [
+    {
+      "name": "01_wp_admin_login",
+      "ok": true,
+      "url": "http://localhost:8088/wp-admin/"
+    },
+    {
+      "name": "02_standalone_no_bridge_plugin",
+      "ok": true,
+      "bridgePresent": false
+    },
+    {
+      "name": "03_admin_panel_purchased_vs_unpackaged",
+      "ok": true,
+      "clinicBooking": {
+        "exists": true,
+        "checked": true,
+        "disabled": false,
+        "rowText": "clinic.booking clinic.booking ACTIVE روشن قابلیت فعال و آماده استفاده است."
+      },
+      "clinicTherapists": {
+        "exists": true,
+        "checked": true,
+        "disabled": false,
+        "rowText": "clinic.therapists clinic.therapists ACTIVE روشن قابلیت فعال و آماده استفاده است."
+      },
+      "academyCore": {
+        "exists": true,
+        "checked": false,
+        "disabled": true,
+        "rowText": "academy.core academy.core NOT_PACKAGED غیرقابل تغییر کد این قابلیت در بسته تحویلی وجود ندارد (نیازمند ارتقای بسته). این قابلیت در بسته ZIP فعلی قرار ندارد و نیازمند دریافت نسخه جدید است."
+      },
+      "psychTests": {
+        "exists": true,
+        "checked": false,
+        "disabled": true,
+        "rowText": "psych.tests psych.tests NOT_PACKAGED غیرقابل تغییر کد این قابلیت در بسته تحویلی وجود ندارد (نیازمند ارتقای بسته). این قابلیت در بسته ZIP فعلی قرار ندارد و نیازمند دریافت نسخه جدید است."
+      },
+      "builders": {
+        "android": {
+          "exists": true,
+          "checked": true,
+          "disabled": false
+        },
+        "ios": {
+          "exists": true,
+          "checked": false,
+          "disabled": true
+        },
+        "pwa": {
+          "exists": true,
+          "checked": true,
+          "disabled": false
+        },
+        "desktop": {
+          "exists": true,
+          "checked": false,
+          "disabled": true
+        }
+      }
+    },
+    {
+      "name": "04_client_manifest_reflects_theme_standalone_and_no_unpackaged",
+      "ok": true,
+      "mode": "theme",
+      "clinic": true,
+      "academy": false,
+      "psych": false,
+      "android": true,
+      "ios": false
+    },
+    {
+      "name": "05_theme_builder_pair_standalone",
+      "ok": true
+    },
+    {
+      "name": "06_theme_builder_targets_gated_by_sku",
+      "ok": true,
+      "android": {
+        "disabled": false,
+        "text": "ANDROID فعال و مجاز درخواست ساخت آزمایشی"
+      },
+      "ios": {
+        "disabled": true,
+        "text": "IOS خریداری یا فعال نشده درخواست ساخت آزمایشی"
+      },
+      "pwa": {
+        "disabled": false,
+        "text": "PWA فعال و مجاز درخواست ساخت آزمایشی"
+      },
+      "desktop": {
+        "disabled": true,
+        "text": "DESKTOP خریداری یا فعال نشده درخواست ساخت آزمایشی"
+      }
+    },
+    {
+      "name": "07_android_mock_job_submitted",
+      "ok": true
+    },
+    {
+      "name": "08_android_mock_job_completed",
+      "ok": true
+    },
+    {
+      "name": "09_unpurchased_ios_target_rejected_server_side",
+      "ok": true,
+      "notice": "BUILDER_TARGET_NOT_ENTITLED: این هدف ساخت خریداری یا فعال نشده است."
+    },
+    {
+      "name": "10_therapist_archive_renders",
+      "ok": true
+    },
+    {
+      "name": "11_therapist_detail_slots_visible",
+      "ok": true,
+      "initialSlots": 3
+    },
+    {
+      "name": "12_synthetic_booking_created_via_ui",
+      "ok": true,
+      "bookingStatus": 201,
+      "appointmentId": 8,
+      "slot": "2026-12-19T10:00",
+      "remainingSlotsAfterBook": 2
+    },
+    {
+      "name": "13_unpackaged_routes_unavailable",
+      "ok": true,
+      "coursesStatus": 404,
+      "psychStatus": 404
+    },
+    {
+      "name": "14_clinic_toggled_off_in_panel",
+      "ok": true
+    },
+    {
+      "name": "15_clinic_routes_and_api_closed_when_off",
+      "ok": true,
+      "therapistHttpStatus": 404,
+      "restStatus": 403,
+      "restBody": {
+        "code": "FEATURE_DISABLED",
+        "message": "این قابلیت در حال حاضر فعال نیست.",
+        "data": {
+          "status": 403,
+          "feature": "clinic.booking"
+        }
+      }
+    },
+    {
+      "name": "16_data_preserved_when_feature_off",
+      "ok": true,
+      "bookings": 1,
+      "appointments": 1,
+      "therapists": 1
+    },
+    {
+      "name": "17_restored_clinic_retains_booking_slot_lock",
+      "ok": true,
+      "restoredSlots": 2,
+      "expectedRemainingSlots": 2
+    },
+    {
+      "name": "18_admin_appointments_list_shows_saved_booking",
+      "ok": true,
+      "title": "نوبت‌ها ‹ Carmilla SKU UAT Site — WordPress"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    "screenshots/01-admin-features-panel.png",
+    "screenshots/02-theme-builder-panel.png",
+    "screenshots/03-therapist-booking-page.png",
+    "screenshots/04-booking-confirmed.png",
+    "screenshots/05-features-toggled-off.png",
+    "screenshots/06-features-restored-booking-intact.png",
+    "screenshots/07-admin-appointments-list.png"
+  ],
+  "summary": {
+    "totalChecks": 18,
+    "passed": 18,
+    "failed": 0,
+    "unexpectedConsoleErrors": 0,
+    "pageErrors": 0
+  }
+}

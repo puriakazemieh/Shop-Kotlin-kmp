@@ -30,18 +30,26 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Catalog/CatalogRestController.php';
     require_once __DIR__ . '/inc/Commerce/CartOrderService.php';
     require_once __DIR__ . '/inc/Commerce/CartOrderRestController.php';
-    require_once __DIR__ . '/inc/Academy/CourseCatalogService.php';
-    require_once __DIR__ . '/inc/Academy/CourseCatalogRestController.php';
-    require_once __DIR__ . '/inc/Academy/CourseEnrollmentService.php';
-    require_once __DIR__ . '/inc/Academy/CourseEnrollmentRestController.php';
-    require_once __DIR__ . '/inc/Academy/CourseQuizService.php';
-    require_once __DIR__ . '/inc/Academy/CourseQuizRestController.php';
-    require_once __DIR__ . '/inc/Clinic/TherapistCatalogService.php';
-    require_once __DIR__ . '/inc/Clinic/TherapistCatalogRestController.php';
-    require_once __DIR__ . '/inc/Clinic/AppointmentBookingService.php';
-    require_once __DIR__ . '/inc/Clinic/AppointmentBookingRestController.php';
-    require_once __DIR__ . '/inc/Psych/PsychTestService.php';
-    require_once __DIR__ . '/inc/Psych/PsychTestRestController.php';
+    $carmilla_optional_modules = [
+        '/inc/Academy/CourseCatalogService.php',
+        '/inc/Academy/CourseCatalogRestController.php',
+        '/inc/Academy/CourseEnrollmentService.php',
+        '/inc/Academy/CourseEnrollmentRestController.php',
+        '/inc/Academy/CourseQuizService.php',
+        '/inc/Academy/CourseQuizRestController.php',
+        '/inc/Clinic/TherapistCatalogService.php',
+        '/inc/Clinic/TherapistCatalogRestController.php',
+        '/inc/Clinic/AppointmentBookingService.php',
+        '/inc/Clinic/AppointmentBookingRestController.php',
+        '/inc/Psych/PsychTestService.php',
+        '/inc/Psych/PsychTestRestController.php',
+    ];
+    foreach ( $carmilla_optional_modules as $carmilla_optional_file ) {
+        $carmilla_optional_path = __DIR__ . $carmilla_optional_file;
+        if ( file_exists( $carmilla_optional_path ) ) {
+            require_once $carmilla_optional_path;
+        }
+    }
     require_once __DIR__ . '/inc/Support/SupportService.php';
     require_once __DIR__ . '/inc/Support/SupportRestController.php';
     require_once __DIR__ . '/inc/Interactions/InteractionService.php';
