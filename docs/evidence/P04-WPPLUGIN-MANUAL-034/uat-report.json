@@ -1,0 +1,125 @@
+{
+  "task": "P04-WPPLUGIN-MANUAL-034",
+  "baseUrl": "http://localhost:8089",
+  "sku": "sku_plugin_base + sku_academy + sku_clinic_booking + sku_builder_android + sku_builder_pwa",
+  "executedAt": "2026-12-14T08:04:03.427Z",
+  "checks": [
+    {
+      "name": "01_wp_admin_login",
+      "ok": true
+    },
+    {
+      "name": "02_storefront_active_no_carmilla_theme",
+      "ok": true,
+      "active": "storefront",
+      "hasCarmillaTheme": false
+    },
+    {
+      "name": "03_plugin_builder_panel_loads_host_plugin",
+      "ok": true
+    },
+    {
+      "name": "04_plugin_builder_paired",
+      "ok": true
+    },
+    {
+      "name": "05_android_build_succeeded",
+      "ok": true
+    },
+    {
+      "name": "06_pwa_build_cancelled",
+      "ok": true
+    },
+    {
+      "name": "07_unpurchased_ios_rejected_in_plugin_builder",
+      "ok": true
+    },
+    {
+      "name": "08_client_manifest_plugin_mode",
+      "ok": true,
+      "mode": "plugin",
+      "academy": true,
+      "clinic": true,
+      "psych": false
+    },
+    {
+      "name": "09_storefront_courses_page_clean",
+      "ok": true,
+      "hasStorefrontHeader": true,
+      "overflowX": false,
+      "hasScopedStyle": true
+    },
+    {
+      "name": "10_storefront_booking_slots_visible",
+      "ok": true,
+      "initialSlots": 3
+    },
+    {
+      "name": "11_storefront_synthetic_booking_submitted",
+      "ok": true,
+      "status": 201,
+      "appointmentId": 11,
+      "postBookSlots": 2
+    },
+    {
+      "name": "12_storefront_my_appointments_lists_booking",
+      "ok": true,
+      "appointmentId": 11
+    },
+    {
+      "name": "13_academy_toggled_off_in_settings",
+      "ok": true
+    },
+    {
+      "name": "14_academy_ui_and_api_blocked_when_off",
+      "ok": true,
+      "disabledBanner": true,
+      "restStatus": 403,
+      "restBody": {
+        "code": "FEATURE_DISABLED",
+        "message": "این قابلیت در حال حاضر فعال نیست.",
+        "data": {
+          "status": 403,
+          "feature": "academy.core"
+        }
+      }
+    },
+    {
+      "name": "15_course_data_preserved_when_off",
+      "ok": true,
+      "courseCount": 1
+    },
+    {
+      "name": "16_tt4_courses_renders_cleanly_after_theme_switch",
+      "ok": true,
+      "text": "About WordPress\nCarmilla Plugin Standalone UAT\nEdit Site\n1\n1 update available\n0\n0 Comments in moderation\nNew\nEdit Page\nHowdy, qa034_admin\nSearch\nSkip to content\n\nCarmilla Plugin Standalone UAT\n\nSample Page\nدوره‌های آموزشی (UAT)\nرزرو نوبت (UAT)\nمشاوران (UAT)\nنوبت‌های من (UAT)\nدوره‌های آموزشی (UAT)\nدوره‌های آموزشی\nدوره ذهن‌آگاهی (افزونه مستقل)\n\nCarmilla Plugin Standalone UAT\n\nAbout\nTeam\nHistory\nCareers\nPrivacy\nPrivacy Policy\nTerms and Conditions\nContact Us\nSocial\nFacebook\nInstagram\nTwitter/X\n\nDesigned with WordPress",
+      "overflowX": false,
+      "hasScopedStyle": true,
+      "isStorefront": false
+    },
+    {
+      "name": "17_tt4_preserves_appointments_pairing_jobs_and_manifest",
+      "ok": true,
+      "mode": "plugin"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    "screenshots/01-storefront-plugin-builder.png",
+    "screenshots/02-storefront-courses.png",
+    "screenshots/03-storefront-booking-confirmed.png",
+    "screenshots/04-storefront-academy-disabled.png",
+    "screenshots/05-tt4-courses-after-switch.png",
+    "screenshots/06-tt4-my-appointments.png"
+  ],
+  "summary": {
+    "totalChecks": 17,
+    "passed": 17,
+    "failed": 0,
+    "unexpectedConsoleErrors": 0,
+    "pageErrors": 0
+  }
+}

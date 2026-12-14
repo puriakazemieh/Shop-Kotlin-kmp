@@ -77,7 +77,15 @@ class CB_Public_Renderer {
 		}
 
 		$css_url = plugins_url( 'assets/css/carmilla-public-scoped.css', dirname( __DIR__ ) . '/carmilla-bridge.php' );
-		wp_enqueue_style( 'carmilla-public-scoped', $css_url, array(), defined( 'CB_VERSION' ) ? CB_VERSION : '1.0.0' );
+		$ver     = defined( 'CB_VERSION' ) ? CB_VERSION : '1.0.0';
+		wp_enqueue_style( 'carmilla-public-scoped', $css_url, array(), $ver );
+
+		wp_register_script( 'carmilla-public-scoped-js', '', array(), $ver, true );
+		wp_enqueue_script( 'carmilla-public-scoped-js' );
+		wp_add_inline_script(
+			'carmilla-public-scoped-js',
+			"(function(){document.addEventListener('submit',function(e){var form=e.target;if(!form||!form.matches||!form.matches('[data-carmilla-surface=\"booking-form\"] form.carmilla-public-surface__form')){return;}e.preventDefault();var wrap=form.closest('[data-carmilla-surface=\"booking-form\"]');var resEl=wrap?wrap.querySelector('.carmilla-public-surface__result'):null;var sel=form.querySelector('input[name=\"slotId\"]:checked');var nonceEl=form.querySelector('input[name=\"_wpnonce\"]');if(!sel){if(resEl){resEl.textContent='لطفاً یک زمان را انتخاب کنید.';}return;}var btn=form.querySelector('button[type=\"submit\"]');if(btn){btn.disabled=true;}fetch(form.action,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-WP-Nonce':nonceEl?nonceEl.value:''},body:JSON.stringify({slotId:Number(sel.value)})}).then(function(r){return r.json().then(function(d){return{ok:r.ok,status:r.status,d:d};});}).then(function(out){if(out.ok&&out.d&&out.d.id){var li=sel.closest('li');if(li){li.remove();}if(resEl){resEl.innerHTML='<span class=\"carmilla-public-surface__badge\" data-booking-id=\"'+out.d.id+'\">ثبت شد</span> نوبت شما با موفقیت ثبت شد.';}}else{if(btn){btn.disabled=false;}if(resEl){resEl.textContent=(out.d&&out.d.message)||'خطا در ثبت نوبت.';}}}).catch(function(){if(btn){btn.disabled=false;}if(resEl){resEl.textContent='خطا در ارتباط با سرور.';}});});})();"
+		);
 	}
 
 	/**
@@ -845,6 +853,7 @@ class CB_Public_Renderer {
 		<section class="carmilla-public-surface" dir="<?php echo esc_attr( $dir ); ?>" data-carmilla-surface="booking-form" data-therapist-id="<?php echo esc_attr( (string) ( $t['id'] ?? 0 ) ); ?>">
 			<h2 class="carmilla-public-surface__title"><?php echo esc_html( sprintf( 'رزرو نوبت: %s', (string) ( $t['name'] ?? '' ) ) ); ?></h2>
 			<form class="carmilla-public-surface__form" method="post" action="<?php echo esc_url( rest_url( 'carmilla/v1/api/clinic/appointments' ) ); ?>">
+				<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>" />
 				<ul class="carmilla-public-surface__list">
 					<?php foreach ( $slots as $s ) : ?>
 						<li>
@@ -857,6 +866,7 @@ class CB_Public_Renderer {
 				</ul>
 				<button type="submit" class="carmilla-public-surface__btn"><?php echo esc_html__( 'ثبت نوبت', 'carmilla-bridge' ); ?></button>
 			</form>
+			<div class="carmilla-public-surface__result" role="status" aria-live="polite"></div>
 		</section>
 		<?php
 		return (string) ob_get_clean();
