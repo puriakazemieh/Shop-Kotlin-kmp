@@ -159,6 +159,9 @@ final class ProviderCapabilityRegistry {
             if ( array_key_exists( 'refund_supported', $gate_override ) ) {
                 $supports['refund'] = (bool) $gate_override['refund_supported'];
             }
+            if ( array_key_exists( 'partial_refund_supported', $gate_override ) ) {
+                $supports['partial_refund'] = (bool) $gate_override['partial_refund_supported'];
+            }
             if ( array_key_exists( 'reverse_supported', $gate_override ) ) {
                 $supports['reverse'] = (bool) $gate_override['reverse_supported'];
             }

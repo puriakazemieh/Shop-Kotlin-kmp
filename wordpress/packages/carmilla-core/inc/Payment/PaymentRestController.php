@@ -85,6 +85,24 @@ final class PaymentRestController {
             'callback'            => [ self::class, 'inquire_payment' ],
             'permission_callback' => [ self::class, 'require_payment_admin' ],
         ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/refund', [
+            'methods'             => 'POST',
+            'callback'            => [ self::class, 'request_refund' ],
+            'permission_callback' => [ self::class, 'require_payment_admin' ],
+        ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/refunds/(?P<refund_id>[a-zA-Z0-9_-]+)/resolve', [
+            'methods'             => 'POST',
+            'callback'            => [ self::class, 'resolve_manual_review' ],
+            'permission_callback' => [ self::class, 'require_payment_admin' ],
+        ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/manual-reviews', [
+            'methods'             => 'GET',
+            'callback'            => [ self::class, 'list_manual_reviews' ],
+            'permission_callback' => [ self::class, 'require_payment_admin' ],
+        ] );
     }
 
     public static function require_payment_admin(): bool {
@@ -222,6 +240,51 @@ final class PaymentRestController {
             return self::to_error_response( $res, (string) $request->get_route() );
         }
         return new \WP_REST_Response( $res, 200 );
+    }
+
+    public static function request_refund( \WP_REST_Request $request ): \WP_REST_Response {
+        $body           = (array) $request->get_json_params();
+        $intent_id      = sanitize_text_field( (string) ( $body['intentId'] ?? '' ) );
+        $amount_irr     = (int) ( $body['amountIrr'] ?? 0 );
+        $idem_header    = (string) $request->get_header( 'Idempotency-Key' );
+        $idempotency    = sanitize_text_field( (string) ( $body['idempotencyKey'] ?? ( '' !== $idem_header ? $idem_header : '' ) ) );
+        $reason         = sanitize_text_field( (string) ( $body['reason'] ?? '' ) );
+
+        $res = ZarinPalRefundWorkflowService::request_refund_or_reverse(
+            $intent_id,
+            $amount_irr,
+            $idempotency,
+            $reason
+        );
+        if ( is_wp_error( $res ) ) {
+            return self::to_error_response( $res, (string) $request->get_route() );
+        }
+        return new \WP_REST_Response( $res, 200 );
+    }
+
+    public static function resolve_manual_review( \WP_REST_Request $request ): \WP_REST_Response {
+        $refund_id = sanitize_text_field( (string) ( $request['refund_id'] ?? '' ) );
+        $body      = (array) $request->get_json_params();
+        $bank_ref  = sanitize_text_field( (string) ( $body['bankRef'] ?? '' ) );
+        $note      = sanitize_text_field( (string) ( $body['note'] ?? '' ) );
+
+        $res = ZarinPalRefundWorkflowService::resolve_manual_review(
+            $refund_id,
+            get_current_user_id(),
+            $bank_ref,
+            $note
+        );
+        if ( is_wp_error( $res ) ) {
+            return self::to_error_response( $res, (string) $request->get_route() );
+        }
+        return new \WP_REST_Response( $res, 200 );
+    }
+
+    public static function list_manual_reviews( \WP_REST_Request $request ): \WP_REST_Response {
+        $limit = (int) ( $request->get_param( 'limit' ) ?? 50 );
+        return new \WP_REST_Response( [
+            'items' => ZarinPalRefundWorkflowService::list_manual_reviews( $limit ),
+        ], 200 );
     }
 
     private static function to_error_response( \WP_Error $error, string $path ): \WP_REST_Response {

@@ -224,6 +224,79 @@ final class ZarinPalProvider {
     }
 
     /**
+     * Executes ZarinPal v4 Reverse (`POST /pg/v4/payment/reverse.json`).
+     *
+     * Strictly valid for full transactions within 30 minutes of payment when terminal IP
+     * whitelisting is enabled on ZarinPal (`-62` if IP limit is inactive).
+     *
+     * @return array<string, mixed>|\WP_Error
+     */
+    public static function reverse_payment( string $authority ) {
+        $merchant_id = self::get_merchant_id();
+        if ( '' === $merchant_id ) {
+            return new \WP_Error(
+                'PROVIDER_NOT_CONFIGURED',
+                'Missing server ZarinPal merchant_id.',
+                [ 'status' => 503, 'manualReviewFallback' => true ]
+            );
+        }
+
+        $clean_auth = trim( $authority );
+        if ( '' === $clean_auth ) {
+            return new \WP_Error(
+                'MISSING_AUTHORITY',
+                'Authority is required for ZarinPal reverse.',
+                [ 'status' => 400, 'manualReviewFallback' => true ]
+            );
+        }
+
+        $resp = self::post_json(
+            self::get_base_url() . '/pg/v4/payment/reverse.json',
+            [
+                'merchant_id' => $merchant_id,
+                'authority'   => $clean_auth,
+            ]
+        );
+
+        if ( is_wp_error( $resp ) ) {
+            $data                         = $resp->get_error_data();
+            $data                         = is_array( $data ) ? $data : [];
+            $data['manualReviewFallback'] = true;
+            return new \WP_Error( $resp->get_error_code(), $resp->get_error_message(), $data );
+        }
+
+        $http_code = (int) ( $resp['httpCode'] ?? 0 );
+        $body      = (array) ( $resp['body'] ?? [] );
+        $zp_code   = isset( $body['data']['code'] ) ? (int) $body['data']['code'] : 0;
+        $err_code  = isset( $body['errors']['code'] ) ? (int) $body['errors']['code'] : $zp_code;
+        $err_msg   = isset( $body['errors']['message'] )
+            ? trim( (string) $body['errors']['message'] )
+            : trim( (string) ( $body['data']['message'] ?? '' ) );
+
+        if ( 200 === $http_code && in_array( $zp_code, [ 100, 101 ], true ) ) {
+            return [
+                'ok'              => true,
+                'providerId'      => self::PROVIDER_ID,
+                'authority'       => $clean_auth,
+                'code'            => $zp_code,
+                'alreadyReversed' => ( 101 === $zp_code ),
+            ];
+        }
+
+        return new \WP_Error(
+            'ZARINPAL_REVERSE_FAILED',
+            '' !== $err_msg ? $err_msg : 'ZarinPal reverse request was not accepted.',
+            [
+                'status'               => 502,
+                'httpCode'             => $http_code,
+                'zpCode'               => $err_code,
+                'ipWhitelistRequired'  => ( -62 === $err_code ),
+                'manualReviewFallback' => true,
+            ]
+        );
+    }
+
+    /**
      * @param array<string, mixed> $payload
      * @return array{httpCode:int, body:array<string, mixed>}|\WP_Error
      */

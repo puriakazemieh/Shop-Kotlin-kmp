@@ -75,6 +75,7 @@ final class PaymentStateMachine {
             self::STATE_PARTIALLY_REFUNDED,
             self::STATE_REFUNDED,
             self::STATE_REFUND_MANUAL_REVIEW,
+            self::STATE_REVERSED,
         ],
         self::STATE_SETTLED => [
             self::STATE_REFUND_PENDING,

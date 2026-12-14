@@ -81,6 +81,68 @@ class WC_Gateway_Carmilla_ZarinPal extends AbstractCarmillaWooGateway {
             'redirect' => (string) ( $redir['checkoutUrl'] ?? '' ),
         ];
     }
+
+    /**
+     * Handles WooCommerce refund invocation cleanly through capability-governed workflow.
+     *
+     * Executes ZarinPal `reverse.json` only when eligible; otherwise safely queues `MANUAL_REVIEW`
+     * and returns `WP_Error` so WooCommerce does not falsely mark an unsupported automated payout.
+     *
+     * @param int        $order_id
+     * @param float|null $amount
+     * @param string     $reason
+     * @return bool|\WP_Error
+     */
+    public function process_refund( $order_id, $amount = null, $reason = '' ) {
+        $oid    = (int) $order_id;
+        $intent = ZarinPalRefundWorkflowService::find_refundable_intent_for_order( $oid );
+        if ( null === $intent ) {
+            return new \WP_Error( 'INTENT_NOT_FOUND', 'تراکنش قابل استرداد زرین‌پال برای این سفارش یافت نشد.' );
+        }
+
+        if ( null === $amount ) {
+            $amount_irr = max( 0, (int) ( $intent['amount_irr'] ?? 0 ) - (int) ( $intent['refunded_irr'] ?? 0 ) );
+        } else {
+            $order        = function_exists( 'wc_get_order' ) ? wc_get_order( $oid ) : null;
+            $woo_currency = ( $order instanceof \WC_Order ) ? strtoupper( (string) $order->get_currency() ) : Money::CURRENCY_IRT;
+            $units        = (int) round( (float) $amount );
+            $amount_irr   = ( Money::CURRENCY_IRT === $woo_currency )
+                ? Money::fromToman( max( 0, $units ) )->toRial()
+                : Money::fromRial( max( 0, $units ) )->toRial();
+        }
+
+        if ( $amount_irr <= 0 ) {
+            return new \WP_Error( 'INVALID_REFUND_AMOUNT', 'مبلغ بازپرداخت نامعتبر است.' );
+        }
+
+        $idem = 'wc_zp_rf_' . $oid . '_' . $amount_irr . '_' . substr(
+            hash( 'sha256', (string) $intent['intent_id'] . '|' . (int) ( $intent['refunded_irr'] ?? 0 ) . '|' . (string) $reason ),
+            0,
+            12
+        );
+
+        $res = ZarinPalRefundWorkflowService::request_refund_or_reverse(
+            (string) $intent['intent_id'],
+            $amount_irr,
+            $idem,
+            (string) $reason
+        );
+        if ( is_wp_error( $res ) ) {
+            return $res;
+        }
+
+        if ( in_array( (string) ( $res['mode'] ?? '' ), [ 'reversed', 'refunded' ], true ) ) {
+            return true;
+        }
+
+        return new \WP_Error(
+            'ZARINPAL_MANUAL_REVIEW_QUEUED',
+            sprintf(
+                'استرداد خودکار درگاه فعال نیست؛ درخواست در صف بررسی دستی ثبت شد (%s).',
+                (string) ( $res['refundId'] ?? '' )
+            )
+        );
+    }
 }
 
 }
