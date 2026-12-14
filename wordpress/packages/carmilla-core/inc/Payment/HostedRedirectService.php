@@ -168,19 +168,24 @@ final class HostedRedirectService {
             return $checkout_url;
         }
 
+        $callback_state = class_exists( CallbackVerifierService::class )
+            ? CallbackVerifierService::issue_callback_state( $provider_id, $clean_token, self::SESSION_TTL_SECONDS )
+            : [];
+
         return [
-            'intentId'     => (string) ( $row['intent_id'] ?? '' ),
-            'sessionToken' => $clean_token,
-            'orderId'      => (int) ( $row['order_id'] ?? 0 ),
-            'providerId'   => $provider_id,
-            'hostMode'     => RestInfrastructure::get_provider_mode(),
-            'status'       => (string) ( $row['status'] ?? PaymentStateMachine::STATE_PENDING_REDIRECT ),
-            'paid'         => self::is_paid_status( (string) ( $row['status'] ?? '' ) ),
-            'expired'      => false,
-            'expiresAt'    => self::get_expires_at( $row ),
-            'returnMode'   => $normalized_mode,
-            'checkoutUrl'  => $checkout_url,
-            'resultUrl'    => $result_url,
+            'intentId'      => (string) ( $row['intent_id'] ?? '' ),
+            'sessionToken'  => $clean_token,
+            'orderId'       => (int) ( $row['order_id'] ?? 0 ),
+            'providerId'    => $provider_id,
+            'hostMode'      => RestInfrastructure::get_provider_mode(),
+            'status'        => (string) ( $row['status'] ?? PaymentStateMachine::STATE_PENDING_REDIRECT ),
+            'paid'          => self::is_paid_status( (string) ( $row['status'] ?? '' ) ),
+            'expired'       => false,
+            'expiresAt'     => self::get_expires_at( $row ),
+            'returnMode'    => $normalized_mode,
+            'checkoutUrl'   => $checkout_url,
+            'resultUrl'     => $result_url,
+            'callbackState' => $callback_state,
         ];
     }
 

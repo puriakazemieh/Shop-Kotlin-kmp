@@ -68,6 +68,12 @@ final class PaymentRestController {
             'permission_callback' => '__return_true',
         ] );
 
+        RestInfrastructure::register_route( '/api/payments/callback/(?P<provider>[a-zA-Z0-9_-]+)', [
+            'methods'             => [ 'GET', 'POST' ],
+            'callback'            => [ self::class, 'handle_callback' ],
+            'permission_callback' => '__return_true',
+        ] );
+
         RestInfrastructure::register_route( '/api/payments/methods', [
             'methods'             => 'GET',
             'callback'            => [ self::class, 'list_methods' ],
@@ -134,6 +140,36 @@ final class PaymentRestController {
         $status = (int) ( $result['_httpStatus'] ?? 200 );
         unset( $result['_httpStatus'] );
         return new \WP_REST_Response( $result, $status );
+    }
+
+    public static function handle_callback( \WP_REST_Request $request ): \WP_REST_Response {
+        $provider  = (string) ( $request['provider'] ?? '' );
+        $params    = array_merge( (array) $request->get_query_params(), (array) $request->get_json_params(), (array) $request->get_body_params() );
+        $raw_body  = (string) $request->get_body();
+        $hmac_hdr  = $request->get_header( 'X-Carmilla-Signature' );
+        $format    = strtolower( (string) ( $params['format'] ?? '' ) );
+
+        $result = CallbackVerifierService::handle_callback(
+            $provider,
+            $params,
+            $raw_body,
+            is_string( $hmac_hdr ) ? $hmac_hdr : null
+        );
+
+        if ( is_wp_error( $result ) ) {
+            return self::to_error_response( $result, (string) $request->get_route() );
+        }
+
+        if ( 'json' === $format || ! empty( $result['duplicate'] ) && 'json' === $format ) {
+            return new \WP_REST_Response( $result, 200 );
+        }
+
+        $redirect_url = (string) ( $result['redirectUrl'] ?? '' );
+        if ( '' !== $redirect_url && 'json' !== $format ) {
+            return new \WP_REST_Response( null, 302, [ 'Location' => $redirect_url ] );
+        }
+
+        return new \WP_REST_Response( $result, 200 );
     }
 
     public static function list_methods( \WP_REST_Request $request ): \WP_REST_Response {
