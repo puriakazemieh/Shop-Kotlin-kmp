@@ -168,6 +168,71 @@ final class CallbackVerifierService {
     }
 
     /**
+     * Authoritative S2S recovery for a pending intent discovered paid at gateway during reconciliation.
+     *
+     * Never trusts gateway inquiry alone: always invokes S2S `verify_payment()` and verifies amount,
+     * currency, and WC_Order total before persisting VERIFIED and running outbox grant fulfillment.
+     *
+     * @return array<string, mixed>|\WP_Error
+     */
+    public static function recover_pending_via_s2s( string $intent_id ) {
+        PaymentSchemaMigration::ensure_schema();
+
+        return PaymentLockIdempotencyService::with_intent_lock(
+            $intent_id,
+            static function () use ( $intent_id ) {
+                global $wpdb;
+                $tables = PaymentSchemaMigration::get_table_names();
+                $intent = $wpdb->get_row(
+                    $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE intent_id = %s LIMIT 1", $intent_id ),
+                    ARRAY_A
+                );
+                if ( ! is_array( $intent ) || empty( $intent ) ) {
+                    return new \WP_Error( 'INTENT_NOT_FOUND', 'Payment intent not found.', [ 'status' => 404 ] );
+                }
+
+                $cur_status = (string) ( $intent['status'] ?? '' );
+                if ( PaymentStateMachine::isVerifiedOrBeyond( $cur_status ) ) {
+                    return [
+                        'ok'              => true,
+                        'recovered'       => false,
+                        'alreadyVerified' => true,
+                        'intentId'        => $intent_id,
+                        'status'          => $cur_status,
+                    ];
+                }
+
+                $provider_id = strtolower( sanitize_key( (string) ( $intent['provider_id'] ?? '' ) ) );
+                $authority   = trim( (string) ( $intent['provider_authority'] ?? '' ) );
+                $host_mode   = RestInfrastructure::get_provider_mode();
+                $now         = gmdate( 'Y-m-d H:i:s' );
+                $amount_irr  = (int) ( $intent['amount_irr'] ?? 0 );
+
+                $s2s = self::verify_with_provider( $provider_id, $intent, [ 'authority' => $authority ], '', null );
+                if ( is_wp_error( $s2s ) ) {
+                    self::record_verify_failure( $intent_id, $cur_status, $host_mode, $amount_irr, $now );
+                    return $s2s;
+                }
+                if ( empty( $s2s['ok'] ) ) {
+                    self::record_verify_failure( $intent_id, $cur_status, $host_mode, $amount_irr, $now );
+                    return new \WP_Error(
+                        'S2S_VERIFY_DECLINED',
+                        (string) ( $s2s['message'] ?? 'Provider S2S verification declined payment.' ),
+                        [ 'status' => 422 ]
+                    );
+                }
+
+                $final = self::finalize_verified_s2s( $intent, $s2s, $authority, $host_mode, $now, true );
+                if ( is_wp_error( $final ) ) {
+                    return $final;
+                }
+                $final['recovered'] = true;
+                return $final;
+            }
+        );
+    }
+
+    /**
      * Executes callback recording & S2S verify while holding the intent lock, preventing race conditions
      * and late out-of-order regressions.
      *
@@ -266,9 +331,40 @@ final class CallbackVerifierService {
             );
         }
 
-        $provider_ref       = trim( (string) ( $s2s['providerRef'] ?? '' ) );
-        $verified_amount    = isset( $s2s['verifiedAmountIrr'] ) ? (int) $s2s['verifiedAmountIrr'] : -1;
-        $verified_currency  = strtoupper( (string) ( $s2s['currency'] ?? '' ) );
+        $final = self::finalize_verified_s2s( $intent, $s2s, $authority, $host_mode, $now, false );
+        if ( is_wp_error( $final ) ) {
+            return $final;
+        }
+        return $final;
+    }
+
+    /**
+     * Validates S2S amount/currency + WC_Order match, persists VERIFIED state & event,
+     * completes WC_Order, and executes durable outbox fulfillment.
+     *
+     * @param array<string, mixed> $intent
+     * @param array<string, mixed> $s2s
+     * @return array<string, mixed>|\WP_Error
+     */
+    private static function finalize_verified_s2s(
+        array $intent,
+        array $s2s,
+        string $authority,
+        string $host_mode,
+        string $now,
+        bool $is_recovery
+    ) {
+        $intent_id       = (string) ( $intent['intent_id'] ?? '' );
+        $session_token   = (string) ( $intent['session_token'] ?? '' );
+        $clean_provider  = strtolower( sanitize_key( (string) ( $intent['provider_id'] ?? '' ) ) );
+        $order_id        = (int) ( $intent['order_id'] ?? 0 );
+        $amount_irr      = (int) ( $intent['amount_irr'] ?? 0 );
+        $cur_status      = (string) ( $intent['status'] ?? PaymentStateMachine::STATE_CREATED );
+        $saved_authority = trim( (string) ( $intent['provider_authority'] ?? '' ) );
+
+        $provider_ref      = trim( (string) ( $s2s['providerRef'] ?? '' ) );
+        $verified_amount   = isset( $s2s['verifiedAmountIrr'] ) ? (int) $s2s['verifiedAmountIrr'] : -1;
+        $verified_currency = strtoupper( (string) ( $s2s['currency'] ?? '' ) );
 
         if ( '' === $provider_ref ) {
             self::record_verify_failure( $intent_id, $cur_status, $host_mode, $amount_irr, $now );
@@ -280,11 +376,10 @@ final class CallbackVerifierService {
             return new \WP_Error(
                 'AMOUNT_MISMATCH',
                 'S2S verified amount or currency does not match server intent.',
-                [ 'status' => 422 ]
+                [ 'status' => 422, 'expectedIrr' => $amount_irr, 'actualIrr' => $verified_amount ]
             );
         }
 
-        // Cross-check WooCommerce order authoritative total before completing payment.
         $order = function_exists( 'wc_get_order' ) ? wc_get_order( $order_id ) : null;
         if ( ! ( $order instanceof \WC_Order ) ) {
             self::record_verify_failure( $intent_id, $cur_status, $host_mode, $amount_irr, $now );
@@ -337,13 +432,17 @@ final class CallbackVerifierService {
 
         if ( ! $order->is_paid() ) {
             $order->payment_complete( $provider_ref );
-            $order->add_order_note( sprintf( 'پرداخت (%s) با تایید سروری S2S تکمیل شد. کد پیگیری: %s', $clean_provider, $provider_ref ) );
+            $note_tpl = $is_recovery
+                ? 'پرداخت (%s) با بازیابی و تایید سروری S2S تکمیل شد. کد پیگیری: %s'
+                : 'پرداخت (%s) با تایید سروری S2S تکمیل شد. کد پیگیری: %s';
+            $order->add_order_note( sprintf( $note_tpl, $clean_provider, $provider_ref ) );
         }
 
-        // Durable outbox enqueue BEFORE any entitlement grant or crash point (P05-PAYMENT-CODE-009).
         if ( class_exists( OutboxFulfillmentService::class ) ) {
             OutboxFulfillmentService::enqueue_grant_for_intent( $intent_id, $order );
-            OutboxFulfillmentService::trigger_fault( 'after_verify_before_grant' );
+            if ( ! $is_recovery ) {
+                OutboxFulfillmentService::trigger_fault( 'after_verify_before_grant' );
+            }
             OutboxFulfillmentService::process_intent_outbox( $intent_id, true );
         }
 
@@ -362,7 +461,7 @@ final class CallbackVerifierService {
             'providerId'   => $clean_provider,
             'providerRef'  => $provider_ref,
             'status'       => $final_status,
-            'redirectUrl'  => HostedRedirectService::build_opaque_result_url( $session_token ),
+            'redirectUrl'  => '' !== $session_token ? HostedRedirectService::build_opaque_result_url( $session_token ) : '',
         ];
     }
 

@@ -103,6 +103,30 @@ final class PaymentRestController {
             'callback'            => [ self::class, 'list_manual_reviews' ],
             'permission_callback' => [ self::class, 'require_payment_admin' ],
         ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/reconciliation/status', [
+            'methods'             => 'GET',
+            'callback'            => [ self::class, 'get_reconciliation_status' ],
+            'permission_callback' => [ self::class, 'require_payment_admin' ],
+        ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/reconciliation/run', [
+            'methods'             => 'POST',
+            'callback'            => [ self::class, 'run_reconciliation' ],
+            'permission_callback' => [ self::class, 'require_payment_admin' ],
+        ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/mismatches', [
+            'methods'             => 'GET',
+            'callback'            => [ self::class, 'list_mismatches' ],
+            'permission_callback' => [ self::class, 'require_payment_admin' ],
+        ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/mismatches/(?P<mismatch_key>[a-zA-Z0-9_.:%-]+)/resolve', [
+            'methods'             => 'POST',
+            'callback'            => [ self::class, 'resolve_mismatch' ],
+            'permission_callback' => [ self::class, 'require_payment_admin' ],
+        ] );
     }
 
     public static function require_payment_admin(): bool {
@@ -285,6 +309,55 @@ final class PaymentRestController {
         return new \WP_REST_Response( [
             'items' => ZarinPalRefundWorkflowService::list_manual_reviews( $limit ),
         ], 200 );
+    }
+
+    public static function get_reconciliation_status(): \WP_REST_Response {
+        return new \WP_REST_Response( PaymentReconciliationService::get_reconciliation_status(), 200 );
+    }
+
+    public static function run_reconciliation( \WP_REST_Request $request ): \WP_REST_Response {
+        $body    = (array) $request->get_json_params();
+        $mode    = strtolower( sanitize_key( (string) ( $body['mode'] ?? 'near_realtime' ) ) );
+        $min_age = isset( $body['minAgeSeconds'] ) ? max( 0, (int) $body['minAgeSeconds'] ) : 120;
+        $days    = isset( $body['windowDays'] ) ? max( 1, (int) $body['windowDays'] ) : 7;
+
+        $out = [ 'ok' => true, 'mode' => $mode ];
+        if ( 'near_realtime' === $mode || 'both' === $mode ) {
+            $res = PaymentReconciliationService::run_near_realtime_reconciliation( [ 'min_age_seconds' => $min_age ] );
+            if ( is_wp_error( $res ) ) {
+                return self::to_error_response( $res, (string) $request->get_route() );
+            }
+            $out['nearRealtime'] = $res;
+        }
+        if ( 'daily' === $mode || 'both' === $mode ) {
+            $res = PaymentReconciliationService::run_daily_reconciliation( [ 'window_days' => $days ] );
+            if ( is_wp_error( $res ) ) {
+                return self::to_error_response( $res, (string) $request->get_route() );
+            }
+            $out['daily'] = $res;
+        }
+
+        return new \WP_REST_Response( $out, 200 );
+    }
+
+    public static function list_mismatches( \WP_REST_Request $request ): \WP_REST_Response {
+        $status = (string) ( $request->get_param( 'status' ) ?? 'OPEN' );
+        $limit  = (int) ( $request->get_param( 'limit' ) ?? 50 );
+        return new \WP_REST_Response( [
+            'items' => PaymentReconciliationService::list_mismatches( $status, $limit ),
+        ], 200 );
+    }
+
+    public static function resolve_mismatch( \WP_REST_Request $request ): \WP_REST_Response {
+        $key  = (string) ( $request['mismatch_key'] ?? '' );
+        $body = (array) $request->get_json_params();
+        $note = sanitize_text_field( (string) ( $body['note'] ?? '' ) );
+
+        $res = PaymentReconciliationService::resolve_mismatch( $key, get_current_user_id(), $note );
+        if ( is_wp_error( $res ) ) {
+            return self::to_error_response( $res, (string) $request->get_route() );
+        }
+        return new \WP_REST_Response( $res, 200 );
     }
 
     private static function to_error_response( \WP_Error $error, string $path ): \WP_REST_Response {

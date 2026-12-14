@@ -48,9 +48,9 @@ P05-PAYMENT-OPS-013
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P05 / PAYMENT / OPS
-- Priority/Risk/Size: P1/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P05-PAYMENT-OPS-012
