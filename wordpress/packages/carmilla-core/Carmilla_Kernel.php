@@ -34,6 +34,7 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Payment/PaymentStateMachine.php';
     require_once __DIR__ . '/inc/Payment/PaymentModels.php';
     require_once __DIR__ . '/inc/Payment/PaymentCoreService.php';
+    require_once __DIR__ . '/inc/Payment/PaymentSchemaMigration.php';
     $carmilla_optional_modules = [
         '/inc/Academy/CourseCatalogService.php',
         '/inc/Academy/CourseCatalogRestController.php',
@@ -186,6 +187,9 @@ class Carmilla_Kernel {
         // Register single shared payment write-path checkpoint (P05-PAYMENT-CODE-002)
         if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_core_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentCoreService' ) ) {
             \Carmilla\Core\Payment\PaymentCoreService::instance();
+        }
+        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_schema_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentSchemaMigration' ) ) {
+            \Carmilla\Core\Payment\PaymentSchemaMigration::ensure_schema();
         }
 
         // Register shared lifecycle handlers (theme switch + explicit cleanup)
