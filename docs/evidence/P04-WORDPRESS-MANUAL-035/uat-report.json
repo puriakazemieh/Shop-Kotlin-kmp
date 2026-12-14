@@ -1,0 +1,140 @@
+{
+  "task": "P04-WORDPRESS-MANUAL-035",
+  "baseUrl": "http://localhost:8090",
+  "themeSku": "sku_theme_base + sku_clinic_booking + sku_builder_android",
+  "pluginSku": "sku_plugin_base + sku_academy + sku_builder_pwa",
+  "executedAt": "2026-12-14T08:13:56.504Z",
+  "checks": [
+    {
+      "name": "01_wp_admin_login",
+      "ok": true
+    },
+    {
+      "name": "02_coinstall_no_duplicate_menus_and_combined_sku_ceiling",
+      "ok": true,
+      "topMenuCount": 1,
+      "builderSubmenuCount": 1,
+      "builderSubmenuHref": "admin.php?page=carmilla-theme-builder",
+      "academy": {
+        "checked": true,
+        "disabled": false,
+        "text": "academy.core academy.core ACTIVE روشن قابلیت فعال و آماده استفاده است."
+      },
+      "clinic": {
+        "checked": true,
+        "disabled": false,
+        "text": "clinic.booking clinic.booking ACTIVE روشن قابلیت فعال و آماده استفاده است."
+      },
+      "psych": {
+        "checked": false,
+        "disabled": true,
+        "text": "psych.tests psych.tests NOT_PACKAGED غیرقابل تغییر کد این قابلیت در بسته تحویلی وجود ندارد (نیازمند ارتقای بسته). این قابلیت در بسته ZIP فعلی قرار ندارد و نیازمند دریافت نسخه جدید است."
+      },
+      "builders": {
+        "android": {
+          "checked": true,
+          "disabled": false
+        },
+        "ios": {
+          "checked": false,
+          "disabled": true
+        },
+        "pwa": {
+          "checked": true,
+          "disabled": false
+        },
+        "desktop": {
+          "checked": false,
+          "disabled": true
+        }
+      }
+    },
+    {
+      "name": "03_coinstall_singular_rest_and_cron_zero_duplicates",
+      "ok": true,
+      "manifest": 1,
+      "courses": 1,
+      "therapists": 1,
+      "builderPost": 1,
+      "builderGet": 1,
+      "carmillaCrons": []
+    },
+    {
+      "name": "04_two_build_requests_same_idempotency_key_yields_single_job",
+      "ok": true,
+      "sharedJobId": "fcf15434-7548-4fbe-8e70-0a5a75848f8b",
+      "jobRowCount": 1,
+      "replay": true
+    },
+    {
+      "name": "05_coinstall_course_visible",
+      "ok": true
+    },
+    {
+      "name": "06_coinstall_synthetic_booking_created",
+      "ok": true,
+      "appointmentId": 10,
+      "slot": "2026-12-19T10:00"
+    },
+    {
+      "name": "07_host_transition_to_tt4_plugin_mode_retains_plugin_sku_and_data",
+      "ok": true,
+      "mode": "plugin",
+      "academy": true,
+      "clinic": false
+    },
+    {
+      "name": "08_host_transition_to_theme_only_retains_theme_sku_and_booking",
+      "ok": true,
+      "mode": "theme",
+      "themeOnlySlots": 2
+    },
+    {
+      "name": "09_db_ids_and_counts_identical_across_all_host_transitions",
+      "ok": true,
+      "before": {
+        "courseId": 4,
+        "therapistId": 5,
+        "appointmentId": 10,
+        "bookingsCount": 1
+      },
+      "after": {
+        "courseId": 4,
+        "therapistId": 5,
+        "appointmentId": 10,
+        "bookingsCount": 1
+      }
+    },
+    {
+      "name": "10_foreign_site_license_rejected_in_coinstall",
+      "ok": true,
+      "clinic": false,
+      "academy": false
+    },
+    {
+      "name": "11_version_mismatch_blocked_with_actionable_notice",
+      "ok": true,
+      "compatible": false,
+      "code": "INCOMPATIBLE_KERNEL_MAJOR",
+      "hasNotice": true,
+      "hasCode": true
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "screenshots/01-coinstall-settings.png",
+    "screenshots/02-coinstall-builder-idempotent-job.png",
+    "screenshots/03-coinstall-therapist-booked.png",
+    "screenshots/04-tt4-plugin-mode-switch.png",
+    "screenshots/05-theme-only-after-plugin-deactivated.png",
+    "screenshots/06-foreign-site-license-rejected.png"
+  ],
+  "summary": {
+    "totalChecks": 11,
+    "passed": 11,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  }
+}

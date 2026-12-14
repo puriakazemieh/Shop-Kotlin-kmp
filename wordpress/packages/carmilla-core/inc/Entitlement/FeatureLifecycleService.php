@@ -29,12 +29,68 @@ class FeatureLifecycleService {
 	public const CEILING_FILE = 'packaging-ceiling.json';
 
 	/**
-	 * Reads the immutable build-time ceiling manifest if present in the artifact.
+	 * Reads the immutable build-time ceiling manifest if present in the active compatible artifact(s).
 	 *
 	 * @return array<string, mixed>|null
 	 */
 	public static function get_packaging_ceiling( ?string $ceiling_path = null ): ?array {
-		$path = $ceiling_path ?? ( dirname( __DIR__, 2 ) . '/' . self::CEILING_FILE );
+		if ( null !== $ceiling_path ) {
+			return self::read_ceiling_file( $ceiling_path );
+		}
+
+		$candidate_dirs = [];
+		if ( class_exists( '\Carmilla_Kernel' ) && \Carmilla_Kernel::is_booted() && method_exists( '\Carmilla_Kernel', 'get_host_core_dirs' ) ) {
+			$candidate_dirs = array_values( \Carmilla_Kernel::get_host_core_dirs() );
+		}
+		if ( empty( $candidate_dirs ) ) {
+			$candidate_dirs[] = dirname( __DIR__, 2 );
+		}
+
+		$ceilings = [];
+		foreach ( array_unique( $candidate_dirs ) as $dir ) {
+			$decoded = self::read_ceiling_file( rtrim( (string) $dir, '/\\' ) . '/' . self::CEILING_FILE );
+			if ( is_array( $decoded ) ) {
+				$ceilings[] = $decoded;
+			}
+		}
+
+		if ( empty( $ceilings ) ) {
+			return null;
+		}
+		if ( 1 === count( $ceilings ) ) {
+			return $ceilings[0];
+		}
+
+		$merged_features = [];
+		$merged_builders = [];
+		foreach ( $ceilings as $c ) {
+			if ( isset( $c['features'] ) && is_array( $c['features'] ) ) {
+				foreach ( $c['features'] as $f ) {
+					$merged_features[ (string) $f ] = true;
+				}
+			}
+			if ( isset( $c['builders'] ) && is_array( $c['builders'] ) ) {
+				foreach ( $c['builders'] as $target => $enabled ) {
+					$merged_builders[ (string) $target ] = ! empty( $merged_builders[ (string) $target ] ) || ! empty( $enabled );
+				}
+			}
+		}
+
+		$features_list = array_keys( $merged_features );
+		sort( $features_list );
+
+		return [
+			'contractVersion' => 1,
+			'host'            => 'co-install',
+			'features'        => $features_list,
+			'builders'        => $merged_builders,
+		];
+	}
+
+	/**
+	 * @return array<string, mixed>|null
+	 */
+	private static function read_ceiling_file( string $path ): ?array {
 		if ( ! file_exists( $path ) ) {
 			return null;
 		}

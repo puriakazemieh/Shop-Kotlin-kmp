@@ -70,9 +70,61 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
  * the base schema, capabilities, and migrations without duplicating boots.
  */
 class Carmilla_Kernel {
+    private const OPTIONAL_MODULE_FILES = [
+        '/inc/Academy/CourseCatalogService.php',
+        '/inc/Academy/CourseCatalogRestController.php',
+        '/inc/Academy/CourseEnrollmentService.php',
+        '/inc/Academy/CourseEnrollmentRestController.php',
+        '/inc/Academy/CourseQuizService.php',
+        '/inc/Academy/CourseQuizRestController.php',
+        '/inc/Clinic/TherapistCatalogService.php',
+        '/inc/Clinic/TherapistCatalogRestController.php',
+        '/inc/Clinic/AppointmentBookingService.php',
+        '/inc/Clinic/AppointmentBookingRestController.php',
+        '/inc/Psych/PsychTestService.php',
+        '/inc/Psych/PsychTestRestController.php',
+    ];
     public const VERSION = '1.0.0';
     private static $booted_by = [];
+    private static $host_core_dirs = [];
     private static $version = '1.0.0';
+
+    private static function load_optional_modules(string $core_dir): void {
+        foreach (self::OPTIONAL_MODULE_FILES as $optional_file) {
+            $optional_path = $core_dir . $optional_file;
+            if (file_exists($optional_path)) {
+                require_once $optional_path;
+            }
+        }
+        if (class_exists('\Carmilla\Core\Clinic\AppointmentBookingService') && function_exists('did_action') && did_action('plugins_loaded')) {
+            \Carmilla\Core\Clinic\AppointmentBookingService::ensure_bookings_table();
+        }
+    }
+
+    private static function resolve_host_core_dir(string $context): string {
+        if ('theme' === $context && function_exists('get_template_directory')) {
+            $candidate = get_template_directory() . '/packages/carmilla-core';
+            if (is_dir($candidate)) {
+                return $candidate;
+            }
+        }
+        if ('plugin' === $context && defined('WP_PLUGIN_DIR')) {
+            $candidate = WP_PLUGIN_DIR . '/carmilla-bridge/packages/carmilla-core';
+            if (is_dir($candidate)) {
+                return $candidate;
+            }
+        }
+        return __DIR__;
+    }
+
+    /**
+     * Returns core directories of compatible booted hosts.
+     *
+     * @return array<string, string>
+     */
+    public static function get_host_core_dirs(): array {
+        return self::$host_core_dirs;
+    }
 
     /**
      * Boot the shared kernel.
@@ -85,6 +137,9 @@ class Carmilla_Kernel {
         }
 
         self::$booted_by[$context] = $product_version;
+        $core_dir = self::resolve_host_core_dir($context);
+        self::$host_core_dirs[$context] = $core_dir;
+        self::load_optional_modules($core_dir);
 
         // Register boot checkpoint
         if (\Carmilla\Core\Migration\SchemaRunner::register_checkpoint("boot_kernel")) {
@@ -249,6 +304,7 @@ class Carmilla_Kernel {
      */
     public static function reset_state(): void {
         self::$booted_by = [];
+        self::$host_core_dirs = [];
         global $carmilla_active_features, $carmilla_feature_matrix;
         $carmilla_active_features = null;
         $carmilla_feature_matrix  = null;
