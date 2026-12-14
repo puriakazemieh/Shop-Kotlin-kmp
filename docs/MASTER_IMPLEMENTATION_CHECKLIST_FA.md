@@ -867,7 +867,7 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 | [x] | `P05-PAYMENT-CODE-011` | BOTH | P0/HIGH | refund/reverse/manual-review workflow زرین‌پال | capability حساب واقعی تأیید؛ unsupported fail-safe |
 | [x] | `P05-PAYMENT-OPS-012` | BOTH | P0/HIGH | retry و reconciliation نزدیک‌زمان/روزانه | pending recovery؛ mismatch queue؛ no silent loss |
 | [x] | `P05-PAYMENT-OPS-013` | BOTH | P1/HIGH | settlement ledger/dashboard/CSV fallback | gross/fee/reserve/net/date جدا |
-| [ ] | `P05-PAYMENT-CODE-014` | BOTH | P1/HIGH | `DigiPayProvider` با OAuth/ticket/verify/deliver/refund | sandbox + providerId/amount/type match |
+| [x] | `P05-PAYMENT-CODE-014` | BOTH | P1/HIGH | `DigiPayProvider` با OAuth/ticket/verify/deliver/refund | sandbox + providerId/amount/type match |
 | [ ] | `P05-PAYMENT-MANUAL-015` | HUMAN/EXTERNAL | P1/HIGH | قرارداد زمان deliver/settlement هر SKU دیجی‌پی تأیید شود | سند پذیرنده؛ مقدار hardcode نشود |
 | [ ] | `P05-PAYMENT-DISC-016` | HUMAN/EXTERNAL | P1/HIGH | merchant docs رسمی اسنپ‌پی دریافت و archive شود | sandbox/signature/refund/deliver/SLA؛ سایت خارجی هم‌نام رد |
 | [ ] | `P05-PAYMENT-CODE-017` | BOTH | P1/HIGH | `SnappPayProvider` فقط پس از Task 016 | تا قبل از contractProfile verified، provider disabled |

@@ -102,7 +102,7 @@ final class CallbackVerifierService {
         $nonce         = trim( (string) ( $params['nonce'] ?? '' ) );
         $exp_raw       = trim( (string) ( $params['exp'] ?? '' ) );
         $sig           = trim( (string) ( $params['sig'] ?? '' ) );
-        $authority     = trim( sanitize_text_field( (string) ( $params['Authority'] ?? $params['authority'] ?? '' ) ) );
+        $authority     = trim( sanitize_text_field( (string) ( $params['Authority'] ?? $params['authority'] ?? $params['ticket'] ?? '' ) ) );
         $cb_status     = trim( (string) ( $params['Status'] ?? $params['status'] ?? '' ) );
 
         if ( '' === $session_token || '' === $nonce || '' === $exp_raw || '' === $sig || ! ctype_digit( $exp_raw ) ) {
@@ -303,7 +303,7 @@ final class CallbackVerifierService {
         }
 
         $saved_authority = trim( (string) ( $intent['provider_authority'] ?? '' ) );
-        if ( '' !== $saved_authority && ! hash_equals( $saved_authority, $authority ) ) {
+        if ( '' !== $saved_authority && ( 'digipay' !== $clean_provider || '' !== $authority ) && ! hash_equals( $saved_authority, $authority ) ) {
             self::record_verify_failure( $intent_id, $cur_status, $host_mode, $amount_irr, $now );
             return new \WP_Error( 'AUTHORITY_MISMATCH', 'Gateway authority mismatch.', [ 'status' => 403 ] );
         }
@@ -487,6 +487,10 @@ final class CallbackVerifierService {
         if ( 'zarinpal' === $provider_id ) {
             $authority = trim( (string) ( $intent['provider_authority'] ?? $params['Authority'] ?? $params['authority'] ?? '' ) );
             return ZarinPalProvider::verify_payment( $intent, $authority );
+        }
+
+        if ( 'digipay' === $provider_id && class_exists( DigiPayProvider::class ) ) {
+            return DigiPayProvider::verify_payment( $intent, $params );
         }
 
         return new \WP_Error( 'UNSUPPORTED_CALLBACK_PROVIDER', "No S2S verifier configured for '{$provider_id}'.", [ 'status' => 422 ] );

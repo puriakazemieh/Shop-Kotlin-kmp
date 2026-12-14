@@ -410,6 +410,34 @@ final class OutboxFulfillmentService {
             }
         }
 
+        if ( 'digipay' === strtolower( (string) ( $intent['provider_id'] ?? '' ) )
+            && class_exists( DigiPayProvider::class )
+            && class_exists( ProviderCapabilityRegistry::class )
+            && ProviderCapabilityRegistry::supports( 'digipay', 'deliver' )
+            && '' !== trim( (string) ( $intent['provider_ref'] ?? '' ) )
+        ) {
+            $defer_deliver = function_exists( 'apply_filters' )
+                ? (bool) apply_filters( 'carmilla_digipay_defer_deliver', false, $intent, $payload )
+                : false;
+            if ( ! $defer_deliver ) {
+                $products = [];
+                if ( $order_id > 0 && function_exists( 'wc_get_order' ) ) {
+                    $dp_ord = wc_get_order( $order_id );
+                    if ( $dp_ord instanceof \WC_Order ) {
+                        foreach ( $dp_ord->get_items() as $item ) {
+                            if ( method_exists( $item, 'get_name' ) ) {
+                                $products[] = (string) $item->get_name();
+                            }
+                        }
+                    }
+                }
+                $dp_res = DigiPayProvider::deliver_purchase( $intent, (string) max( 1, $order_id ), $products );
+                if ( is_wp_error( $dp_res ) ) {
+                    throw new \RuntimeException( 'DigiPay deliver failed: ' . $dp_res->get_error_message() );
+                }
+            }
+        }
+
         self::trigger_fault( 'during_grant_before_mark_processed' );
 
         $has_domain_targets = ! empty( $course_ids ) || ! empty( $appt_ids ) || ! empty( $features );

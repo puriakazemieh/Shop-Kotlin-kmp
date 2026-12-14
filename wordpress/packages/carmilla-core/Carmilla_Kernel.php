@@ -37,6 +37,7 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Payment/PaymentSchemaMigration.php';
     require_once __DIR__ . '/inc/Payment/ProviderCapabilityRegistry.php';
     require_once __DIR__ . '/inc/Payment/ZarinPalProvider.php';
+    require_once __DIR__ . '/inc/Payment/DigiPayProvider.php';
     require_once __DIR__ . '/inc/Payment/ZarinPalRefundWorkflowService.php';
     require_once __DIR__ . '/inc/Payment/PaymentReconciliationService.php';
     require_once __DIR__ . '/inc/Payment/SettlementLedgerService.php';

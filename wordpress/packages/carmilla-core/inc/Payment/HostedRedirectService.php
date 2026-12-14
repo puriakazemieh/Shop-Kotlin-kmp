@@ -190,6 +190,42 @@ final class HostedRedirectService {
                 [ '%s', '%s' ],
                 [ '%s' ]
             );
+        } elseif ( $initiate_provider
+            && 'digipay' === $provider_id
+            && '' === trim( (string) ( $row['provider_authority'] ?? '' ) )
+            && class_exists( DigiPayProvider::class )
+        ) {
+            $order      = ( function_exists( 'wc_get_order' ) && (int) ( $row['order_id'] ?? 0 ) > 0 ) ? wc_get_order( (int) $row['order_id'] ) : null;
+            $cell       = ( $order instanceof \WC_Order ) ? (string) $order->get_billing_phone() : '';
+            $item_names = [];
+            if ( $order instanceof \WC_Order ) {
+                foreach ( $order->get_items() as $item ) {
+                    if ( method_exists( $item, 'get_name' ) ) {
+                        $item_names[] = (string) $item->get_name();
+                    }
+                }
+            }
+            $req = DigiPayProvider::request_ticket(
+                $row,
+                (string) ( $callback_state['callbackUrl'] ?? '' ),
+                null,
+                $cell,
+                $item_names
+            );
+            if ( is_wp_error( $req ) ) {
+                return $req;
+            }
+            $ticket                    = (string) ( $req['ticket'] ?? '' );
+            $row['provider_authority'] = $ticket;
+            global $wpdb;
+            $tables = PaymentSchemaMigration::get_table_names();
+            $wpdb->update(
+                $tables['intents'],
+                [ 'provider_authority' => $ticket, 'updated_at' => gmdate( 'Y-m-d H:i:s' ) ],
+                [ 'intent_id' => (string) $row['intent_id'] ],
+                [ '%s', '%s' ],
+                [ '%s' ]
+            );
         }
 
         $checkout_url = self::resolve_safe_checkout_url( $row, $clean_token );
@@ -270,13 +306,20 @@ final class HostedRedirectService {
      */
     private static function resolve_safe_checkout_url( array $row, string $session_token ) {
         $authority = trim( (string) ( $row['provider_authority'] ?? '' ) );
+        $pid       = (string) ( $row['provider_id'] ?? '' );
         $url       = '';
 
-        if ( '' !== $authority && 'zarinpal' === (string) ( $row['provider_id'] ?? '' ) ) {
+        if ( '' !== $authority && 'zarinpal' === $pid ) {
             $url = class_exists( ZarinPalProvider::class )
                 ? ZarinPalProvider::build_start_pay_url( $authority )
                 : ( 'https://payment.zarinpal.com/pg/StartPay/' . rawurlencode( $authority ) );
-        } else {
+        } elseif ( 'digipay' === $pid && class_exists( DigiPayProvider::class ) ) {
+            $saved = DigiPayProvider::get_saved_redirect_url( (string) ( $row['intent_id'] ?? '' ) );
+            if ( '' !== $saved ) {
+                $url = $saved;
+            }
+        }
+        if ( '' === $url ) {
             $base = function_exists( 'rest_url' )
                 ? rest_url( RestInfrastructure::NAMESPACE . '/api/payments/result' )
                 : home_url( '/wp-json/' . RestInfrastructure::NAMESPACE . '/api/payments/result' );
