@@ -1,8 +1,8 @@
 <?php
 namespace Carmilla\Core\Settings;
 
-use Carmilla\Core\Catalog\EntitlementClaims;
 use Carmilla\Core\Catalog\DependencyResolver;
+use Carmilla\Core\Entitlement\EntitlementResolver;
 use Carmilla\Core\Entitlement\FeatureToggleService;
 use Carmilla\Core\Health\HealthChecker;
 use Carmilla\Core\Lifecycle\LifecycleManager;
@@ -33,16 +33,66 @@ class AdminSettingsPage {
         // Get effective features from Kernel
         global $carmilla_active_features;
         $active_features = $carmilla_active_features ?? [];
-        
-        // Get claims to see what is bought vs overridden
-        $claims = EntitlementClaims::get_fully_unlocked_fixture(); 
-        // In real prod, this comes from license key validation
-        
+
+        $stored_claims = function_exists('get_option') ? get_option('carmilla_license_claims', null) : null;
+        $license_status = (is_array($stored_claims) && class_exists(EntitlementResolver::class))
+            ? EntitlementResolver::get_license_status($stored_claims)
+            : 'unconfigured';
+        $grace_days_left = null;
+        if ('grace_period' === $license_status && !empty($stored_claims['expires_at'])) {
+            $exp_ts = is_numeric($stored_claims['expires_at'])
+                ? (int) $stored_claims['expires_at']
+                : (int) strtotime((string) $stored_claims['expires_at']);
+            if ($exp_ts > 0) {
+                $grace_days_left = max(0, (int) ceil(($exp_ts + (14 * 86400) - time()) / 86400));
+            }
+        }
         ?>
-        <div class="wrap" dir="rtl">
+        <style>
+            .carmilla-settings-wrap { max-width: 100%; box-sizing: border-box; }
+            .carmilla-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 16px; }
+            .carmilla-settings-wrap a:focus-visible,
+            .carmilla-settings-wrap button:focus-visible,
+            .carmilla-settings-wrap input:focus-visible,
+            .carmilla-settings-wrap summary:focus-visible {
+                outline: 2px solid #2271b1;
+                outline-offset: 2px;
+                box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.25);
+            }
+            .carmilla-builder-grid { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+        </style>
+        <div class="wrap carmilla-settings-wrap" dir="rtl">
             <h1>تنظیمات و قابلیت‌های Carmilla</h1>
             
             <p>در این بخش می‌توانید وضعیت لایسنس، فعال/غیرفعال‌سازی قابلیت‌های خریداری‌شده و اهداف ساخت را مدیریت کنید.</p>
+
+            <?php if (!empty($_GET['carmilla_toggles_saved'])) : ?>
+                <div class="notice notice-success is-dismissible" role="status">
+                    <p>تنظیمات قابلیت‌ها با موفقیت ذخیره شد (اطلاعات موجود سایت دست‌نخورده حفظ شدند).</p>
+                </div>
+            <?php endif; ?>
+
+            <?php if ('grace_period' === $license_status) : ?>
+                <div class="notice notice-warning carmilla-license-notice" role="status" data-license-status="grace_period">
+                    <p>
+                        <strong>هشدار مهلت ارفاق ۱۴ روزه (Grace Period):</strong>
+                        اعتبار لایسنس این سایت به پایان رسیده است، اما قابلیت‌ها تا
+                        <?php echo esc_html(null !== $grace_days_left ? (string) $grace_days_left : '۱۴'); ?>
+                        روز آینده فعال می‌مانند. پس از اتمام مهلت، قابلیت‌ها بدون حذف هیچ داده‌ای غیرفعال می‌شوند.
+                    </p>
+                </div>
+            <?php elseif (in_array($license_status, ['expired', 'revoked', 'invalid', 'transferred', 'suspended'], true)) : ?>
+                <div class="notice notice-error carmilla-license-notice" role="alert" data-license-status="<?php echo esc_attr($license_status); ?>">
+                    <p>
+                        <strong>وضعیت لایسنس: <?php echo esc_html(strtoupper($license_status)); ?> —</strong>
+                        لایسنس فعلی منقضی یا نامعتبر است؛ قابلیت‌های پولی به‌صورت امن غیرفعال شده‌اند و تمام داده‌های ثبت‌شده سایت (دوره‌ها، مشاوران و نوبت‌ها) دست‌نخورده حفظ شده‌اند.
+                    </p>
+                </div>
+            <?php elseif ('active' === $license_status) : ?>
+                <div class="notice notice-info carmilla-license-notice" role="status" data-license-status="active">
+                    <p><strong>وضعیت لایسنس: فعال (ACTIVE)</strong> — مجوز خرید با دامنه فعلی سایت تطبیق دارد.</p>
+                </div>
+            <?php endif; ?>
 
             <?php if (class_exists(FeatureToggleService::class)) :
                 $panel_state = FeatureToggleService::get_panel_state();
@@ -51,6 +101,7 @@ class AdminSettingsPage {
                 <?php wp_nonce_field(FeatureToggleService::NONCE_ACTION); ?>
                 <input type="hidden" name="action" value="carmilla_save_feature_toggles">
                 <h2>قابلیت‌های خریداری‌شده (Purchased Features)</h2>
+                <div class="carmilla-table-scroll">
                 <table class="widefat fixed striped">
                     <thead>
                         <tr>
@@ -81,9 +132,10 @@ class AdminSettingsPage {
                         <?php endforeach; ?>
                     </tbody>
                 </table>
+                </div>
 
                 <h3 style="margin-top: 16px;">اهداف ساخت مستقل (Builder Targets)</h3>
-                <p>
+                <p class="carmilla-builder-grid">
                     <?php foreach ($panel_state['builders'] as $b_target => $b_info) : ?>
                     <label style="margin-left: 16px;">
                         <input type="checkbox" name="carmilla_builder_targets[<?php echo esc_attr($b_target); ?>]" value="1" <?php checked(!empty($b_info['enabled'])); ?> <?php disabled(empty($b_info['can_toggle'])); ?>>
@@ -95,6 +147,7 @@ class AdminSettingsPage {
             </form>
             <?php endif; ?>
 
+            <div class="carmilla-table-scroll">
             <table class="widefat fixed striped">
                 <thead>
                     <tr>
@@ -127,6 +180,7 @@ class AdminSettingsPage {
                     <?php endforeach; ?>
                 </tbody>
             </table>
+            </div>
 
             <hr style="margin: 24px 0;">
             <h2>پیش‌بررسی راه‌اندازی و عیب‌یابی سیستم (Preflight & Diagnostics)</h2>
@@ -146,6 +200,7 @@ class AdminSettingsPage {
                     <a href="<?php echo esc_url(add_query_arg('carmilla_recheck', '1')); ?>" class="button button-secondary" style="margin-right: 12px;">بررسی مجدد (Re-run Preflight)</a>
                 </p>
 
+                <div class="carmilla-table-scroll">
                 <table class="widefat fixed striped">
                     <thead>
                         <tr>
@@ -171,6 +226,7 @@ class AdminSettingsPage {
                         <?php endforeach; ?>
                     </tbody>
                 </table>
+                </div>
 
                 <?php if ($diagnostics) : ?>
                     <details style="margin-top: 16px;">

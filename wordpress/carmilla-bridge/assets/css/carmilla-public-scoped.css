@@ -37,3 +37,20 @@
   font-size: 15px;
   color: #4f5565;
 }
+
+.carmilla-public-surface * {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.carmilla-public-surface a:focus-visible,
+.carmilla-public-surface button:focus-visible,
+.carmilla-public-surface input:focus-visible,
+.carmilla-public-surface select:focus-visible,
+.carmilla-public-surface textarea:focus-visible,
+.carmilla-public-surface [tabindex]:focus-visible {
+  outline: 2px solid #20305c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px rgba(32, 48, 92, 0.2);
+}

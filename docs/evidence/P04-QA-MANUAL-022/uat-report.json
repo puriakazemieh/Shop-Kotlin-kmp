@@ -1,0 +1,350 @@
+{
+  "taskId": "P04-QA-MANUAL-022",
+  "executedAt": "2026-12-14T08:27:22.884Z",
+  "environment": {
+    "baseUrl": "http://localhost:8093",
+    "browser": "Chrome (Playwright headless)",
+    "themeZipSha256": "f3e12676ac80c26db700fcd7ef90b1cb1645948c59151d4d2cc3dd4d11724fb3",
+    "pluginZipSha256": "8e5b41157bb24adfb6295eb1ac1aee05e3fa3b336f0b3fd4ac0d9cb9e2aa4673"
+  },
+  "checks": [
+    {
+      "name": "01_admin_login_theme_only_no_bridge_nag",
+      "passed": true,
+      "details": {
+        "bridgeActiveRow": 0,
+        "hasBridgeNag": false
+      }
+    },
+    {
+      "name": "02_theme_settings_packaged_states_keyboard_focus_zoom",
+      "passed": true,
+      "details": {
+        "settingsAudit": {
+          "rows": {
+            "theme.base": {
+              "badge": "ACTIVE",
+              "disabled": false,
+              "checked": true
+            },
+            "plugin.base": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "content.core": {
+              "badge": "ACTIVE",
+              "disabled": false,
+              "checked": true
+            },
+            "content.stories": {
+              "badge": "ACTIVE",
+              "disabled": false,
+              "checked": true
+            },
+            "content.banners": {
+              "badge": "ACTIVE",
+              "disabled": false,
+              "checked": true
+            },
+            "content.support": {
+              "badge": "ACTIVE",
+              "disabled": false,
+              "checked": true
+            },
+            "commerce.core": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "commerce.cart": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "commerce.payment": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "commerce.wallet": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "academy.core": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "academy.courses": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "academy.quizzes": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "academy.certificates": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "clinic.booking": {
+              "badge": "ACTIVE",
+              "disabled": false,
+              "checked": true
+            },
+            "clinic.therapists": {
+              "badge": "ACTIVE",
+              "disabled": false,
+              "checked": true
+            },
+            "clinic.consultation": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "clinic.records": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "psych.tests": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "psych.results": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "builder.core": {
+              "badge": "ACTIVE",
+              "disabled": false,
+              "checked": true
+            },
+            "builder.target.android": {
+              "badge": "ACTIVE",
+              "disabled": false,
+              "checked": true
+            },
+            "builder.target.ios": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "builder.target.desktop": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "builder.target.pwa": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "builder.target.web": {
+              "badge": "NOT_PACKAGED",
+              "disabled": true,
+              "checked": false
+            },
+            "builder.ui": {
+              "badge": "NOT_ENTITLED",
+              "disabled": true,
+              "checked": false
+            },
+            "builder.config": {
+              "badge": "NOT_ENTITLED",
+              "disabled": true,
+              "checked": false
+            }
+          },
+          "builders": {
+            "android": {
+              "disabled": false,
+              "checked": true
+            },
+            "ios": {
+              "disabled": true,
+              "checked": false
+            },
+            "pwa": {
+              "disabled": true,
+              "checked": false
+            },
+            "desktop": {
+              "disabled": true,
+              "checked": false
+            }
+          },
+          "overflow1280": false,
+          "hasBridgeInstallNag": false,
+          "licenseBannerStatus": "active"
+        },
+        "focusInfoAdmin": {
+          "tag": "INPUT",
+          "name": "cb_manifest_features[content.core]",
+          "outlineStyle": "solid",
+          "boxShadow": "rgba(34, 113, 177, 0.25) 0px 0px 0px 2px"
+        },
+        "overflowZoom200": {
+          "scrollWidth": 640,
+          "clientWidth": 640,
+          "overflow": false
+        }
+      }
+    },
+    {
+      "name": "03_theme_public_removed_modules_hidden_and_error_states",
+      "passed": true,
+      "details": {
+        "coursesStatus": 404,
+        "themePublicZoom": {
+          "title": "دکتر مریم کاظمی (QA022)",
+          "slotsCount": 2,
+          "hasCourseActionBtn": false,
+          "overflow": false
+        },
+        "focusInfoPublicTheme": {
+          "tag": "BUTTON",
+          "cls": "chip bk-slot",
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        },
+        "toggleErrCheck": {
+          "status": 403,
+          "body": {
+            "code": "FEATURE_NOT_PACKAGED",
+            "message": "قابلیت 'academy.core' در بسته فعلی موجود نیست و نیازمند نسخه جدید است.",
+            "data": {
+              "status": 403,
+              "violations": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04_switch_to_plugin_only_twentytwentyfour_no_theme_nag_and_scoped_a11y",
+      "passed": true,
+      "details": {
+        "pluginAdminAudit": {
+          "rows": {
+            "theme.base": "NOT_PACKAGED",
+            "plugin.base": "ACTIVE",
+            "content.core": "ACTIVE",
+            "content.stories": "ACTIVE",
+            "content.banners": "ACTIVE",
+            "content.support": "ACTIVE",
+            "commerce.core": "NOT_PACKAGED",
+            "commerce.cart": "NOT_PACKAGED",
+            "commerce.payment": "NOT_PACKAGED",
+            "commerce.wallet": "NOT_PACKAGED",
+            "academy.core": "ACTIVE",
+            "academy.courses": "ACTIVE",
+            "academy.quizzes": "ACTIVE",
+            "academy.certificates": "ACTIVE",
+            "clinic.booking": "NOT_PACKAGED",
+            "clinic.therapists": "NOT_PACKAGED",
+            "clinic.consultation": "NOT_PACKAGED",
+            "clinic.records": "NOT_PACKAGED",
+            "psych.tests": "NOT_PACKAGED",
+            "psych.results": "NOT_PACKAGED",
+            "builder.core": "ACTIVE",
+            "builder.target.android": "NOT_PACKAGED",
+            "builder.target.ios": "NOT_PACKAGED",
+            "builder.target.desktop": "NOT_PACKAGED",
+            "builder.target.pwa": "ACTIVE",
+            "builder.target.web": "NOT_PACKAGED",
+            "builder.ui": "NOT_ENTITLED",
+            "builder.config": "NOT_ENTITLED",
+            "shared": "shared",
+            "sku:sku_commerce": "sku:sku_commerce"
+          },
+          "hasThemeInstallNag": false,
+          "hasThemeBuilderSubmenu": false,
+          "hasPluginBuilderSubmenu": true
+        },
+        "disabledBookingSurface": {
+          "surface": null,
+          "hasCarmillaSurface": false,
+          "hasActiveSubmitBtn": false
+        },
+        "pluginPublicAudit": {
+          "hasSurface": true,
+          "surfaceText": "دوره‌های آموزشی\n\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\tدوره جامع سلامت دیجیتال (QA022)",
+          "overflow": false
+        }
+      }
+    },
+    {
+      "name": "05_license_14day_grace_period_keeps_working_with_warning",
+      "passed": true,
+      "details": {
+        "licenseStatus": "grace_period",
+        "bannerText": "هشدار مهلت ارفاق ۱۴ روزه (Grace Period):\n                        اعتبار لایسنس این سایت به پایان رسیده است، اما قابلیت‌ها تا\n                        11                        روز آینده فعال می‌مانند. پس از اتمام مهلت، قابلیت‌ها بدون حذف هیچ داده‌ای غیرفعال می‌شوند.",
+        "coursesStatus": 200
+      }
+    },
+    {
+      "name": "06_license_post_grace_disables_paid_features_zero_data_loss",
+      "passed": true,
+      "details": {
+        "expiredCheck": {
+          "licenseStatus": "expired",
+          "bannerText": "وضعیت لایسنس: EXPIRED —\n                        لایسنس فعلی منقضی یا نامعتبر است؛ قابلیت‌های پولی به‌صورت امن غیرفعال شده‌اند و تمام داده‌های ثبت‌شده سایت (دوره‌ها، مشاوران و نوبت‌ها) دست‌نخورده حفظ شده‌اند.",
+          "academyBadge": "NOT_ENTITLED",
+          "pwaDisabled": true,
+          "coursesStatus": 403
+        },
+        "dbPreserved": {
+          "therapistStatus": "publish",
+          "courseStatus": "publish"
+        }
+      }
+    },
+    {
+      "name": "07_subscriber_role_blocked_from_settings_and_builder",
+      "passed": true,
+      "details": {
+        "hasCarmillaMenu": false,
+        "subSettingsStatus": 403,
+        "subPluginBuilderStatus": 403,
+        "subThemeBuilderStatus": 403,
+        "subRest": {
+          "panelStatus": 403,
+          "panelBody": {
+            "code": "FORBIDDEN",
+            "message": "شما مجوز کافی برای انجام این عملیات را ندارید.",
+            "data": {
+              "status": 403,
+              "layer": "rbac",
+              "feature": "theme.base"
+            }
+          },
+          "pairStatus": 403,
+          "pairBody": {
+            "code": "rest_forbidden",
+            "message": "Sorry, you are not allowed to do that.",
+            "data": {
+              "status": 403
+            }
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "totalChecks": 7,
+    "passed": 7,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "consoleErrorsList": [],
+  "pageErrorsList": []
+}

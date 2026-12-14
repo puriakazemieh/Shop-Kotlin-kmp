@@ -18,7 +18,7 @@ Task ID: P04-WPPLUGIN-GATE-024
 پاسخ نهایی: Outcome،Evidence reviewed،Manual QA،Acceptance،Checklist change،Risks و Rollback.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P04 / WPPLUGIN / GATE
 - Priority/Risk/Size: P0 / HIGH / S
 - Owner: HUMAN

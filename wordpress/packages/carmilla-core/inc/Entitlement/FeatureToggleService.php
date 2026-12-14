@@ -111,6 +111,12 @@ class FeatureToggleService {
             : null;
         $has_builder_ceiling = is_array($ceiling) && isset($ceiling['builders']) && is_array($ceiling['builders']);
         $claims = $matrix_args['entitlements'] ?? (function_exists('get_option') ? get_option('carmilla_license_claims', null) : null);
+        $license_valid = true;
+        if (is_array($claims) && class_exists(EntitlementResolver::class)) {
+            if (isset($claims['status']) || isset($claims['site_url']) || isset($claims['signed']) || isset($claims['tampered']) || isset($claims['expires_at'])) {
+                $license_valid = EntitlementResolver::validate_license($claims, true);
+            }
+        }
         $saved_builders = function_exists('get_option') ? get_option(self::BUILDERS_OPTION, []) : [];
         if (!is_array($saved_builders)) {
             $saved_builders = [];
@@ -119,7 +125,7 @@ class FeatureToggleService {
         $result = [];
         foreach (self::BUILDER_TARGETS as $target) {
             $packaged = $has_builder_ceiling ? !empty($ceiling['builders'][$target]) : true;
-            $entitled = $packaged;
+            $entitled = $packaged && $license_valid;
             if ($entitled && is_array($claims) && isset($claims['builders']) && is_array($claims['builders'])) {
                 $entitled = !empty($claims['builders'][$target]);
             }

@@ -15,7 +15,7 @@ AGENTS.md،dependencyها،artifact checksum و تمام Evidence را review ک
 پاسخ نهایی: Outcome،Evidence reviewed،Acceptance،Decision،Checklist،Risks،Rollback.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P04 / WPTHEME / GATE
 - Priority/Risk/Size: P0 / HIGH / S
 - Owner: HUMAN
