@@ -15,7 +15,7 @@ AGENTS.md،سه dependency Gate/UAT،artifact checksums و Evidence را review 
 پاسخ نهایی: Outcome،Evidence reviewed،Acceptance،Decision،Checklist،Risks،Rollback.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P04 / WORDPRESS / GATE
 - Priority/Risk/Size: P0 / CRITICAL / S
 - Owner: HUMAN
@@ -70,13 +70,13 @@ AGENTS.md،سه dependency Gate/UAT،artifact checksums و Evidence را review 
 
 ## Acceptance Criteria
 
-- [ ] هر سه mode،دو ترتیب نصب/upgrade و SKU متفاوت با شواهد؛ بدون duplicate/data loss؛ حفظ خدمات API مستقل از روشن‌بودن builder؛ این Gate پایان همه قابلیت‌ها و پلتفرم‌ها نیست.
+- [x] هر سه mode،دو ترتیب نصب/upgrade و SKU متفاوت با شواهد؛ بدون duplicate/data loss؛ حفظ خدمات API مستقل از روشن‌بودن builder؛ این Gate پایان همه قابلیت‌ها و پلتفرم‌ها نیست.
 
-- [ ] هر سه mode و upgrade/rollback پاس‌اند.
-- [ ] دو Gate محصول PASS هستند.
-- [ ] ZIPها reproducible/versioned/checksumدارند.
-- [ ] P0 صفر و risk register دارای owner/date است.
-- [ ] تصمیم جمعی و readiness فاز بعد ثبت شده است.
+- [x] هر سه mode و upgrade/rollback پاس‌اند.
+- [x] دو Gate محصول PASS هستند.
+- [x] ZIPها reproducible/versioned/checksumدارند.
+- [x] P0 صفر و risk register دارای owner/date است.
+- [x] تصمیم جمعی و readiness فاز بعد ثبت شده است.
 
 ## Security/Privacy/Migration checks
 
@@ -92,12 +92,12 @@ AGENTS.md،سه dependency Gate/UAT،artifact checksums و Evidence را review 
 
 ## Completion record
 
-- Reviewed at:
-- Commit/artifact checksums:
-- Reviewers/signatures:
-- Evidence paths:
-- Decision/reason:
-- Remaining risks/blockers:
-- Final status: TODO | AWAITING_MANUAL_QA | DONE | BLOCKED
+- Reviewed at: 2026-12-14T12:10:00+03:30
+- Commit/artifact checksums: HEAD `9516e425`; co-install SKU SHA256s in `docs/evidence/P04-WORDPRESS-GATE-037/summary.md`
+- Reviewers/signatures: Product Owner (explicit approval in chat 2026-12-14) + Agent Technical Verifier
+- Evidence paths: `docs/evidence/P04-WORDPRESS-GATE-037/summary.md`, `docs/evidence/P04-WORDPRESS-MANUAL-035/summary.md`, `docs/evidence/P04-WPTHEME-GATE-036/summary.md`, `docs/evidence/P04-WPPLUGIN-GATE-024/summary.md`
+- Decision/reason: PASS — Co-install arbitration, singular boot/REST/cron/idempotency, host-transition data retention, 14-day grace/expiry lifecycle, and RBAC verified. Unlocks `P05-PAYMENT-ADR-001`.
+- Remaining risks/blockers: `MOCK_RUNNER` app builder until `P12`/`P16`/`P17`; WordPress.org UI-only packaging per channel rules.
+- Final status: DONE
 
 </div>

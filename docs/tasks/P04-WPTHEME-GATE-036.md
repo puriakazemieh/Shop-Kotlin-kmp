@@ -15,7 +15,7 @@ AGENTS.md،dependencyها،artifact checksum و تمام Evidence را review ک
 پاسخ نهایی: Outcome،Evidence reviewed،Acceptance،Decision،Checklist،Risks،Rollback.
 ```
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P04 / WPTHEME / GATE
 - Priority/Risk/Size: P0 / HIGH / S
 - Owner: HUMAN
@@ -69,12 +69,12 @@ RC داخلی Theme-only را برای SKUهای مشخص با feature parity،�
 
 ## Acceptance Criteria
 
-- [ ] شاهد ZIP/checksum و UAT همان SKU؛ builder panel مستقل با fake runner فقط قرارداد P04 را پاس می‌کند؛ فروش هدف واقعی محتاج Gate P12/P16/P17 و فروش دامنه محتاج Gate تخصصی مربوط است.
+- [x] شاهد ZIP/checksum و UAT همان SKU؛ builder panel مستقل با fake runner فقط قرارداد P04 را پاس می‌کند؛ فروش هدف واقعی محتاج Gate P12/P16/P17 و فروش دامنه محتاج Gate تخصصی مربوط است.
 
-- [ ] Theme-only feature parity و install/upgrade اثبات شده است.
-- [ ] Elementor/Woo/RTL/accessibility Evidence سبز است.
-- [ ] Bridge dependency صفر و P0 باز صفر است.
-- [ ] decision انسانی ثبت شده است.
+- [x] Theme-only feature parity و install/upgrade اثبات شده است.
+- [x] Elementor/Woo/RTL/accessibility Evidence سبز است.
+- [x] Bridge dependency صفر و P0 باز صفر است.
+- [x] decision انسانی ثبت شده است.
 
 ## Security/Privacy/Migration checks
 
@@ -90,12 +90,12 @@ RC داخلی Theme-only را برای SKUهای مشخص با feature parity،�
 
 ## Completion record
 
-- Reviewed at:
-- Artifact/version/checksum:
-- Reviewers:
-- Evidence paths:
-- Decision/reason:
-- Remaining risks/blockers:
-- Final status: TODO | AWAITING_MANUAL_QA | DONE | BLOCKED
+- Reviewed at: 2026-12-14T12:10:00+03:30
+- Artifact/version/checksum: `carmilla-theme` v0.8.0 SKUs (`0029bcec2b6c7f4b1f8e4eb66083d62528f53dce5d1dbeb713211413a1b6c90d`, `f3e12676ac80c26db700fcd7ef90b1cb1645948c59151d4d2cc3dd4d11724fb3`) at HEAD `9516e425`
+- Reviewers: Product Owner (explicit approval in chat 2026-12-14) + Agent Technical Verifier
+- Evidence paths: `docs/evidence/P04-WPTHEME-GATE-036/summary.md`, `docs/evidence/P04-QA-MANUAL-021/summary.md`, `docs/evidence/P04-QA-MANUAL-022/summary.md`
+- Decision/reason: PASS — Standalone Theme SKU parity, packaging closure, Woo HPOS/Blocks, Elementor, RTL/accessibility, and control-plane-only `MOCK_RUNNER` boundary verified.
+- Remaining risks/blockers: Production mobile/PWA build pipelines gated on `P12`/`P16`/`P17`; WordPress.org channel requires separate UI-only package per spec §12.
+- Final status: DONE
 
 </div>

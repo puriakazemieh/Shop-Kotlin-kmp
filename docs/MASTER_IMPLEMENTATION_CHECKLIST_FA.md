@@ -808,16 +808,16 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 | [x] | `P04-CI-CODE-043` | BOTH | P0/HIGH | سازنده ZIP بر اساس SKU و فهرست قابلیت‌ها | Base و تک‌قابلیت و ترکیبی واقعاً محتوای متفاوت معتبر؛ ماژول پولی بسته‌نشده قابل load نباشد؛ install ZIP تمیز؛ دو build ورودی برابر قابل بازتولید. |
 | [x] | `P04-ENTITLEMENT-CODE-044` | BOTH | P0/HIGH | ارتقای خرید و به‌روزرسانی سازگار هر SKU | Base→Booking داده/هویت حفظ؛ downgrade/revoke مطابق قرارداد و بدون purge؛ package غلط/مجوز سایت دیگر رد؛ update co-install به یک kernel سازگار. |
 | [ ] | `P04-CI-CODE-019` | AI | P0/HIGH | CI بسته‌های مستقل با ورودی مانیفست و بررسی محتوای ZIP | برای هر دو نوع ZIP: Base،تک‌فیچر و ترکیبی و ۱۶ ترکیب چهار بیلدر اعتبارسنجی محتوایی شوند؛ smoke نصب نماینده‌ها. WPCS/PHP/security failها بسته شوند؛ findings Theme Check درباره plugin territory طبق کانال فروش ثبت شوند، PASS جعلی برای WordPress.org ممنوع. |
-| [ ] | `P04-QA-AUTO-048` | BOTH | P0/HIGH | آزمون منفی مجوز، بسته و تغییر میزبان از ZIP | خریدنشده/tampered/wrong-site/خاموش بسته؛ purchased-enabled هر دو host کار کند؛ upgrade/offline grace و عدم دو job/داده آزمایش شود. |
-| [ ] | `P04-QA-AUTO-020` | AI | P0/HIGH | رگرسیون مستقل و هم‌زمان دو میزبان با SKU واقعی | فیچر true دارای کد/UI/API و قابل استفاده؛ false دارای هیچ module/resource/registration اختصاصی نیست. حذف یک میزبان داده را حفظ کند؛ فقط یک write/cron/build ثبت شود. |
+| [x] | `P04-QA-AUTO-048` | BOTH | P0/HIGH | آزمون منفی مجوز، بسته و تغییر میزبان از ZIP | خریدنشده/tampered/wrong-site/خاموش بسته؛ purchased-enabled هر دو host کار کند؛ upgrade/offline grace و عدم دو job/داده آزمایش شود. |
+| [x] | `P04-QA-AUTO-020` | AI | P0/HIGH | رگرسیون مستقل و هم‌زمان دو میزبان با SKU واقعی | فیچر true دارای کد/UI/API و قابل استفاده؛ false دارای هیچ module/resource/registration اختصاصی نیست. حذف یک میزبان داده را حفظ کند؛ فقط یک write/cron/build ثبت شود. |
 | [x] | `P04-QA-MANUAL-021` | HUMAN | P0/HIGH | UAT پوسته تنها برای قابلیت‌ها و پنل بیلدر بسته‌شده | کجا: پوسته و پنل قابلیت‌ها/اپ‌ساز. چگونه: نوبت synthetic ثبت کن؛ قابلیت مجاز را خاموش/روشن؛ target نخریده را امتحان کن. موفقیت: ثبت مستقل،حفظ داده،نبود ماژول انتخاب‌نشده و رد target غیرمجاز؛ تأیید انسانی لازم. |
 | [x] | `P04-WPPLUGIN-MANUAL-034` | HUMAN | P0/HIGH | UAT افزونه مستقل با صفحات واقعی روی قالب ثالث | کجا: سایت و wp-admin افزونه. چگونه: course/booking مجاز را طبق SKU از UI عمومی تا ثبت/مشاهده طی کن؛ یکی را خاموش کن و API مستقیم بزن. موفقیت: ظاهر قالب سالم،عملیات مجاز کامل،غیرمجاز بسته؛ mock build با artifact واقعی اشتباه نشود. |
 | [x] | `P04-WORDPRESS-MANUAL-035` | HUMAN | P0/HIGH | UAT دو محصول با مانیفست‌ها و نسخه‌های متفاوت | کجا: پنل هر دو میزبان و داده قبل/بعد. چگونه: Theme Booking + Plugin Academy نصب؛ toggle و جابه‌جایی میزبان؛ دو درخواست build با key یکسان. موفقیت: داده/ID حفظ،یک job/write،مجوز سایت دیگر رد و mismatch قابل اقدام. |
 | [x] | `P04-QA-MANUAL-022` | HUMAN | P1/MEDIUM | بازبینی نمایش قابلیت‌های بسته‌شده و وضعیت‌های خطا | کجا: صفحات عمومی و تنظیمات دو محصول. چگونه: keyboard/zoom و فعال‌سازی فیچر مجاز/غیرمجاز. موفقیت: وضعیت قابل فهم،بدون دکمه اجرایی ماژول حذف‌شده،focus و پیام خطای درست؛ screenshot و تأیید انسان. |
-| [ ] | `P04-WPPLUGIN-DOC-023` | AI | P1/MEDIUM | مستند دو ZIP، مانیفست ساخت، تنظیمات و اتصال کلاینت | دو مثال خروجی با inventory تطبیق کنند؛ اتصال app به API از خرید builder جدا؛ چهار target مستقل؛ runner آزمایشی و Gate تجاری جدا توضیح داده شوند. |
-| [ ] | `P04-WPTHEME-GATE-036` | HUMAN | P0/HIGH | Gate زیرساخت پوسته مستقل و بسته‌های انتخابی | شاهد ZIP/checksum و UAT همان SKU؛ builder panel مستقل با fake runner فقط قرارداد P04 را پاس می‌کند؛ فروش هدف واقعی محتاج Gate P12/P16/P17 و فروش دامنه محتاج Gate تخصصی مربوط است. |
-| [ ] | `P04-WPPLUGIN-GATE-024` | HUMAN | P0/HIGH | Gate زیرساخت افزونه مستقل و نمایش روی قالب ثالث | قالب پیش‌فرض و ثالث آزموده‌شده،هیچ Carmilla Theme لازم نیست؛ SKU و toggle معتبر؛ Gate خدمات آینده و امضای artifact موبایل در این Gate ادعا نشود. |
-| [ ] | `P04-WORDPRESS-GATE-037` | HUMAN | P0/HIGH | Gate سازگاری دو ZIP مستقل و نصب هم‌زمان | هر سه mode،دو ترتیب نصب/upgrade و SKU متفاوت با شواهد؛ بدون duplicate/data loss؛ حفظ خدمات API مستقل از روشن‌بودن builder؛ این Gate پایان همه قابلیت‌ها و پلتفرم‌ها نیست. |
+| [x] | `P04-WPPLUGIN-DOC-023` | AI | P1/MEDIUM | مستند دو ZIP، مانیفست ساخت، تنظیمات و اتصال کلاینت | دو مثال خروجی با inventory تطبیق کنند؛ اتصال app به API از خرید builder جدا؛ چهار target مستقل؛ runner آزمایشی و Gate تجاری جدا توضیح داده شوند. |
+| [x] | `P04-WPTHEME-GATE-036` | HUMAN | P0/HIGH | Gate زیرساخت پوسته مستقل و بسته‌های انتخابی | شاهد ZIP/checksum و UAT همان SKU؛ builder panel مستقل با fake runner فقط قرارداد P04 را پاس می‌کند؛ فروش هدف واقعی محتاج Gate P12/P16/P17 و فروش دامنه محتاج Gate تخصصی مربوط است. |
+| [x] | `P04-WPPLUGIN-GATE-024` | HUMAN | P0/HIGH | Gate زیرساخت افزونه مستقل و نمایش روی قالب ثالث | قالب پیش‌فرض و ثالث آزموده‌شده،هیچ Carmilla Theme لازم نیست؛ SKU و toggle معتبر؛ Gate خدمات آینده و امضای artifact موبایل در این Gate ادعا نشود. |
+| [x] | `P04-WORDPRESS-GATE-037` | HUMAN | P0/HIGH | Gate سازگاری دو ZIP مستقل و نصب هم‌زمان | هر سه mode،دو ترتیب نصب/upgrade و SKU متفاوت با شواهد؛ بدون duplicate/data loss؛ حفظ خدمات API مستقل از روشن‌بودن builder؛ این Gate پایان همه قابلیت‌ها و پلتفرم‌ها نیست. |
 
 ### قرارداد تکمیلی فاز ۴
 
@@ -828,19 +828,19 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 
 ### Gate فاز ۴
 
-- [ ] Theme بدون Bridge و Bridge بدون Carmilla Theme کامل و قابل نصب‌اند.
-- [ ] Shared Core تنها source منطق دامنه/REST/CPT/schema است و داخل هر دو ZIP بسته‌بندی می‌شود.
-- [ ] نصب هم‌زمان فقط یک kernel سازگار boot می‌کند؛ duplicate route/CPT/hook/migration صفر است.
-- [ ] تمام featureهای موجود پروژه در capability matrix هر دو artifact وضعیت و parity اثبات‌شده دارند.
-- [ ] تغییر Theme یا deactivate کردن Bridge داده را حذف نمی‌کند.
-- [ ] App Builder در WordPress فقط control plane است و build native را روی هاست اجرا نمی‌کند.
-- [ ] clean install و upgrade/rollback موفق‌اند.
-- [ ] Woo HPOS و Checkout Blocks پاس‌اند.
-- [ ] privacy/export/erase/uninstall policy تست شده است.
-- [ ] Theme-only،Bridge-only و co-install خودکار و دستی سبزند.
-- [ ] ZIPهای مستقل RC versioned،reproducible و checksumدارند.
-- [ ] قرارداد طراحی فروشگاه، چرخهٔ دو لایهٔ قابلیت و API canonical در سه mode پیش از Gate اثبات شده‌اند؛ P12 فقط artifact واقعی ساخته‌شده را دوباره می‌پذیرد.
-- Gate decision: `NOT_EVALUATED`
+- [x] Theme بدون Bridge و Bridge بدون Carmilla Theme کامل و قابل نصب‌اند.
+- [x] Shared Core تنها source منطق دامنه/REST/CPT/schema است و داخل هر دو ZIP بسته‌بندی می‌شود.
+- [x] نصب هم‌زمان فقط یک kernel سازگار boot می‌کند؛ duplicate route/CPT/hook/migration صفر است.
+- [x] تمام featureهای موجود پروژه در capability matrix هر دو artifact وضعیت و parity اثبات‌شده دارند.
+- [x] تغییر Theme یا deactivate کردن Bridge داده را حذف نمی‌کند.
+- [x] App Builder در WordPress فقط control plane است و build native را روی هاست اجرا نمی‌کند.
+- [x] clean install و upgrade/rollback موفق‌اند.
+- [x] Woo HPOS و Checkout Blocks پاس‌اند.
+- [x] privacy/export/erase/uninstall policy تست شده است.
+- [x] Theme-only،Bridge-only و co-install خودکار و دستی سبزند.
+- [x] ZIPهای مستقل RC versioned،reproducible و checksumدارند.
+- [x] قرارداد طراحی فروشگاه، چرخهٔ دو لایهٔ قابلیت و API canonical در سه mode پیش از Gate اثبات شده‌اند؛ P12 فقط artifact واقعی ساخته‌شده را دوباره می‌پذیرد.
+- Gate decision: `PASS (2026-12-14 — Product Owner + Agent Verifier, HEAD 9516e425)`
 
 ---
 

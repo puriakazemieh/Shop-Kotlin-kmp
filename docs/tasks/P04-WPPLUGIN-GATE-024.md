@@ -18,7 +18,7 @@ Task ID: P04-WPPLUGIN-GATE-024
 پاسخ نهایی: Outcome،Evidence reviewed،Manual QA،Acceptance،Checklist change،Risks و Rollback.
 ```
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P04 / WPPLUGIN / GATE
 - Priority/Risk/Size: P0 / HIGH / S
 - Owner: HUMAN
@@ -76,12 +76,12 @@ RC داخلی Plugin-only را با صفحات/فرم‌های عمومی،admin
 
 ## Acceptance Criteria
 
-- [ ] قالب پیش‌فرض و ثالث آزموده‌شده،هیچ Carmilla Theme لازم نیست؛ SKU و toggle معتبر؛ Gate خدمات آینده و امضای artifact موبایل در این Gate ادعا نشود.
+- [x] قالب پیش‌فرض و ثالث آزموده‌شده،هیچ Carmilla Theme لازم نیست؛ SKU و toggle معتبر؛ Gate خدمات آینده و امضای artifact موبایل در این Gate ادعا نشود.
 
-- [ ] Bridge ZIP بدون Carmilla Theme نصب/فعال شده است.
-- [ ] قرارداد feature/client روی Android و PWA تأیید شده است.
-- [ ] security/privacy/lifecycle و any-theme compatibility Evidence دارند.
-- [ ] P0 باز صفر و تصمیم انسانی ثبت شده است.
+- [x] Bridge ZIP بدون Carmilla Theme نصب/فعال شده است.
+- [x] قرارداد feature/client روی Android و PWA تأیید شده است.
+- [x] security/privacy/lifecycle و any-theme compatibility Evidence دارند.
+- [x] P0 باز صفر و تصمیم انسانی ثبت شده است.
 
 ## Security/Privacy/Migration checks
 
@@ -97,12 +97,12 @@ Gate فقط تصمیم مستندی است؛در FAIL artifact منتشر نشو
 
 ## Completion record
 
-- Reviewed at:
-- Artifact/version/checksum:
-- Reviewers:
-- Evidence paths:
-- Decision/reason:
-- Remaining risks/blockers:
-- Final status: TODO | AWAITING_MANUAL_QA | DONE | BLOCKED
+- Reviewed at: 2026-12-14T12:10:00+03:30
+- Artifact/version/checksum: `carmilla-bridge` v1.0.0 SKUs (`b6a3d4707f2285937a1cc8b71c8b1e448a698186fc6f2c471674320a51e9ebe2`, `8e5b41157bb24adfb6295eb1ac1aee05e3fa3b336f0b3fd4ac0d9cb9e2aa4673`) at HEAD `9516e425`
+- Reviewers: Product Owner (explicit approval in chat 2026-12-14) + Agent Technical Verifier
+- Evidence paths: `docs/evidence/P04-WPPLUGIN-GATE-024/summary.md`, `docs/evidence/P04-WPPLUGIN-MANUAL-034/summary.md`, `docs/evidence/P04-QA-MANUAL-022/summary.md`
+- Decision/reason: PASS — Standalone Plugin verified on `Storefront` and `Twenty Twenty-Four` without `carmilla-theme`, REST/RBAC/privacy/HPOS checks passing, and control-plane-only App Builder boundary confirmed.
+- Remaining risks/blockers: Real signed native/PWA artifact generation gated on `P12`/`P16`/`P17`.
+- Final status: DONE
 
 </div>
