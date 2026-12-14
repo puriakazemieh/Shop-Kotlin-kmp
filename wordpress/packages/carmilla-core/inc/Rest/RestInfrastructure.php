@@ -167,6 +167,11 @@ class RestInfrastructure {
         if ( class_exists( '\Carmilla\Core\Builder\BuilderJobRestController' ) ) {
             \Carmilla\Core\Builder\BuilderJobRestController::register_routes();
         }
+
+        // Register shared payment checkout session & capability endpoints (P05-PAYMENT-CODE-005)
+        if ( class_exists( '\Carmilla\Core\Payment\PaymentRestController' ) ) {
+            \Carmilla\Core\Payment\PaymentRestController::register_routes();
+        }
     }
 
     /**

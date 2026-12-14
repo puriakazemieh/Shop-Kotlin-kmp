@@ -1,0 +1,122 @@
+<?php
+namespace Carmilla\Core\Payment;
+
+use Carmilla\Core\Rest\RestInfrastructure;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+if ( ! class_exists( __NAMESPACE__ . '\PaymentRestController', false ) ) {
+
+/**
+ * Canonical Shared REST Controller for Checkout Sessions and Payment Methods.
+ *
+ * Exposes:
+ * - POST /carmilla/v1/api/payments/sessions
+ * - GET  /carmilla/v1/api/payments/sessions/{token}
+ * - GET  /carmilla/v1/api/payments/methods
+ *
+ * Registered once per request from RestInfrastructure so Theme-only,
+ * Plugin-only, and Co-install hosts execute the exact same server write path.
+ *
+ * Part of Task P05-PAYMENT-CODE-005 (ADR-039 §3).
+ */
+final class PaymentRestController {
+
+    private static bool $registered = false;
+
+    public static function register_routes(): void {
+        if ( self::$registered ) {
+            return;
+        }
+
+        $server = function_exists( 'rest_get_server' ) ? rest_get_server() : null;
+        if ( $server && is_object( $server ) ) {
+            $routes = $server->get_routes();
+            if ( ! empty( $routes[ '/' . RestInfrastructure::NAMESPACE . '/api/payments/sessions' ] )
+                && ! empty( $routes[ '/' . RestInfrastructure::NAMESPACE . '/api/payments/methods' ] ) ) {
+                self::$registered = true;
+                return;
+            }
+        }
+
+        self::$registered = true;
+        $login = [ self::class, 'require_login' ];
+
+        RestInfrastructure::register_route( '/api/payments/sessions', [
+            'methods'             => 'POST',
+            'callback'            => [ self::class, 'create_session' ],
+            'permission_callback' => $login,
+        ] );
+
+        RestInfrastructure::register_route( '/api/payments/sessions/(?P<token>[a-zA-Z0-9_-]+)', [
+            'methods'             => 'GET',
+            'callback'            => [ self::class, 'get_session' ],
+            'permission_callback' => $login,
+        ] );
+
+        RestInfrastructure::register_route( '/api/payments/methods', [
+            'methods'             => 'GET',
+            'callback'            => [ self::class, 'list_methods' ],
+            'permission_callback' => '__return_true',
+        ] );
+    }
+
+    public static function require_login(): bool {
+        return is_user_logged_in();
+    }
+
+    public static function create_session( \WP_REST_Request $request ): \WP_REST_Response {
+        $body = (array) $request->get_json_params();
+        if ( empty( $body ) ) {
+            $body = (array) $request->get_body_params();
+        }
+        $idem_header = $request->get_header( 'Idempotency-Key' );
+        $result      = CheckoutSessionService::create_session(
+            get_current_user_id(),
+            $body,
+            is_string( $idem_header ) ? $idem_header : null
+        );
+
+        if ( is_wp_error( $result ) ) {
+            return self::to_error_response( $result, (string) $request->get_route() );
+        }
+
+        $status = ! empty( $result['duplicate'] ) ? 200 : 201;
+        return new \WP_REST_Response( $result, $status );
+    }
+
+    public static function get_session( \WP_REST_Request $request ): \WP_REST_Response {
+        $token  = (string) ( $request['token'] ?? '' );
+        $result = CheckoutSessionService::get_session( get_current_user_id(), $token );
+
+        if ( is_wp_error( $result ) ) {
+            return self::to_error_response( $result, (string) $request->get_route() );
+        }
+
+        return new \WP_REST_Response( $result, 200 );
+    }
+
+    public static function list_methods( \WP_REST_Request $request ): \WP_REST_Response {
+        $context = [];
+        $country = $request->get_param( 'country' );
+        if ( is_string( $country ) && '' !== trim( $country ) ) {
+            $context['country'] = sanitize_text_field( $country );
+        }
+        return new \WP_REST_Response( CheckoutSessionService::get_methods( $context ), 200 );
+    }
+
+    private static function to_error_response( \WP_Error $error, string $path ): \WP_REST_Response {
+        $data   = $error->get_error_data();
+        $status = is_array( $data ) && isset( $data['status'] ) ? (int) $data['status'] : 400;
+        return RestInfrastructure::error_response(
+            (string) $error->get_error_code(),
+            $error->get_error_message(),
+            $status,
+            $path
+        );
+    }
+}
+
+}
