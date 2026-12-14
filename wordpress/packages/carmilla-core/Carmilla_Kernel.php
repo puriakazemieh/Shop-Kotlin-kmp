@@ -35,6 +35,9 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Payment/PaymentModels.php';
     require_once __DIR__ . '/inc/Payment/PaymentCoreService.php';
     require_once __DIR__ . '/inc/Payment/PaymentSchemaMigration.php';
+    require_once __DIR__ . '/inc/Payment/ProviderCapabilityRegistry.php';
+    require_once __DIR__ . '/inc/Payment/CarmillaGatewayBootstrap.php';
+    \Carmilla\Core\Payment\CarmillaGatewayBootstrap::ensure_gateway_classes();
     $carmilla_optional_modules = [
         '/inc/Academy/CourseCatalogService.php',
         '/inc/Academy/CourseCatalogRestController.php',
@@ -191,6 +194,9 @@ class Carmilla_Kernel {
         if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_schema_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentSchemaMigration' ) ) {
             \Carmilla\Core\Payment\PaymentSchemaMigration::ensure_schema();
         }
+        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_gateway_base_init' ) && class_exists( '\Carmilla\Core\Payment\CarmillaGatewayBootstrap' ) ) {
+            \Carmilla\Core\Payment\CarmillaGatewayBootstrap::init();
+        }
 
         // Register shared lifecycle handlers (theme switch + explicit cleanup)
         \Carmilla\Core\Lifecycle\LifecycleManager::register_theme_switch_handler();
@@ -338,6 +344,9 @@ class Carmilla_Kernel {
         }
         if (class_exists('\Carmilla\Core\Payment\PaymentCoreService')) {
             \Carmilla\Core\Payment\PaymentCoreService::reset_state();
+        }
+        if (class_exists('\Carmilla\Core\Payment\CarmillaGatewayBootstrap')) {
+            \Carmilla\Core\Payment\CarmillaGatewayBootstrap::reset_state();
         }
     }
 }
