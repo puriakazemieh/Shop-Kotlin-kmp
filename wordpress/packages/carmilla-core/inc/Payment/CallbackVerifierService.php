@@ -386,61 +386,8 @@ final class CallbackVerifierService {
         }
 
         if ( 'zarinpal' === $provider_id ) {
-            $secrets     = function_exists( 'get_option' ) ? get_option( ProviderCapabilityRegistry::OPTION_SECRETS, [] ) : [];
-            $merchant_id = is_array( $secrets ) ? trim( (string) ( $secrets['zarinpal']['merchant_id'] ?? '' ) ) : '';
-            if ( '' === $merchant_id ) {
-                return new \WP_Error( 'PROVIDER_NOT_CONFIGURED', 'Missing server merchant configuration.', [ 'status' => 503 ] );
-            }
-
             $authority = trim( (string) ( $intent['provider_authority'] ?? $params['Authority'] ?? $params['authority'] ?? '' ) );
-            if ( '' === $authority ) {
-                return new \WP_Error( 'MISSING_AUTHORITY', 'Authority token missing for ZarinPal S2S verify.', [ 'status' => 422 ] );
-            }
-
-            $sandbox  = defined( 'CARMILLA_ZARINPAL_SANDBOX' ) ? (bool) CARMILLA_ZARINPAL_SANDBOX : (bool) get_option( 'cb_zarinpal_sandbox', false );
-            $endpoint = $sandbox
-                ? 'https://sandbox.zarinpal.com/pg/v4/payment/verify.json'
-                : 'https://payment.zarinpal.com/pg/v4/payment/verify.json';
-
-            $response = wp_remote_post(
-                $endpoint,
-                [
-                    'timeout' => 15,
-                    'headers' => [
-                        'Content-Type' => 'application/json',
-                        'Accept'       => 'application/json',
-                    ],
-                    'body'    => wp_json_encode( [
-                        'merchant_id' => $merchant_id,
-                        'amount'      => (int) ( $intent['amount_irr'] ?? 0 ),
-                        'authority'   => $authority,
-                        'currency'    => Money::CURRENCY_IRR,
-                    ] ),
-                ]
-            );
-
-            if ( is_wp_error( $response ) ) {
-                return new \WP_Error( 'S2S_TRANSPORT_ERROR', $response->get_error_message(), [ 'status' => 502 ] );
-            }
-
-            $code = (int) wp_remote_retrieve_response_code( $response );
-            $body = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-            $zp_code = isset( $body['data']['code'] ) ? (int) $body['data']['code'] : 0;
-            $ref_id  = isset( $body['data']['ref_id'] ) ? trim( (string) $body['data']['ref_id'] ) : '';
-
-            if ( 200 !== $code || ( 100 !== $zp_code && 101 !== $zp_code ) || '' === $ref_id ) {
-                return [
-                    'ok'      => false,
-                    'message' => 'ZarinPal S2S verify declined payment.',
-                ];
-            }
-
-            return [
-                'ok'                => true,
-                'providerRef'       => $ref_id,
-                'verifiedAmountIrr' => (int) ( $intent['amount_irr'] ?? 0 ),
-                'currency'          => Money::CURRENCY_IRR,
-            ];
+            return ZarinPalProvider::verify_payment( $intent, $authority );
         }
 
         return new \WP_Error( 'UNSUPPORTED_CALLBACK_PROVIDER', "No S2S verifier configured for '{$provider_id}'.", [ 'status' => 422 ] );

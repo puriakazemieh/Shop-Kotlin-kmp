@@ -547,6 +547,7 @@ class RestInfrastructure {
             '/api/admin/variants'    => 'commerce.core',
             '/api/admin/options'     => 'commerce.core',
             '/api/admin/bundles'     => 'commerce.core',
+            '/api/admin/payments'    => 'commerce.core',
             '/api/products'          => 'commerce.core',
             '/api/categories'        => 'commerce.core',
             '/api/campaigns'         => 'commerce.core',

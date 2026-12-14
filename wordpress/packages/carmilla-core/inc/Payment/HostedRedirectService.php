@@ -95,7 +95,7 @@ final class HostedRedirectService {
      *
      * @return array<string, mixed>|\WP_Error
      */
-    public static function issue_hosted_redirect( int $user_id, string $session_token, string $return_mode = 'https' ) {
+    public static function issue_hosted_redirect( int $user_id, string $session_token, string $return_mode = 'https', bool $initiate_provider = false ) {
         if ( $user_id <= 0 ) {
             return new \WP_Error( 'UNAUTHORIZED', 'Authentication required.', [ 'status' => 401 ] );
         }
@@ -162,15 +162,40 @@ final class HostedRedirectService {
 
         $normalized_mode = ( 'app_link' === $return_mode ) ? 'app_link' : 'https';
         $result_url      = self::build_opaque_result_url( $clean_token, $normalized_mode );
-        $checkout_url    = self::resolve_safe_checkout_url( $row, $clean_token );
+        $callback_state  = class_exists( CallbackVerifierService::class )
+            ? CallbackVerifierService::issue_callback_state( $provider_id, $clean_token, self::SESSION_TTL_SECONDS )
+            : [];
 
+        if ( $initiate_provider
+            && 'zarinpal' === $provider_id
+            && '' === trim( (string) ( $row['provider_authority'] ?? '' ) )
+            && class_exists( ZarinPalProvider::class )
+        ) {
+            $req = ZarinPalProvider::request_payment(
+                $row,
+                (string) ( $callback_state['callbackUrl'] ?? '' ),
+                sprintf( 'سفارش #%d', (int) ( $row['order_id'] ?? 0 ) )
+            );
+            if ( is_wp_error( $req ) ) {
+                return $req;
+            }
+            $authority                 = (string) ( $req['authority'] ?? '' );
+            $row['provider_authority'] = $authority;
+            global $wpdb;
+            $tables = PaymentSchemaMigration::get_table_names();
+            $wpdb->update(
+                $tables['intents'],
+                [ 'provider_authority' => $authority, 'updated_at' => gmdate( 'Y-m-d H:i:s' ) ],
+                [ 'intent_id' => (string) $row['intent_id'] ],
+                [ '%s', '%s' ],
+                [ '%s' ]
+            );
+        }
+
+        $checkout_url = self::resolve_safe_checkout_url( $row, $clean_token );
         if ( is_wp_error( $checkout_url ) ) {
             return $checkout_url;
         }
-
-        $callback_state = class_exists( CallbackVerifierService::class )
-            ? CallbackVerifierService::issue_callback_state( $provider_id, $clean_token, self::SESSION_TTL_SECONDS )
-            : [];
 
         return [
             'intentId'      => (string) ( $row['intent_id'] ?? '' ),
@@ -248,9 +273,9 @@ final class HostedRedirectService {
         $url       = '';
 
         if ( '' !== $authority && 'zarinpal' === (string) ( $row['provider_id'] ?? '' ) ) {
-            $sandbox = defined( 'CARMILLA_ZARINPAL_SANDBOX' ) ? (bool) CARMILLA_ZARINPAL_SANDBOX : (bool) get_option( 'cb_zarinpal_sandbox', false );
-            $host    = $sandbox ? 'sandbox.zarinpal.com' : 'payment.zarinpal.com';
-            $url     = 'https://' . $host . '/pg/StartPay/' . rawurlencode( $authority );
+            $url = class_exists( ZarinPalProvider::class )
+                ? ZarinPalProvider::build_start_pay_url( $authority )
+                : ( 'https://payment.zarinpal.com/pg/StartPay/' . rawurlencode( $authority ) );
         } else {
             $base = function_exists( 'rest_url' )
                 ? rest_url( RestInfrastructure::NAMESPACE . '/api/payments/result' )

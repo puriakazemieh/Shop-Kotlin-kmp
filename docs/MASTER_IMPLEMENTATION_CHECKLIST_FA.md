@@ -863,7 +863,7 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 | [x] | `P05-PAYMENT-CODE-007` | BOTH | P0/HIGH | callback recorder و server-to-server verify | callback عمومی trusted نباشد؛ state nonce/expiry/HMAC |
 | [x] | `P05-PAYMENT-CODE-008` | BOTH | P0/HIGH | idempotency و lock برای callback/refund/deliver | duplicate/out-of-order/crash recovery |
 | [x] | `P05-PAYMENT-CODE-009` | BOTH | P0/HIGH | outbox fulfillment و entitlement grant/revoke | crash بین verify و grant داده را گم نکند |
-| [ ] | `P05-PAYMENT-CODE-010` | BOTH | P0/HIGH | `ZarinPalProvider` بر اساس مستند جاری | request/startPay/verify/inquiry؛ amount/currency match |
+| [x] | `P05-PAYMENT-CODE-010` | BOTH | P0/HIGH | `ZarinPalProvider` بر اساس مستند جاری | request/startPay/verify/inquiry؛ amount/currency match |
 | [ ] | `P05-PAYMENT-CODE-011` | BOTH | P0/HIGH | refund/reverse/manual-review workflow زرین‌پال | capability حساب واقعی تأیید؛ unsupported fail-safe |
 | [ ] | `P05-PAYMENT-OPS-012` | BOTH | P0/HIGH | retry و reconciliation نزدیک‌زمان/روزانه | pending recovery؛ mismatch queue؛ no silent loss |
 | [ ] | `P05-PAYMENT-OPS-013` | BOTH | P1/HIGH | settlement ledger/dashboard/CSV fallback | gross/fee/reserve/net/date جدا |

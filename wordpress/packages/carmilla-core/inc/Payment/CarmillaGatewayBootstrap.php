@@ -43,6 +43,12 @@ final class CarmillaGatewayBootstrap {
                 require_once $path;
             }
         }
+        if ( class_exists( __NAMESPACE__ . '\AbstractCarmillaWooGateway', false ) && ! class_exists( __NAMESPACE__ . '\WC_Gateway_Carmilla_ZarinPal', false ) ) {
+            $zp_path = __DIR__ . '/WC_Gateway_Carmilla_ZarinPal.php';
+            if ( file_exists( $zp_path ) ) {
+                require_once $zp_path;
+            }
+        }
         if ( class_exists( '\Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType' )
             && ! class_exists( __NAMESPACE__ . '\CarmillaWooBlocksSupport', false ) ) {
             $path = __DIR__ . '/CarmillaWooBlocksSupport.php';
@@ -65,9 +71,14 @@ final class CarmillaGatewayBootstrap {
          * Extension point for concrete Phase 05 gateway classes (e.g. ZarinPal in P05-PAYMENT-CODE-010).
          * Capability-disabled providers must remain filtered out or return is_available() === false.
          */
+        $default_gateways = [];
+        if ( class_exists( __NAMESPACE__ . '\WC_Gateway_Carmilla_ZarinPal', false ) ) {
+            $default_gateways[] = new WC_Gateway_Carmilla_ZarinPal();
+        }
+
         $carmilla_gateways = function_exists( 'apply_filters' )
-            ? (array) apply_filters( 'carmilla_registered_woo_gateways', [] )
-            : [];
+            ? (array) apply_filters( 'carmilla_registered_woo_gateways', $default_gateways )
+            : $default_gateways;
 
         foreach ( $carmilla_gateways as $gw ) {
             if ( is_object( $gw ) && method_exists( $gw, 'is_available' ) && ! $gw->is_available() ) {

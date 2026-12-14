@@ -79,6 +79,16 @@ final class PaymentRestController {
             'callback'            => [ self::class, 'list_methods' ],
             'permission_callback' => '__return_true',
         ] );
+
+        RestInfrastructure::register_route( '/api/admin/payments/inquiry', [
+            'methods'             => 'POST',
+            'callback'            => [ self::class, 'inquire_payment' ],
+            'permission_callback' => [ self::class, 'require_payment_admin' ],
+        ] );
+    }
+
+    public static function require_payment_admin(): bool {
+        return current_user_can( 'manage_options' ) || current_user_can( 'carmilla_manage_settings' );
     }
 
     public static function require_login(): bool {
@@ -117,10 +127,11 @@ final class PaymentRestController {
     }
 
     public static function issue_redirect( \WP_REST_Request $request ): \WP_REST_Response {
-        $token       = (string) ( $request['token'] ?? '' );
-        $body        = (array) $request->get_json_params();
-        $return_mode = sanitize_key( (string) ( $body['returnMode'] ?? $request->get_param( 'returnMode' ) ?? 'https' ) );
-        $result      = HostedRedirectService::issue_hosted_redirect( get_current_user_id(), $token, $return_mode );
+        $token             = (string) ( $request['token'] ?? '' );
+        $body              = (array) $request->get_json_params();
+        $return_mode       = sanitize_key( (string) ( $body['returnMode'] ?? $request->get_param( 'returnMode' ) ?? 'https' ) );
+        $initiate_provider = ! empty( $body['initiateProvider'] );
+        $result            = HostedRedirectService::issue_hosted_redirect( get_current_user_id(), $token, $return_mode, $initiate_provider );
 
         if ( is_wp_error( $result ) ) {
             return self::to_error_response( $result, (string) $request->get_route() );
@@ -179,6 +190,38 @@ final class PaymentRestController {
             $context['country'] = sanitize_text_field( $country );
         }
         return new \WP_REST_Response( CheckoutSessionService::get_methods( $context ), 200 );
+    }
+
+    public static function inquire_payment( \WP_REST_Request $request ): \WP_REST_Response {
+        $body          = (array) $request->get_json_params();
+        $session_token = sanitize_text_field( (string) ( $body['sessionToken'] ?? '' ) );
+        $authority     = sanitize_text_field( (string) ( $body['authority'] ?? '' ) );
+        $provider_id   = strtolower( sanitize_key( (string) ( $body['providerId'] ?? 'zarinpal' ) ) );
+
+        if ( '' === $authority && '' !== $session_token ) {
+            PaymentSchemaMigration::ensure_schema();
+            global $wpdb;
+            $tables = PaymentSchemaMigration::get_table_names();
+            $row    = $wpdb->get_row(
+                $wpdb->prepare( "SELECT provider_id, provider_authority FROM `{$tables['intents']}` WHERE session_token = %s LIMIT 1", $session_token ),
+                ARRAY_A
+            );
+            if ( ! is_array( $row ) || empty( $row ) ) {
+                return RestInfrastructure::error_response( 'SESSION_NOT_FOUND', 'Checkout session not found.', 404, (string) $request->get_route() );
+            }
+            $provider_id = (string) ( $row['provider_id'] ?? $provider_id );
+            $authority   = (string) ( $row['provider_authority'] ?? '' );
+        }
+
+        if ( ZarinPalProvider::PROVIDER_ID !== $provider_id ) {
+            return RestInfrastructure::error_response( 'UNSUPPORTED_INQUIRY_PROVIDER', 'Inquiry not supported for provider.', 400, (string) $request->get_route() );
+        }
+
+        $res = ZarinPalProvider::inquire_payment( $authority );
+        if ( is_wp_error( $res ) ) {
+            return self::to_error_response( $res, (string) $request->get_route() );
+        }
+        return new \WP_REST_Response( $res, 200 );
     }
 
     private static function to_error_response( \WP_Error $error, string $path ): \WP_REST_Response {
