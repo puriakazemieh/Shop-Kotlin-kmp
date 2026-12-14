@@ -7,7 +7,7 @@ data class PaymentState(
 )
 
 sealed interface PaymentIntent {
-    data class VerifyPayment(val orderId: Long?) : PaymentIntent
+    data class VerifyPayment(val orderId: Long?, val sessionToken: String? = null) : PaymentIntent
     data object OnBackClick : PaymentIntent
 }
 

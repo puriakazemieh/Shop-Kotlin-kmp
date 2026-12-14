@@ -56,6 +56,18 @@ final class PaymentRestController {
             'permission_callback' => $login,
         ] );
 
+        RestInfrastructure::register_route( '/api/payments/sessions/(?P<token>[a-zA-Z0-9_-]+)/redirect', [
+            'methods'             => 'POST',
+            'callback'            => [ self::class, 'issue_redirect' ],
+            'permission_callback' => $login,
+        ] );
+
+        RestInfrastructure::register_route( '/api/payments/result', [
+            'methods'             => 'GET',
+            'callback'            => [ self::class, 'get_opaque_result' ],
+            'permission_callback' => '__return_true',
+        ] );
+
         RestInfrastructure::register_route( '/api/payments/methods', [
             'methods'             => 'GET',
             'callback'            => [ self::class, 'list_methods' ],
@@ -96,6 +108,32 @@ final class PaymentRestController {
         }
 
         return new \WP_REST_Response( $result, 200 );
+    }
+
+    public static function issue_redirect( \WP_REST_Request $request ): \WP_REST_Response {
+        $token       = (string) ( $request['token'] ?? '' );
+        $body        = (array) $request->get_json_params();
+        $return_mode = sanitize_key( (string) ( $body['returnMode'] ?? $request->get_param( 'returnMode' ) ?? 'https' ) );
+        $result      = HostedRedirectService::issue_hosted_redirect( get_current_user_id(), $token, $return_mode );
+
+        if ( is_wp_error( $result ) ) {
+            return self::to_error_response( $result, (string) $request->get_route() );
+        }
+
+        return new \WP_REST_Response( $result, 200 );
+    }
+
+    public static function get_opaque_result( \WP_REST_Request $request ): \WP_REST_Response {
+        $token  = (string) ( $request->get_param( 'sessionToken' ) ?? '' );
+        $result = HostedRedirectService::render_opaque_result_session( $token, (array) $request->get_query_params() );
+
+        if ( is_wp_error( $result ) ) {
+            return self::to_error_response( $result, (string) $request->get_route() );
+        }
+
+        $status = (int) ( $result['_httpStatus'] ?? 200 );
+        unset( $result['_httpStatus'] );
+        return new \WP_REST_Response( $result, $status );
     }
 
     public static function list_methods( \WP_REST_Request $request ): \WP_REST_Response {

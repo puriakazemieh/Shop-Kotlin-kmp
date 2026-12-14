@@ -20,4 +20,9 @@ class PaymentApiImpl(
             setBody(request)
         }
     }
+
+    override suspend fun getPaymentSessionStatus(sessionToken: String): PaymentSessionStatusDto = safeApiCallRaw {
+        val safeToken = sessionToken.filter { it.isLetterOrDigit() || it == '_' || it == '-' }
+        client.get("api/payments/sessions/$safeToken")
+    }
 }

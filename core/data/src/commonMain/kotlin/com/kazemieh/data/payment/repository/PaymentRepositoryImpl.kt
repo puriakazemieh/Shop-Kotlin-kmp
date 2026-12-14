@@ -14,4 +14,18 @@ class PaymentRepositoryImpl(
 ) : PaymentRepository {
     override suspend fun requestPayment(orderId: Long): AppResult<String> =
         dataSource.requestPayment(orderId).map { it.paymentUrl }
+
+    override suspend fun getPaymentSessionStatus(sessionToken: String): AppResult<PaymentSessionStatus> =
+        dataSource.getPaymentSessionStatus(sessionToken).map { dto ->
+            PaymentSessionStatus(
+                intentId = dto.intentId,
+                sessionToken = dto.sessionToken,
+                orderId = dto.orderId,
+                providerId = dto.providerId,
+                status = dto.status,
+                paid = dto.paid,
+                expired = dto.expired,
+                expiresAt = dto.expiresAt
+            )
+        }
 }

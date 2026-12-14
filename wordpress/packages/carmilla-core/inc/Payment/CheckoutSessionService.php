@@ -346,14 +346,20 @@ final class CheckoutSessionService {
      * @return array<string, mixed>
      */
     private static function format_session_dto( array $row, bool $duplicate ): array {
-        $money = Money::fromRial( max( 0, (int) ( $row['amount_irr'] ?? 0 ) ) );
+        $money         = Money::fromRial( max( 0, (int) ( $row['amount_irr'] ?? 0 ) ) );
+        $status        = (string) ( $row['status'] ?? PaymentStateMachine::STATE_CREATED );
+        $session_token = (string) ( $row['session_token'] ?? '' );
         return [
             'intentId'     => (string) ( $row['intent_id'] ?? '' ),
-            'sessionToken' => (string) ( $row['session_token'] ?? '' ),
+            'sessionToken' => $session_token,
             'orderId'      => (int) ( $row['order_id'] ?? 0 ),
             'providerId'   => (string) ( $row['provider_id'] ?? '' ),
             'hostMode'     => (string) ( $row['host_mode'] ?? 'unknown' ),
-            'status'       => (string) ( $row['status'] ?? PaymentStateMachine::STATE_CREATED ),
+            'status'       => $status,
+            'paid'         => HostedRedirectService::is_paid_status( $status ),
+            'expired'      => HostedRedirectService::is_session_expired( $row ),
+            'expiresAt'    => HostedRedirectService::get_expires_at( $row ),
+            'resultUrl'    => HostedRedirectService::build_opaque_result_url( $session_token ),
             'duplicate'    => $duplicate,
             'amount'       => $money->toArray(),
             'refundedIrr'  => (int) ( $row['refunded_irr'] ?? 0 ),

@@ -147,9 +147,16 @@ fun AppNavHost(
 
     LaunchedEffect(Unit) {
         PaymentEventBus.events.collect { result ->
-            val token = result.token
-            if (token != null) {
-                navController.navigate(Screen.PaymentCompleted(orderId = token.toLongOrNull(), success = true)) {
+            val sessionToken = result.sessionToken
+            val orderId = result.token?.toLongOrNull()
+            if (sessionToken != null || orderId != null) {
+                navController.navigate(
+                    Screen.PaymentCompleted(
+                        orderId = orderId,
+                        sessionToken = sessionToken,
+                        success = false
+                    )
+                ) {
                     popUpTo<Screen.Checkout> { inclusive = true }
                 }
                 PaymentEventBus.reset()

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kazemieh.common.AppResult
 import com.kazemieh.common.CartEventBus
+import com.kazemieh.common.PaymentRedirectLinkParser
 import com.kazemieh.common.getSuccessValue
 import com.kazemieh.designsystem.Resources
 import com.kazemieh.domain.address.Address
@@ -288,7 +289,11 @@ class CheckoutViewModel(
             when (paymentResult) {
                 is AppResult.Success -> {
                     _state.update { it.copy(isLoading = false) }
-                    _effect.send(CheckoutEffect.OpenZarinpal(paymentResult.data))
+                    if (PaymentRedirectLinkParser.isSafeExternalCheckoutUrl(paymentResult.data)) {
+                        _effect.send(CheckoutEffect.OpenZarinpal(paymentResult.data))
+                    } else {
+                        _effect.send(CheckoutEffect.ShowError("آدرس هدایت درگاه پرداخت نامعتبر یا ناامن است"))
+                    }
                 }
                 is AppResult.Error -> {
                     _state.update { it.copy(isLoading = false) }

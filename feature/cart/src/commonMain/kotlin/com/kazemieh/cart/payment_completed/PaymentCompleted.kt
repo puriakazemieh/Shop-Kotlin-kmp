@@ -25,6 +25,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun PaymentCompleted(
     orderId: Long?,
+    sessionToken: String? = null,
     navigateBack: () -> Unit,
 ) {
     val viewModel = koinViewModel<PaymentViewModel>()
@@ -38,8 +39,8 @@ fun PaymentCompleted(
         }
     }
 
-    LaunchedEffect(orderId) {
-        viewModel.handleIntent(PaymentIntent.VerifyPayment(orderId))
+    LaunchedEffect(orderId, sessionToken) {
+        viewModel.handleIntent(PaymentIntent.VerifyPayment(orderId, sessionToken))
     }
 
     Column(

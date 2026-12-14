@@ -83,6 +83,7 @@ fun NavGraphBuilder.ordersNavGraph(navController: NavController) {
 
             PaymentCompleted(
                 orderId = args.orderId,
+                sessionToken = args.sessionToken,
                 navigateBack = {
                     navController.navigate(Screen.HomeGraph()) {
                         popUpTo<Screen.HomeGraph> { inclusive = true }

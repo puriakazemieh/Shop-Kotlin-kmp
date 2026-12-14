@@ -10,4 +10,5 @@ import com.kazemieh.network.payment.dto.response.PaymentResponse
 
 interface PaymentApi {
     suspend fun requestPayment(request: PaymentRequest): PaymentResponse
+    suspend fun getPaymentSessionStatus(sessionToken: String): PaymentSessionStatusDto
 }

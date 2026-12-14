@@ -17,10 +17,94 @@ object PaymentEventBus {
     }
 
     fun reset() {
-        _events.tryEmit(PaymentResult(null))
+        _events.tryEmit(PaymentResult(null, null))
     }
 }
 
 data class PaymentResult(
-    val token: String?
+    val token: String?,
+    val sessionToken: String? = null
 )
+
+/**
+ * Parses hosted return HTTPS / App Link / Universal Link / custom-scheme URIs safely.
+ *
+ * Strictly extracts ONLY an opaque `sessionToken` or lookup handle `token` so client
+ * screens ALWAYS query the authoritative server status before clearing cart or marking paid.
+ * Any forged query parameters (`status`, `success`, `amount`, `cart`, `paid`, `refId`) are ignored.
+ */
+object PaymentRedirectLinkParser {
+
+    private val opaqueTokenRegex = Regex("^[a-zA-Z0-9_-]{3,128}$")
+    private val digitsOnlyRegex = Regex("^\\d{1,19}$")
+
+    fun parseOpaqueResultUri(uriOrQuery: String): PaymentResult? {
+        val raw = uriOrQuery.trim()
+        if (raw.isEmpty()) return null
+
+        val withoutFragment = raw.substringBefore('#')
+        val query = when {
+            withoutFragment.startsWith("?") -> withoutFragment.substring(1)
+            withoutFragment.contains("?") -> withoutFragment.substringAfter("?")
+            else -> return null
+        }
+
+        if (withoutFragment.contains("://")) {
+            val lower = withoutFragment.lowercase()
+            val allowedPrefix = lower.startsWith("https://") ||
+                lower.startsWith("http://") ||
+                lower.startsWith("myapp://payment-result") ||
+                lower.startsWith("carmilla://payment/result")
+            if (!allowedPrefix) return null
+        }
+
+        val params = parseQueryParams(query)
+        val rawSessionToken = params["sessionToken"]?.trim()?.takeIf { opaqueTokenRegex.matches(it) }
+        val rawToken = params["token"]?.trim()
+
+        val resolvedSessionToken = rawSessionToken
+            ?: rawToken?.takeIf { !digitsOnlyRegex.matches(it) && opaqueTokenRegex.matches(it) }
+        val resolvedNumericToken = rawToken?.takeIf { digitsOnlyRegex.matches(it) }
+
+        if (resolvedSessionToken == null && resolvedNumericToken == null) {
+            return null
+        }
+
+        return PaymentResult(
+            token = resolvedNumericToken,
+            sessionToken = resolvedSessionToken
+        )
+    }
+
+    fun isSafeExternalCheckoutUrl(url: String): Boolean {
+        val trimmed = url.trim()
+        if (trimmed.isEmpty()) return false
+        val lower = trimmed.lowercase()
+        if (lower.startsWith("javascript:") || lower.startsWith("data:") || lower.startsWith("file:")) {
+            return false
+        }
+        val schemeOk = lower.startsWith("https://") ||
+            lower.startsWith("http://localhost") ||
+            lower.startsWith("http://127.0.0.1")
+        if (!schemeOk) return false
+
+        // Reject accidental secret leakage in redirect URL query params.
+        return !lower.contains("merchant_id=") && !lower.contains("client_secret=")
+    }
+
+    private fun parseQueryParams(query: String): Map<String, String> {
+        if (query.isBlank()) return emptyMap()
+        val out = linkedMapOf<String, String>()
+        query.split("&").forEach { part ->
+            if (part.isNotBlank()) {
+                val eq = part.indexOf('=')
+                val key = if (eq >= 0) part.substring(0, eq) else part
+                val value = if (eq >= 0) part.substring(eq + 1) else ""
+                if (key.isNotBlank() && key !in out) {
+                    out[key] = value
+                }
+            }
+        }
+        return out
+    }
+}

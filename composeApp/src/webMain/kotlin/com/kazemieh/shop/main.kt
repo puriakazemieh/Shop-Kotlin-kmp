@@ -3,7 +3,7 @@ package com.kazemieh.shop
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeViewport
 import com.kazemieh.common.PaymentEventBus
-import com.kazemieh.common.PaymentResult
+import com.kazemieh.common.PaymentRedirectLinkParser
 import com.kazemieh.common.TokenExpiredEventBus
 import com.kazemieh.common.AuthState
 import kotlinx.browser.window
@@ -77,10 +77,7 @@ private fun resolveSkuAndApi(): Pair<String, String?> {
 }
 
 private fun handleWebDeepLink() {
-    val searchParams = URLSearchParams(window.location.search)
-    val token = searchParams.get("token")
-    
-    if (token != null) {
-        PaymentEventBus.publish(PaymentResult(token))
+    PaymentRedirectLinkParser.parseOpaqueResultUri(window.location.search)?.let { parsed ->
+        PaymentEventBus.publish(parsed)
     }
 }

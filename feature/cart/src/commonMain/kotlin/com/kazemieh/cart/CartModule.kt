@@ -4,6 +4,7 @@ import com.kazemieh.cart.checkout.CheckoutViewModel
 import com.kazemieh.cart.payment_completed.PaymentViewModel
 import com.kazemieh.domain.cart.*
 import com.kazemieh.domain.order.CreateOrderUseCase
+import com.kazemieh.domain.payment.GetPaymentSessionStatusUseCase
 import com.kazemieh.domain.payment.RequestPaymentUseCase
 import com.kazemieh.domain.address.*
 import org.koin.core.module.dsl.viewModel
@@ -28,6 +29,7 @@ val cartModule = module {
 
     // Payment UseCases
     factory { RequestPaymentUseCase(get()) }
+    factory { GetPaymentSessionStatusUseCase(get()) }
 
     // Address UseCases (Related to Checkout)
     factory { GetAddressesUseCase(get()) }
@@ -63,7 +65,8 @@ val cartModule = module {
     viewModel {
         PaymentViewModel(
             getOrderUseCase = get(),
-            clearCartUseCase = get()
+            clearCartUseCase = get(),
+            getPaymentSessionStatusUseCase = get()
         )
     }
 }

@@ -99,7 +99,12 @@ sealed class Screen {
     data class Checkout(val totalAmount: Double) : Screen()
 
     @Serializable
-    data class PaymentCompleted(val orderId: Long? = null, val success: Boolean = false, val error: String? = null) : Screen()
+    data class PaymentCompleted(
+        val orderId: Long? = null,
+        val sessionToken: String? = null,
+        val success: Boolean = false,
+        val error: String? = null
+    ) : Screen()
 
     @Serializable
     data class CategorySearch(val id: Long, val name: String) : Screen()

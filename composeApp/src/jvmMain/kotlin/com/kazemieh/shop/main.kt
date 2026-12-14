@@ -5,7 +5,7 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import com.kazemieh.common.PaymentEventBus
-import com.kazemieh.common.PaymentResult
+import com.kazemieh.common.PaymentRedirectLinkParser
 import java.awt.Desktop
 import java.awt.Dimension
 import java.net.URI
@@ -47,17 +47,8 @@ fun main(args: Array<String>) = application {
 
 private fun handleUri(uriString: String) {
     try {
-        val uri = URI(uriString)
-        if (uri.scheme == "myapp" && uri.host == "payment-result") {
-            val query = uri.query ?: ""
-            val params = query.split("&").associate {
-                val pair = it.split("=")
-                pair[0] to pair.getOrNull(1)
-            }
-            val token = params["token"]
-            if (token != null) {
-                PaymentEventBus.publish(PaymentResult(token))
-            }
+        PaymentRedirectLinkParser.parseOpaqueResultUri(uriString)?.let { parsed ->
+            PaymentEventBus.publish(parsed)
         }
     } catch (e: Exception) {
         e.printStackTrace()

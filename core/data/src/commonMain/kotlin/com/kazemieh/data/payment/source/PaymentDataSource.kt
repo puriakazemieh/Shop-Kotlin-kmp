@@ -10,4 +10,5 @@ import com.kazemieh.common.*
 
 interface PaymentDataSource {
     suspend fun requestPayment(orderId: Long): AppResult<PaymentResponse>
+    suspend fun getPaymentSessionStatus(sessionToken: String): AppResult<PaymentSessionStatusDto>
 }
