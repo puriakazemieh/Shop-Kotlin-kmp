@@ -1,7 +1,9 @@
 # ADR-007: Payment Infrastructure & Unified Checkout
 
-**Status:** Accepted
+**Status:** Superseded by [ADR-039: Dual-Host Payment Platform, Ownership Matrix, and Provider Capability Contract](ADR-039-DUAL-HOST-PAYMENT-PLATFORM-AND-PROVIDER-MATRIX.md) (`P05-PAYMENT-ADR-001`, 2026-12-14)
 **Date:** 2026-09-07
+
+> **Note:** Retain as historical reference only. The canonical payment write path, integer `IRR` minor-unit standard, Theme/Plugin shared core boundaries, opaque checkout sessions, and orthogonal provider capability matrix are now governed by **ADR-039**.
 
 ## Context
 Phase 05 introduces native payment gateway capabilities (ZarinPal), Buy-Now-Pay-Later (BNPL) flows, and virtual wallet systems directly into the `carmilla-core` and KMP clients. We need to unify how Theme, Plugin, and Headless modes resolve payment contexts and how deep-links redirect users back to the app after a web-based payment flow.

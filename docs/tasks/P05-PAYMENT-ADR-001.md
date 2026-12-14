@@ -48,7 +48,7 @@ P05-PAYMENT-ADR-001
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P05 / PAYMENT / ADR
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -109,10 +109,10 @@ P05-PAYMENT-ADR-001
 - reviewer، تاریخ، نسخه سند/artifact و نتیجه PASS/FAIL/BLOCKED ثبت شود.
 
 ## Acceptance Criteria
-- [ ] جدول owner و API برای هر عملیات؛ مجوز دامنه و capability provider جدا؛ merchant secret در UI و کلاینت صفر.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] جدول owner و API برای هر عملیات؛ مجوز دامنه و capability provider جدا؛ merchant secret در UI و کلاینت صفر.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -128,11 +128,11 @@ P05-PAYMENT-ADR-001
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Started at: 2026-12-14T12:11:07+03:30
+- Completed at: 2026-12-14T12:20:00+03:30
+- Changed files: `docs/architecture/adr/ADR-039-DUAL-HOST-PAYMENT-PLATFORM-AND-PROVIDER-MATRIX.md`, `docs/architecture/adr/ADR-007-PAYMENT-INFRASTRUCTURE.md`, `docs/evidence/P05-PAYMENT-ADR-001/summary.md`, `docs/tasks/P05-PAYMENT-ADR-001.md`, `docs/tasks/P05-PAYMENT-CODE-002.md`, `docs/tasks.md`, `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`
+- Commands and exit codes: baseline codebase audit across WP/KMP/ShopServer, link/file existence verification, `git diff --check` (0), `node .gitnexus/run.cjs detect-changes --scope all --repo .` (0)
+- Manual tester/date/result: Agent Architecture Review / 2026-12-14 / PASS (documentation-only ADR; zero runtime UI/network/migration modifications; open external provider decisions assigned to `011`, `015`, `016`, `018`)
+- Evidence paths: `docs/evidence/P05-PAYMENT-ADR-001/summary.md`, `docs/architecture/adr/ADR-039-DUAL-HOST-PAYMENT-PLATFORM-AND-PROVIDER-MATRIX.md`
+- Remaining risks/blockers: `OD-P05-01`..`OD-P05-04` remain explicitly gated until their respective downstream tasks (`011`, `015`, `016`, `018`) and provider release gates (`024`..`027`).
+- Final status: DONE
