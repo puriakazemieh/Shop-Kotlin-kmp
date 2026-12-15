@@ -271,6 +271,32 @@ final class HostedRedirectService {
                 [ '%s', '%s' ],
                 [ '%s' ]
             );
+        } elseif ( $initiate_provider
+            && 'direct_psp' === $provider_id
+            && '' === trim( (string) ( $row['provider_authority'] ?? '' ) )
+            && class_exists( DirectPspProvider::class )
+        ) {
+            $order = ( function_exists( 'wc_get_order' ) && (int) ( $row['order_id'] ?? 0 ) > 0 ) ? wc_get_order( (int) $row['order_id'] ) : null;
+            $cell  = ( $order instanceof \WC_Order ) ? (string) $order->get_billing_phone() : '';
+            $req   = DirectPspProvider::request_token(
+                $row,
+                (string) ( $callback_state['callbackUrl'] ?? '' ),
+                $cell
+            );
+            if ( is_wp_error( $req ) ) {
+                return $req;
+            }
+            $sep_token                 = (string) ( $req['token'] ?? '' );
+            $row['provider_authority'] = $sep_token;
+            global $wpdb;
+            $tables = PaymentSchemaMigration::get_table_names();
+            $wpdb->update(
+                $tables['intents'],
+                [ 'provider_authority' => $sep_token, 'updated_at' => gmdate( 'Y-m-d H:i:s' ) ],
+                [ 'intent_id' => (string) $row['intent_id'] ],
+                [ '%s', '%s' ],
+                [ '%s' ]
+            );
         }
 
         $checkout_url = self::resolve_safe_checkout_url( $row, $clean_token );
@@ -367,6 +393,13 @@ final class HostedRedirectService {
             $saved = SnappPayProvider::get_saved_payment_page_url( (string) ( $row['intent_id'] ?? '' ) );
             if ( '' !== $saved ) {
                 $url = $saved;
+            }
+        } elseif ( 'direct_psp' === $pid && class_exists( DirectPspProvider::class ) ) {
+            $saved = DirectPspProvider::get_saved_checkout_url( (string) ( $row['intent_id'] ?? '' ) );
+            if ( '' !== $saved ) {
+                $url = $saved;
+            } elseif ( '' !== $authority ) {
+                $url = DirectPspProvider::build_send_token_url( $authority );
             }
         }
         if ( '' === $url ) {

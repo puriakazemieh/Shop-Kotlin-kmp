@@ -200,17 +200,20 @@ final class ZarinPalRefundWorkflowService {
                     self::record_event( $intent_id, PaymentStateMachine::EVENT_REFUND_REQUESTED, $cur_status, $cur_status, $host_mode, $amount_irr, $now );
                 }
 
+                $provider_id     = strtolower( sanitize_key( (string) ( $intent['provider_id'] ?? ZarinPalProvider::PROVIDER_ID ) ) );
                 $fallback_from   = null;
                 $fallback_reason = $assessment['fallbackReason'];
 
                 if ( 'reverse' === $assessment['eligibleOperation'] && PaymentStateMachine::canTransition( $cur_status, PaymentStateMachine::STATE_REVERSED ) ) {
-                    $rev = ZarinPalProvider::reverse_payment( (string) ( $intent['provider_authority'] ?? '' ) );
+                    $rev = ( DirectPspProvider::PROVIDER_ID === $provider_id && class_exists( DirectPspProvider::class ) )
+                        ? DirectPspProvider::reverse_payment( $intent, $clean_note )
+                        : ZarinPalProvider::reverse_payment( (string) ( $intent['provider_authority'] ?? '' ) );
                     if ( ! is_wp_error( $rev ) && ! empty( $rev['ok'] ) ) {
                         $wpdb->update(
                             $tables['refunds'],
                             [
                                 'status' => 'COMPLETED',
-                                'reason' => substr( trim( $clean_note . ' [zarinpal_reverse_ok]' ), 0, 255 ),
+                                'reason' => substr( trim( $clean_note . " [{$provider_id}_reverse_ok]" ), 0, 255 ),
                             ],
                             [ 'refund_id' => $refund_id ],
                             [ '%s', '%s' ],
@@ -237,13 +240,14 @@ final class ZarinPalRefundWorkflowService {
                             $now
                         );
                         if ( class_exists( OutboxFulfillmentService::class ) ) {
-                            OutboxFulfillmentService::enqueue_revoke_for_intent( $intent_id, $clean_note ?: 'zarinpal_reverse' );
+                            OutboxFulfillmentService::enqueue_revoke_for_intent( $intent_id, $clean_note ?: "{$provider_id}_reverse" );
                             OutboxFulfillmentService::process_intent_outbox( $intent_id, true );
                         }
                         self::annotate_woo_order(
                             (int) ( $intent['order_id'] ?? 0 ),
                             sprintf(
-                                'تراکنش زرین‌پال با موفقیت به صورت آنی برگشت داده شد (Reverse). شناسه بازپرداخت: %s | مبلغ: %s ریال',
+                                'تراکنش درگاه (%s) با موفقیت به صورت آنی برگشت داده شد (Reverse). شناسه بازپرداخت: %s | مبلغ: %s ریال',
+                                $provider_id,
                                 $refund_id,
                                 number_format( $amount_irr )
                             ),
@@ -264,7 +268,7 @@ final class ZarinPalRefundWorkflowService {
                     }
 
                     $err_data        = is_wp_error( $rev ) ? (array) $rev->get_error_data() : [];
-                    $zp_code         = isset( $err_data['zpCode'] ) ? (int) $err_data['zpCode'] : 0;
+                    $zp_code         = isset( $err_data['zpCode'] ) ? (int) $err_data['zpCode'] : ( isset( $err_data['sepCode'] ) ? (int) $err_data['sepCode'] : 0 );
                     $fallback_from   = 'reverse';
                     $fallback_reason = ( -62 === $zp_code )
                         ? 'reverse_ip_whitelist_required_-62'
@@ -557,18 +561,22 @@ final class ZarinPalRefundWorkflowService {
      *
      * @return array<string, mixed>|null
      */
-    public static function find_refundable_intent_for_order( int $order_id ): ?array {
+    public static function find_refundable_intent_for_order( int $order_id, string $provider_id = ZarinPalProvider::PROVIDER_ID ): ?array {
         PaymentSchemaMigration::ensure_schema();
         global $wpdb;
         if ( ! is_object( $wpdb ) || $order_id <= 0 ) {
             return null;
+        }
+        $clean_provider = strtolower( sanitize_key( $provider_id ) );
+        if ( '' === $clean_provider ) {
+            $clean_provider = ZarinPalProvider::PROVIDER_ID;
         }
         $tables = PaymentSchemaMigration::get_table_names();
         $rows   = $wpdb->get_results(
             $wpdb->prepare(
                 "SELECT * FROM `{$tables['intents']}` WHERE order_id = %d AND provider_id = %s ORDER BY id DESC LIMIT 10",
                 $order_id,
-                ZarinPalProvider::PROVIDER_ID
+                $clean_provider
             ),
             ARRAY_A
         );

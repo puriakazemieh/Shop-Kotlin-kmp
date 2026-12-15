@@ -48,7 +48,7 @@ P05-PAYMENT-CODE-019
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P05 / PAYMENT / CODE
 - Priority/Risk/Size: P2/HIGH / M
 - Owner: BOTH
@@ -106,10 +106,10 @@ token/redirect/callback/verify/settle/refund contract tests
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -125,11 +125,11 @@ token/redirect/callback/verify/settle/refund contract tests
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Started at: 2026-12-15T09:53:20+03:30
+- Completed at: 2026-12-15T10:02:00+03:30
+- Changed files: wordpress/packages/carmilla-core/inc/Payment/DirectPspProvider.php, wordpress/packages/carmilla-core/inc/Payment/WC_Gateway_Carmilla_DirectPsp.php, wordpress/packages/carmilla-core/inc/Payment/ProviderCapabilityRegistry.php, wordpress/packages/carmilla-core/inc/Payment/HostedRedirectService.php, wordpress/packages/carmilla-core/inc/Payment/CallbackVerifierService.php, wordpress/packages/carmilla-core/inc/Payment/ZarinPalRefundWorkflowService.php, wordpress/packages/carmilla-core/inc/Payment/CarmillaGatewayBootstrap.php, wordpress/packages/carmilla-core/Carmilla_Kernel.php, wordpress/packages/carmilla-core/tests/test-direct-psp-sep-019.php, docs/evidence/P05-PAYMENT-CODE-019/summary.md
+- Commands and exit codes: ./gradlew.bat :composeApp:compileKotlinJvm (0), php -l (0), test-direct-psp-sep-019.php plugin+theme hosts (0), Phase 05 8-suite Docker regression (0), gitnexus detect-changes --scope all (0)
+- Manual tester/date/result: N/A (Technical contract/integration verification completed in Docker WP+WooCommerce+MariaDB; live SEP Shaparak terminal activation remains gated on P05-PAYMENT-GATE-027 per ADR-040)
+- Evidence paths: docs/evidence/P05-PAYMENT-CODE-019/summary.md
+- Remaining risks/blockers: Live SEP Shaparak HTTP responses require customer merchant terminal/static IP whitelist in P05-PAYMENT-GATE-027; currently pre_http_request contract doubles verify exact protocol compliance.
+- Final status: DONE

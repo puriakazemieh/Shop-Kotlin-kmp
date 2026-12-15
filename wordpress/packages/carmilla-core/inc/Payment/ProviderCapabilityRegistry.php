@@ -105,21 +105,21 @@ final class ProviderCapabilityRegistry {
             ],
             'direct_psp' => [
                 'id'               => 'direct_psp',
-                'title'            => 'درگاه مستقیم بانکی (PSP)',
+                'title'            => 'درگاه مستقیم بانکی سامان (SEP)',
                 'category'         => 'psp',
                 'required_feature' => 'commerce.payment',
                 'default_gate'     => 'DISABLED',
                 'supports'         => [
                     'create'         => true,
                     'verify'         => true,
-                    'query'          => true,
+                    'query'          => false,
                     'reverse'        => true,
                     'refund'         => false,
                     'partial_refund' => false,
                     'deliver'        => false,
                     'settlement'     => true,
                 ],
-                'secret_keys' => [ 'terminal_id', 'merchant_key' ],
+                'secret_keys' => [ 'terminal_id' ],
             ],
         ];
     }

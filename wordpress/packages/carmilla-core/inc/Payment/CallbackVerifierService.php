@@ -303,14 +303,15 @@ final class CallbackVerifierService {
         }
 
         $saved_authority = trim( (string) ( $intent['provider_authority'] ?? '' ) );
-        if ( '' !== $saved_authority && ( ! in_array( $clean_provider, [ 'digipay', 'snapppay' ], true ) || '' !== $authority ) && ! hash_equals( $saved_authority, $authority ) ) {
+        if ( '' !== $saved_authority && ( ! in_array( $clean_provider, [ 'digipay', 'snapppay', 'direct_psp' ], true ) || '' !== $authority ) && ! hash_equals( $saved_authority, $authority ) ) {
             self::record_verify_failure( $intent_id, $cur_status, $host_mode, $amount_irr, $now );
             return new \WP_Error( 'AUTHORITY_MISMATCH', 'Gateway authority mismatch.', [ 'status' => 403 ] );
         }
 
         // Gateway cancellation / failure trigger cannot transition to VERIFIED.
         $upper_cb = strtoupper( $cb_status );
-        if ( in_array( $upper_cb, [ 'NOK', 'FAILED', 'CANCELLED', 'CANCELED' ], true ) ) {
+        $is_sep_failure = ( DirectPspProvider::PROVIDER_ID === $clean_provider && class_exists( DirectPspProvider::class ) && DirectPspProvider::is_callback_failure( $params ) );
+        if ( $is_sep_failure || in_array( $upper_cb, [ 'NOK', 'FAILED', 'CANCELLED', 'CANCELED' ], true ) ) {
             self::fail_intent_if_allowed( $intent_id, $cur_status, $host_mode, $amount_irr, $now );
             return new \WP_Error( 'CALLBACK_REPORTED_FAILURE', 'Gateway reported non-OK callback status.', [ 'status' => 422 ] );
         }
@@ -387,6 +388,9 @@ final class CallbackVerifierService {
         }
 
         if ( ! self::order_matches_intent_irr( $order, $amount_irr ) ) {
+            if ( 'direct_psp' === $clean_provider && class_exists( DirectPspProvider::class ) ) {
+                DirectPspProvider::reverse_payment( $provider_ref, 'post_verify_order_amount_mismatch' );
+            }
             self::record_verify_failure( $intent_id, $cur_status, $host_mode, $amount_irr, $now );
             return new \WP_Error( 'ORDER_AMOUNT_MISMATCH', 'Order total changed after intent creation.', [ 'status' => 409 ] );
         }
@@ -416,6 +420,9 @@ final class CallbackVerifierService {
         );
 
         if ( false === $updated ) {
+            if ( 'direct_psp' === $clean_provider && class_exists( DirectPspProvider::class ) ) {
+                DirectPspProvider::reverse_payment( $provider_ref, 'post_verify_persist_or_duplicate_ref_conflict' );
+            }
             self::record_verify_failure( $intent_id, $cur_status, $host_mode, $amount_irr, $now );
             return new \WP_Error( 'VERIFICATION_PERSIST_FAILED', 'Failed to persist verified payment intent (possible duplicate providerRef).', [ 'status' => 409 ] );
         }
@@ -495,6 +502,10 @@ final class CallbackVerifierService {
 
         if ( 'snapppay' === $provider_id && class_exists( SnappPayProvider::class ) ) {
             return SnappPayProvider::verify_payment( $intent, $params );
+        }
+
+        if ( 'direct_psp' === $provider_id && class_exists( DirectPspProvider::class ) ) {
+            return DirectPspProvider::verify_payment( $intent, $params );
         }
 
         return new \WP_Error( 'UNSUPPORTED_CALLBACK_PROVIDER', "No S2S verifier configured for '{$provider_id}'.", [ 'status' => 422 ] );
