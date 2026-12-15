@@ -126,9 +126,15 @@ final class CarmillaGatewayBootstrap {
         if ( ! class_exists( __NAMESPACE__ . '\CarmillaWooBlocksSupport', false ) || ! is_object( $registry ) || ! method_exists( $registry, 'register' ) ) {
             return;
         }
+        $defaults = [
+            new CarmillaWooBlocksSupport( 'zarinpal', 'درگاه پرداخت زرین‌پال' ),
+            new CarmillaWooBlocksSupport( 'digipay', 'پرداخت اعتباری دیجی‌پی (BNPL)' ),
+            new CarmillaWooBlocksSupport( 'snapppay', 'پرداخت اقساطی اسنپ‌پی (BNPL)' ),
+            new CarmillaWooBlocksSupport( 'direct_psp', 'درگاه مستقیم بانکی سامان (SEP)' ),
+        ];
         $blocks = function_exists( 'apply_filters' )
-            ? (array) apply_filters( 'carmilla_registered_blocks_methods', [] )
-            : [];
+            ? (array) apply_filters( 'carmilla_registered_blocks_methods', $defaults )
+            : $defaults;
         foreach ( $blocks as $method_support ) {
             if ( $method_support instanceof CarmillaWooBlocksSupport ) {
                 $registry->register( $method_support );
