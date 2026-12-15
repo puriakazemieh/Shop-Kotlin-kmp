@@ -1,0 +1,98 @@
+{
+  "contractProfileVersion": 1,
+  "taskId": "P05-PAYMENT-DISC-016",
+  "providerId": "snapppay",
+  "officialOriginVerified": true,
+  "authoritativeDomains": [
+    "snapppay.ir",
+    "api.snapppay.ir",
+    "portal.snapppay.ir",
+    "academy.snapppay.ir"
+  ],
+  "supportContacts": {
+    "email": "merchant-support@snapppay.ir",
+    "phone": "021-96862222"
+  },
+  "rejectedForeignLookalikes": [
+    "Non-.ir SnapPay / SnappPay gateways (e.g., US/CA merchant processors) explicitly excluded."
+  ],
+  "environments": {
+    "productionBaseUrl": "https://api.snapppay.ir",
+    "sandboxMode": "provisioned_credentials_or_assigned_staging_url",
+    "note": "Test Client ID / Client Secret and optional dedicated sandbox URL are issued via portal.snapppay.ir / merchant-support@snapppay.ir."
+  },
+  "currency": "IRR",
+  "authentication": {
+    "endpoint": "/api/online/v1/oauth/token",
+    "method": "POST",
+    "headerAuth": "Basic Base64(client_id:client_secret)",
+    "contentType": "application/x-www-form-urlencoded",
+    "grantType": "password",
+    "scope": "online-merchant",
+    "tokenTtlSeconds": 3600,
+    "cachePolicy": "Respect expires_in lifecycle and re-auth on 401; never expose token to client/browser."
+  },
+  "signatureAndCallbackBoundary": {
+    "callbackParams": [
+      "transactionId",
+      "state"
+    ],
+    "callbackTrusted": false,
+    "verificationRule": "Callback URL params are untrusted; bind Carmilla signed callbackState HMAC/nonce and confirm via S2S Bearer JWT /verify."
+  },
+  "endpoints": {
+    "eligible": {
+      "method": "GET",
+      "path": "/api/online/offer/v1/eligible",
+      "purpose": "Pre-checkout BNPL eligibility check for integer IRR amount."
+    },
+    "token": {
+      "method": "POST",
+      "path": "/api/online/payment/v1/token",
+      "purpose": "Issues paymentToken & paymentPageUrl; requires unique 5-10 char transactionId and returnURL."
+    },
+    "verify": {
+      "method": "POST",
+      "path": "/api/online/payment/v1/verify",
+      "timeoutSeconds": 30,
+      "purpose": "Server-to-server verification prior to settlement."
+    },
+    "settle": {
+      "method": "POST",
+      "path": "/api/online/payment/v1/settle",
+      "purpose": "Mandatory post-verify settlement/delivery confirmation finalizing merchant payout."
+    },
+    "status": {
+      "method": "POST",
+      "path": "/api/online/payment/v1/status",
+      "purpose": "Authoritative status inquiry recovery (VERIFY -> Settle, PENDING -> retry Verify)."
+    },
+    "revert": {
+      "method": "POST",
+      "path": "/api/online/payment/v1/revert",
+      "preSettleOnly": true,
+      "purpose": "Full cancellation/reversal permitted only before settle."
+    },
+    "cancel": {
+      "method": "POST",
+      "path": "/api/online/payment/v1/cancel",
+      "postSettle": true,
+      "purpose": "Irreversible full cancellation after settle."
+    },
+    "update": {
+      "method": "POST",
+      "path": "/api/online/payment/v1/update",
+      "postSettlePartial": true,
+      "purpose": "Post-settle partial refund / basket amount reduction (new amount < original total)."
+    }
+  },
+  "slaAndTimeouts": {
+    "verifyTimeoutSeconds": 30,
+    "timeoutRecoveryFlow": "On 30s timeout during verify, invoke status inquiry: if VERIFY -> settle; if PENDING -> retry verify; else fail.",
+    "transactionIdLengthRange": [
+      5,
+      10
+    ]
+  },
+  "defaultActivationPolicy": "DISABLED_UNTIL_GATE_AND_SANDBOX_CREDENTIALS"
+}

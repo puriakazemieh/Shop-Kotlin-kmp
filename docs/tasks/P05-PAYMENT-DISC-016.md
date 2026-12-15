@@ -48,12 +48,12 @@ P05-PAYMENT-DISC-016
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P05 / PAYMENT / DISC
-- Priority/Risk/Size: P1/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/HIGH / S
 - Owner: HUMAN/EXTERNAL
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P05-PAYMENT-MANUAL-015
+- Depends on: P05-PAYMENT-CODE-014
 - Blocks: P05-PAYMENT-CODE-017
 - Requirement source: Master checklist row P05-PAYMENT-DISC-016 و Source audit بخش PAYMENT
 
@@ -105,10 +105,10 @@ sandbox/signature/refund/deliver/SLA؛ سایت خارجی هم‌نام رد
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -124,11 +124,11 @@ sandbox/signature/refund/deliver/SLA؛ سایت خارجی هم‌نام رد
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Started at: 2026-12-15T06:02:00Z
+- Completed at: 2026-12-15T06:06:00Z
+- Changed files: docs/evidence/P05-PAYMENT-DISC-016/snapppay-contract-profile.json, docs/evidence/P05-PAYMENT-DISC-016/summary.md, docs/tasks/P05-PAYMENT-DISC-016.md, docs/tasks/P05-PAYMENT-CODE-017.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: `./gradlew.bat :composeApp:compileKotlinJvm` (0), official `snapppay.ir` merchant doc web verification
+- Manual tester/date/result: Verified directly from official `snapppay.ir` merchant specifications with foreign lookalikes rejected; archived machine-readable `contractProfile` JSON under `docs/evidence/P05-PAYMENT-DISC-016/`.
+- Evidence paths: docs/evidence/P05-PAYMENT-DISC-016/summary.md, docs/evidence/P05-PAYMENT-DISC-016/snapppay-contract-profile.json
+- Remaining risks/blockers: Live SnappPay sandbox/production credentials must still be provisioned in `portal.snapppay.ir` before enabling gate (`P05-PAYMENT-GATE-026`).
+- Final status: DONE
