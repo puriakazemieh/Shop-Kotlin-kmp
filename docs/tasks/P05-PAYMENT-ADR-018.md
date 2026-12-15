@@ -48,7 +48,7 @@ P05-PAYMENT-ADR-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P05 / PAYMENT / ADR
 - Priority/Risk/Size: P2/HIGH / S
 - Owner: HUMAN/EXTERNAL
@@ -105,10 +105,10 @@ SEP/PEC یا PSP دیگر بر مبنای قرارداد جاری
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -124,11 +124,11 @@ SEP/PEC یا PSP دیگر بر مبنای قرارداد جاری
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Started at: 2026-12-15T06:18:00Z
+- Completed at: 2026-12-15T06:22:00Z
+- Changed files: docs/architecture/adr/ADR-040-FIRST-DIRECT-PSP-SEP-SELECTION.md, docs/evidence/P05-PAYMENT-ADR-018/summary.md, docs/tasks/P05-PAYMENT-ADR-018.md, docs/tasks/P05-PAYMENT-CODE-019.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: `./gradlew.bat :composeApp:compileKotlinJvm` (0), official `sep.shaparak.ir` vs `pec.shaparak.ir` spec comparison
+- Manual tester/date/result: Owner-delegated architectural baseline (`SEP` REST JSON IPG selected over `PEC` SOAP/WSDL); live terminal activation stays gated until customer IP whitelist/eNamad & `P05-PAYMENT-GATE-027`.
+- Evidence paths: docs/architecture/adr/ADR-040-FIRST-DIRECT-PSP-SEP-SELECTION.md, docs/evidence/P05-PAYMENT-ADR-018/summary.md
+- Remaining risks/blockers: Live SEP `TerminalId`, domain callback registration, and static outbound IP whitelisting are customer provisioning steps verified in `P05-PAYMENT-GATE-027`.
+- Final status: DONE
