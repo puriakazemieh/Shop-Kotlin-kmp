@@ -55,6 +55,12 @@ final class CarmillaGatewayBootstrap {
                 require_once $dp_path;
             }
         }
+        if ( class_exists( __NAMESPACE__ . '\AbstractCarmillaWooGateway', false ) && ! class_exists( __NAMESPACE__ . '\WC_Gateway_Carmilla_SnappPay', false ) ) {
+            $sp_path = __DIR__ . '/WC_Gateway_Carmilla_SnappPay.php';
+            if ( file_exists( $sp_path ) ) {
+                require_once $sp_path;
+            }
+        }
         if ( class_exists( '\Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType' )
             && ! class_exists( __NAMESPACE__ . '\CarmillaWooBlocksSupport', false ) ) {
             $path = __DIR__ . '/CarmillaWooBlocksSupport.php';
@@ -83,6 +89,9 @@ final class CarmillaGatewayBootstrap {
         }
         if ( class_exists( __NAMESPACE__ . '\WC_Gateway_Carmilla_DigiPay', false ) ) {
             $default_gateways[] = new WC_Gateway_Carmilla_DigiPay();
+        }
+        if ( class_exists( __NAMESPACE__ . '\WC_Gateway_Carmilla_SnappPay', false ) ) {
+            $default_gateways[] = new WC_Gateway_Carmilla_SnappPay();
         }
 
         $carmilla_gateways = function_exists( 'apply_filters' )

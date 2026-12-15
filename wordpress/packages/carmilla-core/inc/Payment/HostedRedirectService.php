@@ -226,6 +226,51 @@ final class HostedRedirectService {
                 [ '%s', '%s' ],
                 [ '%s' ]
             );
+        } elseif ( $initiate_provider
+            && 'snapppay' === $provider_id
+            && '' === trim( (string) ( $row['provider_authority'] ?? '' ) )
+            && class_exists( SnappPayProvider::class )
+        ) {
+            $order      = ( function_exists( 'wc_get_order' ) && (int) ( $row['order_id'] ?? 0 ) > 0 ) ? wc_get_order( (int) $row['order_id'] ) : null;
+            $cart_items = [];
+            if ( $order instanceof \WC_Order ) {
+                foreach ( $order->get_items() as $item ) {
+                    if ( method_exists( $item, 'get_name' ) && method_exists( $item, 'get_total' ) ) {
+                        $cnt        = max( 1, method_exists( $item, 'get_quantity' ) ? (int) $item->get_quantity() : 1 );
+                        $item_units = (int) round( (float) $item->get_total() );
+                        $item_irr   = ( Money::CURRENCY_IRT === strtoupper( (string) $order->get_currency() ) )
+                            ? Money::fromToman( max( 0, $item_units ) )->toRial()
+                            : Money::fromRial( max( 0, $item_units ) )->toRial();
+                        $cart_items[] = [
+                            'id'             => method_exists( $item, 'get_product_id' ) ? (int) $item->get_product_id() : 1,
+                            'name'           => (string) $item->get_name(),
+                            'count'          => $cnt,
+                            'amount'         => (int) floor( max( 0, $item_irr ) / $cnt ),
+                            'category'       => 'digital_commerce',
+                            'commissionType' => 100,
+                        ];
+                    }
+                }
+            }
+            $req = SnappPayProvider::request_payment_token(
+                $row,
+                (string) ( $callback_state['callbackUrl'] ?? '' ),
+                $cart_items
+            );
+            if ( is_wp_error( $req ) ) {
+                return $req;
+            }
+            $ptok                      = (string) ( $req['paymentToken'] ?? '' );
+            $row['provider_authority'] = $ptok;
+            global $wpdb;
+            $tables = PaymentSchemaMigration::get_table_names();
+            $wpdb->update(
+                $tables['intents'],
+                [ 'provider_authority' => $ptok, 'updated_at' => gmdate( 'Y-m-d H:i:s' ) ],
+                [ 'intent_id' => (string) $row['intent_id'] ],
+                [ '%s', '%s' ],
+                [ '%s' ]
+            );
         }
 
         $checkout_url = self::resolve_safe_checkout_url( $row, $clean_token );
@@ -315,6 +360,11 @@ final class HostedRedirectService {
                 : ( 'https://payment.zarinpal.com/pg/StartPay/' . rawurlencode( $authority ) );
         } elseif ( 'digipay' === $pid && class_exists( DigiPayProvider::class ) ) {
             $saved = DigiPayProvider::get_saved_redirect_url( (string) ( $row['intent_id'] ?? '' ) );
+            if ( '' !== $saved ) {
+                $url = $saved;
+            }
+        } elseif ( 'snapppay' === $pid && class_exists( SnappPayProvider::class ) ) {
+            $saved = SnappPayProvider::get_saved_payment_page_url( (string) ( $row['intent_id'] ?? '' ) );
             if ( '' !== $saved ) {
                 $url = $saved;
             }

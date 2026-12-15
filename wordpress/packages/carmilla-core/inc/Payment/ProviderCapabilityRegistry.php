@@ -175,6 +175,8 @@ final class ProviderCapabilityRegistry {
                 $disabled_reason = 'گیت انتشار این روش پرداخت هنوز تأیید نشده است.';
             } elseif ( ! $configured ) {
                 $disabled_reason = 'اطلاعات پذیرنده این درگاه در سرور پیکربندی نشده است.';
+            } elseif ( 'snapppay' === $provider_id && ! self::is_snapppay_contract_profile_verified( $gate_override ) ) {
+                $disabled_reason = 'پروفایل قرارداد رسمی اسنپ‌پی (contractProfile) هنوز تأیید نشده است.';
             }
 
             $available = ( null === $disabled_reason );
@@ -227,6 +229,25 @@ final class ProviderCapabilityRegistry {
             }
         }
         return true;
+    }
+
+    /**
+     * Enforces P05-PAYMENT-CODE-017 rule: SnappPay remains disabled unless contractProfile is explicitly verified.
+     *
+     * @param array<string, mixed> $gate_override
+     */
+    private static function is_snapppay_contract_profile_verified( array $gate_override ): bool {
+        if ( array_key_exists( 'contractProfileVerified', $gate_override ) ) {
+            return (bool) $gate_override['contractProfileVerified'];
+        }
+        $opt = function_exists( 'get_option' ) ? get_option( 'carmilla_snapppay_contract_profile', null ) : null;
+        if ( is_array( $opt ) && ! empty( $opt['officialOriginVerified'] ) ) {
+            $domains = isset( $opt['authoritativeDomains'] ) && is_array( $opt['authoritativeDomains'] )
+                ? $opt['authoritativeDomains']
+                : [];
+            return in_array( 'snapppay.ir', $domains, true );
+        }
+        return false;
     }
 }
 

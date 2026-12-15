@@ -303,7 +303,7 @@ final class CallbackVerifierService {
         }
 
         $saved_authority = trim( (string) ( $intent['provider_authority'] ?? '' ) );
-        if ( '' !== $saved_authority && ( 'digipay' !== $clean_provider || '' !== $authority ) && ! hash_equals( $saved_authority, $authority ) ) {
+        if ( '' !== $saved_authority && ( ! in_array( $clean_provider, [ 'digipay', 'snapppay' ], true ) || '' !== $authority ) && ! hash_equals( $saved_authority, $authority ) ) {
             self::record_verify_failure( $intent_id, $cur_status, $host_mode, $amount_irr, $now );
             return new \WP_Error( 'AUTHORITY_MISMATCH', 'Gateway authority mismatch.', [ 'status' => 403 ] );
         }
@@ -491,6 +491,10 @@ final class CallbackVerifierService {
 
         if ( 'digipay' === $provider_id && class_exists( DigiPayProvider::class ) ) {
             return DigiPayProvider::verify_payment( $intent, $params );
+        }
+
+        if ( 'snapppay' === $provider_id && class_exists( SnappPayProvider::class ) ) {
+            return SnappPayProvider::verify_payment( $intent, $params );
         }
 
         return new \WP_Error( 'UNSUPPORTED_CALLBACK_PROVIDER', "No S2S verifier configured for '{$provider_id}'.", [ 'status' => 422 ] );
