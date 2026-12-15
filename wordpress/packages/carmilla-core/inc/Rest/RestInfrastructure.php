@@ -515,13 +515,29 @@ class RestInfrastructure {
      * @param string $route
      * @return string|null Canonical feature identifier or null if unrestricted.
      */
-    public static function feature_for_route( $route ): ?string {
+    public static function feature_for_route( $route, string $method = '' ): ?string {
         $route = '/' . ltrim( (string) $route, '/' );
         $api_pos = strpos( $route, '/api/' );
         if ( false === $api_pos ) {
             return null;
         }
-        $path = substr( $route, $api_pos );
+        $path        = substr( $route, $api_pos );
+        $upper_meth  = strtoupper( trim( $method ) );
+
+        // Post-sale administration (refunds, manual-review resolution, reconciliation, mismatches,
+        // settlement ledger/CSV export) uses strict admin permission callbacks and MUST remain
+        // accessible even when new sales (`commerce.core` / `commerce.payment`) are switched off.
+        if ( '/api/admin/payments' === $path || strpos( $path, '/api/admin/payments/' ) === 0 ) {
+            return null;
+        }
+        // In-flight payment callbacks, opaque result viewer, and owner session status lookup
+        // must remain reachable for previously initiated orders without allowing new checkout sessions.
+        if ( strpos( $path, '/api/payments/callback/' ) === 0 || '/api/payments/result' === $path ) {
+            return null;
+        }
+        if ( 'GET' === $upper_meth && 1 === preg_match( '#^/api/payments/sessions/[a-zA-Z0-9_-]+$#', $path ) ) {
+            return null;
+        }
 
         $map = [
             '/api/admin/psych-tests' => 'psych.tests',
@@ -585,7 +601,8 @@ class RestInfrastructure {
             return $result;
         }
 
-        $feature = self::feature_for_route( $request->get_route() );
+        $method  = method_exists( $request, 'get_method' ) ? (string) $request->get_method() : '';
+        $feature = self::feature_for_route( $request->get_route(), $method );
         if ( $feature === null ) {
             return $result;
         }

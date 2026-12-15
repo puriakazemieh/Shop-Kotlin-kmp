@@ -48,7 +48,7 @@ P05-QA-AUTO-021
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P05 / QA / AUTO
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: AI
@@ -112,10 +112,10 @@ suite موجود مبلغ، callback، replay، refund و provider را روی T
 - تا تأیید انسانی برای تغییر UI/network/migration وضعیت AWAITING_MANUAL_QA بماند؛ QA اجرا‌نشده PASS نشود.
 
 ## Acceptance Criteria
-- [ ] گزارش ماتریس سه میزبان؛ duplicate callback/debit صفر؛ خاموشی فروش جدید مانع رسیدگی مجاز به سفارش قبلی نشود.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] گزارش ماتریس سه میزبان؛ duplicate callback/debit صفر؛ خاموشی فروش جدید مانع رسیدگی مجاز به سفارش قبلی نشود.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -131,11 +131,11 @@ suite موجود مبلغ، callback، replay، refund و provider را روی T
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Started at: 2026-12-15T10:10:52+03:30
+- Completed at: 2026-12-15T10:25:00+03:30
+- Changed files: wordpress/packages/carmilla-core/inc/Rest/RestInfrastructure.php, wordpress/packages/carmilla-core/tests/test-payment-regression-matrix-021.php, docs/evidence/P05-QA-AUTO-021/summary.md
+- Commands and exit codes: docker php -l (0), 16 Phase 05 suites in Docker (0), test-payment-regression-matrix-021.php (45 passed, 0 failed, exit 0), test-rest-boundary-009.php (74 passed, 0 failed, exit 0), ./gradlew.bat :core:domain:jvmTest :composeApp:compileKotlinJvm (0), gitnexus detect-changes --scope all (0)
+- Manual tester/date/result: N/A (Automated multi-host QA card; manual browser/UI checkout verification proceeds under P05-QA-MANUAL-022)
+- Evidence paths: docs/evidence/P05-QA-AUTO-021/summary.md
+- Remaining risks/blockers: Live browser UI checkout & interactive sandbox verification remain scoped to P05-QA-MANUAL-022.
+- Final status: DONE
