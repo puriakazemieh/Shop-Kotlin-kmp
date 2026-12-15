@@ -78,6 +78,27 @@ final class CheckoutSessionService {
             return $order;
         }
 
+        if ( class_exists( PaymentPolicyRouter::class ) ) {
+            $raw_platform = isset( $body['platform'] ) && is_string( $body['platform'] )
+                ? $body['platform']
+                : ( isset( $_SERVER['HTTP_X_CARMILLA_PLATFORM'] ) ? (string) $_SERVER['HTTP_X_CARMILLA_PLATFORM'] : 'web' );
+            $policy       = PaymentPolicyRouter::evaluate( [
+                'order'      => $order,
+                'platform'   => $raw_platform,
+                'providerId' => $provider_id,
+            ] );
+            if ( empty( $policy['allowed'] ) ) {
+                return new \WP_Error(
+                    'PAYMENT_POLICY_BLOCKED',
+                    (string) ( $policy['deniedReason'] ?? 'Payment method is blocked by product/platform policy.' ),
+                    [
+                        'status' => 422,
+                        'policy' => $policy,
+                    ]
+                );
+            }
+        }
+
         $money = self::recalculate_order_money( $order );
         if ( is_wp_error( $money ) ) {
             return $money;
@@ -183,11 +204,38 @@ final class CheckoutSessionService {
      * @return array<string, mixed>
      */
     public static function get_methods( array $context = [] ): array {
-        $by_id = ProviderCapabilityRegistry::get_checkout_methods_view( $context );
-        return [
+        $by_id  = ProviderCapabilityRegistry::get_checkout_methods_view( $context );
+        $policy = null;
+
+        if ( class_exists( PaymentPolicyRouter::class ) ) {
+            $policy_args = [
+                'platform' => isset( $context['platform'] ) ? (string) $context['platform'] : 'web',
+            ];
+            $order_id = isset( $context['orderId'] ) ? (int) $context['orderId'] : 0;
+            $uid      = isset( $context['userId'] ) ? (int) $context['userId'] : ( function_exists( 'get_current_user_id' ) ? (int) get_current_user_id() : 0 );
+            if ( $order_id > 0 && $uid > 0 && function_exists( 'wc_get_order' ) ) {
+                $ord = wc_get_order( $order_id );
+                if ( $ord instanceof \WC_Order && ( (int) $ord->get_customer_id() === $uid || current_user_can( 'manage_options' ) ) ) {
+                    $policy_args['order'] = $ord;
+                }
+            } elseif ( ! empty( $context['items'] ) && is_array( $context['items'] ) ) {
+                $policy_args['items'] = $context['items'];
+            } elseif ( ! empty( $context['basketKind'] ) && is_string( $context['basketKind'] ) ) {
+                $policy_args['basketKind'] = $context['basketKind'];
+            }
+
+            $policy = PaymentPolicyRouter::evaluate( $policy_args );
+            $by_id  = PaymentPolicyRouter::apply_to_methods_view( $by_id, $policy );
+        }
+
+        $resp = [
             'hostMode' => RestInfrastructure::get_provider_mode(),
             'methods'  => array_values( $by_id ),
         ];
+        if ( null !== $policy ) {
+            $resp['policy'] = $policy;
+        }
+        return $resp;
     }
 
     /**

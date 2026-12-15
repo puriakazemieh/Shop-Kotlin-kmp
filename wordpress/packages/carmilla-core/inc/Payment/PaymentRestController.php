@@ -80,6 +80,12 @@ final class PaymentRestController {
             'permission_callback' => '__return_true',
         ] );
 
+        RestInfrastructure::register_route( '/api/payments/policy/evaluate', [
+            'methods'             => 'POST',
+            'callback'            => [ self::class, 'evaluate_policy' ],
+            'permission_callback' => '__return_true',
+        ] );
+
         RestInfrastructure::register_route( '/api/admin/payments/inquiry', [
             'methods'             => 'POST',
             'callback'            => [ self::class, 'inquire_payment' ],
@@ -256,7 +262,57 @@ final class PaymentRestController {
         if ( is_string( $country ) && '' !== trim( $country ) ) {
             $context['country'] = sanitize_text_field( $country );
         }
+        $platform = $request->get_param( 'platform' );
+        if ( ! is_string( $platform ) || '' === trim( $platform ) ) {
+            $platform = (string) $request->get_header( 'X-Carmilla-Platform' );
+        }
+        if ( '' !== trim( (string) $platform ) ) {
+            $context['platform'] = sanitize_text_field( (string) $platform );
+        }
+        $basket_kind = $request->get_param( 'basketKind' );
+        if ( is_string( $basket_kind ) && '' !== trim( $basket_kind ) ) {
+            $context['basketKind'] = sanitize_text_field( $basket_kind );
+        }
+        $order_id = (int) ( $request->get_param( 'orderId' ) ?? 0 );
+        if ( $order_id > 0 && is_user_logged_in() ) {
+            $context['orderId'] = $order_id;
+            $context['userId']  = get_current_user_id();
+        }
         return new \WP_REST_Response( CheckoutSessionService::get_methods( $context ), 200 );
+    }
+
+    public static function evaluate_policy( \WP_REST_Request $request ): \WP_REST_Response {
+        $body     = (array) $request->get_json_params();
+        $platform = (string) ( $body['platform'] ?? $request->get_header( 'X-Carmilla-Platform' ) ?? 'web' );
+        $provider = isset( $body['providerId'] ) ? (string) $body['providerId'] : null;
+        $order_id = isset( $body['orderId'] ) ? (int) $body['orderId'] : 0;
+
+        $args = [
+            'platform' => $platform,
+        ];
+        if ( null !== $provider && '' !== trim( $provider ) ) {
+            $args['providerId'] = $provider;
+        }
+
+        if ( $order_id > 0 ) {
+            if ( ! is_user_logged_in() ) {
+                return RestInfrastructure::error_response( 'UNAUTHORIZED', 'Authentication required to inspect an order.', 401, (string) $request->get_route() );
+            }
+            $order = function_exists( 'wc_get_order' ) ? wc_get_order( $order_id ) : null;
+            if ( ! ( $order instanceof \WC_Order ) ) {
+                return RestInfrastructure::error_response( 'ORDER_NOT_FOUND', 'Order not found.', 404, (string) $request->get_route() );
+            }
+            if ( (int) $order->get_customer_id() !== get_current_user_id() && ! self::require_payment_admin() ) {
+                return RestInfrastructure::error_response( 'FORBIDDEN', 'Order does not belong to the authenticated customer.', 403, (string) $request->get_route() );
+            }
+            $args['order'] = $order;
+        } elseif ( ! empty( $body['items'] ) && is_array( $body['items'] ) ) {
+            $args['items'] = $body['items'];
+        } elseif ( ! empty( $body['basketKind'] ) && is_string( $body['basketKind'] ) ) {
+            $args['basketKind'] = $body['basketKind'];
+        }
+
+        return new \WP_REST_Response( PaymentPolicyRouter::evaluate( $args ), 200 );
     }
 
     public static function inquire_payment( \WP_REST_Request $request ): \WP_REST_Response {

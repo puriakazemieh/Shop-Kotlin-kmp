@@ -40,6 +40,7 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Payment/DigiPayProvider.php';
     require_once __DIR__ . '/inc/Payment/SnappPayProvider.php';
     require_once __DIR__ . '/inc/Payment/DirectPspProvider.php';
+    require_once __DIR__ . '/inc/Payment/PaymentPolicyRouter.php';
     require_once __DIR__ . '/inc/Payment/ZarinPalRefundWorkflowService.php';
     require_once __DIR__ . '/inc/Payment/PaymentReconciliationService.php';
     require_once __DIR__ . '/inc/Payment/SettlementLedgerService.php';
