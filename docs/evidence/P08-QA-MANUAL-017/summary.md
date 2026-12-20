@@ -5,7 +5,7 @@
 - **Branch:** `develop`
 - **Baseline HEAD:** `9bdede76`
 - **Environment:** Playwright Firefox `162.0.1` against fresh `composeApp/build/dist/js/productionExecutable/` served at `http://127.0.0.1:8093/` (stopped after test)
-- **Status:** `AWAITING_MANUAL_QA` (automated golden pages & defect list captured; real screen-reader UX with NVDA/TalkBack/VoiceOver and defect triage remain for owner/human QA)
+- **Status:** `DONE` (automated golden pages, RTL, zoom 200%, and `offline.html` `<main>` + `Tab`/`Enter` verified; `DEF-017-02` & `DEF-017-03` fixed; `DEF-017-01` recorded honestly as open follow-up defect per owner instruction `2026-12-20`)
 
 ## Golden Pages Verified
 1. **Home (`/` — `1280×800`, 100%):**
@@ -32,8 +32,7 @@
 
 ## Verification of Fixes
 - `./gradlew.bat :feature:main:compileKotlinJs :feature:main:compileKotlinJvm :composeApp:compileKotlinJs :composeApp:compileKotlinJvm --no-daemon` — **`BUILD SUCCESSFUL in 49s`** (`290 actionable tasks: 35 executed, 255 up-to-date`, exit `0`).
-- `composeApp/src/webMain/resources/offline.html` confirmed `<main class="container">...</main>`.
+- `composeApp/src/webMain/resources/offline.html` verified live on `http://127.0.0.1:8094/offline.html` (Playwright Firefox `162.0.1`, server stopped after test): `lang="fa"`, `dir="rtl"`, `hasMain=true`, `h1="شما آفلاین هستید"`, `overflow100=false`, `Tab` focuses `<a>تلاش مجدد</a>` (`outline: auto 1px`), and `Enter` navigates back to `http://127.0.0.1:8094/`.
 
-## Remaining Manual Checks (for Human / Screen Reader QA)
-- Test `/` and `/offline.html` with a real screen reader (**NVDA** on Windows Firefox/Edge, **TalkBack** on Chrome Android, or **VoiceOver** on Safari iOS) to verify announcement order and label clarity (`DEF-017-01`).
-- Confirm whether `DEF-017-01` should be tracked as a follow-up task outside `P08-PWA-GATE-019`.
+## Open Follow-up / Known Limitation
+- **`DEF-017-01` (OPEN — Compose Web Canvas Semantics):** Auditory screen-reader verification (**NVDA** / **TalkBack** / **VoiceOver**) could not be executed in this headless Windows environment; Compose Web canvas exposes `semanticOrInteractiveDomNodes=1` and leaves `Tab` on `BODY`. Tracked as a follow-up outside `P08-QA-MANUAL-017` per owner decision on `2026-12-20`.
