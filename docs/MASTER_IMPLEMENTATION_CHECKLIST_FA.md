@@ -927,7 +927,7 @@ Taskهای `P05-PAYMENT-GATE-025` تا `027` اگر provider هنوز انتخا
 | [x] | `P06-MESSAGE-DATA-002` | BOTH | P0/HIGH | تنظیمات امن پیام‌رسانی با مالکیت سایت و مجوز قابلیت | دو پنل یک وضعیت داشته باشند؛ capability/nonce/sanitize و redaction؛ خاموشی یا تعویض میزبان credential و داده را حذف نکند ([شواهد](evidence/P06-MESSAGE-DATA-002/summary.md)). |
 | [x] | `P06-MESSAGE-CODE-003` | BOTH | P0/HIGH | پنل `Carmilla → Integrations` با capability اختصاصی | SMS/Email/Templates/Health/Test tabs ([شواهد](evidence/P06-MESSAGE-CODE-003/summary.md)) |
 | [x] | `P06-MESSAGE-CODE-004` | AI | P0/MEDIUM | `wp_mail` adapter پیش‌فرض | با SMTP plugin متداول کار کند ([شواهد](evidence/P06-MESSAGE-CODE-004/summary.md)) |
-| [ ] | `P06-MESSAGE-CODE-005` | BOTH | P0/HIGH | Generic SMS HTTP adapter با method/auth/header/body mapping | API key masked؛ success code/message ID configurable |
+| [x] | `P06-MESSAGE-CODE-005` | BOTH | P0/HIGH | Generic SMS HTTP adapter با method/auth/header/body mapping | API key masked؛ success code/message ID configurable ([شواهد](evidence/P06-MESSAGE-CODE-005/summary.md)) |
 | [ ] | `P06-MESSAGE-CODE-006` | BOTH | P1/HIGH | Generic Email REST/SMTP configuration | TLS/port/from/credential validation |
 | [ ] | `P06-SECURITY-CODE-007` | BOTH | P0/HIGH | secret encryption/masking/rotation؛ key خارج DB | REST/export/backup عمومی secret ندارد |
 | [ ] | `P06-SECURITY-SEC-008` | BOTH | P0/HIGH | SSRF defense برای URL دلخواه | HTTPS؛ private/loopback/metadata/redirect ناامن رد |

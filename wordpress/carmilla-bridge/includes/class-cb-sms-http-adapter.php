@@ -14,20 +14,23 @@ class CB_SMS_HTTP_Adapter {
     public static function send($to, $message) {
         $settings = get_option('carmilla_message_settings', []);
         
-        $api_url = $settings['sms_api_url'] ?? '';
+        $api_url       = trim((string) ($settings['sms_api_url'] ?? ''));
         $encrypted_key = $settings['sms_api_key'] ?? '';
-        $api_key = \Carmilla\Core\Settings\MessageSettings::decrypt_secret($encrypted_key);
-        $method  = $settings['sms_method'] ?? 'POST';
+        $api_key       = \Carmilla\Core\Settings\MessageSettings::decrypt_secret($encrypted_key);
+        $method        = strtoupper(trim((string) ($settings['sms_method'] ?? 'POST')));
+        if (!in_array($method, ['POST', 'PUT', 'GET'], true)) {
+            $method = 'POST';
+        }
 
-        if (empty($api_url) || strpos($api_url, 'https://') !== 0) {
+        if ('' === $api_url || 0 !== strpos(strtolower($api_url), 'https://')) {
             return new WP_Error('invalid_config', 'SMS provider URL must be configured and use HTTPS.');
         }
-        if ( '' === $api_key ) {
+        if ('' === $api_key) {
             return new WP_Error('invalid_config', 'SMS provider key is unavailable; configure a site-specific secret key and re-enter the credential.');
         }
 
-        // Masking the API key in any logged context
-        $masked_key = !empty($api_key) ? substr($api_key, 0, 4) . '***' : '';
+        // Mask the API key safely (never expose full short keys).
+        $masked_key = strlen($api_key) > 6 ? substr($api_key, 0, 4) . '***' : '***';
 
         $headers = [
             'Content-Type' => 'application/json',
@@ -40,10 +43,10 @@ class CB_SMS_HTTP_Adapter {
         ];
 
         $args = [
-            'method'  => $method,
-            'headers' => $headers,
-            'body'    => json_encode($body),
-            'timeout' => 15,
+            'method'      => $method,
+            'headers'     => $headers,
+            'body'        => wp_json_encode($body),
+            'timeout'     => 15,
             'redirection' => 0 // Prevent unsafe redirects
         ];
 
@@ -63,11 +66,17 @@ class CB_SMS_HTTP_Adapter {
         }
 
         $body_response = json_decode(wp_remote_retrieve_body($response), true);
-        $message_id = $body_response['message_id'] ?? 'unknown';
+        $id_field      = sanitize_key((string) ($settings['sms_message_id_field'] ?? 'message_id'));
+        if ('' === $id_field) {
+            $id_field = 'message_id';
+        }
+        $message_id = (is_array($body_response) && isset($body_response[$id_field]))
+            ? (string) $body_response[$id_field]
+            : ((is_array($body_response) && isset($body_response['message_id'])) ? (string) $body_response['message_id'] : 'unknown');
 
         return [
-            'success' => true,
-            'message_id' => $message_id,
+            'success'         => true,
+            'message_id'      => $message_id,
             'masked_key_used' => $masked_key
         ];
     }
