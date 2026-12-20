@@ -118,46 +118,91 @@ class MessageSettings {
     }
 
     /**
-     * Sanitizes incoming settings.
+     * Returns redacted site-owned messaging settings safe for admin panel display.
+     * Never returns plaintext or ciphertext secrets.
+     *
+     * @return array<string, mixed>
+     */
+    public static function get_redacted_settings(): array {
+        $raw = get_option(self::OPTION_NAME, []);
+        $raw = is_array($raw) ? $raw : [];
+
+        $out = [];
+        foreach (['sms_provider', 'sms_api_url', 'sms_method', 'sms_success_code', 'email_provider', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_secure', 'email_from', 'email_from_name', 'sms_template', 'email_template'] as $field) {
+            if (array_key_exists($field, $raw)) {
+                $out[$field] = $raw[$field];
+            }
+        }
+        $out['sms_api_key_configured'] = !empty($raw['sms_api_key']);
+        $out['smtp_pass_configured']   = !empty($raw['smtp_pass']);
+
+        return $out;
+    }
+
+    private static function is_encrypted_payload(string $value): bool {
+        return '' !== $value
+            && 0 === strlen($value) % 2
+            && ctype_xdigit($value)
+            && '' !== self::decrypt_secret($value);
+    }
+
+    /**
+     * Sanitizes incoming settings while preserving fields omitted by partial tab saves.
      */
     public function sanitize_settings($input) {
-        $sanitized = [];
+        $input        = is_array($input) ? $input : [];
+        $old_settings = get_option(self::OPTION_NAME, []);
+        $sanitized    = is_array($old_settings) ? $old_settings : [];
+
         if (isset($input['sms_provider'])) {
             $sanitized['sms_provider'] = sanitize_text_field($input['sms_provider']);
         }
-        if (isset($input['sms_api_key'])) {
-            // Keep the previous key if not updated
-            if (empty($input['sms_api_key'])) {
-                $old_settings = get_option(self::OPTION_NAME, []);
-                $sanitized['sms_api_key'] = $old_settings['sms_api_key'] ?? '';
+        if (array_key_exists('sms_api_key', $input)) {
+            $old_key = (string) ($sanitized['sms_api_key'] ?? '');
+            $in_key  = is_string($input['sms_api_key']) ? $input['sms_api_key'] : '';
+            // Keep the previous key if omitted/empty, unchanged, or already encrypted by WP update_option->add_option double-sanitize.
+            if ('' === $in_key || ('' !== $old_key && hash_equals($old_key, $in_key))) {
+                $sanitized['sms_api_key'] = $old_key;
+            } elseif (self::is_encrypted_payload($in_key)) {
+                $sanitized['sms_api_key'] = $in_key;
             } else {
-                $encrypted = self::encrypt_secret(sanitize_text_field($input['sms_api_key']));
+                $encrypted = self::encrypt_secret(sanitize_text_field($in_key));
                 if ( '' === $encrypted && function_exists('add_settings_error') ) {
                     add_settings_error(self::OPTION_NAME, 'missing_secret_key', 'Configure a site-specific secret key before saving messaging credentials.');
                 }
-                $old_settings = get_option(self::OPTION_NAME, []);
-                $sanitized['sms_api_key'] = '' !== $encrypted ? $encrypted : ($old_settings['sms_api_key'] ?? '');
+                $sanitized['sms_api_key'] = '' !== $encrypted ? $encrypted : $old_key;
             }
         }
         if (isset($input['email_provider'])) {
             $sanitized['email_provider'] = sanitize_text_field($input['email_provider']);
         }
-        if (isset($input['smtp_pass'])) {
-            if (empty($input['smtp_pass'])) {
-                $old_settings = get_option(self::OPTION_NAME, []);
-                $sanitized['smtp_pass'] = $old_settings['smtp_pass'] ?? '';
+        if (array_key_exists('smtp_pass', $input)) {
+            $old_pass = (string) ($sanitized['smtp_pass'] ?? '');
+            $in_pass  = is_string($input['smtp_pass']) ? $input['smtp_pass'] : '';
+            if ('' === $in_pass || ('' !== $old_pass && hash_equals($old_pass, $in_pass))) {
+                $sanitized['smtp_pass'] = $old_pass;
+            } elseif (self::is_encrypted_payload($in_pass)) {
+                $sanitized['smtp_pass'] = $in_pass;
             } else {
-                $encrypted = self::encrypt_secret(sanitize_text_field($input['smtp_pass']));
+                $encrypted = self::encrypt_secret(sanitize_text_field($in_pass));
                 if ( '' === $encrypted && function_exists('add_settings_error') ) {
                     add_settings_error(self::OPTION_NAME, 'missing_secret_key', 'Configure a site-specific secret key before saving messaging credentials.');
                 }
-                $old_settings = get_option(self::OPTION_NAME, []);
-                $sanitized['smtp_pass'] = '' !== $encrypted ? $encrypted : ($old_settings['smtp_pass'] ?? '');
+                $sanitized['smtp_pass'] = '' !== $encrypted ? $encrypted : $old_pass;
             }
         }
-        
+
+        if (isset($input['sms_api_url'])) {
+            $raw_url = trim(sanitize_text_field($input['sms_api_url']));
+            if ('' === $raw_url || 0 === strpos(strtolower($raw_url), 'https://')) {
+                $sanitized['sms_api_url'] = $raw_url;
+            } elseif (function_exists('add_settings_error')) {
+                add_settings_error(self::OPTION_NAME, 'invalid_sms_url', 'SMS provider URL must use HTTPS.');
+            }
+        }
+
         // Pass through other settings
-        foreach (['sms_api_url', 'sms_method', 'sms_success_code', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_secure', 'email_from', 'email_from_name'] as $field) {
+        foreach (['sms_method', 'sms_success_code', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_secure', 'email_from', 'email_from_name'] as $field) {
             if (isset($input[$field])) {
                 $sanitized[$field] = sanitize_text_field($input[$field]);
             }
@@ -167,7 +212,7 @@ class MessageSettings {
                 $sanitized[$field] = sanitize_textarea_field($input[$field]);
             }
         }
-        
+
         return $sanitized;
     }
 }

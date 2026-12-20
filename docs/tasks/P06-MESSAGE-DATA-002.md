@@ -48,9 +48,9 @@ P06-MESSAGE-DATA-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / MESSAGE / DATA
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده: hardening تنظیمات مشترک و تست ۳ میزبان)
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P06-MESSAGE-ADR-001
@@ -126,11 +126,11 @@ schema تنظیمات provider و credential reference در storage مشترک k
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:18:16
-- Completed at: 2026-09-07T16:18:50
-- Changed files: wordpress/packages/carmilla-core/inc/Settings/MessageSettings.php, docs/evidence/P06-MESSAGE-DATA-002/summary.md
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T11:21:09+03:30
+- Completed at: 2026-12-20T11:24:30+03:30
+- Changed files: wordpress/packages/carmilla-core/inc/Settings/MessageSettings.php, wordpress/packages/carmilla-core/tests/test-message-settings-data-002.php, docs/evidence/P06-MESSAGE-DATA-002/summary.md, docs/tasks/P06-MESSAGE-DATA-002.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker exec test-env-wordpress-test-1 php -l .../MessageSettings.php (0); test-message-settings-data-002.php (8 passed, 0 failed; exit 0); test-message-settings-encryption.php (11 passed, 0 failed; exit 0); smoke-message-sender.php (PASSED; exit 0)
+- Manual tester/date/result: Verified in real WordPress/WooCommerce/MariaDB Docker container across theme, plugin, and co-install modes (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-DATA-002/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None within scope
+- Final status: DONE
