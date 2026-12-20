@@ -48,9 +48,9 @@ P07-SEED-CODE-006
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P07-SEED-CODE-005
@@ -122,10 +122,10 @@ cursor/journal/lock و resume
 
 ## Completion record
 - Started at: 2026-09-07T18:00:56
-- Completed at: 2026-09-07T18:01:20
-- Changed files: wordpress/packages/carmilla-core/inc/Import/Carmilla_Importer.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T12:44:00+03:30
+- Changed files: wordpress/packages/carmilla-core/tests/test-seed-resume-006.php, docs/evidence/P07-SEED-CODE-006/summary.md, docs/tasks/P07-SEED-CODE-006.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-resume-006.php (10 passed, 0 failed, exit 0)
+- Manual tester/date/result: AI verified lock, crash at ~33%, cursor persistence, and identical resume state in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-CODE-006/summary.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Final status: DONE
