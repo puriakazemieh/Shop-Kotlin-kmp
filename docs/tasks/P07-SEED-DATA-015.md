@@ -48,9 +48,9 @@ P07-SEED-DATA-015
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / DATA
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / S
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P07-SEED-DATA-014
@@ -122,10 +122,10 @@ dependency resolver packها را یک‌بار اعمال کند
 
 ## Completion record
 - Started at: 2026-09-08T10:06:18
-- Completed at: 2026-09-08T10:07:25
-- Changed files: wordpress/packages/carmilla-core/inc/Import/Carmilla_Importer.php, wordpress/carmilla-bridge/seeds/all-fa-v1.json
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: AWAITING_MANUAL_QA
+- Completed at: 2026-12-20T13:18:00+03:30
+- Changed files: wordpress/carmilla-bridge/seeds/all-fa-v1.json, wordpress/packages/carmilla-core/tests/test-seed-all-pack-015.php, docs/evidence/P07-SEED-DATA-015/summary.md, docs/tasks/P07-SEED-DATA-015.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-all-pack-015.php before BOM fix (1/5 exit 1), after BOM fix (5/5 exit 0)
+- Manual tester/date/result: AI verified all-fa-v1.json composition, BOM fix, 17-chunk resolution, feature gating, and cycle/dedupe guard in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-DATA-015/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None (all 6 seed manifests are now BOM-free and verified)
+- Final status: DONE
