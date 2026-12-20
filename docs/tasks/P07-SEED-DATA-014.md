@@ -48,9 +48,9 @@ P07-SEED-DATA-014
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / DATA
-- Priority/Risk/Size: P1/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P07-SEED-DATA-013
@@ -122,10 +122,10 @@ disclaimer؛ پاسخ/نتیجه واقعی صفر
 
 ## Completion record
 - Started at: 2026-09-08T09:52:33
-- Completed at: 2026-09-08T09:52:56
-- Changed files: wordpress/carmilla-bridge/seeds/psych-synthetic-fa-v1.json
-- Commands and exit codes: JSON validation (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T13:14:00+03:30
+- Changed files: wordpress/carmilla-bridge/seeds/psych-synthetic-fa-v1.json, wordpress/packages/carmilla-core/tests/test-seed-psych-pack-014.php, docs/evidence/P07-SEED-DATA-014/summary.md, docs/tasks/P07-SEED-DATA-014.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-psych-pack-014.php before BOM fix (1/8 exit 1), after BOM fix (8/8 exit 0)
+- Manual tester/date/result: AI verified psych-synthetic-fa-v1.json structure, BOM fix, disclaimer, zero copyrighted instruments/PII/responses, and psych.assessment gating in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-DATA-014/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: UTF-8 BOM remains only in all-fa-v1.json (next task P07-SEED-DATA-015)
+- Final status: DONE
