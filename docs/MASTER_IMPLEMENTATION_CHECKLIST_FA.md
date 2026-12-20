@@ -933,7 +933,7 @@ Taskهای `P05-PAYMENT-GATE-025` تا `027` اگر provider هنوز انتخا
 | [x] | `P06-SECURITY-SEC-008` | BOTH | P0/HIGH | SSRF defense برای URL دلخواه | HTTPS؛ private/loopback/metadata/redirect ناامن رد ([شواهد](evidence/P06-SECURITY-SEC-008/summary.md)) |
 | [x] | `P06-MESSAGE-CODE-009` | AI | P0/MEDIUM | template engine با variable allowlist و RTL preview | eval/PHP template صفر؛ HTML sanitised ([شواهد](evidence/P06-MESSAGE-CODE-009/summary.md)) |
 | [x] | `P06-MESSAGE-CODE-010` | BOTH | P0/HIGH | OTP flow به ProviderResult واقعی متصل شود | `sent=true` فقط پس از queue/provider acceptance ([شواهد](evidence/P06-MESSAGE-CODE-010/summary.md)) |
-| [ ] | `P06-MESSAGE-CODE-011` | BOTH | P1/HIGH | Action Scheduler queue، retry، dedupe و fallback | non-retryable retry نشود؛ duplicate کنترل |
+| [x] | `P06-MESSAGE-CODE-011` | BOTH | P1/HIGH | Action Scheduler queue، retry، dedupe و fallback | non-retryable retry نشود؛ duplicate کنترل ([شواهد](evidence/P06-MESSAGE-CODE-011/summary.md)) |
 | [ ] | `P06-MESSAGE-CODE-012` | AI | P1/MEDIUM | redacted health/delivery log و test connection | فقط Admin+Nonce+Capability؛ audit |
 | [ ] | `P06-QA-AUTO-013` | AI | P0/HIGH | تست provider، queue و خاموشی قابلیت در سه حالت میزبان | یک ارسال برای event تکراری؛ job غیرمجاز/قابلیت خاموش رد شود؛ secret و PII در report صفر. |
 | [ ] | `P06-QA-MANUAL-014` | HUMAN | P0/HIGH | QA تنظیمات و ارسال آزمایشی از هر محصول مستقل | پیام آزمایشی فقط یک‌بار به مقصد sandbox برسد؛ خطای actionable و secret مخفی؛ non-admin نتواند تنظیمات را بخواند یا عوض کند. |

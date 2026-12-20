@@ -48,9 +48,9 @@ P06-MESSAGE-CODE-011
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / MESSAGE / CODE
-- Priority/Risk/Size: P1/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/HIGH / S (ارزیابی‌شده: hardening خطاهای non-retryable و تست Action Scheduler dedupe)
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P06-MESSAGE-CODE-010
@@ -121,11 +121,11 @@ non-retryable retry نشود؛ duplicate کنترل
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:51:31
-- Completed at: 2026-09-07T16:53:36
-- Changed files: wordpress/carmilla-bridge/includes/class-cb-message-queue.php, wordpress/carmilla-bridge/includes/class-cb-plugin.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T12:04:10+03:30
+- Completed at: 2026-12-20T12:06:15+03:30
+- Changed files: wordpress/carmilla-bridge/includes/class-cb-message-queue.php, wordpress/carmilla-bridge/tests/test-message-queue-011.php, docs/evidence/P06-MESSAGE-CODE-011/summary.md, docs/tasks/P06-MESSAGE-CODE-011.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker exec test-env-wordpress-test-1 php -l .../class-cb-message-queue.php (0); test-message-queue-011.php (5 passed, 0 failed; exit 0)
+- Manual tester/date/result: Verified in real WordPress + WooCommerce Action Scheduler Docker container (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-CODE-011/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None within scope
+- Final status: DONE

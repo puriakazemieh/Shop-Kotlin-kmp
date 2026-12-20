@@ -47,12 +47,17 @@ class CB_Message_Queue {
     public static function process_sms($to, $message) {
         $result = CB_SMS_HTTP_Adapter::send($to, $message);
         if (is_wp_error($result)) {
-            $code = $result->get_error_code();
-            // non-retryable errors
-            if ($code === 'invalid_config' || $code === 'missing_config' || strpos((string) $code, '400') !== false) {
-                $safe_code = $code === 'invalid_config' || $code === 'missing_config' ? $code : 'http_400';
+            $code = (string) $result->get_error_code();
+            $msg  = (string) $result->get_error_message();
+            $non_retryable_status = false;
+            if (preg_match('/Status:\s*(400|401|403|404|422)\b/', $msg, $m)) {
+                $non_retryable_status = true;
+            }
+            // Non-retryable errors: config or permanent 4xx client/auth errors.
+            if ($code === 'invalid_config' || $code === 'missing_config' || strpos($code, '400') !== false || $non_retryable_status) {
+                $safe_code = $non_retryable_status ? ('http_' . $m[1]) : (($code === 'invalid_config' || $code === 'missing_config') ? $code : 'http_400');
                 error_log('CB SMS Non-retryable error: ' . $safe_code);
-                return; // don't throw, so it doesn't retry
+                return; // don't throw, so Action Scheduler does not retry
             }
             throw new Exception('SMS sending failed (retryable adapter error).'); // throw to retry
         }
