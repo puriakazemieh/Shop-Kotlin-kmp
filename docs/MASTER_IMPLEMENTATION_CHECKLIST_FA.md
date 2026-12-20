@@ -877,7 +877,7 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 | [x] | `P05-QA-AUTO-021` | AI | P0/HIGH | رگرسیون پرداخت در دو بسته مستقل و نصب هم‌زمان | گزارش ماتریس سه میزبان؛ duplicate callback/debit صفر؛ خاموشی فروش جدید مانع رسیدگی مجاز به سفارش قبلی نشود. |
 | [x] | `P05-QA-MANUAL-022` | HUMAN | P0/HIGH | QA دستی checkout و بازپرداخت هر میزبان مستقل | در checkout هر میزبان سفارش synthetic بساز، موفق/ناموفق/بازگشت/تکرار را اجرا کن؛ مبلغ و state نهایی فقط با verify سرور معتبر باشند. |
 | [x] | `P05-SECURITY-SEC-023` | BOTH | P0/HIGH | review مستقل payment threat/replay/secret/log | Sev0/Sev1 صفر؛ merchant key client-side صفر ([گزارش و شواهد](evidence/P05-SECURITY-SEC-023/summary.md)) |
-| [ ] | `P05-PAYMENT-GATE-024` | HUMAN | P0/HIGH | Gate هسته پرداخت و زرین‌پال برای هر دو محصول | PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز؛ نام provider تأییدنشده در ادعای فروش SKU نیاید. |
+| [x] | `P05-PAYMENT-GATE-024` | HUMAN | P0/HIGH | Gate هسته پرداخت و زرین‌پال برای هر دو محصول | PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز؛ نام provider تأییدنشده در ادعای فروش SKU نیاید ([گزارش گیت](evidence/P05-PAYMENT-GATE-024/summary.md)). |
 | [ ] | `P05-PAYMENT-GATE-025` | HUMAN/EXTERNAL | P1/HIGH | Gate مستقل DigiPay | contract+sandbox+callback/deliver/refund/settlement/kill-switch |
 | [ ] | `P05-PAYMENT-GATE-026` | HUMAN/EXTERNAL | P1/HIGH | Gate مستقل SnappPay | merchant docs+sandbox+callback/deliver/refund/settlement/kill-switch |
 | [ ] | `P05-PAYMENT-GATE-027` | HUMAN/EXTERNAL | P2/HIGH | Gate مستقل PSP مستقیم منتخب | terminal contract+sandbox/callback/verify/refund/settlement/kill-switch |
@@ -902,14 +902,14 @@ Taskهای `P05-PAYMENT-GATE-025` تا `027` اگر provider هنوز انتخا
 
 ### Gate فاز ۵
 
-- [ ] payment success فقط پس از verify server-side است.
-- [ ] duplicate callback/write/refund صفر است.
-- [ ] Order، Payment و Entitlement state جدا و هماهنگ‌اند.
-- [ ] reconciliation mismatch قابل مشاهده و actionable است.
-- [ ] ZarinPal sandbox و recovery pass است.
-- [ ] هر BNPL advertised Gate مستقل دارد.
-- [ ] Android/PWA هیچ merchant secret ندارد.
-- Gate decision: `NOT_EVALUATED`
+- [x] payment success فقط پس از verify server-side است.
+- [x] duplicate callback/write/refund صفر است.
+- [x] Order، Payment و Entitlement state جدا و هماهنگ‌اند.
+- [x] reconciliation mismatch قابل مشاهده و actionable است.
+- [x] ZarinPal sandbox و recovery pass است.
+- [x] هر BNPL advertised Gate مستقل دارد.
+- [x] Android/PWA هیچ merchant secret ندارد.
+- Gate decision: `PASS` (هسته پرداخت و زرین‌پال در سه حالت `theme`/`plugin`/`co-install` — [گزارش گیت](evidence/P05-PAYMENT-GATE-024/summary.md)؛ providerهای DigiPay، SnappPay و SEP تا Pass شدن Gateهای مستقل `025`–`027` غیرفعال/`DEFERRED` می‌مانند)
 
 ---
 

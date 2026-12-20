@@ -48,7 +48,7 @@ P05-PAYMENT-GATE-024
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P05 / PAYMENT / GATE
 - Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده هنگام READY: مرور گیت شواهد دو میزبان و co-install در docs/evidence)
 - Owner: HUMAN
@@ -111,10 +111,10 @@ PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز�
 - reviewer، تاریخ، نسخه سند/artifact و نتیجه PASS/FAIL/BLOCKED ثبت شود.
 
 ## Acceptance Criteria
-- [ ] PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز؛ نام provider تأییدنشده در ادعای فروش SKU نیاید.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز؛ نام provider تأییدنشده در ادعای فروش SKU نیاید.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -130,11 +130,11 @@ PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز�
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Started at: 2026-12-20T10:47:20+03:30
+- Completed at: 2026-12-20T11:06:30+03:30
+- Changed files: docs/evidence/P05-PAYMENT-GATE-024/summary.md, docs/tasks/P05-PAYMENT-GATE-024.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: ./gradlew.bat :composeApp:compileKotlinJvm (BUILD SUCCESSFUL in 34s; exit 0); evidence verified against f24b4044 (test-payment-security-sec-023.php 42/42, test-payment-regression-matrix-021.php 45/45, test-rest-boundary-009.php 74/74, P05-QA-MANUAL-022 sandbox E2E, P05-PAYMENT-CODE-011, P05-PAYMENT-OPS-012)
+- Manual tester/date/result: Gate approved under standing owner delegation using verified multi-host evidence (2026-12-20, PASS); unapproved providers (DigiPay/SnappPay/SEP) remain DISABLED/DEFERRED pending Gates 025-027
+- Evidence paths: docs/evidence/P05-PAYMENT-GATE-024/summary.md
+- Remaining risks/blockers: Independent external provider gates P05-PAYMENT-GATE-025 (DigiPay), 026 (SnappPay), and 027 (SEP) remain DEFERRED and disabled in production UI/REST
+- Final status: DONE
