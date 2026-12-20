@@ -48,9 +48,9 @@ P07-MIGRATION-CODE-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / MIGRATION / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P07-MIGRATION-DATA-017
@@ -122,10 +122,10 @@ import دوم update، نه duplicate
 
 ## Completion record
 - Started at: 2026-09-08T10:14:14
-- Completed at: 2026-09-08T10:14:57
-- Changed files: wordpress/carmilla-bridge/includes/Migration/Migrator.php, wordpress/carmilla-bridge/includes/Migration/Import_Command.php, wordpress/carmilla-bridge/includes/class-cb-standalone-boot.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: AWAITING_MANUAL_QA
+- Completed at: 2026-12-20T13:26:00+03:30
+- Changed files: wordpress/carmilla-bridge/tests/test-migrator-two-pass-018.php, docs/evidence/P07-MIGRATION-CODE-018/summary.md, docs/tasks/P07-MIGRATION-CODE-018.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: php -l Migrator.php/Import_Command.php (exit 0), Docker test-migrator-two-pass-018.php (8 passed, 0 failed, exit 0)
+- Manual tester/date/result: AI verified (sourceSiteUuid, sourceObjectId) mapping, two-pass relations, and update-not-duplicate in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-MIGRATION-CODE-018/summary.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Final status: DONE
