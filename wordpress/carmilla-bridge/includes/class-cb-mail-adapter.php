@@ -12,29 +12,40 @@ class CB_Mail_Adapter {
     public static function configure_smtp( $phpmailer ) {
         $settings = get_option('carmilla_message_settings', []);
         
-        $smtp_host = $settings['smtp_host'] ?? '';
-        if ( empty($smtp_host) ) {
+        $smtp_host = trim((string) ($settings['smtp_host'] ?? ''));
+        if ('' === $smtp_host) {
             return; // Not configured
         }
 
-        $encrypted_pass = $settings['smtp_pass'] ?? '';
-        $smtp_pass = \Carmilla\Core\Settings\MessageSettings::decrypt_secret($encrypted_pass);
-        if ( ! empty($settings['smtp_user']) && '' === $smtp_pass ) {
+        $smtp_user      = trim((string) ($settings['smtp_user'] ?? ''));
+        $encrypted_pass = (string) ($settings['smtp_pass'] ?? '');
+        $smtp_pass      = \Carmilla\Core\Settings\MessageSettings::decrypt_secret($encrypted_pass);
+        if ('' !== $smtp_user && '' === $smtp_pass) {
             return;
+        }
+
+        $port = (int) ($settings['smtp_port'] ?? 587);
+        if ($port < 1 || $port > 65535) {
+            $port = 587;
+        }
+
+        $secure = strtolower(trim((string) ($settings['smtp_secure'] ?? 'tls')));
+        if (!in_array($secure, ['tls', 'ssl'], true)) {
+            $secure = 'tls';
         }
 
         $phpmailer->isSMTP();
         $phpmailer->Host       = $smtp_host;
-        $phpmailer->SMTPAuth   = !empty($settings['smtp_user']);
-        $phpmailer->Port       = intval($settings['smtp_port'] ?? 587);
-        $phpmailer->Username   = $settings['smtp_user'] ?? '';
+        $phpmailer->SMTPAuth   = ('' !== $smtp_user);
+        $phpmailer->Port       = $port;
+        $phpmailer->Username   = $smtp_user;
         $phpmailer->Password   = $smtp_pass;
-        $phpmailer->SMTPSecure = $settings['smtp_secure'] ?? 'tls';
-        
-        $from_email = $settings['email_from'] ?? '';
-        if ( !empty($from_email) ) {
+        $phpmailer->SMTPSecure = $secure;
+
+        $from_email = trim((string) ($settings['email_from'] ?? ''));
+        if ('' !== $from_email && is_email($from_email)) {
             $phpmailer->From = $from_email;
-            $phpmailer->FromName = $settings['email_from_name'] ?? get_bloginfo('name');
+            $phpmailer->FromName = trim((string) ($settings['email_from_name'] ?? get_bloginfo('name')));
         }
     }
 

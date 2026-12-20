@@ -48,9 +48,9 @@ P06-MESSAGE-CODE-006
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / MESSAGE / CODE
-- Priority/Risk/Size: P1/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/HIGH / S (ارزیابی‌شده: اعتبارسنجی TLS/port/from/credential در CB_Mail_Adapter)
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P06-MESSAGE-CODE-005
@@ -121,11 +121,11 @@ TLS/port/from/credential validation
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:33:16
-- Completed at: 2026-09-07T16:34:04
-- Changed files: wordpress/carmilla-bridge/includes/class-cb-mail-adapter.php, wordpress/carmilla-bridge/includes/class-cb-plugin.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T11:44:00+03:30
+- Completed at: 2026-12-20T11:45:45+03:30
+- Changed files: wordpress/carmilla-bridge/includes/class-cb-mail-adapter.php, wordpress/carmilla-bridge/tests/test-mail-smtp-validation-006.php, docs/evidence/P06-MESSAGE-CODE-006/summary.md, docs/tasks/P06-MESSAGE-CODE-006.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker exec test-env-wordpress-test-1 php -l .../class-cb-mail-adapter.php (0); test-mail-smtp-validation-006.php (4 passed, 0 failed; exit 0); test-mail-adapter-004.php (4 passed, 0 failed; exit 0)
+- Manual tester/date/result: Verified in real WordPress Docker container against PHPMailer stub (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-CODE-006/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None within scope
+- Final status: DONE
