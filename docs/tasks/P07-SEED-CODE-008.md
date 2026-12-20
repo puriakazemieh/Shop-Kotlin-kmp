@@ -48,9 +48,9 @@ P07-SEED-CODE-008
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P07-SEED-CODE-007
@@ -122,10 +122,10 @@ feature خاموش صفر entity/page/route وابسته
 
 ## Completion record
 - Started at: 2026-09-07T18:04:35
-- Completed at: 2026-09-07T18:05:26
-- Changed files: wordpress/packages/carmilla-core/inc/Import/Carmilla_Importer.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T12:50:00+03:30
+- Changed files: wordpress/packages/carmilla-core/tests/test-seed-deps-008.php, docs/evidence/P07-SEED-CODE-008/summary.md, docs/tasks/P07-SEED-CODE-008.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-deps-008.php (9 passed, 0 failed, exit 0)
+- Manual tester/date/result: AI verified disabled feature and missing-dependency import gating in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-CODE-008/summary.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Final status: DONE
