@@ -89,7 +89,17 @@ object PaymentRedirectLinkParser {
         if (!schemeOk) return false
 
         // Reject accidental secret leakage in redirect URL query params.
-        return !lower.contains("merchant_id=") && !lower.contains("client_secret=")
+        val forbiddenParams = listOf(
+            "merchant_id=",
+            "client_secret=",
+            "terminal_id=",
+            "merchant_key=",
+            "access_token=",
+            "api_key=",
+            "private_key=",
+            "password="
+        )
+        return forbiddenParams.none { lower.contains(it) }
     }
 
     private fun parseQueryParams(query: String): Map<String, String> {
