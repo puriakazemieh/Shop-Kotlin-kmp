@@ -102,6 +102,51 @@ object PaymentRedirectLinkParser {
         return forbiddenParams.none { lower.contains(it) }
     }
 
+    /**
+     * Removes opaque payment-result and potentially forged status/amount/cart query parameters
+     * from a browser URL query string so Web/PWA history and reload do not retain or trust them.
+     * Returns null when no payment-result parameters are present.
+     */
+    fun stripPaymentResultQueryParams(search: String): String? {
+        val raw = search.trim()
+        if (raw.isEmpty()) return null
+        val query = raw.removePrefix("?").substringBefore('#')
+        if (query.isBlank()) return null
+
+        val sensitiveKeys = setOf(
+            "sessiontoken",
+            "token",
+            "status",
+            "success",
+            "amount",
+            "cart",
+            "paid",
+            "refid",
+            "authority",
+            "merchant_id",
+            "client_secret",
+            "terminal_id",
+            "merchant_key",
+            "access_token",
+            "api_key",
+            "private_key",
+            "password"
+        )
+        var removed = false
+        val kept = mutableListOf<String>()
+        query.split("&").forEach { part ->
+            if (part.isBlank()) return@forEach
+            val key = part.substringBefore('=').lowercase()
+            if (key in sensitiveKeys) {
+                removed = true
+            } else {
+                kept.add(part)
+            }
+        }
+        if (!removed) return null
+        return if (kept.isEmpty()) "" else "?" + kept.joinToString("&")
+    }
+
     private fun parseQueryParams(query: String): Map<String, String> {
         if (query.isBlank()) return emptyMap()
         val out = linkedMapOf<String, String>()

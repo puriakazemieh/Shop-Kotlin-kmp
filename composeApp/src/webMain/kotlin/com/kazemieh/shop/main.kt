@@ -77,7 +77,16 @@ private fun resolveSkuAndApi(): Pair<String, String?> {
 }
 
 private fun handleWebDeepLink() {
-    PaymentRedirectLinkParser.parseOpaqueResultUri(window.location.search)?.let { parsed ->
+    val search = window.location.search
+    PaymentRedirectLinkParser.parseOpaqueResultUri(search)?.let { parsed ->
         PaymentEventBus.publish(parsed)
+    }
+    PaymentRedirectLinkParser.stripPaymentResultQueryParams(search)?.let { sanitizedSearch ->
+        val cleanUrl = window.location.pathname + sanitizedSearch + window.location.hash
+        try {
+            window.history.replaceState(null, "", cleanUrl)
+        } catch (e: Exception) {
+            console.log("Failed to scrub payment query params from history: " + e.message)
+        }
     }
 }

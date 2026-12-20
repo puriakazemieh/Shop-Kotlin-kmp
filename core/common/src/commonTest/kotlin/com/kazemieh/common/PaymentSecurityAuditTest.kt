@@ -41,4 +41,16 @@ class PaymentSecurityAuditTest {
         assertFalse(merchantRedacted.contains("canary-sec-456"))
         assertFalse(merchantRedacted.contains("8844"))
     }
+
+    @Test
+    fun `stripPaymentResultQueryParams removes forged payment fields while preserving unrelated params`() {
+        val scrubbed = PaymentRedirectLinkParser.stripPaymentResultQueryParams(
+            "?sessionToken=ps_sec020&status=success&amount=1&cart=clear&paid=true&refId=999&utm_source=web"
+        )
+        assertNotNull(scrubbed)
+        assertTrue(scrubbed == "?utm_source=web")
+        assertTrue(PaymentRedirectLinkParser.stripPaymentResultQueryParams("?status=success&paid=true") == "")
+        assertNull(PaymentRedirectLinkParser.stripPaymentResultQueryParams("?page=2&sort=newest"))
+        assertNull(PaymentRedirectLinkParser.stripPaymentResultQueryParams(""))
+    }
 }

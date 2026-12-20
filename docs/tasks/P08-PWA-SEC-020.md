@@ -2,7 +2,7 @@
 
 > پیگیری چک‌باکس‌های فازهای قبل: پس از تکمیل کنترل‌های مرتبط این کارت و ثبت Evidence و تأیید لازم، طبق نگاشت `docs/evidence/P01-PLATFORM-SCOPE-TRANSFER-20261028/summary.md` نتیجه را به چک‌باکس متناظر راهنمای تست دستی و Gate در Master بازگردانید. چک‌باکس مشترک فقط با تکمیل تمام بخش‌های مربوط به همهٔ مقصدها تیک می‌خورد؛ Evidence جزئی را ثبت کنید.
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P08 / PWA / SEC
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -29,3 +29,11 @@ parse/validation قرارداد payment-result و state-machine نتیجه با�
 
 - `composeApp/**`, `core/**`, `feature/**`, `docs/**`
 - تغییر gateway/provider یا پرداخت واقعی خارج از محدوده است.
+
+## Completion record
+- Added `PaymentRedirectLinkParser.stripPaymentResultQueryParams(search)` in `core/common/src/commonMain/kotlin/com/kazemieh/common/PaymentEventBus.kt` (without modifying the existing `parseOpaqueResultUri` contract).
+- Updated `handleWebDeepLink()` in `composeApp/src/webMain/kotlin/com/kazemieh/shop/main.kt` to scrub payment-result and forged status/amount/cart params via `window.history.replaceState`.
+- Added unit test in `core/common/src/commonTest/kotlin/com/kazemieh/common/PaymentSecurityAuditTest.kt`.
+- Verified `:core:common:jvmTest`, `:composeApp:jvmTest` (`HostedRedirectOpaqueSessionTest`), `:composeApp:compileKotlinJs`, and `:composeApp:compileKotlinJvm` (`BUILD SUCCESSFUL in 2m 2s`).
+- Evidence: `docs/evidence/P08-PWA-SEC-020/summary.md`.
+- Final status: DONE
