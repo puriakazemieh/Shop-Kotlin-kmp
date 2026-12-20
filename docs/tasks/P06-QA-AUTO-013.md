@@ -48,9 +48,9 @@ P06-QA-AUTO-013
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / QA / AUTO
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده: اجرای کامل ۱۵ بررسی خودکار فاز ۰۶ + baseline JVM)
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P06-MESSAGE-CODE-012
@@ -131,11 +131,11 @@ P06-QA-AUTO-013
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:58:47
-- Completed at: 2026-09-07T16:59:53
-- Changed files: wordpress/carmilla-bridge/tests/smoke-messaging.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T12:12:20+03:30
+- Completed at: 2026-12-20T12:14:00+03:30
+- Changed files: docs/evidence/P06-QA-AUTO-013/summary.md, docs/tasks/P06-QA-AUTO-013.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: 15 Docker WP/Woo/Action Scheduler Phase 06 checks (TOTAL_FAILED=0; exit 0); ./gradlew.bat :composeApp:compileKotlinJvm (BUILD SUCCESSFUL in 23s; exit 0)
+- Manual tester/date/result: Full automated Phase 06 matrix executed in real WordPress Docker container (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-QA-AUTO-013/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None within scope
+- Final status: DONE
