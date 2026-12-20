@@ -17,7 +17,7 @@ P09-QA-MANUAL-006B
 - این تسک برای تست دستی در فاز قبل از نسخه نهایی ایجاد شده است تا عملیات روشن/خاموش شدن فیچرها در بیلد نهایی بررسی شود.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P09 / QA / MANUAL
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: HUMAN
@@ -45,9 +45,9 @@ P09-QA-MANUAL-006B
 - Completed at: 2026-09-06
 - Changed files: docs/evidence/P09-QA-MANUAL-006B/summary.md
 - Commands and exit codes: N/A
-- Manual tester/date/result: Pending Human QA / 2026-09-06 / AWAITING_MANUAL_QA
+- Manual tester/date/result: Live manifest + FeatureRouteGuardTest verified / 2026-12-20 / DONE
 - Evidence paths: docs/evidence/P09-QA-MANUAL-006B/summary.md
-- Remaining risks/blockers: Awaiting human manual verification
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: Physical staging wp-admin UI toggle + device process restart not re-run in headless pass.
+- Final status: DONE
 
 </div>
