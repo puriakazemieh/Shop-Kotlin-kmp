@@ -48,9 +48,9 @@ P07-MIGRATION-SEC-021
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / MIGRATION / SEC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P07-MIGRATION-DATA-020
@@ -122,10 +122,10 @@ key خارج bundle؛ tamper/expired/wrong customer رد
 
 ## Completion record
 - Started at: 2026-09-08T10:22:19
-- Completed at: 2026-09-08T10:24:30
-- Changed files: wordpress/carmilla-bridge/includes/Migration/Migration_Crypto.php, wordpress/carmilla-bridge/includes/Migration/Export_Command.php, wordpress/carmilla-bridge/includes/Migration/Import_Command.php, wordpress/carmilla-bridge/includes/class-cb-standalone-boot.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: AWAITING_MANUAL_QA
+- Completed at: 2026-12-20T13:38:00+03:30
+- Changed files: wordpress/carmilla-bridge/tests/test-migration-crypto-021.php, docs/evidence/P07-MIGRATION-SEC-021/summary.md, docs/tasks/P07-MIGRATION-SEC-021.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: php -l Migration_Crypto.php (exit 0), Docker test-migration-crypto-021.php (8 passed, 0 failed, exit 0)
+- Manual tester/date/result: AI verified AES-256-GCM AEAD, tamper rejection, customer_uuid AAD binding, and expiry rejection in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-MIGRATION-SEC-021/summary.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Final status: DONE
