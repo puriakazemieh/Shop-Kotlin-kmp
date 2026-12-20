@@ -48,9 +48,9 @@ P07-SEED-DATA-011
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / DATA
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P07-SEED-DATA-010
@@ -122,10 +122,10 @@ P07-SEED-DATA-011
 
 ## Completion record
 - Started at: 2026-09-07T18:23:00
-- Completed at: 2026-09-07T18:25:00
-- Changed files: wordpress/carmilla-bridge/seeds/shop-fa-v1.json (already exists)
-- Commands and exit codes: JSON validation (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T13:02:00+03:30
+- Changed files: wordpress/carmilla-bridge/seeds/shop-fa-v1.json, wordpress/packages/carmilla-core/tests/test-seed-shop-pack-011.php, docs/evidence/P07-SEED-DATA-011/summary.md, docs/tasks/P07-SEED-DATA-011.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-shop-pack-011.php before BOM fix (1/9 exit 1), after BOM fix (9/9 exit 0)
+- Manual tester/date/result: AI verified shop-fa-v1.json structure, BOM fix, sale_price validity, coupons, and woo dependency gating in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-DATA-011/summary.md
-- Remaining risks/blockers: Requires manual testing in WordPress/WooCommerce environment
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: UTF-8 BOM remains in psych-synthetic-fa-v1.json and all-fa-v1.json (queued for their respective task cards)
+- Final status: DONE

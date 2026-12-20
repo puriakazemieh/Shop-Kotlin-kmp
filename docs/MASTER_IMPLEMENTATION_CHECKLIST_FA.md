@@ -972,7 +972,7 @@ Taskهای `P05-PAYMENT-GATE-025` تا `027` اگر provider هنوز انتخا
 | [x] | `P07-SEED-CODE-008` | BOTH | P0/HIGH | feature snapshot/dependency-aware import | feature خاموش صفر entity/page/route وابسته |
 | [x] | `P07-SEED-CODE-009` | BOTH | P0/HIGH | media allowlist/MIME/size/hash/license/sideload | hotlink و asset بی‌مجوز صفر |
 | [x] | `P07-SEED-DATA-010` | BOTH | P1/MEDIUM | `base-fa-v1`: home/about/contact/privacy/terms، menu، حداقل ۶ post و محتوای عمومی | synthetic، attribution، RTL و empty-state fixtures |
-| [ ] | `P07-SEED-DATA-011` | BOTH | P1/MEDIUM | `shop-fa-v1`: حداقل ۴ category و ۱۲ product شامل simple/variable/physical/digital/out-of-stock + coupon | قیمت sale معتبر؛ Woo CRUD؛ feature dependency |
+| [x] | `P07-SEED-DATA-011` | BOTH | P1/MEDIUM | `shop-fa-v1`: حداقل ۴ category و ۱۲ product شامل simple/variable/physical/digital/out-of-stock + coupon | قیمت sale معتبر؛ Woo CRUD؛ feature dependency |
 | [ ] | `P07-SEED-DATA-012` | BOTH | P1/MEDIUM | `academy-fa-v1`: حداقل ۲ رایگان/۲ پولی، section/lesson/quiz/certificate | محتوای دارای مجوز؛ entitlement fixture |
 | [ ] | `P07-SEED-DATA-013` | BOTH | P1/HIGH | `clinic-public-fa-v1`: متخصص/خدمت/slot کاملاً synthetic | patient/appointment واقعی صفر |
 | [ ] | `P07-SEED-DATA-014` | BOTH | P1/HIGH | `psych-synthetic-fa-v1`: نمونه غیرتشخیصی و بدون copyright نامعلوم | disclaimer؛ پاسخ/نتیجه واقعی صفر |
