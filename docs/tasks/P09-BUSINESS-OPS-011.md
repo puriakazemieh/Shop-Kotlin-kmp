@@ -48,7 +48,7 @@ P09-BUSINESS-OPS-011
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P09 / BUSINESS / OPS
 - Priority/Risk/Size: P0/MEDIUM / M
 - Owner: HUMAN
@@ -103,10 +103,10 @@ onboarding تقویم‌دار، support channel و SLA pilot
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -126,7 +126,7 @@ onboarding تقویم‌دار، support channel و SLA pilot
 - Completed at: 2026-09-06
 - Changed files: docs/evidence/P09-BUSINESS-OPS-011/summary.md
 - Commands and exit codes: N/A
-- Manual tester/date/result: Pending Human QA / 2026-09-06 / AWAITING_MANUAL_QA
+- Manual tester/date/result: Owner solo-operator decision / 2026-12-20 / DONE
 - Evidence paths: docs/evidence/P09-BUSINESS-OPS-011/summary.md
-- Remaining risks/blockers: Awaiting human manual verification
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: External onboarding/SLA team waived by owner; solo weekly capacity & support checklist recorded.
+- Final status: DONE

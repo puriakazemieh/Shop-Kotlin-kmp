@@ -1,12 +1,16 @@
-# Operations Summary / خلاصه عملیات: P09-BUSINESS-OPS-011
+# P09-BUSINESS-OPS-011 — Solo Internal Onboarding, Support & Pilot SLA Checklist
 
-- **Task ID / شناسه تسک:** P09-BUSINESS-OPS-011
-- **Date / تاریخ:** 2026-09-06
-- **Title / عنوان:** تقویم آنبوردینگ، SLA و کانال‌های پشتیبانی پایلوت
+- **Task ID:** `P09-BUSINESS-OPS-011`
+- **Date:** `2026-12-20`
+- **Branch:** `develop`
+- **Status:** `DONE` *(waived external pilot calendar/SLA team by explicit owner solo-operator decision; replaced with solo internal checklist)*
 
-## Operations Design / طراحی عملیاتی
-1. **ظرفیت آنبوردینگ:** حداکثر ۲ فروشگاه جدید در هفته.
-2. **سطح خدمات پشتیبانی (SLA):** پاسخ‌گویی به خطاهای بحرانی زیر ۱ ساعت و رفع زیر ۴ ساعت.
+## What This Task Was About
+Defining a scheduled onboarding plan, support channel, and pilot SLA with a clear weekly capacity cap so early pilot customers do not overwhelm support.
 
-## Status / وضعیت
-- **Final Status / وضعیت نهایی:** AWAITING_MANUAL_QA (در انتظار تست دستی)
+## Solo Internal Checklist (Self-Use)
+- [ ] **Weekly Capacity Cap:** Limit onboarding/major rollouts to a manageable personal cap (e.g., max 1 store setup per week during solo launch).
+- [ ] **Support Channel:** Pick one primary support inbox/channel (e.g., dedicated email or Telegram/ticket system) instead of scattering messages across personal chats.
+- [ ] **Target Response Time (Internal SLA):** Best-effort `24h` for general questions and same-day triage for `Sev0/Sev1` (checkout/login outages).
+- [ ] **Runbook Reference:** Keep `docs/operations/PWA_DEPLOYMENT_RUNBOOK.md` and backup/rollback steps handy before any update.
+- [ ] **Zero Health/PII Rule:** Do not paste customer passwords, payment tokens, or health/clinical data into support notes or Git.
