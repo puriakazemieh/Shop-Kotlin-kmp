@@ -19,8 +19,11 @@ class WP_Error { public function __construct( public $code, public $message ) {}
 class SyntheticMailer { public $configured = false; public function isSMTP() { $this->configured = true; } }
 require_once __DIR__ . '/../inc/Settings/MessageSettings.php';
 require_once __DIR__ . '/../inc/Messaging/MessageSender.php';
-require_once __DIR__ . '/../../../carmilla-bridge/includes/class-cb-sms-http-adapter.php';
-require_once __DIR__ . '/../../../carmilla-bridge/includes/class-cb-mail-adapter.php';
+$bridge_root = is_dir( __DIR__ . '/../../../carmilla-bridge/includes' )
+    ? __DIR__ . '/../../../carmilla-bridge/includes'
+    : __DIR__ . '/../../../includes';
+require_once $bridge_root . '/class-cb-sms-http-adapter.php';
+require_once $bridge_root . '/class-cb-mail-adapter.php';
 $settings = new \Carmilla\Core\Settings\MessageSettings();
 $cipher = \Carmilla\Core\Settings\MessageSettings::encrypt_secret( 'synthetic-provider-key' );
 $plain = \Carmilla\Core\Settings\MessageSettings::decrypt_secret( $cipher );

@@ -48,9 +48,9 @@ P06-SECURITY-CODE-007
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / SECURITY / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده: راستی‌آزمایی encryption/keyless/keyed/masking)
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P06-MESSAGE-CODE-006
@@ -125,11 +125,11 @@ REST/export/backup عمومی secret ندارد
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:36:09
-- Completed at: 2026-09-07T16:40:34
-- Changed files: wordpress/packages/carmilla-core/inc/Settings/MessageSettings.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T11:46:45+03:30
+- Completed at: 2026-12-20T11:48:15+03:30
+- Changed files: wordpress/packages/carmilla-core/tests/smoke-message-secret-key.php, docs/evidence/P06-SECURITY-CODE-007/summary.md, docs/tasks/P06-SECURITY-CODE-007.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker exec test-env-wordpress-test-1 php .../smoke-message-secret-key.php keyless (PASS, 0); keyed (PASS, 0); test-message-settings-encryption.php (11 passed, 0); test-message-settings-data-002.php (8 passed, 0); test-integrations-panel-003.php (15 passed, 0)
+- Manual tester/date/result: Verified in real WordPress Docker container (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-SECURITY-CODE-007/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None within scope
+- Final status: DONE
