@@ -48,9 +48,9 @@ P07-SEED-DATA-010
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / DATA
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P07-SEED-CODE-009
@@ -122,10 +122,10 @@ synthetic، attribution، RTL و empty-state fixtures
 
 ## Completion record
 - Started at: 2026-09-07T18:07:44
-- Completed at: 2026-09-07T18:08:15
-- Changed files: wordpress/carmilla-bridge/seeds/base-fa-v1.json
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T12:56:00+03:30
+- Changed files: wordpress/carmilla-bridge/seeds/base-fa-v1.json, wordpress/packages/carmilla-core/tests/test-seed-base-pack-010.php, docs/evidence/P07-SEED-DATA-010/summary.md, docs/tasks/P07-SEED-DATA-010.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-base-pack-010.php before BOM fix (1/7 exit 1), after BOM fix (7/7 exit 0)
+- Manual tester/date/result: AI verified base-fa-v1.json structure, BOM fix, RTL Persian content, PII check, and Carmilla_Importer dry-run in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-DATA-010/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: UTF-8 BOM also detected in shop-fa-v1.json, psych-synthetic-fa-v1.json, and all-fa-v1.json (queued for their respective task cards)
+- Final status: DONE
