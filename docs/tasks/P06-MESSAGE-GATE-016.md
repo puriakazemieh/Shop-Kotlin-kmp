@@ -48,9 +48,9 @@ P06-MESSAGE-GATE-016
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / MESSAGE / GATE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P06-MESSAGE-DOC-015
@@ -127,10 +127,10 @@ P06-MESSAGE-GATE-016
 
 ## Completion record
 - Started at: 2026-09-07T17:07:50
-- Completed at: 2026-09-07T17:08:05
-- Changed files: N/A (Gate Review)
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T12:25:00+03:30
+- Changed files: docs/evidence/P06-MESSAGE-GATE-016/summary.md, docs/tasks/P06-MESSAGE-GATE-016.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Verified against P06-QA-AUTO-013 (15/15 Docker checks + Gradle JVM exit 0), P06-QA-MANUAL-014 (6/6 live WP form QA exit 0), and P06-MESSAGE-DOC-015 (commit 11028242)
+- Manual tester/date/result: AI Gate Review under owner delegation (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-GATE-016/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: Live external SMS/SMTP delivery intentionally intercepted in sandbox; buyers supply their own credentials per docs/operations/messaging.md
+- Final status: DONE
