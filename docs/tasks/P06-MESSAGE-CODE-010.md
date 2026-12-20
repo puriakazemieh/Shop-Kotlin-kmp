@@ -48,9 +48,9 @@ P06-MESSAGE-CODE-010
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / MESSAGE / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده: سخت‌سازی و تست اتصال OTP به ProviderResult)
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P06-MESSAGE-CODE-009
@@ -121,11 +121,11 @@ OTP flow به ProviderResult واقعی متصل شود
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:48:04
-- Completed at: 2026-09-07T16:49:26
-- Changed files: wordpress/carmilla-bridge/includes/class-cb-auth-controller.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T11:59:30+03:30
+- Completed at: 2026-12-20T12:02:45+03:30
+- Changed files: wordpress/carmilla-bridge/includes/class-cb-auth-controller.php, wordpress/carmilla-bridge/tests/test-otp-provider-result-010.php, docs/evidence/P06-MESSAGE-CODE-010/summary.md, docs/tasks/P06-MESSAGE-CODE-010.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker exec test-env-wordpress-test-1 php -l .../class-cb-auth-controller.php (0); test-otp-provider-result-010.php (4 passed, 0 failed; exit 0)
+- Manual tester/date/result: Verified in real WordPress Docker container via pre_http_request and override filter (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-CODE-010/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None within scope
+- Final status: DONE

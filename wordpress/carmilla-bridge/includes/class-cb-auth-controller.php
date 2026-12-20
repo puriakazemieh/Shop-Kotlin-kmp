@@ -106,7 +106,7 @@ class CB_Auth_Controller {
 			$message = class_exists('CB_Template_Engine') ? CB_Template_Engine::render($template, ['code' => $code]) : "کد تایید شما: $code";
 			
 			$result = CB_SMS_HTTP_Adapter::send($mobile, $message);
-			if ( is_wp_error( $result ) ) {
+			if ( is_wp_error( $result ) || ! is_array( $result ) || empty( $result['success'] ) ) {
 				// Don't set cooldown if sending failed so they can retry immediately
 				delete_transient( 'cb_otp_cooldown_' . $hash_key );
 				delete_transient( 'cb_otp_' . $hash_key );
