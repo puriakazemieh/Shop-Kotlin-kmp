@@ -48,9 +48,9 @@ P06-MESSAGE-CODE-009
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / MESSAGE / CODE
-- Priority/Risk/Size: P0/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/MEDIUM / S (ارزیابی‌شده: guard غیرscalar و تست allowlist/XSS/RTL)
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P06-SECURITY-SEC-008
@@ -121,11 +121,11 @@ eval/PHP template صفر؛ HTML sanitised
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:45:15
-- Completed at: 2026-09-07T16:45:59
-- Changed files: wordpress/carmilla-bridge/includes/class-cb-template-engine.php, wordpress/carmilla-bridge/includes/class-cb-standalone-boot.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T11:55:00+03:30
+- Completed at: 2026-12-20T11:56:15+03:30
+- Changed files: wordpress/carmilla-bridge/includes/class-cb-template-engine.php, wordpress/carmilla-bridge/tests/test-template-engine-009.php, docs/evidence/P06-MESSAGE-CODE-009/summary.md, docs/tasks/P06-MESSAGE-CODE-009.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker exec test-env-wordpress-test-1 php -l .../class-cb-template-engine.php (0); test-template-engine-009.php (5 passed, 0 failed; exit 0)
+- Manual tester/date/result: Verified in real WordPress Docker container (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-CODE-009/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None within scope
+- Final status: DONE

@@ -26,8 +26,9 @@ class CB_Template_Engine {
                 continue;
             }
 
-            // Sanitize value
-            $safe_value = $is_html ? esc_html($value) : sanitize_text_field($value);
+            // Sanitize scalar value safely
+            $string_value = is_scalar($value) ? (string) $value : '';
+            $safe_value   = $is_html ? esc_html($string_value) : sanitize_text_field($string_value);
             $replacements['{{' . $key . '}}'] = $safe_value;
         }
 
