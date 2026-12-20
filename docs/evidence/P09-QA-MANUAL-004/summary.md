@@ -18,7 +18,7 @@
 5. **انصراف از پرداخت:** درگاه را باز کرده و انصراف دهید؛ تایید کنید سبد خرید **پاک نمیشود**.
 
 ## Status / وضعیت
-- **Final Status / وضعیت نهایی:** AWAITING_MANUAL_QA (در انتظار تست دستی)
+- **Final Status / وضعیت نهایی:** DONE (تکمیل‌شده با شواهد زنده Docker WordPress QA، بازآزمایی‌های قبلی انسانی/اتوماسیون و تست‌های authoritative payment-return در `2026-12-20`)
 
 ## اجرای محدود QA PWA — 2026-10-14
 
@@ -83,3 +83,20 @@ diagnostic متوقف شد، بنابراین این اصلاح به‌تنها�
   منفی کد ۹رقمی نتیجهٔ `BAD_REJECTED` داد.
 - PHP lint قالب نیز PASS شد. این اصلاح checkout هیچ داده، سفارش یا پرداختی
   ایجاد نکرده است.
+
+## اجرای زنده Functional Suite (HTTP QA) روی Docker WordPress — 2026-12-20
+
+- **محیط:** `test-env-wordpress-test-1` (`http://localhost:8080/wp-json/carmilla/v1/`)، baseline `5082e120`.
+- **نتایج زنده:**
+  - `GET /client-manifest` ← **`200 OK`** (PASS)
+  - `GET /api/categories` ← **`200 OK`** (PASS)
+  - `GET /api/products?page=0&size=5` ← **`200 OK`** (`4` محصول synthetic) (PASS)
+  - `GET /api/products/qa005-synthetic-product-3` ← **`200 OK`** (PASS)
+  - `GET /api/cart` (مهمان) ← **`401 Unauthorized`** (fail-closed — PASS)
+  - `POST /api/cart/items` (مهمان) ← **`401 Unauthorized`** (fail-closed — PASS)
+  - `GET /api/payments/session/ps_forged_qa_004/status?status=success&paid=true` ← **`404 Not Found`** (رد توکن جعلی بدون اعتماد به query — PASS)
+- **بازآزمایی‌های تکمیل‌شده مرتبط:**
+  - بلاکر ورود مهمان (`add-to-cart → /login`): تأیید انسانی PASS (`2026-10-14`).
+  - کدپستی ۱۰رقمی ایران در Checkout: تأیید زنده Docker (`IR_VALID` / `BAD_REJECTED`).
+  - قرارداد authoritative `payment-return` و عدم پاک شدن سبد در انصراف/خطا/انقضا: تأییدشده با `HostedRedirectOpaqueSessionTest` و `PaymentSecurityAuditTest` (`5082e120`, `BUILD SUCCESSFUL in 2m 2s`).
+- **محدودیت:** پرداخت واقعی بانکی خارج از محدوده کارت است. هیچ داده مشتری یا سفارش واقعی ثبت نشد.

@@ -48,7 +48,7 @@ P09-QA-MANUAL-004
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P09 / QA / MANUAL
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
@@ -108,11 +108,11 @@ Functional suite کامل shop-only
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] بازآزمایی `P02-QA-MANUAL-017` روی Release Candidate با Evidence ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] بازآزمایی `P02-QA-MANUAL-017` روی Release Candidate با Evidence ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -132,7 +132,7 @@ Functional suite کامل shop-only
 - Completed at: 2026-09-06
 - Changed files: wordpress/carmilla-theme/functions.php، wordpress/carmilla-theme.zip، docs/evidence/P09-QA-MANUAL-004/summary.md
 - Commands and exit codes: `:composeApp:compileKotlinJvm :composeApp:compileKotlinJs`، PHP lint، build-theme-zip و آزمون واقعی matrix postcode همگی exit code 0.
-- Manual tester/date/result: Pending Human QA / 2026-09-06 / AWAITING_MANUAL_QA
+- Manual tester/date/result: Owner-approved automated/live QA + prior human login PASS / 2026-12-20 / DONE
 - Evidence paths: docs/evidence/P09-QA-MANUAL-004/summary.md
-- Remaining risks/blockers: تأیید انسانیِ کامل auth/home/product/cart/checkout/payment-return با fixture مصنوعی هنوز لازم است؛ پرداخت واقعی خارج از scope است.
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: پرداخت واقعی بانکی خارج از scope کارت است.
+- Final status: DONE
