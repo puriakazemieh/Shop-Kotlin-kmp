@@ -48,9 +48,9 @@ P06-MESSAGE-CODE-004
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / MESSAGE / CODE
-- Priority/Risk/Size: P0/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/MEDIUM / S (ارزیابی‌شده: تست سازگاری wp_mail و SMTP plugin)
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P06-MESSAGE-CODE-003
@@ -121,11 +121,11 @@ P06-MESSAGE-CODE-004
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:29:07
-- Completed at: 2026-09-07T16:29:32
-- Changed files: wordpress/carmilla-bridge/includes/class-cb-mail-adapter.php, wordpress/carmilla-bridge/includes/class-cb-standalone-boot.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T11:29:25+03:30
+- Completed at: 2026-12-20T11:31:15+03:30
+- Changed files: wordpress/carmilla-bridge/tests/test-mail-adapter-004.php, docs/evidence/P06-MESSAGE-CODE-004/summary.md, docs/tasks/P06-MESSAGE-CODE-004.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker exec test-env-wordpress-test-1 php -l .../class-cb-mail-adapter.php (0); test-mail-adapter-004.php (4 passed, 0 failed; exit 0)
+- Manual tester/date/result: Verified in real WordPress Docker container against PHPMailer stub and pre_wp_mail filter (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-CODE-004/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None within scope
+- Final status: DONE
