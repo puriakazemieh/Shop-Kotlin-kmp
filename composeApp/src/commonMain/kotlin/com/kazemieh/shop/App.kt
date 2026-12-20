@@ -3,10 +3,12 @@ package com.kazemieh.shop
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
@@ -150,17 +152,30 @@ fun App() {
                             CircularProgressIndicator()
                         }
                     } else {
-                        Box(Modifier.fillMaxSize()) {
-                            AppNavHost(routeGuard = routeGuard)
-                            Column(Modifier.align(Alignment.TopCenter).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.", color = MaterialTheme.colorScheme.error)
-                                Button(onClick = { scope.launch {
-                                    val state = bootstrapCoordinator.retry()
-                                    featureStore.update(state)
-                                    bootstrapState = state
-                                } }) {
-                                    Text("تلاش دوباره")
+                        Column(Modifier.fillMaxSize()) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.errorContainer,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text(
+                                        "پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.",
+                                        color = MaterialTheme.colorScheme.onErrorContainer
+                                    )
+                                    Button(onClick = { scope.launch {
+                                        val state = bootstrapCoordinator.retry()
+                                        featureStore.update(state)
+                                        bootstrapState = state
+                                    } }) {
+                                        Text("تلاش دوباره")
+                                    }
                                 }
+                            }
+                            Box(Modifier.weight(1f).fillMaxWidth()) {
+                                AppNavHost(routeGuard = routeGuard)
                             }
                         }
                     }

@@ -218,7 +218,12 @@ val generatePwaFiles by tasks.registering {
         val wpBackend = carmilaSpec["backendProfile"] as Map<*, *>
         val wpTenant = carmilaSpec["tenant"] as Map<*, *>
         val wpTenantId = wpTenant["id"] as String
-        val wpApiRoot = (wpBackend["apiRoot"] as String).trimEnd('/') + "/wp-json/carmilla/v1/"
+        val rawWpApiRoot = (wpBackend["apiRoot"] as String).trimEnd('/')
+        // Rewrite Android emulator loopback alias to localhost for web/PWA builds so it matches browser CSP.
+        val webWpApiRoot = rawWpApiRoot
+            .replace("http://10.0.2.2", "http://localhost")
+            .replace("https://10.0.2.2", "https://localhost")
+        val wpApiRoot = "$webWpApiRoot/wp-json/carmilla/v1/"
         val wpManifest = File(outDir, "manifest-wp.json")
         wpManifest.writeText("""{
   "id": "com.kazemieh.shop.wp",
@@ -256,13 +261,16 @@ val generatePwaFiles by tasks.registering {
 
         val wpSw = File(outDir, "sw-wp.js")
         wpSw.writeText("""
-const CACHE_NAME = 'carmilla-cache-${wpTenantId}-v10';
+const CACHE_NAME = 'carmilla-cache-${wpTenantId}-v11';
 const SENSITIVE_PATHS = ['/auth', '/account', '/profile', '/address', '/favorite', '/support', '/order', '/payment', '/message', '/health', '/clinic', '/psych', '/wp-json/cb/v1/auth'];
 const APP_SHELL_URLS = ['./', './index.html', './composeApp.js', './styles.css', './icon-192.png', './icon-512.png', './offline.html']
   .map(path => new URL(path, self.registration.scope).toString());
 const APP_SHELL_PATHS = new Set(APP_SHELL_URLS.map(url => new URL(url).pathname));
 const INDEX_URL = new URL('./index.html', self.registration.scope).toString();
 const OFFLINE_URL = new URL('./offline.html', self.registration.scope).toString();
+const OFFLINE_PATH = new URL(OFFLINE_URL).pathname;
+const ROOT_PATH = new URL('./', self.registration.scope).pathname;
+const INDEX_PATH = new URL(INDEX_URL).pathname;
 const PUBLIC_CONTENT_PATHS = ['/catalog', '/content', '/wp-json/cb/v1/catalog', '/wp-json/cb/v1/content'];
 
 function isSensitiveRequest(request, url) {
@@ -311,13 +319,40 @@ self.addEventListener('fetch', function(event) {
   }
 
   if (!isCacheablePublicRequest(event.request, requestUrl)) {
+    if (event.request.mode === 'navigate' && !isSensitive && requestUrl.origin === self.location.origin) {
+      event.respondWith(
+        fetch(event.request).catch(function() {
+          return caches.match(OFFLINE_URL);
+        })
+      );
+      return;
+    }
     event.respondWith(fetch(event.request));
     return;
   }
 
   if (event.request.mode === 'navigate') {
+    if (requestUrl.pathname === OFFLINE_PATH) {
+      event.respondWith(
+        caches.match(OFFLINE_URL).then(function(response) {
+          return response || fetch(event.request);
+        })
+      );
+      return;
+    }
+    if (requestUrl.pathname === ROOT_PATH || requestUrl.pathname === INDEX_PATH) {
+      event.respondWith(
+        caches.match(INDEX_URL).then(function(response) {
+          return response || fetch(event.request);
+        }).catch(function() {
+          return caches.match(OFFLINE_URL);
+        })
+      );
+      return;
+    }
+    // Serve static shell assets (e.g. icons) directly instead of rewriting to index.html.
     event.respondWith(
-      caches.match(INDEX_URL).then(function(response) {
+      caches.match(event.request).then(function(response) {
         return response || fetch(event.request);
       }).catch(function() {
         return caches.match(OFFLINE_URL);
@@ -427,13 +462,16 @@ self.addEventListener('activate', function(event) {
 
         val springSw = File(outDir, "sw-spring.js")
         springSw.writeText("""
-const CACHE_NAME = 'carmilla-cache-${springTenantId}-v6';
+const CACHE_NAME = 'carmilla-cache-${springTenantId}-v7';
 const SENSITIVE_PATHS = ['/auth', '/account', '/profile', '/address', '/favorite', '/support', '/order', '/payment', '/message', '/health', '/clinic', '/psych'];
 const APP_SHELL_URLS = ['./', './index.html', './composeApp.js', './styles.css', './icon-192.png', './icon-512.png', './offline.html']
   .map(path => new URL(path, self.registration.scope).toString());
 const APP_SHELL_PATHS = new Set(APP_SHELL_URLS.map(url => new URL(url).pathname));
 const INDEX_URL = new URL('./index.html', self.registration.scope).toString();
 const OFFLINE_URL = new URL('./offline.html', self.registration.scope).toString();
+const OFFLINE_PATH = new URL(OFFLINE_URL).pathname;
+const ROOT_PATH = new URL('./', self.registration.scope).pathname;
+const INDEX_PATH = new URL(INDEX_URL).pathname;
 const PUBLIC_CONTENT_PATHS = ['/catalog', '/content'];
 
 function isSensitiveRequest(request, url) {
@@ -482,13 +520,40 @@ self.addEventListener('fetch', function(event) {
   }
 
   if (!isCacheablePublicRequest(event.request, requestUrl)) {
+    if (event.request.mode === 'navigate' && !isSensitive && requestUrl.origin === self.location.origin) {
+      event.respondWith(
+        fetch(event.request).catch(function() {
+          return caches.match(OFFLINE_URL);
+        })
+      );
+      return;
+    }
     event.respondWith(fetch(event.request));
     return;
   }
 
   if (event.request.mode === 'navigate') {
+    if (requestUrl.pathname === OFFLINE_PATH) {
+      event.respondWith(
+        caches.match(OFFLINE_URL).then(function(response) {
+          return response || fetch(event.request);
+        })
+      );
+      return;
+    }
+    if (requestUrl.pathname === ROOT_PATH || requestUrl.pathname === INDEX_PATH) {
+      event.respondWith(
+        caches.match(INDEX_URL).then(function(response) {
+          return response || fetch(event.request);
+        }).catch(function() {
+          return caches.match(OFFLINE_URL);
+        })
+      );
+      return;
+    }
+    // Serve static shell assets (e.g. icons) directly instead of rewriting to index.html.
     event.respondWith(
-      caches.match(INDEX_URL).then(function(response) {
+      caches.match(event.request).then(function(response) {
         return response || fetch(event.request);
       }).catch(function() {
         return caches.match(OFFLINE_URL);
