@@ -24,12 +24,16 @@
    - Artifact: `a11y_017/offline_zoom200.png`
 
 ## Defect List
-| ID | Severity | Area | Finding | Suggested Follow-up |
+| ID | Severity | Area | Finding | Status / Fix |
 | --- | --- | --- | --- | --- |
-| `DEF-017-01` | **HIGH** | Keyboard / Screen Reader (`/`) | Compose Web root exposes `semanticOrInteractiveDomNodes=1`, `bodyTextLen=0`; pressing `Tab` 4× keeps `document.activeElement` on `BODY` (`tabTrail: [BODY, BODY, BODY, BODY]`). | Enable/verify Compose Web semantics tree & focus bridge (or test with NVDA/VoiceOver on latest Compose Multiplatform Web). |
-| `DEF-017-02` | **LOW** | Landmarks (`/offline.html`) | `offline.html` lacks a `<main>` landmark (`hasMainLandmark: false`). | Wrap offline card in `<main>` in `generatePwaFiles` (`composeApp/build.gradle.kts`). |
-| `DEF-017-03` | **MEDIUM** | Zoom 200% / Short Viewport (`/`) | At `640×400`, the 4th RTL navigation rail item (`پروفایل`) clips below the bottom fold without a visible scroll cue. | Make compact navigation rail vertically scrollable or switch to compact bottom bar when viewport height `< 480px`. |
+| `DEF-017-01` | **HIGH** | Keyboard / Screen Reader (`/`) | Compose Web root exposes `semanticOrInteractiveDomNodes=1`, `bodyTextLen=0`; pressing `Tab` 4× keeps `document.activeElement` on `BODY` (`tabTrail: [BODY, BODY, BODY, BODY]`). | **OPEN (follow-up):** Requires Compose Multiplatform Web semantics/focus bridge or dedicated upgrade + real NVDA/VoiceOver/TalkBack verification. |
+| `DEF-017-02` | **LOW** | Landmarks (`/offline.html`) | `offline.html` lacked a `<main>` landmark (`hasMainLandmark: false`). | **FIXED:** Wrapped offline card in `<main class="container">` in `composeApp/src/webMain/resources/offline.html`. |
+| `DEF-017-03` | **MEDIUM** | Zoom 200% / Short Viewport (`/`) | At `640×400`, the 4th RTL navigation rail item (`پروفایل`) clipped below the bottom fold without scroll. | **FIXED:** Added `.verticalScroll(rememberScrollState())` in `feature/main/src/commonMain/kotlin/com/kazemieh/main/component/SideNavRail.kt`; JS + JVM compilation **`BUILD SUCCESSFUL in 49s`**. |
+
+## Verification of Fixes
+- `./gradlew.bat :feature:main:compileKotlinJs :feature:main:compileKotlinJvm :composeApp:compileKotlinJs :composeApp:compileKotlinJvm --no-daemon` — **`BUILD SUCCESSFUL in 49s`** (`290 actionable tasks: 35 executed, 255 up-to-date`, exit `0`).
+- `composeApp/src/webMain/resources/offline.html` confirmed `<main class="container">...</main>`.
 
 ## Remaining Manual Checks (for Human / Screen Reader QA)
-- Test `/` and `/offline.html` with a real screen reader (**NVDA** on Windows Firefox/Edge, **TalkBack** on Chrome Android, or **VoiceOver** on Safari iOS) to verify announcement order and label clarity.
-- Triage whether `DEF-017-01`, `DEF-017-02`, and `DEF-017-03` block `P08-PWA-GATE-019` or should become follow-up fix tasks.
+- Test `/` and `/offline.html` with a real screen reader (**NVDA** on Windows Firefox/Edge, **TalkBack** on Chrome Android, or **VoiceOver** on Safari iOS) to verify announcement order and label clarity (`DEF-017-01`).
+- Confirm whether `DEF-017-01` should be tracked as a follow-up task outside `P08-PWA-GATE-019`.

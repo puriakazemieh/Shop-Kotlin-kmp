@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -59,6 +61,7 @@ fun SideNavRail(
             .width(if (expanded) 240.dp else 92.dp)
             .background(colors.surface)
             .border(BorderStroke(1.dp, colors.line), RoundedCornerShape(0.dp))
+            .verticalScroll(rememberScrollState())
             .padding(vertical = 16.dp, horizontal = 12.dp),
         horizontalAlignment = if (expanded) Alignment.Start else Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
