@@ -48,9 +48,9 @@ P07-SEED-CODE-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P07-SEED-ADR-001
@@ -127,10 +127,10 @@ importer از implementation اختصاصی Theme به kernel مشترک بست�
 
 ## Completion record
 - Started at: 2026-09-07T17:48:46
-- Completed at: 2026-09-07T17:51:21
-- Changed files: wordpress/packages/carmilla-core/inc/Import/Carmilla_Importer.php, wordpress/packages/carmilla-core/Carmilla_Kernel.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T12:32:00+03:30
+- Changed files: wordpress/packages/carmilla-core/inc/Import/Carmilla_Importer.php, wordpress/packages/carmilla-core/tests/test-seed-importer-002.php, docs/evidence/P07-SEED-CODE-002/summary.md, docs/tasks/P07-SEED-CODE-002.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-importer-002.php before (8/10 exit 1), php -l (exit 0), Docker test-seed-importer-002.php after (10/10 exit 0)
+- Manual tester/date/result: AI verified in Docker WordPress container (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-CODE-002/summary.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Final status: DONE

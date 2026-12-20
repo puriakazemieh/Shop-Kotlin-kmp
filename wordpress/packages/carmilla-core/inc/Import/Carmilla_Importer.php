@@ -79,61 +79,78 @@ class Carmilla_Importer {
         $chunks = $this->manifest['chunks'];
         $total_chunks = count($chunks);
 
-        for ($i = $cursor; $i < $total_chunks; $i++) {
-            $chunk = $chunks[$i];
-            $feature = $chunk['feature'];
-            $checksum = $chunk['checksum'] ?? md5(json_encode($chunk));
+        try {
+            for ($i = $cursor; $i < $total_chunks; $i++) {
+                $chunk = $chunks[$i];
+                $feature = $chunk['feature'];
+                $state_id = $this->chunk_state_key($chunk, $i);
+                $checksum = $chunk['checksum'] ?? md5(json_encode($chunk));
 
-            // Skip if feature is not active/licensed, or dependencies are missing
-            if (!$this->is_feature_active($feature, $chunk)) {
-                $results['skip']++;
-                if (!$dry_run) update_option($this->cursor_key, $i + 1);
-                continue;
-            }
+                // Skip if feature is not active/licensed, or dependencies are missing
+                if (!$this->is_feature_active($feature, $chunk)) {
+                    $results['skip']++;
+                    if (!$dry_run) update_option($this->cursor_key, $i + 1);
+                    continue;
+                }
 
-            // Idempotency: Skip if already imported with the same checksum
-            if (isset($state[$feature]) && $state[$feature] === $checksum) {
-                $results['skip']++;
-                if (!$dry_run) update_option($this->cursor_key, $i + 1);
-                continue;
-            }
+                // Idempotency: Skip if already imported with the same checksum
+                if (isset($state[$state_id]) && $state[$state_id] === $checksum) {
+                    $results['skip']++;
+                    if (!$dry_run) update_option($this->cursor_key, $i + 1);
+                    continue;
+                }
 
-            // If state exists but checksum differs, it's an update/conflict
-            if (isset($state[$feature])) {
-                $results['update']++;
-            } else {
-                $results['create']++;
-            }
-
-            if (!$dry_run) {
-                // Process based on schema type
-                $result = $this->import_chunk($chunk);
-
-                if (!is_wp_error($result)) {
-                    $state[$feature] = $checksum;
-                    update_option($this->state_key, $state);
-                    update_option($this->cursor_key, $i + 1);
+                // If state exists but checksum differs, it's an update/conflict
+                if (isset($state[$state_id])) {
+                    $results['update']++;
                 } else {
-                    $results['conflict']++;
-                    if (isset($state[$feature])) {
-                        $results['update']--;
+                    $results['create']++;
+                }
+
+                if (!$dry_run) {
+                    // Process based on schema type
+                    $result = $this->import_chunk($chunk);
+
+                    if (!is_wp_error($result)) {
+                        $state[$state_id] = $checksum;
+                        update_option($this->state_key, $state);
+                        update_option($this->cursor_key, $i + 1);
                     } else {
-                        $results['create']--;
+                        $results['conflict']++;
+                        if (isset($state[$state_id])) {
+                            $results['update']--;
+                        } else {
+                            $results['create']--;
+                        }
+                        // Break on conflict to allow manual resolution or retry
+                        break;
                     }
-                    // Break on conflict to allow manual resolution or retry
-                    break;
+                }
+            }
+        } finally {
+            if (!$dry_run) {
+                delete_transient($this->lock_key);
+                if ((int) get_option($this->cursor_key, 0) >= $total_chunks) {
+                    delete_option($this->cursor_key); // Finished successfully
                 }
             }
         }
 
-        if (!$dry_run) {
-            delete_transient($this->lock_key);
-            if ((int) get_option($this->cursor_key, 0) >= $total_chunks) {
-                delete_option($this->cursor_key); // Finished successfully
-            }
-        }
-
         return $results;
+    }
+
+    /**
+     * Build a deterministic per-chunk state key so multiple chunks sharing
+     * the same feature name never collide in carmilla_import_state.
+     */
+    private function chunk_state_key(array $chunk, int $index): string {
+        if (!empty($chunk['id'])) {
+            return (string) $chunk['id'];
+        }
+        $pack_id = (string) ($chunk['pack_id'] ?? ($this->manifest['pack_id'] ?? 'default_pack'));
+        $feature = (string) ($chunk['feature'] ?? 'core');
+        $schema  = (string) ($chunk['schema'] ?? 'chunk');
+        return "{$pack_id}:{$feature}:{$schema}:{$index}";
     }
 
     private function is_feature_active($feature, $chunk = null) {
