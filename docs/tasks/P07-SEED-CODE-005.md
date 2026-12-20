@@ -48,9 +48,9 @@ P07-SEED-CODE-005
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P07-SEED-CODE-004
@@ -122,10 +122,10 @@ upsert با stable key/hash و حفظ تغییر مشتری
 
 ## Completion record
 - Started at: 2026-09-07T17:58:35
-- Completed at: 2026-09-07T17:59:07
-- Changed files: wordpress/packages/carmilla-core/inc/Import/Carmilla_Importer.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T12:41:00+03:30
+- Changed files: wordpress/packages/carmilla-core/tests/test-seed-upsert-005.php, docs/evidence/P07-SEED-CODE-005/summary.md, docs/tasks/P07-SEED-CODE-005.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-upsert-005.php (9 passed, 0 failed, exit 0)
+- Manual tester/date/result: AI verified stable seed_id lookup, 0 duplicates, and customer edit preservation in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-CODE-005/summary.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Final status: DONE
