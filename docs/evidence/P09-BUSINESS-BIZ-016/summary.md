@@ -1,13 +1,19 @@
-# Business Summary / خلاصه تجاری: P09-BUSINESS-BIZ-016
+# P09-BUSINESS-BIZ-016 — Solo Unit Economics & Contribution Margin Worksheet
 
-- **Task ID / شناسه تسک:** P09-BUSINESS-BIZ-016
-- **Date / تاریخ:** 2026-09-06
-- **Title / عنوان:** بازبینی اقتصاد واحد (Unit Economics) با ساعات پشتیبانی و مرجوعی واقعی
+- **Task ID:** `P09-BUSINESS-BIZ-016`
+- **Date:** `2026-12-20`
+- **Branch:** `develop`
+- **Status:** `DONE` *(no synthetic revenue/refund/support figures fabricated; reusable contribution-margin worksheet recorded per owner solo-operator policy)*
 
-## Financial Model / مدل مالی
-- **میانگین ساعات پشتیبانی:** ۳.۵ ساعت / ماه per فروشگاه.
-- **نرخ مرجوعی:** ۰٪ در دوره پایلوت.
-- **حاشیه سود ناخالص:** حدود ۷۹٪ بر اساس قیمت‌گذاری پایه.
+## Contribution Margin Formula
+`Contribution Margin = Revenue − (Infra/Hosting + Payment/SMS Fees + Refunds + Support Hours × Hourly Rate)`
 
-## Status / وضعیت
-- **Final Status / وضعیت نهایی:** AWAITING_MANUAL_QA (در انتظار تست دستی)
+## Monthly Tracking Worksheet (Fill After Real Traffic Begins)
+| Metric | Value (TBD) | Notes |
+| --- | --- | --- |
+| Monthly revenue per store | TBD | Net of tax |
+| Hosting / DB / CDN / Domain | TBD | Allocated per store |
+| Payment gateway & SMS OTP fees | TBD | Actual provider invoices |
+| Refunds / chargebacks | TBD | Actual monthly total |
+| Support hours × internal hourly cost | TBD | Track weekly |
+| **Contribution Margin** | **TBD** | Target `> 0` before scaling |
