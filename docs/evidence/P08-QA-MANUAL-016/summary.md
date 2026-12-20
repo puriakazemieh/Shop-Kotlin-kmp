@@ -32,11 +32,18 @@
 - **Microsoft Edge (`159.0.4402.72`, Windows):**
   - **Main app (`http://127.0.0.1:8090/`):** **PASS** — live screenshot confirms safe-mode banner above `"کارمیلا"` header and RTL sidebar with zero overlap.
   - **`/offline.html`:** **PASS** — headless screenshot (`windows_browsers_qa/edge_offline.png`) renders Persian RTL offline page cleanly.
-- **Mozilla Firefox (`160.0`, Windows):**
-  - **`/offline.html`:** **PASS** — headless screenshot (`windows_browsers_qa/firefox_offline.png`) renders Persian RTL offline page cleanly.
-  - **Main app (`/`):** Headless CLI `-screenshot` captured pre-WASM loading spinner (`windows_browsers_qa/firefox_home.png`); interactive WASM boot not yet confirmed in Firefox.
+- **Mozilla Firefox (`160.0` Windows CLI + `162.0.1` Playwright):**
+  - **Main app (`/`):** **PASS** (Playwright `1280×800`, full post-WASM Compose render): safe-mode banner sits cleanly above `"کارمیلا"` header and RTL sidebar with zero overlap (`pw_qa_results/firefox_desktop_home.png`). `pageErrors=0`, `cspErrors=0`.
+  - **Service Worker:** **PASS** — active `http://127.0.0.1:8090/sw-wp.js?v=14`, caches `["carmilla-cache-local-default-v11", "compose_web_resources_cache"]`.
+  - **`/icon-192.png`:** **PASS** — `200 OK`, `Content-Type: image/png`.
+  - **`/offline.html`:** **PASS** — `200 OK`, title `"آفلاین - kmp-shop"`, `consoleErrors=[]` (`pw_qa_results/firefox_desktop_offline.png`, `windows_browsers_qa/firefox_offline.png`).
+- **Playwright WebKit (`27.2`, iPhone 14 viewport `390×844` — Safari engine approximation on Windows):**
+  - **Main app (`/`):** **PASS** — safe-mode banner sits cleanly above `"کارمیلا"` / `"MODA · POSHAK"` header; floating RTL bottom nav bar renders cleanly (`pw_qa_results/webkit_iphone_home.png`). `pageErrors=0`.
+  - **Service Worker:** **PASS** — active `http://127.0.0.1:8090/sw-wp.js?v=14`, caches `["carmilla-cache-local-default-v11", "compose_web_resources_cache"]`.
+  - **`/icon-192.png`:** **PASS** — `200 OK`, `Content-Type: image/png`.
+  - **`/offline.html`:** **PASS** — `200 OK`, title `"آفلاین - kmp-shop"`, `consoleErrors=[]` (`pw_qa_results/webkit_iphone_offline.png`).
+  - **Notes:** WebKit logged 3 CSP warnings (`frame-ancestors` ignored in `<meta>` + 1 `style-src` inline stylesheet warning) and CORS errors for `http://127.0.0.1:8090` → `http://localhost:8080` (cross-origin test harness mismatch when backend is running).
 
 ## Remaining Manual Checks
-- Physical **Safari iOS** Add to Home Screen & SW lifecycle check.
+- Physical **Safari iOS** Add to Home Screen, safe-area & real iOS SW lifecycle check (Playwright WebKit is engine-level only, not real Safari iOS).
 - Physical **Chrome Android** install/remove/update/offline/logout check (emulator rendering verified).
-- **Firefox Windows** quick interactive open of `http://127.0.0.1:8090/` to confirm full post-WASM layout (optional sanity check).
