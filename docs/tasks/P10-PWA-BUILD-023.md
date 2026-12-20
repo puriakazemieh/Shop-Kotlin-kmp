@@ -1,0 +1,16 @@
+# P10-PWA-BUILD-023 — بیلد تازه `:composeApp:jsBrowserDistribution` پیش از انتشار RC تولیدی
+
+- Status: TODO
+- Phase/Area/Type: P10 / PWA / BUILD
+- Priority/Risk/Size: P2/MEDIUM / S
+- Owner: AI
+- Completion authority: BOTH
+- Depends on: P09-QA-GATE-018
+- Requirement source: منتقل‌شده از `P08-PWA-GATE-019` و `P09-QA-GATE-018`
+
+## هدف قابل اندازه‌گیری
+اجرای یک بیلد کامل تازه `:composeApp:jsBrowserDistribution --no-daemon` پس از آخرین تغییر `SideNavRail.kt` (`8a3e62ba`) و `main.kt` (`5082e120`) تا آرتیفکت `composeApp/build/dist/js/productionExecutable/` کاملاً به‌روز باشد.
+
+## پذیرش
+- دستور `./gradlew.bat :composeApp:jsBrowserDistribution --no-daemon` با exit code `0` تمام شود.
+- Smoke check روی خروجی تازه (`/`، `/offline.html`، `/icon-192.png`، `/app-config-wp.json` و `sw-wp.js`) پاس شود و در `docs/evidence/P10-PWA-BUILD-023/` ثبت شود.

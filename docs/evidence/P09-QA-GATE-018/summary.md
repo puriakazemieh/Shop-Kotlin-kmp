@@ -4,7 +4,7 @@
 - **Date:** `2026-12-20`
 - **Branch:** `develop`
 - **Current HEAD:** `4a8c949b`
-- **Status:** `AWAITING_MANUAL_QA` (awaiting explicit owner GO/PASS sign-off on Phase 09 Exit Gate)
+- **Status:** `DONE` (`PASS` — explicitly approved by project owner on `2026-12-20`; 3 open follow-ups registered as official `P10` task cards `P10-PWA-A11Y-022`, `P10-PWA-BUILD-023`, `P10-PWA-SEC-024`; Phase 09 closed 23/23 `DONE`)
 - **Owner / Authority:** `HUMAN` / `BOTH`
 
 ## Phase 09 Coverage (22/23 `DONE`)
@@ -21,14 +21,20 @@
 - **Phase 07 (Seed & Customer Migration):** **`DONE / PASS`** (`7d07aa3b`, `f71a8fa2`)
 - **Phase 08 (Web/PWA):** **25/25 `DONE`**, `P08-PWA-GATE-019` **`PASS`** (`d5ce5806`), `P08-PWA-SEC-020` **`DONE`** (`5082e120`)
 
-## Known Open Follow-Ups (Transparently Tracked)
-1. **`DEF-017-01` (HIGH a11y follow-up):** Compose Web canvas semantics/focus tree & real auditory screen-reader check (NVDA/TalkBack/VoiceOver).
-2. **Live sandbox payment gateway round-trip:** Needs active sandbox credentials (callback/refund/deliver test in `test-idempotency-lock-008.php` & end-to-end redirect).
-3. **Fresh `:composeApp:jsBrowserDistribution` rebuild** after `SideNavRail.kt` scroll fix (`8a3e62ba`) before shipping a production RC tarball.
-4. **Reverse proxy HTTP `frame-ancestors` CSP header** on staging/production.
-5. **`O(N)` meta query optimization** for 10k+ enterprise migrations (`P07-MIGRATION-PERF-REVIEW-029`).
-6. **Spring production backend:** Remains open until Gate P15.
+## Fresh Gate Checks — 2026-12-20
+- **3 WordPress Host Modes (`Carmilla_Kernel` on `test-env-wordpress-test-1`):**
+  - `theme`: `ACTIVE=51`, `BY_THEME=1`, `BY_PLUGIN=0` — **PASS**
+  - `plugin`: `ACTIVE=51`, `BY_THEME=0`, `BY_PLUGIN=1` — **PASS**
+  - `co-install`: `ACTIVE=51`, `BY_THEME=1`, `BY_PLUGIN=1` — **PASS**
+- **Baseline JVM + JS Compilation:** `./gradlew.bat :composeApp:compileKotlinJvm :composeApp:compileKotlinJs --no-daemon` — **`BUILD SUCCESSFUL in 23s`** (`290 actionable tasks: 30 executed, 260 up-to-date`, exit `0`).
 
-## Owner Gate Decision Required
-- **Approve (`PASS`)** `P09-QA-GATE-018` with the tracked open follow-ups above, closing Phase 09 (`23/23 DONE`) and unlocking `P10`?
-- Or **Hold (`AWAITING_MANUAL_QA`)** until a specific item is resolved?
+## Known Open Follow-Ups (Tracked as Official Queue Cards)
+1. **`DEF-017-01` (Compose Web canvas semantics & real screen-reader):** Registered as **`P10-PWA-A11Y-022`**.
+2. **Fresh `:composeApp:jsBrowserDistribution` rebuild before shipping RC:** Registered as **`P10-PWA-BUILD-023`**.
+3. **Reverse proxy HTTP `frame-ancestors` CSP header:** Registered as **`P10-PWA-SEC-024`**.
+4. **Live sandbox payment gateway round-trip:** Already tracked in Phase 05 (`P05-PAYMENT-MANUAL-015` / `P05-PAYMENT-GATE-025..027`).
+5. **`O(N)` meta query optimization** for 10k+ enterprise migrations (`P07-MIGRATION-PERF-REVIEW-029`).
+6. **Spring production backend:** Remains open until Gate **P15**.
+
+## Gate Outcome (`2026-12-20`)
+- Owner explicitly approved Option 1: create official `P10` follow-up cards for the 3 untracked items and close **`P09-QA-GATE-018`** as **`PASS (DONE)`**.

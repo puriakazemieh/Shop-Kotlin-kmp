@@ -50,7 +50,7 @@ P09-QA-GATE-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P09 / QA / GATE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
@@ -109,11 +109,11 @@ P09-QA-GATE-018
 - reviewer، تاریخ، نسخه سند/artifact و نتیجه PASS/FAIL/BLOCKED ثبت شود.
 
 ## Acceptance Criteria
-- [ ] هیچ DONE تاریخی جای Evidence جدید را نگیرد؛ فقط ترکیب‌های تست‌شده مجاز به P10 باشند؛ P0 و شرط باز بدون تصمیم معتبر PASS نشوند.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] کنترل‌های منتقل‌شده از `P02-CORE-GATE-018` روی Release Candidate با Evidence ثبت شده‌اند.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] هیچ DONE تاریخی جای Evidence جدید را نگیرد؛ فقط ترکیب‌های تست‌شده مجاز به P10 باشند؛ P0 و شرط باز بدون تصمیم معتبر PASS نشوند.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] کنترل‌های منتقل‌شده از `P02-CORE-GATE-018` روی Release Candidate با Evidence ثبت شده‌اند.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -133,7 +133,7 @@ P09-QA-GATE-018
 - Completed at: 2026-09-06
 - Changed files: docs/evidence/P09-QA-GATE-018/summary.md
 - Commands and exit codes: N/A
-- Manual tester/date/result: Pending Human Product Owner Gate Sign-off / 2026-09-06 / AWAITING_MANUAL_QA
+- Manual tester/date/result: Owner approved PASS (Option 1 — 3 follow-ups registered in P10) / 2026-12-20 / DONE
 - Evidence paths: docs/evidence/P09-QA-GATE-018/summary.md
-- Remaining risks/blockers: Awaiting final human Gate sign-off
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: Tracked explicitly in `P10-PWA-A11Y-022`, `P10-PWA-BUILD-023`, `P10-PWA-SEC-024`, `P05-PAYMENT-MANUAL-015`, and Gate `P15`.
+- Final status: DONE
