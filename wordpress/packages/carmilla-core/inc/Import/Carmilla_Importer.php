@@ -242,18 +242,9 @@ class Carmilla_Importer {
                         continue;
                     }
 
-                    // Strict HTTPS, no-userinfo, and domain allowlist checks.
-                    $parsed = wp_parse_url($url);
-                    $scheme = strtolower((string) ($parsed['scheme'] ?? ''));
-                    $host   = strtolower((string) ($parsed['host'] ?? ''));
-                    if (
-                        $scheme !== 'https'
-                        || !empty($parsed['user'])
-                        || !empty($parsed['pass'])
-                        || $host === ''
-                        || !in_array($host, $allowed_domains, true)
-                    ) {
-                        continue; // Prevent SSRF, downgrade, and hotlinking from unknown sources.
+                    // Strict HTTPS, no-userinfo, domain allowlist, and SSRF destination checks.
+                    if (!$this->is_safe_media_url($url, $allowed_domains)) {
+                        continue; // Prevent SSRF, downgrade, private/metadata hosts, and hotlinking.
                     }
 
                     // Optional license guard for unlicensed assets.
@@ -262,6 +253,7 @@ class Carmilla_Importer {
                     }
 
                     // Strict MIME / extension allowlist (rejects .svg, .php, .html, etc.).
+                    $parsed = wp_parse_url($url);
                     $path = (string) ($parsed['path'] ?? '');
                     $filetype = wp_check_filetype(wp_basename($path), $allowed_mimes);
                     if (empty($filetype['type'])) {
@@ -274,7 +266,19 @@ class Carmilla_Importer {
                     ));
 
                     if (empty($existing_registry)) {
-                        $attachment_id = media_sideload_image($url, 0, $media_data['title'] ?? '', 'id');
+                        // Force zero redirects and reject_unsafe_urls during media_sideload_image()
+                        // so redirects and DNS resolution can never pivot to internal/metadata endpoints.
+                        $http_guard = static function ($args) {
+                            $args['redirection'] = 0;
+                            $args['reject_unsafe_urls'] = true;
+                            return $args;
+                        };
+                        add_filter('http_request_args', $http_guard, 10, 1);
+                        try {
+                            $attachment_id = media_sideload_image($url, 0, $media_data['title'] ?? '', 'id');
+                        } finally {
+                            remove_filter('http_request_args', $http_guard, 10);
+                        }
                         if (!is_wp_error($attachment_id)) {
                             $file_path = get_attached_file($attachment_id);
                             $file_size = ($file_path && file_exists($file_path)) ? (int) filesize($file_path) : 0;
@@ -381,5 +385,40 @@ class Carmilla_Importer {
             ],
             ['%s', '%s', '%s', '%d', '%s']
         );
+    }
+
+    /**
+     * Validate seed media URL scheme, credentials, allowlist, and SSRF destination safety.
+     */
+    private function is_safe_media_url(string $url, array $allowed_domains): bool {
+        $parsed = wp_parse_url($url);
+        if (!is_array($parsed)) {
+            return false;
+        }
+        $scheme = strtolower((string) ($parsed['scheme'] ?? ''));
+        $host   = rtrim(strtolower((string) ($parsed['host'] ?? '')), '.');
+        if ($scheme !== 'https' || !empty($parsed['user']) || !empty($parsed['pass']) || $host === '') {
+            return false;
+        }
+        if (
+            $host === 'localhost'
+            || substr($host, -6) === '.local'
+            || $host === 'metadata.google.internal'
+            || $host === 'metadata.goog'
+        ) {
+            return false;
+        }
+        $unbracketed = trim($host, '[]');
+        if (filter_var($unbracketed, FILTER_VALIDATE_IP)) {
+            $is_public = filter_var(
+                $unbracketed,
+                FILTER_VALIDATE_IP,
+                FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE
+            );
+            if (!$is_public) {
+                return false;
+            }
+        }
+        return in_array($host, $allowed_domains, true);
     }
 }
