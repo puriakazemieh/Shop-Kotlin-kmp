@@ -222,17 +222,52 @@ class Carmilla_Importer {
                 require_once(ABSPATH . 'wp-admin/includes/file.php');
                 require_once(ABSPATH . 'wp-admin/includes/image.php');
 
+                $allowed_domains = array_map(
+                    'strtolower',
+                    (array) apply_filters('carmilla_seed_allowed_domains', ['carmilla.local', 'assets.carmilla.com'])
+                );
+                $allowed_mimes = (array) apply_filters('carmilla_seed_allowed_mimes', [
+                    'jpg|jpeg|jpe' => 'image/jpeg',
+                    'png'          => 'image/png',
+                    'webp'         => 'image/webp',
+                    'gif'          => 'image/gif',
+                ]);
+                $max_bytes = (int) apply_filters('carmilla_seed_max_media_bytes', 5 * 1024 * 1024);
+                $require_license = (bool) apply_filters('carmilla_seed_require_license', false);
+
                 foreach ($data as $media_data) {
-                    $seed_id = $media_data['seed_id'];
-                    $url = $media_data['url'];
-                    
-                    // Strict Allowlist and Security checks
-                    $allowed_domains = apply_filters('carmilla_seed_allowed_domains', ['carmilla.local', 'assets.carmilla.com']);
-                    $parsed = parse_url($url);
-                    if (empty($parsed['host']) || !in_array($parsed['host'], $allowed_domains, true)) {
-                        continue; // Prevent SSRF and hotlinking from unknown sources
+                    $seed_id = $media_data['seed_id'] ?? '';
+                    $url = (string) ($media_data['url'] ?? '');
+                    if ($seed_id === '' || $url === '') {
+                        continue;
                     }
-                    
+
+                    // Strict HTTPS, no-userinfo, and domain allowlist checks.
+                    $parsed = wp_parse_url($url);
+                    $scheme = strtolower((string) ($parsed['scheme'] ?? ''));
+                    $host   = strtolower((string) ($parsed['host'] ?? ''));
+                    if (
+                        $scheme !== 'https'
+                        || !empty($parsed['user'])
+                        || !empty($parsed['pass'])
+                        || $host === ''
+                        || !in_array($host, $allowed_domains, true)
+                    ) {
+                        continue; // Prevent SSRF, downgrade, and hotlinking from unknown sources.
+                    }
+
+                    // Optional license guard for unlicensed assets.
+                    if ($require_license && empty($media_data['license'])) {
+                        continue;
+                    }
+
+                    // Strict MIME / extension allowlist (rejects .svg, .php, .html, etc.).
+                    $path = (string) ($parsed['path'] ?? '');
+                    $filetype = wp_check_filetype(wp_basename($path), $allowed_mimes);
+                    if (empty($filetype['type'])) {
+                        continue;
+                    }
+
                     $existing_registry = $wpdb->get_var($wpdb->prepare(
                         "SELECT wp_entity_id FROM {$wpdb->prefix}carmilla_seed_objects WHERE seed_entity_id = %s AND wp_entity_type = 'attachment'",
                         $seed_id
@@ -241,7 +276,25 @@ class Carmilla_Importer {
                     if (empty($existing_registry)) {
                         $attachment_id = media_sideload_image($url, 0, $media_data['title'] ?? '', 'id');
                         if (!is_wp_error($attachment_id)) {
+                            $file_path = get_attached_file($attachment_id);
+                            $file_size = ($file_path && file_exists($file_path)) ? (int) filesize($file_path) : 0;
+                            $expected_hash = strtolower((string) ($media_data['sha256'] ?? ''));
+                            $actual_hash = ($expected_hash !== '' && $file_path && file_exists($file_path))
+                                ? strtolower((string) hash_file('sha256', $file_path))
+                                : '';
+
+                            if (
+                                ($max_bytes > 0 && $file_size > $max_bytes)
+                                || ($expected_hash !== '' && !hash_equals($expected_hash, $actual_hash))
+                            ) {
+                                wp_delete_attachment($attachment_id, true);
+                                continue;
+                            }
+
                             update_post_meta($attachment_id, '_carmilla_seed_id', $seed_id);
+                            if (!empty($media_data['license'])) {
+                                update_post_meta($attachment_id, '_carmilla_seed_license', sanitize_text_field((string) $media_data['license']));
+                            }
                             $this->log_seed_object($pack_id, $feature, 'attachment', $attachment_id, $seed_id);
                         }
                     }
