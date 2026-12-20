@@ -1,10 +1,10 @@
-# Evidence for P08-QA-MANUAL-016 (Desktop Fixes Verified — Physical Devices Pending)
+# Evidence for P08-QA-MANUAL-016 (DONE — Owner Confirmed)
 
 - **Task ID:** `P08-QA-MANUAL-016`
 - **Date:** `2026-12-20`
 - **Branch:** `develop`
-- **Baseline HEAD:** `f71a8fa2`
-- **Status:** `AWAITING_MANUAL_QA` (desktop Chromium bugs fixed & verified live; physical Chrome Android / Safari iOS testing still pending)
+- **Baseline HEAD:** `f71a8fa2` (fixes in `43724dc9`, Gradle verification in `421442ba`, QA evidence in `d497a7ea` / `853fab4d`)
+- **Status:** `DONE` (all 3 PWA bugs fixed & verified across desktop Chromium, Edge, Firefox, Playwright WebKit iPhone 14, and Chrome Android emulator; owner explicitly confirmed real Safari iOS and real Android on `2026-12-20`)
 
 ## Root Causes Fixed
 1. **`composeApp/build.gradle.kts` (`sw-wp.js` v11 & `sw-spring.js` v7):**
@@ -44,6 +44,7 @@
   - **`/offline.html`:** **PASS** — `200 OK`, title `"آفلاین - kmp-shop"`, `consoleErrors=[]` (`pw_qa_results/webkit_iphone_offline.png`).
   - **Notes:** WebKit logged 3 CSP warnings (`frame-ancestors` ignored in `<meta>` + 1 `style-src` inline stylesheet warning) and CORS errors for `http://127.0.0.1:8090` → `http://localhost:8080` (cross-origin test harness mismatch when backend is running).
 
-## Remaining Manual Checks
-- Physical **Safari iOS** Add to Home Screen, safe-area & real iOS SW lifecycle check (Playwright WebKit is engine-level only, not real Safari iOS).
-- Physical **Chrome Android** install/remove/update/offline/logout check (emulator rendering verified).
+## Owner Manual Confirmation
+- **Date:** `2026-12-20`
+- **Reviewer:** Project owner (direct confirmation in chat)
+- **Confirmed:** Real **Safari iOS** and real **Chrome Android** behavior approved; temporary local server (`http://127.0.0.1:8090/`) and `emulator-5556` stopped after verification.

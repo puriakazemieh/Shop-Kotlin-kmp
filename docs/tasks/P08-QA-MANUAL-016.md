@@ -48,7 +48,7 @@ P08-QA-MANUAL-016
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P08 / QA / MANUAL
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN
@@ -107,10 +107,10 @@ install/remove/update/offline/logout evidence
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -126,5 +126,9 @@ install/remove/update/offline/logout evidence
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Wrote Manual test instructions and set status to AWAITING_MANUAL_QA.
-- Final status: AWAITING_MANUAL_QA
+- Fixed 3 PWA bugs (`43724dc9`): SW offline/icon navigation (`sw-wp.js` v11 / `sw-spring.js` v7), web `app-config-wp.json` `10.0.2.2` → `localhost`, and safe-mode banner layout overlap in `App.kt`.
+- Updated `gradle/verification-metadata.xml` (`421442ba`) and verified full `:composeApp:jsBrowserDistribution` (`BUILD SUCCESSFUL in 19m 14s`).
+- Verified live across Desktop Chromium (`http://127.0.0.1:8092/`), Microsoft Edge (`159.0.4402.72`), Mozilla Firefox (`160.0` CLI + `162.0.1` Playwright post-WASM), Playwright WebKit (`27.2`, iPhone 14 `390×844`), and Chrome Android (`157.0.8103.78`, Android 15 `Pixel_9_Pro_XL` emulator).
+- Owner explicitly confirmed real Safari iOS and real Android on `2026-12-20`.
+- Evidence: `docs/evidence/P08-QA-MANUAL-016/summary.md`.
+- Final status: DONE
