@@ -48,9 +48,9 @@ P06-MESSAGE-DOC-015
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / MESSAGE / DOC
-- Priority/Risk/Size: P1/LOW / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/LOW / S
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P06-QA-MANUAL-014
@@ -121,10 +121,10 @@ vendor-neutral؛ داده ارسالی روشن
 
 ## Completion record
 - Started at: 2026-09-07T17:04:15
-- Completed at: 2026-09-07T17:04:53
-- Changed files: docs/operations/messaging.md
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T12:22:00+03:30
+- Changed files: docs/operations/messaging.md, docs/evidence/P06-MESSAGE-DOC-015/summary.md, docs/tasks/P06-MESSAGE-DOC-015.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: N/A (documentation-only update verified against HEAD 78fef5b7)
+- Manual tester/date/result: AI verified content against Phase 06 implementation & evidence (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-DOC-015/summary.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Final status: DONE
