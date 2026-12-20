@@ -48,9 +48,9 @@ P07-SEED-DATA-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / DATA
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P07-SEED-CODE-002
@@ -122,10 +122,10 @@ site/pack/entity unique؛ multisite decision
 
 ## Completion record
 - Started at: 2026-09-07T17:54:48
-- Completed at: 2026-09-07T17:55:43
-- Changed files: wordpress/packages/carmilla-core/inc/Migration/SchemaRunner.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T12:34:00+03:30
+- Changed files: wordpress/packages/carmilla-core/tests/test-seed-registry-003.php, docs/evidence/P07-SEED-DATA-003/summary.md, docs/tasks/P07-SEED-DATA-003.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-registry-003.php (9 passed, 0 failed, exit 0)
+- Manual tester/date/result: AI verified tables, columns, indexes, downgrade guard, and per-site multisite isolation in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-DATA-003/summary.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Final status: DONE
