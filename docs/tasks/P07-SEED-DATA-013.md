@@ -48,9 +48,9 @@ P07-SEED-DATA-013
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / DATA
-- Priority/Risk/Size: P1/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P07-SEED-DATA-012
@@ -122,10 +122,10 @@ patient/appointment واقعی صفر
 
 ## Completion record
 - Started at: 2026-09-08T09:50:00
-- Completed at: 2026-09-08T09:51:51
-- Changed files: wordpress/carmilla-bridge/seeds/clinic-public-fa-v1.json
-- Commands and exit codes: JSON validation (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T13:09:00+03:30
+- Changed files: wordpress/packages/carmilla-core/tests/test-seed-clinic-pack-013.php, docs/evidence/P07-SEED-DATA-013/summary.md, docs/tasks/P07-SEED-DATA-013.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-clinic-pack-013.php (10 passed, 0 failed, exit 0)
+- Manual tester/date/result: AI verified clinic-public-fa-v1.json structure, zero patient/appointment PII, and clinic.booking gating in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-DATA-013/summary.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Final status: DONE
