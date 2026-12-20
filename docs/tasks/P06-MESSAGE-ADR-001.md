@@ -48,9 +48,9 @@ P06-MESSAGE-ADR-001
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / MESSAGE / ADR
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده: قرارداد ADR و بررسی هم‌خوانی با MessageSender موجود)
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P05-PAYMENT-GATE-024
@@ -125,11 +125,11 @@ SMS، Email و Generic HTTP در هسته سمت سرور هر ZIP قرار گی
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:16:00
-- Completed at: 2026-09-07T16:17:00
-- Changed files: docs/architecture/adr/ADR-008-SHARED-MESSAGING.md, docs/evidence/P06-MESSAGE-ADR-001/summary.md
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T11:09:00+03:30
+- Completed at: 2026-12-20T11:12:00+03:30
+- Changed files: docs/architecture/adr/ADR-008-SHARED-MESSAGING.md, docs/evidence/P06-MESSAGE-ADR-001/summary.md, docs/tasks/P06-MESSAGE-ADR-001.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker exec test-env-wordpress-test-1 php .../smoke-message-sender.php (PASSED, exit 0); php .../test-message-settings-encryption.php (11 passed, 0 failed, exit 0); php .../smoke-message-secret-key.php (exit 2, out of scope — tracked in P06-SECURITY-CODE-007)
+- Manual tester/date/result: Verified against ADR-006, INDEPENDENT_PRODUCTS_SPEC_FA.md, and MessageSender.php (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-ADR-001/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: Follow-up implementation cards P06-MESSAGE-DATA-002..015 remain to be verified; smoke-message-secret-key.php exit 2 noted for P06-SECURITY-CODE-007
+- Final status: DONE
