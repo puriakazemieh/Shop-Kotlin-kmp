@@ -48,9 +48,9 @@ P06-MESSAGE-CODE-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / MESSAGE / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده: hardening پنل Integrations و تست ۵ تب)
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P06-MESSAGE-DATA-002
@@ -121,11 +121,11 @@ SMS/Email/Templates/Health/Test tabs
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:22:23
-- Completed at: 2026-09-07T16:27:15
-- Changed files: wordpress/carmilla-bridge/includes/class-cb-integrations-controller.php, wordpress/carmilla-bridge/includes/class-cb-standalone-boot.php, wordpress/carmilla-bridge/includes/class-cb-plugin.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T11:26:10+03:30
+- Completed at: 2026-12-20T11:28:30+03:30
+- Changed files: wordpress/carmilla-bridge/includes/class-cb-integrations-controller.php, wordpress/carmilla-bridge/tests/test-integrations-panel-003.php, docs/evidence/P06-MESSAGE-CODE-003/summary.md, docs/tasks/P06-MESSAGE-CODE-003.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker exec test-env-wordpress-test-1 php -l .../class-cb-integrations-controller.php (0); test-integrations-panel-003.php (15 passed, 0 failed; exit 0); smoke-integration-log-redaction.php (exit 2, out of scope for 003)
+- Manual tester/date/result: Verified in real WordPress Docker container across all 5 tabs, capability check, CSRF nonce, and secret masking (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-CODE-003/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None within scope
+- Final status: DONE

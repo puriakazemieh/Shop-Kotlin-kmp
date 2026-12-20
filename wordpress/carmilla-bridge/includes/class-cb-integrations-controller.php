@@ -140,8 +140,29 @@ class CB_Integrations_Controller {
         <?php
     }
 
+    private function get_redacted_message_settings(): array {
+        if (class_exists('\Carmilla\Core\Settings\MessageSettings') && method_exists('\Carmilla\Core\Settings\MessageSettings', 'get_redacted_settings')) {
+            return \Carmilla\Core\Settings\MessageSettings::get_redacted_settings();
+        }
+        $raw = get_option('carmilla_message_settings', []);
+        $raw = is_array($raw) ? $raw : [];
+        return [
+            'sms_provider'           => $raw['sms_provider'] ?? '',
+            'sms_api_url'            => $raw['sms_api_url'] ?? '',
+            'sms_success_code'       => $raw['sms_success_code'] ?? '',
+            'smtp_host'              => $raw['smtp_host'] ?? '',
+            'smtp_port'              => $raw['smtp_port'] ?? '',
+            'smtp_user'              => $raw['smtp_user'] ?? '',
+            'email_from'             => $raw['email_from'] ?? '',
+            'sms_template'           => $raw['sms_template'] ?? '',
+            'email_template'         => $raw['email_template'] ?? '',
+            'sms_api_key_configured' => !empty($raw['sms_api_key']),
+            'smtp_pass_configured'   => !empty($raw['smtp_pass']),
+        ];
+    }
+
     private function render_settings_form($section) {
-        $settings = get_option('carmilla_message_settings', []);
+        $settings = $this->get_redacted_message_settings();
         $value = static function ($key) use ($settings) { return $settings[$key] ?? ''; };
         settings_errors('carmilla_message_settings');
         ?>
@@ -151,13 +172,13 @@ class CB_Integrations_Controller {
             <?php if ($section === 'sms') : ?>
                 <tr><th><label for="sms_provider">Provider</label></th><td><input class="regular-text" id="sms_provider" name="carmilla_message_settings[sms_provider]" value="<?php echo esc_attr($value('sms_provider')); ?>"></td></tr>
                 <tr><th><label for="sms_api_url">HTTPS API URL</label></th><td><input class="regular-text code" type="url" id="sms_api_url" name="carmilla_message_settings[sms_api_url]" value="<?php echo esc_attr($value('sms_api_url')); ?>" placeholder="https://provider.example/send"></td></tr>
-                <tr><th><label for="sms_api_key">API key</label></th><td><input class="regular-text" type="password" autocomplete="new-password" id="sms_api_key" name="carmilla_message_settings[sms_api_key]" value=""><p class="description">Leave blank to keep the existing key.</p></td></tr>
+                <tr><th><label for="sms_api_key">API key</label></th><td><input class="regular-text" type="password" autocomplete="new-password" id="sms_api_key" name="carmilla_message_settings[sms_api_key]" value=""><p class="description"><?php echo !empty($settings['sms_api_key_configured']) ? 'Configured. Leave blank to keep the existing key.' : 'Not configured.'; ?></p></td></tr>
                 <tr><th><label for="sms_success_code">Success code</label></th><td><input class="small-text" type="number" id="sms_success_code" name="carmilla_message_settings[sms_success_code]" value="<?php echo esc_attr($value('sms_success_code') ?: '200'); ?>"></td></tr>
             <?php elseif ($section === 'email') : ?>
                 <tr><th><label for="smtp_host">SMTP host</label></th><td><input class="regular-text" id="smtp_host" name="carmilla_message_settings[smtp_host]" value="<?php echo esc_attr($value('smtp_host')); ?>"></td></tr>
                 <tr><th><label for="smtp_port">Port</label></th><td><input class="small-text" type="number" id="smtp_port" name="carmilla_message_settings[smtp_port]" value="<?php echo esc_attr($value('smtp_port') ?: '587'); ?>"></td></tr>
                 <tr><th><label for="smtp_user">Username</label></th><td><input class="regular-text" id="smtp_user" name="carmilla_message_settings[smtp_user]" value="<?php echo esc_attr($value('smtp_user')); ?>"></td></tr>
-                <tr><th><label for="smtp_pass">Password</label></th><td><input class="regular-text" type="password" autocomplete="new-password" id="smtp_pass" name="carmilla_message_settings[smtp_pass]" value=""><p class="description">Leave blank to keep the existing password.</p></td></tr>
+                <tr><th><label for="smtp_pass">Password</label></th><td><input class="regular-text" type="password" autocomplete="new-password" id="smtp_pass" name="carmilla_message_settings[smtp_pass]" value=""><p class="description"><?php echo !empty($settings['smtp_pass_configured']) ? 'Configured. Leave blank to keep the existing password.' : 'Not configured.'; ?></p></td></tr>
                 <tr><th><label for="email_from">From email</label></th><td><input class="regular-text" type="email" id="email_from" name="carmilla_message_settings[email_from]" value="<?php echo esc_attr($value('email_from')); ?>"></td></tr>
             <?php else : ?>
                 <tr><th><label for="sms_template">SMS template</label></th><td><textarea class="large-text" rows="4" id="sms_template" name="carmilla_message_settings[sms_template]"><?php echo esc_textarea($value('sms_template')); ?></textarea></td></tr>
@@ -170,10 +191,12 @@ class CB_Integrations_Controller {
     }
 
     private function render_health() {
-        $settings = get_option('carmilla_message_settings', []);
+        $settings = $this->get_redacted_message_settings();
         $checks = [
-            'SMS provider' => !empty($settings['sms_api_url']),
-            'Email transport' => !empty($settings['smtp_host']) || function_exists('wp_mail'),
+            'SMS provider URL (HTTPS)' => !empty($settings['sms_api_url']) && 0 === strpos(strtolower((string) $settings['sms_api_url']), 'https://'),
+            'SMS API key'              => !empty($settings['sms_api_key_configured']),
+            'Email transport'          => !empty($settings['smtp_host']) || function_exists('wp_mail'),
+            'SMTP password'            => empty($settings['smtp_user']) || !empty($settings['smtp_pass_configured']),
         ];
         echo '<h3>Configuration health</h3><table class="widefat striped"><tbody>';
         foreach ($checks as $label => $ok) {
