@@ -48,9 +48,9 @@ P06-QA-MANUAL-014
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / QA / MANUAL
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده: QA زندهٔ فرم Integrations در Docker با ۶ سناریو + شواهد ۳ میزبان)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P06-QA-AUTO-013
@@ -131,11 +131,11 @@ P06-QA-MANUAL-014
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T17:01:31
-- Completed at: 2026-09-07T17:01:41
-- Changed files: N/A (Manual QA)
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T12:16:05+03:30
+- Completed at: 2026-12-20T12:18:10+03:30
+- Changed files: docs/evidence/P06-QA-MANUAL-014/summary.md, docs/tasks/P06-QA-MANUAL-014.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: curl.exe client-manifest (HTTP=200); docker exec -e CARMILLA_LOGIN_DISPOSABLE=yes test-env-wordpress-test-1 php .../smoke-integrations-form-real-wp.php [email|invalid|array|tab|bad_nonce|no_cap] (TOTAL_FAILED=0; exit 0)
+- Manual tester/date/result: Agent QA in live Docker WordPress with synthetic accounts and intercepted mail/SMS (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-QA-MANUAL-014/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: Live external SMS/SMTP provider delivery not triggered (intentionally intercepted)
+- Final status: DONE
