@@ -968,7 +968,7 @@ Taskهای `P05-PAYMENT-GATE-025` تا `027` اگر provider هنوز انتخا
 | [x] | `P07-SEED-CODE-004` | AI | P0/HIGH | dry-run با create/update/skip/conflict count | preview با نتیجه واقعی برابر |
 | [x] | `P07-SEED-CODE-005` | BOTH | P0/HIGH | upsert با stable key/hash و حفظ تغییر مشتری | اجرای دوم duplicate صفر |
 | [x] | `P07-SEED-CODE-006` | BOTH | P0/HIGH | cursor/journal/lock و resume | قطع در ۳۰٪ → نتیجه برابر اجرای کامل |
-| [ ] | `P07-SEED-CODE-007` | BOTH | P0/HIGH | rollback فقط object ساخته‌شده و تغییرنکرده | داده مشتری حذف نشود |
+| [x] | `P07-SEED-CODE-007` | BOTH | P0/HIGH | rollback فقط object ساخته‌شده و تغییرنکرده | داده مشتری حذف نشود |
 | [ ] | `P07-SEED-CODE-008` | BOTH | P0/HIGH | feature snapshot/dependency-aware import | feature خاموش صفر entity/page/route وابسته |
 | [ ] | `P07-SEED-CODE-009` | BOTH | P0/HIGH | media allowlist/MIME/size/hash/license/sideload | hotlink و asset بی‌مجوز صفر |
 | [ ] | `P07-SEED-DATA-010` | BOTH | P1/MEDIUM | `base-fa-v1`: home/about/contact/privacy/terms، menu، حداقل ۶ post و محتوای عمومی | synthetic، attribution، RTL و empty-state fixtures |
