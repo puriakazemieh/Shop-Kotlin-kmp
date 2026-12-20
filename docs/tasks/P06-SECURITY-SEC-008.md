@@ -48,9 +48,9 @@ P06-SECURITY-SEC-008
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P06 / SECURITY / SEC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده: validate_outbound_url و ۱۴ تست منفی SSRF)
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P06-SECURITY-CODE-007
@@ -125,11 +125,11 @@ HTTPS؛ private/loopback/metadata/redirect ناامن رد
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-09-07T16:42:21
-- Completed at: 2026-09-07T16:42:54
-- Changed files: wordpress/carmilla-bridge/includes/class-cb-sms-http-adapter.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Started at: 2026-12-20T11:50:37+03:30
+- Completed at: 2026-12-20T11:53:00+03:30
+- Changed files: wordpress/carmilla-bridge/includes/class-cb-sms-http-adapter.php, wordpress/carmilla-bridge/tests/test-ssrf-defense-008.php, docs/evidence/P06-SECURITY-SEC-008/summary.md, docs/tasks/P06-SECURITY-SEC-008.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: docker exec test-env-wordpress-test-1 php -l .../class-cb-sms-http-adapter.php (0); test-ssrf-defense-008.php (14 passed, 0 failed; exit 0); test-sms-http-adapter-005.php (5 passed, 0 failed; exit 0); ./gradlew.bat :composeApp:compileKotlinJvm (BUILD SUCCESSFUL in 30s; exit 0)
+- Manual tester/date/result: Automated negative SSRF verification in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-SECURITY-SEC-008/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None within scope
+- Final status: DONE

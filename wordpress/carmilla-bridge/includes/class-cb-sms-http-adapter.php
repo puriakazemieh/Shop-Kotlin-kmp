@@ -5,6 +5,40 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class CB_SMS_HTTP_Adapter {
     /**
+     * Validates an outbound webhook/SMS URL against SSRF vectors before dispatching HTTP requests.
+     */
+    public static function validate_outbound_url(string $url): bool {
+        $trimmed = trim($url);
+        if ('' === $trimmed || !function_exists('wp_parse_url')) {
+            return false;
+        }
+        $parts = wp_parse_url($trimmed);
+        if (!is_array($parts)) {
+            return false;
+        }
+        $scheme = strtolower((string) ($parts['scheme'] ?? ''));
+        $host   = strtolower(trim((string) ($parts['host'] ?? ''), '[]'));
+        if ('https' !== $scheme || '' === $host) {
+            return false;
+        }
+        if (isset($parts['user']) || isset($parts['pass'])) {
+            return false;
+        }
+        if ('localhost' === $host
+            || 'metadata.google.internal' === $host
+            || 'metadata.goog' === $host
+            || (strlen($host) > 6 && substr($host, -6) === '.local')) {
+            return false;
+        }
+        if (false !== filter_var($host, FILTER_VALIDATE_IP)) {
+            if (false === filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Sends an SMS via a generic HTTP provider.
      *
      * @param string $to Phone number
@@ -22,8 +56,8 @@ class CB_SMS_HTTP_Adapter {
             $method = 'POST';
         }
 
-        if ('' === $api_url || 0 !== strpos(strtolower($api_url), 'https://')) {
-            return new WP_Error('invalid_config', 'SMS provider URL must be configured and use HTTPS.');
+        if (!self::validate_outbound_url($api_url)) {
+            return new WP_Error('invalid_config', 'SMS provider URL must be configured, use HTTPS, and target a public host.');
         }
         if ('' === $api_key) {
             return new WP_Error('invalid_config', 'SMS provider key is unavailable; configure a site-specific secret key and re-enter the credential.');
