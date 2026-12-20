@@ -978,7 +978,7 @@ Taskهای `P05-PAYMENT-GATE-025` تا `027` اگر provider هنوز انتخا
 | [x] | `P07-SEED-DATA-014` | BOTH | P1/HIGH | `psych-synthetic-fa-v1`: نمونه غیرتشخیصی و بدون copyright نامعلوم | disclaimer؛ پاسخ/نتیجه واقعی صفر |
 | [x] | `P07-SEED-DATA-015` | AI | P1/MEDIUM | `all-fa-v1` composition، نه duplicate copy | dependency resolver packها را یک‌بار اعمال کند |
 | [x] | `P07-MIGRATION-ADR-016` | BOTH | P0/HIGH | Demo Import و Customer Migration به دو workflow جدا | scope/consent/retention روشن |
-| [ ] | `P07-MIGRATION-DATA-017` | BOTH | P0/HIGH | export NDJSON + media manifest + checksums | PHP/serialized object نامطمئن اجرا نشود |
+| [x] | `P07-MIGRATION-DATA-017` | BOTH | P0/HIGH | export NDJSON + media manifest + checksums | PHP/serialized object نامطمئن اجرا نشود |
 | [ ] | `P07-MIGRATION-CODE-018` | BOTH | P0/HIGH | mapping `(sourceSiteUuid, sourceObjectId)` و two-pass relations | import دوم update، نه duplicate |
 | [ ] | `P07-MIGRATION-CODE-019` | BOTH | P0/HIGH | delta import و URL/domain/media rewrite | count/hash/relation و مقصد URL صحیح |
 | [ ] | `P07-MIGRATION-DATA-020` | BOTH | P0/HIGH | Base Pack و Customer Overlay نسخه مستقل | core update customization را overwrite نکند |

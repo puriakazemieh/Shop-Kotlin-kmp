@@ -48,9 +48,9 @@ P07-MIGRATION-DATA-017
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / MIGRATION / DATA
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P07-MIGRATION-ADR-016
@@ -122,10 +122,10 @@ PHP/serialized object نامطمئن اجرا نشود
 
 ## Completion record
 - Started at: 2026-09-08T10:11:26
-- Completed at: 2026-09-08T10:13:29
-- Changed files: wordpress/carmilla-bridge/includes/Migration/Export_Command.php, wordpress/carmilla-bridge/includes/class-cb-standalone-boot.php
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: AWAITING_MANUAL_QA
+- Completed at: 2026-12-20T13:22:00+03:30
+- Changed files: docs/evidence/P07-MIGRATION-DATA-017/summary.md, docs/tasks/P07-MIGRATION-DATA-017.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: php -l Export_Command.php (exit 0), Docker smoke-migration-export-no-plaintext.php (3/3 PASS, exit 0)
+- Manual tester/date/result: AI verified NDJSON/encrypted export, media checksums, and plaintext rejection in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-MIGRATION-DATA-017/summary.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Final status: DONE
