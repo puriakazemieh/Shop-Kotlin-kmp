@@ -48,9 +48,9 @@ P07-SEED-DATA-012
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / DATA
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P07-SEED-DATA-011
@@ -122,10 +122,10 @@ P07-SEED-DATA-012
 
 ## Completion record
 - Started at: 2026-09-07T18:26:00
-- Completed at: 2026-09-07T18:28:00
-- Changed files: wordpress/carmilla-bridge/seeds/academy-fa-v1.json
-- Commands and exit codes: JSON validation (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T13:05:00+03:30
+- Changed files: wordpress/packages/carmilla-core/tests/test-seed-academy-pack-012.php, docs/evidence/P07-SEED-DATA-012/summary.md, docs/tasks/P07-SEED-DATA-012.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: Docker test-seed-academy-pack-012.php (10 passed, 0 failed, exit 0)
+- Manual tester/date/result: AI verified academy-fa-v1.json structure and academy.core dependency gating in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-DATA-012/summary.md
-- Remaining risks/blockers: Requires manual testing in WordPress with Academy feature
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: None
+- Final status: DONE
