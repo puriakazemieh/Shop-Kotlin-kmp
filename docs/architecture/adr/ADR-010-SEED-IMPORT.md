@@ -1,32 +1,47 @@
-# ADR-010: Seed Pack and Shared Importer Ownership
+# ADR-010: Seed Pack Contract and Shared Importer Ownership
 
 ## Status
-Accepted
+Accepted (Aligned with `ADR-006`, `INDEPENDENT_PRODUCTS_SPEC_FA.md`, and `Carmilla\Core\Import\Carmilla_Importer` — `2026-12-20`)
 
 ## Context
-Carmilla is split into two independent products (Theme and Plugin/Bridge) according to ADR-006. We need a way to import demo data (Seed Packs) for both products.
-- **Theme** needs demo content, widget settings, and theme options.
-- **Bridge** needs demo payment settings, messaging settings, or dummy entities.
-- Users might install one or both. The importer must gracefully skip content for features that are not active or not licensed, and it must be idempotent (running it twice should not duplicate data unnecessarily, nor wipe out existing user configurations when features are toggled).
+Carmilla ships as two independent WordPress products (**Theme** `carmilla-theme` and **Plugin** `carmilla-bridge`) plus their **co-install** combination (`ADR-006`). Both products need deterministic, safe demo data import (**Seed Packs**) without:
+- cross-product fatal errors when the sibling product or an optional plugin (e.g., WooCommerce) is absent;
+- importing data for absent, disabled, or unlicensed features/SKUs;
+- duplicating records on repeated runs or erasing existing user data when a feature is disabled.
 
 ## Decision
-1. **Shared Ownership:** The Importer engine will reside in `carmilla-core` so both the Theme and the Bridge have access to it.
-2. **Schema & Manifest:** Each Seed Pack will include a `manifest.json` describing the data chunks. The importer will only process chunks that map to active and licensed SKU features.
-3. **Idempotency:** Importer will use unique identifiers (e.g., specific post metas or option keys). If a record exists, it will update or skip, but not duplicate.
-4. **Data Preservation:** Disabling a feature will hide its UI, but importing data for a disabled feature is skipped entirely rather than erasing existing database records.
+1. **Shared Importer Ownership (`carmilla-core`):**
+   - The canonical importer engine lives in `wordpress/packages/carmilla-core/inc/Import/Carmilla_Importer.php` (`Carmilla\Core\Import\Carmilla_Importer`) so both `carmilla-theme` and `carmilla-bridge` share one contract.
+   - Host entry points (e.g., WP-CLI `Import_Command.php` in `carmilla-bridge` and `demo-import.php` in `carmilla-theme`) delegate to this shared importer contract.
+2. **Manifest & Chunk Schema:**
+   - Each Seed Pack is a versioned JSON manifest (`version`, `pack_id`, optional `includes[]`, and `chunks[]`).
+   - Recursive `includes` resolution prevents cycles via `realpath()` tracking.
+   - Each chunk specifies `schema`, `feature`, `dependencies[]`, `data[]`, and optional `checksum` (computed via `md5(json_encode($chunk))` when omitted).
+3. **Feature / SKU / Dependency Gate:**
+   - Before importing any chunk, `is_feature_active($feature, $chunk)` checks active feature flags, SKU entitlements, and declared dependencies (e.g., WooCommerce availability).
+   - Chunks for absent, disabled, or unlicensed features are skipped silently (`skip++`) without fatal errors or schema writes.
+4. **Idempotency, Resume & Concurrency Lock:**
+   - Import supports `dry_run` mode returning `{ create, update, skip, conflict }`.
+   - Concurrency is guarded by transient lock `carmilla_import_lock` (TTL 300s).
+   - Progress is tracked via `carmilla_import_state` (per-chunk checksum tracking; *implementation note:* keying strictly by `$feature` collides when a single feature spans multiple chunks — e.g., `core`, `woo`, `academy.core`, `clinic.booking`, `psych.assessment` — to be hardened in `P07-SEED-CODE-002` with chunk-level keys) and `carmilla_import_cursor`.
+   - Re-running an identical chunk skips without duplication; records use deterministic `seed_id` identifiers.
+5. **Data Preservation (Non-Destructive Toggle):**
+   - Disabling or unlicensing a feature hides its UI and causes future seed runs to skip its chunks; existing database records are **never** erased on toggle-off or host switch.
+6. **Privacy & Safety Rules:**
+   - Seed packs contain strictly synthetic, non-PII, non-PHI demo data (e.g., `psych-synthetic-fa-v1.json`). No real customer credentials, API keys, or health records may ever be bundled in seeds.
+
+## Pack → Feature → Schema → SKU Matrix (Verified Against `wordpress/carmilla-bridge/seeds/`)
+
+| Seed Pack (`pack_id`) | Feature Gate | Schema(s) | Dependencies | SKU / Host Requirement |
+| --- | --- | --- | --- | --- |
+| `base-fa-v1` | `core` | `wp_posts`, `wp_options` | `[]` | Standalone Theme, Plugin, or Co-install |
+| `shop-fa-v1` | `woo` | `wc_categories`, `wc_products`, `wc_coupons` | `["woo"]` | Shop SKU + WooCommerce active |
+| `academy-fa-v1` | `academy.core` | `academy_courses`, `academy_sections`, `academy_lessons`, `academy_quizzes`, `academy_certificates`, `academy_entitlements` | `["academy.core"]` | Academy/LMS SKU entitlement + feature active |
+| `clinic-public-fa-v1` | `clinic.booking` | `clinic_specialists`, `clinic_services`, `clinic_specialist_services`, `clinic_time_slots` | `["clinic.booking"]` | Clinic/Booking SKU entitlement + feature active |
+| `psych-synthetic-fa-v1` | `psych.assessment` | `wp_posts`, `psych_assessments` | `["psych.assessment"]` | Psych Assessment SKU (strictly synthetic data) |
+| `all-fa-v1` | composite | includes all 5 packs above | per included chunk | Imports only chunks whose feature & SKU are active |
 
 ## Consequences
-- The core package must define a structured JSON schema for seed data.
-- The importer logic must dynamically check feature toggles (manifest validation) before executing `wp_insert_post` or `update_option`.
-- Ensures zero fatal errors if a demo pack contains WooCommerce data but WooCommerce is not installed (it simply skips that chunk).
-
-## SKU & Feature Matrix
-
-| Pack | Feature | Schema | SKU Requirements |
-|---|---|---|---|
-| Demo Content | Blog Posts | `wp_posts` | Theme (Free/Pro) |
-| Demo Products| WooCommerce | `wc_products`| Theme (Free/Pro) + WooCommerce |
-| Payment Setup| Gateways | `wp_options` | Bridge + Payment Module |
-| SMS Templates| Messaging | `wp_options` | Bridge + Messaging Module |
-
-If a feature is absent/unlicensed, the importer will silently skip that section of the manifest without corrupting existing data.
+- Both independent ZIPs (`carmilla-theme`, `carmilla-bridge`) can run any Seed Pack safely; unavailable/unlicensed chunks are skipped deterministically.
+- Follow-up implementation task `P07-SEED-CODE-002` verifies chunk-level idempotency (preventing `$feature`-only checksum collision across multi-chunk packs), `dry_run`, locking, and 3-host behavior.
+- Migration vs. Seed boundaries remain governed by `ADR-011-MIGRATION-VS-SEED.md`.

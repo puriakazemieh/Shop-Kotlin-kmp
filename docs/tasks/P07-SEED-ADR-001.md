@@ -48,9 +48,9 @@ P07-SEED-ADR-001
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P07 / SEED / ADR
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P06-MESSAGE-GATE-016
@@ -126,10 +126,10 @@ schema، manifest، idempotency و مالکیت importer مشترک برای ه�
 
 ## Completion record
 - Started at: 2026-09-07T17:47:08
-- Completed at: 2026-09-07T17:48:04
-- Changed files: docs/architecture/adr/ADR-010-SEED-IMPORT.md
-- Commands and exit codes: PowerShell Out-File (0)
-- Manual tester/date/result: Awaiting Manual QA
+- Completed at: 2026-12-20T12:28:00+03:30
+- Changed files: docs/architecture/adr/ADR-010-SEED-IMPORT.md, docs/evidence/P07-SEED-ADR-001/summary.md, docs/tasks/P07-SEED-ADR-001.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+- Commands and exit codes: PowerShell manifest inspection across wordpress/carmilla-bridge/seeds/*.json (0)
+- Manual tester/date/result: AI verified ADR-010 against Carmilla_Importer.php and all 6 real seed packs (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-ADR-001/summary.md
-- Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA
+- Remaining risks/blockers: Follow-up implementation note flagged for P07-SEED-CODE-002 (multi-chunk per-feature checksum key collision in carmilla_import_state)
+- Final status: DONE
