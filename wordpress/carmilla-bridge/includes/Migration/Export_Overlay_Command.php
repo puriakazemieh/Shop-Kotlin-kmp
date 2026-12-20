@@ -23,15 +23,28 @@ class Export_Overlay_Command {
             return;
         }
 
-        $denied_types = implode( ',', array_map( static fn( $type ) => "'" . esc_sql( $type ) . "'", Migration_Config::get_denied_post_types() ) );
-        $seed_table = $wpdb->prefix . 'carmilla_seed_objects';
-        $sql = "
-            SELECT p.ID, p.post_title, p.post_content, p.post_type, p.post_status, p.post_parent
-            FROM {$wpdb->posts} p
-            LEFT JOIN {$seed_table} s ON p.ID = s.wp_entity_id AND s.wp_entity_type = 'post'
-            WHERE p.post_type NOT IN ({$denied_types})
-              AND (s.id IS NULL OR p.post_modified_gmt > s.created_at)
-        ";
+        $denied_post_types = array_values( Migration_Config::get_denied_post_types() );
+        $seed_table        = $wpdb->prefix . 'carmilla_seed_objects';
+        if ( empty( $denied_post_types ) ) {
+            $sql = "
+                SELECT p.ID, p.post_title, p.post_content, p.post_type, p.post_status, p.post_parent
+                FROM {$wpdb->posts} p
+                LEFT JOIN {$seed_table} s ON p.ID = s.wp_entity_id AND s.wp_entity_type = 'post'
+                WHERE (s.id IS NULL OR p.post_modified_gmt > s.created_at)
+            ";
+        } else {
+            $placeholders = implode( ', ', array_fill( 0, count( $denied_post_types ), '%s' ) );
+            $sql          = $wpdb->prepare(
+                "
+                    SELECT p.ID, p.post_title, p.post_content, p.post_type, p.post_status, p.post_parent
+                    FROM {$wpdb->posts} p
+                    LEFT JOIN {$seed_table} s ON p.ID = s.wp_entity_id AND s.wp_entity_type = 'post'
+                    WHERE p.post_type NOT IN ({$placeholders})
+                      AND (s.id IS NULL OR p.post_modified_gmt > s.created_at)
+                ",
+                ...$denied_post_types
+            );
+        }
         $records = $wpdb->get_results( $sql );
         if ( null === $records ) {
             \WP_CLI::error( 'Could not select records for overlay export: ' . $wpdb->last_error );

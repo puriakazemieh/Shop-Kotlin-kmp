@@ -30,10 +30,17 @@ class Export_Command {
             }
         }
 
-        $denied_types = implode( ',', array_map( static fn( $type ) => "'" . esc_sql( $type ) . "'", Migration_Config::get_denied_post_types() ) );
-        $posts = $wpdb->get_results(
-            "SELECT ID, post_title, post_content, post_type, post_status, post_parent FROM {$wpdb->posts} WHERE post_type NOT IN ({$denied_types})"
-        );
+        $denied_post_types = array_values( Migration_Config::get_denied_post_types() );
+        if ( empty( $denied_post_types ) ) {
+            $posts_sql = "SELECT ID, post_title, post_content, post_type, post_status, post_parent FROM {$wpdb->posts}";
+        } else {
+            $placeholders = implode( ', ', array_fill( 0, count( $denied_post_types ), '%s' ) );
+            $posts_sql    = $wpdb->prepare(
+                "SELECT ID, post_title, post_content, post_type, post_status, post_parent FROM {$wpdb->posts} WHERE post_type NOT IN ({$placeholders})",
+                ...$denied_post_types
+            );
+        }
+        $posts = $wpdb->get_results( $posts_sql );
         $posts_payload = '';
         foreach ( $posts as $post ) {
             $record = array(
