@@ -33,6 +33,16 @@ kotlin {
 
 dependencyLocking {
     lockAllConfigurations()
+    ignoredDependencies.addAll(
+        "org.jetbrains.compose.desktop:desktop-jvm-windows-x64",
+        "org.jetbrains.compose.desktop:desktop-jvm-linux-x64",
+        "org.jetbrains.compose.desktop:desktop-jvm-macos-x64",
+        "org.jetbrains.compose.desktop:desktop-jvm-macos-arm64",
+        "org.jetbrains.skiko:skiko-awt-runtime-windows-x64",
+        "org.jetbrains.skiko:skiko-awt-runtime-linux-x64",
+        "org.jetbrains.skiko:skiko-awt-runtime-macos-x64",
+        "org.jetbrains.skiko:skiko-awt-runtime-macos-arm64",
+    )
     lockFile.set(
         rootProject.layout.projectDirectory.file(
             "gradle/dependency-locks/${project.path.trim(':').replace(':', '-')}.lockfile"

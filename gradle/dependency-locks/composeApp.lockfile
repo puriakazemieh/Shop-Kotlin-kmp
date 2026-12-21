@@ -399,7 +399,6 @@ org.jetbrains.compose.components:components-resources-iosSimulatorArm64:1.10.0=i
 org.jetbrains.compose.components:components-resources-iosX64:1.10.0=iosX64CompileKlibraries
 org.jetbrains.compose.components:components-resources-js:1.10.0=jsCompileClasspath
 org.jetbrains.compose.components:components-resources:1.10.0=androidCompileClasspath,iosArm64CompileKlibraries,iosSimulatorArm64CompileKlibraries,iosX64CompileKlibraries,jsCompileClasspath,jvmCompileClasspath
-org.jetbrains.compose.desktop:desktop-jvm-windows-x64:1.10.0=jvmCompileClasspath
 org.jetbrains.compose.desktop:desktop-jvm:1.10.0=jvmCompileClasspath
 org.jetbrains.compose.desktop:desktop:1.10.0=jvmCompileClasspath
 org.jetbrains.compose.foundation:foundation-desktop:1.10.0=jvmCompileClasspath
