@@ -1,85 +1,55 @@
 # P02-CORE-GATE-018 — خلاصه شواهد ارزیابی و عبور از گیت Foundation (فاز ۰۲)
 
-**تاریخ:** ۲۲ نوامبر ۲۰۲۶  
-**وضعیت گیت:** `PASS` (تمام شواهد و پیش‌نیازهای فاز ۰۲ به صورت قطعی تکمیل و تأیید شدند؛ کنترل‌های مستقل انتشار کاندید در `P09-QA-GATE-018` پیگیری می‌شوند)  
-**مرجع قرارداد:** `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` و `docs/evidence/P02-STATUS-REVIEW-20261115/summary.md`
+**تاریخ بازتأیید نهایی:** ۲۱ دسامبر ۲۰۲۶  
+**وضعیت گیت:** **`PASS`** (تمام پیش‌نیازها، مقایسهٔ دو build، تعامل لمسی ۵ مسیر و تمرین واقعی بازیابی روی MariaDB دورریختنی با شواهد زنده تأیید شدند)  
+**مرجع قرارداد:** `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` و `docs/evidence/P02-STATUS-REVIEW-20261221/summary.md`
 
 ---
 
-## ۱. هدف گیت فاز ۰۲ (P02 Foundation Gate)
+## ۱. جدول وضعیت همهٔ پیش‌نیازهای فاز ۰۲
 
-تضمین اینکه زیرساخت مشترک (Foundation)، مرزهای ماژولار KMP، تفکیک گراف ناوبری، سازوکار تست‌های داکر وردپرس/آپاچی، تفکیک آرتیفکت‌های انتشار، نصب و ارتقای بدون رگرسیون اپلیکیشن اندروید، سوئیت آداپتورهای واقعی شبکه و داده، و راهبرد عقب‌گرد (Rollback/Forward-fix) به طور کامل مستقر، قابل بازتولید و سبز هستند تا پروژه بتواند با اطمینان کامل به فازهای ۳ و ۴ ورود کند.
-
----
-
-## ۲. بررسی وضعیت پیش‌نیازهای بازگشایی‌شده در ممیزی ۱۵ نوامبر ۲۰۲۶
-
-چهار تسک اصلی که در ممیزی ۱۵ نوامبر به عنوان `TODO` ثبت شده بودند، همگی با اجرای زنده و شواهد بازتولیدپذیر بسته شدند:
-
-| شناسه تسک | عنوان و دامنه بررسی | شواهد و وضعیت |
+| شناسه تسک | وضعیت | شواهد کلیدی |
 |---|---|---|
-| `P02-ARCH-CODE-013` | ماژول سبک `androidApp`، ساخت APK، نصب، ارتقای درجا (in-place upgrade) و حفظ داده در شبیه‌ساز اندروید | **DONE** — اجرای `tools/android/verify_android_app_shell.cjs`، نصب نسخه v1 (`versionCode: 1`) روی `Pixel_9_Pro_XL`، ثبت وضعیت و ارتقا به v2 (`versionCode: 2`) با تطابق امضا و حفظ داده (خروجی ۰). شواهد در `docs/evidence/P02-ARCH-CODE-013/`. |
-| `P02-CI-OPS-016` | تفکیک گردش‌کار Release از Debug، تولید SBOMهای استاندارد، هش‌های SHA-256 و شکست قطعی در غیاب آرتیفکت | **DONE** — اصلاح `.github/workflows/release-artifact.yml`، تفکیک کامل آرتیفکت‌های انتشار، اعتبارسنجی SBOM (CycloneDX 1.5 و SPDX 2.3) و اجرای آزمون‌های مثبت و منفی بدون آرتیفکت در `docs/evidence/P02-CI-OPS-016/`. |
-| `P02-QA-MANUAL-017` | اسموک کامل رفتاری پنج جریان اصلی (auth/home/product/cart/payment-return) با آداپتورهای واقعی و شبیه‌ساز زنده | **DONE** — پیاده‌سازی سوئیت `FoundationSmokeRealAdapterTest.kt` با ۸ تست پاس‌شده و اجرای عمیق سناریوها روی شبیه‌ساز زنده اندروید با دیپ‌لینک‌های موفق و لغو پرداخت. شواهد و اسکرین‌شات‌ها در `docs/evidence/P02-QA-MANUAL-017/`. |
-| `P02-CORE-GATE-018` | ارزیابی نهایی گیت، تمرین عقب‌گرد/Forward-fix سازگار و ثبت مالک و موعد ۴ استثنای معماری | **DONE** — اجرای جامع تمامی آزمون‌های مرزی، اجرای موفق اسکریپت عقب‌گرد و تعیین حاکمیت ۴ استثنا (گزارش حاضر). |
+| `P02-CI-CODE-011` | **`DONE`** | کامیت `b076f781`: قفل وابستگی `build-logic`، ۳۰ lockfile در `gradle/dependency-locks/`، `verification-metadata.xml` و ۵/۵ تست مثبت/منفی گیت امنیتی و Gitleaks (`docs/evidence/P02-CI-CODE-011/summary.md`). |
+| `P02-CI-OPS-016` | **`DONE`** | اجرای زنده `Release Artifacts #5` (`https://github.com/puriakazemieh/Shop-Kotlin-kmp/actions/runs/50786211491`, کامیت `ae512a38`): ۵ آرتیفکت واقعی محصول، `sha256sum -c` ۵/۵ OK، SBOM CycloneDX 1.5 / SPDX 2.3، آرتیفکت `17431979484` با نگهداری ۹۰روزه و `Create GitHub Release` Skipped (`docs/evidence/P02-CI-OPS-016/summary.md`). |
+| `P02-QA-MANUAL-017` | **`DONE`** | مقایسه روی شبیه‌ساز ایزوله `emulator-5558`: **PRE (`936674eb`)** هنگام cold boot با `createSettings() needs Context` کرش کرد؛ **POST (`ae512a38`)** هر ۵ مسیر تعاملی لمسی (Home، Product Detail، Login form، Add to Cart + Qty `+`، و Payment Return `900`/`901`/`INVALID_BAD`) را با بک‌اند HTTP stateful پاس کرد (`docs/evidence/P02-QA-MANUAL-017/summary.md`). |
+| `P02-CORE-GATE-018` | **`DONE` / `PASS`** | تمرین واقعی بازیابی روی MariaDB 10.6 + PHP 8.1 (`mysqli`) دورریختنی و تأیید هش SHA-256 هر ۴ آرتیفکت واقعی (گزارش حاضر). |
 
 ---
 
-## ۳. نتایج اعتبارسنجی خودکار و گیت‌های مرزی
+## ۲. تمرین واقعی بازیابی دیتابیس و آرتیفکت (`node docs/evidence/P02-CORE-GATE-018/run_disposable_db_recovery_drill.cjs`)
 
-تمام فرمان‌های راستی‌آزمایی معماری، مرزهای ماژولار، کیفیت کد و کامپایل به صورت زنده اجرا شدند:
+- **محیط:** شبکه و کانتینر **کاملاً دورریختنی** (`mariadb:10.6 --rm` + `wordpress:6.4-php8.1-apache` PHP CLI با `mysqli`) — هیچ دیتابیس نگهداری‌شده‌ای لمس نشد و کانتینر/شبکه در پایان حذف شدند.
+- **Exit Code:** **`0`** (`13s`)
 
-1. **بررسی مرزهای وابستگی معماری (`architectureCheck`)**:
-   - دستور: `.\gradlew.bat architectureCheck`
-   - نتیجه: **BUILD SUCCESSFUL** (خروجی ۰ در ۲۴ ثانیه).
-   - تعداد نقض‌های جدید: **۰** (تنها ۴ استثنای مجازِ کنترل‌شده گزارش شدند).
-2. **وارونگی وابستگی فیچرها و ناوبری (`verify_feature_inversion.cjs`)**:
-   - دستور: `node tools/architecture/verify_feature_inversion.cjs`
-   - نتیجه: **ALL CHECKS PASSED** (خروجی ۰). ۳۳ فایل کاتلین تحلیل شدند؛ صفر ایمپورت غیرقانونی؛ تست `FeatureDependencyInversionTest` پاس شد.
-3. **تفکیک گراف ناوبری (`verify_navigation_graphs.cjs`)**:
-   - دستور: `node tools/navigation/verify_navigation_graphs.cjs`
-   - نتیجه: **ALL TESTS PASSED** (خروجی ۰). تفکیک ۸ گراف فیچر و تست‌های کامپایل و یونیت ناوبری تأیید شدند.
-4. **گیت‌های امنیتی و وابستگی (`verify_security_gates.cjs`)**:
-   - دستور: `node tools/security/verify_security_gates.cjs`
-   - نتیجه: **ALL TESTS PASSED** (خروجی ۰). اعتبارسنجی مثبت و منفی هش وابستگی‌ها و اسکن Gitleaks پاس شدند.
-5. **گیت یکپارچه کیفیت وردپرس و اکشن‌لنت (`verify_all_quality_gates.cjs`)**:
-   - دستور: `node tools/code-quality/verify_all_quality_gates.cjs`
-   - نتیجه: **ALL QUALITY GATES VERIFIED (PASS)** (خروجی ۰). ۲۳ سناریوی Theme Check، ۱۹ سناریوی Plugin Check، actionlint 1.7.7، و پروب‌های WPCS پاس شدند.
-6. **کامپایل پلتفرم‌های KMP (JS و JVM)**:
-   - دستور: `.\gradlew.bat :composeApp:compileKotlinJvm :composeApp:compileKotlinJs`
-   - نتیجه: **BUILD SUCCESSFUL** (خروجی ۰ در ۲۶ ثانیه).
+### الف. تطابق هش SHA-256 آرتیفکت‌های واقعی با مرجع ثبت‌شده
+| آرتیفکت | حجم | SHA-256 | نتیجه |
+|---|---|---|---|
+| `PRE-Foundation (936674eb)` (`composeApp-carmila-debug.apk`) | `31,589,063` بایت | `7fe9d34dd8c69fed48b5944c096125f1ac6d5c394313885cbc3f423d5e3948e3` | **PASS** |
+| `POST-Foundation (ae512a38)` (`androidApp-carmila-debug.apk`) | `32,351,258` بایت | `fafaa94d9becbca968d7cc8b33f398ca5292dcbf3f5902a828ff3d0e813d11a2` | **PASS** |
+| `androidApp-carmila-v1.apk` (N-1) | `31,732,172` بایت | `bc6a7eacd1d67308eaa8b31151545bc3b7ef6248afee695f8a5e80774f3d5155` | **PASS** |
+| `androidApp-carmila-v2.apk` (N) | `31,732,168` بایت | `8c9ad543874c9c33b269a17d3351df4a9028d1fd5bf71ea574ff03e04d2abac1` | **PASS** |
+
+### ب. مراحل اجرای واقعی روی `CB_Web_Session_Migration` و `CB_Web_Session_Store`
+1. **مهاجرت اولیه روی DB خالی:** `0` جدول ← `3` جدول (`status=INSTALLED`, `marker: id=1, version=1`) → **PASS**
+2. **ثبت دادهٔ ساختگی با خود کلاس تولیدی (`CB_Web_Session_Store::create(77)`):** `family_id=2d3fb490ddc5aa5e49f5efd91df8a9d8`، `families=1`، `tokens=1` → **PASS**
+3. **اجرای مجدد idempotent روی DB دارای داده:** `status=CURRENT`، بدون افت داده (`families=1, tokens=1`) → **PASS**
+4. **شبیه‌سازی نسخهٔ ناسازگار ارتقایافته (`version=2`) و تلاش اجرای `v1`:** خطای کنترل‌شده `CB_Web_Session_Migration_Exception` (`Session migration unavailable; preserve data and inspect recovery procedure.`)؛ `versionAfter=2` (بدون downgrade کور)؛ تمام سطرها دست‌نخورده (`families=1, tokens=1`) → **PASS**
+5. **بازیابی Forward-fix در همان DB دورریختنی:** `status=CURRENT`، خواندن کامل سطر ساختگی (`user_id=77, revoked=0, tokens=1`) → **PASS**
+6. **پاک‌سازی:** حذف کانتینر `carmilla-p02-drill-db-*` و شبکهٔ `carmilla-p02-drill-net-*` → **PASS**
 
 ---
 
-## ۴. تمرین عقب‌گرد سازگار و Forward-fix (P02-T08)
-
-اسکریپت `docs/evidence/P02-CORE-GATE-018/run_foundation_rollback_drill.cjs` تمرین جامع عقب‌گرد را با موفقیت ۱۰۰٪ اجرا و اثبات کرد:
-
-1. **عقب‌گرد سورس و استراتژی Forward-Fix**:
-   - اثبات شد که ریورت تک‌کامیتی در میانه تاریخچه به دلیل تغییرات بعدی روی فایل‌های مشترک ایجاد تضاد می‌کند.
-   - اعمال هات‌فیکس Forward-fix در درخت کاری ایزوله با موفقیت ثبت شد و امکان ریورت تمیز آن اثبات گردید.
-2. **دکترین عدم تخریب دیتابیس (Database Downgrade-Safe Doctrine)**:
-   - کدهای مایگریشن دیتابیس در وردپرس (`class-cb-web-session-migration.php` و موارد مشابه) دکترین قطعی `never delete, repair or downgrade` را پیاده‌سازی کرده‌اند.
-   - قفل اتمیک دیتابیس (`GET_LOCK`) مانع از race condition در مهاجرت‌ها می‌شود و وجود اسکیما نسخه ۱ بدون تخریب، وضعیت `CURRENT` را برمی‌گرداند.
-3. **عدم تغییرناپذیری آرتیفکت‌های انتشار (Release Immutability)**:
-   - آرتیفکت‌های انتشار نسخه‌دار، دارای هش SHA-256 و SBOM مجزا هستند. در صورت بروز هرگونه باگ بحرانی در Foundation، بازگشت به نسخه N-1 آرتیفکت بدون خطر تخریب داده امکان‌پذیر است.
+## ۳. حاکمیت ۴ استثنای معماری (`architecture-check.gradle.kts`) و آزمون‌های مرزی
+- `node tools/architecture/verify_feature_inversion.cjs`: **`exit 0`** (`4/4 PASSED` شامل `architectureCheck` و `FeatureDependencyInversionTest`).
+- هر ۴ استثنا دارای مالک فنی، فاز هدف و موعد قطعی `P09-QA-GATE-018` هستند:
+  - `:feature:academy -> :feature:details` (`P13` / `P09-QA-GATE-018`)
+  - `:feature:clinic -> :feature:details` (`P14` / `P09-QA-GATE-018`)
+  - `:feature:main -> :feature:cart` (`P04` / `P09-QA-GATE-018`)
+  - `:feature:main -> :feature:catalog` (`P04` / `P09-QA-GATE-018`)
 
 ---
 
-## ۵. حاکمیت، مالکان و مواعد ۴ استثنای مجاز معماری (P02-T09)
-
-چهار استثنای فعلی در `architecture-check.gradle.kts` به صورت شفاف ثبت و به فازهای هدف و موعد قطعی گیت فاز ۹ متصل شدند:
-
-| استثنای مجاز در `architectureCheck` | مالک فنی (Owner) | فاز هدف برای Refactor | موعد قطعی (Hard Deadline) | راهبرد رفع وابستگی مستقیم |
-|---|---|---|---|---|
-| `:feature:academy -> :feature:details` | KMP Architecture (puriakazemieh) | فاز ۱۳ (`P13-LMS-*`) | گیت انتشار فاز ۰۹ (`P09-QA-GATE-018`) | معکوس‌سازی وابستگی ناوبری از طریق Navigator و رجیستری دیپ‌لینک در `core:navigation`. |
-| `:feature:clinic -> :feature:details` | Clinic Domain Lead (puriakazemieh) | فاز ۱۴ (`P14-CLINIC-*`) | گیت انتشار فاز ۰۹ (`P09-QA-GATE-018`) | تفکیک ناوبری جزئیات پزشک/سرویس از طریق قرارداد روتینگ مشترک. |
-| `:feature:main -> :feature:cart` | Core Commerce Team (puriakazemieh) | فاز ۰۴ (`P04-WORDPRESS-*`) | گیت انتشار فاز ۰۹ (`P09-QA-GATE-018`) | جایگزینی ایمپورت مستقیم ماژول سبد خرید با وضعیت اشتراکی و EventBus در `core:data`. |
-| `:feature:main -> :feature:catalog` | Core Commerce Team (puriakazemieh) | فاز ۰۴ (`P04-WORDPRESS-*`) | گیت انتشار فاز ۰۹ (`P09-QA-GATE-018`) | روتینگ مرور کاتالوگ از طریق `AppNavHost` به‌جای وابستگی پروژه مستقیم ماژول به ماژول. |
-
----
-
-## ۶. تصمیم نهایی گیت فاز ۰۲
-
-**تصمیم:** `PASS`  
-تمامی ۲۲ تسک اصلی و ۹۷ زیرتسک فاز ۲ با شواهد مستقل، آزمون‌های واقعی شبکه، شبیه‌ساز اندروید، داکر وردپرس و گیت‌های مرزی سبز به پایان رسیدند. هیچ وابستگی معوقی در فاز ۲ باقی نمانده و گیت با موفقیت کامل تصویب شد.
+## ۴. تصمیم نهایی گیت فاز ۰۲
+- **تصمیم:** **`PASS`** (۲۱ دسامبر ۲۰۲۶)
+- **توضیح:** تمام پیش‌نیازهای بازبینی ۲۱ دسامبر ۲۰۲۶ (`P02-CI-CODE-011`، `P02-CI-OPS-016`، `P02-QA-MANUAL-017`، `P02-CORE-GATE-018` و بندهای `P02-T07` و `P02-T08`) با شواهد زنده، واقعی و قابل بازتولید تکمیل شدند. کنترل‌های مستقل انتشار کاندید طبق برنامه در `P09-QA-GATE-018` پیگیری می‌شوند.

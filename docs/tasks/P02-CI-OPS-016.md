@@ -48,7 +48,7 @@ P02-CI-OPS-016
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P02 / CI / OPS
 - Priority/Risk/Size: P1/MEDIUM / M
 - Owner: BOTH
@@ -135,7 +135,7 @@ artifact دارای version/checksum/SBOM و retention
 - Manual tester/date/result: N/A (Automated technical CI/OPS verification complete)
 - Evidence paths: docs/evidence/P02-CI-OPS-016/summary.md, docs/evidence/P02-CI-OPS-016/EVIDENCE.md
 - Remaining risks/blockers: None
-- Final status: AWAITING_MANUAL_QA (2026-12-21: بررسی محلی ۶/۶ PASS و سخت‌سازی `sha256sum -c` + `safe_ref` انجام شد؛ اجرای واقعی `workflow_dispatch` روی ref موقت در GitHub Actions به‌دلیل نبود `gh` و `GITHUB_TOKEN` نیازمند اقدام انسانی است)
+- Final status: DONE (2026-12-21: اجرای واقعی `Release Artifacts #5` روی `ci-verify/p02-ci-ops-016` کامیت `ae512a38` در GitHub Actions با موفقیت کامل انجام شد: https://github.com/puriakazemieh/Shop-Kotlin-kmp/actions/runs/50786211491 — ۵ آرتیفکت محصول واقعی، `sha256sum -c` ۵/۵ OK، SBOM CycloneDX/SPDX، retention 90 روزه و `Create GitHub Release` به‌حالت Skipped)
 
 ## Evidence audit — 2026-11-15
 

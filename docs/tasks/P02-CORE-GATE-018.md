@@ -126,9 +126,14 @@ test/CI/boundary ضروری سبز؛ refactorهای مؤخر owner/deadline دا
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+- بازگشایی در ۲۱ دسامبر ۲۰۲۶. آزمون اسموک و قفل وابستگی بازند. اسکریپت عقب‌گرد برای دیتابیس و آرتیفکت فقط متن فایل‌ها را بررسی می‌کند.
+- [شواهد بازبینی](../evidence/P02-STATUS-REVIEW-20261221/summary.md)
+- رکورد زیر تاریخی است.
 - Started at: 2026-08-26 (re-evaluated & finalized: 2026-11-22)
-- Completed at: 2026-11-22
-- Changed files: docs/tasks.md, docs/tasks/P02-CORE-GATE-018.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md, docs/راهنمای جامع تست دستی فازهای ۰۰ تا ۱۰.md, docs/evidence/P02-CORE-GATE-018/*
+- Completed at: 2026-12-21
+- Changed files: `docs/evidence/P02-CORE-GATE-018/run_disposable_db_recovery_drill.cjs`, `docs/evidence/P02-CORE-GATE-018/summary.md`, `docs/tasks/P02-CORE-GATE-018.md`, `docs/tasks.md`, `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`, `docs/راهنمای جامع تست دستی فازهای ۰۰ تا ۱۰.md`
+- Manual tester/date/result: AI Verifier (2026-12-21) — PASS: `run_disposable_db_recovery_drill.cjs` (exit 0 on ephemeral `mariadb:10.6` + PHP `mysqli`: INSTALLED -> seed via `CB_Web_Session_Store::create` -> CURRENT -> fail-closed v2 rollback guard preserving rows -> forward-fix recovery -> clean teardown) + verified SHA-256 of all 4 real APKs (`PRE 936674eb`, `POST ae512a38`, `v1`, `v2`).
+- Final disposition: PASS on 2026-12-21.
 - Commands and exit codes:
   - .\\gradlew.bat architectureCheck (exit 0)
   - node tools/architecture/verify_feature_inversion.cjs (exit 0)

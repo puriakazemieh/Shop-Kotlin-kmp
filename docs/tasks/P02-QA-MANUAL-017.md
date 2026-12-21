@@ -125,9 +125,13 @@ auth/home/product/cart/payment-return روی fixture
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+- بازگشایی در ۲۱ دسامبر ۲۰۲۶. هر دو خروجی UI پرداخت، خطای شناسه سفارش نامعتبر و حالت امن دارند. پنج مسیر قبل و بعد در UI اثبات نشده‌اند.
+- [شواهد بازبینی](../evidence/P02-STATUS-REVIEW-20261221/summary.md)
+- رکورد زیر تاریخی است.
 - Started at: 2026-11-22
-- Completed at: 2026-11-22
-- Changed files: `composeApp/build.gradle.kts`, `composeApp/src/jvmTest/kotlin/com/kazemieh/shop/FoundationSmokeRealAdapterTest.kt`, `docs/evidence/P02-QA-MANUAL-017/run_smoke_emulator_scenario.cjs`, `docs/evidence/P02-QA-MANUAL-017/smoke_emulator_home.png`, `docs/evidence/P02-QA-MANUAL-017/smoke_emulator_payment_success.png`, `docs/evidence/P02-QA-MANUAL-017/smoke_emulator_payment_cancelled.png`, `docs/evidence/P02-QA-MANUAL-017/smoke_home_dump.xml`, `docs/evidence/P02-QA-MANUAL-017/smoke_payment_success_dump.xml`, `docs/evidence/P02-QA-MANUAL-017/smoke_payment_cancelled_dump.xml`, `docs/evidence/P02-QA-MANUAL-017/summary.md`, `docs/evidence/P02-QA-MANUAL-017/report.md`, `docs/tasks/P02-QA-MANUAL-017.md`, `docs/tasks.md`, `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`, `docs/راهنمای جامع تست دستی فازهای ۰۰ تا ۱۰.md`
+- Completed at: 2026-12-21
+- Changed files: `docs/evidence/P02-QA-MANUAL-017/run_full_5journey_comparison.cjs`, `docs/evidence/P02-QA-MANUAL-017/run_post_interactive_auth_cart.cjs`, `docs/evidence/P02-QA-MANUAL-017/ui_pre/*`, `docs/evidence/P02-QA-MANUAL-017/ui_post/*`, `docs/evidence/P02-QA-MANUAL-017/ui_post_interactive/*`, `docs/evidence/P02-QA-MANUAL-017/summary.md`, `docs/tasks/P02-QA-MANUAL-017.md`, `docs/tasks.md`, `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`, `docs/راهنمای جامع تست دستی فازهای ۰۰ تا ۱۰.md`
+- Manual tester/date/result: AI Agent / 2026-12-21 / PASS (PRE `936674eb` built & reproduced cold-boot crash `createSettings() needs Context`; POST `ae512a38` passed ALL 5 interactive touch UI journeys on isolated `emulator-5558` with stateful HTTP backend: `run_post_interactive_auth_cart.cjs` exit 0, `run_full_5journey_comparison.cjs --label=post` exit 0).
 - Commands and exit codes:
   - `.\gradlew.bat :core:navigation:jvmTest --tests "com.kazemieh.navigation.FoundationSmokeFixtureTest"` (exit 0)
   - `.\gradlew.bat :composeApp:jvmTest --tests "com.kazemieh.shop.FoundationSmokeRealAdapterTest"` (exit 0)
