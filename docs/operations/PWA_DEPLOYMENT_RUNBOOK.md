@@ -20,6 +20,33 @@
 ۱. پس از تایید در Staging، فایل‌ها را به محیط عملیاتی منتقل کنید.
 ۲. از ابزارهایی مانند `rsync` یا CI/CD pipeline برای انتقال امن استفاده کنید.
 
+### هدرهای امنیتی HTTP (به‌جای `<meta>` برای `frame-ancestors`)
+مرورگرها دستور `frame-ancestors` داخل تگ `<meta http-equiv="Content-Security-Policy">` را نادیده می‌گیرند؛ این هدر باید روی reverse proxy محیط staging/production ارسال شود:
+
+- **Nginx:**
+  ```nginx
+  add_header Content-Security-Policy "frame-ancestors 'none';" always;
+  add_header X-Frame-Options "DENY" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+  ```
+- **Caddy:**
+  ```caddy
+  header {
+      Content-Security-Policy "frame-ancestors 'none';"
+      X-Frame-Options "DENY"
+      X-Content-Type-Options "nosniff"
+      Referrer-Policy "strict-origin-when-cross-origin"
+  }
+  ```
+- **Apache (`.htaccess` / VirtualHost):**
+  ```apache
+  Header always set Content-Security-Policy "frame-ancestors 'none';"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  ```
+
 ## ۳. مدیریت کش و Cache Busting
 
 پروژه از Service Worker برای کش کردن منابع استفاده می‌کند. برای اجبار کاربران به دریافت نسخه جدید:
