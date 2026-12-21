@@ -1,6 +1,6 @@
 # P10-PWA-BUILD-023 — بیلد تازه `:composeApp:jsBrowserDistribution` پیش از انتشار RC تولیدی
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P10 / PWA / BUILD
 - Priority/Risk/Size: P2/MEDIUM / S
 - Owner: AI
@@ -14,3 +14,9 @@
 ## پذیرش
 - دستور `./gradlew.bat :composeApp:jsBrowserDistribution --no-daemon` با exit code `0` تمام شود.
 - Smoke check روی خروجی تازه (`/`، `/offline.html`، `/icon-192.png`، `/app-config-wp.json` و `sw-wp.js`) پاس شود و در `docs/evidence/P10-PWA-BUILD-023/` ثبت شود.
+
+## Completion record
+- Fresh `:composeApp:jsBrowserDistribution --no-daemon` passed (`BUILD SUCCESSFUL in 27m 46s`, `368 actionable tasks`).
+- Live smoke check in Playwright Firefox `162.0.1` passed all checks including live payment-result URL scrubbing (`/?status=success&paid=true&utm_source=smoke` → `/?utm_source=smoke`), `offline.html` `<main>`, `icon-192.png` (`image/png`), `app-config-wp.json` (`localhost:8080`), and `sw-wp.js?v=14`.
+- Evidence: `docs/evidence/P10-PWA-BUILD-023/summary.md`.
+- Final status: DONE
