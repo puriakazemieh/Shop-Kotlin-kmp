@@ -128,6 +128,7 @@ jobs:
           fi
 
       - name: Validate Release Product Artifact Inventory
+        id: inventory
         run: |
           echo "Validating release product artifact inventory..."
           PRODUCT_COUNT=$(find dist -maxdepth 1 -type f \( -name '*.apk' -o -name '*.jar' -o -name '*.zip' \) | wc -l)
@@ -135,6 +136,8 @@ jobs:
             echo "Error: No release product artifacts (*.apk, *.jar, *.zip) found in dist/! Refusing to publish metadata-only release." >&2
             exit 1
           fi
+          SAFE_REF="$(echo "${GITHUB_REF_NAME:-latest}" | tr '/' '-' | tr -cd 'a-zA-Z0-9._-')"
+          echo "safe_ref=${SAFE_REF:-latest}" >> "$GITHUB_OUTPUT"
           echo "Found $PRODUCT_COUNT product release artifact(s):"
           ls -lh dist/
 
@@ -142,13 +145,14 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME:-1.0.0}"
           node tools/ci/generate_sbom.cjs --out-dir dist --version "$VERSION"
+          (cd dist && sha256sum -c SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
           cat dist/release-metadata.json
 
       - name: Upload Release Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: release-artifacts-${{ github.ref_name || 'latest' }}
+          name: release-artifacts-${{ steps.inventory.outputs.safe_ref }}
           path: dist/*
           retention-days: ${{ inputs.retention_days || 90 }}
           if-no-files-found: error

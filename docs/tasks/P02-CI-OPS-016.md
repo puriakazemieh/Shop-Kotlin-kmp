@@ -48,7 +48,7 @@ P02-CI-OPS-016
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P02 / CI / OPS
 - Priority/Risk/Size: P1/MEDIUM / M
 - Owner: BOTH
@@ -125,6 +125,9 @@ artifact دارای version/checksum/SBOM و retention
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+
+- بازگشایی در ۲۱ دسامبر ۲۰۲۶. گردش‌کار انتشار و تولید متادیتا پیاده شده‌اند. شواهد تکمیل شامل بررسی فایل گردش‌کار و تولید خروجی روی fixture است. اجرای واقعی روی ref موقت و بازرسی آرتیفکت‌های CI طبق معیار ممیزی قبلی ثبت نشده است.
+- رکورد زیر تاریخی است.
 - Started at: 2026-11-14T10:43:00+03:30
 - Completed at: 2026-11-22
 - Changed files: .github/workflows/release-artifact.yml, tools/ci/generate_sbom.cjs, tools/ci/verify_release_workflow.cjs, docs/evidence/P02-CI-OPS-016/summary.md, docs/evidence/P02-CI-OPS-016/EVIDENCE.md
@@ -132,7 +135,7 @@ artifact دارای version/checksum/SBOM و retention
 - Manual tester/date/result: N/A (Automated technical CI/OPS verification complete)
 - Evidence paths: docs/evidence/P02-CI-OPS-016/summary.md, docs/evidence/P02-CI-OPS-016/EVIDENCE.md
 - Remaining risks/blockers: None
-- Final status: DONE (ممیزی ۱۵ نوامبر ۲۰۲۶ با حذف مسامحه‌ها، افزودن گیت اینونتوری و سد رد پی‌لود خالی حل شد)
+- Final status: AWAITING_MANUAL_QA (2026-12-21: بررسی محلی ۶/۶ PASS و سخت‌سازی `sha256sum -c` + `safe_ref` انجام شد؛ اجرای واقعی `workflow_dispatch` روی ref موقت در GitHub Actions به‌دلیل نبود `gh` و `GITHUB_TOKEN` نیازمند اقدام انسانی است)
 
 ## Evidence audit — 2026-11-15
 

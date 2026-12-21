@@ -2,7 +2,7 @@
 
 - **Task**: P02-CI-OPS-016 — release artifact workflow از debug build جدا شود
 - **Date**: 2026-11-22
-- **Status**: DONE
+- **Status**: AWAITING_MANUAL_QA (Re-opened 2026-12-21: local checks & hardening complete; real disposable-ref GitHub Actions run pending)
 - **Allowed Scope**: `.github/**`, `gradle/**`, `build-logic/**`, `tools/**`, `docs/**`
 - **Changed Files**:
   - `.github/workflows/release-artifact.yml` (Decoupled release workflow, strict failure on missing artifacts without `|| true`, mandatory inventory validation gate, 90-day retention)
@@ -91,7 +91,14 @@ FINAL RESULT: ALL CHECKS PASSED
 ---
 
 ## 5. Acceptance Criteria Verification
-- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] خروجی محلی با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [x] تست منفی بسته خالی و اعتبارسنجی آرتیفکت‌ها با موفقیت پاس شد.
+- [x] تست خودکار محلی (`node tools/ci/verify_release_workflow.cjs`) در ۲۱ دسامبر ۲۰۲۶ واقعاً اجرا و با ۶/۶ PASS (خروج 0) ثبت شد.
+- [ ] اجرای واقعی `release-artifact.yml` روی یک ref موقت در GitHub Actions و بازرسی آرتیفکت‌های نسخه‌دار، چک‌سام‌ها، SBOM و retention (نیازمند دسترسی/اقدام انسانی روی GitHub؛ `gh` CLI و `GITHUB_TOKEN`/`GH_TOKEN` در محیط محلی موجود نیستند).
+
+## 6. Hardening & Fresh Local Verification — 2026-12-21
+- در `.github/workflows/release-artifact.yml`:
+  - افزودن `(cd dist && sha256sum -c SHA256SUMS.txt)` بلافاصله پس از تولید `SHA256SUMS.txt` برای اعتبارسنجی واقعی هش‌ها در CI.
+  - پاک‌سازی نام آرتیفکت (`safe_ref`) در گام `Validate Release Product Artifact Inventory` تا اجرای `workflow_dispatch` روی شاخه‌های موقت حاوی `/` (مثل `ci/p02-ci-ops-016`) در `actions/upload-artifact@v4` شکست نخورد.
+- اجرای مجدد `node tools/ci/verify_release_workflow.cjs` پس از ویرایش: **exit 0** (`6/6 PASSED` در ۲۷ ثانیه).
+- وضعیت محیط remote: `gh` نصب نیست و `GITHUB_TOKEN`/`GH_TOKEN` تعریف نشده‌اند؛ بنابراین اجرای واقعی روی ref موقت در GitHub Actions به کاربر واگذار می‌شود (`AWAITING_MANUAL_QA`).
