@@ -36,8 +36,10 @@ jobs:
           java-version: '17'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Verify Dependencies
-        # Gradle will automatically verify signatures and checksums 
-        # using gradle/verification-metadata.xml during resolving.
-        # This checks the dependency locking and verification.
-        run: ./gradlew dependencies :composeApp:dependencies --no-daemon
+      - name: Verify Dependencies and Lockfiles
+        # Gradle enforces both SHA-256 checksums (gradle/verification-metadata.xml)
+        # and locked dependency versions (gradle/dependency-locks/*.lockfile).
+        run: |
+          test -d gradle/dependency-locks
+          test "$(find gradle/dependency-locks -name '*.lockfile' | wc -l)" -ge 1
+          ./gradlew dependencies :composeApp:dependencies --no-daemon

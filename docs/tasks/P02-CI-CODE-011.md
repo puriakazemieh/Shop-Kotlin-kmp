@@ -125,14 +125,19 @@ tampered dependency/known secret fixture CI را fail کند
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at: 2026-11-11T18:50:00+03:30
-- Completed at: 2026-11-11T19:08:00+03:30
-- Changed files: .github/workflows/security.yml, .github/.gitleaks.toml, .github/.gitleaksignore, gradle/verification-metadata.xml, tools/security/verify_security_gates.cjs, docs/evidence/P02-CI-CODE-011/**
-- Commands and exit codes: node tools/security/verify_security_gates.cjs (exit 0), .\gradlew.bat :composeApp:compileKotlinJvm :composeApp:compileKotlinJs (exit 0)
-- Manual tester/date/result: N/A (Automated security gate verification with positive & negative proofs)
-- Evidence paths: docs/evidence/P02-CI-CODE-011/summary.md, docs/evidence/P02-CI-CODE-011/EVIDENCE.md
-- Remaining risks/blockers: None
+- Started at: 2026-12-21T11:55:00+03:30
+- Completed at: 2026-12-21T12:08:00+03:30
+- Baseline commit: `7d275334`
+- Changed files: `build-logic/convention/src/main/kotlin/carmilla.kmp.library.gradle.kts`, `build-logic/convention/src/main/kotlin/carmilla.compose.application.gradle.kts`, `gradle/dependency-locks/*.lockfile` (30 files), `.github/workflows/security.yml`, `tools/security/verify_security_gates.cjs`, `docs/evidence/P02-CI-CODE-011/**`, `docs/tasks/P02-CI-CODE-011.md`, `docs/tasks.md`, `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`
+- Commands and exit codes:
+  - `.\gradlew.bat --offline :composeApp:compileKotlinJvm :composeApp:compileKotlinJs --no-daemon` (exit 0)
+  - `.\gradlew.bat --offline :composeApp:compileKotlinJvm :composeApp:compileKotlinJs --write-locks --no-daemon` (exit 0)
+  - `node tools/security/verify_security_gates.cjs` (exit 0 — 5/5 PASS: positive verification+lock, negative tampered checksum, negative tampered lockfile, positive Gitleaks, negative Gitleaks)
+- Manual tester/date/result: N/A (automated security gate verification with positive & negative proofs)
+- Evidence paths: `docs/evidence/P02-CI-CODE-011/summary.md`, `docs/evidence/P02-CI-CODE-011/EVIDENCE.md`
+- Remaining risks/blockers: `build.gradle.kts`, `settings.gradle.kts`, and `androidApp/build.gradle.kts` are outside `Allowed files/directories` and were left untouched (still covered by `gradle/verification-metadata.xml`).
 - Final status: DONE
+- بازگشایی قبلی در ۲۱ دسامبر ۲۰۲۶ (ارجاع: [شواهد بازبینی](../evidence/P02-STATUS-REVIEW-20261221/summary.md)) با افزودن `dependencyLocking` و تولید ۳۰ lockfile در `gradle/dependency-locks/` و آزمون منفی lockfile برطرف شد.
 
 ## Status audit — 2026-10-28
 - گزارش پیشین در Completion record سابقهٔ تاریخی است؛ وضعیت جاری پس از تطبیق معیار پذیرش با کد و Evidence برابر TODO است.

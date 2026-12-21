@@ -31,3 +31,12 @@ kotlin {
     }
 }
 
+dependencyLocking {
+    lockAllConfigurations()
+    lockFile.set(
+        rootProject.layout.projectDirectory.file(
+            "gradle/dependency-locks/${project.path.trim(':').replace(':', '-')}.lockfile"
+        )
+    )
+}
+

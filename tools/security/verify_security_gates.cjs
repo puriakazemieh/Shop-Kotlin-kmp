@@ -10,6 +10,7 @@ const path = require('path');
 
 const repoRoot = path.resolve(__dirname, '..', '..');
 const verificationXmlPath = path.join(repoRoot, 'gradle', 'verification-metadata.xml');
+const lockfilePath = path.join(repoRoot, 'gradle', 'dependency-locks', 'core-common.lockfile');
 const gitleaksConfigPath = path.join(repoRoot, '.github', '.gitleaks.toml');
 
 const results = [];
@@ -27,7 +28,7 @@ console.log('--- Test 1: Positive Gradle Dependency Verification ---');
 try {
   const isWindows = process.platform === 'win32';
   const gradlewCmd = isWindows ? '.\\gradlew.bat' : './gradlew';
-  const res = spawnSync(gradlewCmd, ['dependencies', ':composeApp:dependencies', '--no-daemon'], {
+  const res = spawnSync(gradlewCmd, ['--offline', ':composeApp:compileKotlinJvm', ':composeApp:compileKotlinJs', '--no-daemon'], {
     cwd: repoRoot,
     encoding: 'utf-8',
     shell: true,
@@ -35,7 +36,7 @@ try {
   });
 
   if (res.status === 0) {
-    recordResult('Positive Gradle Dependency Verification', true, 'Dependencies resolved and verified against verification-metadata.xml with exit code 0');
+    recordResult('Positive Gradle Dependency Verification', true, 'Dependencies resolved and verified against verification-metadata.xml and dependency lockfiles with exit code 0');
   } else {
     recordResult('Positive Gradle Dependency Verification', false, `Failed with exit code ${res.status}: ${res.stderr || res.stdout}`);
   }
@@ -58,7 +59,7 @@ if (!originalXml.includes(targetHash)) {
 
     const isWindows = process.platform === 'win32';
     const gradlewCmd = isWindows ? '.\\gradlew.bat' : './gradlew';
-    const res = spawnSync(gradlewCmd, [':core:common:compileKotlinJvm', '--no-daemon'], {
+    const res = spawnSync(gradlewCmd, ['--offline', ':core:common:compileKotlinJvm', '--no-daemon'], {
       cwd: repoRoot,
       encoding: 'utf-8',
       shell: true,
@@ -77,6 +78,46 @@ if (!originalXml.includes(targetHash)) {
   } finally {
     fs.writeFileSync(verificationXmlPath, originalXml, 'utf-8');
     console.log('       [RESTORED] gradle/verification-metadata.xml restored to original');
+  }
+}
+
+// 2b. Negative Gradle Dependency Locking (Tampered Lockfile Rejection)
+console.log('--- Test 2b: Negative Gradle Dependency Locking (Tampered Lockfile) ---');
+if (!fs.existsSync(lockfilePath)) {
+  recordResult('Negative Gradle Dependency Locking', false, `Lockfile not found at ${lockfilePath}`);
+} else {
+  const originalLock = fs.readFileSync(lockfilePath, 'utf-8');
+  const lockTarget = 'androidx.compose.runtime:runtime-desktop:1.10.0=jvmCompileClasspath';
+  const lockTampered = 'androidx.compose.runtime:runtime-desktop:99.99.99=jvmCompileClasspath';
+  if (!originalLock.includes(lockTarget)) {
+    recordResult('Negative Gradle Dependency Locking', false, `Target lock entry not found in ${lockfilePath}`);
+  } else {
+    try {
+      fs.writeFileSync(lockfilePath, originalLock.replace(lockTarget, lockTampered), 'utf-8');
+      const isWindows = process.platform === 'win32';
+      const gradlewCmd = isWindows ? '.\\gradlew.bat' : './gradlew';
+      const res = spawnSync(gradlewCmd, ['--offline', ':core:common:compileKotlinJvm', '--no-daemon'], {
+        cwd: repoRoot,
+        encoding: 'utf-8',
+        shell: true,
+      });
+      const output = (res.stdout || '') + (res.stderr || '');
+      const detectedLockFailure =
+        output.includes('lock state out of date') ||
+        output.includes('Dependency lock state') ||
+        output.includes('Did not resolve') ||
+        output.includes('Could not resolve');
+      if (res.status !== 0 && detectedLockFailure) {
+        recordResult('Negative Gradle Dependency Locking', true, 'Tampered lockfile caused build failure with exit code ' + res.status + ' and detected dependency lock mismatch');
+      } else {
+        recordResult('Negative Gradle Dependency Locking', false, `Expected lock failure, got exit code ${res.status}, detected: ${detectedLockFailure}\n${output.slice(-800)}`);
+      }
+    } catch (e) {
+      recordResult('Negative Gradle Dependency Locking', false, e.message);
+    } finally {
+      fs.writeFileSync(lockfilePath, originalLock, 'utf-8');
+      console.log('       [RESTORED] gradle/dependency-locks/core-common.lockfile restored to original');
+    }
   }
 }
 
