@@ -13,7 +13,7 @@
 |---|---|---|---|
 | **`P02-T01`** | **`[x]` تیک‌خورده** | **PASS (با bootstrap شفاف)** | clone تازه روی `95fd1443` (`D:\Temp\p02-clean-95fd1443\repo`) با `caches/` کاملاً خالی (`CACHES_EXISTS=False`) و `--no-build-cache --no-daemon` با **`exit 0`** (`23m 22s`، `290` task: `275 executed, 15 up-to-date`) ساخته شد (`clean_build_bootstrapped_t01_t06.log`). فقط توزیع رسمی `gradle-8.14.3-all` از قبل در `wrapper/dists` قرار گرفت تا از کندی `release-assets.githubusercontent.com` (~`110 KB/s`) عبور شود. |
 | **`P02-T02`** | **`[x]` تیک‌خورده** | **PASS (KMP + Android + WP)** | **KMP + Android JUnit:** `26` suite / `83` test / `0` fail (`exit 0`؛ شامل **`androidApp` `PaymentResultIntentParserTest` با ۵ تست پاس** در `:androidApp:testCarmilaDebugUnitTest`). **WordPress hermetic (۱۴ اسکریپت × ۳ نسخهٔ PHP):** **`42/42` پاس (`exit 0`)**. |
-| **`P02-T05`** | **`[ ]` باز** | **BLOCKED (ابزار/مجوز)** | فایل‌های `pr-gate.yml`، `security.yml` و `code-quality.yml` بررسی شدند، اما `gh` CLI نصب نیست و مجوز صریح ایجاد/push شاخه، بازکردن PR و تغییر ruleset وجود ندارد؛ وضعیت واقعی مسدودسازی ادغام در GitHub قابل مشاهده نبود. |
+| **`P02-T05`** | **`[ ]` باز** | **BLOCKED (بدون Ruleset/Branch Protection)** | بررسی فقط‌خواندنی GitHub (`https://github.com/puriakazemieh/Shop-Kotlin-kmp/settings/branches` و `/settings/rules`، ۲۱ دسامبر ۲۰۲۶) نشان داد **هیچ branch protection rule یا repository ruleset** روی `develop` تنظیم نشده است (`You haven't created any rulesets`). طبق قواعد، تنظیمات حفاظتی شاخهٔ اصلی تغییر داده نشد؛ تا زمان تعریف ruleset و required checks توسط مالک مخزن، شکست PR ادغام را مسدود نمی‌کند. |
 | **`P02-T06`** | **`[x]` تیک‌خورده** | **PASS (مثبت و منفی)** | در همان clone تازه با `caches/` خالی، تمام **۳۰ lockfile** و `verification-metadata.xml` بدون `--write-locks` و بدون غیرفعال‌کردن verification با `exit 0` حل و تأیید شدند (هیچ lockfile تغییر نکرد). هر دو **آزمون منفی** داخل clone مجزا (`t06_negative_tests.json`) نیز با `exit 1` و خطای صریح checksum و lock state پاس شدند. |
 | **`P02-T07`** | **`[x]` تیک‌خورده** | **توضیح اصلاح شد** | متن قدیمی با ارجاع دقیق به `9ab5ff85` (PRE) در برابر `ae512a38` (POST) و کنارگذاشته‌شدن `936674eb` به‌روز شد. شواهد `P02-T08` دست‌نخورده حفظ شدند. |
 
@@ -66,9 +66,14 @@
 
 ---
 
-## ۴. جزئیات `P02-T05` (اثبات کنترل ادغام روی PR آزمایشی)
+## ۴. جزئیات `P02-T05` (بررسی واقعی GitHub Rulesets و کنترل ادغام PR)
 - **گردش‌کارهای بررسی‌شده:**
   - `.github/workflows/pr-gate.yml`: `lint`، `test`، `assembleDebug`، `:composeApp:packageUberJarForCurrentOS` و `wordpress-integration` (شغل تجمیعی `PR Gate Result`).
   - `.github/workflows/security.yml`: `Secret Scanner (Gitleaks)` و `Gradle Dependency Verification`.
   - `.github/workflows/code-quality.yml`: `ktlint`، `detekt`، `wpcs`، `theme-check`، `wp-plugin-check`.
-- **مانع واقعی:** ابزار `gh` CLI روی این سیستم نصب نیست و مجوز صریح برای ایجاد/push شاخه، بازکردن PR آزمایشی یا بررسی/تغییر ruleset/required checks وجود ندارد. بنابراین هیچ ادعایی دربارهٔ مسدودشدن واقعی ادغام در GitHub ثبت نشده است.
+- **بررسی زندهٔ GitHub (۲۱ دسامبر ۲۰۲۶، فقط‌خواندنی، بدون هیچ تغییری در تنظیمات):**
+  - **Classic Branch Protection Rules** (`/settings/branches`): **وجود ندارد** (هیچ قانونی برای `develop` یا `main`).
+  - **Repository Rulesets** (`/settings/rules`): **وجود ندارد** (`You haven't created any rulesets`).
+  - **شاخه‌های موجود روی GitHub:** `develop` (پیش‌فرض، آخرین SHA: `1f68911605e96fab498d5ff139ef8bdb8ef4c843`) و `claude/ci-screenshots` (`main` وجود ندارد).
+  - **تلاش `git push` شاخهٔ موقت `ci-verify/p02-t05-pr-gate`:** پس از `>60s` بدون خروجی لغو شد و شاخهٔ محلی حذف گردید.
+- **تصمیم لازم از مالک مخزن:** ایجاد یک **Ruleset** یا **Branch Protection Rule** روی `develop` با فعال‌سازی `Require status checks to pass` برای کنترل‌های حیاتی (`PR Gate Result`، `Secret Scanner (Gitleaks)`، `Gradle Dependency Verification`)؛ سپس می‌توان با یک PR آزمایشی هم اجرای یکپارچه و هم مسدودشدن واقعی ادغام را روی یک SHA اثبات کرد و `P02-T05` را بست.
