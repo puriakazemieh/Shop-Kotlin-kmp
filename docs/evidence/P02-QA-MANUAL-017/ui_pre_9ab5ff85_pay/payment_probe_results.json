@@ -1,0 +1,203 @@
+{
+  "pay900": {
+    "label": "5a_success_900",
+    "token": "900",
+    "preCart": {
+      "totalQty": 2,
+      "total": 400000
+    },
+    "postCart": {
+      "totalQty": 0,
+      "total": 0
+    },
+    "deleteCartCalls": 1,
+    "orderGetCalls": 0,
+    "httpRequests": [
+      "GET /api/cart",
+      "GET /api/users/me",
+      "GET /api/cart",
+      "GET /api/products",
+      "GET /api/categories",
+      "GET /api/stories",
+      "GET /api/categories",
+      "GET /api/campaigns/active",
+      "GET /api/banners",
+      "GET /api/blogs",
+      "GET /api/recently-viewed",
+      "GET /api/courses",
+      "GET /api/therapists",
+      "GET /api/psych-tests",
+      "DELETE /api/cart",
+      "GET /api/cart",
+      "GET /images/x1.png",
+      "GET /api/cart",
+      "GET /api/cart",
+      "GET /api/users/me",
+      "GET /api/products",
+      "GET /api/categories",
+      "GET /api/stories",
+      "GET /api/categories",
+      "GET /api/banners",
+      "GET /api/campaigns/active",
+      "GET /api/recently-viewed",
+      "GET /api/blogs",
+      "GET /api/courses",
+      "GET /api/therapists",
+      "GET /api/psych-tests",
+      "GET /images/x1.png"
+    ],
+    "landingTexts": [
+      "موفقیت‌آمیز!",
+      "خرید شما در راه است.",
+      "بازگشت"
+    ],
+    "cartUiTexts": [
+      "کالکشن پاییز ۱۴۰۴ رسید ✦",
+      "ست‌های پاییزی&#10;با تخفیف تا ۵۰٪",
+      "جدیدترین مانتو، پالتو و بافت‌های فصل را با ارسال رایگان سفارش دهید.",
+      "مشاهده کالکشن",
+      "پیشنهاد شگفت‌انگیز",
+      "ک",
+      "کالای دیجیتال",
+      "جدیدترین محصولات",
+      "خانه",
+      "ک",
+      "کارمیلا",
+      "MODA · POSHAK"
+    ]
+  },
+  "pay901": {
+    "label": "5b_cancelled_901",
+    "token": "901",
+    "preCart": {
+      "totalQty": 2,
+      "total": 400000
+    },
+    "postCart": {
+      "totalQty": 0,
+      "total": 0
+    },
+    "deleteCartCalls": 1,
+    "orderGetCalls": 0,
+    "httpRequests": [
+      "GET /api/cart",
+      "GET /api/users/me",
+      "GET /api/cart",
+      "GET /api/products",
+      "GET /api/categories",
+      "GET /api/stories",
+      "GET /api/categories",
+      "GET /api/campaigns/active",
+      "GET /api/banners",
+      "GET /api/blogs",
+      "GET /api/recently-viewed",
+      "GET /api/courses",
+      "GET /api/therapists",
+      "GET /api/psych-tests",
+      "DELETE /api/cart",
+      "GET /api/cart",
+      "GET /images/x1.png",
+      "GET /api/cart",
+      "GET /api/cart",
+      "GET /api/users/me",
+      "GET /api/products",
+      "GET /api/stories",
+      "GET /api/categories",
+      "GET /api/categories",
+      "GET /api/campaigns/active",
+      "GET /api/banners",
+      "GET /api/blogs",
+      "GET /api/recently-viewed",
+      "GET /api/courses",
+      "GET /api/therapists",
+      "GET /api/psych-tests",
+      "GET /images/x1.png"
+    ],
+    "landingTexts": [
+      "موفقیت‌آمیز!",
+      "خرید شما در راه است.",
+      "بازگشت"
+    ],
+    "cartUiTexts": [
+      "کالکشن پاییز ۱۴۰۴ رسید ✦",
+      "ست‌های پاییزی&#10;با تخفیف تا ۵۰٪",
+      "جدیدترین مانتو، پالتو و بافت‌های فصل را با ارسال رایگان سفارش دهید.",
+      "مشاهده کالکشن",
+      "پیشنهاد شگفت‌انگیز",
+      "ک",
+      "کالای دیجیتال",
+      "جدیدترین محصولات",
+      "خانه",
+      "ک",
+      "کارمیلا",
+      "MODA · POSHAK"
+    ]
+  },
+  "payInv": {
+    "label": "5c_invalid_bad",
+    "token": "INVALID_BAD",
+    "preCart": {
+      "totalQty": 2,
+      "total": 400000
+    },
+    "postCart": {
+      "totalQty": 0,
+      "total": 0
+    },
+    "deleteCartCalls": 1,
+    "orderGetCalls": 0,
+    "httpRequests": [
+      "GET /api/cart",
+      "GET /api/users/me",
+      "GET /api/cart",
+      "GET /api/products",
+      "GET /api/categories",
+      "GET /api/stories",
+      "GET /api/categories",
+      "GET /api/campaigns/active",
+      "GET /api/banners",
+      "GET /api/blogs",
+      "GET /api/recently-viewed",
+      "GET /api/courses",
+      "GET /api/therapists",
+      "GET /api/psych-tests",
+      "DELETE /api/cart",
+      "GET /api/cart",
+      "GET /images/x1.png",
+      "GET /api/cart",
+      "GET /api/users/me",
+      "GET /api/cart",
+      "GET /api/products",
+      "GET /api/categories",
+      "GET /api/stories",
+      "GET /api/categories",
+      "GET /api/campaigns/active",
+      "GET /api/banners",
+      "GET /api/blogs",
+      "GET /api/recently-viewed",
+      "GET /api/courses",
+      "GET /api/therapists",
+      "GET /api/psych-tests",
+      "GET /images/x1.png"
+    ],
+    "landingTexts": [
+      "موفقیت‌آمیز!",
+      "خرید شما در راه است.",
+      "بازگشت"
+    ],
+    "cartUiTexts": [
+      "کالکشن پاییز ۱۴۰۴ رسید ✦",
+      "ست‌های پاییزی&#10;با تخفیف تا ۵۰٪",
+      "جدیدترین مانتو، پالتو و بافت‌های فصل را با ارسال رایگان سفارش دهید.",
+      "مشاهده کالکشن",
+      "پیشنهاد شگفت‌انگیز",
+      "ک",
+      "کالای دیجیتال",
+      "جدیدترین محصولات",
+      "خانه",
+      "ک",
+      "کارمیلا",
+      "MODA · POSHAK"
+    ]
+  }
+}

@@ -1,0 +1,287 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/products",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/categories",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/stories",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/categories",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/campaigns/active",
+    "status": 204
+  },
+  {
+    "method": "GET",
+    "path": "/api/banners",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/blogs",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/recently-viewed",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/courses",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/therapists",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/psych-tests",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/images/x1.png",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/products/carmilla-smartwatch-x1",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/reviews/product/101",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/products",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/images/x1.png",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/questions/product/101",
+    "status": 404
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/users/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/products/carmilla-smartwatch-x1",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/reviews/product/101",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/products",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/recently-viewed/101",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/images/x1.png",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/questions/product/101",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/recently-viewed",
+    "status": 404
+  },
+  {
+    "method": "POST",
+    "path": "/api/cart/items",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/images/x1.png",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/images/x1.png",
+    "status": 404
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/cart/items/501/adjust",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/users/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/categories",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/products",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/stories",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/campaigns/active",
+    "status": 204
+  },
+  {
+    "method": "GET",
+    "path": "/api/categories",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/banners",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/blogs",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/courses",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/recently-viewed",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/therapists",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/psych-tests",
+    "status": 404
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/cart",
+    "status": 204
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/images/x1.png",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "/api/cart",
+    "status": 200
+  }
+]

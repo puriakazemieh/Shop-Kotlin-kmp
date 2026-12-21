@@ -131,8 +131,8 @@ test/CI/boundary ضروری سبز؛ refactorهای مؤخر owner/deadline دا
 - رکورد زیر تاریخی است.
 - Started at: 2026-08-26 (re-evaluated & finalized: 2026-11-22)
 - Completed at: 2026-12-21
-- Changed files: `docs/evidence/P02-CORE-GATE-018/run_disposable_db_recovery_drill.cjs`, `docs/evidence/P02-CORE-GATE-018/summary.md`, `docs/tasks/P02-CORE-GATE-018.md`, `docs/tasks.md`, `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`, `docs/راهنمای جامع تست دستی فازهای ۰۰ تا ۱۰.md`
-- Manual tester/date/result: AI Verifier (2026-12-21) — PASS: `run_disposable_db_recovery_drill.cjs` (exit 0 on ephemeral `mariadb:10.6` + PHP `mysqli`: INSTALLED -> seed via `CB_Web_Session_Store::create` -> CURRENT -> fail-closed v2 rollback guard preserving rows -> forward-fix recovery -> clean teardown) + verified SHA-256 of all 4 real APKs (`PRE 936674eb`, `POST ae512a38`, `v1`, `v2`).
+- Changed files: `docs/evidence/P02-CORE-GATE-018/run_real_wp_artifact_recovery_drill.cjs`, `docs/evidence/P02-CORE-GATE-018/real_wp_recovery_report.json`, `docs/evidence/P02-CORE-GATE-018/snapshots/*`, `docs/evidence/P02-CORE-GATE-018/run_disposable_db_recovery_drill.cjs`, `docs/evidence/P02-CORE-GATE-018/summary.md`, `docs/tasks/P02-CORE-GATE-018.md`
+- Manual tester/date/result: AI Verifier (2026-12-21) — PASS: Real WordPress 6.4.3 + PHP 8.1.27 + MariaDB 10.6.28 disposable drill (`run_real_wp_artifact_recovery_drill.cjs`, exit 0, 33s) using unmodified OLD (`f71a2aa2`, schema `1.0.2`) and CURRENT (`fa64fe20`, schema `1.0.3`) Carmilla Bridge packages: Stage 1 install `1.0.2` + seed -> Stage 2 upgrade `1.0.2->1.0.3` -> Stage 3 actual OLD on fresh COPY of `1.0.3` (no revert, no manual marker edit; zero downgrade, WP post #1 & pre-upgrade rows readable, post-upgrade rows intact) -> Stage 4 actual CURRENT noop + explicit `incompatible_downgrade_rejected` guard.
 - Final disposition: PASS on 2026-12-21.
 - Commands and exit codes:
   - .\\gradlew.bat architectureCheck (exit 0)

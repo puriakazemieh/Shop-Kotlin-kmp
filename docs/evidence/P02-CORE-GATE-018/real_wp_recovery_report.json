@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-21T13:41:36.041Z",
+  "task": "P02-CORE-GATE-018",
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204"
+  },
+  "artifacts": {
+    "old": {
+      "commit": "f71a2aa2",
+      "zip": "carmilla-bridge-old-f71a2aa2.zip",
+      "size": 183576,
+      "sha256": "42aa165eb5a4b8bcf2531786eef0b35a2c64581d0fc046de5144987f5cc259fe"
+    },
+    "current": {
+      "commit": "fa64fe20",
+      "zip": "carmilla-bridge-cur-fa64fe20.zip",
+      "size": 957285,
+      "sha256": "c260dd888dfd8ff6509572159dc644dcc7d16d982c3467d9b759d75b35d9d11d"
+    }
+  },
+  "stages": {
+    "stage1_old_102": {
+      "schema_version": "1.0.2",
+      "tables": [
+        "wp_carmilla_seed_objects",
+        "wp_carmilla_seed_runs"
+      ],
+      "seed_runs": 1,
+      "seed_objects": 1,
+      "sample_object": {
+        "pack_id": "drill-pack-v1",
+        "feature": "commerce.core",
+        "seed_entity_id": "seed-prod-101"
+      },
+      "snapshot": {
+        "file": "snapshot_pre_upgrade_1.0.2.sql",
+        "size": 55884,
+        "sha256": "f2f59fa10e8fc2480091c27eefcad5724cac62b65ffdebc8bde7ef7a0c564367"
+      }
+    },
+    "stage2_upgrade_103": {
+      "mig_result": {
+        "success": true,
+        "status": "migrated",
+        "from": "1.0.2",
+        "to": "1.0.3"
+      },
+      "schema_version": "1.0.3",
+      "checkpoints": {
+        "1.0.3_create_synthetic_table": 1797860521,
+        "1.0.3_insert_seed_alpha": 1797860521,
+        "1.0.3_insert_seed_beta": 1797860522
+      },
+      "tables": [
+        "wp_carmilla_seed_objects",
+        "wp_carmilla_seed_runs",
+        "wp_carmilla_synthetic_test"
+      ],
+      "seed_runs": 1,
+      "seed_objects": 1,
+      "synthetic_test": [
+        {
+          "item_key": "synthetic_alpha",
+          "item_val": "Alpha initial entry"
+        },
+        {
+          "item_key": "synthetic_beta",
+          "item_val": "Beta completed entry"
+        }
+      ],
+      "snapshot": {
+        "file": "snapshot_post_upgrade_1.0.3.sql",
+        "size": 57172,
+        "sha256": "74a97ad10e3f3b43b5f6d3583d3c7876edb8910f1f052dd6e0dde03af1c5b3c6"
+      }
+    },
+    "stage3_old_on_upgraded_copy": {
+      "version_before": "1.0.3",
+      "version_after": "1.0.3",
+      "wp_post_1_title": "Hello world!",
+      "seed_runs": 1,
+      "seed_objects": 1,
+      "seed_object_row": {
+        "pack_id": "drill-pack-v1",
+        "feature": "commerce.core",
+        "seed_entity_id": "seed-prod-101"
+      },
+      "synthetic_test_count": 2
+    },
+    "stage4_current_on_copy": {
+      "noop_result": {
+        "success": true,
+        "status": "noop",
+        "reason": "already_up_to_date",
+        "version": "1.0.3"
+      },
+      "downgrade_guard": {
+        "success": false,
+        "status": "rejected",
+        "error": "incompatible_downgrade_rejected",
+        "current": "1.0.3",
+        "target": "1.0.2"
+      },
+      "schema_version": "1.0.3",
+      "seed_objects": 1,
+      "synthetic_test_count": 2
+    }
+  },
+  "result": "PASS"
+}
