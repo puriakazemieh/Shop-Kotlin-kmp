@@ -11,10 +11,10 @@
 
 | شناسه | وضعیت در راهنما | نتیجه این نوبت | دلیل / مانع |
 |---|---|---|---|
-| **`P02-T01`** | **`[ ]` باز** | **BLOCKED (محیط/شبکه)** | clone تازه و `GRADLE_USER_HOME` کاملاً خالی (`0` فایل) در `D:\Temp\p02-clean-95fd1443\` ساخته شد، اما دانلود `gradle-8.14.3-all.zip` (ریدایرکت `307` از `services.gradle.org` به GitHub releases) بعد از `600s` با `0 MB` متوقف شد. |
-| **`P02-T02`** | **`[ ]` باز** | **PARTIAL / FAIL** | تست‌های KMP JVM همگی پاس شدند (`exit 0`، **`25` suite، `78` test، `0` fail/error/skip**)، اما `smoke-messaging.php` در ماتریس hermetic افزونهٔ WordPress روی هر سه نسخهٔ PHP (`7.4`، `8.1`، `8.2`) شکست خورد (`13/14` پاس، `exit 255`). تست واحد `androidApp` نیز `NO-SOURCE` بود. |
+| **`P02-T01`** | **`[x]` تیک‌خورده** | **PASS (با bootstrap شفاف)** | clone تازه روی `95fd1443` (`D:\Temp\p02-clean-95fd1443\repo`) با `caches/` کاملاً خالی (`CACHES_EXISTS=False`) و `--no-build-cache --no-daemon` با **`exit 0`** (`23m 22s`، `290` task: `275 executed, 15 up-to-date`) ساخته شد (`clean_build_bootstrapped_t01_t06.log`). فقط توزیع رسمی `gradle-8.14.3-all` از قبل در `wrapper/dists` قرار گرفت تا از کندی `release-assets.githubusercontent.com` (~`110 KB/s`) عبور شود. |
+| **`P02-T02`** | **`[ ]` باز** | **PARTIAL (KMP & WP PASS / Android gap)** | **KMP JVM:** `25` suite / `78` test / `0` fail (`exit 0`). **WordPress hermetic (۱۴ اسکریپت × ۳ نسخهٔ PHP):** پس از رفع نقص stub در `smoke-messaging.php`، **۴۲/۴۲ پاس (`exit 0`)**. **مانع باقی‌مانده:** `androidApp/src/` هیچ فایل تستی ندارد (`NO-SOURCE`)؛ افزودن تست واقعی Android نیازمند تسک مستقل است. |
 | **`P02-T05`** | **`[ ]` باز** | **BLOCKED (ابزار/مجوز)** | فایل‌های `pr-gate.yml`، `security.yml` و `code-quality.yml` بررسی شدند، اما `gh` CLI نصب نیست و مجوز صریح ایجاد/push شاخه، بازکردن PR و تغییر ruleset وجود ندارد؛ وضعیت واقعی مسدودسازی ادغام در GitHub قابل مشاهده نبود. |
-| **`P02-T06`** | **`[ ]` باز** | **PARTIAL (منفی PASS / مثبت BLOCKED)** | هر دو **آزمون منفی** داخل clone مجزا (`D:\Temp\p02-clean-95fd1443\repo`، بدون دستکاری مخزن اصلی) پاس شدند (`exit 1` با خطای صریح checksum و lockfile). اجرای **مثبت** روی `GRADLE_USER_HOME` خالی به‌دلیل همان مانع دانلود `gradle-8.14.3-all.zip` مسدود شد. |
+| **`P02-T06`** | **`[x]` تیک‌خورده** | **PASS (مثبت و منفی)** | در همان clone تازه با `caches/` خالی، تمام **۳۰ lockfile** و `verification-metadata.xml` بدون `--write-locks` و بدون غیرفعال‌کردن verification با `exit 0` حل و تأیید شدند (هیچ lockfile تغییر نکرد). هر دو **آزمون منفی** داخل clone مجزا (`t06_negative_tests.json`) نیز با `exit 1` و خطای صریح checksum و lock state پاس شدند. |
 | **`P02-T07`** | **`[x]` تیک‌خورده** | **توضیح اصلاح شد** | متن قدیمی با ارجاع دقیق به `9ab5ff85` (PRE) در برابر `ae512a38` (POST) و کنارگذاشته‌شدن `936674eb` به‌روز شد. شواهد `P02-T08` دست‌نخورده حفظ شدند. |
 
 ---
@@ -25,7 +25,14 @@
 - **`GRADLE_USER_HOME`:** `D:\Temp\p02-clean-95fd1443\gradle-home` (`0` فایل پیش از اجرا، بدون انتقال هیچ کش یا خروجی `build`).
 - **فرمان اجراشده:** `.\gradlew.bat :composeApp:compileKotlinJvm :composeApp:compileKotlinJs --no-build-cache --no-daemon --stacktrace` (بدون `--write-locks` و بدون غیرفعال‌کردن verification).
 - **نتیجه:** پس از **`600s`** روی `Downloading https://services.gradle.org/distributions/gradle-8.14.3-all.zip` (`0 MB`) متوقف و لغو شد. گزارش: `clean_build_t01_t06.log`.
-- **بررسی شبکه:** `curl -I https://services.gradle.org/distributions/gradle-8.14.3-all.zip` پاسخ `307` به GitHub releases داد؛ `repo.maven.apache.org` پاسخ `200 OK` داد.
+- **بررسی شبکه و زنجیرهٔ ریدایرکت:**
+  - `https://services.gradle.org/distributions/gradle-8.14.3-all.zip` → **`307`** → `https://github.com/gradle/gradle-distributions/releases/download/v8.14.3/gradle-8.14.3-all.zip` → **`302`** → `https://release-assets.githubusercontent.com/...` (`200 OK`، `224,584,249` بایت، سرعت حدود `110 KB/s`).
+  - SHA-256 رسمی از `https://services.gradle.org/distributions/gradle-8.14.3-all.zip.sha256`: `ed1a8d686605fd7c23bdf62c7fc7add1c5b23b2bbc3721e661934ef4a4911d7c`.
+- **اجرای موفق با bootstrap شفاف توزیع رسمی (`clean_build_bootstrapped_t01_t06.log`):**
+  - `GRADLE_USER_HOME`: `D:\Temp\p02-clean-95fd1443\gradle-home-bootstrapped` — فقط پوشهٔ رسمی `wrapper/dists/gradle-8.14.3-all/10utluxaxniiv4wxiphsi49nj` از پیش قرار گرفت (`CACHES_EXISTS=False`؛ هیچ `caches/`، `daemon/`، وابستگی Maven یا خروجی `build/` منتقل نشد).
+  - فرمان: `.\gradlew.bat :composeApp:compileKotlinJvm :composeApp:compileKotlinJs --no-build-cache --no-daemon --stacktrace` (بدون `--write-locks` و بدون غیرفعال‌کردن verification).
+  - نتیجه: **`exit 0`**، **`BUILD SUCCESSFUL in 23m 22s`**، **`290 actionable tasks: 275 executed, 15 up-to-date`**.
+  - وضعیت پس از اجرا: `git -C D:\Temp\p02-clean-95fd1443\repo status --short gradle/dependency-locks gradle/verification-metadata.xml` کاملاً خالی (تمام **۳۰ lockfile** دست‌نخورده).
 - **آزمون‌های منفی `P02-T06` (در clone مجزا — `run_t06_negative_isolated.cjs`، `exit 0`، گزارش: `t06_negative_tests.json`):**
   1. دست‌کاری SHA-256 در `gradle/verification-metadata.xml` → `exit 1` و خطای صریح `Dependency verification failed for configuration ':core:common:detachedConfiguration6'` (`kotlinx-coroutines-core-jvm-1.10.2.jar`) → **PASS**.
   2. دست‌کاری نسخه در `gradle/dependency-locks/core-common.lockfile` به `99.99.99` → `exit 1` و خطای صریح `Did not resolve 'androidx.compose.runtime:runtime-desktop:99.99.99' which is part of the dependency lock state` → **PASS**.
@@ -48,13 +55,13 @@
 - **محدودیت پوشش Android:** تسک‌های `:androidApp:testPsychReleaseUnitTest` و `:androidApp:testWpReleaseUnitTest` وضعیت **`NO-SOURCE`** داشتند (به‌عنوان پوشش تست واحد Android شمرده نمی‌شوند).
 
 ### ب. ماتریس تست‌های hermetic افزونهٔ WordPress (`run_wp_hermetic_matrix.cjs` — `wp_hermetic_report.json`)
-- **۱۴ اسکریپت** مندرج در `.github/workflows/wordpress-integration.yml` (خط ۲۶۵) در Docker روی سه نسخهٔ PHP اجرا شدند:
-  - `php:7.4-cli`: **`13/14` پاس، `1` شکست (`smoke-messaging.php`, `exit 255`)**
-  - `php:8.1-cli`: **`13/14` پاس، `1` شکست (`smoke-messaging.php`, `exit 255`)**
-  - `php:8.2-cli`: **`13/14` پاس، `1` شکست (`smoke-messaging.php`, `exit 255`)**
-- **علت شکست مشترک:**
-  `Fatal error: Uncaught Error: Cannot use object of type WP_Error as array in /wp/carmilla-bridge/tests/smoke-messaging.php:83`
-- کد محصول/تست برای سبزکردن اجباری تغییر داده نشد؛ رفع این خطا نیازمند تسک مستقل در صف است.
+- **علت شکست اولیهٔ `smoke-messaging.php`:** نقص stub در خود فایل تست (`wp_parse_url`، `wp_json_encode` و `sanitize_key` تعریف نشده بودند و `CB_SMS_HTTP_Adapter::validate_outbound_url()` به همین دلیل `false` برمی‌گرداند؛ هیچ باگی در کد تولیدی نبود).
+- **اصلاح حداقلی (`wordpress/carmilla-bridge/tests/smoke-messaging.php`):** افزودن stubهای `wp_parse_url`، `wp_json_encode`، `sanitize_key` + افزودن بررسی `https://127.0.0.1/internal` (رد SSRF روی HTTPS loopback) بدون هیچ تضعیفی در کنترل‌های تولیدی.
+- **اجرای نهایی ۱۴ اسکریپت روی هر سه نسخهٔ PHP (`exit 0`):**
+  - `php:7.4-cli`: **`14/14` پاس، `0` شکست**
+  - `php:8.1-cli`: **`14/14` پاس، `0` شکست**
+  - `php:8.2-cli`: **`14/14` پاس، `0` شکست**
+- **مجموع:** **`42/42` پاس (`exit 0`)**.
 
 ---
 
