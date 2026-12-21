@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-21T13:55:01.029Z",
+  "task": "P02-CORE-GATE-018 / P02-T08",
+  "baseCommit": "b7a89141",
+  "oldPluginCommit": "f71a2aa2",
+  "environment": {
+    "network": "carmilla-p02-act-net-1797861301017",
+    "dbVolume": "carmilla-p02-act-dbvol-1797861301017",
+    "wpVolume": "carmilla-p02-act-wpvol-1797861301017",
+    "dbImage": "mariadb:10.6",
+    "wpImage": "wordpress:6.4.3-php8.1-apache"
+  },
+  "snapshot": {
+    "file": "docs/evidence/P02-CORE-GATE-018/snapshots/snapshot_post_upgrade_1.0.3.sql",
+    "size": 57172,
+    "sha256": "74a97ad10e3f3b43b5f6d3583d3c7876edb8910f1f052dd6e0dde03af1c5b3c6",
+    "expectedSha256": "74a97ad10e3f3b43b5f6d3583d3c7876edb8910f1f052dd6e0dde03af1c5b3c6"
+  },
+  "artifact": {
+    "commit": "f71a2aa2",
+    "origin": "git archive f71a2aa2 (wordpress/carmilla-bridge + wordpress/packages/carmilla-core)",
+    "zipName": "carmilla-bridge-f71a2aa2.zip",
+    "size": 182872,
+    "sha256": "01102442dab75c5d33a9cae508ffda51407bc9b9feacef181386846d35f609a7"
+  },
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204"
+  },
+  "before": {
+    "carmilla_schema_version": "1.0.3",
+    "wp_carmilla_seed_runs": [
+      {
+        "id": "1",
+        "pack_id": "drill-pack-v1",
+        "checksum": "bd5142f9a1f9c3918ae40798ed6da4f2",
+        "run_date": "2026-12-21 13:42:00"
+      }
+    ],
+    "wp_carmilla_seed_objects": [
+      {
+        "id": "1",
+        "pack_id": "drill-pack-v1",
+        "feature": "commerce.core",
+        "wp_entity_type": "post",
+        "wp_entity_id": "1",
+        "seed_entity_id": "seed-prod-101",
+        "created_at": "2026-12-21 13:42:00"
+      }
+    ],
+    "wp_carmilla_synthetic_test": [
+      {
+        "id": "1",
+        "item_key": "synthetic_alpha",
+        "item_val": "Alpha initial entry",
+        "created_at": "2026-12-21 13:42:01"
+      },
+      {
+        "id": "2",
+        "item_key": "synthetic_beta",
+        "item_val": "Beta completed entry",
+        "created_at": "2026-12-21 13:42:01"
+      }
+    ]
+  },
+  "installAndActivate": {
+    "install": {
+      "command": "wp plugin install /tmp/carmilla-bridge-old.zip",
+      "exitCode": 0,
+      "stdout": "Unpacking the package...\nInstalling the plugin...\nPlugin installed successfully.\nSuccess: Installed 1 of 1 plugins.",
+      "stderr": ""
+    },
+    "activate": {
+      "command": "wp plugin activate carmilla-bridge",
+      "exitCode": 0,
+      "stdout": "Plugin 'carmilla-bridge' activated.\nSuccess: Activated 1 of 1 plugins.",
+      "stderr": ""
+    },
+    "pluginListEntry": {
+      "name": "carmilla-bridge",
+      "status": "active",
+      "update": "none",
+      "version": "1.0.0",
+      "update_version": "",
+      "auto_update": "off"
+    },
+    "runtimeIntrospection": "{\"loaded_kernel\":true,\"loaded_boot\":true,\"schema_runner_ver\":\"1.0.2\"}"
+  },
+  "paths": {
+    "pathA_restManifest": {
+      "route": "GET /index.php?rest_route=/carmilla/v1/client-manifest",
+      "role": "anonymous",
+      "expected": "HTTP 200 with schemaVersion=1, backendProfile=WORDPRESS, features map",
+      "httpStatus": 200,
+      "body": {
+        "schemaVersion": 1,
+        "manifestVersion": "2026.08.1",
+        "backendProfile": "WORDPRESS",
+        "tenantId": "1",
+        "minimumAppVersion": "1.0.0",
+        "issuedAt": "2026-12-21T13:55:33+00:00",
+        "expiresAt": "2026-12-22T13:55:33+00:00",
+        "features": {
+          "content.blog": true,
+          "commerce.core": true,
+          "commerce.physical": true,
+          "commerce.digital": false,
+          "academy.core": false,
+          "academy.quiz": false,
+          "academy.certificate": false,
+          "clinic.booking": false,
+          "clinic.messaging": false,
+          "psych.tests": false,
+          "wallet": false,
+          "admin.mobile": false
+        }
+      },
+      "pass": true
+    },
+    "pathB_adminManifest": {
+      "route": "GET /wp-admin/options-general.php?page=cb-feature-manifest",
+      "role": "administrator (drilladmin)",
+      "loginHttpStatus": 302,
+      "expected": "HTTP 200 containing \"Carmilla Feature Manifest\" heading & feature checkboxes",
+      "httpStatus": 200,
+      "hasHeading": true,
+      "hasFormAction": true,
+      "pass": true
+    },
+    "pathB2_adminSettings": {
+      "route": "GET /wp-admin/admin.php?page=carmilla-settings",
+      "role": "administrator (drilladmin)",
+      "expected": "HTTP 200 containing \"تنظیمات و قابلیت‌های Carmilla\" table",
+      "httpStatus": 200,
+      "hasHeading": true,
+      "pass": true
+    },
+    "pathC_exportOverlay": {
+      "command": "wp carmilla export-overlay --output=/tmp/carmilla-overlay-test --customer_uuid=drill-uuid-001 --encryption_key=[REDACTED]",
+      "role": "WP-CLI administrator/operator",
+      "dependsOnTable": "wp_carmilla_seed_objects (LEFT JOIN s.wp_entity_id, s.created_at)",
+      "expected": "exit 0, encrypted overlay file created reading wp_carmilla_seed_objects without SQL error",
+      "exitCode": 0,
+      "stdout": "Success: Encrypted 3 overlay records to: /tmp/carmilla-overlay-test/customer-overlay.enc",
+      "stderr": "",
+      "pass": true
+    }
+  },
+  "after": {
+    "carmilla_schema_version": "1.0.3",
+    "wp_carmilla_seed_runs": [
+      {
+        "id": "1",
+        "pack_id": "drill-pack-v1",
+        "checksum": "bd5142f9a1f9c3918ae40798ed6da4f2",
+        "run_date": "2026-12-21 13:42:00"
+      }
+    ],
+    "wp_carmilla_seed_objects": [
+      {
+        "id": "1",
+        "pack_id": "drill-pack-v1",
+        "feature": "commerce.core",
+        "wp_entity_type": "post",
+        "wp_entity_id": "1",
+        "seed_entity_id": "seed-prod-101",
+        "created_at": "2026-12-21 13:42:00"
+      }
+    ],
+    "wp_carmilla_synthetic_test": [
+      {
+        "id": "1",
+        "item_key": "synthetic_alpha",
+        "item_val": "Alpha initial entry",
+        "created_at": "2026-12-21 13:42:01"
+      },
+      {
+        "id": "2",
+        "item_key": "synthetic_beta",
+        "item_val": "Beta completed entry",
+        "created_at": "2026-12-21 13:42:01"
+      }
+    ]
+  },
+  "criteria": {
+    "installAndActivate": "PASS",
+    "schemaStayed103": "PASS",
+    "seedRunsExactPreserved": "PASS",
+    "seedObjectsExactPreserved": "PASS",
+    "syntheticTestExactPreserved": "PASS",
+    "pathA_restManifest": "PASS",
+    "pathB_adminManifest": "PASS",
+    "pathB2_adminSettings": "PASS",
+    "pathC_exportOverlay": "PASS"
+  },
+  "result": "PASS"
+}

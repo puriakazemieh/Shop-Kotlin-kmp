@@ -671,7 +671,7 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 
 ### Gate فاز ۲
 
-- Gate decision: `PASS` — ۲۱ دسامبر ۲۰۲۶ (تأیید نهایی پس از تکمیل `P02-CI-CODE-011`، `P02-CI-OPS-016`، مقایسهٔ دو build و تعامل لمسی ۵ مسیر `P02-QA-MANUAL-017` و تمرین واقعی بازیابی روی MariaDB دورریختنی `P02-CORE-GATE-018`). شواهد در `docs/evidence/P02-CORE-GATE-018/summary.md`.
+- Gate decision: `PASS` — ۲۱ دسامبر ۲۰۲۶ (تأیید نهایی پس از تکمیل `P02-CI-CODE-011`، `P02-CI-OPS-016`، مقایسهٔ واقعی دو build `9ab5ff85` و `ae512a38` در `P02-QA-MANUAL-017`، تمرین ارتقا/بازیابی `f71a2aa2` و `fa64fe20` و نصب و فعال‌سازی کامل بستهٔ واقعی `f71a2aa2` روی کپی تازهٔ snapshot `1.0.3` همراه با اجرای REST، صفحات مدیریت و `wp carmilla export-overlay` در `P02-CORE-GATE-018`). شواهد در `docs/evidence/P02-CORE-GATE-018/summary.md` و `docs/evidence/P02-CORE-GATE-018/old_plugin_activation_report.json`.
 ---
 
 ## ۱۰. فاز ۳ — دو Backend Profile و Feature Manifest انتها‌به‌انتها

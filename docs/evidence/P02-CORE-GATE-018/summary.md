@@ -70,6 +70,49 @@
 
 ---
 
-## ۵. تصمیم نهایی گیت فاز ۰۲
+## ۵. نصب، فعال‌سازی و اجرای مسیرهای واقعی محصول افزونهٔ قدیمی (`f71a2aa2`) روی کپی تازهٔ snapshot `1.0.3` (`P02-T08`)
+
+- **اسکریپت بازتولیدپذیر:** `node docs/evidence/P02-CORE-GATE-018/run_old_plugin_activation_drill.cjs` (`exit 0`, `37s`)
+- **گزارش خام پاک‌سازی‌شده:** `docs/evidence/P02-CORE-GATE-018/old_plugin_activation_report.json`
+- **مبنای اجرا:** کامیت `b7a89141` — بدون بازگردانی به snapshot پیش از ارتقا و بدون ویرایش دستی `carmilla_schema_version`.
+- **محیط دورریختنی:** WordPress **`6.4.3`** (`wordpress:6.4.3-php8.1-apache`)، PHP **`8.1.27`**، MariaDB **`10.6.28-MariaDB-ubu2204`** (`mariadb:10.6`)، شبکه و ۲ volume مستقل (`carmilla-p02-act-dbvol-*`, `carmilla-p02-act-wpvol-*`). کانتینرهای قبلی (`carmilla-p00-*`, `postgres_db`) دست‌نخورده باقی ماندند.
+- **منشأ و هش آرتیفکت‌ها:**
+  - Snapshot بازیابی‌شده: `docs/evidence/P02-CORE-GATE-018/snapshots/snapshot_post_upgrade_1.0.3.sql` (`57,172` بایت، SHA-256: `74a97ad10e3f3b43b5f6d3583d3c7876edb8910f1f052dd6e0dde03af1c5b3c6` — تطابق دقیق با مرجع)
+  - بستهٔ واقعی افزونهٔ قبلی: `carmilla-bridge-f71a2aa2.zip` (استخراج بدون تغییر از `git archive f71a2aa2` و بسته‌بندی POSIX `ZipArchive`؛ `182,872` بایت، SHA-256: `01102442dab75c5d33a9cae508ffda51407bc9b9feacef181386846d35f609a7`)
+
+### الف. نصب و فعال‌سازی استاندارد WordPress
+| فرمان | کد خروج | نتیجه |
+|---|---|---|
+| `wp plugin install /tmp/carmilla-bridge-old.zip` | `0` | `Plugin installed successfully. Success: Installed 1 of 1 plugins.` |
+| `wp plugin activate carmilla-bridge` | `0` | `Plugin 'carmilla-bridge' activated. Success: Activated 1 of 1 plugins.` |
+| `wp plugin list --format=json` | `0` | `{"name":"carmilla-bridge","status":"active","update":"none","version":"1.0.0"}` |
+| بررسی runtime بارگذاری‌شده | `0` | `{"loaded_kernel":true,"loaded_boot":true,"schema_runner_ver":"1.0.2"}` |
+
+> یادداشت شفافیت: در اجرای اول، `Compress-Archive` ویندوز جداکنندهٔ `\` در ZIP ایجاد کرد که در لینوکس باعث خطای `Warning: The 'carmilla-bridge' plugin could not be found.` شد؛ با بسته‌بندی استاندارد POSIX (`/`) توسط `ZipArchive` داخل کانتینر، نصب و فعال‌سازی بدون هیچ تغییر سورس موفق شد.
+
+### ب. مسیرهای واقعی محصول اجراشده
+| مسیر | نقش آزمایشی | انتظار | پاسخ واقعی | نتیجه |
+|---|---|---|---|---|
+| `GET /index.php?rest_route=/carmilla/v1/client-manifest` | ناشناس (REST HTTP) | HTTP `200`، `schemaVersion=1`، `backendProfile=WORDPRESS` و نقشهٔ `features` | HTTP `200`، `schemaVersion=1`، `backendProfile="WORDPRESS"`، `manifestVersion="2026.08.1"` و نقشهٔ کامل قابلیت‌ها | **`PASS`** |
+| `GET /wp-admin/options-general.php?page=cb-feature-manifest` | `administrator` (`drilladmin`) | HTTP `200` با عنوان `Carmilla Feature Manifest` و فرم ذخیره | لاگین HTTP `302`، صفحه HTTP `200`، `hasHeading=true`، `hasFormAction=true` | **`PASS`** |
+| `GET /wp-admin/admin.php?page=carmilla-settings` | `administrator` (`drilladmin`) | HTTP `200` با عنوان `تنظیمات و قابلیت‌های Carmilla` | HTTP `200`، `hasHeading=true` | **`PASS`** |
+| `wp carmilla export-overlay --customer_uuid=drill-uuid-001 --encryption_key=[REDACTED]` | اپراتور WP-CLI | `exit 0`؛ اجرای `LEFT JOIN wp_carmilla_seed_objects` (`wp_entity_id`, `created_at`) و رمزنگاری فایل خروجی بدون خطای SQL | `exit 0`؛ `Success: Encrypted 3 overlay records to: /tmp/carmilla-overlay-test/customer-overlay.enc` | **`PASS`** |
+
+### ج. جدول مقایسهٔ اسکیما و مقادیر دقیق رکوردها (قبل و بعد)
+| قلم | قبل از نصب بستهٔ قدیمی | بعد از فعال‌سازی و اجرای ۳ مسیر واقعی | نتیجه |
+|---|---|---|---|
+| `carmilla_schema_version` | `1.0.3` | `1.0.3` | **`PASS`** (بدون downgrade) |
+| `wp_carmilla_seed_runs` | `id=1`, `pack_id=drill-pack-v1`, `checksum=bd5142f9a1f9c3918ae40798ed6da4f2`, `run_date=2026-12-21 13:42:00` | عیناً یکسان | **`PASS`** |
+| `wp_carmilla_seed_objects` | `id=1`, `pack_id=drill-pack-v1`, `feature=commerce.core`, `wp_entity_type=post`, `wp_entity_id=1`, `seed_entity_id=seed-prod-101`, `created_at=2026-12-21 13:42:00` | عیناً یکسان | **`PASS`** |
+| `wp_carmilla_synthetic_test` | `id=1` (`synthetic_alpha` / `Alpha initial entry`)، `id=2` (`synthetic_beta` / `Beta completed entry`) | عیناً یکسان | **`PASS`** |
+
+### د. محدودیت‌ها
+- فقط محیط دورریختنی همین آزمون ایجاد و پس از اتمام به‌طور کامل حذف شد (هیچ دیتابیس نگهداری‌شده، دستگاه فیزیکی یا محیط انتشاری لمس نشد).
+- کلید رمزنگاری `export-overlay` و رمزهای موقت DB/ادمین کاملاً ephemeral بوده و در شواهد `[REDACTED]` شده‌اند.
+- این آزمون نشان می‌دهد بستهٔ واقعی `f71a2aa2` روی دیتابیس ارتقایافتهٔ `1.0.3` بدون ناسازگاری فعال می‌شود و مسیرهای محصول را سالم اجرا می‌کند؛ بنابراین نیازی به ساخت نسخهٔ اصلاحی (hotfix) در این نوبت نبود.
+
+---
+
+## ۶. تصمیم نهایی گیت فاز ۰۲
 - **تصمیم:** **`PASS`** (۲۱ دسامبر ۲۰۲۶)
-- **توضیح:** هر دو معیار بازِ بازبینی `fa64fe20` (`P02-QA-MANUAL-017` با مقایسهٔ واقعی `9ab5ff85` در برابر `ae512a38`، و `P02-CORE-GATE-018` با اجرای واقعی آرتیفکت‌های `f71a2aa2` و `fa64fe20` روی WordPress 6.4.3 / MariaDB 10.6.28 دورریختنی) با شواهد زنده و قابل بازتولید تکمیل شدند. کنترل‌های مستقل انتشار کاندید همچنان در `P09-QA-GATE-018` پیگیری می‌شوند.
+- **توضیح:** تمام پیش‌نیازهای بازبینی `fa64fe20` و `b7a89141` (`P02-CI-CODE-011`، `P02-CI-OPS-016`، مقایسهٔ واقعی `9ab5ff85` در برابر `ae512a38` در `P02-QA-MANUAL-017`، تمرین واقعی ارتقا/بازیابی `f71a2aa2` و `fa64fe20`، و اکنون **نصب و فعال‌سازی کامل بستهٔ واقعی `f71a2aa2` و اجرای مسیرهای واقعی محصول روی کپی تازهٔ snapshot `1.0.3`** در `P02-CORE-GATE-018 / P02-T08`) با شواهد زنده و قابل بازتولید تکمیل شدند. کنترل‌های مستقل انتشار کاندید همچنان در `P09-QA-GATE-018` پیگیری می‌شوند.
