@@ -25,13 +25,23 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIntent(intent: Intent?) {
         intent?.data?.let { uri ->
-            if (uri.scheme == "myapp" && uri.host == "payment-result") {
-                val token = uri.getQueryParameter("token")
-                if (token != null) {
-                    PaymentEventBus.publish(PaymentResult(token))
-                }
-            }
+            parsePaymentResultToken(
+                scheme = uri.scheme,
+                host = uri.host,
+                token = uri.getQueryParameter("token")
+            )?.let(PaymentEventBus::publish)
         }
     }
+}
+
+internal fun parsePaymentResultToken(
+    scheme: String?,
+    host: String?,
+    token: String?
+): PaymentResult? {
+    if (scheme != "myapp" || host != "payment-result") return null
+    val cleanToken = token?.trim().orEmpty()
+    if (cleanToken.isEmpty()) return null
+    return PaymentResult(cleanToken)
 }
 

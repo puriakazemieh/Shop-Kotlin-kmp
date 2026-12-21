@@ -86,4 +86,5 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.koin.android)
     debugImplementation(libs.compose.uiTooling)
+    testImplementation(libs.junit)
 }

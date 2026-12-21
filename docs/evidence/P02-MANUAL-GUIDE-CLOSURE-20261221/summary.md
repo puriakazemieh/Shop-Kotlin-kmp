@@ -12,7 +12,7 @@
 | شناسه | وضعیت در راهنما | نتیجه این نوبت | دلیل / مانع |
 |---|---|---|---|
 | **`P02-T01`** | **`[x]` تیک‌خورده** | **PASS (با bootstrap شفاف)** | clone تازه روی `95fd1443` (`D:\Temp\p02-clean-95fd1443\repo`) با `caches/` کاملاً خالی (`CACHES_EXISTS=False`) و `--no-build-cache --no-daemon` با **`exit 0`** (`23m 22s`، `290` task: `275 executed, 15 up-to-date`) ساخته شد (`clean_build_bootstrapped_t01_t06.log`). فقط توزیع رسمی `gradle-8.14.3-all` از قبل در `wrapper/dists` قرار گرفت تا از کندی `release-assets.githubusercontent.com` (~`110 KB/s`) عبور شود. |
-| **`P02-T02`** | **`[ ]` باز** | **PARTIAL (KMP & WP PASS / Android gap)** | **KMP JVM:** `25` suite / `78` test / `0` fail (`exit 0`). **WordPress hermetic (۱۴ اسکریپت × ۳ نسخهٔ PHP):** پس از رفع نقص stub در `smoke-messaging.php`، **۴۲/۴۲ پاس (`exit 0`)**. **مانع باقی‌مانده:** `androidApp/src/` هیچ فایل تستی ندارد (`NO-SOURCE`)؛ افزودن تست واقعی Android نیازمند تسک مستقل است. |
+| **`P02-T02`** | **`[x]` تیک‌خورده** | **PASS (KMP + Android + WP)** | **KMP + Android JUnit:** `26` suite / `83` test / `0` fail (`exit 0`؛ شامل **`androidApp` `PaymentResultIntentParserTest` با ۵ تست پاس** در `:androidApp:testCarmilaDebugUnitTest`). **WordPress hermetic (۱۴ اسکریپت × ۳ نسخهٔ PHP):** **`42/42` پاس (`exit 0`)**. |
 | **`P02-T05`** | **`[ ]` باز** | **BLOCKED (ابزار/مجوز)** | فایل‌های `pr-gate.yml`، `security.yml` و `code-quality.yml` بررسی شدند، اما `gh` CLI نصب نیست و مجوز صریح ایجاد/push شاخه، بازکردن PR و تغییر ruleset وجود ندارد؛ وضعیت واقعی مسدودسازی ادغام در GitHub قابل مشاهده نبود. |
 | **`P02-T06`** | **`[x]` تیک‌خورده** | **PASS (مثبت و منفی)** | در همان clone تازه با `caches/` خالی، تمام **۳۰ lockfile** و `verification-metadata.xml` بدون `--write-locks` و بدون غیرفعال‌کردن verification با `exit 0` حل و تأیید شدند (هیچ lockfile تغییر نکرد). هر دو **آزمون منفی** داخل clone مجزا (`t06_negative_tests.json`) نیز با `exit 1` و خطای صریح checksum و lock state پاس شدند. |
 | **`P02-T07`** | **`[x]` تیک‌خورده** | **توضیح اصلاح شد** | متن قدیمی با ارجاع دقیق به `9ab5ff85` (PRE) در برابر `ae512a38` (POST) و کنارگذاشته‌شدن `936674eb` به‌روز شد. شواهد `P02-T08` دست‌نخورده حفظ شدند. |
@@ -45,14 +45,15 @@
 ### الف. آزمون‌های KMP / Android (`.\gradlew.bat test --no-daemon --stacktrace`)
 - اجرای `--offline` ابتدا با نبود ۵ وابستگی Android در کش محلی شکست خورد (`exit 1`، `43.2s`).
 - اجرای آنلاین با **`exit 0`** (`1m 19s`، `686 actionable tasks: 91 executed, 595 up-to-date`) به پایان رسید.
-- **آمار دقیق JUnit XML (`kmp_junit_summary.json`):** **`25` suite، `78` test، `0` skipped، `0` failures، `0` errors**:
+- **آمار نهایی JUnit XML (`kmp_junit_summary.json`):** **`26` suite، `83` test، `0` skipped، `0` failures، `0` errors**:
+  - `androidApp`: `1` suite / `5` tests (`PaymentResultIntentParserTest` — `:androidApp:testCarmilaDebugUnitTest`، `exit 0`، `50s`، لاگ: `android_unit_test_t02.log`)
   - `composeApp`: `1` suite / `8` tests
   - `core/common`: `1` suite / `4` tests
   - `core/data`: `1` suite / `4` tests
   - `core/domain`: `2` suites / `8` tests
   - `core/navigation`: `5` suites / `22` tests
   - `core/network`: `15` suites / `32` tests
-- **محدودیت پوشش Android:** تسک‌های `:androidApp:testPsychReleaseUnitTest` و `:androidApp:testWpReleaseUnitTest` وضعیت **`NO-SOURCE`** داشتند (به‌عنوان پوشش تست واحد Android شمرده نمی‌شوند).
+- **توضیح پوشش Android:** پیش از این نوبت، `androidApp/src/` هیچ فایل تستی نداشت؛ اکنون تابع `parsePaymentResultToken` از `MainActivity.kt` استخراج و ۵ تست واحد واقعی (deep link معتبر، trim، scheme نامعتبر، host نامعتبر و token خالی/null) اضافه و پاس شد.
 
 ### ب. ماتریس تست‌های hermetic افزونهٔ WordPress (`run_wp_hermetic_matrix.cjs` — `wp_hermetic_report.json`)
 - **علت شکست اولیهٔ `smoke-messaging.php`:** نقص stub در خود فایل تست (`wp_parse_url`، `wp_json_encode` و `sanitize_key` تعریف نشده بودند و `CB_SMS_HTTP_Adapter::validate_outbound_url()` به همین دلیل `false` برمی‌گرداند؛ هیچ باگی در کد تولیدی نبود).
