@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-21T14:16:07.969Z",
+  "clone": "D:\\Temp\\p02-clean-95fd1443\\repo",
+  "note": "Runs inside isolated clone using existing host GRADLE_USER_HOME because empty GRADLE_USER_HOME could not download gradle-8.14.3-all.zip (redirect stall). Main repo files untouched.",
+  "tests": {
+    "negativeVerificationMetadata": {
+      "exitCode": 1,
+      "detectedExplicitError": true,
+      "pass": true,
+      "snippet": "> Task :core:common:compileKotlinJvm FAILED\nFAILURE: Build failed with an exception.\nExecution failed for task ':core:common:compileKotlinJvm'.\n> Dependency verification failed for configuration ':core:common:detachedConfiguration6'\n  One artifact failed verification: kotlinx-coroutines-core-jvm-1.10.2.jar (org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2) from repository MavenRepo\n  This can indicate that a dependency has been compromised. Please carefully verify the checksums.\n  Open this report for more details: file:///D:/Temp/p02-clean-95fd1443/repo/build/reports/dependency-verification/at-1797862584898/dependency-verification-report.html\nBUILD FAILED in 1m 9s"
+    },
+    "negativeLockfile": {
+      "exitCode": 1,
+      "detectedExplicitError": true,
+      "pass": true,
+      "snippet": "> Task :build-logic:convention:compilePluginsBlocks UP-TO-DATE\n> Task :core:common:kmpPartiallyResolvedDependenciesChecker\n> Task :core:common:compileKotlinJvm FAILED\nSource set 'commonMain' couldn't resolve dependencies for all target platforms\nCouldn't resolve dependency 'androidx.compose.runtime:runtime-annotation' in 'commonMain' for all target platforms.\nUnresolved platforms: [jvm]\nSource set 'commonMain' couldn't resolve dependencies for all target platforms\nCouldn't resolve dependency 'androidx.compose.runtime:runtime-annotation' in 'commonMain' for all target platforms.\nUnresolved platforms: [jvm]\nFAILURE: Build failed with an exception.\nExecution failed for task ':core:common:compileKotlinJvm'.\n> Could not resolve all files for configuration ':core:common:jvmCompileClasspath'.\n   > Did not resolve 'androidx.compose.runtime:runtime-annotation:1.10.0' which is part of the dependency lock state\n   > Did not resolve 'androidx.compose.runtime:runtime-desktop:99.99.99' which is part of the dependency lock state\n   > Did not resolve 'androidx.compose.runtime:runtime-annotation-jvm:1.10.0' which is part of the dependency lock state"
+    }
+  }
+}

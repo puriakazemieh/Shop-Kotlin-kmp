@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-21T14:17:52.678Z",
+  "command": ".\\gradlew.bat test --no-daemon --stacktrace",
+  "exitCode": 0,
+  "totals": {
+    "suites": 25,
+    "tests": 78,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "byModule": {
+    "composeApp": {
+      "suites": 1,
+      "tests": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "core/common": {
+      "suites": 1,
+      "tests": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "core/data": {
+      "suites": 1,
+      "tests": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "core/domain": {
+      "suites": 2,
+      "tests": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "core/navigation": {
+      "suites": 5,
+      "tests": 22,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "core/network": {
+      "suites": 15,
+      "tests": 32,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "suites": [
+    {
+      "mod": "composeApp",
+      "suite": "TEST-com.kazemieh.shop.FoundationSmokeRealAdapterTest.xml",
+      "tests": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "composeApp/build/test-results/jvmTest/TEST-com.kazemieh.shop.FoundationSmokeRealAdapterTest.xml"
+    },
+    {
+      "mod": "core/common",
+      "suite": "TEST-com.kazemieh.common.PaymentSecurityAuditTest.xml",
+      "tests": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/common/build/test-results/jvmTest/TEST-com.kazemieh.common.PaymentSecurityAuditTest.xml"
+    },
+    {
+      "mod": "core/data",
+      "suite": "TEST-com.kazemieh.data.psychtest.PsychTestOperationalGuardTest.xml",
+      "tests": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/data/build/test-results/jvmTest/TEST-com.kazemieh.data.psychtest.PsychTestOperationalGuardTest.xml"
+    },
+    {
+      "mod": "core/domain",
+      "suite": "TEST-com.kazemieh.domain.common.EmailValidatorTest.xml",
+      "tests": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/domain/build/test-results/jvmTest/TEST-com.kazemieh.domain.common.EmailValidatorTest.xml"
+    },
+    {
+      "mod": "core/domain",
+      "suite": "TEST-com.kazemieh.domain.payment.PaymentPolicyRouterTest.xml",
+      "tests": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/domain/build/test-results/jvmTest/TEST-com.kazemieh.domain.payment.PaymentPolicyRouterTest.xml"
+    },
+    {
+      "mod": "core/navigation",
+      "suite": "TEST-com.kazemieh.navigation.FeatureDependencyInversionTest.xml",
+      "tests": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/navigation/build/test-results/jvmTest/TEST-com.kazemieh.navigation.FeatureDependencyInversionTest.xml"
+    },
+    {
+      "mod": "core/navigation",
+      "suite": "TEST-com.kazemieh.navigation.FeatureRouteGuardTest.xml",
+      "tests": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/navigation/build/test-results/jvmTest/TEST-com.kazemieh.navigation.FeatureRouteGuardTest.xml"
+    },
+    {
+      "mod": "core/navigation",
+      "suite": "TEST-com.kazemieh.navigation.FoundationSmokeFixtureTest.xml",
+      "tests": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/navigation/build/test-results/jvmTest/TEST-com.kazemieh.navigation.FoundationSmokeFixtureTest.xml"
+    },
+    {
+      "mod": "core/navigation",
+      "suite": "TEST-com.kazemieh.navigation.NavigationCharacterizationTest.xml",
+      "tests": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/navigation/build/test-results/jvmTest/TEST-com.kazemieh.navigation.NavigationCharacterizationTest.xml"
+    },
+    {
+      "mod": "core/navigation",
+      "suite": "TEST-com.kazemieh.navigation.P03ManifestMatrixTest.xml",
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/navigation/build/test-results/jvmTest/TEST-com.kazemieh.navigation.P03ManifestMatrixTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.ApiErrorStatusTest.xml",
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jsBrowserTest/TEST-com.kazemieh.network.ApiErrorStatusTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.ApiOriginValidatorJsTest.xml",
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jsBrowserTest/TEST-com.kazemieh.network.common.ApiOriginValidatorJsTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.BrowserCookieRefreshTest.xml",
+      "tests": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jsBrowserTest/TEST-com.kazemieh.network.common.BrowserCookieRefreshTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.BrowserFetchSecurityTest.xml",
+      "tests": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jsBrowserTest/TEST-com.kazemieh.network.common.BrowserFetchSecurityTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.BrowserLoginWithOtpRequestTest.xml",
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jsBrowserTest/TEST-com.kazemieh.network.common.BrowserLoginWithOtpRequestTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.BrowserLogoutRequestTest.xml",
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jsBrowserTest/TEST-com.kazemieh.network.common.BrowserLogoutRequestTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.KtorClientTest.xml",
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jsBrowserTest/TEST-com.kazemieh.network.KtorClientTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.ApiErrorStatusTest.xml",
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jvmTest/TEST-com.kazemieh.network.ApiErrorStatusTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.ApiConfigTest.xml",
+      "tests": 3,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jvmTest/TEST-com.kazemieh.network.common.ApiConfigTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.ApiErrorContractJvmTest.xml",
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jvmTest/TEST-com.kazemieh.network.common.ApiErrorContractJvmTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.ApiOriginValidatorTest.xml",
+      "tests": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jvmTest/TEST-com.kazemieh.network.common.ApiOriginValidatorTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.BearerScopeTest.xml",
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jvmTest/TEST-com.kazemieh.network.common.BearerScopeTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.ClientLoggingPolicyTest.xml",
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jvmTest/TEST-com.kazemieh.network.common.ClientLoggingPolicyTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.common.NativeRefreshContractTest.xml",
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jvmTest/TEST-com.kazemieh.network.common.NativeRefreshContractTest.xml"
+    },
+    {
+      "mod": "core/network",
+      "suite": "TEST-com.kazemieh.network.KtorClientTest.xml",
+      "tests": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "path": "core/network/build/test-results/jvmTest/TEST-com.kazemieh.network.KtorClientTest.xml"
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-21T14:02:13.367Z",
+  "suite": "WordPress Hermetic Smokes (wordpress-integration.yml matrix)",
+  "results": {
+    "php:7.4-cli": {
+      "total": 14,
+      "passed": 13,
+      "failed": 1,
+      "skipped": 0,
+      "entries": [
+        {
+          "file": "smoke.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  valid access token decodes\nPASS  uid claim\nPASS  sub = email\nPASS  administrator -> ADMIN\nPASS  typ = access\nPASS  customer -> CUSTOMER\nPASS  tampered token rejected\nPASS  refresh typ\nPASS  revoked token rejected\nPASS  heading block\nPASS  heading content\nPASS  paragraph HTML escaped\nPASS  image src\nPASS  button href\nPASS  list items\nPASS  divider block\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-legacy-migration.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  Legacy mapping is allowlisted\nPASS  First run migrates legacy flags\nPASS  Disabled shop flag is preserved\nPASS  Second run is idempotent\nALL PASSED"
+        },
+        {
+          "file": "smoke-manifest-security.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  Blog route maps to content.blog\nPASS  Auth route remains available\nPASS  Enabled feature reaches its callback\nPASS  Disabled feature returns FEATURE_DISABLED\nPASS  Disabled feature uses HTTP 403\nALL PASSED"
+        },
+        {
+          "file": "smoke-manifest.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "ALL PASSED"
+        },
+        {
+          "file": "smoke-messaging.php",
+          "exitCode": 255,
+          "passed": false,
+          "outputTail": "Running Messaging Smoke Tests...\nTest 1: SSRF Defense (Localhost)...\nPASS: Non-HTTPS rejected.\nTest 2: Valid HTTPS Request and Masking...\n\nFatal error: Uncaught Error: Cannot use object of type WP_Error as array in /wp/carmilla-bridge/tests/smoke-messaging.php:83\nStack trace:\n#0 {main}\n  thrown in /wp/carmilla-bridge/tests/smoke-messaging.php on line 83"
+        },
+        {
+          "file": "smoke-p07-seed-migration.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "rders are blocked from export\nPASS  health records are blocked from export\nPASS  billing email is blocked\nPASS  provider API keys are blocked\nPASS  mixed-case token keys are blocked\nPASS  mixed-case password keys are blocked\nPASS  mixed-case secret keys are blocked\nPASS  mixed-case API keys are blocked\nPASS  public metadata remains eligible\nPASS  payload is encrypted\nPASS  payload decrypts for its site\nPASS  a wrong key is rejected\nPASS  a wrong site is rejected\nPASS  expired package is rejected"
+        },
+        {
+          "file": "smoke-phase2.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "G_PAYMENT\nPASS  failed -> AWAITING_PAYMENT\nPASS  on-hold -> PLACED\nPASS  processing -> PROCESSING\nPASS  completed -> COMPLETED\nPASS  cancelled -> CANCELLED\nPASS  refunded -> CANCELLED\nPASS  percent 10% of 1000 = 100\nPASS  fixed_cart 500 = 500\nPASS  fixed_cart capped at subtotal\nPASS  fixed_product 100 x 3 qty = 300\nPASS  invalid coupon -> 0\nPASS  no code -> 0\nPASS  address dto id + default\nPASS  address dto receiver\nPASS  snapshot drops id, keeps city\nPASS  snapshot defaults for null\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase3.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "when reveal=true\nPASS  wrong option flagged false\nPASS  all-correct -> 100%\nPASS  total 0 -> beginner\nPASS  total 2 -> beginner\nPASS  total 3 -> intermediate\nPASS  total 4 -> intermediate\nPASS  total 5 -> advanced\nPASS  total 6 -> پیشرفته label\nPASS  lesson_id(42,0) = 4200001\nPASS  decode round-trips course 42 index 0\nPASS  decode round-trips course 7 index 5\nPASS  cert number deterministic for same course+user\nPASS  cert number differs per user\nPASS  cert number format CB-XXXXXXXXXX\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase4.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "trips therapist 12 index 3\nPASS  decode_slot round-trips therapist 500 index 0\nPASS  one matching tag -> 1\nPASS  two matching tags -> 2\nPASS  non-matching tag -> 0\nPASS  partial overlap -> 1\nPASS  two questions parsed\nPASS  option label + score parsed\nPASS  zero-score option\nPASS  three ranges parsed\nPASS  score 0 -> کم\nPASS  score 3 -> متوسط\nPASS  score 9 -> زیاد\nPASS  out-of-range -> null\nPASS  answers 2+2 -> score 4\nPASS  answers 0+0 -> score 0\nPASS  partial answers scored (کمی=1)\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase5.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  future expiry -> active\nPASS  past expiry -> inactive\nPASS  empty expiry -> inactive\nPASS  null expiry -> inactive\nPASS  referral code deterministic for same user+salt\nPASS  referral code differs per user\nPASS  referral code format REFxxxxxx\nPASS  salt changes the code\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase6.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "round-trip: text preserved\nPASS  quiz round-trip: option text (marker stripped)\nPASS  quiz round-trip: correct index q0 = 0\nPASS  quiz round-trip: correct index q1 = 1\nPASS  test round-trip: label + score\nPASS  test round-trip: zero score\nPASS  range round-trip: two ranges\nPASS  range round-trip: score 5 -> زیاد\nPASS  COMPLETED -> completed\nPASS  CANCELLED -> cancelled\nPASS  SHIPPED -> processing\nPASS  PROCESSING -> processing\nPASS  PLACED -> on-hold\nPASS  AWAITING_PAYMENT -> pending\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase7.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  default match questions = 4\nPASS  first default tag\nPASS  default shape has id/questionText/tag\nPASS  configured questions override defaults\nPASS  empty option falls back to defaults\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-security.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  Story CPT is registered\nPASS  Course CPT is disabled by default\nPASS  Therapist CPT is disabled by default\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-web-request-policy.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": " incomplete duplicate or wildcard preflight headers rejected\nPASS unapproved incomplete duplicate or wildcard preflight headers rejected\nPASS hostile CORS preflight rejected\nPASS wrong preflight method rejected\nPASS non-OPTIONS preflight rejected\nPASS host cookie matches site identity and secure attributes\nPASS installation and blog cookie names differ\nPASS local QA does not weaken secure cookie attributes\nPASS expired cookie deadline rejected\nPASS invalid clock rejected\nChecks: 97; failures: 0."
+        }
+      ]
+    },
+    "php:8.1-cli": {
+      "total": 14,
+      "passed": 13,
+      "failed": 1,
+      "skipped": 0,
+      "entries": [
+        {
+          "file": "smoke.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  valid access token decodes\nPASS  uid claim\nPASS  sub = email\nPASS  administrator -> ADMIN\nPASS  typ = access\nPASS  customer -> CUSTOMER\nPASS  tampered token rejected\nPASS  refresh typ\nPASS  revoked token rejected\nPASS  heading block\nPASS  heading content\nPASS  paragraph HTML escaped\nPASS  image src\nPASS  button href\nPASS  list items\nPASS  divider block\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-legacy-migration.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  Legacy mapping is allowlisted\nPASS  First run migrates legacy flags\nPASS  Disabled shop flag is preserved\nPASS  Second run is idempotent\nALL PASSED"
+        },
+        {
+          "file": "smoke-manifest-security.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  Blog route maps to content.blog\nPASS  Auth route remains available\nPASS  Enabled feature reaches its callback\nPASS  Disabled feature returns FEATURE_DISABLED\nPASS  Disabled feature uses HTTP 403\nALL PASSED"
+        },
+        {
+          "file": "smoke-manifest.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "ALL PASSED"
+        },
+        {
+          "file": "smoke-messaging.php",
+          "exitCode": 255,
+          "passed": false,
+          "outputTail": "Running Messaging Smoke Tests...\nTest 1: SSRF Defense (Localhost)...\nPASS: Non-HTTPS rejected.\nTest 2: Valid HTTPS Request and Masking...\n\nFatal error: Uncaught Error: Cannot use object of type WP_Error as array in /wp/carmilla-bridge/tests/smoke-messaging.php:83\nStack trace:\n#0 {main}\n  thrown in /wp/carmilla-bridge/tests/smoke-messaging.php on line 83"
+        },
+        {
+          "file": "smoke-p07-seed-migration.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "rders are blocked from export\nPASS  health records are blocked from export\nPASS  billing email is blocked\nPASS  provider API keys are blocked\nPASS  mixed-case token keys are blocked\nPASS  mixed-case password keys are blocked\nPASS  mixed-case secret keys are blocked\nPASS  mixed-case API keys are blocked\nPASS  public metadata remains eligible\nPASS  payload is encrypted\nPASS  payload decrypts for its site\nPASS  a wrong key is rejected\nPASS  a wrong site is rejected\nPASS  expired package is rejected"
+        },
+        {
+          "file": "smoke-phase2.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "G_PAYMENT\nPASS  failed -> AWAITING_PAYMENT\nPASS  on-hold -> PLACED\nPASS  processing -> PROCESSING\nPASS  completed -> COMPLETED\nPASS  cancelled -> CANCELLED\nPASS  refunded -> CANCELLED\nPASS  percent 10% of 1000 = 100\nPASS  fixed_cart 500 = 500\nPASS  fixed_cart capped at subtotal\nPASS  fixed_product 100 x 3 qty = 300\nPASS  invalid coupon -> 0\nPASS  no code -> 0\nPASS  address dto id + default\nPASS  address dto receiver\nPASS  snapshot drops id, keeps city\nPASS  snapshot defaults for null\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase3.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "when reveal=true\nPASS  wrong option flagged false\nPASS  all-correct -> 100%\nPASS  total 0 -> beginner\nPASS  total 2 -> beginner\nPASS  total 3 -> intermediate\nPASS  total 4 -> intermediate\nPASS  total 5 -> advanced\nPASS  total 6 -> پیشرفته label\nPASS  lesson_id(42,0) = 4200001\nPASS  decode round-trips course 42 index 0\nPASS  decode round-trips course 7 index 5\nPASS  cert number deterministic for same course+user\nPASS  cert number differs per user\nPASS  cert number format CB-XXXXXXXXXX\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase4.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "trips therapist 12 index 3\nPASS  decode_slot round-trips therapist 500 index 0\nPASS  one matching tag -> 1\nPASS  two matching tags -> 2\nPASS  non-matching tag -> 0\nPASS  partial overlap -> 1\nPASS  two questions parsed\nPASS  option label + score parsed\nPASS  zero-score option\nPASS  three ranges parsed\nPASS  score 0 -> کم\nPASS  score 3 -> متوسط\nPASS  score 9 -> زیاد\nPASS  out-of-range -> null\nPASS  answers 2+2 -> score 4\nPASS  answers 0+0 -> score 0\nPASS  partial answers scored (کمی=1)\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase5.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  future expiry -> active\nPASS  past expiry -> inactive\nPASS  empty expiry -> inactive\nPASS  null expiry -> inactive\nPASS  referral code deterministic for same user+salt\nPASS  referral code differs per user\nPASS  referral code format REFxxxxxx\nPASS  salt changes the code\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase6.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "round-trip: text preserved\nPASS  quiz round-trip: option text (marker stripped)\nPASS  quiz round-trip: correct index q0 = 0\nPASS  quiz round-trip: correct index q1 = 1\nPASS  test round-trip: label + score\nPASS  test round-trip: zero score\nPASS  range round-trip: two ranges\nPASS  range round-trip: score 5 -> زیاد\nPASS  COMPLETED -> completed\nPASS  CANCELLED -> cancelled\nPASS  SHIPPED -> processing\nPASS  PROCESSING -> processing\nPASS  PLACED -> on-hold\nPASS  AWAITING_PAYMENT -> pending\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase7.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  default match questions = 4\nPASS  first default tag\nPASS  default shape has id/questionText/tag\nPASS  configured questions override defaults\nPASS  empty option falls back to defaults\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-security.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  Story CPT is registered\nPASS  Course CPT is disabled by default\nPASS  Therapist CPT is disabled by default\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-web-request-policy.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": " incomplete duplicate or wildcard preflight headers rejected\nPASS unapproved incomplete duplicate or wildcard preflight headers rejected\nPASS hostile CORS preflight rejected\nPASS wrong preflight method rejected\nPASS non-OPTIONS preflight rejected\nPASS host cookie matches site identity and secure attributes\nPASS installation and blog cookie names differ\nPASS local QA does not weaken secure cookie attributes\nPASS expired cookie deadline rejected\nPASS invalid clock rejected\nChecks: 97; failures: 0."
+        }
+      ]
+    },
+    "php:8.2-cli": {
+      "total": 14,
+      "passed": 13,
+      "failed": 1,
+      "skipped": 0,
+      "entries": [
+        {
+          "file": "smoke.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  valid access token decodes\nPASS  uid claim\nPASS  sub = email\nPASS  administrator -> ADMIN\nPASS  typ = access\nPASS  customer -> CUSTOMER\nPASS  tampered token rejected\nPASS  refresh typ\nPASS  revoked token rejected\nPASS  heading block\nPASS  heading content\nPASS  paragraph HTML escaped\nPASS  image src\nPASS  button href\nPASS  list items\nPASS  divider block\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-legacy-migration.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  Legacy mapping is allowlisted\nPASS  First run migrates legacy flags\nPASS  Disabled shop flag is preserved\nPASS  Second run is idempotent\nALL PASSED"
+        },
+        {
+          "file": "smoke-manifest-security.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  Blog route maps to content.blog\nPASS  Auth route remains available\nPASS  Enabled feature reaches its callback\nPASS  Disabled feature returns FEATURE_DISABLED\nPASS  Disabled feature uses HTTP 403\nALL PASSED"
+        },
+        {
+          "file": "smoke-manifest.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "ALL PASSED"
+        },
+        {
+          "file": "smoke-messaging.php",
+          "exitCode": 255,
+          "passed": false,
+          "outputTail": "Running Messaging Smoke Tests...\nTest 1: SSRF Defense (Localhost)...\nPASS: Non-HTTPS rejected.\nTest 2: Valid HTTPS Request and Masking...\n\nFatal error: Uncaught Error: Cannot use object of type WP_Error as array in /wp/carmilla-bridge/tests/smoke-messaging.php:83\nStack trace:\n#0 {main}\n  thrown in /wp/carmilla-bridge/tests/smoke-messaging.php on line 83"
+        },
+        {
+          "file": "smoke-p07-seed-migration.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "rders are blocked from export\nPASS  health records are blocked from export\nPASS  billing email is blocked\nPASS  provider API keys are blocked\nPASS  mixed-case token keys are blocked\nPASS  mixed-case password keys are blocked\nPASS  mixed-case secret keys are blocked\nPASS  mixed-case API keys are blocked\nPASS  public metadata remains eligible\nPASS  payload is encrypted\nPASS  payload decrypts for its site\nPASS  a wrong key is rejected\nPASS  a wrong site is rejected\nPASS  expired package is rejected"
+        },
+        {
+          "file": "smoke-phase2.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "G_PAYMENT\nPASS  failed -> AWAITING_PAYMENT\nPASS  on-hold -> PLACED\nPASS  processing -> PROCESSING\nPASS  completed -> COMPLETED\nPASS  cancelled -> CANCELLED\nPASS  refunded -> CANCELLED\nPASS  percent 10% of 1000 = 100\nPASS  fixed_cart 500 = 500\nPASS  fixed_cart capped at subtotal\nPASS  fixed_product 100 x 3 qty = 300\nPASS  invalid coupon -> 0\nPASS  no code -> 0\nPASS  address dto id + default\nPASS  address dto receiver\nPASS  snapshot drops id, keeps city\nPASS  snapshot defaults for null\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase3.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "when reveal=true\nPASS  wrong option flagged false\nPASS  all-correct -> 100%\nPASS  total 0 -> beginner\nPASS  total 2 -> beginner\nPASS  total 3 -> intermediate\nPASS  total 4 -> intermediate\nPASS  total 5 -> advanced\nPASS  total 6 -> پیشرفته label\nPASS  lesson_id(42,0) = 4200001\nPASS  decode round-trips course 42 index 0\nPASS  decode round-trips course 7 index 5\nPASS  cert number deterministic for same course+user\nPASS  cert number differs per user\nPASS  cert number format CB-XXXXXXXXXX\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase4.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "trips therapist 12 index 3\nPASS  decode_slot round-trips therapist 500 index 0\nPASS  one matching tag -> 1\nPASS  two matching tags -> 2\nPASS  non-matching tag -> 0\nPASS  partial overlap -> 1\nPASS  two questions parsed\nPASS  option label + score parsed\nPASS  zero-score option\nPASS  three ranges parsed\nPASS  score 0 -> کم\nPASS  score 3 -> متوسط\nPASS  score 9 -> زیاد\nPASS  out-of-range -> null\nPASS  answers 2+2 -> score 4\nPASS  answers 0+0 -> score 0\nPASS  partial answers scored (کمی=1)\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase5.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  future expiry -> active\nPASS  past expiry -> inactive\nPASS  empty expiry -> inactive\nPASS  null expiry -> inactive\nPASS  referral code deterministic for same user+salt\nPASS  referral code differs per user\nPASS  referral code format REFxxxxxx\nPASS  salt changes the code\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase6.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "round-trip: text preserved\nPASS  quiz round-trip: option text (marker stripped)\nPASS  quiz round-trip: correct index q0 = 0\nPASS  quiz round-trip: correct index q1 = 1\nPASS  test round-trip: label + score\nPASS  test round-trip: zero score\nPASS  range round-trip: two ranges\nPASS  range round-trip: score 5 -> زیاد\nPASS  COMPLETED -> completed\nPASS  CANCELLED -> cancelled\nPASS  SHIPPED -> processing\nPASS  PROCESSING -> processing\nPASS  PLACED -> on-hold\nPASS  AWAITING_PAYMENT -> pending\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-phase7.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  default match questions = 4\nPASS  first default tag\nPASS  default shape has id/questionText/tag\nPASS  configured questions override defaults\nPASS  empty option falls back to defaults\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-security.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "PASS  Story CPT is registered\nPASS  Course CPT is disabled by default\nPASS  Therapist CPT is disabled by default\n\nALL PASSED"
+        },
+        {
+          "file": "smoke-web-request-policy.php",
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": " incomplete duplicate or wildcard preflight headers rejected\nPASS unapproved incomplete duplicate or wildcard preflight headers rejected\nPASS hostile CORS preflight rejected\nPASS wrong preflight method rejected\nPASS non-OPTIONS preflight rejected\nPASS host cookie matches site identity and secure attributes\nPASS installation and blog cookie names differ\nPASS local QA does not weaken secure cookie attributes\nPASS expired cookie deadline rejected\nPASS invalid clock rejected\nChecks: 97; failures: 0."
+        }
+      ]
+    }
+  }
+}
