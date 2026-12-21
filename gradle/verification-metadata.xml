@@ -6859,6 +6859,9 @@
          </artifact>
       </component>
       <component group="org.nodejs" name="node" version="24.9.0">
+         <artifact name="node-24.9.0-linux-x64.tar.gz">
+            <sha256 value="d57d6c28a35785f58f33899a0aa0bfc83f7a8ef4448b6cf3f7d0961efc7b9189" origin="Verified against https://nodejs.org/dist/v24.9.0/SHASUMS256.txt"/>
+         </artifact>
          <artifact name="node-24.9.0-win-x64.zip">
             <sha256 value="6873514c3e6a012917cc6f95ce48a6289253370d025f1b69db290d70feebfa6e" origin="Verified against https://nodejs.org/dist/v24.9.0/SHASUMS256.txt"/>
          </artifact>
