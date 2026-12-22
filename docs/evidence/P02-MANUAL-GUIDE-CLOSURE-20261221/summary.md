@@ -13,7 +13,7 @@
 |---|---|---|---|
 | **`P02-T01`** | **`[x]` تیک‌خورده** | **PASS (با bootstrap شفاف)** | clone تازه روی `95fd1443` (`D:\Temp\p02-clean-95fd1443\repo`) با `caches/` کاملاً خالی (`CACHES_EXISTS=False`) و `--no-build-cache --no-daemon` با **`exit 0`** (`23m 22s`، `290` task: `275 executed, 15 up-to-date`) ساخته شد (`clean_build_bootstrapped_t01_t06.log`). فقط توزیع رسمی `gradle-8.14.3-all` از قبل در `wrapper/dists` قرار گرفت تا از کندی `release-assets.githubusercontent.com` (~`110 KB/s`) عبور شود. |
 | **`P02-T02`** | **`[x]` تیک‌خورده** | **PASS (KMP + Android + WP)** | **KMP + Android JUnit:** `26` suite / `83` test / `0` fail (`exit 0`؛ شامل **`androidApp` `PaymentResultIntentParserTest` با ۵ تست پاس** در `:androidApp:testCarmilaDebugUnitTest`). **WordPress hermetic (۱۴ اسکریپت × ۳ نسخهٔ PHP):** **`42/42` پاس (`exit 0`)**. |
-| **`P02-T05`** | **`[x]` تیک‌خورده** | **PASS (چرخهٔ کامل سبز ← قرمز کنترل‌شده ← سبز)** | روی **PR `#37`** (`develop-pr-gate`، `ruleset_id: 30130724`، کنترل‌های اجباری: `PR Gate Result`، `Secret Scanner (Gitleaks)`، `Gradle Dependency Verification`) چرخهٔ کامل سه‌مرحله‌ای اجرا و ثبت شد: **سبز اول** (`18aeb0d3`: `validate`، ۲۷/۲۷ `wordpress-integration`، هر ۳ کنترل اجباری سبز، دکمهٔ `Merge pull request` فعال)، **قرمز کنترل‌شده** (`d1fe71a4`: شکست عمدی `PaymentResultIntentParserTest` → `Run Unit Tests: failure` → `PR Gate Result: failure · Required` و مسدودسازی واقعی)، **سبز دوم** (`2aa84e5c`: بازگردانی همان تغییر عمدی → بازگشت همهٔ کنترل‌های اجباری و ۲۷/۲۷ `wordpress-integration` به `success`). PR `#37` ادغام نشد. |
+| **`P02-T05`** | **`[ ]` باز (منتظر تعیین تکلیف `Plugin Check`)** | **PARTIAL (`ktlint` سبز شد؛ `Plugin Check` باز)** | **چرخهٔ کنترل‌های اجباری** روی `18aeb0d3` ← `d1fe71a4` ← `2aa84e5c` تأیید شد. روی SHA اصلاح‌شده **`019a758faf4f03c910f96e9743a64ad0dd423381`**: **`ktlint`** (`job/157618539781`)، **`detekt`**، **`WPCS`**، **`Theme Check`**، **`Gitleaks`** و **`Gradle Dependency Verification`** همگی **`success`** شدند؛ اما **`WordPress Plugin Check`** (`718` کل، **`624`** یافتهٔ جدید بررسی‌نشده: `465` در `packages/carmilla-core/`، `151` در `includes/`، `5` در `tools/`، `3` در `other/`) مطابق قاعدهٔ عدم انتقال بدون بررسی به baseline **باز** نگه داشته شد. |
 | **`P02-T06`** | **`[x]` تیک‌خورده** | **PASS (مثبت و منفی)** | در همان clone تازه با `caches/` خالی، تمام **۳۰ lockfile** و `verification-metadata.xml` بدون `--write-locks` و بدون غیرفعال‌کردن verification با `exit 0` حل و تأیید شدند (هیچ lockfile تغییر نکرد). هر دو **آزمون منفی** داخل clone مجزا (`t06_negative_tests.json`) نیز با `exit 1` و خطای صریح checksum و lock state پاس شدند. |
 | **`P02-T07`** | **`[x]` تیک‌خورده** | **توضیح اصلاح شد** | متن قدیمی با ارجاع دقیق به `9ab5ff85` (PRE) در برابر `ae512a38` (POST) و کنارگذاشته‌شدن `936674eb` به‌روز شد. شواهد `P02-T08` دست‌نخورده حفظ شدند. |
 
@@ -91,9 +91,27 @@
   - عنوان جعبهٔ ادغام: **`Some checks were not successful`**
   - خلاصه: **`33 failing, 3 successful checks`**
   - وضعیت دکمهٔ **`Merge pull request`**: **`disabled=true`**, **`aria-disabled="true"`** (ادغام به‌طور واقعی مسدود است).
-- **محدودیت / بدهی شفاف:** دو کنترل غیراجباری زیر خارج از `PR Gate Result` هنوز باز هستند و در نوبت‌های جداگانه قابل پیگیری‌اند:
-  - `Lint & Code Quality / ktlint`: مشکل Java 11 داخل Docker رفع و به `ktlint 1.5.0` با فیلتر خطوط diff شدهٔ PR تبدیل شد؛ روی lines تغییریافتهٔ PR `638` مورد فرمت گزارش می‌دهد.
-  - `Lint & Code Quality / WordPress Plugin Check`: `621` مورد مربوط به بسته‌بندی جدید `packages/carmilla-core/` نسبت به baseline قدیمی.
+- **نتیجهٔ رفع `ktlint` و تشخیص کامل `WordPress Plugin Check` (۲۲ دسامبر ۲۰۲۶، SHA **`019a758faf4f03c910f96e9743a64ad0dd423381`**):**
+  - **`ktlint 1.5.0` (OpenJDK `17.0.17+10`):**
+    - قبل از اصلاح: `ALL_FILE_VIOLATIONS: 2318 | DIFF_LINE_VIOLATIONS: 638` روی `37` فایل تغییریافته (`1590` خط diff).
+    - اصلاح: کامیت `37edc3de` (فرمت ۳۶ فایل تغییریافته با `ktlint 1.5.0 --format`، حفظ `detekt = 0` و `gradlew test BUILD SUCCESSFUL`) + کامیت `019a758f` (جایگزینی ۵ wildcard import در `PaymentDataSourceImpl.kt` و تکمیل `@Suppress("FunctionNaming", "ktlint:standard:function-naming")` روی توابع `@Composable`).
+    - بعد از اصلاح محلی: `ALL_FILE_VIOLATIONS: 2` (فقط ۲ نام package قدیمی `payment_completed` خارج از diff)؛ `DIFF_LINE_VIOLATIONS: 0`؛ `DETEKT_EXIT=0`؛ `:core:data:compileKotlinJvm :core:navigation:jvmTest` (`BUILD SUCCESSFUL`).
+    - **اجرای زندهٔ GitHub روی `019a758faf4f03c910f96e9743a64ad0dd423381`:**
+      - `ktlint`: **`completed | success`** — [job/157618539781](https://github.com/puriakazemieh/Shop-Kotlin-kmp/actions/runs/51049742986/job/157618539781)
+      - `detekt`: **`completed | success`** — [job/157618540332](https://github.com/puriakazemieh/Shop-Kotlin-kmp/actions/runs/51049742986/job/157618540332)
+      - `WordPress Coding Standards`: **`completed | success`** — [job/157618540348](https://github.com/puriakazemieh/Shop-Kotlin-kmp/actions/runs/51049742986/job/157618540348)
+      - `WordPress Theme Check`: **`completed | success`** — [job/157618540385](https://github.com/puriakazemieh/Shop-Kotlin-kmp/actions/runs/51049742986/job/157618540385)
+      - `Secret Scanner (Gitleaks)` (**Required**): **`completed | success`** — [job/157618537749](https://github.com/puriakazemieh/Shop-Kotlin-kmp/actions/runs/51049742357/job/157618537749)
+      - `Gradle Dependency Verification` (**Required**): **`completed | success`** — [job/157618538401](https://github.com/puriakazemieh/Shop-Kotlin-kmp/actions/runs/51049742357/job/157618538401)
+  - **`WordPress Plugin Check 2.1.0` (بازتولید محلی در `WordPress 6.4.3 / PHP 8.1 / MariaDB 10.6` روی بستهٔ واقعی `carmilla-bridge.zip` با `165` فایل):**
+    - کل یافته‌ها: **`718`** (`66 ERROR`, `652 WARNING`). baseline قدیمی (`P02-CI-CODE-010C3A1`): `315` (`42` فایل، فقط `5` در `packages/carmilla-core/`).
+    - یافته‌های جدید بررسی‌نشده: **`624`** (`42 ERROR`, `582 WARNING`):
+      - `packages/carmilla-core/`: **`465`** (`PaymentReconciliationService.php`: 62، `OutboxFulfillmentService.php`: 53، `ZarinPalRefundWorkflowService.php`: 43، `SettlementLedgerService.php`: 33، `AppointmentBookingService.php`: 32، `PaymentLockIdempotencyService.php`: 29، `AdminItemOwnershipIndex.php`: 28، `SchemaRunner.php`: 26، `PaymentSchemaMigration.php`: 22)
+      - `includes/`: **`151`** (`class-cb-clinic-controller.php`: 37 و ...)
+      - `tools/`: **`5`** (`tools/user-integrity.php`) | `other/`: **`3`**
+    - بیشترین قواعد: `DirectQuery` (`165`)، `NoCaching` (`125`)، `UnescapedDBParameter` (`68`)، `InterpolatedNotPrepared` (`68`)، `NonPrefixedClassFound` (`66`)، `slow_db_query_meta_key` (`20`)، `InputNotSanitized` (`15`)، `NonceVerification.Missing` (`15`)، `MissingUnslash` (`14`)، `missing_direct_file_access_protection` (`8`).
+    - **تصمیم صریح:** مطابق قاعدهٔ عدم انتقال دسته‌جمعی به baseline و عدم حذف کد اجرایی از ZIP، **`P02-T05`** تا رفع/بررسی امنیتی واقعی این **`624`** یافته در زیرکارهای مجزا **باز (`[ ]`)** می‌ماند.
+- **محدودیت / بدهی شفاف:** `PR Gate / validate` و بخش باقی‌ماندهٔ ماتریس `wordpress-integration` روی `019a758f` در زمان ثبت گزارش هنوز `in_progress` بودند (`13/27` سبز، `0` شکست). PR `#37` باز و ادغام‌نشده باقی ماند.
 - **چرخهٔ کامل سه‌مرحله‌ای سبز ← قرمز کنترل‌شده ← سبز روی PR `#37` (۲۲ دسامبر ۲۰۲۶):**
   - **اصلاح‌های پیش از سبز اول:** `787bedc7` (`wordpress-integration` تو در تو شدن `carmilla-core`)، `e072fded` (`ktlint` Java 17)، `55592cb4` (`PaymentSchemaMigration.php:199`)، `0ea425e1` (`detekt` `148 → 0`)، `01a306b3` و `646c5776` (`WPCS` `--extensions=php` + رفع ۹ مورد جدید Security/DB + بازنگاشت ۱‌به‌۱ `67` خط جابه‌جا شده)، `5b498673` (`Theme Check` انتقال اسکریپت `footer.php` به `assets/js/theme-toggle.js` + دفترچهٔ extension با هش SHA-256)، `73fccced` و `18aeb0d3` (نصب `User_Integrity` و حذف trigger آزمایشی متعارض در `smoke-managed-user-deletion-real-wp.php` → ۲۷/۲۷ `wordpress-integration`).
 
