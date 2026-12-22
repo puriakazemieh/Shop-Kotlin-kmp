@@ -231,6 +231,7 @@ jobs:
           set -euo pipefail
           cp -R wordpress/carmilla-bridge wp-env/wp-content/plugins/carmilla-bridge
           cp -R wordpress/carmilla-theme wp-env/wp-content/themes/carmilla-theme
+          rm -rf wp-env/wp-content/plugins/carmilla-bridge/packages/carmilla-core wp-env/wp-content/themes/carmilla-theme/packages/carmilla-core
           mkdir -p wp-env/wp-content/plugins/carmilla-bridge/packages wp-env/wp-content/themes/carmilla-theme/packages
           cp -R wordpress/packages/carmilla-core wp-env/wp-content/plugins/carmilla-bridge/packages/carmilla-core
           cp -R wordpress/packages/carmilla-core wp-env/wp-content/themes/carmilla-theme/packages/carmilla-core
