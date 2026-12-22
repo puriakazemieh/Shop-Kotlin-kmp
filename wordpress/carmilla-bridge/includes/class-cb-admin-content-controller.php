@@ -519,6 +519,7 @@ class CB_Admin_Content_Controller {
 	// ---- course media / sections / lesson files / lesson quiz --------------
 
 	public function upload_media( WP_REST_Request $request ): WP_REST_Response {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- REST endpoint authenticated via permission_callback.
 		if ( empty( $_FILES['file'] ) ) {
 			return carmilla_bridge_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/admin/courses/media/upload' );
 		}
@@ -566,6 +567,7 @@ class CB_Admin_Content_Controller {
 	}
 
 	public function add_lesson_file( WP_REST_Request $request ): WP_REST_Response {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- REST endpoint authenticated via permission_callback.
 		if ( empty( $_FILES['file'] ) ) {
 			return carmilla_bridge_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/admin/courses' );
 		}

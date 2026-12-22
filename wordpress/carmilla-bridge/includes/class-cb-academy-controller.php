@@ -663,6 +663,7 @@ class CB_Academy_Controller {
 
 	public function submit_project_file( WP_REST_Request $request ): WP_REST_Response {
 		$id = (int) $request['id'];
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- REST endpoint authenticated via permission_callback.
 		if ( empty( $_FILES['file'] ) ) {
 			return carmilla_bridge_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/academy' );
 		}

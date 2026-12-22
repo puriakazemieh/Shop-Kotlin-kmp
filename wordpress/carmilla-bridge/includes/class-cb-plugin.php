@@ -101,7 +101,7 @@ class CB_Plugin {
 			header( 'Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce, If-None-Match, X-Carmilla-Web-Request' );
 			header( 'Vary: Origin', false );
 			// Preflight: answer OPTIONS immediately with the headers above.
-			if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'OPTIONS' === strtoupper( (string) $_SERVER['REQUEST_METHOD'] ) ) {
+			if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'OPTIONS' === strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) ) {
 				status_header( 204 );
 				exit;
 			}
@@ -115,7 +115,7 @@ class CB_Plugin {
 	 * route validation for the same canonical endpoint.
 	 */
 	public function maybe_root_alias(): void {
-		$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) : '';
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
 		$uri = '/' . ltrim( untrailingslashit( $uri ), '/' );
 		$root_paths = array( '/api/users/me', '/api/addresses', '/api/favorites', '/api/recently-viewed' );
 		$match = null;
@@ -130,6 +130,7 @@ class CB_Plugin {
 		}
 
 		// Telemetry and Deprecation for legacy root aliases
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Operational deprecation telemetry for legacy host-root aliases.
 		error_log( 'Carmilla Bridge Legacy Alias Usage: ' . $match );
 		header( 'X-Carmilla-Deprecated: root-alias' );
 		header( 'Warning: 299 - "Legacy root alias is deprecated and will be removed in the next client cycle"' );
@@ -209,9 +210,9 @@ class CB_Plugin {
 	public static function bearer_token() {
 		$header = '';
 		if ( isset( $_SERVER['HTTP_AUTHORIZATION'] ) ) {
-			$header = $_SERVER['HTTP_AUTHORIZATION'];
+			$header = sanitize_text_field( wp_unslash( $_SERVER['HTTP_AUTHORIZATION'] ) );
 		} elseif ( isset( $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ) ) {
-			$header = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+			$header = sanitize_text_field( wp_unslash( $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ) );
 		} elseif ( function_exists( 'getallheaders' ) ) {
 			$all = getallheaders();
 			foreach ( $all as $k => $v ) {

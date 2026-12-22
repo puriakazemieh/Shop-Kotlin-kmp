@@ -91,7 +91,7 @@ class CB_Clinic_Controller {
 		global $wpdb;
 		$table = carmilla_bridge_bookings_table();
 		$wpdb->last_error = '';
-		$rows  = $wpdb->get_col( $wpdb->prepare( "SELECT slot_time FROM $table WHERE therapist_id = %d", $tid ) );
+		$rows  = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM %i WHERE therapist_id = %d', $table, $tid ) );
 		return $wpdb->last_error === '' && is_array( $rows ) ? $rows : null;
 	}
 
@@ -262,8 +262,8 @@ class CB_Clinic_Controller {
 		try {
 			$wpdb->last_error = '';
 			$inserted = $wpdb->query( $wpdb->prepare(
-				"INSERT IGNORE INTO $table (therapist_id, slot_time, user_id, created_at) VALUES (%d, %s, %d, %s)",
-				$tid, $slot_time, $uid, current_time( 'mysql', true )
+				'INSERT IGNORE INTO %i (therapist_id, slot_time, user_id, created_at) VALUES (%d, %s, %d, %s)',
+				$table, $tid, $slot_time, $uid, current_time( 'mysql', true )
 			) );
 			if ( $inserted === 0 && $wpdb->last_error === '' ) {
 				$wpdb->query( 'ROLLBACK' );
@@ -285,7 +285,7 @@ class CB_Clinic_Controller {
 			}
 			if ( $notes && update_post_meta( $appt_id, 'cb_notes', $notes ) === false ) { throw new RuntimeException( 'appointment_notes' ); }
 			if ( $wpdb->update( $table, array( 'appointment_id' => $appt_id ), array( 'id' => $booking_id ), array( '%d' ), array( '%d' ) ) !== 1 ) { throw new RuntimeException( 'slot_link' ); }
-			$linked = $wpdb->get_var( $wpdb->prepare( "SELECT appointment_id FROM $table WHERE id=%d AND therapist_id=%d AND user_id=%d", $booking_id, $tid, $uid ) );
+			$linked = $wpdb->get_var( $wpdb->prepare( 'SELECT appointment_id FROM %i WHERE id=%d AND therapist_id=%d AND user_id=%d', $table, $booking_id, $tid, $uid ) );
 			if ( $wpdb->last_error !== '' || (int) $linked !== $appt_id ) { throw new RuntimeException( 'slot_link_check' ); }
 			$appointment = get_post( $appt_id );
 			if ( ! $appointment instanceof WP_Post ) { throw new RuntimeException( 'appointment_read' ); }
@@ -339,7 +339,7 @@ class CB_Clinic_Controller {
 		}
 		try {
 			$wpdb->last_error = '';
-			$lock = $wpdb->get_row( $wpdb->prepare( "SELECT id,appointment_id FROM $table WHERE therapist_id=%d AND slot_time=%s FOR UPDATE", $tid, $slot ), ARRAY_A );
+			$lock = $wpdb->get_row( $wpdb->prepare( 'SELECT id,appointment_id FROM %i WHERE therapist_id=%d AND slot_time=%s FOR UPDATE', $table, $tid, $slot ), ARRAY_A );
 			if ( $wpdb->last_error !== '' || ( $lock && (int) $lock['appointment_id'] !== $appt->ID ) ) { throw new RuntimeException( 'slot_lock' ); }
 			$wpdb->last_error = '';
 			$status = $wpdb->get_var( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id=%d AND meta_key='cb_status' ORDER BY meta_id DESC LIMIT 1 FOR UPDATE", $appt->ID ) );

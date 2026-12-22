@@ -40,7 +40,7 @@ final class CB_Managed_User_Deletion {
 		if ( ! current_user_can( 'manage_options' ) ) { wp_die( esc_html__( 'دسترسی ندارید.', 'carmilla-bridge' ) ); }
 		check_admin_referer( 'cb_managed_user_delete' );
 		$id = isset( $_POST['account_id'] ) ? absint( $_POST['account_id'] ) : 0;
-		$confirmed = isset( $_POST['confirmation'] ) && hash_equals( 'حذف', trim( (string) wp_unslash( $_POST['confirmation'] ) ) );
+		$confirmed = isset( $_POST['confirmation'] ) && hash_equals( 'حذف', trim( sanitize_text_field( wp_unslash( $_POST['confirmation'] ) ) ) );
 		$status = $confirmed ? $this->delete( $id ) : 'confirmation_required';
 		wp_safe_redirect( add_query_arg( 'cb_delete_status', $status, admin_url( 'admin.php?page=carmilla-managed-user-delete' ) ) );
 		exit;

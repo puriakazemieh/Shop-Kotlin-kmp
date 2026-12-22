@@ -43,7 +43,7 @@ class CB_Manifest_Controller {
 		}
 		check_admin_referer( 'cb_save_manifest_settings' );
 		$submitted = isset( $_POST['cb_manifest_features'] ) && is_array( $_POST['cb_manifest_features'] )
-			? $_POST['cb_manifest_features'] : array();
+			? map_deep( wp_unslash( $_POST['cb_manifest_features'] ), 'sanitize_text_field' ) : array();
 		$configured = array();
 		foreach ( self::feature_defaults() as $id => $default ) {
 			$configured[ $id ] = ! empty( $submitted[ $id ] );
@@ -72,9 +72,10 @@ class CB_Manifest_Controller {
 			return;
 		}
 		$configured = self::normalize_configured_features( get_option( self::FEATURES_OPTION, array() ) );
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect notice query arg after nonce-verified POST.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only redirect notice query arg after nonce-verified POST.
 		$manifest_error = isset( $_GET['cb_manifest_error'] ) && is_string( $_GET['cb_manifest_error'] )
 			? sanitize_text_field( wp_unslash( $_GET['cb_manifest_error'] ) ) : null;
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html__( 'Carmilla Feature Manifest', 'carmilla-bridge' ); ?></h1>
