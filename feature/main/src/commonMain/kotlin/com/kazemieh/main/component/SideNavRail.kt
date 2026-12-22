@@ -41,7 +41,7 @@ import org.jetbrains.compose.resources.stringResource
  * نوارِ ناوبریِ کناری برای صفحاتِ بزرگ (تبلت/لپ‌تاپ/دسکتاپ/وب).
  * جایگزینِ نوارِ پایینِ موبایل می‌شود؛ تب‌های یکسان ولی به‌صورتِ عمودی و همراه با برچسبِ همیشگی.
  */
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 fun SideNavRail(
     cartItemCount: Int,
@@ -133,6 +133,7 @@ private fun SideNavRailItem(
     }
 }
 
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 private fun RailIcon(
     destination: BottomBarDestination,

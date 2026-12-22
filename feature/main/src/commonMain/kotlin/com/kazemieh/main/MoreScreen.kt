@@ -91,7 +91,7 @@ data class MoreScreenActions(
  * ترتیب: هدر ← آیتم‌های پروفایل ← (اگر ادمین) مدیریت فروشگاه ← باشگاه مشتریان و پشتیبانی ← تنظیمات.
  * دکمه‌ی خروج به بخش «مشخصات» داخل صفحه‌ی پروفایل منتقل شده است.
  */
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 fun MoreScreen(
     user: MoreScreenUser,
@@ -367,6 +367,7 @@ private fun AccountHeader(
     }
 }
 
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 private fun LoginPromptCard(onClick: () -> Unit) {
     val colors = AppTheme.colors
@@ -400,6 +401,7 @@ private fun LoginPromptCard(onClick: () -> Unit) {
     }
 }
 
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 private fun AdminPanelCard(onClick: () -> Unit) {
     val colors = AppTheme.colors

@@ -180,8 +180,10 @@ class FoundationSmokeFixtureTest {
             variantId: Long,
         ): AppResult<Unit> = AppResult.Success(Unit)
 
-        override suspend fun getFrequentlyBoughtTogether(productId: Long): AppResult<List<ProductSummary>> =
-            AppResult.Success(emptyList())
+        @Suppress("ktlint:standard:function-expression-body")
+        override suspend fun getFrequentlyBoughtTogether(productId: Long): AppResult<List<ProductSummary>> {
+            return AppResult.Success(emptyList())
+        }
 
         override suspend fun subscribeToPriceAlert(
             productId: Long,

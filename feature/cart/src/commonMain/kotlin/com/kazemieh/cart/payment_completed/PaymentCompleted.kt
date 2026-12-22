@@ -22,7 +22,7 @@ import com.kazemieh.designsystem.util.DisplayResult
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 fun PaymentCompleted(
     orderId: Long?,
