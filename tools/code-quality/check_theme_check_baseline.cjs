@@ -20,6 +20,9 @@ const pinnedReportSha256 = 'e5c56a2c74e5bde8e8e6b5f256fee5d5a408567eeb001d3de495
 const dispositionsPath = path.join(root, 'docs/evidence/P02-CI-CODE-010C3D/theme-check-dispositions.json');
 const dispositionsSha256 = '410acf2c463fc58c827b273fc10d3e6e3b73626dae9d690b9bd57fe56845ac4c';
 
+const extensionPath = path.join(root, 'docs/evidence/P02-T05F/theme-check-core-dispositions.json');
+const extensionSha256 = 'ac993fa68b5f5485d6cfad1d8900c2beb3d8d3d0b9f45310efb1f16839e2a605';
+
 const scannerVersion = '20260901';
 const wpVersion = '6.4.3';
 
@@ -243,6 +246,24 @@ function main() {
 
   const actualFindings = parseReport(reportData);
   const baselineMap = new Map(baseline.findings.map(x => [key(x), x]));
+  const extensionMap = new Map();
+  if (fs.existsSync(extensionPath)) {
+    const extBytes = fs.readFileSync(extensionPath);
+    const extHash = sha(extBytes);
+    if (extHash !== extensionSha256) {
+      fail(`Extension ledger hash drift: expected ${extensionSha256}, got ${extHash}`);
+    }
+    const ext = JSON.parse(extBytes.toString('utf8'));
+    if (ext.schema !== 'carmilla.theme-check-extension.v1' ||
+        ext.scannerVersion !== scannerVersion ||
+        ext.wpVersion !== wpVersion ||
+        !Array.isArray(ext.findings)) {
+      fail('Malformed Theme Check extension ledger');
+    }
+    for (const item of ext.findings) {
+      extensionMap.set(key(item), item);
+    }
+  }
 
   const problems = [];
   const actualKeys = new Set();
@@ -251,7 +272,11 @@ function main() {
     const k = key(row);
     actualKeys.add(k);
     const known = baselineMap.get(k);
+    const extAllowed = extensionMap.get(k);
 
+    if (extAllowed && extAllowed.policy === 'allow') {
+      continue;
+    }
     if (!known) {
       problems.push(`New unreviewed finding: [${row.type}] ${row.value}`);
     } else if (known.policy === 'must_disappear') {

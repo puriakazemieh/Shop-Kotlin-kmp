@@ -1,0 +1,155 @@
+{
+  "schema": "carmilla.theme-check-extension.v1",
+  "taskId": "P02-T05F",
+  "sourceRun": "https://github.com/puriakazemieh/Shop-Kotlin-kmp/actions/runs/50831740432",
+  "sourceReportSha256": "8bccbb3d077f7bceb6cdad62e549c1b7ba750f1390b329d3bc93879a36f048ab",
+  "scannerVersion": "20260901",
+  "wpVersion": "6.4.3",
+  "count": 18,
+  "findings": [
+    {
+      "type": "REQUIRED",
+      "category": "protocol_encoding",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Standard HTTP Basic Auth (DigiPay/SnappPay) or RFC 7515 JWT base64url encoding/decoding; not obfuscation.",
+      "value": "Found base64_encode in the file packages/carmilla-core/inc/Payment/DigiPayProvider.php. base64_encode() is not allowed Line 117: 'Authorization' => 'Basic ' . base64_encode( $cid . ':' . $csec ),"
+    },
+    {
+      "type": "REQUIRED",
+      "category": "protocol_encoding",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Standard HTTP Basic Auth (DigiPay/SnappPay) or RFC 7515 JWT base64url encoding/decoding; not obfuscation.",
+      "value": "Found base64_encode in the file packages/carmilla-core/inc/Payment/SnappPayProvider.php. base64_encode() is not allowed Line 124: 'Authorization' => 'Basic ' . base64_encode( $cid . ':' . $csec ),"
+    },
+    {
+      "type": "REQUIRED",
+      "category": "protocol_encoding",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Standard HTTP Basic Auth (DigiPay/SnappPay) or RFC 7515 JWT base64url encoding/decoding; not obfuscation.",
+      "value": "Found base64_decode in the file packages/carmilla-core/inc/Rest/JwtService.php. base64_decode() is not allowed Line 45: return base64_decode( strtr( $data, '-_', '+/' ) );"
+    },
+    {
+      "type": "REQUIRED",
+      "category": "protocol_encoding",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Standard HTTP Basic Auth (DigiPay/SnappPay) or RFC 7515 JWT base64url encoding/decoding; not obfuscation.",
+      "value": "Found base64_encode in the file packages/carmilla-core/inc/Rest/JwtService.php. base64_encode() is not allowed Line 41: return rtrim( strtr( base64_encode( $data ), '+/', '-_' ), '=' );"
+    },
+    {
+      "type": "INFO",
+      "category": "shared_kernel_wp_admin_includes",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Shared carmilla-core loads core WordPress upgrade/media includes during migration/import only.",
+      "value": "packages/carmilla-core/inc/Import/Carmilla_Importer.php The theme appears to use include or require. If these are being used to include separate sections of a template from independent files, then get_template_part() should be used instead. Line 221: require_once(ABSPATH . 'wp-admin/includes/media.php');Line 222: require_once(ABSPATH . 'wp-admin/includes/file.php');Line 223: require_once(ABSPATH . 'wp-admin/includes/image.php');"
+    },
+    {
+      "type": "INFO",
+      "category": "shared_kernel_wp_admin_includes",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Shared carmilla-core loads core WordPress upgrade/media includes during migration/import only.",
+      "value": "packages/carmilla-core/inc/Migration/SchemaRunner.php The theme appears to use include or require. If these are being used to include separate sections of a template from independent files, then get_template_part() should be used instead. Line 202: require_once(ABSPATH . 'wp-admin/includes/upgrade.php');Line 242: require_once(ABSPATH . 'wp-admin/includes/upgrade.php');Line 274: require_once(ABSPATH . 'wp-admin/includes/upgrade.php');"
+    },
+    {
+      "type": "REQUIRED",
+      "category": "theme_host_adapter",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Standalone theme-host adapter registers Carmilla shortcodes when co-installed plugin is absent (INDEPENDENT_PRODUCTS_SPEC_FA).",
+      "value": "The theme uses the add_shortcode() function in the file inc/class-theme-host-adapter.php. add_shortcode() is plugin-territory functionality and must not be used in themes. Use a plugin instead. Line 531: if ( ! function_exists( 'add_shortcode' ) ) {Line 535: add_shortcode( 'carmilla_posts', [ self::class, 'render_posts_shortcode' ] Line 538: add_shortcode( 'carmilla_page', [ self::class, 'render_page_shortcode' ] );Line 541: add_shortcode( 'carmilla_catalog', [ self::class, 'render_catalog_shortcodeLine 544: add_shortcode( 'carmilla_product', [ self::class, 'render_product_shortcodeLine 547: add_shortcode( 'carmilla_cart', [ self::class, 'render_cart_shortcode' ] );Line 550: add_shortcode( 'carmilla_orders', [ self::class, 'render_orders_shortcode' Line 553: add_shortcode( 'carmilla_courses', [ self::class, 'render_courses_shortcodeLine 556: add_shortcode( 'carmilla_course', [ self::class, 'render_course_shortcode' Line 559: add_shortcode( 'carmilla_my_courses', [ self::class, 'render_my_courses_shoLine 562: add_shortcode( 'carmilla_certificates', [ self::class, 'render_certificatesLine 565: add_shortcode( 'carmilla_therapists', [ self::class, 'render_therapists_shoLine 568: add_shortcode( 'carmilla_therapist', [ self::class, 'render_therapist_shortLine 571: add_shortcode( 'carmilla_booking', [ self::class, 'render_booking_shortcodeLine 574: add_shortcode( 'carmilla_my_appointments', [ self::class, 'render_my_appoinLine 577: add_shortcode( 'carmilla_psych_tests', [ self::class, 'render_psych_tests_sLine 580: add_shortcode( 'carmilla_psych_test', [ self::class, 'render_psych_test_shoLine 583: add_shortcode( 'carmilla_my_psych_results', [ self::class, 'render_my_psychLine 586: add_shortcode( 'carmilla_support_tickets', [ self::class, 'render_support_tLine 589: add_shortcode( 'carmilla_support_thread', [ self::class, 'render_support_thLine 592: add_shortcode( 'carmilla_product_reviews', [ self::class, 'render_product_rLine 595: add_shortcode( 'carmilla_favorites', [ self::class, 'render_favorites_short"
+    },
+    {
+      "type": "REQUIRED",
+      "category": "shared_kernel_capabilities",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Shared carmilla-core CapabilityRegistry provisions roles for standalone/co-install operation.",
+      "value": "The theme uses the add_role() function in the file packages/carmilla-core/inc/Capabilities/CapabilityRegistry.php. add_role() is plugin-territory functionality and must not be used in themes. Use a plugin instead. Line 222: if (!function_exists('add_role') || !function_exists('get_role')) {Line 229: // Filter only true grants for add_roleLine 231: add_role($role_slug, $role_info['display_name'], $granted_caps);"
+    },
+    {
+      "type": "INFO",
+      "category": "shared_kernel_urls",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Shared carmilla-core resolves WordPress site origin for REST/JWT/entitlement identity.",
+      "value": "site_url() or get_site_url() was found in packages/carmilla-core/inc/Builder/BuilderPairingService.php. site_url() references the URL where the WordPress files are located. Use home_url() if the intention is to point to the site address (home page), and in the search form."
+    },
+    {
+      "type": "INFO",
+      "category": "shared_kernel_urls",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Shared carmilla-core resolves WordPress site origin for REST/JWT/entitlement identity.",
+      "value": "site_url() or get_site_url() was found in packages/carmilla-core/inc/Catalog/CapabilityResolver.php. site_url() references the URL where the WordPress files are located. Use home_url() if the intention is to point to the site address (home page), and in the search form."
+    },
+    {
+      "type": "INFO",
+      "category": "shared_kernel_urls",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Shared carmilla-core resolves WordPress site origin for REST/JWT/entitlement identity.",
+      "value": "site_url() or get_site_url() was found in packages/carmilla-core/inc/Catalog/EntitlementClaims.php. site_url() references the URL where the WordPress files are located. Use home_url() if the intention is to point to the site address (home page), and in the search form."
+    },
+    {
+      "type": "INFO",
+      "category": "shared_kernel_urls",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Shared carmilla-core resolves WordPress site origin for REST/JWT/entitlement identity.",
+      "value": "site_url() or get_site_url() was found in packages/carmilla-core/inc/Entitlement/FeatureToggleService.php. site_url() references the URL where the WordPress files are located. Use home_url() if the intention is to point to the site address (home page), and in the search form."
+    },
+    {
+      "type": "INFO",
+      "category": "shared_kernel_urls",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Shared carmilla-core resolves WordPress site origin for REST/JWT/entitlement identity.",
+      "value": "site_url() or get_site_url() was found in packages/carmilla-core/inc/Entitlement/SkuUpgradeAndUpdaterService.php. site_url() references the URL where the WordPress files are located. Use home_url() if the intention is to point to the site address (home page), and in the search form."
+    },
+    {
+      "type": "INFO",
+      "category": "shared_kernel_urls",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Shared carmilla-core resolves WordPress site origin for REST/JWT/entitlement identity.",
+      "value": "site_url() or get_site_url() was found in packages/carmilla-core/inc/Rest/JwtService.php. site_url() references the URL where the WordPress files are located. Use home_url() if the intention is to point to the site address (home page), and in the search form."
+    },
+    {
+      "type": "WARNING",
+      "category": "ci_install_slug",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "CI extracts carmilla-theme.zip into wp-content/themes/carmilla-theme while style.css Text Domain is carmilla (matches code-quality.yml).",
+      "value": "Your theme appears to be in the wrong directory for the theme name. The directory name must match the slug of the theme. This theme's correct slug and text-domain is carmilla. (If this is a child theme, you can ignore this error.)"
+    },
+    {
+      "type": "WARNING",
+      "category": "woocommerce_integration",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Theme integrates with WooCommerce strings; commercial channel supports co-installed WooCommerce text-domain.",
+      "value": "More than one text-domain is being used in this theme. This means the theme will not be compatible with WordPress.org language packs. The domains found are carmilla, woocommerce."
+    },
+    {
+      "type": "REQUIRED",
+      "category": "api_contract_enum",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Wire API enum literal WORDPRESS matching KMP BackendKind.WORDPRESS; renaming breaks client/server contract.",
+      "value": "Found incorrect spelling or capitalization of WordPress in the file packages/carmilla-core/inc/Builder/BuilderPairingService.php. Always use WordPress in text. Line 63: \t\t\t'backendProfile'  => 'WORDPRESS',"
+    },
+    {
+      "type": "REQUIRED",
+      "category": "api_contract_enum",
+      "channel": "commercial_only",
+      "policy": "allow",
+      "reason": "Wire API enum literal WORDPRESS matching KMP BackendKind.WORDPRESS; renaming breaks client/server contract.",
+      "value": "Found incorrect spelling or capitalization of WordPress in the file packages/carmilla-core/inc/Rest/RestInfrastructure.php. Always use WordPress in text. Line 226:             'backendProfile'    => 'WORDPRESS',Line 256:             'backendProfile'    => 'WORDPRESS',Line 674:             $result->header( 'X-Carmilla-Backend-Profile', 'WORDPRESS' );"
+    }
+  ]
+}
