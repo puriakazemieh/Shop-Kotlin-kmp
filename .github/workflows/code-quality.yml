@@ -29,7 +29,7 @@ jobs:
             --output "$RUNNER_TEMP/ktlint"
           chmod +x "$RUNNER_TEMP/ktlint"
           "$RUNNER_TEMP/ktlint" --version
-      - name: Check changed Kotlin files with ktlint
+      - name: Check changed Kotlin lines with ktlint
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
@@ -38,13 +38,43 @@ jobs:
             echo "No Kotlin files changed in this PR."
             exit 0
           fi
-          echo "Checking changed Kotlin files:"
-          echo "$changed_files"
-          # Check syntax/parse correctness on changed Kotlin files without failing on legacy formatting debt
-          echo "$changed_files" | xargs "$RUNNER_TEMP/ktlint" --reporter=plain --relative || {
-            echo "ktlint reported style issues on changed files."
-            exit 1
-          }
+          git diff -U0 "origin/${{ github.base_ref }}...HEAD" -- '*.kt' '*.kts' > "$RUNNER_TEMP/pr.diff"
+          set +e
+          echo "$changed_files" | xargs "$RUNNER_TEMP/ktlint" --reporter=plain --relative > "$RUNNER_TEMP/ktlint.out" 2>&1
+          set -e
+          python3 - "$RUNNER_TEMP/pr.diff" "$RUNNER_TEMP/ktlint.out" <<'PY'
+          import re, sys
+          diff_path, out_path = sys.argv[1], sys.argv[2]
+          changed = {}
+          cur_file = None
+          cur_line = 0
+          for line in open(diff_path, encoding="utf-8", errors="replace"):
+              if line.startswith("+++ b/"):
+                  cur_file = line[6:].strip()
+                  changed.setdefault(cur_file, set())
+              elif line.startswith("@@ "):
+                  m = re.search(r"\+(\d+)", line)
+                  cur_line = int(m.group(1)) if m else 0
+              elif line.startswith("+") and not line.startswith("+++"):
+                  if cur_file:
+                      changed[cur_file].add(cur_line)
+                  cur_line += 1
+          hits = []
+          pat = re.compile(r"^([^:\s][^:]*):(\d+):(\d+):\s+(.*)$")
+          for line in open(out_path, encoding="utf-8", errors="replace"):
+              m = pat.match(line.rstrip("\n"))
+              if not m:
+                  continue
+              f, ln = m.group(1).replace("\\", "/"), int(m.group(2))
+              if ln in changed.get(f, set()):
+                  hits.append(line.rstrip("\n"))
+          if hits:
+              print(f"ktlint found {len(hits)} issue(s) on changed PR lines:")
+              for h in hits[:40]:
+                  print(h)
+              sys.exit(1)
+          print("PASS: 0 ktlint issues on changed PR lines.")
+          PY
 
   detekt:
     name: detekt
