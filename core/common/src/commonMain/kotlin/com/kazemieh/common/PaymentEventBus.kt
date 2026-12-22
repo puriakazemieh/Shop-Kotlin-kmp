@@ -6,10 +6,11 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 
 object PaymentEventBus {
-    private val _events = MutableSharedFlow<PaymentResult>(
-        replay = 1,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
-    )
+    private val _events =
+        MutableSharedFlow<PaymentResult>(
+            replay = 1,
+            onBufferOverflow = BufferOverflow.DROP_OLDEST,
+        )
     val events: SharedFlow<PaymentResult> = _events.asSharedFlow()
 
     fun publish(result: PaymentResult) {
@@ -23,7 +24,7 @@ object PaymentEventBus {
 
 data class PaymentResult(
     val token: String?,
-    val sessionToken: String? = null
+    val sessionToken: String? = null,
 )
 
 /**
@@ -34,7 +35,6 @@ data class PaymentResult(
  * Any forged query parameters (`status`, `success`, `amount`, `cart`, `paid`, `refId`) are ignored.
  */
 object PaymentRedirectLinkParser {
-
     private val opaqueTokenRegex = Regex("^[a-zA-Z0-9_-]{3,128}$")
     private val digitsOnlyRegex = Regex("^\\d{1,19}$")
 
@@ -44,8 +44,9 @@ object PaymentRedirectLinkParser {
         val params = parseQueryParams(query)
         val rawSessionToken = params["sessionToken"]?.trim()?.takeIf { opaqueTokenRegex.matches(it) }
         val rawToken = params["token"]?.trim()
-        val resolvedSessionToken = rawSessionToken
-            ?: rawToken?.takeIf { !digitsOnlyRegex.matches(it) && opaqueTokenRegex.matches(it) }
+        val resolvedSessionToken =
+            rawSessionToken
+                ?: rawToken?.takeIf { !digitsOnlyRegex.matches(it) && opaqueTokenRegex.matches(it) }
         val resolvedNumericToken = rawToken?.takeIf { digitsOnlyRegex.matches(it) }
         return if (resolvedSessionToken == null && resolvedNumericToken == null) {
             null
@@ -55,12 +56,13 @@ object PaymentRedirectLinkParser {
     }
 
     private fun extractAllowedQuery(withoutFragment: String): String? {
-        val query = when {
-            withoutFragment.isEmpty() -> null
-            withoutFragment.startsWith("?") -> withoutFragment.substring(1)
-            withoutFragment.contains("?") -> withoutFragment.substringAfter("?")
-            else -> null
-        } ?: return null
+        val query =
+            when {
+                withoutFragment.isEmpty() -> null
+                withoutFragment.startsWith("?") -> withoutFragment.substring(1)
+                withoutFragment.contains("?") -> withoutFragment.substringAfter("?")
+                else -> null
+            } ?: return null
         return query.takeIf { !withoutFragment.contains("://") || isAllowedRedirectScheme(withoutFragment) }
     }
 
@@ -74,23 +76,26 @@ object PaymentRedirectLinkParser {
 
     fun isSafeExternalCheckoutUrl(url: String): Boolean {
         val lower = url.trim().lowercase()
-        val dangerousScheme = lower.startsWith("javascript:") ||
-            lower.startsWith("data:") ||
-            lower.startsWith("file:")
-        val schemeOk = lower.startsWith("https://") ||
-            lower.startsWith("http://localhost") ||
-            lower.startsWith("http://127.0.0.1")
+        val dangerousScheme =
+            lower.startsWith("javascript:") ||
+                lower.startsWith("data:") ||
+                lower.startsWith("file:")
+        val schemeOk =
+            lower.startsWith("https://") ||
+                lower.startsWith("http://localhost") ||
+                lower.startsWith("http://127.0.0.1")
         // Reject accidental secret leakage in redirect URL query params.
-        val forbiddenParams = listOf(
-            "merchant_id=",
-            "client_secret=",
-            "terminal_id=",
-            "merchant_key=",
-            "access_token=",
-            "api_key=",
-            "private_key=",
-            "password="
-        )
+        val forbiddenParams =
+            listOf(
+                "merchant_id=",
+                "client_secret=",
+                "terminal_id=",
+                "merchant_key=",
+                "access_token=",
+                "api_key=",
+                "private_key=",
+                "password=",
+            )
         return lower.isNotEmpty() && !dangerousScheme && schemeOk && forbiddenParams.none(lower::contains)
     }
 
@@ -101,31 +106,33 @@ object PaymentRedirectLinkParser {
      */
     fun stripPaymentResultQueryParams(search: String): String? {
         val query = search.trim().removePrefix("?").substringBefore('#')
-        val sensitiveKeys = setOf(
-            "sessiontoken",
-            "token",
-            "status",
-            "success",
-            "amount",
-            "cart",
-            "paid",
-            "refid",
-            "authority",
-            "merchant_id",
-            "client_secret",
-            "terminal_id",
-            "merchant_key",
-            "access_token",
-            "api_key",
-            "private_key",
-            "password"
-        )
+        val sensitiveKeys =
+            setOf(
+                "sessiontoken",
+                "token",
+                "status",
+                "success",
+                "amount",
+                "cart",
+                "paid",
+                "refid",
+                "authority",
+                "merchant_id",
+                "client_secret",
+                "terminal_id",
+                "merchant_key",
+                "access_token",
+                "api_key",
+                "private_key",
+                "password",
+            )
         var removed = false
-        val kept = query.split("&").filter { it.isNotBlank() }.filter { part ->
-            val sensitive = part.substringBefore('=').lowercase() in sensitiveKeys
-            if (sensitive) removed = true
-            !sensitive
-        }
+        val kept =
+            query.split("&").filter { it.isNotBlank() }.filter { part ->
+                val sensitive = part.substringBefore('=').lowercase() in sensitiveKeys
+                if (sensitive) removed = true
+                !sensitive
+            }
         return when {
             !removed -> null
             kept.isEmpty() -> ""

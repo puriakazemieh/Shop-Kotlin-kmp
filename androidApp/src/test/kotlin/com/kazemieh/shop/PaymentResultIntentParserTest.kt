@@ -6,24 +6,25 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class PaymentResultIntentParserTest {
-
     @Test
     fun parsesValidPaymentResultDeepLink() {
-        val result = parsePaymentResultToken(
-            scheme = "myapp",
-            host = "payment-result",
-            token = "900"
-        )
+        val result =
+            parsePaymentResultToken(
+                scheme = "myapp",
+                host = "payment-result",
+                token = "900",
+            )
         assertEquals(PaymentResult("900"), result)
     }
 
     @Test
     fun trimsWhitespaceAroundToken() {
-        val result = parsePaymentResultToken(
-            scheme = "myapp",
-            host = "payment-result",
-            token = "  901  "
-        )
+        val result =
+            parsePaymentResultToken(
+                scheme = "myapp",
+                host = "payment-result",
+                token = "  901  ",
+            )
         assertEquals(PaymentResult("901"), result)
     }
 
@@ -33,8 +34,8 @@ class PaymentResultIntentParserTest {
             parsePaymentResultToken(
                 scheme = "https",
                 host = "payment-result",
-                token = "900"
-            )
+                token = "900",
+            ),
         )
     }
 
@@ -44,8 +45,8 @@ class PaymentResultIntentParserTest {
             parsePaymentResultToken(
                 scheme = "myapp",
                 host = "other-host",
-                token = "900"
-            )
+                token = "900",
+            ),
         )
     }
 

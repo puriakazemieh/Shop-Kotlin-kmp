@@ -15,9 +15,8 @@ import kotlinx.coroutines.launch
 class PaymentViewModel(
     private val getOrderUseCase: com.kazemieh.domain.order.GetOrderUseCase,
     private val clearCartUseCase: ClearCartUseCase,
-    private val getPaymentSessionStatusUseCase: GetPaymentSessionStatusUseCase? = null
+    private val getPaymentSessionStatusUseCase: GetPaymentSessionStatusUseCase? = null,
 ) : ViewModel() {
-
     private val _state = MutableStateFlow(PaymentState())
     val state = _state.asStateFlow()
 
@@ -35,7 +34,10 @@ class PaymentViewModel(
         }
     }
 
-    private fun verifyPayment(orderId: Long?, sessionToken: String? = null) {
+    private fun verifyPayment(
+        orderId: Long?,
+        sessionToken: String? = null,
+    ) {
         viewModelScope.launch {
             _state.update { it.copy(result = AppResult.Loading) }
             val cleanToken = sessionToken?.trim()?.takeIf(String::isNotEmpty)
@@ -62,17 +64,19 @@ class PaymentViewModel(
 
     private suspend fun handleSessionStatus(s: com.kazemieh.domain.payment.PaymentSessionStatus) {
         val statusUpper = s.status.uppercase()
-        val serverConfirmed = !s.expired &&
-            (s.paid || statusUpper in CONFIRMED_SESSION_STATUSES)
+        val serverConfirmed =
+            !s.expired &&
+                (s.paid || statusUpper in CONFIRMED_SESSION_STATUSES)
         when {
             serverConfirmed -> {
                 clearCartUseCase()
                 _state.update { it.copy(result = AppResult.Success(Unit)) }
             }
             s.expired -> _state.update { it.copy(result = AppResult.Error("نشست نتیجه پرداخت منقضی شده است")) }
-            else -> _state.update {
-                it.copy(result = AppResult.Error("پرداخت توسط سرور تایید نشد (وضعیت: ${s.status})"))
-            }
+            else ->
+                _state.update {
+                    it.copy(result = AppResult.Error("پرداخت توسط سرور تایید نشد (وضعیت: ${s.status})"))
+                }
         }
     }
 

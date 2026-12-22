@@ -38,7 +38,6 @@ import org.koin.dsl.module
 import java.net.InetSocketAddress
 
 class HostedRedirectOpaqueSessionTest {
-
     private lateinit var server: HttpServer
     private var activeKoinApp: KoinApplication? = null
     private var originalBaseUrl: String? = null
@@ -56,41 +55,45 @@ class HostedRedirectOpaqueSessionTest {
         cartClearCount = 0
 
         server = HttpServer.create(InetSocketAddress(0), 0)
-        server.createContext("/", HttpHandler { exchange: HttpExchange ->
-            val path = exchange.requestURI.path
-            val method = exchange.requestMethod
+        server.createContext(
+            "/",
+            HttpHandler { exchange: HttpExchange ->
+                val path = exchange.requestURI.path
+                val method = exchange.requestMethod
 
-            when {
-                path.startsWith("/api/payments/sessions/") && method == "GET" -> {
-                    val token = path.substringAfterLast("/")
-                    val json = """
-                        {
-                          "intentId": "pi_006_test",
-                          "sessionToken": "$token",
-                          "orderId": 901,
-                          "providerId": "zarinpal",
-                          "hostMode": "theme",
-                          "status": "$simulatedStatus",
-                          "paid": $simulatedPaid,
-                          "expired": $simulatedExpired,
-                          "expiresAt": "2026-12-14 12:00:00"
-                        }
-                    """.trimIndent()
-                    val bytes = json.toByteArray(Charsets.UTF_8)
-                    exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                    exchange.sendResponseHeaders(200, bytes.size.toLong())
-                    exchange.responseBody.write(bytes)
+                when {
+                    path.startsWith("/api/payments/sessions/") && method == "GET" -> {
+                        val token = path.substringAfterLast("/")
+                        val json =
+                            """
+                            {
+                              "intentId": "pi_006_test",
+                              "sessionToken": "$token",
+                              "orderId": 901,
+                              "providerId": "zarinpal",
+                              "hostMode": "theme",
+                              "status": "$simulatedStatus",
+                              "paid": $simulatedPaid,
+                              "expired": $simulatedExpired,
+                              "expiresAt": "2026-12-14 12:00:00"
+                            }
+                            """.trimIndent()
+                        val bytes = json.toByteArray(Charsets.UTF_8)
+                        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
+                        exchange.sendResponseHeaders(200, bytes.size.toLong())
+                        exchange.responseBody.write(bytes)
+                    }
+
+                    path == "/api/cart" && method == "DELETE" -> {
+                        cartClearCount += 1
+                        exchange.sendResponseHeaders(204, -1)
+                    }
+
+                    else -> exchange.sendResponseHeaders(404, -1)
                 }
-
-                path == "/api/cart" && method == "DELETE" -> {
-                    cartClearCount += 1
-                    exchange.sendResponseHeaders(204, -1)
-                }
-
-                else -> exchange.sendResponseHeaders(404, -1)
-            }
-            exchange.close()
-        })
+                exchange.close()
+            },
+        )
         server.start()
         ApiConfig.baseUrlOverride = "http://127.0.0.1:${server.address.port}/"
     }
@@ -104,28 +107,29 @@ class HostedRedirectOpaqueSessionTest {
 
     private fun setupKoin(): Koin {
         activeKoinApp?.close()
-        val app = koinApplication {
-            allowOverride(true)
-            modules(
-                networkModule,
-                dataModule,
-                platformModule(),
-                module {
-                    single<AssetUrlResolver> {
-                        object : AssetUrlResolver {
-                            override fun resolve(path: String): String = path
+        val app =
+            koinApplication {
+                allowOverride(true)
+                modules(
+                    networkModule,
+                    dataModule,
+                    platformModule(),
+                    module {
+                        single<AssetUrlResolver> {
+                            object : AssetUrlResolver {
+                                override fun resolve(path: String): String = path
+                            }
                         }
-                    }
-                    single {
-                        PrivateSessionNamespace(
-                            backendKind = BackendKind.WORDPRESS,
-                            tenantId = "local-default",
-                            origin = ApiConfig.baseUrl
-                        )
-                    }
-                }
-            )
-        }
+                        single {
+                            PrivateSessionNamespace(
+                                backendKind = BackendKind.WORDPRESS,
+                                tenantId = "local-default",
+                                origin = ApiConfig.baseUrl,
+                            )
+                        }
+                    },
+                )
+            }
         activeKoinApp = app
         return app.koin
     }
@@ -154,65 +158,70 @@ class HostedRedirectOpaqueSessionTest {
         assertNull(PaymentRedirectLinkParser.parseOpaqueResultUri("evil://payment-result?sessionToken=ps_x"))
         assertTrue(
             PaymentRedirectLinkParser.isSafeExternalCheckoutUrl(
-                "https://sandbox.zarinpal.com/pg/StartPay/A00001"
-            )
+                "https://sandbox.zarinpal.com/pg/StartPay/A00001",
+            ),
         )
         assertFalse(PaymentRedirectLinkParser.isSafeExternalCheckoutUrl("javascript:alert(1)"))
         assertFalse(PaymentRedirectLinkParser.isSafeExternalCheckoutUrl("https://bank.test/pay?merchant_id=secret"))
     }
 
     @Test
-    fun forgedUnpaidSessionDoesNotClearCartUntilServerVerifies() = runBlocking {
-        val koin = setupKoin()
-        val paymentRepo = koin.get<PaymentRepository>()
-        val orderRepo = koin.get<OrderRepository>()
-        val cartRepo = koin.get<CartRepository>()
+    fun forgedUnpaidSessionDoesNotClearCartUntilServerVerifies() =
+        runBlocking {
+            val koin = setupKoin()
+            val paymentRepo = koin.get<PaymentRepository>()
+            val orderRepo = koin.get<OrderRepository>()
+            val cartRepo = koin.get<CartRepository>()
 
-        val parsed = PaymentRedirectLinkParser.parseOpaqueResultUri(
-            "https://shop.example.ir/wp-json/carmilla/v1/api/payments/result" +
-                "?sessionToken=ps_forged_006&status=success&amount=1"
-        )!!
+            val parsed =
+                PaymentRedirectLinkParser.parseOpaqueResultUri(
+                    "https://shop.example.ir/wp-json/carmilla/v1/api/payments/result" +
+                        "?sessionToken=ps_forged_006&status=success&amount=1",
+                )!!
 
-        // 1. Server says PENDING_REDIRECT / paid=false -> cart MUST NOT clear despite status=success in URL
-        simulatedStatus = "PENDING_REDIRECT"
-        simulatedPaid = false
-        simulatedExpired = false
+            // 1. Server says PENDING_REDIRECT / paid=false -> cart MUST NOT clear despite status=success in URL
+            simulatedStatus = "PENDING_REDIRECT"
+            simulatedPaid = false
+            simulatedExpired = false
 
-        val vmUnpaid = PaymentViewModel(
-            GetOrderUseCase(orderRepo),
-            ClearCartUseCase(cartRepo),
-            GetPaymentSessionStatusUseCase(paymentRepo)
-        )
-        vmUnpaid.handleIntent(PaymentIntent.VerifyPayment(orderId = null, sessionToken = parsed.sessionToken))
-        val unpaidState = vmUnpaid.state.filter { it.result !is AppResult.Loading }.first()
-        assertTrue("Unpaid session must stay AppResult.Error", unpaidState.result is AppResult.Error)
-        assertEquals("Cart must NOT be cleared on forged unpaid redirect", 0, cartClearCount)
+            val vmUnpaid =
+                PaymentViewModel(
+                    GetOrderUseCase(orderRepo),
+                    ClearCartUseCase(cartRepo),
+                    GetPaymentSessionStatusUseCase(paymentRepo),
+                )
+            vmUnpaid.handleIntent(PaymentIntent.VerifyPayment(orderId = null, sessionToken = parsed.sessionToken))
+            val unpaidState = vmUnpaid.state.filter { it.result !is AppResult.Loading }.first()
+            assertTrue("Unpaid session must stay AppResult.Error", unpaidState.result is AppResult.Error)
+            assertEquals("Cart must NOT be cleared on forged unpaid redirect", 0, cartClearCount)
 
-        // 2. Expired session -> cart MUST NOT clear
-        simulatedExpired = true
-        val vmExpired = PaymentViewModel(
-            GetOrderUseCase(orderRepo),
-            ClearCartUseCase(cartRepo),
-            GetPaymentSessionStatusUseCase(paymentRepo)
-        )
-        vmExpired.handleIntent(PaymentIntent.VerifyPayment(orderId = null, sessionToken = parsed.sessionToken))
-        val expiredState = vmExpired.state.filter { it.result !is AppResult.Loading }.first()
-        assertTrue("Expired session must fail closed", expiredState.result is AppResult.Error)
-        assertEquals("Cart must NOT be cleared on expired session", 0, cartClearCount)
+            // 2. Expired session -> cart MUST NOT clear
+            simulatedExpired = true
+            val vmExpired =
+                PaymentViewModel(
+                    GetOrderUseCase(orderRepo),
+                    ClearCartUseCase(cartRepo),
+                    GetPaymentSessionStatusUseCase(paymentRepo),
+                )
+            vmExpired.handleIntent(PaymentIntent.VerifyPayment(orderId = null, sessionToken = parsed.sessionToken))
+            val expiredState = vmExpired.state.filter { it.result !is AppResult.Loading }.first()
+            assertTrue("Expired session must fail closed", expiredState.result is AppResult.Error)
+            assertEquals("Cart must NOT be cleared on expired session", 0, cartClearCount)
 
-        // 3. Authoritative server confirmation (VERIFIED + paid=true) -> cart IS cleared
-        simulatedStatus = "VERIFIED"
-        simulatedPaid = true
-        simulatedExpired = false
+            // 3. Authoritative server confirmation (VERIFIED + paid=true) -> cart IS cleared
+            simulatedStatus = "VERIFIED"
+            simulatedPaid = true
+            simulatedExpired = false
 
-        val vmPaid = PaymentViewModel(
-            GetOrderUseCase(orderRepo),
-            ClearCartUseCase(cartRepo),
-            GetPaymentSessionStatusUseCase(paymentRepo)
-        )
-        vmPaid.handleIntent(PaymentIntent.VerifyPayment(orderId = null, sessionToken = parsed.sessionToken))
-        val paidState = vmPaid.state.filter { it.result !is AppResult.Loading }.first()
-        assertTrue("Authoritative VERIFIED session must succeed", paidState.result is AppResult.Success)
-        assertEquals("Cart must be cleared once after authoritative verify", 1, cartClearCount)
-    }
+            val vmPaid =
+                PaymentViewModel(
+                    GetOrderUseCase(orderRepo),
+                    ClearCartUseCase(cartRepo),
+                    GetPaymentSessionStatusUseCase(paymentRepo),
+                )
+            vmPaid.handleIntent(PaymentIntent.VerifyPayment(orderId = null, sessionToken = parsed.sessionToken))
+            val paidState = vmPaid.state.filter { it.result !is AppResult.Loading }.first()
+            assertTrue("Authoritative VERIFIED session must succeed", paidState.result is AppResult.Success)
+            assertEquals("Cart must be cleared once after authoritative verify", 1, cartClearCount)
+        }
 }

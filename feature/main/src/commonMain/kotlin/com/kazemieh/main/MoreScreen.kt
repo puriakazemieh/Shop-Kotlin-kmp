@@ -35,10 +35,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.kazemieh.designsystem.AppFont
-import com.kazemieh.designsystem.responsiveMaxWidth
 import com.kazemieh.designsystem.AppTheme
 import com.kazemieh.designsystem.FontSize
 import com.kazemieh.designsystem.Resources
+import com.kazemieh.designsystem.responsiveMaxWidth
 import org.jetbrains.compose.resources.painterResource
 
 data class MoreScreenUser(
@@ -99,12 +99,13 @@ fun MoreScreen(
     flags: MoreScreenFlags = MoreScreenFlags(),
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .responsiveMaxWidth()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(top = 12.dp, bottom = 24.dp)
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .responsiveMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp)
+                .padding(top = 12.dp, bottom = 24.dp),
     ) {
         if (user.isLoggedIn) {
             AccountHeader(name = user.userName, phone = user.userPhone, onEditClick = actions.onEditProfileClick)
@@ -123,32 +124,35 @@ fun MoreScreen(
         AccountRow(
             title = "پشتیبانی و سؤالات",
             subtitle = "پاسخگویی ۲۴ ساعته",
-            onClick = actions.onSupportClick
+            onClick = actions.onSupportClick,
         ) { AccountIcon(painter = Resources.Icon.Edit) }
         Spacer(Modifier.height(12.dp))
         AccountRow(
             title = "تنظیمات",
             subtitle = "حساب، اعلان‌ها و ظاهر",
-            onClick = actions.onSettingsClick
+            onClick = actions.onSettingsClick,
         ) { AccountIcon(painter = Resources.Icon.Settings) }
         Spacer(Modifier.height(24.dp))
     }
 }
 
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
-private fun MoreMemberRows(flags: MoreScreenFlags, actions: MoreScreenActions) {
+private fun MoreMemberRows(
+    flags: MoreScreenFlags,
+    actions: MoreScreenActions,
+) {
     AccountRow(
         title = "باشگاه مشتریان",
         subtitle = "امتیازها و مزایای شما",
-        onClick = actions.onCustomerClubClick
+        onClick = actions.onCustomerClubClick,
     ) { AccountIcon(vector = Icons.Default.Star) }
     Spacer(Modifier.height(12.dp))
 
     AccountRow(
         title = "دعوت از دوستان",
         subtitle = "با کدِ اختصاصیِ خودت اعتبار بگیر",
-        onClick = actions.onReferralClick
+        onClick = actions.onReferralClick,
     ) { AccountIcon(vector = Icons.Default.Star) }
     Spacer(Modifier.height(12.dp))
 
@@ -156,7 +160,7 @@ private fun MoreMemberRows(flags: MoreScreenFlags, actions: MoreScreenActions) {
         AccountRow(
             title = "خریدهایِ تکراری",
             subtitle = "سفارشِ خودکارِ دوره‌ای برایِ کالاهایِ مصرفی",
-            onClick = actions.onRecurringOrdersClick
+            onClick = actions.onRecurringOrdersClick,
         ) { AccountIcon(vector = Icons.Default.Star) }
         Spacer(Modifier.height(12.dp))
     }
@@ -164,7 +168,7 @@ private fun MoreMemberRows(flags: MoreScreenFlags, actions: MoreScreenActions) {
     AccountRow(
         title = "عضویتِ ویژه",
         subtitle = "تخفیفِ خودکار روی همه‌ی خریدها",
-        onClick = actions.onMembershipClick
+        onClick = actions.onMembershipClick,
     ) { AccountIcon(vector = Icons.Default.Star) }
     Spacer(Modifier.height(12.dp))
 
@@ -172,14 +176,14 @@ private fun MoreMemberRows(flags: MoreScreenFlags, actions: MoreScreenActions) {
         AccountRow(
             title = "دوره‌های من",
             subtitle = "آموزش‌های خریداری‌شده و پیشرفت",
-            onClick = actions.onMyCoursesClick
+            onClick = actions.onMyCoursesClick,
         ) { AccountIcon(painter = Resources.Icon.Book) }
         Spacer(Modifier.height(12.dp))
 
         AccountRow(
             title = "گواهی‌های من",
             subtitle = "گواهیِ دوره‌های تکمیل‌شده",
-            onClick = actions.onCertificatesClick
+            onClick = actions.onCertificatesClick,
         ) { AccountIcon(vector = Icons.Default.Star) }
         Spacer(Modifier.height(12.dp))
     }
@@ -188,15 +192,18 @@ private fun MoreMemberRows(flags: MoreScreenFlags, actions: MoreScreenActions) {
         AccountRow(
             title = "نوبت‌های من",
             subtitle = "مشاوره‌های رزروشده و ورود به جلسه",
-            onClick = actions.onMyAppointmentsClick
+            onClick = actions.onMyAppointmentsClick,
         ) { AccountIcon(painter = Resources.Icon.Clock) }
         Spacer(Modifier.height(12.dp))
     }
 }
 
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
-private fun MoreDiscoveryRows(flags: MoreScreenFlags, actions: MoreScreenActions) {
+private fun MoreDiscoveryRows(
+    flags: MoreScreenFlags,
+    actions: MoreScreenActions,
+) {
     if (flags.showAcademy) {
         MoreAcademyRows(flags.showFreeCourses, actions)
     }
@@ -204,7 +211,7 @@ private fun MoreDiscoveryRows(flags: MoreScreenFlags, actions: MoreScreenActions
         AccountRow(
             title = "پیشنهادهای ترکیبی",
             subtitle = "پکیج‌های ویژه با چند محصول",
-            onClick = actions.onBundlesClick
+            onClick = actions.onBundlesClick,
         ) { AccountIcon(vector = Icons.Default.Star) }
         Spacer(Modifier.height(12.dp))
     }
@@ -215,7 +222,7 @@ private fun MoreDiscoveryRows(flags: MoreScreenFlags, actions: MoreScreenActions
         AccountRow(
             title = "تست‌های روان‌شناسی",
             subtitle = "خرید و انجامِ تست‌های خودارزیابی",
-            onClick = actions.onPsychTestsClick
+            onClick = actions.onPsychTestsClick,
         ) { AccountIcon(vector = Icons.Default.Star) }
         Spacer(Modifier.height(12.dp))
     }
@@ -223,7 +230,7 @@ private fun MoreDiscoveryRows(flags: MoreScreenFlags, actions: MoreScreenActions
         AccountRow(
             title = "مقایسه‌ی محصولات",
             subtitle = "بررسیِ کنارِهمِ مشخصاتِ محصولات",
-            onClick = actions.onComparisonClick
+            onClick = actions.onComparisonClick,
         ) { AccountIcon(vector = Icons.Default.Star) }
         Spacer(Modifier.height(12.dp))
     }
@@ -231,99 +238,111 @@ private fun MoreDiscoveryRows(flags: MoreScreenFlags, actions: MoreScreenActions
         AccountRow(
             title = "دستیارِ خرید",
             subtitle = "راهنمایی و پیشنهادِ محصول",
-            onClick = actions.onShoppingAssistantClick
+            onClick = actions.onShoppingAssistantClick,
         ) { AccountIcon(vector = Icons.Default.Star) }
         Spacer(Modifier.height(12.dp))
     }
 }
 
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
-private fun MoreAcademyRows(showFreeCourses: Boolean, actions: MoreScreenActions) {
+private fun MoreAcademyRows(
+    showFreeCourses: Boolean,
+    actions: MoreScreenActions,
+) {
     AccountRow(
         title = "دوره‌های آموزشی",
         subtitle = "مشاهده و خرید دوره‌ها",
-        onClick = actions.onBrowseCoursesClick
+        onClick = actions.onBrowseCoursesClick,
     ) { AccountIcon(painter = Resources.Icon.Book) }
     Spacer(Modifier.height(12.dp))
     if (showFreeCourses) {
         AccountRow(
             title = "دوره‌های رایگان",
             subtitle = "شروعِ یادگیری بدونِ هزینه",
-            onClick = actions.onFreeCoursesClick
+            onClick = actions.onFreeCoursesClick,
         ) { AccountIcon(painter = Resources.Icon.Book) }
         Spacer(Modifier.height(12.dp))
     }
     AccountRow(
         title = "آزمونِ تعیینِ سطح",
         subtitle = "پیدا کردنِ دوره‌ی مناسبِ سطحِ تو",
-        onClick = actions.onPlacementQuizClick
+        onClick = actions.onPlacementQuizClick,
     ) { AccountIcon(vector = Icons.Default.Star) }
     Spacer(Modifier.height(12.dp))
     AccountRow(
         title = "تاییدِ گواهی",
         subtitle = "بررسیِ اصالتِ یک گواهیِ صادرشده",
-        onClick = actions.onCertificateVerifyClick
+        onClick = actions.onCertificateVerifyClick,
     ) { AccountIcon(vector = Icons.Default.Star) }
     Spacer(Modifier.height(12.dp))
 }
 
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 private fun MoreClinicRows(actions: MoreScreenActions) {
     AccountRow(
         title = "مشاوره و روان‌شناسی",
         subtitle = "انتخابِ درمانگر و رزرو نوبت",
-        onClick = actions.onBrowseTherapistsClick
+        onClick = actions.onBrowseTherapistsClick,
     ) { AccountIcon(painter = Resources.Icon.Person) }
     Spacer(Modifier.height(12.dp))
     AccountRow(
         title = "تکلیف‌ها و تمرین‌ها",
         subtitle = "تمرین‌هایِ تعیین‌شده توسطِ درمانگر",
-        onClick = actions.onHomeworkClick
+        onClick = actions.onHomeworkClick,
     ) { AccountIcon(painter = Resources.Icon.Book) }
     Spacer(Modifier.height(12.dp))
     AccountRow(
         title = "یادداشتِ روزانه",
         subtitle = "ژورنالِ خصوصی، با امکانِ اشتراک‌گذاری",
-        onClick = actions.onJournalClick
+        onClick = actions.onJournalClick,
     ) { AccountIcon(vector = Icons.Default.Star) }
     Spacer(Modifier.height(12.dp))
     AccountRow(
         title = "پرسشنامه‌ی تطبیقِ درمانگر",
         subtitle = "یافتنِ درمانگرِ مناسبِ نیازِ تو",
-        onClick = actions.onTherapistMatchClick
+        onClick = actions.onTherapistMatchClick,
     ) { AccountIcon(vector = Icons.Default.Star) }
     Spacer(Modifier.height(12.dp))
 }
 
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
-private fun AccountHeader(name: String, phone: String, onEditClick: () -> Unit) {
+private fun AccountHeader(
+    name: String,
+    phone: String,
+    onEditClick: () -> Unit,
+) {
     val colors = AppTheme.colors
     val displayName = name.ifBlank { "حساب کاربری" }
-    val initials = displayName.trim().split(" ")
-        .mapNotNull { it.firstOrNull()?.toString() }
-        .take(2)
-        .joinToString("")
+    val initials =
+        displayName
+            .trim()
+            .split(" ")
+            .mapNotNull { it.firstOrNull()?.toString() }
+            .take(2)
+            .joinToString("")
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
-            .background(Brush.linearGradient(listOf(colors.primary, colors.accent2)))
-            .clickable { onEditClick() }
-            .padding(20.dp),
-        verticalAlignment = Alignment.CenterVertically
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(22.dp))
+                .background(Brush.linearGradient(listOf(colors.primary, colors.accent2)))
+                .clickable { onEditClick() }
+                .padding(20.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier.size(60.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = initials.ifBlank { "؟" },
                 fontFamily = AppFont(),
                 fontSize = FontSize.MEDIUM,
                 fontWeight = FontWeight.ExtraBold,
-                color = Color.White
+                color = Color.White,
             )
         }
         Spacer(Modifier.width(14.dp))
@@ -333,7 +352,7 @@ private fun AccountHeader(name: String, phone: String, onEditClick: () -> Unit) 
                 fontFamily = AppFont(),
                 fontSize = FontSize.MEDIUM,
                 fontWeight = FontWeight.ExtraBold,
-                color = Color.White
+                color = Color.White,
             )
             if (phone.isNotBlank()) {
                 Spacer(Modifier.height(4.dp))
@@ -341,7 +360,7 @@ private fun AccountHeader(name: String, phone: String, onEditClick: () -> Unit) 
                     text = phone,
                     fontFamily = AppFont(),
                     fontSize = FontSize.REGULAR,
-                    color = Color.White.copy(alpha = 0.9f)
+                    color = Color.White.copy(alpha = 0.9f),
                 )
             }
         }
@@ -352,14 +371,15 @@ private fun AccountHeader(name: String, phone: String, onEditClick: () -> Unit) 
 private fun LoginPromptCard(onClick: () -> Unit) {
     val colors = AppTheme.colors
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
-            .background(Brush.linearGradient(listOf(colors.primary, colors.accent2)))
-            .clickable { onClick() }
-            .padding(22.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(22.dp))
+                .background(Brush.linearGradient(listOf(colors.primary, colors.accent2)))
+                .clickable { onClick() }
+                .padding(22.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Column {
             Text(
@@ -367,14 +387,14 @@ private fun LoginPromptCard(onClick: () -> Unit) {
                 fontFamily = AppFont(),
                 fontSize = FontSize.MEDIUM,
                 fontWeight = FontWeight.ExtraBold,
-                color = Color.White
+                color = Color.White,
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = "برای دسترسی به حساب کاربری وارد شوید",
                 fontFamily = AppFont(),
                 fontSize = FontSize.SMALL,
-                color = Color.White.copy(alpha = 0.9f)
+                color = Color.White.copy(alpha = 0.9f),
             )
         }
     }
@@ -385,62 +405,76 @@ private fun AdminPanelCard(onClick: () -> Unit) {
     val colors = AppTheme.colors
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(colors.primary)
-            .clickable { onClick() }
-            .padding(horizontal = 16.dp, vertical = 15.dp),
-        verticalAlignment = Alignment.CenterVertically
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(colors.primary)
+                .clickable { onClick() }
+                .padding(horizontal = 16.dp, vertical = 15.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier.size(42.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.15f)),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Icon(
                 painter = painterResource(Resources.Icon.Unlock),
                 contentDescription = null,
                 tint = Color.White,
-                modifier = Modifier.size(21.dp)
+                modifier = Modifier.size(21.dp),
             )
         }
         Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text("پنل مدیریت فروشگاه", fontFamily = AppFont(), fontSize = FontSize.REGULAR, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(
+                "پنل مدیریت فروشگاه",
+                fontFamily = AppFont(),
+                fontSize = FontSize.REGULAR,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+            )
             Spacer(Modifier.height(3.dp))
-            Text("داشبورد فروش، محصولات و محتوا", fontFamily = AppFont(), fontSize = FontSize.SMALL, color = Color.White.copy(alpha = 0.85f))
+            Text(
+                "داشبورد فروش، محصولات و محتوا",
+                fontFamily = AppFont(),
+                fontSize = FontSize.SMALL,
+                color = Color.White.copy(alpha = 0.85f),
+            )
         }
         Icon(
             painter = painterResource(Resources.Icon.RightArrow),
             contentDescription = null,
             tint = Color.White,
-            modifier = Modifier.size(18.dp).graphicsLayer { rotationY = if (isRtl) 180f else 0f }
+            modifier = Modifier.size(18.dp).graphicsLayer { rotationY = if (isRtl) 180f else 0f },
         )
     }
 }
 
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 private fun AccountRow(
     title: String,
     subtitle: String,
     onClick: () -> Unit,
-    icon: @Composable () -> Unit
+    icon: @Composable () -> Unit,
 ) {
     val colors = AppTheme.colors
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(colors.surface)
-            .border(1.dp, colors.line, RoundedCornerShape(16.dp))
-            .clickable { onClick() }
-            .padding(horizontal = 16.dp, vertical = 15.dp),
-        verticalAlignment = Alignment.CenterVertically
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(colors.surface)
+                .border(1.dp, colors.line, RoundedCornerShape(16.dp))
+                .clickable { onClick() }
+                .padding(horizontal = 16.dp, vertical = 15.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier.size(42.dp).clip(RoundedCornerShape(12.dp)).background(colors.accentSoft),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) { icon() }
         Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
@@ -452,29 +486,32 @@ private fun AccountRow(
             painter = painterResource(Resources.Icon.RightArrow),
             contentDescription = null,
             tint = colors.onSurfaceVariant,
-            modifier = Modifier.size(18.dp).graphicsLayer { rotationY = if (isRtl) 180f else 0f }
+            modifier = Modifier.size(18.dp).graphicsLayer { rotationY = if (isRtl) 180f else 0f },
         )
     }
 }
 
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 private fun AccountIcon(
     painter: org.jetbrains.compose.resources.DrawableResource? = null,
-    vector: ImageVector? = null
+    vector: ImageVector? = null,
 ) {
     val colors = AppTheme.colors
     when {
-        painter != null -> Icon(
-            painter = painterResource(painter),
-            contentDescription = null,
-            tint = colors.primary,
-            modifier = Modifier.size(21.dp)
-        )
-        vector != null -> Icon(
-            imageVector = vector,
-            contentDescription = null,
-            tint = colors.primary,
-            modifier = Modifier.size(21.dp)
-        )
+        painter != null ->
+            Icon(
+                painter = painterResource(painter),
+                contentDescription = null,
+                tint = colors.primary,
+                modifier = Modifier.size(21.dp),
+            )
+        vector != null ->
+            Icon(
+                imageVector = vector,
+                contentDescription = null,
+                tint = colors.primary,
+                modifier = Modifier.size(21.dp),
+            )
     }
 }

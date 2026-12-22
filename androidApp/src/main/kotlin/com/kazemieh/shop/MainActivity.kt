@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
             parsePaymentResultToken(
                 scheme = uri.scheme,
                 host = uri.host,
-                token = uri.getQueryParameter("token")
+                token = uri.getQueryParameter("token"),
             )?.let(PaymentEventBus::publish)
         }
     }
@@ -37,11 +37,10 @@ class MainActivity : ComponentActivity() {
 internal fun parsePaymentResultToken(
     scheme: String?,
     host: String?,
-    token: String?
+    token: String?,
 ): PaymentResult? =
     if (scheme == "myapp" && host == "payment-result") {
         token?.trim()?.takeIf(String::isNotEmpty)?.let(::PaymentResult)
     } else {
         null
     }
-

@@ -52,13 +52,14 @@ fun SideNavRail(
 ) {
     val colors = AppTheme.colors
     Column(
-        modifier = modifier
-            .fillMaxHeight()
-            .width(if (config.expanded) 240.dp else 92.dp)
-            .background(colors.surface)
-            .border(BorderStroke(1.dp, colors.line), RoundedCornerShape(0.dp))
-            .verticalScroll(rememberScrollState())
-            .padding(vertical = 16.dp, horizontal = 12.dp),
+        modifier =
+            modifier
+                .fillMaxHeight()
+                .width(if (config.expanded) 240.dp else 92.dp)
+                .background(colors.surface)
+                .border(BorderStroke(1.dp, colors.line), RoundedCornerShape(0.dp))
+                .verticalScroll(rememberScrollState())
+                .padding(vertical = 16.dp, horizontal = 12.dp),
         horizontalAlignment = if (config.expanded) Alignment.Start else Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -72,13 +73,13 @@ fun SideNavRail(
                 isSelected = selected == destination,
                 cartItemCount = cartItemCount,
                 expanded = config.expanded,
-                onClick = { onSelect(destination) }
+                onClick = { onSelect(destination) },
             )
         }
     }
 }
 
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 private fun SideNavRailItem(
     destination: BottomBarDestination,
@@ -89,15 +90,16 @@ private fun SideNavRailItem(
 ) {
     val colors = AppTheme.colors
     val animatedTint by animateColorAsState(
-        targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant
+        targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
     )
     if (expanded) {
         Row(
-            modifier = Modifier
-                .clip(RoundedCornerShape(Radius.button))
-                .background(if (isSelected) colors.accentSoft else Color.Transparent)
-                .clickable(onClick = onClick)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+            modifier =
+                Modifier
+                    .clip(RoundedCornerShape(Radius.button))
+                    .background(if (isSelected) colors.accentSoft else Color.Transparent)
+                    .clickable(onClick = onClick)
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -111,11 +113,12 @@ private fun SideNavRailItem(
         }
     } else {
         Column(
-            modifier = Modifier
-                .clip(RoundedCornerShape(Radius.button))
-                .background(if (isSelected) colors.accentSoft else Color.Transparent)
-                .clickable(onClick = onClick)
-                .padding(horizontal = 8.dp, vertical = 10.dp),
+            modifier =
+                Modifier
+                    .clip(RoundedCornerShape(Radius.button))
+                    .background(if (isSelected) colors.accentSoft else Color.Transparent)
+                    .clickable(onClick = onClick)
+                    .padding(horizontal = 8.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -144,7 +147,7 @@ private fun RailIcon(
                     Badge(containerColor = colors.sale, contentColor = Color.White) {
                         Text(text = cartItemCount.toString(), fontSize = 9.sp)
                     }
-                }
+                },
             ) {
                 Icon(
                     painter = painterResource(destination.icon),

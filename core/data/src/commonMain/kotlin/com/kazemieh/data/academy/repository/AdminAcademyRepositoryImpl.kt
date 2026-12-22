@@ -1,6 +1,8 @@
 package com.kazemieh.data.academy.repository
 
 import com.kazemieh.common.AppResult
+import com.kazemieh.config.capabilities.FeatureUseCaseGuard
+import com.kazemieh.data.common.guardOrError
 import com.kazemieh.domain.academy.AdminAcademyRepository
 import com.kazemieh.domain.academy.AdminCourseParams
 import com.kazemieh.domain.academy.AdminCourseUpdateParams
@@ -34,15 +36,15 @@ import com.kazemieh.network.academy.dto.QuizOptionResponse
 import com.kazemieh.network.academy.dto.QuizQuestionResponse
 import com.kazemieh.network.academy.dto.SectionResponse
 import com.kazemieh.network.common.safeApiCall
-import com.kazemieh.config.capabilities.FeatureUseCaseGuard
-import com.kazemieh.data.common.guardOrError
 
 class AdminAcademyRepositoryImpl(
     private val api: AdminAcademyApi,
-    private val guard: FeatureUseCaseGuard? = null
+    private val guard: FeatureUseCaseGuard? = null,
 ) : AdminAcademyRepository {
-
-    override suspend fun uploadMedia(fileBytes: ByteArray, fileName: String): AppResult<String> =
+    override suspend fun uploadMedia(
+        fileBytes: ByteArray,
+        fileName: String,
+    ): AppResult<String> =
         guard.guardOrError("academy.core") {
             safeApiCall {
                 api.uploadMedia(fileBytes, fileName)
@@ -87,13 +89,16 @@ class AdminAcademyRepositoryImpl(
                         instructorBio = params.instructorBio,
                         instructorSkills = params.instructorSkills,
                         requiresProjectSubmission = params.requiresProjectSubmission,
-                        cohortStartDate = params.cohortStartDate
-                    )
+                        cohortStartDate = params.cohortStartDate,
+                    ),
                 )
             }
         }
 
-    override suspend fun updateCourse(id: Long, params: AdminCourseUpdateParams): AppResult<Unit> =
+    override suspend fun updateCourse(
+        id: Long,
+        params: AdminCourseUpdateParams,
+    ): AppResult<Unit> =
         guard.guardOrError("academy.core") {
             safeApiCall {
                 api.updateCourse(
@@ -107,8 +112,8 @@ class AdminAcademyRepositoryImpl(
                         discountedPrice = params.discountedPrice,
                         isPublished = params.isPublished,
                         requiresProjectSubmission = params.requiresProjectSubmission,
-                        cohortStartDate = params.cohortStartDate
-                    )
+                        cohortStartDate = params.cohortStartDate,
+                    ),
                 )
             }
         }
@@ -120,7 +125,11 @@ class AdminAcademyRepositoryImpl(
             }
         }
 
-    override suspend fun addSection(courseId: Long, title: String, sortOrder: Int): AppResult<Long> =
+    override suspend fun addSection(
+        courseId: Long,
+        title: String,
+        sortOrder: Int,
+    ): AppResult<Long> =
         guard.guardOrError("academy.core") {
             safeApiCall {
                 api.addSection(courseId, AdminCreateSectionRequestDto(title = title, sortOrder = sortOrder))
@@ -136,24 +145,32 @@ class AdminAcademyRepositoryImpl(
         sortOrder: Int,
         isFreePreview: Boolean,
         subtitleLanguage: String?,
-        subtitleUrl: String?
+        subtitleUrl: String?,
     ): AppResult<Long> =
         guard.guardOrError("academy.core") {
             safeApiCall {
-                val subtitles = if (!subtitleUrl.isNullOrBlank()) {
-                    listOf(
-                    com.kazemieh.network.academy.dto.SubtitleTrackResponse(
-                        subtitleLanguage.orEmpty(),
-                        subtitleUrl
-                    )
-                )
-                } else emptyList()
+                val subtitles =
+                    if (!subtitleUrl.isNullOrBlank()) {
+                        listOf(
+                            com.kazemieh.network.academy.dto.SubtitleTrackResponse(
+                                subtitleLanguage.orEmpty(),
+                                subtitleUrl,
+                            ),
+                        )
+                    } else {
+                        emptyList()
+                    }
                 api.addLesson(
-                    courseId, sectionId,
+                    courseId,
+                    sectionId,
                     AdminCreateLessonRequestDto(
-                        title = title, videoUrl = videoUrl, durationSeconds = durationSeconds,
-                        sortOrder = sortOrder, isFreePreview = isFreePreview, subtitles = subtitles
-                    )
+                        title = title,
+                        videoUrl = videoUrl,
+                        durationSeconds = durationSeconds,
+                        sortOrder = sortOrder,
+                        isFreePreview = isFreePreview,
+                        subtitles = subtitles,
+                    ),
                 )
             }
         }
@@ -162,7 +179,7 @@ class AdminAcademyRepositoryImpl(
         courseId: Long,
         title: String,
         passScore: Int,
-        questions: List<AdminQuizQuestion>
+        questions: List<AdminQuizQuestion>,
     ): AppResult<Unit> =
         guard.guardOrError("academy.quiz") {
             safeApiCall {
@@ -171,16 +188,18 @@ class AdminAcademyRepositoryImpl(
                     AdminUpsertQuizRequestDto(
                         title = title,
                         passScore = passScore,
-                        questions = questions.mapIndexed { i, q ->
-                            QuizQuestionResponse(
-                                index = i,
-                                text = q.text,
-                                options = q.options.mapIndexed { oi, opt ->
-                                    QuizOptionResponse(text = opt, correct = oi == q.correctIndex)
-                                }
-                            )
-                        }
-                    )
+                        questions =
+                            questions.mapIndexed { i, q ->
+                                QuizQuestionResponse(
+                                    index = i,
+                                    text = q.text,
+                                    options =
+                                        q.options.mapIndexed { oi, opt ->
+                                            QuizOptionResponse(text = opt, correct = oi == q.correctIndex)
+                                        },
+                                )
+                            },
+                    ),
                 )
             }
         }
@@ -199,52 +218,80 @@ class AdminAcademyRepositoryImpl(
             }
         }
 
-    override suspend fun addLessonFile(courseId: Long, lessonId: Long, fileBytes: ByteArray, fileName: String, displayName: String): AppResult<Int> =
+    override suspend fun addLessonFile(
+        courseId: Long,
+        lessonId: Long,
+        fileBytes: ByteArray,
+        fileName: String,
+        displayName: String,
+    ): AppResult<Int> =
         guard.guardOrError("academy.core") {
             safeApiCall {
                 api.addLessonFile(courseId, lessonId, fileBytes, fileName, displayName)
             }
         }
 
-    override suspend fun addLessonFileByLink(courseId: Long, lessonId: Long, name: String, url: String, sizeLabel: String?): AppResult<Int> =
+    override suspend fun addLessonFileByLink(
+        courseId: Long,
+        lessonId: Long,
+        name: String,
+        url: String,
+        sizeLabel: String?,
+    ): AppResult<Int> =
         guard.guardOrError("academy.core") {
             safeApiCall {
                 api.addLessonFileByLink(courseId, lessonId, AdminAddLessonFileRequestDto(name = name, url = url, sizeLabel = sizeLabel))
             }
         }
 
-    override suspend fun deleteLessonFile(courseId: Long, lessonId: Long, index: Int): AppResult<Unit> =
+    override suspend fun deleteLessonFile(
+        courseId: Long,
+        lessonId: Long,
+        index: Int,
+    ): AppResult<Unit> =
         guard.guardOrError("academy.core") {
             safeApiCall {
                 api.deleteLessonFile(courseId, lessonId, index)
             }
         }
 
-    override suspend fun getLessonQuiz(courseId: Long, lessonId: Long): AppResult<LessonQuiz?> =
+    override suspend fun getLessonQuiz(
+        courseId: Long,
+        lessonId: Long,
+    ): AppResult<LessonQuiz?> =
         guard.guardOrError("academy.quiz") {
             safeApiCall {
                 api.getLessonQuiz(courseId, lessonId).quiz?.toDomain()
             }
         }
 
-    override suspend fun upsertLessonQuiz(courseId: Long, lessonId: Long, title: String, passScore: Int, questions: List<AdminQuizQuestion>): AppResult<Unit> =
+    override suspend fun upsertLessonQuiz(
+        courseId: Long,
+        lessonId: Long,
+        title: String,
+        passScore: Int,
+        questions: List<AdminQuizQuestion>,
+    ): AppResult<Unit> =
         guard.guardOrError("academy.quiz") {
             safeApiCall {
                 api.upsertLessonQuiz(
-                    courseId, lessonId,
+                    courseId,
+                    lessonId,
                     AdminUpsertLessonQuizRequestDto(
                         title = title,
                         passScore = passScore,
-                        questions = questions.mapIndexed { i, q ->
-                            QuizQuestionResponse(
-                                index = i,
-                                text = q.text,
-                                options = q.options.mapIndexed { oi, opt ->
-                                    QuizOptionResponse(text = opt, correct = oi == q.correctIndex)
-                                }
-                            )
-                        }
-                    )
+                        questions =
+                            questions.mapIndexed { i, q ->
+                                QuizQuestionResponse(
+                                    index = i,
+                                    text = q.text,
+                                    options =
+                                        q.options.mapIndexed { oi, opt ->
+                                            QuizOptionResponse(text = opt, correct = oi == q.correctIndex)
+                                        },
+                                )
+                            },
+                    ),
                 )
             }
         }
@@ -256,66 +303,139 @@ class AdminAcademyRepositoryImpl(
             }
         }
 
-    override suspend fun reviewProjectSubmission(submissionId: Long, status: String, mentorFeedback: String?): AppResult<Unit> =
+    override suspend fun reviewProjectSubmission(
+        submissionId: Long,
+        status: String,
+        mentorFeedback: String?,
+    ): AppResult<Unit> =
         guard.guardOrError("academy.core") {
             safeApiCall {
                 api.reviewProjectSubmission(submissionId, AdminReviewProjectRequestDto(status = status, mentorFeedback = mentorFeedback))
             }
         }
 
-    private fun AdminWaitlistEntryResponse.toDomain() = AdminWaitlistEntry(
-        id = id, userId = userId, notified = notified, createdAt = createdAt, notifiedAt = notifiedAt
-    )
+    private fun AdminWaitlistEntryResponse.toDomain() =
+        AdminWaitlistEntry(
+            id = id,
+            userId = userId,
+            notified = notified,
+            createdAt = createdAt,
+            notifiedAt = notifiedAt,
+        )
 
-    private fun CourseSummaryResponse.toDomain() = CourseSummary(
-        id = id, title = title, slug = slug, thumbnailUrl = thumbnailUrl, instructor = instructor,
-        price = price, discountedPrice = discountedPrice, lessonCount = lessonCount, enrolled = enrolled,
-        courseType = CourseType.from(courseType), format = CourseFormat.from(format), isOnline = isOnline,
-        level = level, jobMarketBadge = jobMarketBadge, freeUpdateBadge = freeUpdateBadge
-    )
+    private fun CourseSummaryResponse.toDomain() =
+        CourseSummary(
+            id = id,
+            title = title,
+            slug = slug,
+            thumbnailUrl = thumbnailUrl,
+            instructor = instructor,
+            price = price,
+            discountedPrice = discountedPrice,
+            lessonCount = lessonCount,
+            enrolled = enrolled,
+            courseType = CourseType.from(courseType),
+            format = CourseFormat.from(format),
+            isOnline = isOnline,
+            level = level,
+            jobMarketBadge = jobMarketBadge,
+            freeUpdateBadge = freeUpdateBadge,
+        )
 
-    private fun LessonResponse.toDomain() = Lesson(
-        id = id, title = title, durationSeconds = durationSeconds, isFreePreview = isFreePreview,
-        videoUrl = videoUrl, completed = completed, lastPositionSeconds = lastPositionSeconds,
-        resourceFiles = resourceFiles.map { LessonFile(it.name, it.url, it.sizeLabel) },
-        hasQuiz = hasQuiz,
-        subtitles = subtitles.map { com.kazemieh.domain.academy.SubtitleTrack(it.language, it.url) }
-    )
+    private fun LessonResponse.toDomain() =
+        Lesson(
+            id = id,
+            title = title,
+            durationSeconds = durationSeconds,
+            isFreePreview = isFreePreview,
+            videoUrl = videoUrl,
+            completed = completed,
+            lastPositionSeconds = lastPositionSeconds,
+            resourceFiles = resourceFiles.map { LessonFile(it.name, it.url, it.sizeLabel) },
+            hasQuiz = hasQuiz,
+            subtitles =
+                subtitles.map {
+                    com.kazemieh.domain.academy
+                        .SubtitleTrack(it.language, it.url)
+                },
+        )
 
-    private fun LessonQuizResponse.toDomain() = LessonQuiz(
-        lessonId = lessonId, title = title, passScore = passScore, alreadyPassed = alreadyPassed,
-        questions = questions.map { q ->
-            com.kazemieh.domain.academy.QuizQuestion(
-                index = q.index, text = q.text,
-                options = q.options.map { com.kazemieh.domain.academy.QuizOption(it.text) }
-            )
-        }
-    )
+    private fun LessonQuizResponse.toDomain() =
+        LessonQuiz(
+            lessonId = lessonId,
+            title = title,
+            passScore = passScore,
+            alreadyPassed = alreadyPassed,
+            questions =
+                questions.map { q ->
+                    com.kazemieh.domain.academy.QuizQuestion(
+                        index = q.index,
+                        text = q.text,
+                        options =
+                            q.options.map {
+                                com.kazemieh.domain.academy
+                                    .QuizOption(it.text)
+                            },
+                    )
+                },
+        )
 
-    private fun ProjectSubmissionResponse.toDomain() = ProjectSubmission(
-        id = id, courseId = courseId, userId = userId, fileUrl = fileUrl, note = note,
-        status = status, mentorFeedback = mentorFeedback, submittedAt = submittedAt,
-        reviewedAt = reviewedAt, userName = userName
-    )
+    private fun ProjectSubmissionResponse.toDomain() =
+        ProjectSubmission(
+            id = id,
+            courseId = courseId,
+            userId = userId,
+            fileUrl = fileUrl,
+            note = note,
+            status = status,
+            mentorFeedback = mentorFeedback,
+            submittedAt = submittedAt,
+            reviewedAt = reviewedAt,
+            userName = userName,
+        )
 
-    private fun SectionResponse.toDomain() = CourseSection(
-        id = id, title = title, lessons = lessons.map { it.toDomain() }
-    )
+    private fun SectionResponse.toDomain() =
+        CourseSection(
+            id = id,
+            title = title,
+            lessons = lessons.map { it.toDomain() },
+        )
 
-    private fun CourseDetailResponse.toDomain() = CourseDetail(
-        id = id, title = title, slug = slug, description = description, thumbnailUrl = thumbnailUrl,
-        instructor = instructor, price = price, discountedPrice = discountedPrice,
-        enrolled = enrolled, progressPercent = progressPercent, sections = sections.map { it.toDomain() },
-        courseType = CourseType.from(courseType), format = CourseFormat.from(format), isOnline = isOnline,
-        level = level, location = location, capacity = capacity, seatsTaken = seatsTaken,
-        seatsRemaining = seatsRemaining, jobMarketBadge = jobMarketBadge, freeUpdateBadge = freeUpdateBadge,
-        instructorBio = instructorBio, instructorSkills = instructorSkills,
-        isFull = isFull, onWaitlist = onWaitlist, productId = productId,
-        requiresProjectSubmission = requiresProjectSubmission,
-        instructorDiscountCode = instructorDiscountCode, totalDurationSeconds = totalDurationSeconds,
-        resourceFileCount = resourceFileCount, hasUnseenUpdate = hasUnseenUpdate,
-        cohortStartDate = cohortStartDate
-    )
+    private fun CourseDetailResponse.toDomain() =
+        CourseDetail(
+            id = id,
+            title = title,
+            slug = slug,
+            description = description,
+            thumbnailUrl = thumbnailUrl,
+            instructor = instructor,
+            price = price,
+            discountedPrice = discountedPrice,
+            enrolled = enrolled,
+            progressPercent = progressPercent,
+            sections = sections.map { it.toDomain() },
+            courseType = CourseType.from(courseType),
+            format = CourseFormat.from(format),
+            isOnline = isOnline,
+            level = level,
+            location = location,
+            capacity = capacity,
+            seatsTaken = seatsTaken,
+            seatsRemaining = seatsRemaining,
+            jobMarketBadge = jobMarketBadge,
+            freeUpdateBadge = freeUpdateBadge,
+            instructorBio = instructorBio,
+            instructorSkills = instructorSkills,
+            isFull = isFull,
+            onWaitlist = onWaitlist,
+            productId = productId,
+            requiresProjectSubmission = requiresProjectSubmission,
+            instructorDiscountCode = instructorDiscountCode,
+            totalDurationSeconds = totalDurationSeconds,
+            resourceFileCount = resourceFileCount,
+            hasUnseenUpdate = hasUnseenUpdate,
+            cohortStartDate = cohortStartDate,
+        )
 
     override suspend fun listOrganizations(): AppResult<List<com.kazemieh.domain.academy.Organization>> =
         guard.guardOrError("academy.core") {
@@ -324,17 +444,33 @@ class AdminAcademyRepositoryImpl(
             }
         }
 
-    override suspend fun createOrganization(name: String, contactEmail: String?): AppResult<com.kazemieh.domain.academy.Organization> =
+    override suspend fun createOrganization(
+        name: String,
+        contactEmail: String?,
+    ): AppResult<com.kazemieh.domain.academy.Organization> =
         guard.guardOrError("academy.core") {
             safeApiCall {
-                api.createOrganization(com.kazemieh.network.academy.dto.CreateOrganizationRequestDto(name, contactEmail)).toDomain()
+                api
+                    .createOrganization(
+                        com.kazemieh.network.academy.dto
+                            .CreateOrganizationRequestDto(name, contactEmail),
+                    ).toDomain()
             }
         }
 
-    override suspend fun buySeats(organizationId: Long, courseId: Long, count: Int): AppResult<List<com.kazemieh.domain.academy.OrganizationSeat>> =
+    override suspend fun buySeats(
+        organizationId: Long,
+        courseId: Long,
+        count: Int,
+    ): AppResult<List<com.kazemieh.domain.academy.OrganizationSeat>> =
         guard.guardOrError("academy.core") {
             safeApiCall {
-                api.buySeats(organizationId, com.kazemieh.network.academy.dto.BuySeatsRequestDto(courseId, count)).map { it.toDomain() }
+                api
+                    .buySeats(
+                        organizationId,
+                        com.kazemieh.network.academy.dto
+                            .BuySeatsRequestDto(courseId, count),
+                    ).map { it.toDomain() }
             }
         }
 
@@ -345,10 +481,19 @@ class AdminAcademyRepositoryImpl(
             }
         }
 
-    override suspend fun assignSeat(organizationId: Long, courseId: Long, email: String): AppResult<com.kazemieh.domain.academy.OrganizationSeat> =
+    override suspend fun assignSeat(
+        organizationId: Long,
+        courseId: Long,
+        email: String,
+    ): AppResult<com.kazemieh.domain.academy.OrganizationSeat> =
         guard.guardOrError("academy.core") {
             safeApiCall {
-                api.assignSeat(organizationId, com.kazemieh.network.academy.dto.AssignSeatRequestDto(courseId, email)).toDomain()
+                api
+                    .assignSeat(
+                        organizationId,
+                        com.kazemieh.network.academy.dto
+                            .AssignSeatRequestDto(courseId, email),
+                    ).toDomain()
             }
         }
 
@@ -359,25 +504,52 @@ class AdminAcademyRepositoryImpl(
             }
         }
 
-    override suspend fun reviewRefundRequest(id: Long, approve: Boolean, adminNote: String?): AppResult<com.kazemieh.domain.academy.AdminCourseRefundRequest> =
+    override suspend fun reviewRefundRequest(
+        id: Long,
+        approve: Boolean,
+        adminNote: String?,
+    ): AppResult<com.kazemieh.domain.academy.AdminCourseRefundRequest> =
         guard.guardOrError("academy.core") {
             safeApiCall {
-                api.reviewRefundRequest(id, com.kazemieh.network.academy.dto.AdminReviewRefundRequestDto(approve, adminNote)).toDomain()
+                api
+                    .reviewRefundRequest(
+                        id,
+                        com.kazemieh.network.academy.dto
+                            .AdminReviewRefundRequestDto(approve, adminNote),
+                    ).toDomain()
             }
         }
 
-    private fun com.kazemieh.network.academy.dto.OrganizationResponse.toDomain() = com.kazemieh.domain.academy.Organization(
-        id = id, name = name, contactEmail = contactEmail, createdAt = createdAt
-    )
+    private fun com.kazemieh.network.academy.dto.OrganizationResponse.toDomain() =
+        com.kazemieh.domain.academy.Organization(
+            id = id,
+            name = name,
+            contactEmail = contactEmail,
+            createdAt = createdAt,
+        )
 
-    private fun com.kazemieh.network.academy.dto.SeatResponse.toDomain() = com.kazemieh.domain.academy.OrganizationSeat(
-        id = id, organizationId = organizationId, courseId = courseId,
-        assignedUserId = assignedUserId, assignedEmail = assignedEmail, assignedAt = assignedAt
-    )
+    private fun com.kazemieh.network.academy.dto.SeatResponse.toDomain() =
+        com.kazemieh.domain.academy.OrganizationSeat(
+            id = id,
+            organizationId = organizationId,
+            courseId = courseId,
+            assignedUserId = assignedUserId,
+            assignedEmail = assignedEmail,
+            assignedAt = assignedAt,
+        )
 
-    private fun com.kazemieh.network.academy.dto.AdminCourseRefundRequestResponse.toDomain() = com.kazemieh.domain.academy.AdminCourseRefundRequest(
-        id = id, courseId = courseId, courseTitle = courseTitle, userId = userId, userName = userName,
-        amount = amount, reason = reason, status = status, adminNote = adminNote,
-        createdAt = createdAt, resolvedAt = resolvedAt
-    )
+    private fun com.kazemieh.network.academy.dto.AdminCourseRefundRequestResponse.toDomain() =
+        com.kazemieh.domain.academy.AdminCourseRefundRequest(
+            id = id,
+            courseId = courseId,
+            courseTitle = courseTitle,
+            userId = userId,
+            userName = userName,
+            amount = amount,
+            reason = reason,
+            status = status,
+            adminNote = adminNote,
+            createdAt = createdAt,
+            resolvedAt = resolvedAt,
+        )
 }

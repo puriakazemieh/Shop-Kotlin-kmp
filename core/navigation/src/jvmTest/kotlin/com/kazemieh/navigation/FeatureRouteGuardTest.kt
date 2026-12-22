@@ -11,12 +11,12 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class FeatureRouteGuardTest {
-
     @Test
     fun `disabled direct route is blocked while home and enabled route pass`() {
-        val store = DefaultEffectiveFeatureStore(
-            ResolvedFeatures.fromMap(mapOf("content.blog" to true, "commerce.core" to false))
-        )
+        val store =
+            DefaultEffectiveFeatureStore(
+                ResolvedFeatures.fromMap(mapOf("content.blog" to true, "commerce.core" to false)),
+            )
         val guard = FeatureRouteGuard(store)
         assertEquals(RouteGuardDecision.Allowed, guard.checkRoute("com.kazemieh.common.Screen.HomeGraph"))
         assertEquals(RouteGuardDecision.Allowed, guard.checkRoute("com.kazemieh.common.Screen.BlogList"))
@@ -27,15 +27,16 @@ class FeatureRouteGuardTest {
 
     @Test
     fun `checkRoute with Any screen objects validates type-safe routes`() {
-        val features = mapOf(
-            "commerce.core" to false,
-            "academy.core" to true,
-            "clinic.booking" to false,
-            "psych.tests" to true,
-            "wallet" to false,
-            "admin.mobile" to false,
-            "content.blog" to true
-        )
+        val features =
+            mapOf(
+                "commerce.core" to false,
+                "academy.core" to true,
+                "clinic.booking" to false,
+                "psych.tests" to true,
+                "wallet" to false,
+                "admin.mobile" to false,
+                "content.blog" to true,
+            )
         val store = DefaultEffectiveFeatureStore(ResolvedFeatures.fromMap(features))
         val guard = FeatureRouteGuard(store)
 
@@ -89,11 +90,12 @@ class FeatureRouteGuardTest {
         assertEquals(RouteGuardDecision.Allowed, guard.checkRoute(Screen.ProductDetail("widget")))
 
         // Dynamically update manifest state to toggle off commerce.core
-        val stateRev2 = ManifestBootstrapState.Ready(
-            features = ResolvedFeatures.fromMap(mapOf("commerce.core" to false, "academy.core" to true)),
-            source = ManifestBootstrapSource.REMOTE,
-            etag = "rev-2"
-        )
+        val stateRev2 =
+            ManifestBootstrapState.Ready(
+                features = ResolvedFeatures.fromMap(mapOf("commerce.core" to false, "academy.core" to true)),
+                source = ManifestBootstrapSource.REMOTE,
+                etag = "rev-2",
+            )
         store.update(stateRev2)
 
         // Guard immediately reflects the new disabled state without rebuild
@@ -103,11 +105,12 @@ class FeatureRouteGuardTest {
         assertEquals("commerce.core", blocked.featureId)
 
         // Toggling it back on immediately allows it again
-        val stateRev3 = ManifestBootstrapState.Ready(
-            features = ResolvedFeatures.fromMap(mapOf("commerce.core" to true, "academy.core" to true)),
-            source = ManifestBootstrapSource.REMOTE,
-            etag = "rev-3"
-        )
+        val stateRev3 =
+            ManifestBootstrapState.Ready(
+                features = ResolvedFeatures.fromMap(mapOf("commerce.core" to true, "academy.core" to true)),
+                source = ManifestBootstrapSource.REMOTE,
+                etag = "rev-3",
+            )
         store.update(stateRev3)
         assertTrue(guard.isFeatureEnabled("commerce.core"))
         assertEquals(RouteGuardDecision.Allowed, guard.checkRoute(Screen.ProductDetail("widget")))
@@ -115,11 +118,16 @@ class FeatureRouteGuardTest {
 
     @Test
     fun `deep link path evaluation matches route guard decisions`() {
-        val store = DefaultEffectiveFeatureStore(ResolvedFeatures.fromMap(mapOf(
-            "commerce.core" to false,
-            "academy.core" to false,
-            "clinic.booking" to true
-        )))
+        val store =
+            DefaultEffectiveFeatureStore(
+                ResolvedFeatures.fromMap(
+                    mapOf(
+                        "commerce.core" to false,
+                        "academy.core" to false,
+                        "clinic.booking" to true,
+                    ),
+                ),
+            )
         val guard = FeatureRouteGuard(store)
 
         // Deep links matching blocked feature

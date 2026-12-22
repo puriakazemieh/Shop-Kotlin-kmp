@@ -22,10 +22,11 @@ class PaymentSecurityAuditTest {
 
     @Test
     fun `opaque redirect parser extracts only session token or legacy token while ignoring forged status`() {
-        val parsed = PaymentRedirectLinkParser.parseOpaqueResultUri(
-            "https://shop.example.ir/wp-json/carmilla/v1/api/payments/result" +
-                "?sessionToken=ps_sec023&status=success&amount=1&paid=true&merchant_id=bad"
-        )
+        val parsed =
+            PaymentRedirectLinkParser.parseOpaqueResultUri(
+                "https://shop.example.ir/wp-json/carmilla/v1/api/payments/result" +
+                    "?sessionToken=ps_sec023&status=success&amount=1&paid=true&merchant_id=bad",
+            )
         assertNotNull(parsed)
         assertTrue(parsed.sessionToken == "ps_sec023")
         assertNull(parsed.token)
@@ -37,8 +38,9 @@ class PaymentSecurityAuditTest {
         val authRedacted = "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.secret.sig".redactedForLog()
         assertFalse(authRedacted.contains("eyJhbGci"))
 
-        val merchantRedacted = (
-            "merchant_id=canary-zp-123&client_secret=canary-sec-456&terminal_id=8844"
+        val merchantRedacted =
+            (
+                "merchant_id=canary-zp-123&client_secret=canary-sec-456&terminal_id=8844"
             ).redactedForLog()
         assertFalse(merchantRedacted.contains("canary-zp-123"))
         assertFalse(merchantRedacted.contains("canary-sec-456"))
@@ -47,9 +49,10 @@ class PaymentSecurityAuditTest {
 
     @Test
     fun `stripPaymentResultQueryParams removes forged payment fields while preserving unrelated params`() {
-        val scrubbed = PaymentRedirectLinkParser.stripPaymentResultQueryParams(
-            "?sessionToken=ps_sec020&status=success&amount=1&cart=clear&paid=true&refId=999&utm_source=web"
-        )
+        val scrubbed =
+            PaymentRedirectLinkParser.stripPaymentResultQueryParams(
+                "?sessionToken=ps_sec020&status=success&amount=1&cart=clear&paid=true&refId=999&utm_source=web",
+            )
         assertNotNull(scrubbed)
         assertTrue(scrubbed == "?utm_source=web")
         assertTrue(PaymentRedirectLinkParser.stripPaymentResultQueryParams("?status=success&paid=true") == "")

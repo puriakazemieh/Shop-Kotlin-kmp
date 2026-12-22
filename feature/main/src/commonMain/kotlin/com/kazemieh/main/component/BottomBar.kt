@@ -8,8 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,7 +35,7 @@ import org.jetbrains.compose.resources.stringResource
  * یک «قرص» با پس‌زمینه‌ی surface، حاشیه‌ی line و گوشه‌های ۲۲dp، هر تب آیکن + برچسب.
  * تب انتخاب‌شده پس‌زمینه‌ی accentSoft و رنگ primary می‌گیرد.
  */
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 fun BottomBar(
     modifier: Modifier = Modifier,
@@ -48,45 +46,47 @@ fun BottomBar(
 ) {
     val colors = AppTheme.colors
     Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(Radius.lg))
-            .background(colors.surface)
-            .border(BorderStroke(1.dp, colors.line), RoundedCornerShape(Radius.lg))
-            .padding(7.dp),
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(Radius.lg))
+                .background(colors.surface)
+                .border(BorderStroke(1.dp, colors.line), RoundedCornerShape(Radius.lg))
+                .padding(7.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp)
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         destinations.forEach { destination ->
             BottomBarItem(
                 destination = destination,
                 isSelected = selected == destination,
                 cartItemCount = cartItemCount,
-                onClick = { onSelect(destination) }
+                onClick = { onSelect(destination) },
             )
         }
     }
 }
 
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 private fun BottomBarItem(
     destination: BottomBarDestination,
     isSelected: Boolean,
     cartItemCount: Int,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val colors = AppTheme.colors
     val animatedTint by animateColorAsState(
-        targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant
+        targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
     )
     Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(Radius.button))
-            .background(if (isSelected) colors.accentSoft else Color.Transparent)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 9.dp),
+        modifier =
+            Modifier
+                .clip(RoundedCornerShape(Radius.button))
+                .background(if (isSelected) colors.accentSoft else Color.Transparent)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp)
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         Box(contentAlignment = Alignment.Center) {
             val icon: @Composable () -> Unit = {
@@ -94,7 +94,7 @@ private fun BottomBarItem(
                     painter = painterResource(destination.icon),
                     contentDescription = stringResource(Resources.String.BottomBarDesc),
                     tint = animatedTint,
-                    modifier = Modifier.size(22.dp)
+                    modifier = Modifier.size(22.dp),
                 )
             }
             if (destination == BottomBarDestination.Cart && cartItemCount > 0) {
@@ -104,7 +104,7 @@ private fun BottomBarItem(
                             Text(text = cartItemCount.toString(), fontSize = 9.sp)
                         }
                     },
-                    content = { icon() }
+                    content = { icon() },
                 )
             } else {
                 icon()
@@ -115,7 +115,7 @@ private fun BottomBarItem(
                 text = stringResource(destination.title),
                 color = colors.primary,
                 fontSize = 11.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
             )
         }
     }

@@ -1,6 +1,5 @@
 package com.kazemieh.main
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,12 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -32,24 +28,20 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.kazemieh.cart.CartScreen
-import com.kazemieh.catalog.SearchScreen
 import com.kazemieh.catalog.ProductsOverviewScreen
+import com.kazemieh.catalog.SearchScreen
 import com.kazemieh.common.Screen
-import com.kazemieh.designsystem.AppFont
-import com.kazemieh.designsystem.FontSize
+import com.kazemieh.config.capabilities.EffectiveFeatureStore
+import com.kazemieh.designsystem.brand.BrandConfig
 import com.kazemieh.designsystem.messagebar.ContentWithMessageBar
 import com.kazemieh.designsystem.messagebar.rememberMessageBarState
+import com.kazemieh.designsystem.windowSizeClass
 import com.kazemieh.main.component.BottomBar
 import com.kazemieh.main.component.BottomBarDestination
 import com.kazemieh.main.component.HomeTopBar
 import com.kazemieh.main.component.SideNavRail
 import com.kazemieh.main.component.SideNavRailConfig
 import com.kazemieh.main.component.TitleTopBar
-import com.kazemieh.designsystem.brand.BrandConfig
-import com.kazemieh.config.capabilities.EffectiveFeatureStore
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import com.kazemieh.designsystem.windowSizeClass
 import kotlinx.coroutines.flow.collectLatest
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -101,13 +93,14 @@ fun MainGraphScreen(
     val features by store.features.collectAsState()
     val navController = rememberNavController()
 
-    val visibleDestinations = remember(features) {
-        if (features.isEnabled("commerce.core")) {
-            BottomBarDestination.entries
-        } else {
-            BottomBarDestination.entries.filter { it != BottomBarDestination.Cart }
+    val visibleDestinations =
+        remember(features) {
+            if (features.isEnabled("commerce.core")) {
+                BottomBarDestination.entries
+            } else {
+                BottomBarDestination.entries.filter { it != BottomBarDestination.Cart }
+            }
         }
-    }
 
     // Switch to cart if needed when screen is loaded and commerce is enabled
     LaunchedEffect(showCart, features) {
@@ -122,7 +115,12 @@ fun MainGraphScreen(
     val currentRoute = navController.currentBackStackEntryAsState()
     val selectedDestination by remember {
         derivedStateOf {
-            resolveSelectedDestination(currentRoute.value?.destination?.route.toString())
+            resolveSelectedDestination(
+                currentRoute.value
+                    ?.destination
+                    ?.route
+                    .toString(),
+            )
         }
     }
 
@@ -176,7 +174,7 @@ fun MainGraphScreen(
         NavHost(
             modifier = hostModifier,
             navController = navController,
-            startDestination = Screen.ProductsOverview
+            startDestination = Screen.ProductsOverview,
         ) {
             composable<Screen.ProductsOverview> {
                 ProductsOverviewScreen(
@@ -188,13 +186,13 @@ fun MainGraphScreen(
                     navigateToCourseCatalog = navigateToCourseCatalog,
                     navigateToTherapistDetail = navigateToTherapistDetail,
                     navigateToTherapistCatalog = navigateToTherapistCatalog,
-                    navigateToPsychTestCatalog = navigateToPsychTests
+                    navigateToPsychTestCatalog = navigateToPsychTests,
                 )
             }
             composable<Screen.Search> {
                 SearchScreen(
                     navigateToDetails = navigateToDetails,
-                    navigateToAuth = navigateToAuth
+                    navigateToAuth = navigateToAuth,
                 )
             }
             composable<Screen.Cart> {
@@ -202,58 +200,62 @@ fun MainGraphScreen(
             }
             composable<Screen.Categories> {
                 MoreScreen(
-                    user = MoreScreenUser(
-                        isLoggedIn = state.isLoggedIn,
-                        isAdmin = state.isAdmin && features.isEnabled("admin.mobile"),
-                        userName = state.userName,
-                        userPhone = state.userPhone,
-                    ),
-                    flags = MoreScreenFlags(
-                        showAcademy = features.isEnabled("academy.core"),
-                        showClinic = features.isEnabled("clinic.booking"),
-                        showPsychTests = features.isEnabled("psych.tests"),
-                        showComparison = features.isEnabled("commerce.physical"),
-                        showFreeCourses = features.isEnabled("academy.core"),
-                        showBundles = features.isEnabled("commerce.core"),
-                        showRecurringOrders = features.isEnabled("commerce.core"),
-                        showShoppingAssistant = features.isEnabled("commerce.core"),
-                    ),
-                    actions = MoreScreenActions(
-                        onLoginClick = navigateToAuth,
-                        onEditProfileClick = navigateToProfile,
-                        onCustomerClubClick = navigateToCustomerClub,
-                        onSupportClick = navigateToContactUs,
-                        onSettingsClick = navigateToSettings,
-                        onAdminPanelClick = navigateToAdminPanel,
-                        onMyCoursesClick = navigateToMyCourses,
-                        onBrowseCoursesClick = navigateToCourseCatalog,
-                        onCertificatesClick = navigateToCertificates,
-                        onMyAppointmentsClick = navigateToMyAppointments,
-                        onBrowseTherapistsClick = navigateToTherapistCatalog,
-                        onPsychTestsClick = navigateToPsychTests,
-                        onComparisonClick = navigateToComparison,
-                        onFreeCoursesClick = navigateToFreeCourses,
-                        onBundlesClick = navigateToBundles,
-                        onReferralClick = navigateToReferral,
-                        onRecurringOrdersClick = navigateToRecurringOrders,
-                        onMembershipClick = navigateToMembership,
-                        onShoppingAssistantClick = navigateToShoppingAssistant,
-                        onPlacementQuizClick = navigateToPlacementQuiz,
-                        onCertificateVerifyClick = navigateToCertificateVerify,
-                        onHomeworkClick = navigateToHomework,
-                        onJournalClick = navigateToJournal,
-                        onTherapistMatchClick = navigateToTherapistMatch,
-                    ),
+                    user =
+                        MoreScreenUser(
+                            isLoggedIn = state.isLoggedIn,
+                            isAdmin = state.isAdmin && features.isEnabled("admin.mobile"),
+                            userName = state.userName,
+                            userPhone = state.userPhone,
+                        ),
+                    flags =
+                        MoreScreenFlags(
+                            showAcademy = features.isEnabled("academy.core"),
+                            showClinic = features.isEnabled("clinic.booking"),
+                            showPsychTests = features.isEnabled("psych.tests"),
+                            showComparison = features.isEnabled("commerce.physical"),
+                            showFreeCourses = features.isEnabled("academy.core"),
+                            showBundles = features.isEnabled("commerce.core"),
+                            showRecurringOrders = features.isEnabled("commerce.core"),
+                            showShoppingAssistant = features.isEnabled("commerce.core"),
+                        ),
+                    actions =
+                        MoreScreenActions(
+                            onLoginClick = navigateToAuth,
+                            onEditProfileClick = navigateToProfile,
+                            onCustomerClubClick = navigateToCustomerClub,
+                            onSupportClick = navigateToContactUs,
+                            onSettingsClick = navigateToSettings,
+                            onAdminPanelClick = navigateToAdminPanel,
+                            onMyCoursesClick = navigateToMyCourses,
+                            onBrowseCoursesClick = navigateToCourseCatalog,
+                            onCertificatesClick = navigateToCertificates,
+                            onMyAppointmentsClick = navigateToMyAppointments,
+                            onBrowseTherapistsClick = navigateToTherapistCatalog,
+                            onPsychTestsClick = navigateToPsychTests,
+                            onComparisonClick = navigateToComparison,
+                            onFreeCoursesClick = navigateToFreeCourses,
+                            onBundlesClick = navigateToBundles,
+                            onReferralClick = navigateToReferral,
+                            onRecurringOrdersClick = navigateToRecurringOrders,
+                            onMembershipClick = navigateToMembership,
+                            onShoppingAssistantClick = navigateToShoppingAssistant,
+                            onPlacementQuizClick = navigateToPlacementQuiz,
+                            onCertificateVerifyClick = navigateToCertificateVerify,
+                            onHomeworkClick = navigateToHomework,
+                            onJournalClick = navigateToJournal,
+                            onTherapistMatchClick = navigateToTherapistMatch,
+                        ),
                 )
             }
         }
     }
 
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface)
-            .systemBarsPadding()
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surface)
+                .systemBarsPadding(),
     ) {
         if (isLarge) {
             // ----- چیدمانِ صفحاتِ بزرگ (تبلت/لپ‌تاپ/دسکتاپ/وب): نوارِ کناری به‌جای نوارِ پایین -----
@@ -262,23 +264,25 @@ fun MainGraphScreen(
                     cartItemCount = state.cartItemCount,
                     selected = selectedDestination,
                     onSelect = onSelectDestination,
-                    config = SideNavRailConfig(
-                        expanded = window.isExpanded,
-                        destinations = visibleDestinations,
-                    ),
+                    config =
+                        SideNavRailConfig(
+                            expanded = window.isExpanded,
+                            destinations = visibleDestinations,
+                        ),
                 )
                 Scaffold(
                     modifier = Modifier.weight(1f),
                     containerColor = MaterialTheme.colorScheme.surface,
-                    topBar = topBar
+                    topBar = topBar,
                 ) { padding ->
                     ContentWithMessageBar(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(
-                                top = padding.calculateTopPadding(),
-                                bottom = padding.calculateBottomPadding()
-                            ),
+                        modifier =
+                            Modifier
+                                .fillMaxSize()
+                                .padding(
+                                    top = padding.calculateTopPadding(),
+                                    bottom = padding.calculateBottomPadding(),
+                                ),
                         messageBarState = messageBarState,
                     ) {
                         tabNavHost(Modifier.fillMaxSize())
@@ -289,15 +293,16 @@ fun MainGraphScreen(
             // ----- چیدمانِ موبایل: نوارِ پایینِ شناور -----
             Scaffold(
                 containerColor = MaterialTheme.colorScheme.surface,
-                topBar = topBar
+                topBar = topBar,
             ) { padding ->
                 ContentWithMessageBar(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(
-                            top = padding.calculateTopPadding(),
-                            bottom = padding.calculateBottomPadding()
-                        ),
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(
+                                top = padding.calculateTopPadding(),
+                                bottom = padding.calculateBottomPadding(),
+                            ),
                     messageBarState = messageBarState,
                 ) {
                     Column(modifier = Modifier.fillMaxSize()) {
@@ -305,16 +310,17 @@ fun MainGraphScreen(
 
                         Spacer(modifier = Modifier.height(12.dp))
                         Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(all = 12.dp),
-                            contentAlignment = Alignment.Center
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(all = 12.dp),
+                            contentAlignment = Alignment.Center,
                         ) {
                             BottomBar(
                                 cartItemCount = state.cartItemCount,
                                 selected = selectedDestination,
                                 onSelect = onSelectDestination,
-                                destinations = visibleDestinations
+                                destinations = visibleDestinations,
                             )
                         }
                     }
@@ -324,10 +330,11 @@ fun MainGraphScreen(
     }
 }
 
-private fun resolveSelectedDestination(route: String): BottomBarDestination = when {
-    route.contains(BottomBarDestination.ProductsOverview.screen.toString()) -> BottomBarDestination.ProductsOverview
-    route.contains(BottomBarDestination.Search.screen.toString()) -> BottomBarDestination.Search
-    route.contains(BottomBarDestination.Cart.screen.toString()) -> BottomBarDestination.Cart
-    route.contains(BottomBarDestination.More.screen.toString()) -> BottomBarDestination.More
-    else -> BottomBarDestination.ProductsOverview
-}
+private fun resolveSelectedDestination(route: String): BottomBarDestination =
+    when {
+        route.contains(BottomBarDestination.ProductsOverview.screen.toString()) -> BottomBarDestination.ProductsOverview
+        route.contains(BottomBarDestination.Search.screen.toString()) -> BottomBarDestination.Search
+        route.contains(BottomBarDestination.Cart.screen.toString()) -> BottomBarDestination.Cart
+        route.contains(BottomBarDestination.More.screen.toString()) -> BottomBarDestination.More
+        else -> BottomBarDestination.ProductsOverview
+    }

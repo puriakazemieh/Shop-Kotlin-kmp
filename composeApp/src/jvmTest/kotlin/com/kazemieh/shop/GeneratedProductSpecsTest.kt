@@ -13,7 +13,6 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class GeneratedProductSpecsTest {
-
     @Test
     fun `all configured SKUs are generated and available in specs map`() {
         val expectedSkus = listOf("academy", "atris", "carmila", "chronos", "psych", "wp")
@@ -60,22 +59,24 @@ class GeneratedProductSpecsTest {
         val catalog = FeatureCatalog()
 
         // Remote manifest attempts to aggressively enable features outside chronos ceiling
-        val remoteManifest = FeatureManifest(
-            schemaVersion = 1,
-            manifestVersion = "v2026-remote",
-            backendKind = BackendKind.WORDPRESS,
-            tenantId = "local-default",
-            features = mapOf(
-                "content.blog" to true,
-                "commerce.core" to true,
-                "commerce.physical" to true,
-                "commerce.digital" to true,
-                "wallet" to true,
-                "academy.core" to true,
-                "psych.tests" to true,
-                "clinic.booking" to true
+        val remoteManifest =
+            FeatureManifest(
+                schemaVersion = 1,
+                manifestVersion = "v2026-remote",
+                backendKind = BackendKind.WORDPRESS,
+                tenantId = "local-default",
+                features =
+                    mapOf(
+                        "content.blog" to true,
+                        "commerce.core" to true,
+                        "commerce.physical" to true,
+                        "commerce.digital" to true,
+                        "wallet" to true,
+                        "academy.core" to true,
+                        "psych.tests" to true,
+                        "clinic.booking" to true,
+                    ),
             )
-        )
 
         val resolvedByCatalog = catalog.resolve(remoteManifest)
         val effectiveFeatures = ceiling.apply(resolvedByCatalog)
@@ -102,7 +103,7 @@ class GeneratedProductSpecsTest {
             for (forbidden in forbiddenSubstrings) {
                 assertFalse(
                     serialized.contains("$forbidden=") || serialized.contains("$forbidden:"),
-                    "Spec for $sku contains potential secret pattern: $forbidden"
+                    "Spec for $sku contains potential secret pattern: $forbidden",
                 )
             }
         }
@@ -150,8 +151,10 @@ class GeneratedProductSpecsTest {
             assertEquals(spec.backendProfile.apiRoot, ns.origin)
 
             val expectedFingerprint =
-            "${spec.backendProfile.kind}|${spec.tenant.id}|" +
-                spec.backendProfile.apiRoot.removeSuffix("/").lowercase()
+                "${spec.backendProfile.kind}|${spec.tenant.id}|" +
+                    spec.backendProfile.apiRoot
+                        .removeSuffix("/")
+                        .lowercase()
             assertEquals(expectedFingerprint, ns.fingerprint)
 
             val sessionKey = ns.key("authToken")

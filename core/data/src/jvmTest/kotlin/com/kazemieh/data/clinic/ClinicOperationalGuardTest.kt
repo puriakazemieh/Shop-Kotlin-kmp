@@ -34,60 +34,67 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class ClinicOperationalGuardTest {
-
     private lateinit var server: HttpServer
     private val requestCount = AtomicInteger(0)
     private val requestHeadersList = mutableListOf<Map<String, String>>()
     private val originalBaseUrl = ApiConfig.baseUrlOverride
 
-    private val namespace = PrivateSessionNamespace(
-        backendKind = BackendKind.WORDPRESS,
-        tenantId = "clinic-guard-test",
-        origin = "http://127.0.0.1"
-    )
+    private val namespace =
+        PrivateSessionNamespace(
+            backendKind = BackendKind.WORDPRESS,
+            tenantId = "clinic-guard-test",
+            origin = "http://127.0.0.1",
+        )
 
-    private val testAssetUrlResolver = object : AssetUrlResolver {
-        override fun resolve(path: String): String = path
-    }
+    private val testAssetUrlResolver =
+        object : AssetUrlResolver {
+            override fun resolve(path: String): String = path
+        }
 
     private var activeKoinApp: KoinApplication? = null
 
     private fun createKoin(testModule: Module): Koin {
         activeKoinApp?.close()
-        val app = koinApplication {
-            modules(networkModule, dataModule, platformModule(), testModule)
-        }
+        val app =
+            koinApplication {
+                modules(networkModule, dataModule, platformModule(), testModule)
+            }
         activeKoinApp = app
         return app.koin
     }
 
-    private fun resolveClinicResponseBody(path: String): String = when {
-        path.contains("/api/therapists/sample-therapist") ->
-            "{\"id\":1,\"name\":\"Dr. Sara\",\"slug\":\"sample-therapist\",\"specialty\":\"CBT\",\"sessionPr" +
-            "ice\":500000.0,\"sessionDurationMinutes\":50,\"slots\":[]}"
-        path.contains("/api/therapists") -> """[]"""
-        path.contains("/api/clinic/my-appointments") -> """[]"""
-        path.contains("/api/clinic/appointments/1/receipt") ->
-            "{\"appointmentId\":1,\"patientName\":\"Ali\",\"therapistName\":\"Dr. Sara\",\"therapistSpec" +
-            "ialty\":\"CBT\",\"sessionMode\":\"ONLINE\",\"sessionDate\":\"2026-11-22\",\"sessionDurationM" +
-            "inutes\":50,\"amountPaid\":500000.0}"
-        path.contains("/api/clinic/therapists/1/messages") -> """[]"""
-        path.contains("/api/clinic/therapists/1/messaging-status") ->
-            """{"therapistId":1,"active":true,"freeMessagesRemaining":5}"""
-        path.contains("/api/clinic/homework") -> """[]"""
-        path.contains("/api/clinic/journal") -> """[]"""
-        path.contains("/api/clinic/therapist-match/questions") -> """[]"""
-        path.contains("/api/admin/therapists/1/patients/2/messages") -> """[]"""
-        path.contains("/api/admin/therapists/appointments") -> """[]"""
-        path.contains("/api/admin/therapists") -> """[]"""
-        else -> "{}"
-    }
+    private fun resolveClinicResponseBody(path: String): String =
+        when {
+            path.contains("/api/therapists/sample-therapist") ->
+                "{\"id\":1,\"name\":\"Dr. Sara\",\"slug\":\"sample-therapist\",\"specialty\":\"CBT\",\"sessionPr" +
+                    "ice\":500000.0,\"sessionDurationMinutes\":50,\"slots\":[]}"
+            path.contains("/api/therapists") -> """[]"""
+            path.contains("/api/clinic/my-appointments") -> """[]"""
+            path.contains("/api/clinic/appointments/1/receipt") ->
+                "{\"appointmentId\":1,\"patientName\":\"Ali\",\"therapistName\":\"Dr. Sara\",\"therapistSpec" +
+                    "ialty\":\"CBT\",\"sessionMode\":\"ONLINE\",\"sessionDate\":\"2026-11-22\",\"sessionDurationM" +
+                    "inutes\":50,\"amountPaid\":500000.0}"
+            path.contains("/api/clinic/therapists/1/messages") -> """[]"""
+            path.contains("/api/clinic/therapists/1/messaging-status") ->
+                """{"therapistId":1,"active":true,"freeMessagesRemaining":5}"""
+            path.contains("/api/clinic/homework") -> """[]"""
+            path.contains("/api/clinic/journal") -> """[]"""
+            path.contains("/api/clinic/therapist-match/questions") -> """[]"""
+            path.contains("/api/admin/therapists/1/patients/2/messages") -> """[]"""
+            path.contains("/api/admin/therapists/appointments") -> """[]"""
+            path.contains("/api/admin/therapists") -> """[]"""
+            else -> "{}"
+        }
 
     private fun isForbiddenAppointmentPath(path: String): Boolean =
         path.contains("/api/clinic/appointments/999/cancel") ||
             path.contains("/api/clinic/appointments/999/receipt")
 
-    private fun assertBlockedByFeature(result: AppResult<*>, featureId: String, label: String) {
+    private fun assertBlockedByFeature(
+        result: AppResult<*>,
+        featureId: String,
+        label: String,
+    ) {
         assertIs<AppResult.Error>(result)
         assertEquals(403, result.code)
         assertTrue(result.message.toString().contains(featureId))
@@ -108,11 +115,12 @@ class ClinicOperationalGuardTest {
                 requestHeadersList.add(headersMap)
             }
 
-            val (status, responseBody) = if (isForbiddenAppointmentPath(path)) {
-                403 to """{"message":"Access denied: appointment belongs to another patient"}"""
-            } else {
-                200 to resolveClinicResponseBody(path)
-            }
+            val (status, responseBody) =
+                if (isForbiddenAppointmentPath(path)) {
+                    403 to """{"message":"Access denied: appointment belongs to another patient"}"""
+                } else {
+                    200 to resolveClinicResponseBody(path)
+                }
 
             exchange.responseHeaders.add("Content-Type", "application/json")
             val bytes = responseBody.toByteArray(Charsets.UTF_8)
@@ -134,281 +142,247 @@ class ClinicOperationalGuardTest {
     }
 
     @Test
-    fun `when clinic is disabled in DI then repositories emit 0 requests to transport and fail closed`() = runBlocking {
-        val fallback = ResolvedFeatures.fromMap(mapOf("clinic.booking" to false, "clinic.messaging" to false))
-        val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(fallback)
-        val testModule = module {
-            single<EffectiveFeatureStore> { store }
-            single { FeatureUseCaseGuard(store) }
-            single { namespace }
-            single<AssetUrlResolver> { testAssetUrlResolver }
-        }
-        val koin = createKoin(testModule)
-        val clinicRepo = koin.get<ClinicRepository>()
-        val adminClinicRepo = koin.get<AdminClinicRepository>()
+    fun `when clinic is disabled in DI then repositories emit 0 requests to transport and fail closed`() =
+        runBlocking {
+            val fallback = ResolvedFeatures.fromMap(mapOf("clinic.booking" to false, "clinic.messaging" to false))
+            val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(fallback)
+            val testModule =
+                module {
+                    single<EffectiveFeatureStore> { store }
+                    single { FeatureUseCaseGuard(store) }
+                    single { namespace }
+                    single<AssetUrlResolver> { testAssetUrlResolver }
+                }
+            val koin = createKoin(testModule)
+            val clinicRepo = koin.get<ClinicRepository>()
+            val adminClinicRepo = koin.get<AdminClinicRepository>()
 
-        assertBlockedByFeature(clinicRepo.getTherapists(), "clinic.booking", "getTherapists")
-        assertBlockedByFeature(clinicRepo.getTherapist("sample-therapist"), "clinic.booking", "getTherapist")
-        assertBlockedByFeature(clinicRepo.getMyAppointments(), "clinic.booking", "getMyAppointments")
-        assertBlockedByFeature(clinicRepo.listMessages(1L), "clinic.messaging", "listMessages")
-        assertBlockedByFeature(clinicRepo.myHomework(), "clinic.booking", "myHomework")
-        assertBlockedByFeature(clinicRepo.myJournal(), "clinic.booking", "myJournal")
-        assertBlockedByFeature(clinicRepo.matchQuestions(), "clinic.booking", "matchQuestions")
-        assertBlockedByFeature(adminClinicRepo.listTherapists(), "clinic.booking", "Admin listTherapists")
-        assertBlockedByFeature(adminClinicRepo.listAppointments(), "clinic.booking", "Admin listAppointments")
-        assertBlockedByFeature(
-            adminClinicRepo.listMessagesWithPatient(1L, 2L),
-            "clinic.messaging",
-            "Admin listMessagesWithPatient"
-        )
+            assertBlockedByFeature(clinicRepo.getTherapists(), "clinic.booking", "getTherapists")
+            assertBlockedByFeature(clinicRepo.getTherapist("sample-therapist"), "clinic.booking", "getTherapist")
+            assertBlockedByFeature(clinicRepo.getMyAppointments(), "clinic.booking", "getMyAppointments")
+            assertBlockedByFeature(clinicRepo.listMessages(1L), "clinic.messaging", "listMessages")
+            assertBlockedByFeature(clinicRepo.myHomework(), "clinic.booking", "myHomework")
+            assertBlockedByFeature(clinicRepo.myJournal(), "clinic.booking", "myJournal")
+            assertBlockedByFeature(clinicRepo.matchQuestions(), "clinic.booking", "matchQuestions")
+            assertBlockedByFeature(adminClinicRepo.listTherapists(), "clinic.booking", "Admin listTherapists")
+            assertBlockedByFeature(adminClinicRepo.listAppointments(), "clinic.booking", "Admin listAppointments")
+            assertBlockedByFeature(
+                adminClinicRepo.listMessagesWithPatient(1L, 2L),
+                "clinic.messaging",
+                "Admin listMessagesWithPatient",
+            )
+        }
+
+    @Test
+    fun `when clinic is enabled then valid requests reach transport and increment request counter`() =
+        runBlocking {
+            val store: EffectiveFeatureStore =
+                DefaultEffectiveFeatureStore(
+                    ResolvedFeatures.fromMap(
+                        mapOf(
+                            "admin.mobile" to true,
+                            "clinic.booking" to true,
+                            "clinic.messaging" to true,
+                        ),
+                    ),
+                )
+            val guard = FeatureUseCaseGuard(store)
+
+            val testModule =
+                module {
+                    single<EffectiveFeatureStore> { store }
+                    single { guard }
+                    single { namespace }
+                    single<AssetUrlResolver> { testAssetUrlResolver }
+                }
+
+            val koin = createKoin(testModule)
+
+            val tokenManager = koin.get<TokenManager>()
+            tokenManager.saveTokens("synthetic-clinic-bearer-token", "synthetic-clinic-refresh-token")
+
+            val clinicRepo = koin.get<ClinicRepository>()
+            val adminClinicRepo = koin.get<AdminClinicRepository>()
+
+            assertForwarded(clinicRepo.getTherapists(), 1, "clinic.booking getTherapists")
+            assertForwarded(clinicRepo.getMyAppointments(), 2, "clinic.booking getMyAppointments")
+            assertForwarded(clinicRepo.listMessages(1L), 3, "clinic.messaging listMessages")
+            assertForwarded(clinicRepo.myHomework(), 4, "clinic.booking myHomework")
+            assertForwarded(adminClinicRepo.listTherapists(), 5, "clinic.booking admin listTherapists")
+            assertForwarded(
+                adminClinicRepo.listMessagesWithPatient(1L, 2L),
+                6,
+                "clinic.messaging admin listMessagesWithPatient",
+            )
+        }
+
+    private fun assertForwarded(
+        result: AppResult<*>,
+        expectedCount: Int,
+        label: String,
+    ) {
+        assertIs<AppResult.Success<*>>(result)
+        assertEquals(expectedCount, requestCount.get(), "Enabled $label must forward to transport ($expectedCount)")
+    }
+
+    private fun assertBlockedAtCount(
+        result: AppResult<*>,
+        featureId: String,
+        expectedCount: Int,
+    ) {
+        assertIs<AppResult.Error>(result)
+        assertEquals(403, result.code)
+        assertTrue(result.message.toString().contains(featureId))
+        assertEquals(expectedCount, requestCount.get(), "Disabled $featureId must keep count at $expectedCount")
     }
 
     @Test
-    fun `when clinic is enabled then valid requests reach transport and increment request counter`() = runBlocking {
-        val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
-            ResolvedFeatures.fromMap(
-                mapOf(
-                    "admin.mobile" to true,
-                    "clinic.booking" to true,
-                    "clinic.messaging" to true
+    fun `hierarchy of clinic sub-features - messaging disabled while clinic booking is enabled`() =
+        runBlocking {
+            val store: EffectiveFeatureStore =
+                DefaultEffectiveFeatureStore(
+                    ResolvedFeatures.fromMap(
+                        mapOf(
+                            "clinic.booking" to true,
+                            "clinic.messaging" to false,
+                        ),
+                    ),
                 )
-            )
-        )
-        val guard = FeatureUseCaseGuard(store)
+            val guard = FeatureUseCaseGuard(store)
 
-        val testModule = module {
-            single<EffectiveFeatureStore> { store }
-            single { guard }
-            single { namespace }
-            single<AssetUrlResolver> { testAssetUrlResolver }
+            val testModule =
+                module {
+                    single<EffectiveFeatureStore> { store }
+                    single { guard }
+                    single { namespace }
+                    single<AssetUrlResolver> { testAssetUrlResolver }
+                }
+
+            val koin = createKoin(testModule)
+            val clinicRepo = koin.get<ClinicRepository>()
+            val adminClinicRepo = koin.get<AdminClinicRepository>()
+
+            assertForwarded(clinicRepo.getTherapists(), 1, "clinic.booking getTherapists")
+            assertBlockedAtCount(clinicRepo.listMessages(1L), "clinic.messaging", 1)
+            assertBlockedAtCount(clinicRepo.sendMessage(1L, "Hello doctor"), "clinic.messaging", 1)
+            assertBlockedAtCount(clinicRepo.messagingStatus(1L), "clinic.messaging", 1)
+            assertBlockedAtCount(adminClinicRepo.listMessagesWithPatient(1L, 2L), "clinic.messaging", 1)
         }
-
-        val koin = createKoin(testModule)
-
-        val tokenManager = koin.get<TokenManager>()
-        tokenManager.saveTokens("synthetic-clinic-bearer-token", "synthetic-clinic-refresh-token")
-
-        val clinicRepo = koin.get<ClinicRepository>()
-        val adminClinicRepo = koin.get<AdminClinicRepository>()
-
-        // 1. getTherapists call with feature enabled
-        val therapistsResult = clinicRepo.getTherapists()
-        assertIs<AppResult.Success<*>>(therapistsResult)
-        assertEquals(
-            1, requestCount.get(),
-            "Enabled clinic.booking must forward getTherapists request to transport (count=1)"
-        )
-
-        // 2. getMyAppointments call with feature enabled
-        val appointmentsResult = clinicRepo.getMyAppointments()
-        assertIs<AppResult.Success<*>>(appointmentsResult)
-        assertEquals(
-            2, requestCount.get(),
-            "Enabled clinic.booking must forward getMyAppointments request to transport (count=2)"
-        )
-
-        // 3. listMessages call with feature enabled
-        val messagesResult = clinicRepo.listMessages(1L)
-        assertIs<AppResult.Success<*>>(messagesResult)
-        assertEquals(
-            3, requestCount.get(),
-            "Enabled clinic.messaging must forward listMessages request to transport (count=3)"
-        )
-
-        // 4. myHomework call with feature enabled
-        val homeworkResult = clinicRepo.myHomework()
-        assertIs<AppResult.Success<*>>(homeworkResult)
-        assertEquals(
-            4, requestCount.get(),
-            "Enabled clinic.booking must forward myHomework request to transport (count=4)"
-        )
-
-        // 5. admin clinic listTherapists call with feature enabled
-        val adminTherapistsResult = adminClinicRepo.listTherapists()
-        assertIs<AppResult.Success<*>>(adminTherapistsResult)
-        assertEquals(
-            5, requestCount.get(),
-            "Enabled clinic.booking must forward admin listTherapists to transport (count=5)"
-        )
-
-        // 6. admin clinic listMessagesWithPatient call with feature enabled
-        val adminMessagesResult = adminClinicRepo.listMessagesWithPatient(1L, 2L)
-        assertIs<AppResult.Success<*>>(adminMessagesResult)
-        assertEquals(
-            6, requestCount.get(),
-            "Enabled clinic.messaging must forward admin listMessagesWithPatient to transport (count=6)"
-        )
-    }
-
-    @Test
-    fun `hierarchy of clinic sub-features - messaging disabled while clinic booking is enabled`() = runBlocking {
-        val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
-            ResolvedFeatures.fromMap(
-                mapOf(
-                    "clinic.booking" to true,
-                    "clinic.messaging" to false
-                )
-            )
-        )
-        val guard = FeatureUseCaseGuard(store)
-
-        val testModule = module {
-            single<EffectiveFeatureStore> { store }
-            single { guard }
-            single { namespace }
-            single<AssetUrlResolver> { testAssetUrlResolver }
-        }
-
-        val koin = createKoin(testModule)
-
-        val clinicRepo = koin.get<ClinicRepository>()
-        val adminClinicRepo = koin.get<AdminClinicRepository>()
-
-        // 1. Booking call succeeds and produces 1 request
-        val therapistsResult = clinicRepo.getTherapists()
-        assertIs<AppResult.Success<*>>(therapistsResult)
-        assertEquals(1, requestCount.get(), "Enabled clinic.booking must increment transport count to 1")
-
-        // 2. Messaging call fails closed with 403 and produces 0 additional requests
-        val messagesResult = clinicRepo.listMessages(1L)
-        assertIs<AppResult.Error>(messagesResult)
-        assertEquals(403, messagesResult.code)
-        assertTrue(messagesResult.message.toString().contains("clinic.messaging"))
-        assertEquals(
-            1, requestCount.get(),
-            "Disabled clinic.messaging must produce 0 additional requests (count stays 1)"
-        )
-
-        // 3. Messaging send call fails closed with 403 and produces 0 additional requests
-        val sendResult = clinicRepo.sendMessage(1L, "Hello doctor")
-        assertIs<AppResult.Error>(sendResult)
-        assertEquals(403, sendResult.code)
-        assertTrue(sendResult.message.toString().contains("clinic.messaging"))
-        assertEquals(
-            1, requestCount.get(),
-            "Disabled clinic.messaging must produce 0 additional requests (count stays 1)"
-        )
-
-        // 4. Messaging status call fails closed with 403 and produces 0 additional requests
-        val statusResult = clinicRepo.messagingStatus(1L)
-        assertIs<AppResult.Error>(statusResult)
-        assertEquals(403, statusResult.code)
-        assertTrue(statusResult.message.toString().contains("clinic.messaging"))
-        assertEquals(
-            1, requestCount.get(),
-            "Disabled clinic.messaging must produce 0 additional requests (count stays 1)"
-        )
-
-        // 5. Admin messaging call fails closed with 403 and produces 0 additional requests
-        val adminMsgResult = adminClinicRepo.listMessagesWithPatient(1L, 2L)
-        assertIs<AppResult.Error>(adminMsgResult)
-        assertEquals(403, adminMsgResult.code)
-        assertTrue(adminMsgResult.message.toString().contains("clinic.messaging"))
-        assertEquals(
-            1, requestCount.get(),
-            "Disabled clinic.messaging must produce 0 additional requests (count stays 1)"
-        )
-    }
 
     @Test
     fun `auth token is forwarded when enabled and server ownership cannot be bypassed by client toggle`() =
         runBlocking {
-        val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
-            ResolvedFeatures.fromMap(
-                mapOf(
-                    "admin.mobile" to true,
-                    "clinic.booking" to true,
-                    "clinic.messaging" to true
+            val store: EffectiveFeatureStore =
+                DefaultEffectiveFeatureStore(
+                    ResolvedFeatures.fromMap(
+                        mapOf(
+                            "admin.mobile" to true,
+                            "clinic.booking" to true,
+                            "clinic.messaging" to true,
+                        ),
+                    ),
                 )
+            val guard = FeatureUseCaseGuard(store)
+
+            val testModule =
+                module {
+                    single<EffectiveFeatureStore> { store }
+                    single { guard }
+                    single { namespace }
+                    single<AssetUrlResolver> { testAssetUrlResolver }
+                }
+
+            val koin = createKoin(testModule)
+
+            val tokenManager = koin.get<TokenManager>()
+            tokenManager.saveTokens("clinic-bearer-token-xyz", "clinic-refresh-token-xyz")
+
+            val clinicRepo = koin.get<ClinicRepository>()
+
+            // 1. Normal authorized call sends bearer header
+            val therapistsResult = clinicRepo.getTherapists()
+            assertIs<AppResult.Success<*>>(therapistsResult)
+            assertEquals(1, requestCount.get())
+
+            val lastHeaders = synchronized(requestHeadersList) { requestHeadersList.lastOrNull() }
+            val authHeader =
+                lastHeaders
+                    ?.entries
+                    ?.firstOrNull { it.key.equals("Authorization", ignoreCase = true) }
+                    ?.value
+            assertEquals(
+                "Bearer clinic-bearer-token-xyz",
+                authHeader,
+                "Authorization Bearer token must be forwarded on transport",
             )
-        )
-        val guard = FeatureUseCaseGuard(store)
 
-        val testModule = module {
-            single<EffectiveFeatureStore> { store }
-            single { guard }
-            single { namespace }
-            single<AssetUrlResolver> { testAssetUrlResolver }
+            // 2. Call to forbidden appointment (another patient's appointment) - server denies access (HTTP 403)
+            val forbiddenResult = clinicRepo.cancel(999L)
+            assertIs<AppResult.Error>(forbiddenResult)
+            assertEquals(
+                403,
+                forbiddenResult.code,
+                "Server ownership check must reject unauthorized access (403) even when client toggle is true",
+            )
+            assertEquals(
+                2,
+                requestCount.get(),
+                "Request must have reached server where ownership was verified and denied",
+            )
         }
-
-        val koin = createKoin(testModule)
-
-        val tokenManager = koin.get<TokenManager>()
-        tokenManager.saveTokens("clinic-bearer-token-xyz", "clinic-refresh-token-xyz")
-
-        val clinicRepo = koin.get<ClinicRepository>()
-
-        // 1. Normal authorized call sends bearer header
-        val therapistsResult = clinicRepo.getTherapists()
-        assertIs<AppResult.Success<*>>(therapistsResult)
-        assertEquals(1, requestCount.get())
-
-        val lastHeaders = synchronized(requestHeadersList) { requestHeadersList.lastOrNull() }
-        val authHeader = lastHeaders?.entries?.firstOrNull { it.key.equals("Authorization", ignoreCase = true) }?.value
-        assertEquals(
-            "Bearer clinic-bearer-token-xyz", authHeader,
-            "Authorization Bearer token must be forwarded on transport"
-        )
-
-        // 2. Call to forbidden appointment (another patient's appointment) - server denies access (HTTP 403)
-        val forbiddenResult = clinicRepo.cancel(999L)
-        assertIs<AppResult.Error>(forbiddenResult)
-        assertEquals(
-            403, forbiddenResult.code,
-            "Server ownership check must reject unauthorized access (403) even when client toggle is true"
-        )
-        assertEquals(2, requestCount.get(), "Request must have reached server where ownership was verified and denied")
-    }
 
     @Test
     fun `dynamic runtime transition - switching feature store state updates repository guard without DI rebuild`() =
         runBlocking {
-        val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
-            ResolvedFeatures.fromMap(
-                mapOf(
-                    "clinic.booking" to false,
-                    "clinic.messaging" to false
+            val store: EffectiveFeatureStore =
+                DefaultEffectiveFeatureStore(
+                    ResolvedFeatures.fromMap(
+                        mapOf(
+                            "clinic.booking" to false,
+                            "clinic.messaging" to false,
+                        ),
+                    ),
                 )
-            )
-        )
-        val guard = FeatureUseCaseGuard(store)
+            val guard = FeatureUseCaseGuard(store)
 
-        val testModule = module {
-            single<EffectiveFeatureStore> { store }
-            single { guard }
-            single { namespace }
-            single<AssetUrlResolver> { testAssetUrlResolver }
-        }
+            val testModule =
+                module {
+                    single<EffectiveFeatureStore> { store }
+                    single { guard }
+                    single { namespace }
+                    single<AssetUrlResolver> { testAssetUrlResolver }
+                }
 
-        val koin = createKoin(testModule)
-        val clinicRepo = koin.get<ClinicRepository>()
+            val koin = createKoin(testModule)
+            val clinicRepo = koin.get<ClinicRepository>()
 
-        // Phase 1: Disabled -> 0 requests, returns 403
-        val initialResult = clinicRepo.getTherapists()
-        assertIs<AppResult.Error>(initialResult)
-        assertEquals(403, initialResult.code)
-        assertEquals(0, requestCount.get(), "Initially disabled feature must produce 0 requests")
+            // Phase 1: Disabled -> 0 requests, returns 403
+            val initialResult = clinicRepo.getTherapists()
+            assertIs<AppResult.Error>(initialResult)
+            assertEquals(403, initialResult.code)
+            assertEquals(0, requestCount.get(), "Initially disabled feature must produce 0 requests")
 
-        // Phase 2: Runtime dynamic update (simulate server manifest fetch or user setting update)
-        store.update(
-            ManifestBootstrapState.Ready(
-                ResolvedFeatures.fromMap(
-                    mapOf(
-                        "clinic.booking" to true,
-                        "clinic.messaging" to true
-                    )
+            // Phase 2: Runtime dynamic update (simulate server manifest fetch or user setting update)
+            store.update(
+                ManifestBootstrapState.Ready(
+                    ResolvedFeatures.fromMap(
+                        mapOf(
+                            "clinic.booking" to true,
+                            "clinic.messaging" to true,
+                        ),
+                    ),
+                    ManifestBootstrapSource.REMOTE,
+                    "revision-clinic-enabled",
                 ),
-                ManifestBootstrapSource.REMOTE,
-                "revision-clinic-enabled"
             )
-        )
 
-        // Phase 3: Immediate call now succeeds and produces 1 request through the same repository instance
-        val postUpdateResult = clinicRepo.getTherapists()
-        assertIs<AppResult.Success<*>>(postUpdateResult)
-        assertEquals(
-            1, requestCount.get(),
-            "After dynamic store update, subsequent call must reach transport (count=1)"
-        )
-    }
+            // Phase 3: Immediate call now succeeds and produces 1 request through the same repository instance
+            val postUpdateResult = clinicRepo.getTherapists()
+            assertIs<AppResult.Success<*>>(postUpdateResult)
+            assertEquals(
+                1,
+                requestCount.get(),
+                "After dynamic store update, subsequent call must reach transport (count=1)",
+            )
+        }
 }

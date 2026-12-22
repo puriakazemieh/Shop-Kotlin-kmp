@@ -45,11 +45,12 @@ fun PaymentCompleted(
     }
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface)
-            .systemBarsPadding()
-            .padding(all = 24.dp)
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surface)
+                .systemBarsPadding()
+                .padding(all = 24.dp),
     ) {
         state.result.DisplayResult(
             onLoading = { LoadingCard(modifier = Modifier.fillMaxSize()) },
@@ -58,7 +59,7 @@ fun PaymentCompleted(
                     title = stringResource(Resources.String.Success),
                     subtitle = stringResource(Resources.String.PurchaseOnTheWay),
                     image = Resources.Image.Checkmark,
-                    onBack = { viewModel.handleIntent(PaymentIntent.OnBackClick) }
+                    onBack = { viewModel.handleIntent(PaymentIntent.OnBackClick) },
                 )
             },
             onError = { message ->
@@ -66,20 +67,20 @@ fun PaymentCompleted(
                     title = stringResource(Resources.String.Oops),
                     subtitle = message.toString(),
                     image = Resources.Image.Cat,
-                    onBack = { viewModel.handleIntent(PaymentIntent.OnBackClick) }
+                    onBack = { viewModel.handleIntent(PaymentIntent.OnBackClick) },
                 )
-            }
+            },
         )
     }
 }
 
-@Suppress("FunctionNaming")
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 private fun PaymentResultContent(
     title: String,
     subtitle: String,
     image: org.jetbrains.compose.resources.DrawableResource,
-    onBack: () -> Unit
+    onBack: () -> Unit,
 ) {
     Column {
         Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
@@ -88,7 +89,7 @@ private fun PaymentResultContent(
         PrimaryButton(
             text = stringResource(Resources.String.GoBack),
             icon = Resources.Icon.RightArrow,
-            onClick = onBack
+            onClick = onBack,
         )
     }
 }
