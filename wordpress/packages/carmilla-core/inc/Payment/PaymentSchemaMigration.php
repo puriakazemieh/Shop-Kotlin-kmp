@@ -196,7 +196,14 @@ final class PaymentSchemaMigration {
             foreach ( $indexes as $idx_name => $cols ) {
                 $existing = $wpdb->get_results( $wpdb->prepare( "SHOW INDEX FROM `{$table}` WHERE Key_name = %s", $idx_name ) );
                 if ( empty( $existing ) ) {
-                    $wpdb->query( "ALTER TABLE `{$table}` ADD UNIQUE KEY `{$idx_name}` {$cols}" );
+                    $alter_sql = sprintf(
+                        'ALTER TABLE `%s` ADD UNIQUE KEY `%s` %s',
+                        esc_sql( $table ),
+                        esc_sql( $idx_name ),
+                        $cols
+                    );
+                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- DDL with internal hardcoded table/index/column identifiers only.
+                    $wpdb->query( $alter_sql );
                     $repaired[] = "{$table}.{$idx_name}";
                 }
             }
