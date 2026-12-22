@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Payment_Controller {
+class Carmilla_Bridge_Payment_Controller {
 
 	public function register_routes(): void {
 		$ns = CB_REST_NAMESPACE;
@@ -164,3 +164,5 @@ class CB_Payment_Controller {
 		return new WP_REST_Response( null, 302, array( 'Location' => $url ) );
 	}
 }
+
+if ( ! class_exists( 'CB_Payment_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Payment_Controller', 'CB_Payment_Controller' ); }

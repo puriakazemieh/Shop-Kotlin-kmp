@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Clinic_Controller {
+class Carmilla_Bridge_Clinic_Controller {
 
 	const SLOT_BASE = 100000;
 	const FREE_MESSAGES = 3;
@@ -630,3 +630,5 @@ class CB_Clinic_Controller {
 		return $n;
 	}
 }
+
+if ( ! class_exists( 'CB_Clinic_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Clinic_Controller', 'CB_Clinic_Controller' ); }

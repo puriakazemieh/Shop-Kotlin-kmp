@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class CB_SMS_HTTP_Adapter {
+class Carmilla_Bridge_SMS_HTTP_Adapter {
     /**
      * Validates an outbound webhook/SMS URL against SSRF vectors before dispatching HTTP requests.
      */
@@ -115,3 +115,5 @@ class CB_SMS_HTTP_Adapter {
         ];
     }
 }
+
+if ( ! class_exists( 'CB_SMS_HTTP_Adapter', false ) ) { class_alias( 'Carmilla_Bridge_SMS_HTTP_Adapter', 'CB_SMS_HTTP_Adapter' ); }

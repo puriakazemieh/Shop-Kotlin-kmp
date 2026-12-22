@@ -3,7 +3,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/class-cb-web-auth-login.php';
 
-final class CB_Web_Auth_Session {
+final class Carmilla_Bridge_Web_Auth_Session {
 	private $policy;
 	private $store;
 	private $tokens;
@@ -48,3 +48,5 @@ final class CB_Web_Auth_Session {
 		}
 	}
 }
+
+if ( ! class_exists( 'CB_Web_Auth_Session', false ) ) { class_alias( 'Carmilla_Bridge_Web_Auth_Session', 'CB_Web_Auth_Session' ); }

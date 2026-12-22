@@ -3,7 +3,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/class-cb-user-integrity.php';
 
-final class CB_Managed_User_Deletion {
+final class Carmilla_Bridge_Managed_User_Deletion {
 	private static $instance;
 
 	public static function boot(): void {
@@ -91,3 +91,5 @@ final class CB_Managed_User_Deletion {
 		return $messages[ $status ] ?? 'درخواست نامعتبر است.';
 	}
 }
+
+if ( ! class_exists( 'CB_Managed_User_Deletion', false ) ) { class_alias( 'Carmilla_Bridge_Managed_User_Deletion', 'CB_Managed_User_Deletion' ); }

@@ -7,7 +7,7 @@ require_once __DIR__ . '/class-cb-jwt.php';
 require_once __DIR__ . '/class-cb-auth-controller.php';
 
 /** Only trusted HTTP adapter code may consume this one-time cookie handoff. */
-final class CB_Web_Cookie_Handoff {
+final class Carmilla_Bridge_Web_Cookie_Handoff {
 	private $consume;
 	public function __construct( string $credential, array $options ) {
 		$this->consume = static function () use ( $credential, $options ) { return array( 'value' => $credential, 'options' => $options ); };
@@ -24,7 +24,7 @@ final class CB_Web_Cookie_Handoff {
 }
 
 /** Public body and cookie are deliberately separate; do not log the handoff. */
-final class CB_Web_Auth_Result {
+final class Carmilla_Bridge_Web_Auth_Result {
 	private $status;
 	private $body;
 	private $cookie;
@@ -39,7 +39,7 @@ final class CB_Web_Auth_Result {
 }
 
 /** Trusted internal issuer; callers must authorize and authenticate first. */
-final class CB_Web_Auth_Session_Issuer {
+final class Carmilla_Bridge_Web_Auth_Session_Issuer {
 	private $policy;
 	private $store;
 	private $tokens;
@@ -76,7 +76,7 @@ final class CB_Web_Auth_Session_Issuer {
 	private static function failure(): CB_Web_Auth_Result { return new CB_Web_Auth_Result( 503, array( 'error' => 'authentication_unavailable' ) ); }
 }
 
-final class CB_Web_Password_Login {
+final class Carmilla_Bridge_Web_Password_Login {
 	private $policy;
 	private $issuer;
 	public function __construct( CB_Web_Request_Policy $policy, CB_Web_Auth_Session_Issuer $issuer ) {
@@ -106,3 +106,8 @@ final class CB_Web_Password_Login {
 		}
 	}
 }
+
+if ( ! class_exists( 'CB_Web_Cookie_Handoff', false ) ) { class_alias( 'Carmilla_Bridge_Web_Cookie_Handoff', 'CB_Web_Cookie_Handoff' ); }
+if ( ! class_exists( 'CB_Web_Auth_Result', false ) ) { class_alias( 'Carmilla_Bridge_Web_Auth_Result', 'CB_Web_Auth_Result' ); }
+if ( ! class_exists( 'CB_Web_Auth_Session_Issuer', false ) ) { class_alias( 'Carmilla_Bridge_Web_Auth_Session_Issuer', 'CB_Web_Auth_Session_Issuer' ); }
+if ( ! class_exists( 'CB_Web_Password_Login', false ) ) { class_alias( 'Carmilla_Bridge_Web_Password_Login', 'CB_Web_Password_Login' ); }

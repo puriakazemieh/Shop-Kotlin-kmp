@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Interaction_Controller {
+class Carmilla_Bridge_Interaction_Controller {
 
 	const T_REVIEW = 'review';
 	const T_QNA    = 'cb_qna';
@@ -255,3 +255,5 @@ class CB_Interaction_Controller {
 		);
 	}
 }
+
+if ( ! class_exists( 'CB_Interaction_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Interaction_Controller', 'CB_Interaction_Controller' ); }

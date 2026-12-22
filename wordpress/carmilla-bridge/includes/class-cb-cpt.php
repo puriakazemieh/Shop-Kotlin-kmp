@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_CPT {
+class Carmilla_Bridge_CPT {
 
 	public static function boot(): void {
 		add_action( 'init', array( __CLASS__, 'register' ) );
@@ -149,3 +149,5 @@ class CB_CPT {
 		) );
 	}
 }
+
+if ( ! class_exists( 'CB_CPT', false ) ) { class_alias( 'Carmilla_Bridge_CPT', 'CB_CPT' ); }

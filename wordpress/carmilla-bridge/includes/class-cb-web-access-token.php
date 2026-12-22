@@ -3,7 +3,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/class-cb-web-session-store.php';
 
-final class CB_Web_Access_Token {
+final class Carmilla_Bridge_Web_Access_Token {
 	const TTL = 900;
 	private $store;
 	private $site;
@@ -87,3 +87,5 @@ final class CB_Web_Access_Token {
 		return is_string( $raw ) && self::encode( $raw ) === $text ? $raw : null;
 	}
 }
+
+if ( ! class_exists( 'CB_Web_Access_Token', false ) ) { class_alias( 'Carmilla_Bridge_Web_Access_Token', 'CB_Web_Access_Token' ); }

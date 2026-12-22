@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Plugin {
+class Carmilla_Bridge_Plugin {
 
 	private static $instance = null;
 
@@ -260,3 +260,5 @@ class CB_Plugin {
 		return current_user_can( 'manage_options' );
 	}
 }
+
+if ( ! class_exists( 'CB_Plugin', false ) ) { class_alias( 'Carmilla_Bridge_Plugin', 'CB_Plugin' ); }

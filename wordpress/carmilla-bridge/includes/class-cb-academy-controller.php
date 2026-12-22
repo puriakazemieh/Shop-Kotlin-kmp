@@ -37,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Academy_Controller {
+class Carmilla_Bridge_Academy_Controller {
 
 	const LESSON_BASE = 100000;
 
@@ -326,6 +326,7 @@ class CB_Academy_Controller {
 			'id'            => $id,
 			'title'         => get_the_title( $course ),
 			'slug'          => $course->post_name,
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress content filter.
 			'description'   => apply_filters( 'the_content', $course->post_content ) ?: null,
 			'thumbnailUrl'  => get_the_post_thumbnail_url( $course, 'large' ) ?: null,
 			'instructor'    => get_post_meta( $id, 'cb_instructor', true ) ?: null,
@@ -808,3 +809,5 @@ class CB_Academy_Controller {
 		return carmilla_bridge_response( is_array( $list ) ? array_values( $list ) : array() );
 	}
 }
+
+if ( ! class_exists( 'CB_Academy_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Academy_Controller', 'CB_Academy_Controller' ); }

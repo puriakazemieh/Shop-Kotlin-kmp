@@ -9,7 +9,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-final class CB_Identity_Synthetic_Migration {
+final class Carmilla_Bridge_Identity_Synthetic_Migration {
 	private $db;
 
 	public function __construct( $db = null ) {
@@ -92,3 +92,5 @@ final class CB_Identity_Synthetic_Migration {
 		return false !== $this->db->query( $sql );
 	}
 }
+
+if ( ! class_exists( 'CB_Identity_Synthetic_Migration', false ) ) { class_alias( 'Carmilla_Bridge_Identity_Synthetic_Migration', 'CB_Identity_Synthetic_Migration' ); }

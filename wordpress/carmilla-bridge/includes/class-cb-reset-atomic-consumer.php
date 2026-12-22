@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-final class CB_Reset_Atomic_Consumer {
+final class Carmilla_Bridge_Reset_Atomic_Consumer {
 	public function consume( string $key, string $expected_login ): bool {
 		global $wpdb;
 		if ( wp_using_ext_object_cache() || ! preg_match( '/\Acb_reset_[a-f0-9]{64}\z/', $key ) || $expected_login === '' ) {
@@ -31,3 +31,5 @@ final class CB_Reset_Atomic_Consumer {
 		return true;
 	}
 }
+
+if ( ! class_exists( 'CB_Reset_Atomic_Consumer', false ) ) { class_alias( 'Carmilla_Bridge_Reset_Atomic_Consumer', 'CB_Reset_Atomic_Consumer' ); }

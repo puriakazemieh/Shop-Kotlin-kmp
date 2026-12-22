@@ -8,22 +8,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! class_exists( 'Carmilla_Kernel' ) ) {
-	$core_candidates = array(
-		dirname( __DIR__ ) . '/packages/carmilla-core/Carmilla_Kernel.php',
-		dirname( __DIR__, 2 ) . '/packages/carmilla-core/Carmilla_Kernel.php',
-		dirname( __DIR__, 3 ) . '/packages/carmilla-core/Carmilla_Kernel.php',
-		'/var/www/html/wp-content/plugins/carmilla-bridge/packages/carmilla-core/Carmilla_Kernel.php',
-		'/var/www/html/wp-content/themes/carmilla-theme/packages/carmilla-core/Carmilla_Kernel.php',
-	);
-	foreach ( $core_candidates as $candidate ) {
-		if ( file_exists( $candidate ) ) {
-			require_once $candidate;
-			break;
+	( static function () {
+		$core_candidates = array(
+			dirname( __DIR__ ) . '/packages/carmilla-core/Carmilla_Kernel.php',
+			dirname( __DIR__, 2 ) . '/packages/carmilla-core/Carmilla_Kernel.php',
+			dirname( __DIR__, 3 ) . '/packages/carmilla-core/Carmilla_Kernel.php',
+			'/var/www/html/wp-content/plugins/carmilla-bridge/packages/carmilla-core/Carmilla_Kernel.php',
+			'/var/www/html/wp-content/themes/carmilla-theme/packages/carmilla-core/Carmilla_Kernel.php',
+		);
+		foreach ( $core_candidates as $candidate ) {
+			if ( file_exists( $candidate ) ) {
+				require_once $candidate;
+				break;
+			}
 		}
-	}
+	} )();
 }
 
-class CB_Manifest_Controller {
+class Carmilla_Bridge_Manifest_Controller {
 	private const FEATURES_OPTION = 'cb_manifest_features';
 	private const AUDIT_OPTION = 'cb_manifest_audit_log';
 
@@ -321,3 +323,5 @@ class CB_Manifest_Controller {
 		update_option( self::AUDIT_OPTION, array_slice( $entries, -50 ), false );
 	}
 }
+
+if ( ! class_exists( 'CB_Manifest_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Manifest_Controller', 'CB_Manifest_Controller' ); }

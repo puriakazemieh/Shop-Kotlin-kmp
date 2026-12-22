@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class CB_Message_Queue {
+class Carmilla_Bridge_Message_Queue {
 
     public static function init() {
         add_action('cb_process_sms_queue', [__CLASS__, 'process_sms'], 10, 2);
@@ -72,3 +72,5 @@ class CB_Message_Queue {
         }
     }
 }
+
+if ( ! class_exists( 'CB_Message_Queue', false ) ) { class_alias( 'Carmilla_Bridge_Message_Queue', 'CB_Message_Queue' ); }

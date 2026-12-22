@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class CB_Integrations_Controller {
+class Carmilla_Bridge_Integrations_Controller {
 
     public function init() {
         // The Shared Core creates the parent Carmilla menu at the default
@@ -210,3 +210,5 @@ class CB_Integrations_Controller {
         return current_user_can('manage_options') || current_user_can('manage_carmilla_integrations');
     }
 }
+
+if ( ! class_exists( 'CB_Integrations_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Integrations_Controller', 'CB_Integrations_Controller' ); }

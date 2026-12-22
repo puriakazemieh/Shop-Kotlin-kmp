@@ -2,7 +2,7 @@
 /** Keep WordPress comment objects coherent when the DB trigger anonymizes them. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-final class CB_User_Integrity_Comment_Cache {
+final class Carmilla_Bridge_User_Integrity_Comment_Cache {
 	private static $pending = array();
 
 	public static function boot(): void {
@@ -24,3 +24,5 @@ final class CB_User_Integrity_Comment_Cache {
 		unset( self::$pending[ $id ] );
 	}
 }
+
+if ( ! class_exists( 'CB_User_Integrity_Comment_Cache', false ) ) { class_alias( 'Carmilla_Bridge_User_Integrity_Comment_Cache', 'CB_User_Integrity_Comment_Cache' ); }

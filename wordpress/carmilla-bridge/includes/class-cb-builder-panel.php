@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Carmilla\Core\Builder\BuilderJobService;
 use Carmilla\Core\Builder\BuilderPairingService;
 
-class CB_Builder_Panel {
+class Carmilla_Bridge_Builder_Panel {
 
 	public static function init(): void {
 		add_action( 'admin_menu', [ self::class, 'register_admin_page' ], 26 );
@@ -234,3 +234,5 @@ class CB_Builder_Panel {
 		echo '</div></div>';
 	}
 }
+
+if ( ! class_exists( 'CB_Builder_Panel', false ) ) { class_alias( 'Carmilla_Bridge_Builder_Panel', 'CB_Builder_Panel' ); }
