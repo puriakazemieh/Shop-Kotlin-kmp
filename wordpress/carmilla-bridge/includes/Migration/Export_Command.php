@@ -83,7 +83,9 @@ class Export_Command {
             $media_temp = trailingslashit( $output_dir ) . 'media.enc.' . bin2hex( random_bytes( 8 ) ) . '.tmp';
             if ( strlen( $posts_encrypted ) !== @file_put_contents( $posts_temp, $posts_encrypted, LOCK_EX )
                 || strlen( $media_encrypted ) !== @file_put_contents( $media_temp, $media_encrypted, LOCK_EX )
+                // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Atomic same-directory rename for WP-CLI encrypted export files.
                 || ! @rename( $posts_temp, trailingslashit( $output_dir ) . 'posts.enc' )
+                // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- Atomic same-directory rename for WP-CLI encrypted export files.
                 || ! @rename( $media_temp, trailingslashit( $output_dir ) . 'media.enc' ) ) {
                 throw new \RuntimeException( 'Could not write encrypted migration export files.' );
             }
@@ -91,12 +93,14 @@ class Export_Command {
             $export_error = $exception->getMessage();
         } finally {
             if ( null !== $posts_temp && file_exists( $posts_temp ) ) {
-                if ( ! @unlink( $posts_temp ) ) {
+                wp_delete_file( $posts_temp );
+                if ( file_exists( $posts_temp ) ) {
                     $export_error = 'Could not remove a temporary encrypted export file.';
                 }
             }
             if ( null !== $media_temp && file_exists( $media_temp ) ) {
-                if ( ! @unlink( $media_temp ) ) {
+                wp_delete_file( $media_temp );
+                if ( file_exists( $media_temp ) ) {
                     $export_error = 'Could not remove a temporary encrypted export file.';
                 }
             }
