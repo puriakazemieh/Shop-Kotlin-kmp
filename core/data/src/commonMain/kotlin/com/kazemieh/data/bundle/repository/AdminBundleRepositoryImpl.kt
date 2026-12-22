@@ -15,9 +15,8 @@ import com.kazemieh.network.common.safeApiCall
 
 class AdminBundleRepositoryImpl(
     private val api: AdminBundleApi,
-    private val guard: FeatureUseCaseGuard? = null
+    private val guard: FeatureUseCaseGuard? = null,
 ) : AdminBundleRepository {
-
     override suspend fun listBundles(): AppResult<List<AdminBundle>> =
         guard.guardOrError("commerce.core") {
             safeApiCall {
@@ -30,22 +29,31 @@ class AdminBundleRepositoryImpl(
             safeApiCall {
                 api.createBundle(
                     AdminCreateBundleRequestDto(
-                        title = params.title, slug = params.slug, description = params.description,
-                        productId = params.productId, memberProductIds = params.memberProductIds, isActive = params.isActive
-                    )
+                        title = params.title,
+                        slug = params.slug,
+                        description = params.description,
+                        productId = params.productId,
+                        memberProductIds = params.memberProductIds,
+                        isActive = params.isActive,
+                    ),
                 )
             }
         }
 
-    override suspend fun updateBundle(id: Long, params: AdminBundleUpdateParams): AppResult<Unit> =
+    override suspend fun updateBundle(
+        id: Long,
+        params: AdminBundleUpdateParams,
+    ): AppResult<Unit> =
         guard.guardOrError("commerce.core") {
             safeApiCall {
                 api.updateBundle(
                     id,
                     AdminUpdateBundleRequestDto(
-                        title = params.title, description = params.description,
-                        memberProductIds = params.memberProductIds, isActive = params.isActive
-                    )
+                        title = params.title,
+                        description = params.description,
+                        memberProductIds = params.memberProductIds,
+                        isActive = params.isActive,
+                    ),
                 )
             }
         }
@@ -57,8 +65,14 @@ class AdminBundleRepositoryImpl(
             }
         }
 
-    private fun AdminBundleResponse.toDomain() = AdminBundle(
-        id = id, title = title, slug = slug, description = description,
-        productId = productId, memberProductIds = memberProductIds, isActive = isActive
-    )
+    private fun AdminBundleResponse.toDomain() =
+        AdminBundle(
+            id = id,
+            title = title,
+            slug = slug,
+            description = description,
+            productId = productId,
+            memberProductIds = memberProductIds,
+            isActive = isActive,
+        )
 }

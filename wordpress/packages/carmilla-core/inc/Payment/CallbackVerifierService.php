@@ -184,7 +184,7 @@ final class CallbackVerifierService {
                 global $wpdb;
                 $tables = PaymentSchemaMigration::get_table_names();
                 $intent = $wpdb->get_row(
-                    $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE intent_id = %s LIMIT 1", $intent_id ),
+                    $wpdb->prepare( 'SELECT * FROM %i WHERE intent_id = %s LIMIT 1', $tables['intents'], $intent_id ),
                     ARRAY_A
                 );
                 if ( ! is_array( $intent ) || empty( $intent ) ) {
@@ -583,7 +583,7 @@ final class CallbackVerifierService {
         }
         $tables = PaymentSchemaMigration::get_table_names();
         $row    = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE session_token = %s LIMIT 1", $session_token ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE session_token = %s LIMIT 1', $tables['intents'], $session_token ),
             ARRAY_A
         );
         return is_array( $row ) && ! empty( $row ) ? $row : null;

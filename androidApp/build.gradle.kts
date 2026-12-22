@@ -19,7 +19,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-        
+
         buildConfigField("String", "BRAND", "\"carmila\"")
         val carmillaApiBase = (project.findProperty("carmillaApiBase") as String?)?.trim().orEmpty()
         buildConfigField("String", "API_BASE_OVERRIDE", "\"$carmillaApiBase\"")
@@ -86,4 +86,5 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.koin.android)
     debugImplementation(libs.compose.uiTooling)
+    testImplementation(libs.junit)
 }

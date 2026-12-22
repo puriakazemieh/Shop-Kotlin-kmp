@@ -1,6 +1,10 @@
 <?php
 namespace Carmilla\Core\Adapter;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * WooCommerce compatibility declarations (HPOS & Cart/Checkout Blocks)
  * and Carmilla gateway registration.

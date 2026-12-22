@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Media_Controller {
+class Carmilla_Bridge_Media_Controller {
 
 	public function register_routes(): void {
 		if ( class_exists( '\Carmilla\Core\Content\ContentRestController' ) ) {
@@ -43,3 +43,5 @@ class CB_Media_Controller {
 		return carmilla_bridge_response( array( 'url' => wp_get_attachment_url( $attachment_id ) ), 200 );
 	}
 }
+
+if ( ! class_exists( 'CB_Media_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Media_Controller', 'CB_Media_Controller' ); }

@@ -634,7 +634,7 @@ class RestInfrastructure {
      * and maps them seamlessly to canonical carmilla/v1 routes with deprecation notice.
      */
     public static function handle_root_aliases(): void {
-        $uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ) : '';
+        $uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
         $uri = '/' . ltrim( untrailingslashit( $uri ), '/' );
         
         $root_paths = [ '/api/users/me', '/api/addresses', '/api/favorites', '/api/recently-viewed' ];
@@ -715,9 +715,9 @@ class RestInfrastructure {
     public static function get_bearer_token(): ?string {
         $header = '';
         if ( isset( $_SERVER['HTTP_AUTHORIZATION'] ) ) {
-            $header = $_SERVER['HTTP_AUTHORIZATION'];
+            $header = sanitize_text_field( wp_unslash( $_SERVER['HTTP_AUTHORIZATION'] ) );
         } elseif ( isset( $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ) ) {
-            $header = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+            $header = sanitize_text_field( wp_unslash( $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ) );
         } elseif ( function_exists( 'getallheaders' ) ) {
             $headers = getallheaders();
             $header  = $headers['Authorization'] ?? $headers['authorization'] ?? '';

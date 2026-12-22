@@ -326,7 +326,7 @@ final class PaymentRestController {
             global $wpdb;
             $tables = PaymentSchemaMigration::get_table_names();
             $row    = $wpdb->get_row(
-                $wpdb->prepare( "SELECT provider_id, provider_authority FROM `{$tables['intents']}` WHERE session_token = %s LIMIT 1", $session_token ),
+                $wpdb->prepare( 'SELECT provider_id, provider_authority FROM %i WHERE session_token = %s LIMIT 1', $tables['intents'], $session_token ),
                 ARRAY_A
             );
             if ( ! is_array( $row ) || empty( $row ) ) {

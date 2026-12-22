@@ -3,7 +3,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/class-cb-deletion-incident-store.php';
 
-final class CB_Deletion_Incident_Notice {
+final class Carmilla_Bridge_Deletion_Incident_Notice {
 	private $store;
 	public function __construct( CB_Deletion_Incident_Store $store ) { $this->store = $store; }
 
@@ -29,3 +29,5 @@ final class CB_Deletion_Incident_Notice {
 		echo '</ul></div>';
 	}
 }
+
+if ( ! class_exists( 'CB_Deletion_Incident_Notice', false ) ) { class_alias( 'Carmilla_Bridge_Deletion_Incident_Notice', 'CB_Deletion_Incident_Notice' ); }

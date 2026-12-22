@@ -3,7 +3,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/class-cb-web-session-wp-adapter.php';
 
-final class CB_Web_Request_Policy {
+final class Carmilla_Bridge_Web_Request_Policy {
 	private $site_url;
 	private $site_origin;
 	private $cookie_name;
@@ -167,3 +167,5 @@ final class CB_Web_Request_Policy {
 		return $parts['scheme'] . '://' . $parts['host'] . ( $port !== null ? ':' . $port : '' );
 	}
 }
+
+if ( ! class_exists( 'CB_Web_Request_Policy', false ) ) { class_alias( 'Carmilla_Bridge_Web_Request_Policy', 'CB_Web_Request_Policy' ); }

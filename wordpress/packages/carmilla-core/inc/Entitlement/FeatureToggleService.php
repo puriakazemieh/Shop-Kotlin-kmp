@@ -1,6 +1,10 @@
 <?php
 namespace Carmilla\Core\Entitlement;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Carmilla\Core\Capabilities\CapabilityRegistry;
 use Carmilla\Core\Catalog\CapabilityResolver;
 use Carmilla\Core\Catalog\EntitlementSchema;
@@ -332,11 +336,13 @@ class FeatureToggleService {
      */
     public static function handle_admin_post(): void {
         $uid   = function_exists('get_current_user_id') ? get_current_user_id() : 0;
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce is verified inside self::save_toggles().
         $nonce = isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : '';
         $submitted_features = isset($_POST['cb_manifest_features']) && is_array($_POST['cb_manifest_features'])
-            ? $_POST['cb_manifest_features'] : [];
+            ? map_deep(wp_unslash($_POST['cb_manifest_features']), 'sanitize_text_field') : [];
         $submitted_builders = isset($_POST['carmilla_builder_targets']) && is_array($_POST['carmilla_builder_targets'])
-            ? $_POST['carmilla_builder_targets'] : [];
+            ? map_deep(wp_unslash($_POST['carmilla_builder_targets']), 'sanitize_text_field') : [];
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
 
         $panel = self::get_panel_state();
         $normalized_features = [];
@@ -355,7 +361,7 @@ class FeatureToggleService {
         $res = self::save_toggles($normalized_features, $uid, $nonce, true, $normalized_builders);
 
         if (!$res['ok'] && function_exists('wp_die')) {
-            wp_die(esc_html($res['message']), esc_html($res['code']), ['response' => $res['status']]);
+            wp_die(esc_html($res['message']), esc_html($res['code']), ['response' => (int) $res['status']]);
         }
 
         if (function_exists('wp_safe_redirect') && function_exists('admin_url')) {

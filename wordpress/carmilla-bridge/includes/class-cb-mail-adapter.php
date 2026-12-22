@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class CB_Mail_Adapter {
+class Carmilla_Bridge_Mail_Adapter {
 
     public static function init() {
         add_action( 'phpmailer_init', [__CLASS__, 'configure_smtp'] );
@@ -54,3 +54,5 @@ class CB_Mail_Adapter {
         return wp_mail($to, $subject, $message, $headers, $attachments);
     }
 }
+
+if ( ! class_exists( 'CB_Mail_Adapter', false ) ) { class_alias( 'Carmilla_Bridge_Mail_Adapter', 'CB_Mail_Adapter' ); }

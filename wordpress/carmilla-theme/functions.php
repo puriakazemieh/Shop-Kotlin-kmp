@@ -152,6 +152,7 @@ function carmilla_enqueue_assets() {
 
 	// Keep the required theme header stylesheet last (mostly metadata).
 	wp_enqueue_style( 'carmilla-style', get_stylesheet_uri(), array( 'carmilla-components' ), $ver );
+	wp_enqueue_script( 'carmilla-theme-toggle', $dir . '/assets/js/theme-toggle.js', array(), $ver, true );
 
 	// Fullscreen story viewer on the home page.
 	if ( is_front_page() || is_home() ) {

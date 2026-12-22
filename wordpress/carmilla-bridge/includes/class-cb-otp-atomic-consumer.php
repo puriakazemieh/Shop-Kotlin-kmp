@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-final class CB_OTP_Atomic_Consumer {
+final class Carmilla_Bridge_OTP_Atomic_Consumer {
 	/**
 	 * Consume only the exact, unexpired database-backed OTP hash that was checked.
 	 * This does not issue OTPs, count attempts, or resolve a user identity.
@@ -43,3 +43,5 @@ final class CB_OTP_Atomic_Consumer {
 		return true;
 	}
 }
+
+if ( ! class_exists( 'CB_OTP_Atomic_Consumer', false ) ) { class_alias( 'Carmilla_Bridge_OTP_Atomic_Consumer', 'CB_OTP_Atomic_Consumer' ); }

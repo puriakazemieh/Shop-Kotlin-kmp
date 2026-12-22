@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/class-cb-web-session-store.php';
 
-final class CB_Web_Session_WP_Adapter {
+final class Carmilla_Bridge_Web_Session_WP_Adapter {
 	/**
 	 * Build the store from trusted server-side WordPress configuration only.
 	 * The explicit site URL and random key must be set outside request data.
@@ -182,3 +182,5 @@ final class CB_Web_Session_WP_Adapter {
 		}
 	}
 }
+
+if ( ! class_exists( 'CB_Web_Session_WP_Adapter', false ) ) { class_alias( 'Carmilla_Bridge_Web_Session_WP_Adapter', 'CB_Web_Session_WP_Adapter' ); }

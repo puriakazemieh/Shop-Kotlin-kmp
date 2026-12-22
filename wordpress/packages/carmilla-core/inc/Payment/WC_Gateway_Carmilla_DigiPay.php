@@ -102,7 +102,8 @@ class WC_Gateway_Carmilla_DigiPay extends AbstractCarmillaWooGateway {
         $tables = PaymentSchemaMigration::get_table_names();
         $intent = $wpdb->get_row(
             $wpdb->prepare(
-                "SELECT * FROM `{$tables['intents']}` WHERE order_id = %d AND provider_id = %s ORDER BY id DESC LIMIT 1",
+                'SELECT * FROM %i WHERE order_id = %d AND provider_id = %s ORDER BY id DESC LIMIT 1',
+                $tables['intents'],
                 (int) $order_id,
                 DigiPayProvider::PROVIDER_ID
             ),

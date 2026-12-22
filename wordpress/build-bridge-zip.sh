@@ -60,7 +60,7 @@ fi
 mkdir -p "$(dirname "$OUT")"
 rm -f "$OUT"
 ( cd "$stage" && find carmilla-bridge -type f \
-  ! -path '*/tests/*' ! -path '*/node_modules/*' ! -name '.DS_Store' \
+  ! -path '*/tests/*' ! -path '*/tools/*' ! -path '*/node_modules/*' ! -name '.DS_Store' \
   | LC_ALL=C sort | zip -X -q -@ "$OUT" )
 unzip -Z1 "$OUT" | grep -Fx 'carmilla-bridge/packages/carmilla-core/Carmilla_Kernel.php' >/dev/null
 

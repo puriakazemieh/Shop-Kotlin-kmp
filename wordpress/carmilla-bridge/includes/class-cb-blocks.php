@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Blocks {
+class Carmilla_Bridge_Blocks {
 
 	/**
 	 * Parse a post's content into an array of BlogBlockDto-shaped blocks.
@@ -183,3 +183,5 @@ class CB_Blocks {
 		return $items;
 	}
 }
+
+if ( ! class_exists( 'CB_Blocks', false ) ) { class_alias( 'Carmilla_Bridge_Blocks', 'CB_Blocks' ); }

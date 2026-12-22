@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class CB_Template_Engine {
+class Carmilla_Bridge_Template_Engine {
 
     /**
      * Renders a string template by replacing {{key}} with values from $context.
@@ -43,3 +43,5 @@ class CB_Template_Engine {
         return $rendered;
     }
 }
+
+if ( ! class_exists( 'CB_Template_Engine', false ) ) { class_alias( 'Carmilla_Bridge_Template_Engine', 'CB_Template_Engine' ); }
