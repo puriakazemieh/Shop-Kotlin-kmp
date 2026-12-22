@@ -125,90 +125,37 @@ class PsychTestOperationalGuardTest {
         ApiConfig.baseUrlOverride = originalBaseUrl
     }
 
+    private fun assertBlockedByFeature(result: AppResult<*>, featureId: String, label: String) {
+        assertIs<AppResult.Error>(result)
+        assertEquals(403, result.code)
+        assertTrue(result.message.toString().contains(featureId))
+        assertEquals(0, requestCount.get(), "$label must produce 0 network requests when $featureId is disabled")
+    }
+
     @Test
     fun `when psych test is disabled in DI then repositories emit 0 requests to transport and fail closed`() =
         runBlocking {
-        val fallback = ResolvedFeatures.fromMap(
-            mapOf(
-                "psych.tests" to false
-            )
+        val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
+            ResolvedFeatures.fromMap(mapOf("psych.tests" to false))
         )
-        val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(fallback)
-        val guard = FeatureUseCaseGuard(store)
-
         val testModule = module {
             single<EffectiveFeatureStore> { store }
-            single { guard }
+            single { FeatureUseCaseGuard(store) }
             single { namespace }
             single<AssetUrlResolver> { testAssetUrlResolver }
         }
-
         val koin = createKoin(testModule)
-
         val psychRepo = koin.get<PsychTestRepository>()
         val adminPsychRepo = koin.get<AdminPsychTestRepository>()
 
-        // 1. getTests check
-        val testsResult = psychRepo.getTests()
-        assertIs<AppResult.Error>(testsResult)
-        assertEquals(403, testsResult.code)
-        assertTrue(testsResult.message.toString().contains("psych.tests"))
-        assertEquals(0, requestCount.get(), "getTests must produce 0 network requests when psych.tests is disabled")
-
-        // 2. getTest detail check
-        val detailResult = psychRepo.getTest("sample-test")
-        assertIs<AppResult.Error>(detailResult)
-        assertEquals(403, detailResult.code)
-        assertTrue(detailResult.message.toString().contains("psych.tests"))
-        assertEquals(0, requestCount.get(), "getTest must produce 0 network requests when psych.tests is disabled")
-
-        // 3. getMyTests check
-        val myTestsResult = psychRepo.getMyTests()
-        assertIs<AppResult.Error>(myTestsResult)
-        assertEquals(403, myTestsResult.code)
-        assertTrue(myTestsResult.message.toString().contains("psych.tests"))
-        assertEquals(0, requestCount.get(), "getMyTests must produce 0 network requests when psych.tests is disabled")
-
-        // 4. getUserTestQuestions check
-        val questionsResult = psychRepo.getUserTestQuestions(1L)
-        assertIs<AppResult.Error>(questionsResult)
-        assertEquals(403, questionsResult.code)
-        assertTrue(questionsResult.message.toString().contains("psych.tests"))
-        assertEquals(
-            0, requestCount.get(),
-            "getUserTestQuestions must produce 0 network requests when psych.tests is disabled"
-        )
-
-        // 5. submit check
-        val submitResult = psychRepo.submit(1L, mapOf(0 to 1))
-        assertIs<AppResult.Error>(submitResult)
-        assertEquals(403, submitResult.code)
-        assertTrue(submitResult.message.toString().contains("psych.tests"))
-        assertEquals(0, requestCount.get(), "submit must produce 0 network requests when psych.tests is disabled")
-
-        // 6. Admin list check
-        val adminListResult = adminPsychRepo.list()
-        assertIs<AppResult.Error>(adminListResult)
-        assertEquals(403, adminListResult.code)
-        assertTrue(adminListResult.message.toString().contains("psych.tests"))
-        assertEquals(0, requestCount.get(), "Admin list must produce 0 network requests when psych.tests is disabled")
-
-        // 7. Admin detail check
-        val adminDetailResult = adminPsychRepo.detail(1L)
-        assertIs<AppResult.Error>(adminDetailResult)
-        assertEquals(403, adminDetailResult.code)
-        assertTrue(adminDetailResult.message.toString().contains("psych.tests"))
-        assertEquals(0, requestCount.get(), "Admin detail must produce 0 network requests when psych.tests is disabled")
-
-        // 8. Admin pendingInterpretations check
-        val adminPendingResult = adminPsychRepo.pendingInterpretations()
-        assertIs<AppResult.Error>(adminPendingResult)
-        assertEquals(403, adminPendingResult.code)
-        assertTrue(adminPendingResult.message.toString().contains("psych.tests"))
-        assertEquals(
-            0, requestCount.get(),
-            "Admin pendingInterpretations must produce 0 network requests when psych.tests is disabled"
-        )
+        assertBlockedByFeature(psychRepo.getTests(), "psych.tests", "getTests")
+        assertBlockedByFeature(psychRepo.getTest("sample-test"), "psych.tests", "getTest")
+        assertBlockedByFeature(psychRepo.getMyTests(), "psych.tests", "getMyTests")
+        assertBlockedByFeature(psychRepo.getUserTestQuestions(1L), "psych.tests", "getUserTestQuestions")
+        assertBlockedByFeature(psychRepo.submit(1L, mapOf(0 to 1)), "psych.tests", "submit")
+        assertBlockedByFeature(adminPsychRepo.list(), "psych.tests", "Admin list")
+        assertBlockedByFeature(adminPsychRepo.detail(1L), "psych.tests", "Admin detail")
+        assertBlockedByFeature(adminPsychRepo.pendingInterpretations(), "psych.tests", "Admin pendingInterpretations")
     }
 
     @Test

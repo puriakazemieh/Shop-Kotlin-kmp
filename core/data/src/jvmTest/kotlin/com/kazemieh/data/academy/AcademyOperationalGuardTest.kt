@@ -122,6 +122,13 @@ class AcademyOperationalGuardTest {
         ApiConfig.baseUrlOverride = originalBaseUrl
     }
 
+    private fun assertBlockedByFeature(result: AppResult<*>, featureId: String, label: String) {
+        assertIs<AppResult.Error>(result)
+        assertEquals(403, result.code)
+        assertTrue(result.message.toString().contains(featureId))
+        assertEquals(0, requestCount.get(), "$label must produce 0 network requests when $featureId is disabled")
+    }
+
     @Test
     fun `when academy is disabled in DI then repositories emit 0 requests to transport and fail closed`() =
         runBlocking {
@@ -133,81 +140,24 @@ class AcademyOperationalGuardTest {
             )
         )
         val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(fallback)
-        val guard = FeatureUseCaseGuard(store)
-
         val testModule = module {
             single<EffectiveFeatureStore> { store }
-            single { guard }
+            single { FeatureUseCaseGuard(store) }
             single { namespace }
             single<AssetUrlResolver> { testAssetUrlResolver }
         }
-
         val koin = createKoin(testModule)
-
         val academyRepo = koin.get<AcademyRepository>()
         val adminAcademyRepo = koin.get<AdminAcademyRepository>()
         val courseRequestRepo = koin.get<CourseRequestRepository>()
 
-        // 1. Academy getCourses check
-        val coursesResult = academyRepo.getCourses()
-        assertIs<AppResult.Error>(coursesResult)
-        assertEquals(403, coursesResult.code)
-        assertTrue(coursesResult.message.toString().contains("academy.core"))
-        assertEquals(0, requestCount.get(), "getCourses must produce 0 network requests when academy.core is disabled")
-
-        // 2. Academy getCourse detail check
-        val detailResult = academyRepo.getCourse("sample-course")
-        assertIs<AppResult.Error>(detailResult)
-        assertEquals(403, detailResult.code)
-        assertTrue(detailResult.message.toString().contains("academy.core"))
-        assertEquals(0, requestCount.get(), "getCourse must produce 0 network requests when academy.core is disabled")
-
-        // 3. Academy getMyCourses check
-        val myCoursesResult = academyRepo.getMyCourses()
-        assertIs<AppResult.Error>(myCoursesResult)
-        assertEquals(403, myCoursesResult.code)
-        assertTrue(myCoursesResult.message.toString().contains("academy.core"))
-        assertEquals(
-            0, requestCount.get(),
-            "getMyCourses must produce 0 network requests when academy.core is disabled"
-        )
-
-        // 4. Academy quiz check
-        val quizResult = academyRepo.getQuiz(1L)
-        assertIs<AppResult.Error>(quizResult)
-        assertEquals(403, quizResult.code)
-        assertTrue(quizResult.message.toString().contains("academy.quiz"))
-        assertEquals(0, requestCount.get(), "getQuiz must produce 0 network requests when academy.quiz is disabled")
-
-        // 5. Academy certificates check
-        val certsResult = academyRepo.getCertificates()
-        assertIs<AppResult.Error>(certsResult)
-        assertEquals(403, certsResult.code)
-        assertTrue(certsResult.message.toString().contains("academy.certificate"))
-        assertEquals(
-            0, requestCount.get(),
-            "getCertificates must produce 0 network requests when academy.certificate is disabled"
-        )
-
-        // 6. Course request check
-        val courseReqResult = courseRequestRepo.list()
-        assertIs<AppResult.Error>(courseReqResult)
-        assertEquals(403, courseReqResult.code)
-        assertTrue(courseReqResult.message.toString().contains("academy.core"))
-        assertEquals(
-            0, requestCount.get(),
-            "CourseRequest list must produce 0 network requests when academy.core is disabled"
-        )
-
-        // 7. Admin Academy check
-        val adminCoursesResult = adminAcademyRepo.listCourses()
-        assertIs<AppResult.Error>(adminCoursesResult)
-        assertEquals(403, adminCoursesResult.code)
-        assertTrue(adminCoursesResult.message.toString().contains("academy.core"))
-        assertEquals(
-            0, requestCount.get(),
-            "Admin listCourses must produce 0 network requests when academy.core is disabled"
-        )
+        assertBlockedByFeature(academyRepo.getCourses(), "academy.core", "getCourses")
+        assertBlockedByFeature(academyRepo.getCourse("sample-course"), "academy.core", "getCourse")
+        assertBlockedByFeature(academyRepo.getMyCourses(), "academy.core", "getMyCourses")
+        assertBlockedByFeature(academyRepo.getQuiz(1L), "academy.quiz", "getQuiz")
+        assertBlockedByFeature(academyRepo.getCertificates(), "academy.certificate", "getCertificates")
+        assertBlockedByFeature(courseRequestRepo.list(), "academy.core", "CourseRequest list")
+        assertBlockedByFeature(adminAcademyRepo.listCourses(), "academy.core", "Admin listCourses")
     }
 
     @Test

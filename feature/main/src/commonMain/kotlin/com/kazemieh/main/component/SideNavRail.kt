@@ -40,78 +40,92 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * نوارِ ناوبریِ کناری برای صفحاتِ بزرگ (تبلت/لپ‌تاپ/دسکتاپ/وب).
  * جایگزینِ نوارِ پایینِ موبایل می‌شود؛ تب‌های یکسان ولی به‌صورتِ عمودی و همراه با برچسبِ همیشگی.
- *
- * @param expanded اگر true باشد برچسب‌ها کنارِ آیکن نمایش داده می‌شوند (حالتِ drawer برای دسکتاپِ پهن)؛
- *                 در غیر این‌صورت فقط آیکن + برچسبِ کوچکِ زیرِ آن (حالتِ railِ باریک برای تبلت).
  */
+@Suppress("FunctionNaming")
 @Composable
 fun SideNavRail(
     cartItemCount: Int,
     selected: BottomBarDestination,
     onSelect: (BottomBarDestination) -> Unit,
-    expanded: Boolean = false,
-    header: @Composable (() -> Unit)? = null,
-    destinations: List<BottomBarDestination> = BottomBarDestination.entries,
     modifier: Modifier = Modifier,
+    config: SideNavRailConfig = SideNavRailConfig(),
 ) {
     val colors = AppTheme.colors
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .width(if (expanded) 240.dp else 92.dp)
+            .width(if (config.expanded) 240.dp else 92.dp)
             .background(colors.surface)
             .border(BorderStroke(1.dp, colors.line), RoundedCornerShape(0.dp))
             .verticalScroll(rememberScrollState())
             .padding(vertical = 16.dp, horizontal = 12.dp),
-        horizontalAlignment = if (expanded) Alignment.Start else Alignment.CenterHorizontally,
+        horizontalAlignment = if (config.expanded) Alignment.Start else Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (header != null) {
-            header()
+        if (config.header != null) {
+            config.header.invoke()
             Spacer(Modifier.height(8.dp))
         }
-        destinations.forEach { destination ->
-            val isSelected = selected == destination
-            val animatedTint by animateColorAsState(
-                targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant
+        config.destinations.forEach { destination ->
+            SideNavRailItem(
+                destination = destination,
+                isSelected = selected == destination,
+                cartItemCount = cartItemCount,
+                expanded = config.expanded,
+                onClick = { onSelect(destination) }
             )
-            if (expanded) {
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(Radius.button))
-                        .background(if (isSelected) colors.accentSoft else Color.Transparent)
-                        .clickable { onSelect(destination) }
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    RailIcon(destination, cartItemCount, animatedTint)
-                    Text(
-                        text = stringResource(destination.title),
-                        color = if (isSelected) colors.primary else colors.onSurface,
-                        fontSize = 14.sp,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                    )
-                }
-            } else {
-                Column(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(Radius.button))
-                        .background(if (isSelected) colors.accentSoft else Color.Transparent)
-                        .clickable { onSelect(destination) }
-                        .padding(horizontal = 8.dp, vertical = 10.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    RailIcon(destination, cartItemCount, animatedTint)
-                    Text(
-                        text = stringResource(destination.title),
-                        color = if (isSelected) colors.primary else colors.onSurfaceVariant,
-                        fontSize = 10.sp,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                    )
-                }
-            }
+        }
+    }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun SideNavRailItem(
+    destination: BottomBarDestination,
+    isSelected: Boolean,
+    cartItemCount: Int,
+    expanded: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = AppTheme.colors
+    val animatedTint by animateColorAsState(
+        targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant
+    )
+    if (expanded) {
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(Radius.button))
+                .background(if (isSelected) colors.accentSoft else Color.Transparent)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            RailIcon(destination, cartItemCount, animatedTint)
+            Text(
+                text = stringResource(destination.title),
+                color = if (isSelected) colors.primary else colors.onSurface,
+                fontSize = 14.sp,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+            )
+        }
+    } else {
+        Column(
+            modifier = Modifier
+                .clip(RoundedCornerShape(Radius.button))
+                .background(if (isSelected) colors.accentSoft else Color.Transparent)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 8.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            RailIcon(destination, cartItemCount, animatedTint)
+            Text(
+                text = stringResource(destination.title),
+                color = if (isSelected) colors.primary else colors.onSurfaceVariant,
+                fontSize = 10.sp,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+            )
         }
     }
 }

@@ -37,6 +37,7 @@ import org.jetbrains.compose.resources.stringResource
  * یک «قرص» با پس‌زمینه‌ی surface، حاشیه‌ی line و گوشه‌های ۲۲dp، هر تب آیکن + برچسب.
  * تب انتخاب‌شده پس‌زمینه‌ی accentSoft و رنگ primary می‌گیرد.
  */
+@Suppress("FunctionNaming")
 @Composable
 fun BottomBar(
     modifier: Modifier = Modifier,
@@ -56,57 +57,66 @@ fun BottomBar(
         horizontalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         destinations.forEach { destination ->
-            val isSelected = selected == destination
-            val animatedTint by animateColorAsState(
-                targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant
+            BottomBarItem(
+                destination = destination,
+                isSelected = selected == destination,
+                cartItemCount = cartItemCount,
+                onClick = { onSelect(destination) }
             )
-            Row(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(Radius.button))
-                    .background(if (isSelected) colors.accentSoft else Color.Transparent)
-                    .clickable { onSelect(destination) }
-                    .padding(horizontal = 16.dp, vertical = 9.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(7.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    if (destination == BottomBarDestination.Cart && cartItemCount > 0) {
-                        BadgedBox(
-                            badge = {
-                                Badge(
-                                    containerColor = colors.sale,
-                                    contentColor = Color.White
-                                ) {
-                                    Text(text = cartItemCount.toString(), fontSize = 9.sp)
-                                }
-                            }
-                        ) {
-                            Icon(
-                                painter = painterResource(destination.icon),
-                                contentDescription = stringResource(Resources.String.BottomBarDesc),
-                                tint = animatedTint,
-                                modifier = Modifier.size(22.dp)
-                            )
-                        }
-                    } else {
-                        Icon(
-                            painter = painterResource(destination.icon),
-                            contentDescription = stringResource(Resources.String.BottomBarDesc),
-                            tint = animatedTint,
-                            modifier = Modifier.size(22.dp)
-                        )
-                    }
-                }
-                // برچسب فقط برای تبِ انتخاب‌شده (الگوی pill)
-                if (isSelected) {
-                    Text(
-                        text = stringResource(destination.title),
-                        color = colors.primary,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+        }
+    }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun BottomBarItem(
+    destination: BottomBarDestination,
+    isSelected: Boolean,
+    cartItemCount: Int,
+    onClick: () -> Unit
+) {
+    val colors = AppTheme.colors
+    val animatedTint by animateColorAsState(
+        targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant
+    )
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(Radius.button))
+            .background(if (isSelected) colors.accentSoft else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp)
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            val icon: @Composable () -> Unit = {
+                Icon(
+                    painter = painterResource(destination.icon),
+                    contentDescription = stringResource(Resources.String.BottomBarDesc),
+                    tint = animatedTint,
+                    modifier = Modifier.size(22.dp)
+                )
             }
+            if (destination == BottomBarDestination.Cart && cartItemCount > 0) {
+                BadgedBox(
+                    badge = {
+                        Badge(containerColor = colors.sale, contentColor = Color.White) {
+                            Text(text = cartItemCount.toString(), fontSize = 9.sp)
+                        }
+                    },
+                    content = { icon() }
+                )
+            } else {
+                icon()
+            }
+        }
+        if (isSelected) {
+            Text(
+                text = stringResource(destination.title),
+                color = colors.primary,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold
+            )
         }
     }
 }

@@ -81,6 +81,220 @@ class FoundationSmokeRealAdapterTest {
         val availableQty: Int
     )
 
+    private fun sendJson(exchange: HttpExchange, status: Int, body: String) {
+        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
+        val bytes = body.toByteArray(Charsets.UTF_8)
+        exchange.sendResponseHeaders(status, bytes.size.toLong())
+        exchange.responseBody.write(bytes)
+    }
+
+    private fun dispatchSmokeRequest(exchange: HttpExchange) {
+        val path = exchange.requestURI.path
+        val method = exchange.requestMethod
+        requestLog.add("$method $path")
+        if (handleAuthOrCatalog(exchange, path, method)) return
+        if (handleCartOrOrder(exchange, path, method)) return
+        when (path) {
+            "/api/campaigns/active" -> exchange.sendResponseHeaders(204, -1)
+            "/api/banners" -> sendJson(exchange, 200, "[]")
+            else -> exchange.sendResponseHeaders(404, -1)
+        }
+    }
+
+    private fun handleAuthOrCatalog(exchange: HttpExchange, path: String, method: String): Boolean = when {
+        path == "/api/auth/login" && method == "POST" -> {
+            handleLogin(exchange); true
+        }
+        path == "/api/auth/logout" -> {
+            sendJson(exchange, 200, "{}"); true
+        }
+        path == "/api/categories" && method == "GET" -> {
+            sendJson(exchange, 200, categoriesJson()); true
+        }
+        path == "/api/products" && method == "GET" -> {
+            sendJson(exchange, 200, productsJson()); true
+        }
+        path == "/api/products/carmilla-smartwatch-x1" && method == "GET" -> {
+            sendJson(exchange, 200, productDetailJson()); true
+        }
+        else -> false
+    }
+
+    private fun handleCartOrOrder(exchange: HttpExchange, path: String, method: String): Boolean = when {
+        path == "/api/cart" && method == "GET" -> {
+            sendJson(exchange, 200, buildCartJsonResponse()); true
+        }
+        path == "/api/cart/items" && method == "POST" -> {
+            handleCartAdd(exchange); true
+        }
+        path.startsWith("/api/cart/items/") && method == "PATCH" -> {
+            handleCartPatch(exchange); true
+        }
+        path == "/api/cart" && method == "DELETE" -> {
+            simulatedCartItems.clear()
+            exchange.sendResponseHeaders(204, -1)
+            true
+        }
+        path == "/api/orders/900" && method == "GET" -> {
+            sendJson(exchange, 200, orderDetailJson()); true
+        }
+        else -> false
+    }
+
+    private fun handleLogin(exchange: HttpExchange) {
+        val body = exchange.requestBody.reader().readText()
+        if (body.contains("buyer@fixture.shop") && body.contains("validPassword123")) {
+            val response = """
+            {
+                "accessToken": "synthetic-jwt-access-token-12345",
+                "refreshToken": "synthetic-jwt-refresh-token-67890",
+                "user": {
+                    "id": 1,
+                    "email": "buyer@fixture.shop",
+                    "role": "customer",
+                    "city": "تهران",
+                    "postalCode": 12345,
+                    "active": true
+                }
+            }
+            """.trimIndent()
+            sendJson(exchange, 200, response)
+        } else {
+            val errorResponse = """{"code": "invalid_credentials", "message": "نام کاربری یا رمز عبور اشتباه است"}"""
+            sendJson(exchange, 401, errorResponse)
+        }
+    }
+
+    private fun handleCartAdd(exchange: HttpExchange) {
+        val body = exchange.requestBody.reader().readText()
+        val requestedQty = Regex(""""qty"\s*:\s*(\d+)""").find(body)?.groupValues?.get(1)?.toIntOrNull() ?: 2
+        simulatedCartItems.add(
+            SimulatedCartItem(
+                id = (simulatedCartItems.size + 1).toLong(),
+                variantId = 501L,
+                qty = requestedQty,
+                productId = 101L,
+                productTitle = "ساعت هوشمند کارمیلا مدل X1",
+                productSlug = "carmilla-smartwatch-x1",
+                price = 200000.0,
+                compareAtPrice = 250000.0,
+                availableQty = 15
+            )
+        )
+        sendJson(exchange, 200, buildCartJsonResponse())
+    }
+
+    private fun handleCartPatch(exchange: HttpExchange) {
+        val body = exchange.requestBody.reader().readText()
+        val requestedQty = Regex(""""qty"\s*:\s*(\d+)""").find(body)?.groupValues?.get(1)?.toIntOrNull() ?: 3
+        if (simulatedCartItems.isNotEmpty()) {
+            simulatedCartItems[0].qty = requestedQty
+        }
+        sendJson(exchange, 200, buildCartJsonResponse())
+    }
+
+    private fun categoriesJson(): String = """
+    [
+        {"id": 1, "name": "کالای دیجیتال", "slug": "digital", "parentId": null, "children": []},
+        {"id": 2, "name": "پوشاک", "slug": "apparel", "parentId": null, "children": []}
+    ]
+    """.trimIndent()
+
+    private fun productsJson(): String = """
+    {
+        "items": [
+            {
+                "id": 101,
+                "title": "ساعت هوشمند کارمیلا مدل X1",
+                "slug": "carmilla-smartwatch-x1",
+                "thumbnailUrl": "http://127.0.0.1/images/x1.png",
+                "minPrice": 200000.0,
+                "maxPrice": 250000.0,
+                "minDiscountedPrice": 200000.0,
+                "maxDiscountedPrice": 200000.0,
+                "inStock": true,
+                "categoryId": 1,
+                "categoryName": "کالای دیجیتال",
+                "options": {"color": ["مشکی"]},
+                "isFavorite": false,
+                "averageRating": 4.8,
+                "reviewCount": 12
+            }
+        ],
+        "page": {"size": 20, "totalElements": 1, "totalPages": 1, "number": 0}
+    }
+    """.trimIndent()
+
+    private fun productDetailJson(): String = """
+    {
+        "id": 101,
+        "title": "ساعت هوشمند کارمیلا مدل X1",
+        "slug": "carmilla-smartwatch-x1",
+        "description": "ساعت هوشمند با سنسور ضربان قلب و پایش خواب",
+        "brand": "Carmilla",
+        "attributes": [],
+        "categoryId": 1,
+        "categoryName": "کالای دیجیتال",
+        "images": [{"id": 1, "url": "http://127.0.0.1/images/x1.png", "sortOrder": 1}],
+        "videos": [],
+        "variants": [
+            {
+                "id": 501,
+                "sku": "X1-BLK",
+                "price": 250000.0,
+                "discountedPrice": 200000.0,
+                "compareAtPrice": 300000.0,
+                "options": {"color": "مشکی"},
+                "availableQty": 15,
+                "active": true
+            }
+        ],
+        "createdAt": "2026-08-01T10:00:00Z",
+        "basePrice": 250000.0,
+        "discountedPrice": 200000.0,
+        "isFavorite": false
+    }
+    """.trimIndent()
+
+    private fun orderDetailJson(): String = """
+    {
+        "id": 900,
+        "status": "$simulatedOrderStatus",
+        "subtotalPrice": 600000.0,
+        "shippingPrice": 25000.0,
+        "totalPrice": 625000.0,
+        "createdAt": "2026-08-01T12:00:00Z",
+        "address": {
+            "receiverName": "خریدار تستی",
+            "receiverPhone": "09120000000",
+            "country": "ایران",
+            "province": "تهران",
+            "city": "تهران",
+            "addressLine1": "خیابان آزادی پلاک ۱",
+            "addressLine2": null,
+            "postalCode": "1234567890"
+        },
+        "items": [
+            {
+                "id": 1,
+                "variantId": 501,
+                "qty": 3,
+                "unitPrice": 200000.0,
+                "title": "ساعت هوشمند کارمیلا مدل X1",
+                "options": {"color": "مشکی"}
+            }
+        ],
+        "shippingCarrier": "پیشتاز",
+        "trackingCode": "TRK123456",
+        "shippedAt": null,
+        "deliveredAt": null,
+        "walletPaidAmount": null,
+        "gatewayPaidAmount": 625000.0,
+        "isGift": false,
+        "giftMessage": null
+    }
+    """.trimIndent()
+
     private fun buildCartJsonResponse(): String {
         val totalQty = simulatedCartItems.sumOf { it.qty }
         val subtotal = simulatedCartItems.sumOf { it.price * it.qty }
@@ -133,254 +347,7 @@ class FoundationSmokeRealAdapterTest {
         server = HttpServer.create(InetSocketAddress(0), 0)
         server.createContext("/", object : HttpHandler {
             override fun handle(exchange: HttpExchange) {
-                val path = exchange.requestURI.path
-                val method = exchange.requestMethod
-                requestLog.add("$method $path")
-
-                when {
-                    // Auth Endpoints
-                    path == "/api/auth/login" && method == "POST" -> {
-                        val body = exchange.requestBody.reader().readText()
-                        if (body.contains("buyer@fixture.shop") && body.contains("validPassword123")) {
-                            val response = """
-                            {
-                                "accessToken": "synthetic-jwt-access-token-12345",
-                                "refreshToken": "synthetic-jwt-refresh-token-67890",
-                                "user": {
-                                    "id": 1,
-                                    "email": "buyer@fixture.shop",
-                                    "role": "customer",
-                                    "city": "تهران",
-                                    "postalCode": 12345,
-                                    "active": true
-                                }
-                            }
-                            """.trimIndent()
-                            exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                            val bytes = response.toByteArray(Charsets.UTF_8)
-                            exchange.sendResponseHeaders(200, bytes.size.toLong())
-                            exchange.responseBody.write(bytes)
-                        } else {
-                            val errorResponse =
-            """{"code": "invalid_credentials", "message": "نام کاربری یا رمز عبور اشتباه است"}"""
-                            exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                            val bytes = errorResponse.toByteArray(Charsets.UTF_8)
-                            exchange.sendResponseHeaders(401, bytes.size.toLong())
-                            exchange.responseBody.write(bytes)
-                        }
-                    }
-
-                    path == "/api/auth/logout" -> {
-                        val response = "{}"
-                        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                        val bytes = response.toByteArray(Charsets.UTF_8)
-                        exchange.sendResponseHeaders(200, bytes.size.toLong())
-                        exchange.responseBody.write(bytes)
-                    }
-
-                    // Catalog Categories
-                    path == "/api/categories" && method == "GET" -> {
-                        val response = """
-                        [
-                            {"id": 1, "name": "کالای دیجیتال", "slug": "digital", "parentId": null, "children": []},
-                            {"id": 2, "name": "پوشاک", "slug": "apparel", "parentId": null, "children": []}
-                        ]
-                        """.trimIndent()
-                        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                        val bytes = response.toByteArray(Charsets.UTF_8)
-                        exchange.sendResponseHeaders(200, bytes.size.toLong())
-                        exchange.responseBody.write(bytes)
-                    }
-
-                    // Catalog Products
-                    path == "/api/products" && method == "GET" -> {
-                        val response = """
-                        {
-                            "items": [
-                                {
-                                    "id": 101,
-                                    "title": "ساعت هوشمند کارمیلا مدل X1",
-                                    "slug": "carmilla-smartwatch-x1",
-                                    "thumbnailUrl": "http://127.0.0.1/images/x1.png",
-                                    "minPrice": 200000.0,
-                                    "maxPrice": 250000.0,
-                                    "minDiscountedPrice": 200000.0,
-                                    "maxDiscountedPrice": 200000.0,
-                                    "inStock": true,
-                                    "categoryId": 1,
-                                    "categoryName": "کالای دیجیتال",
-                                    "options": {"color": ["مشکی"]},
-                                    "isFavorite": false,
-                                    "averageRating": 4.8,
-                                    "reviewCount": 12
-                                }
-                            ],
-                            "page": {
-                                "size": 20,
-                                "totalElements": 1,
-                                "totalPages": 1,
-                                "number": 0
-                            }
-                        }
-                        """.trimIndent()
-                        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                        val bytes = response.toByteArray(Charsets.UTF_8)
-                        exchange.sendResponseHeaders(200, bytes.size.toLong())
-                        exchange.responseBody.write(bytes)
-                    }
-
-                    // Product Detail
-                    path == "/api/products/carmilla-smartwatch-x1" && method == "GET" -> {
-                        val response = """
-                        {
-                            "id": 101,
-                            "title": "ساعت هوشمند کارمیلا مدل X1",
-                            "slug": "carmilla-smartwatch-x1",
-                            "description": "ساعت هوشمند با سنسور ضربان قلب و پایش خواب",
-                            "brand": "Carmilla",
-                            "attributes": [],
-                            "categoryId": 1,
-                            "categoryName": "کالای دیجیتال",
-                            "images": [{"id": 1, "url": "http://127.0.0.1/images/x1.png", "sortOrder": 1}],
-                            "videos": [],
-                            "variants": [
-                                {
-                                    "id": 501,
-                                    "sku": "X1-BLK",
-                                    "price": 250000.0,
-                                    "discountedPrice": 200000.0,
-                                    "compareAtPrice": 300000.0,
-                                    "options": {"color": "مشکی"},
-                                    "availableQty": 15,
-                                    "active": true
-                                }
-                            ],
-                            "createdAt": "2026-08-01T10:00:00Z",
-                            "basePrice": 250000.0,
-                            "discountedPrice": 200000.0,
-                            "isFavorite": false
-                        }
-                        """.trimIndent()
-                        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                        val bytes = response.toByteArray(Charsets.UTF_8)
-                        exchange.sendResponseHeaders(200, bytes.size.toLong())
-                        exchange.responseBody.write(bytes)
-                    }
-
-                    // Cart Get
-                    path == "/api/cart" && method == "GET" -> {
-                        val response = buildCartJsonResponse()
-                        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                        val bytes = response.toByteArray(Charsets.UTF_8)
-                        exchange.sendResponseHeaders(200, bytes.size.toLong())
-                        exchange.responseBody.write(bytes)
-                    }
-
-                    // Cart Add Item
-                    path == "/api/cart/items" && method == "POST" -> {
-                        val body = exchange.requestBody.reader().readText()
-                        val qtyMatch = Regex(""""qty"\s*:\s*(\d+)""").find(body)
-                        val requestedQty = qtyMatch?.groupValues?.get(1)?.toIntOrNull() ?: 2
-                        val newItem = SimulatedCartItem(
-                            id = (simulatedCartItems.size + 1).toLong(),
-                            variantId = 501L,
-                            qty = requestedQty,
-                            productId = 101L,
-                            productTitle = "ساعت هوشمند کارمیلا مدل X1",
-                            productSlug = "carmilla-smartwatch-x1",
-                            price = 200000.0,
-                            compareAtPrice = 250000.0,
-                            availableQty = 15
-                        )
-                        simulatedCartItems.add(newItem)
-                        val response = buildCartJsonResponse()
-                        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                        val bytes = response.toByteArray(Charsets.UTF_8)
-                        exchange.sendResponseHeaders(200, bytes.size.toLong())
-                        exchange.responseBody.write(bytes)
-                    }
-
-                    // Cart Update Qty
-                    path.startsWith("/api/cart/items/") && method == "PATCH" -> {
-                        val body = exchange.requestBody.reader().readText()
-                        val qtyMatch = Regex(""""qty"\s*:\s*(\d+)""").find(body)
-                        val requestedQty = qtyMatch?.groupValues?.get(1)?.toIntOrNull() ?: 3
-                        if (simulatedCartItems.isNotEmpty()) {
-                            simulatedCartItems[0].qty = requestedQty
-                        }
-                        val response = buildCartJsonResponse()
-                        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                        val bytes = response.toByteArray(Charsets.UTF_8)
-                        exchange.sendResponseHeaders(200, bytes.size.toLong())
-                        exchange.responseBody.write(bytes)
-                    }
-
-                    // Cart Clear
-                    path == "/api/cart" && method == "DELETE" -> {
-                        simulatedCartItems.clear()
-                        exchange.sendResponseHeaders(204, -1)
-                    }
-
-                    // Order Detail (Payment verification)
-                    path == "/api/orders/900" && method == "GET" -> {
-                        val response = """
-                        {
-                            "id": 900,
-                            "status": "$simulatedOrderStatus",
-                            "subtotalPrice": 600000.0,
-                            "shippingPrice": 25000.0,
-                            "totalPrice": 625000.0,
-                            "createdAt": "2026-08-01T12:00:00Z",
-                            "address": {
-                                "receiverName": "خریدار تستی",
-                                "receiverPhone": "09120000000",
-                                "country": "ایران",
-                                "province": "تهران",
-                                "city": "تهران",
-                                "addressLine1": "خیابان آزادی پلاک ۱",
-                                "addressLine2": null,
-                                "postalCode": "1234567890"
-                            },
-                            "items": [
-                                {
-                                    "id": 1,
-                                    "variantId": 501,
-                                    "qty": 3,
-                                    "unitPrice": 200000.0,
-                                    "title": "ساعت هوشمند کارمیلا مدل X1",
-                                    "options": {"color": "مشکی"}
-                                }
-                            ],
-                            "shippingCarrier": "پیشتاز",
-                            "trackingCode": "TRK123456",
-                            "shippedAt": null,
-                            "deliveredAt": null,
-                            "walletPaidAmount": null,
-                            "gatewayPaidAmount": 625000.0,
-                            "isGift": false,
-                            "giftMessage": null
-                        }
-                        """.trimIndent()
-                        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                        val bytes = response.toByteArray(Charsets.UTF_8)
-                        exchange.sendResponseHeaders(200, bytes.size.toLong())
-                        exchange.responseBody.write(bytes)
-                    }
-
-                    // Defaults
-                    path == "/api/campaigns/active" -> exchange.sendResponseHeaders(204, -1)
-                    path == "/api/banners" -> {
-                        val response = "[]"
-                        exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
-                        val bytes = response.toByteArray(Charsets.UTF_8)
-                        exchange.sendResponseHeaders(200, bytes.size.toLong())
-                        exchange.responseBody.write(bytes)
-                    }
-
-                    else -> {
-                        exchange.sendResponseHeaders(404, -1)
-                    }
-                }
+                dispatchSmokeRequest(exchange)
                 exchange.close()
             }
         })

@@ -61,6 +61,39 @@ class ClinicOperationalGuardTest {
         return app.koin
     }
 
+    private fun resolveClinicResponseBody(path: String): String = when {
+        path.contains("/api/therapists/sample-therapist") ->
+            "{\"id\":1,\"name\":\"Dr. Sara\",\"slug\":\"sample-therapist\",\"specialty\":\"CBT\",\"sessionPr" +
+            "ice\":500000.0,\"sessionDurationMinutes\":50,\"slots\":[]}"
+        path.contains("/api/therapists") -> """[]"""
+        path.contains("/api/clinic/my-appointments") -> """[]"""
+        path.contains("/api/clinic/appointments/1/receipt") ->
+            "{\"appointmentId\":1,\"patientName\":\"Ali\",\"therapistName\":\"Dr. Sara\",\"therapistSpec" +
+            "ialty\":\"CBT\",\"sessionMode\":\"ONLINE\",\"sessionDate\":\"2026-11-22\",\"sessionDurationM" +
+            "inutes\":50,\"amountPaid\":500000.0}"
+        path.contains("/api/clinic/therapists/1/messages") -> """[]"""
+        path.contains("/api/clinic/therapists/1/messaging-status") ->
+            """{"therapistId":1,"active":true,"freeMessagesRemaining":5}"""
+        path.contains("/api/clinic/homework") -> """[]"""
+        path.contains("/api/clinic/journal") -> """[]"""
+        path.contains("/api/clinic/therapist-match/questions") -> """[]"""
+        path.contains("/api/admin/therapists/1/patients/2/messages") -> """[]"""
+        path.contains("/api/admin/therapists/appointments") -> """[]"""
+        path.contains("/api/admin/therapists") -> """[]"""
+        else -> "{}"
+    }
+
+    private fun isForbiddenAppointmentPath(path: String): Boolean =
+        path.contains("/api/clinic/appointments/999/cancel") ||
+            path.contains("/api/clinic/appointments/999/receipt")
+
+    private fun assertBlockedByFeature(result: AppResult<*>, featureId: String, label: String) {
+        assertIs<AppResult.Error>(result)
+        assertEquals(403, result.code)
+        assertTrue(result.message.toString().contains(featureId))
+        assertEquals(0, requestCount.get(), "$label must produce 0 network requests when $featureId is disabled")
+    }
+
     @BeforeTest
     fun setup() {
         requestCount.set(0)
@@ -75,44 +108,15 @@ class ClinicOperationalGuardTest {
                 requestHeadersList.add(headersMap)
             }
 
-            // Server-side ownership / authorization simulation
-            if (path.contains("/api/clinic/appointments/999/cancel") ||
-                path.contains("/api/clinic/appointments/999/receipt")
-            ) {
-                val forbiddenBody = """{"message":"Access denied: appointment belongs to another patient"}"""
-                exchange.responseHeaders.add("Content-Type", "application/json")
-                val bytes = forbiddenBody.toByteArray(Charsets.UTF_8)
-                exchange.sendResponseHeaders(403, bytes.size.toLong())
-                exchange.responseBody.write(bytes)
-                exchange.close()
-                return@createContext
-            }
-
-            val responseBody = when {
-                path.contains("/api/therapists/sample-therapist") ->
-                    "{\"id\":1,\"name\":\"Dr. Sara\",\"slug\":\"sample-therapist\",\"specialty\":\"CBT\",\"sessionPr" +
-                    "ice\":500000.0,\"sessionDurationMinutes\":50,\"slots\":[]}"
-                path.contains("/api/therapists") -> """[]"""
-                path.contains("/api/clinic/my-appointments") -> """[]"""
-                path.contains("/api/clinic/appointments/1/receipt") ->
-                    "{\"appointmentId\":1,\"patientName\":\"Ali\",\"therapistName\":\"Dr. Sara\",\"therapistSpec" +
-                    "ialty\":\"CBT\",\"sessionMode\":\"ONLINE\",\"sessionDate\":\"2026-11-22\",\"sessionDurationM" +
-                    "inutes\":50,\"amountPaid\":500000.0}"
-                path.contains("/api/clinic/therapists/1/messages") -> """[]"""
-                path.contains("/api/clinic/therapists/1/messaging-status") ->
-                    """{"therapistId":1,"active":true,"freeMessagesRemaining":5}"""
-                path.contains("/api/clinic/homework") -> """[]"""
-                path.contains("/api/clinic/journal") -> """[]"""
-                path.contains("/api/clinic/therapist-match/questions") -> """[]"""
-                path.contains("/api/admin/therapists/1/patients/2/messages") -> """[]"""
-                path.contains("/api/admin/therapists/appointments") -> """[]"""
-                path.contains("/api/admin/therapists") -> """[]"""
-                else -> "{}"
+            val (status, responseBody) = if (isForbiddenAppointmentPath(path)) {
+                403 to """{"message":"Access denied: appointment belongs to another patient"}"""
+            } else {
+                200 to resolveClinicResponseBody(path)
             }
 
             exchange.responseHeaders.add("Content-Type", "application/json")
             val bytes = responseBody.toByteArray(Charsets.UTF_8)
-            exchange.sendResponseHeaders(200, bytes.size.toLong())
+            exchange.sendResponseHeaders(status, bytes.size.toLong())
             exchange.responseBody.write(bytes)
             exchange.close()
         }
@@ -131,122 +135,31 @@ class ClinicOperationalGuardTest {
 
     @Test
     fun `when clinic is disabled in DI then repositories emit 0 requests to transport and fail closed`() = runBlocking {
-        val fallback = ResolvedFeatures.fromMap(
-            mapOf(
-                "clinic.booking" to false,
-                "clinic.messaging" to false
-            )
-        )
+        val fallback = ResolvedFeatures.fromMap(mapOf("clinic.booking" to false, "clinic.messaging" to false))
         val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(fallback)
-        val guard = FeatureUseCaseGuard(store)
-
         val testModule = module {
             single<EffectiveFeatureStore> { store }
-            single { guard }
+            single { FeatureUseCaseGuard(store) }
             single { namespace }
             single<AssetUrlResolver> { testAssetUrlResolver }
         }
-
         val koin = createKoin(testModule)
-
         val clinicRepo = koin.get<ClinicRepository>()
         val adminClinicRepo = koin.get<AdminClinicRepository>()
 
-        // 1. Clinic getTherapists check
-        val therapistsResult = clinicRepo.getTherapists()
-        assertIs<AppResult.Error>(therapistsResult)
-        assertEquals(403, therapistsResult.code)
-        assertTrue(therapistsResult.message.toString().contains("clinic.booking"))
-        assertEquals(
-            0, requestCount.get(),
-            "getTherapists must produce 0 network requests when clinic.booking is disabled"
-        )
-
-        // 2. Clinic getTherapist detail check
-        val detailResult = clinicRepo.getTherapist("sample-therapist")
-        assertIs<AppResult.Error>(detailResult)
-        assertEquals(403, detailResult.code)
-        assertTrue(detailResult.message.toString().contains("clinic.booking"))
-        assertEquals(
-            0, requestCount.get(),
-            "getTherapist must produce 0 network requests when clinic.booking is disabled"
-        )
-
-        // 3. Clinic getMyAppointments check
-        val myAppointmentsResult = clinicRepo.getMyAppointments()
-        assertIs<AppResult.Error>(myAppointmentsResult)
-        assertEquals(403, myAppointmentsResult.code)
-        assertTrue(myAppointmentsResult.message.toString().contains("clinic.booking"))
-        assertEquals(
-            0, requestCount.get(),
-            "getMyAppointments must produce 0 network requests when clinic.booking is disabled"
-        )
-
-        // 4. Clinic messaging check
-        val messagesResult = clinicRepo.listMessages(1L)
-        assertIs<AppResult.Error>(messagesResult)
-        assertEquals(403, messagesResult.code)
-        assertTrue(messagesResult.message.toString().contains("clinic.messaging"))
-        assertEquals(
-            0, requestCount.get(),
-            "listMessages must produce 0 network requests when clinic.messaging is disabled"
-        )
-
-        // 5. Clinic homework check
-        val homeworkResult = clinicRepo.myHomework()
-        assertIs<AppResult.Error>(homeworkResult)
-        assertEquals(403, homeworkResult.code)
-        assertTrue(homeworkResult.message.toString().contains("clinic.booking"))
-        assertEquals(
-            0, requestCount.get(),
-            "myHomework must produce 0 network requests when clinic.booking is disabled"
-        )
-
-        // 6. Clinic journal check
-        val journalResult = clinicRepo.myJournal()
-        assertIs<AppResult.Error>(journalResult)
-        assertEquals(403, journalResult.code)
-        assertTrue(journalResult.message.toString().contains("clinic.booking"))
-        assertEquals(0, requestCount.get(), "myJournal must produce 0 network requests when clinic.booking is disabled")
-
-        // 7. Clinic match questions check
-        val matchResult = clinicRepo.matchQuestions()
-        assertIs<AppResult.Error>(matchResult)
-        assertEquals(403, matchResult.code)
-        assertTrue(matchResult.message.toString().contains("clinic.booking"))
-        assertEquals(
-            0, requestCount.get(),
-            "matchQuestions must produce 0 network requests when clinic.booking is disabled"
-        )
-
-        // 8. Admin Clinic listTherapists check
-        val adminTherapistsResult = adminClinicRepo.listTherapists()
-        assertIs<AppResult.Error>(adminTherapistsResult)
-        assertEquals(403, adminTherapistsResult.code)
-        assertTrue(adminTherapistsResult.message.toString().contains("clinic.booking"))
-        assertEquals(
-            0, requestCount.get(),
-            "Admin listTherapists must produce 0 network requests when clinic.booking is disabled"
-        )
-
-        // 9. Admin Clinic listAppointments check
-        val adminAppointmentsResult = adminClinicRepo.listAppointments()
-        assertIs<AppResult.Error>(adminAppointmentsResult)
-        assertEquals(403, adminAppointmentsResult.code)
-        assertTrue(adminAppointmentsResult.message.toString().contains("clinic.booking"))
-        assertEquals(
-            0, requestCount.get(),
-            "Admin listAppointments must produce 0 network requests when clinic.booking is disabled"
-        )
-
-        // 10. Admin Clinic listMessagesWithPatient check
-        val adminMessagesResult = adminClinicRepo.listMessagesWithPatient(1L, 2L)
-        assertIs<AppResult.Error>(adminMessagesResult)
-        assertEquals(403, adminMessagesResult.code)
-        assertTrue(adminMessagesResult.message.toString().contains("clinic.messaging"))
-        assertEquals(
-            0, requestCount.get(),
-            "Admin listMessagesWithPatient must produce 0 network requests when clinic.messaging is disabled"
+        assertBlockedByFeature(clinicRepo.getTherapists(), "clinic.booking", "getTherapists")
+        assertBlockedByFeature(clinicRepo.getTherapist("sample-therapist"), "clinic.booking", "getTherapist")
+        assertBlockedByFeature(clinicRepo.getMyAppointments(), "clinic.booking", "getMyAppointments")
+        assertBlockedByFeature(clinicRepo.listMessages(1L), "clinic.messaging", "listMessages")
+        assertBlockedByFeature(clinicRepo.myHomework(), "clinic.booking", "myHomework")
+        assertBlockedByFeature(clinicRepo.myJournal(), "clinic.booking", "myJournal")
+        assertBlockedByFeature(clinicRepo.matchQuestions(), "clinic.booking", "matchQuestions")
+        assertBlockedByFeature(adminClinicRepo.listTherapists(), "clinic.booking", "Admin listTherapists")
+        assertBlockedByFeature(adminClinicRepo.listAppointments(), "clinic.booking", "Admin listAppointments")
+        assertBlockedByFeature(
+            adminClinicRepo.listMessagesWithPatient(1L, 2L),
+            "clinic.messaging",
+            "Admin listMessagesWithPatient"
         )
     }
 

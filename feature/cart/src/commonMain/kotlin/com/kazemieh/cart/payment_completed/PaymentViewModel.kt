@@ -38,66 +38,63 @@ class PaymentViewModel(
     private fun verifyPayment(orderId: Long?, sessionToken: String? = null) {
         viewModelScope.launch {
             _state.update { it.copy(result = AppResult.Loading) }
-
-            val cleanToken = sessionToken?.trim()?.takeIf { it.isNotEmpty() }
+            val cleanToken = sessionToken?.trim()?.takeIf(String::isNotEmpty)
             if (cleanToken != null && getPaymentSessionStatusUseCase != null) {
-                when (val sessionResult = getPaymentSessionStatusUseCase(cleanToken)) {
-                    is AppResult.Success -> {
-                        val s = sessionResult.data
-                        val statusUpper = s.status.uppercase()
-                        val serverConfirmed = !s.expired && (
-                            s.paid ||
-                            statusUpper == "VERIFIED" ||
-                            statusUpper == "DELIVERED" ||
-                            statusUpper == "SETTLED"
-                        )
-                        if (serverConfirmed) {
-                            clearCartUseCase()
-                            _state.update { it.copy(result = AppResult.Success(Unit)) }
-                        } else if (s.expired) {
-                            _state.update { it.copy(result = AppResult.Error("نشست نتیجه پرداخت منقضی شده است")) }
-                        } else {
-                            _state.update {
-                            it.copy(
-                                result = AppResult.Error(
-                                    "پرداخت توسط سرور تایید نشد (وضعیت: ${s.status})"
-                                )
-                            )
-                        }
-                        }
-                        return@launch
-                    }
-                    is AppResult.Error -> {
-                        _state.update { it.copy(result = AppResult.Error(sessionResult.message)) }
-                        return@launch
-                    }
-                    is AppResult.Loading -> return@launch
-                }
+                verifyBySessionToken(cleanToken)
+                return@launch
             }
-
             if (orderId == null) {
                 _state.update { it.copy(result = AppResult.Error("شناسه سفارش نامعتبر است")) }
                 return@launch
             }
-            
-            val result = getOrderUseCase(orderId)
-            when (result) {
-                is AppResult.Success -> {
-                    // Check order status. Usually processing/completed means paid
-                    val status = result.data.status.lowercase()
-                    if (status == "processing" || status == "completed") {
-                        // Payment is successful, now clear the cart
-                        clearCartUseCase()
-                        _state.update { it.copy(result = AppResult.Success(Unit)) }
-                    } else {
-                        _state.update { it.copy(result = AppResult.Error("پرداخت تایید نشد (وضعیت: ${result.data.status})")) }
-                    }
-                }
-                is AppResult.Error -> {
-                    _state.update { it.copy(result = AppResult.Error(result.message)) }
-                }
-                is AppResult.Loading -> {}
+            verifyByOrderId(orderId)
+        }
+    }
+
+    private suspend fun verifyBySessionToken(cleanToken: String) {
+        val statusUseCase = getPaymentSessionStatusUseCase ?: return
+        when (val sessionResult = statusUseCase(cleanToken)) {
+            is AppResult.Success -> handleSessionStatus(sessionResult.data)
+            is AppResult.Error -> _state.update { it.copy(result = AppResult.Error(sessionResult.message)) }
+            is AppResult.Loading -> Unit
+        }
+    }
+
+    private suspend fun handleSessionStatus(s: com.kazemieh.domain.payment.PaymentSessionStatus) {
+        val statusUpper = s.status.uppercase()
+        val serverConfirmed = !s.expired &&
+            (s.paid || statusUpper in CONFIRMED_SESSION_STATUSES)
+        when {
+            serverConfirmed -> {
+                clearCartUseCase()
+                _state.update { it.copy(result = AppResult.Success(Unit)) }
+            }
+            s.expired -> _state.update { it.copy(result = AppResult.Error("نشست نتیجه پرداخت منقضی شده است")) }
+            else -> _state.update {
+                it.copy(result = AppResult.Error("پرداخت توسط سرور تایید نشد (وضعیت: ${s.status})"))
             }
         }
+    }
+
+    private suspend fun verifyByOrderId(orderId: Long) {
+        when (val result = getOrderUseCase(orderId)) {
+            is AppResult.Success -> {
+                val status = result.data.status.lowercase()
+                if (status == "processing" || status == "completed") {
+                    clearCartUseCase()
+                    _state.update { it.copy(result = AppResult.Success(Unit)) }
+                } else {
+                    _state.update {
+                        it.copy(result = AppResult.Error("پرداخت تایید نشد (وضعیت: ${result.data.status})"))
+                    }
+                }
+            }
+            is AppResult.Error -> _state.update { it.copy(result = AppResult.Error(result.message)) }
+            is AppResult.Loading -> Unit
+        }
+    }
+
+    private companion object {
+        val CONFIRMED_SESSION_STATUSES = setOf("VERIFIED", "DELIVERED", "SETTLED")
     }
 }

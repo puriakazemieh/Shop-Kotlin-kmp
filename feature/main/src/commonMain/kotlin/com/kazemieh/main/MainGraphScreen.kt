@@ -43,6 +43,7 @@ import com.kazemieh.main.component.BottomBar
 import com.kazemieh.main.component.BottomBarDestination
 import com.kazemieh.main.component.HomeTopBar
 import com.kazemieh.main.component.SideNavRail
+import com.kazemieh.main.component.SideNavRailConfig
 import com.kazemieh.main.component.TitleTopBar
 import com.kazemieh.designsystem.brand.BrandConfig
 import com.kazemieh.config.capabilities.EffectiveFeatureStore
@@ -121,14 +122,7 @@ fun MainGraphScreen(
     val currentRoute = navController.currentBackStackEntryAsState()
     val selectedDestination by remember {
         derivedStateOf {
-            val route = currentRoute.value?.destination?.route.toString()
-            when {
-                route.contains(BottomBarDestination.ProductsOverview.screen.toString()) -> BottomBarDestination.ProductsOverview
-                route.contains(BottomBarDestination.Search.screen.toString()) -> BottomBarDestination.Search
-                route.contains(BottomBarDestination.Cart.screen.toString()) -> BottomBarDestination.Cart
-                route.contains(BottomBarDestination.More.screen.toString()) -> BottomBarDestination.More
-                else -> BottomBarDestination.ProductsOverview
-            }
+            resolveSelectedDestination(currentRoute.value?.destination?.route.toString())
         }
     }
 
@@ -208,42 +202,48 @@ fun MainGraphScreen(
             }
             composable<Screen.Categories> {
                 MoreScreen(
-                    isLoggedIn = state.isLoggedIn,
-                    isAdmin = state.isAdmin && features.isEnabled("admin.mobile"),
-                    userName = state.userName,
-                    userPhone = state.userPhone,
-                    showAcademy = features.isEnabled("academy.core"),
-                    showClinic = features.isEnabled("clinic.booking"),
-                    showPsychTests = features.isEnabled("psych.tests"),
-                    showComparison = features.isEnabled("commerce.physical"),
-                    showFreeCourses = features.isEnabled("academy.core"),
-                    showBundles = features.isEnabled("commerce.core"),
-                    showRecurringOrders = features.isEnabled("commerce.core"),
-                    showShoppingAssistant = features.isEnabled("commerce.core"),
-                    onLoginClick = navigateToAuth,
-                    onEditProfileClick = navigateToProfile,
-                    onCustomerClubClick = navigateToCustomerClub,
-                    onSupportClick = navigateToContactUs,
-                    onSettingsClick = navigateToSettings,
-                    onAdminPanelClick = navigateToAdminPanel,
-                    onMyCoursesClick = navigateToMyCourses,
-                    onBrowseCoursesClick = navigateToCourseCatalog,
-                    onCertificatesClick = navigateToCertificates,
-                    onMyAppointmentsClick = navigateToMyAppointments,
-                    onBrowseTherapistsClick = navigateToTherapistCatalog,
-                    onPsychTestsClick = navigateToPsychTests,
-                    onComparisonClick = navigateToComparison,
-                    onFreeCoursesClick = navigateToFreeCourses,
-                    onBundlesClick = navigateToBundles,
-                    onReferralClick = navigateToReferral,
-                    onRecurringOrdersClick = navigateToRecurringOrders,
-                    onMembershipClick = navigateToMembership,
-                    onShoppingAssistantClick = navigateToShoppingAssistant,
-                    onPlacementQuizClick = navigateToPlacementQuiz,
-                    onCertificateVerifyClick = navigateToCertificateVerify,
-                    onHomeworkClick = navigateToHomework,
-                    onJournalClick = navigateToJournal,
-                    onTherapistMatchClick = navigateToTherapistMatch
+                    user = MoreScreenUser(
+                        isLoggedIn = state.isLoggedIn,
+                        isAdmin = state.isAdmin && features.isEnabled("admin.mobile"),
+                        userName = state.userName,
+                        userPhone = state.userPhone,
+                    ),
+                    flags = MoreScreenFlags(
+                        showAcademy = features.isEnabled("academy.core"),
+                        showClinic = features.isEnabled("clinic.booking"),
+                        showPsychTests = features.isEnabled("psych.tests"),
+                        showComparison = features.isEnabled("commerce.physical"),
+                        showFreeCourses = features.isEnabled("academy.core"),
+                        showBundles = features.isEnabled("commerce.core"),
+                        showRecurringOrders = features.isEnabled("commerce.core"),
+                        showShoppingAssistant = features.isEnabled("commerce.core"),
+                    ),
+                    actions = MoreScreenActions(
+                        onLoginClick = navigateToAuth,
+                        onEditProfileClick = navigateToProfile,
+                        onCustomerClubClick = navigateToCustomerClub,
+                        onSupportClick = navigateToContactUs,
+                        onSettingsClick = navigateToSettings,
+                        onAdminPanelClick = navigateToAdminPanel,
+                        onMyCoursesClick = navigateToMyCourses,
+                        onBrowseCoursesClick = navigateToCourseCatalog,
+                        onCertificatesClick = navigateToCertificates,
+                        onMyAppointmentsClick = navigateToMyAppointments,
+                        onBrowseTherapistsClick = navigateToTherapistCatalog,
+                        onPsychTestsClick = navigateToPsychTests,
+                        onComparisonClick = navigateToComparison,
+                        onFreeCoursesClick = navigateToFreeCourses,
+                        onBundlesClick = navigateToBundles,
+                        onReferralClick = navigateToReferral,
+                        onRecurringOrdersClick = navigateToRecurringOrders,
+                        onMembershipClick = navigateToMembership,
+                        onShoppingAssistantClick = navigateToShoppingAssistant,
+                        onPlacementQuizClick = navigateToPlacementQuiz,
+                        onCertificateVerifyClick = navigateToCertificateVerify,
+                        onHomeworkClick = navigateToHomework,
+                        onJournalClick = navigateToJournal,
+                        onTherapistMatchClick = navigateToTherapistMatch,
+                    ),
                 )
             }
         }
@@ -262,8 +262,10 @@ fun MainGraphScreen(
                     cartItemCount = state.cartItemCount,
                     selected = selectedDestination,
                     onSelect = onSelectDestination,
-                    expanded = window.isExpanded,
-                    destinations = visibleDestinations
+                    config = SideNavRailConfig(
+                        expanded = window.isExpanded,
+                        destinations = visibleDestinations,
+                    ),
                 )
                 Scaffold(
                     modifier = Modifier.weight(1f),
@@ -320,4 +322,12 @@ fun MainGraphScreen(
             }
         }
     }
+}
+
+private fun resolveSelectedDestination(route: String): BottomBarDestination = when {
+    route.contains(BottomBarDestination.ProductsOverview.screen.toString()) -> BottomBarDestination.ProductsOverview
+    route.contains(BottomBarDestination.Search.screen.toString()) -> BottomBarDestination.Search
+    route.contains(BottomBarDestination.Cart.screen.toString()) -> BottomBarDestination.Cart
+    route.contains(BottomBarDestination.More.screen.toString()) -> BottomBarDestination.More
+    else -> BottomBarDestination.ProductsOverview
 }

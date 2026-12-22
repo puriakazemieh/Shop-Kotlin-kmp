@@ -41,49 +41,62 @@ import com.kazemieh.designsystem.FontSize
 import com.kazemieh.designsystem.Resources
 import org.jetbrains.compose.resources.painterResource
 
+data class MoreScreenUser(
+    val isLoggedIn: Boolean,
+    val isAdmin: Boolean = false,
+    val userName: String = "",
+    val userPhone: String = "",
+)
+
+data class MoreScreenFlags(
+    val showAcademy: Boolean = true,
+    val showClinic: Boolean = true,
+    val showPsychTests: Boolean = false,
+    val showComparison: Boolean = false,
+    val showFreeCourses: Boolean = false,
+    val showBundles: Boolean = false,
+    val showRecurringOrders: Boolean = true,
+    val showShoppingAssistant: Boolean = true,
+)
+
+data class MoreScreenActions(
+    val onLoginClick: () -> Unit,
+    val onEditProfileClick: () -> Unit,
+    val onCustomerClubClick: () -> Unit,
+    val onSupportClick: () -> Unit,
+    val onSettingsClick: () -> Unit,
+    val onAdminPanelClick: () -> Unit,
+    val onMyCoursesClick: () -> Unit = {},
+    val onBrowseCoursesClick: () -> Unit = {},
+    val onCertificatesClick: () -> Unit = {},
+    val onMyAppointmentsClick: () -> Unit = {},
+    val onBrowseTherapistsClick: () -> Unit = {},
+    val onHomeworkClick: () -> Unit = {},
+    val onJournalClick: () -> Unit = {},
+    val onTherapistMatchClick: () -> Unit = {},
+    val onPsychTestsClick: () -> Unit = {},
+    val onComparisonClick: () -> Unit = {},
+    val onFreeCoursesClick: () -> Unit = {},
+    val onBundlesClick: () -> Unit = {},
+    val onReferralClick: () -> Unit = {},
+    val onRecurringOrdersClick: () -> Unit = {},
+    val onMembershipClick: () -> Unit = {},
+    val onShoppingAssistantClick: () -> Unit = {},
+    val onPlacementQuizClick: () -> Unit = {},
+    val onCertificateVerifyClick: () -> Unit = {},
+)
+
 /**
  * تبِ حساب کاربری — مطابق اسپک کارمیلا.
  * ترتیب: هدر ← آیتم‌های پروفایل ← (اگر ادمین) مدیریت فروشگاه ← باشگاه مشتریان و پشتیبانی ← تنظیمات.
  * دکمه‌ی خروج به بخش «مشخصات» داخل صفحه‌ی پروفایل منتقل شده است.
  */
+@Suppress("FunctionNaming")
 @Composable
 fun MoreScreen(
-    isLoggedIn: Boolean,
-    isAdmin: Boolean = false,
-    userName: String = "",
-    userPhone: String = "",
-    showAcademy: Boolean = true,
-    showClinic: Boolean = true,
-    showPsychTests: Boolean = false,
-    showComparison: Boolean = false,
-    showFreeCourses: Boolean = false,
-    showBundles: Boolean = false,
-    showRecurringOrders: Boolean = true,
-    showShoppingAssistant: Boolean = true,
-    onLoginClick: () -> Unit,
-    onEditProfileClick: () -> Unit,
-    onCustomerClubClick: () -> Unit,
-    onSupportClick: () -> Unit,
-    onSettingsClick: () -> Unit,
-    onAdminPanelClick: () -> Unit,
-    onMyCoursesClick: () -> Unit = {},
-    onBrowseCoursesClick: () -> Unit = {},
-    onCertificatesClick: () -> Unit = {},
-    onMyAppointmentsClick: () -> Unit = {},
-    onBrowseTherapistsClick: () -> Unit = {},
-    onHomeworkClick: () -> Unit = {},
-    onJournalClick: () -> Unit = {},
-    onTherapistMatchClick: () -> Unit = {},
-    onPsychTestsClick: () -> Unit = {},
-    onComparisonClick: () -> Unit = {},
-    onFreeCoursesClick: () -> Unit = {},
-    onBundlesClick: () -> Unit = {},
-    onReferralClick: () -> Unit = {},
-    onRecurringOrdersClick: () -> Unit = {},
-    onMembershipClick: () -> Unit = {},
-    onShoppingAssistantClick: () -> Unit = {},
-    onPlacementQuizClick: () -> Unit = {},
-    onCertificateVerifyClick: () -> Unit = {},
+    user: MoreScreenUser,
+    actions: MoreScreenActions,
+    flags: MoreScreenFlags = MoreScreenFlags(),
 ) {
     Column(
         modifier = Modifier
@@ -93,206 +106,201 @@ fun MoreScreen(
             .padding(horizontal = 16.dp)
             .padding(top = 12.dp, bottom = 24.dp)
     ) {
-        if (isLoggedIn) {
-            AccountHeader(name = userName, phone = userPhone, onEditClick = onEditProfileClick)
+        if (user.isLoggedIn) {
+            AccountHeader(name = user.userName, phone = user.userPhone, onEditClick = actions.onEditProfileClick)
         } else {
-            LoginPromptCard(onClick = onLoginClick)
+            LoginPromptCard(onClick = actions.onLoginClick)
         }
-
         Spacer(Modifier.height(16.dp))
-
-        // آیتم‌های پروفایل (سفارش‌ها، علاقه‌مندی‌ها، آدرس‌ها، کیف پول) به داخل
-        // صفحه‌ی «مشخصات» منتقل شده‌اند و از طریق کارت هدر بالا در دسترس‌اند.
-
-        // ---- (اگر ادمین) پنل مدیریت فروشگاه ----
-        if (isAdmin) {
-            AdminPanelCard(onClick = onAdminPanelClick)
+        if (user.isAdmin) {
+            AdminPanelCard(onClick = actions.onAdminPanelClick)
             Spacer(Modifier.height(12.dp))
         }
-
-        // ---- باشگاه مشتریان و پشتیبانی ----
-        if (isLoggedIn) {
-            AccountRow(
-                title = "باشگاه مشتریان",
-                subtitle = "امتیازها و مزایای شما",
-                onClick = onCustomerClubClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-
-            AccountRow(
-                title = "دعوت از دوستان",
-                subtitle = "با کدِ اختصاصیِ خودت اعتبار بگیر",
-                onClick = onReferralClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-
-            if (showRecurringOrders) {
-                AccountRow(
-                    title = "خریدهایِ تکراری",
-                    subtitle = "سفارشِ خودکارِ دوره‌ای برایِ کالاهایِ مصرفی",
-                    onClick = onRecurringOrdersClick
-                ) { AccountIcon(vector = Icons.Default.Star) }
-                Spacer(Modifier.height(12.dp))
-            }
-
-            AccountRow(
-                title = "عضویتِ ویژه",
-                subtitle = "تخفیفِ خودکار روی همه‌ی خریدها",
-                onClick = onMembershipClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-
-            if (showAcademy) {
-                AccountRow(
-                    title = "دوره‌های من",
-                    subtitle = "آموزش‌های خریداری‌شده و پیشرفت",
-                    onClick = onMyCoursesClick
-                ) { AccountIcon(painter = Resources.Icon.Book) }
-                Spacer(Modifier.height(12.dp))
-
-                AccountRow(
-                    title = "گواهی‌های من",
-                    subtitle = "گواهیِ دوره‌های تکمیل‌شده",
-                    onClick = onCertificatesClick
-                ) { AccountIcon(vector = Icons.Default.Star) }
-                Spacer(Modifier.height(12.dp))
-            }
-
-            if (showClinic) {
-                AccountRow(
-                    title = "نوبت‌های من",
-                    subtitle = "مشاوره‌های رزروشده و ورود به جلسه",
-                    onClick = onMyAppointmentsClick
-                ) { AccountIcon(painter = Resources.Icon.Clock) }
-                Spacer(Modifier.height(12.dp))
-            }
+        if (user.isLoggedIn) {
+            MoreMemberRows(flags, actions)
         }
-
-        // ---- آموزشگاه (مرور و خرید دوره‌ها) — فقط وقتی برند این عمودی را روشن کرده ----
-        if (showAcademy) {
-            AccountRow(
-                title = "دوره‌های آموزشی",
-                subtitle = "مشاهده و خرید دوره‌ها",
-                onClick = onBrowseCoursesClick
-            ) { AccountIcon(painter = Resources.Icon.Book) }
-            Spacer(Modifier.height(12.dp))
-
-            if (showFreeCourses) {
-                AccountRow(
-                    title = "دوره‌های رایگان",
-                    subtitle = "شروعِ یادگیری بدونِ هزینه",
-                    onClick = onFreeCoursesClick
-                ) { AccountIcon(painter = Resources.Icon.Book) }
-                Spacer(Modifier.height(12.dp))
-            }
-
-            AccountRow(
-                title = "آزمونِ تعیینِ سطح",
-                subtitle = "پیدا کردنِ دوره‌ی مناسبِ سطحِ تو",
-                onClick = onPlacementQuizClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-
-            AccountRow(
-                title = "تاییدِ گواهی",
-                subtitle = "بررسیِ اصالتِ یک گواهیِ صادرشده",
-                onClick = onCertificateVerifyClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-        }
-
-        // ---- پیشنهادهای ترکیبی/باندل — فیچرِ عمومیِ فروشگاهی ----
-        if (showBundles) {
-            AccountRow(
-                title = "پیشنهادهای ترکیبی",
-                subtitle = "پکیج‌های ویژه با چند محصول",
-                onClick = onBundlesClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-        }
-
-        // ---- مشاوره و روان‌شناسی (رزرو نوبت) — فقط وقتی برند این عمودی را روشن کرده ----
-        if (showClinic) {
-            AccountRow(
-                title = "مشاوره و روان‌شناسی",
-                subtitle = "انتخابِ درمانگر و رزرو نوبت",
-                onClick = onBrowseTherapistsClick
-            ) { AccountIcon(painter = Resources.Icon.Person) }
-            Spacer(Modifier.height(12.dp))
-
-            AccountRow(
-                title = "تکلیف‌ها و تمرین‌ها",
-                subtitle = "تمرین‌هایِ تعیین‌شده توسطِ درمانگر",
-                onClick = onHomeworkClick
-            ) { AccountIcon(painter = Resources.Icon.Book) }
-            Spacer(Modifier.height(12.dp))
-
-            AccountRow(
-                title = "یادداشتِ روزانه",
-                subtitle = "ژورنالِ خصوصی، با امکانِ اشتراک‌گذاری",
-                onClick = onJournalClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-
-            AccountRow(
-                title = "پرسشنامه‌ی تطبیقِ درمانگر",
-                subtitle = "یافتنِ درمانگرِ مناسبِ نیازِ تو",
-                onClick = onTherapistMatchClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-        }
-
-        // ---- تست‌های روان‌شناسی — فقط وقتی برند این عمودی را روشن کرده ----
-        if (showPsychTests) {
-            AccountRow(
-                title = "تست‌های روان‌شناسی",
-                subtitle = "خرید و انجامِ تست‌های خودارزیابی",
-                onClick = onPsychTestsClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-        }
-
-        // ---- مقایسه‌ی محصولات — فیچرِ عمومی، پشتِ پرچمِ برند ----
-        if (showComparison) {
-            AccountRow(
-                title = "مقایسه‌ی محصولات",
-                subtitle = "بررسیِ کنارِهمِ مشخصاتِ محصولات",
-                onClick = onComparisonClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-        }
-
-        if (showShoppingAssistant) {
-            AccountRow(
-                title = "دستیارِ خرید",
-                subtitle = "راهنمایی و پیشنهادِ محصول",
-                onClick = onShoppingAssistantClick
-            ) { AccountIcon(vector = Icons.Default.Star) }
-            Spacer(Modifier.height(12.dp))
-        }
-
+        MoreDiscoveryRows(flags, actions)
         AccountRow(
             title = "پشتیبانی و سؤالات",
             subtitle = "پاسخگویی ۲۴ ساعته",
-            onClick = onSupportClick
+            onClick = actions.onSupportClick
         ) { AccountIcon(painter = Resources.Icon.Edit) }
         Spacer(Modifier.height(12.dp))
-
-        // ---- تنظیمات ----
         AccountRow(
             title = "تنظیمات",
             subtitle = "حساب، اعلان‌ها و ظاهر",
-            onClick = onSettingsClick
+            onClick = actions.onSettingsClick
         ) { AccountIcon(painter = Resources.Icon.Settings) }
-
         Spacer(Modifier.height(24.dp))
     }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun MoreMemberRows(flags: MoreScreenFlags, actions: MoreScreenActions) {
+    AccountRow(
+        title = "باشگاه مشتریان",
+        subtitle = "امتیازها و مزایای شما",
+        onClick = actions.onCustomerClubClick
+    ) { AccountIcon(vector = Icons.Default.Star) }
+    Spacer(Modifier.height(12.dp))
+
+    AccountRow(
+        title = "دعوت از دوستان",
+        subtitle = "با کدِ اختصاصیِ خودت اعتبار بگیر",
+        onClick = actions.onReferralClick
+    ) { AccountIcon(vector = Icons.Default.Star) }
+    Spacer(Modifier.height(12.dp))
+
+    if (flags.showRecurringOrders) {
+        AccountRow(
+            title = "خریدهایِ تکراری",
+            subtitle = "سفارشِ خودکارِ دوره‌ای برایِ کالاهایِ مصرفی",
+            onClick = actions.onRecurringOrdersClick
+        ) { AccountIcon(vector = Icons.Default.Star) }
+        Spacer(Modifier.height(12.dp))
+    }
+
+    AccountRow(
+        title = "عضویتِ ویژه",
+        subtitle = "تخفیفِ خودکار روی همه‌ی خریدها",
+        onClick = actions.onMembershipClick
+    ) { AccountIcon(vector = Icons.Default.Star) }
+    Spacer(Modifier.height(12.dp))
+
+    if (flags.showAcademy) {
+        AccountRow(
+            title = "دوره‌های من",
+            subtitle = "آموزش‌های خریداری‌شده و پیشرفت",
+            onClick = actions.onMyCoursesClick
+        ) { AccountIcon(painter = Resources.Icon.Book) }
+        Spacer(Modifier.height(12.dp))
+
+        AccountRow(
+            title = "گواهی‌های من",
+            subtitle = "گواهیِ دوره‌های تکمیل‌شده",
+            onClick = actions.onCertificatesClick
+        ) { AccountIcon(vector = Icons.Default.Star) }
+        Spacer(Modifier.height(12.dp))
+    }
+
+    if (flags.showClinic) {
+        AccountRow(
+            title = "نوبت‌های من",
+            subtitle = "مشاوره‌های رزروشده و ورود به جلسه",
+            onClick = actions.onMyAppointmentsClick
+        ) { AccountIcon(painter = Resources.Icon.Clock) }
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun MoreDiscoveryRows(flags: MoreScreenFlags, actions: MoreScreenActions) {
+    if (flags.showAcademy) {
+        MoreAcademyRows(flags.showFreeCourses, actions)
+    }
+    if (flags.showBundles) {
+        AccountRow(
+            title = "پیشنهادهای ترکیبی",
+            subtitle = "پکیج‌های ویژه با چند محصول",
+            onClick = actions.onBundlesClick
+        ) { AccountIcon(vector = Icons.Default.Star) }
+        Spacer(Modifier.height(12.dp))
+    }
+    if (flags.showClinic) {
+        MoreClinicRows(actions)
+    }
+    if (flags.showPsychTests) {
+        AccountRow(
+            title = "تست‌های روان‌شناسی",
+            subtitle = "خرید و انجامِ تست‌های خودارزیابی",
+            onClick = actions.onPsychTestsClick
+        ) { AccountIcon(vector = Icons.Default.Star) }
+        Spacer(Modifier.height(12.dp))
+    }
+    if (flags.showComparison) {
+        AccountRow(
+            title = "مقایسه‌ی محصولات",
+            subtitle = "بررسیِ کنارِهمِ مشخصاتِ محصولات",
+            onClick = actions.onComparisonClick
+        ) { AccountIcon(vector = Icons.Default.Star) }
+        Spacer(Modifier.height(12.dp))
+    }
+    if (flags.showShoppingAssistant) {
+        AccountRow(
+            title = "دستیارِ خرید",
+            subtitle = "راهنمایی و پیشنهادِ محصول",
+            onClick = actions.onShoppingAssistantClick
+        ) { AccountIcon(vector = Icons.Default.Star) }
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun MoreAcademyRows(showFreeCourses: Boolean, actions: MoreScreenActions) {
+    AccountRow(
+        title = "دوره‌های آموزشی",
+        subtitle = "مشاهده و خرید دوره‌ها",
+        onClick = actions.onBrowseCoursesClick
+    ) { AccountIcon(painter = Resources.Icon.Book) }
+    Spacer(Modifier.height(12.dp))
+    if (showFreeCourses) {
+        AccountRow(
+            title = "دوره‌های رایگان",
+            subtitle = "شروعِ یادگیری بدونِ هزینه",
+            onClick = actions.onFreeCoursesClick
+        ) { AccountIcon(painter = Resources.Icon.Book) }
+        Spacer(Modifier.height(12.dp))
+    }
+    AccountRow(
+        title = "آزمونِ تعیینِ سطح",
+        subtitle = "پیدا کردنِ دوره‌ی مناسبِ سطحِ تو",
+        onClick = actions.onPlacementQuizClick
+    ) { AccountIcon(vector = Icons.Default.Star) }
+    Spacer(Modifier.height(12.dp))
+    AccountRow(
+        title = "تاییدِ گواهی",
+        subtitle = "بررسیِ اصالتِ یک گواهیِ صادرشده",
+        onClick = actions.onCertificateVerifyClick
+    ) { AccountIcon(vector = Icons.Default.Star) }
+    Spacer(Modifier.height(12.dp))
+}
+
+@Suppress("FunctionNaming")
+@Composable
+private fun MoreClinicRows(actions: MoreScreenActions) {
+    AccountRow(
+        title = "مشاوره و روان‌شناسی",
+        subtitle = "انتخابِ درمانگر و رزرو نوبت",
+        onClick = actions.onBrowseTherapistsClick
+    ) { AccountIcon(painter = Resources.Icon.Person) }
+    Spacer(Modifier.height(12.dp))
+    AccountRow(
+        title = "تکلیف‌ها و تمرین‌ها",
+        subtitle = "تمرین‌هایِ تعیین‌شده توسطِ درمانگر",
+        onClick = actions.onHomeworkClick
+    ) { AccountIcon(painter = Resources.Icon.Book) }
+    Spacer(Modifier.height(12.dp))
+    AccountRow(
+        title = "یادداشتِ روزانه",
+        subtitle = "ژورنالِ خصوصی، با امکانِ اشتراک‌گذاری",
+        onClick = actions.onJournalClick
+    ) { AccountIcon(vector = Icons.Default.Star) }
+    Spacer(Modifier.height(12.dp))
+    AccountRow(
+        title = "پرسشنامه‌ی تطبیقِ درمانگر",
+        subtitle = "یافتنِ درمانگرِ مناسبِ نیازِ تو",
+        onClick = actions.onTherapistMatchClick
+    ) { AccountIcon(vector = Icons.Default.Star) }
+    Spacer(Modifier.height(12.dp))
 }
 
 @Composable
 private fun AccountHeader(name: String, phone: String, onEditClick: () -> Unit) {
     val colors = AppTheme.colors
-    val displayName = name.ifBlank { stringResourceSafe() }
+    val displayName = name.ifBlank { "حساب کاربری" }
     val initials = displayName.trim().split(" ")
         .mapNotNull { it.firstOrNull()?.toString() }
         .take(2)
@@ -470,6 +478,3 @@ private fun AccountIcon(
         )
     }
 }
-
-@Composable
-private fun stringResourceSafe(): String = "حساب کاربری"

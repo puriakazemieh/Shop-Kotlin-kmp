@@ -157,89 +157,96 @@ object PaymentPolicyRouter {
         provider: PaymentProviderKind? = null
     ): PaymentPolicyEvaluation {
         val (basketKind, splitGroups) = classifyBasket(items)
-        val isStoreStrict = channel.isStrictStorePolicy
         val codAllowed = basketKind == BasketKind.PHYSICAL
-
-        var playReviewRequired = false
-        var splitRequired = false
-        var route = PaymentRouteDecision.EXTERNAL_CHECKOUT
-        var policyCode = "EXTERNAL_ALLOWED"
-        var deniedReason: String? = null
-        val externalAllowed: Boolean
-
-        when {
-            basketKind == BasketKind.EMPTY -> {
-                externalAllowed = false
-                policyCode = "EMPTY_BASKET"
-                deniedReason = "سبد خرید خالی است و امکان بررسی سیاست پرداخت وجود ندارد."
-            }
-            isStoreStrict && basketKind == BasketKind.DIGITAL -> {
-                externalAllowed = false
-                route = PaymentRouteDecision.STORE_BILLING_OR_CONSUMPTION_ONLY
-                policyCode = if (channel == DistributionChannel.ANDROID_PLAY) {
-                    "PLAY_BILLING_OR_CONSUMPTION_ONLY"
-                } else {
-                    "APP_STORE_IAP_OR_CONSUMPTION_ONLY"
-                }
-                deniedReason = "محصولات دیجیتال در نسخهٔ استور فقط با پرداخت استور یا دسترسی خریداری‌شده در وب مجازند."
-            }
-            isStoreStrict && basketKind == BasketKind.MIXED_WITH_DIGITAL -> {
-                externalAllowed = false
-                splitRequired = true
-                route = PaymentRouteDecision.SPLIT_REQUIRED
-                policyCode = "MIXED_BASKET_SPLIT_REQUIRED"
-                deniedReason = "سبد ترکیبی شامل آیتم دیجیتال در نسخهٔ استور باید تفکیک (Split) شود."
-            }
-            else -> {
-                externalAllowed = true
-                if (isStoreStrict && (basketKind == BasketKind.LIVE || basketKind == BasketKind.MIXED_PHYSICAL_LIVE)) {
-                    playReviewRequired = true
-                    policyCode = if (channel == DistributionChannel.ANDROID_PLAY) {
-                        "EXTERNAL_WITH_PLAY_LIVE_REVIEW"
-                    } else {
-                        "EXTERNAL_WITH_STORE_LIVE_REVIEW"
-                    }
-                }
-            }
-        }
-
+        val base = resolveBaseDecision(basketKind, channel)
         val allowedProviders = buildList {
-            if (externalAllowed) addAll(PaymentProviderKind.EXTERNAL_PROVIDERS)
+            if (base.externalAllowed) addAll(PaymentProviderKind.EXTERNAL_PROVIDERS)
             if (codAllowed) add(PaymentProviderKind.COD)
         }
-        val blockedProviders = PaymentProviderKind.entries.filter { it !in allowedProviders }
-
-        val effectiveAllowed: Boolean
-        val effectiveCode: String
-        val effectiveReason: String?
-        if (provider == PaymentProviderKind.COD && !codAllowed) {
-            effectiveAllowed = false
-            effectiveCode = "COD_PHYSICAL_ONLY"
-            effectiveReason = "پرداخت در محل (COD) فقط برای کالاهای فیزیکی مجاز است."
-        } else if (provider != null) {
-            effectiveAllowed = provider in allowedProviders
-            effectiveCode = policyCode
-            effectiveReason = deniedReason
-        } else {
-            effectiveAllowed = externalAllowed
-            effectiveCode = policyCode
-            effectiveReason = deniedReason
-        }
-
+        val effective = resolveProviderDecision(provider, codAllowed, allowedProviders, base)
         return PaymentPolicyEvaluation(
-            allowed = effectiveAllowed,
-            externalAllowed = externalAllowed,
-            policyCode = effectiveCode,
+            allowed = effective.first,
+            externalAllowed = base.externalAllowed,
+            policyCode = effective.second,
             basketKind = basketKind,
             channel = channel,
-            paymentRoute = route,
-            splitRequired = splitRequired,
+            paymentRoute = base.route,
+            splitRequired = base.splitRequired,
             splitGroups = splitGroups,
-            playReviewRequired = playReviewRequired,
+            playReviewRequired = base.playReviewRequired,
             codAllowed = codAllowed,
             allowedProviders = allowedProviders,
-            blockedProviders = blockedProviders,
-            deniedReason = effectiveReason
+            blockedProviders = PaymentProviderKind.entries.filter { it !in allowedProviders },
+            deniedReason = effective.third
         )
+    }
+
+    private data class BaseDecision(
+        val externalAllowed: Boolean,
+        val route: PaymentRouteDecision,
+        val policyCode: String,
+        val deniedReason: String?,
+        val splitRequired: Boolean = false,
+        val playReviewRequired: Boolean = false
+    )
+
+    private fun resolveBaseDecision(
+        basketKind: BasketKind,
+        channel: DistributionChannel
+    ): BaseDecision {
+        val isStoreStrict = channel.isStrictStorePolicy
+        val isPlay = channel == DistributionChannel.ANDROID_PLAY
+        return when {
+            basketKind == BasketKind.EMPTY -> BaseDecision(
+                externalAllowed = false,
+                route = PaymentRouteDecision.EXTERNAL_CHECKOUT,
+                policyCode = "EMPTY_BASKET",
+                deniedReason = "سبد خرید خالی است و امکان بررسی سیاست پرداخت وجود ندارد."
+            )
+            isStoreStrict && basketKind == BasketKind.DIGITAL -> BaseDecision(
+                externalAllowed = false,
+                route = PaymentRouteDecision.STORE_BILLING_OR_CONSUMPTION_ONLY,
+                policyCode = if (isPlay) "PLAY_BILLING_OR_CONSUMPTION_ONLY" else "APP_STORE_IAP_OR_CONSUMPTION_ONLY",
+                deniedReason = "محصولات دیجیتال در نسخهٔ استور فقط با پرداخت استور یا دسترسی خریداری‌شده در وب مجازند."
+            )
+            isStoreStrict && basketKind == BasketKind.MIXED_WITH_DIGITAL -> BaseDecision(
+                externalAllowed = false,
+                route = PaymentRouteDecision.SPLIT_REQUIRED,
+                policyCode = "MIXED_BASKET_SPLIT_REQUIRED",
+                deniedReason = "سبد ترکیبی شامل آیتم دیجیتال در نسخهٔ استور باید تفکیک (Split) شود.",
+                splitRequired = true
+            )
+            else -> {
+                val liveReview = isStoreStrict &&
+                    (basketKind == BasketKind.LIVE || basketKind == BasketKind.MIXED_PHYSICAL_LIVE)
+                val code = when {
+                    !liveReview -> "EXTERNAL_ALLOWED"
+                    isPlay -> "EXTERNAL_WITH_PLAY_LIVE_REVIEW"
+                    else -> "EXTERNAL_WITH_STORE_LIVE_REVIEW"
+                }
+                BaseDecision(
+                    externalAllowed = true,
+                    route = PaymentRouteDecision.EXTERNAL_CHECKOUT,
+                    policyCode = code,
+                    deniedReason = null,
+                    playReviewRequired = liveReview
+                )
+            }
+        }
+    }
+
+    private fun resolveProviderDecision(
+        provider: PaymentProviderKind?,
+        codAllowed: Boolean,
+        allowedProviders: List<PaymentProviderKind>,
+        base: BaseDecision
+    ): Triple<Boolean, String, String?> = when {
+        provider == PaymentProviderKind.COD && !codAllowed -> Triple(
+            false,
+            "COD_PHYSICAL_ONLY",
+            "پرداخت در محل (COD) فقط برای کالاهای فیزیکی مجاز است."
+        )
+        provider != null -> Triple(provider in allowedProviders, base.policyCode, base.deniedReason)
+        else -> Triple(base.externalAllowed, base.policyCode, base.deniedReason)
     }
 }
