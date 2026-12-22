@@ -53,7 +53,7 @@
       "channel": "commercial_only",
       "policy": "allow",
       "reason": "Shared carmilla-core loads core WordPress upgrade/media includes during migration/import only.",
-      "value": "packages/carmilla-core/inc/Migration/SchemaRunner.php The theme appears to use include or require. If these are being used to include separate sections of a template from independent files, then get_template_part() should be used instead. Line 202: require_once(ABSPATH . 'wp-admin/includes/upgrade.php');Line 242: require_once(ABSPATH . 'wp-admin/includes/upgrade.php');Line 274: require_once(ABSPATH . 'wp-admin/includes/upgrade.php');"
+      "value": "packages/carmilla-core/inc/Migration/SchemaRunner.php The theme appears to use include or require. If these are being used to include separate sections of a template from independent files, then get_template_part() should be used instead. Line 202: require_once(ABSPATH . 'wp-admin/includes/upgrade.php');Line 244: require_once(ABSPATH . 'wp-admin/includes/upgrade.php');Line 277: require_once(ABSPATH . 'wp-admin/includes/upgrade.php');"
     },
     {
       "type": "REQUIRED",
@@ -69,7 +69,7 @@
       "channel": "commercial_only",
       "policy": "allow",
       "reason": "Shared carmilla-core CapabilityRegistry provisions roles for standalone/co-install operation.",
-      "value": "The theme uses the add_role() function in the file packages/carmilla-core/inc/Capabilities/CapabilityRegistry.php. add_role() is plugin-territory functionality and must not be used in themes. Use a plugin instead. Line 222: if (!function_exists('add_role') || !function_exists('get_role')) {Line 229: // Filter only true grants for add_roleLine 231: add_role($role_slug, $role_info['display_name'], $granted_caps);"
+      "value": "The theme uses the add_role() function in the file packages/carmilla-core/inc/Capabilities/CapabilityRegistry.php. add_role() is plugin-territory functionality and must not be used in themes. Use a plugin instead. Line 226: if (!function_exists('add_role') || !function_exists('get_role')) {Line 233: // Filter only true grants for add_roleLine 235: add_role($role_slug, $role_info['display_name'], $granted_caps);"
     },
     {
       "type": "INFO",

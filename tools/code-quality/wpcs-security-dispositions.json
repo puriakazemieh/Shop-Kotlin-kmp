@@ -756,42 +756,6 @@
       "evidence": "docs/evidence/P02-CI-CODE-010C2B5/triage.md"
     },
     {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-integrations-controller.php",
-      "line": 78,
-      "column": 30,
-      "source": "WordPress.Security.NonceVerification.Recommended",
-      "message": "Processing form data without nonce verification.",
-      "type": "WARNING",
-      "count": 1,
-      "disposition": "context_justified",
-      "reason": "GET tab selects only a read-only admin view; no state transition.",
-      "evidence": "docs/evidence/P02-CI-CODE-010C2B5/triage.md"
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-integrations-controller.php",
-      "line": 78,
-      "column": 59,
-      "source": "WordPress.Security.NonceVerification.Recommended",
-      "message": "Processing form data without nonce verification.",
-      "type": "WARNING",
-      "count": 1,
-      "disposition": "context_justified",
-      "reason": "GET tab selects only a read-only admin view; no state transition.",
-      "evidence": "docs/evidence/P02-CI-CODE-010C2B5/triage.md"
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-integrations-controller.php",
-      "line": 78,
-      "column": 109,
-      "source": "WordPress.Security.NonceVerification.Recommended",
-      "message": "Processing form data without nonce verification.",
-      "type": "WARNING",
-      "count": 1,
-      "disposition": "context_justified",
-      "reason": "GET tab selects only a read-only admin view; no state transition.",
-      "evidence": "docs/evidence/P02-CI-CODE-010C2B5/triage.md"
-    },
-    {
       "path": "wordpress/carmilla-bridge/includes/class-cb-local-qa-otp-sink.php",
       "line": 30,
       "column": 96,
@@ -805,31 +769,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 28,
-      "column": 26,
-      "source": "WordPress.Security.NonceVerification.Recommended",
-      "message": "Processing form data without nonce verification.",
-      "type": "WARNING",
-      "count": 1,
-      "disposition": "context_justified",
-      "reason": "Admin-only delete checks nonce and compares unslashed confirmation to an exact word; GET status selects fixed notice copy only.",
-      "evidence": "docs/evidence/P02-SEC-QA-010C2B2A2B2C/verification.md"
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 28,
-      "column": 79,
-      "source": "WordPress.Security.NonceVerification.Recommended",
-      "message": "Processing form data without nonce verification.",
-      "type": "WARNING",
-      "count": 1,
-      "disposition": "context_justified",
-      "reason": "Admin-only delete checks nonce and compares unslashed confirmation to an exact word; GET status selects fixed notice copy only.",
-      "evidence": "docs/evidence/P02-SEC-QA-010C2B2A2B2C/verification.md"
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 42,
+      "line": 43,
       "column": 104,
       "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
       "message": "Detected usage of a non-sanitized input variable: $_POST['confirmation']",
@@ -841,7 +781,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 53,
+      "line": 54,
       "column": 14,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -853,7 +793,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 56,
+      "line": 57,
       "column": 23,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -865,7 +805,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 56,
+      "line": 57,
       "column": 23,
       "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
       "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
@@ -877,7 +817,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 57,
+      "line": 58,
       "column": 98,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -889,7 +829,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 59,
+      "line": 60,
       "column": 45,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -901,7 +841,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 60,
+      "line": 61,
       "column": 36,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -913,7 +853,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 61,
+      "line": 62,
       "column": 21,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -925,7 +865,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 62,
+      "line": 63,
       "column": 43,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -937,7 +877,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 64,
+      "line": 65,
       "column": 26,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -949,7 +889,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 64,
+      "line": 65,
       "column": 26,
       "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
       "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
@@ -961,7 +901,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 65,
+      "line": 66,
       "column": 156,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -973,7 +913,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 66,
+      "line": 67,
       "column": 18,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -985,7 +925,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 70,
+      "line": 71,
       "column": 40,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -997,7 +937,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 80,
+      "line": 81,
       "column": 23,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -1009,7 +949,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 80,
+      "line": 81,
       "column": 23,
       "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
       "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
@@ -1021,7 +961,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 83,
+      "line": 84,
       "column": 26,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -1033,7 +973,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-managed-user-deletion.php",
-      "line": 83,
+      "line": 84,
       "column": 26,
       "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
       "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
@@ -1069,44 +1009,8 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-manifest-controller.php",
-      "line": 75,
-      "column": 34,
-      "source": "WordPress.Security.NonceVerification.Recommended",
-      "message": "Processing form data without nonce verification.",
-      "type": "WARNING",
-      "count": 1,
-      "disposition": "context_justified",
-      "reason": "Manifest save has admin capability/nonce and projects only known feature IDs to booleans; redirect GET fields select fixed notices.",
-      "evidence": "docs/evidence/P02-CI-CODE-010C2B5/triage.md"
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-manifest-controller.php",
-      "line": 75,
-      "column": 77,
-      "source": "WordPress.Security.NonceVerification.Recommended",
-      "message": "Processing form data without nonce verification.",
-      "type": "WARNING",
-      "count": 1,
-      "disposition": "context_justified",
-      "reason": "Manifest save has admin capability/nonce and projects only known feature IDs to booleans; redirect GET fields select fixed notices.",
-      "evidence": "docs/evidence/P02-CI-CODE-010C2B5/triage.md"
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-manifest-controller.php",
-      "line": 76,
+      "line": 77,
       "column": 48,
-      "source": "WordPress.Security.NonceVerification.Recommended",
-      "message": "Processing form data without nonce verification.",
-      "type": "WARNING",
-      "count": 1,
-      "disposition": "context_justified",
-      "reason": "Manifest save has admin capability/nonce and projects only known feature IDs to booleans; redirect GET fields select fixed notices.",
-      "evidence": "docs/evidence/P02-CI-CODE-010C2B5/triage.md"
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-manifest-controller.php",
-      "line": 86,
-      "column": 35,
       "source": "WordPress.Security.NonceVerification.Recommended",
       "message": "Processing form data without nonce verification.",
       "type": "WARNING",
@@ -1731,7 +1635,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/Migration/Export_Command.php",
-      "line": 112,
+      "line": 116,
       "column": 22,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -1744,7 +1648,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/Migration/Export_Command.php",
-      "line": 112,
+      "line": 116,
       "column": 22,
       "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
       "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",

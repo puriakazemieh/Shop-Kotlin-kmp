@@ -21,7 +21,7 @@ const dispositionsPath = path.join(root, 'docs/evidence/P02-CI-CODE-010C3D/theme
 const dispositionsSha256 = '410acf2c463fc58c827b273fc10d3e6e3b73626dae9d690b9bd57fe56845ac4c';
 
 const extensionPath = path.join(root, 'docs/evidence/P02-T05F/theme-check-core-dispositions.json');
-const extensionSha256 = 'ac993fa68b5f5485d6cfad1d8900c2beb3d8d3d0b9f45310efb1f16839e2a605';
+const extensionSha256 = 'c797b185048f0e02a74f224b8d577cee5060dbd21d99dcd36e3acf8bc63625d5';
 
 const scannerVersion = '20260901';
 const wpVersion = '6.4.3';
