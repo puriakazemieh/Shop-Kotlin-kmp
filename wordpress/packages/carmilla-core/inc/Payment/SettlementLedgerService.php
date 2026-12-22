@@ -373,6 +373,7 @@ final class SettlementLedgerService {
                       LIMIT %d";
         $params[]  = $limit;
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- $where_sql contains only static fragments with %s/%d placeholders prepared below.
         $rows = $wpdb->get_results( $wpdb->prepare( $sql, $params ), ARRAY_A );
         $rows = is_array( $rows ) ? $rows : [];
 
@@ -504,7 +505,7 @@ final class SettlementLedgerService {
         check_admin_referer( self::NONCE_CSV_IMPORT );
 
         $provider = sanitize_key( (string) ( $_POST['provider_id'] ?? 'zarinpal' ) );
-        $raw_csv  = wp_unslash( (string) ( $_POST['settlement_csv_payload'] ?? '' ) );
+        $raw_csv  = sanitize_textarea_field( wp_unslash( (string) ( $_POST['settlement_csv_payload'] ?? '' ) ) );
         $res      = self::import_csv( $raw_csv, $provider );
         $q        = is_wp_error( $res )
             ? [ 'carmilla_settlement_err' => rawurlencode( $res->get_error_message() ) ]

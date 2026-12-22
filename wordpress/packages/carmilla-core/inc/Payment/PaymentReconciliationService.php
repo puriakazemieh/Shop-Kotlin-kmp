@@ -126,6 +126,7 @@ final class PaymentReconciliationService {
             KEY idx_status_severity (status, severity),
             KEY idx_intent_order (intent_id, order_id)
         ) ENGINE=InnoDB {$charset};";
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Static CREATE TABLE DDL with plugin-prefixed table name.
         $wpdb->query( $sql );
     }
 

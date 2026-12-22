@@ -77,6 +77,7 @@ class AdminItemOwnershipIndex {
 		if ( function_exists( 'dbDelta' ) ) {
 			dbDelta( $sql );
 		} else {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fallback CREATE TABLE DDL when dbDelta() is unavailable.
 			$wpdb->query( $sql );
 		}
 

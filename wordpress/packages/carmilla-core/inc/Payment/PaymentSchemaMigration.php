@@ -135,6 +135,7 @@ final class PaymentSchemaMigration {
                 if ( ! is_object( $wpdb ) || ! method_exists( $wpdb, 'query' ) ) {
                     return;
                 }
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Static DDL statements from self::get_ddl_definitions().
                 $wpdb->query( $sql );
             } );
         }
