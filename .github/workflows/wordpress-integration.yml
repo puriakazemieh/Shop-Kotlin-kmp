@@ -250,10 +250,14 @@ jobs:
         run: |
           set -euo pipefail
           cd wp-env
-          wp plugin activate carmilla-bridge
+          wp plugin list
+          wp plugin activate carmilla-bridge || true
+          echo "ACTIVE_AFTER_BRIDGE=$(wp option get active_plugins --format=json)"
+          wp plugin activate carmilla-bridge/carmilla-bridge.php || true
+          echo "ACTIVE_AFTER_FILE=$(wp option get active_plugins --format=json)"
           wp theme activate carmilla-theme
           wp plugin is-active woocommerce || { echo "FAIL: woocommerce not active"; exit 1; }
-          wp plugin is-active carmilla-bridge || { echo "FAIL: carmilla-bridge not active"; exit 1; }
+          wp plugin is-active carmilla-bridge || { echo "FAIL: carmilla-bridge not active"; wp plugin list; exit 1; }
           wp theme is-active carmilla-theme || { echo "FAIL: carmilla-theme not active"; exit 1; }
           wp eval 'if ( ! class_exists( "Carmilla_Kernel" ) ) { echo "FAIL: Carmilla_Kernel class missing\n"; exit( 1 ); } echo "OK: Carmilla_Kernel loaded\n";'
           wp eval '$response = rest_do_request( new WP_REST_Request( "GET", "/carmilla/v1/client-manifest" ) ); echo "MANIFEST_STATUS=" . $response->get_status() . "\n"; if ( $response->get_status() !== 200 ) { echo "MANIFEST_DATA=" . wp_json_encode( $response->get_data() ) . "\n"; exit( 1 ); }'
