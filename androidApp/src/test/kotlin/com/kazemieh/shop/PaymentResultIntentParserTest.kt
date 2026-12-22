@@ -14,7 +14,7 @@ class PaymentResultIntentParserTest {
             host = "payment-result",
             token = "900"
         )
-        assertEquals(PaymentResult("900"), result)
+        assertEquals(PaymentResult("P02-T05-CONTROLLED-RED"), result)
     }
 
     @Test
