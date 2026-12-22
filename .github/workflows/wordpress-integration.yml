@@ -252,11 +252,11 @@ jobs:
           cd wp-env
           wp plugin activate carmilla-bridge
           wp theme activate carmilla-theme
-          wp plugin is-active woocommerce
-          wp plugin is-active carmilla-bridge
-          wp theme is-active carmilla-theme
-          wp eval 'if ( ! class_exists( "Carmilla_Kernel" ) ) { exit( 1 ); }'
-          wp eval '$response = rest_do_request( new WP_REST_Request( "GET", "/carmilla/v1/client-manifest" ) ); if ( $response->get_status() !== 200 ) { exit( 1 ); }'
+          wp plugin is-active woocommerce || { echo "FAIL: woocommerce not active"; exit 1; }
+          wp plugin is-active carmilla-bridge || { echo "FAIL: carmilla-bridge not active"; exit 1; }
+          wp theme is-active carmilla-theme || { echo "FAIL: carmilla-theme not active"; exit 1; }
+          wp eval 'if ( ! class_exists( "Carmilla_Kernel" ) ) { echo "FAIL: Carmilla_Kernel class missing\n"; exit( 1 ); } echo "OK: Carmilla_Kernel loaded\n";'
+          wp eval '$response = rest_do_request( new WP_REST_Request( "GET", "/carmilla/v1/client-manifest" ) ); echo "MANIFEST_STATUS=" . $response->get_status() . "\n"; if ( $response->get_status() !== 200 ) { echo "MANIFEST_DATA=" . wp_json_encode( $response->get_data() ) . "\n"; exit( 1 ); }'
           printf 'PHP=%s WP=%s Woo=%s\n' "$(php -r 'echo PHP_VERSION;')" "$(wp core version)" "$(wp plugin get woocommerce --field=version)"
 
       - name: Run hermetic smokes

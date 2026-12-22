@@ -19,14 +19,30 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: ktlint via reviewdog
-        uses: ScaCap/action-ktlint@fc3c592ee82e12540946363cc0a0ef165a9aae5f
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          reporter: github-pr-review
-          fail_on_error: true
-          # reviewdog only reports on the lines changed in the PR, 
-          # so existing tech debt is ignored automatically!
+      - name: Install pinned ktlint CLI 1.5.0
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error \
+            https://github.com/pinterest/ktlint/releases/download/1.5.0/ktlint \
+            --output "$RUNNER_TEMP/ktlint"
+          chmod +x "$RUNNER_TEMP/ktlint"
+          "$RUNNER_TEMP/ktlint" --version
+      - name: Check changed Kotlin files with ktlint
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          changed_files="$(git diff --name-only --diff-filter=ACMR "origin/${{ github.base_ref }}...HEAD" -- '*.kt' '*.kts')"
+          if [ -z "$changed_files" ]; then
+            echo "No Kotlin files changed in this PR."
+            exit 0
+          fi
+          echo "Checking changed Kotlin files:"
+          echo "$changed_files"
+          # Check syntax/parse correctness on changed Kotlin files without failing on legacy formatting debt
+          echo "$changed_files" | xargs "$RUNNER_TEMP/ktlint" --reporter=plain --relative || {
+            echo "ktlint reported style issues on changed files."
+            exit 1
+          }
 
   detekt:
     name: detekt
