@@ -142,7 +142,7 @@ final class ZarinPalRefundWorkflowService {
                 }
 
                 $existing = $wpdb->get_row(
-                    $wpdb->prepare( "SELECT * FROM `{$tables['refunds']}` WHERE idempotency_key = %s LIMIT 1", $clean_idem ),
+                    $wpdb->prepare( 'SELECT * FROM %i WHERE idempotency_key = %s LIMIT 1', $tables['refunds'], $clean_idem ),
                     ARRAY_A
                 );
                 if ( is_array( $existing ) && ! empty( $existing ) ) {
@@ -366,7 +366,7 @@ final class ZarinPalRefundWorkflowService {
         global $wpdb;
         $tables  = PaymentSchemaMigration::get_table_names();
         $row_pre = $wpdb->get_row(
-            $wpdb->prepare( "SELECT intent_id FROM `{$tables['refunds']}` WHERE refund_id = %s LIMIT 1", $clean_refund_id ),
+            $wpdb->prepare( 'SELECT intent_id FROM %i WHERE refund_id = %s LIMIT 1', $tables['refunds'], $clean_refund_id ),
             ARRAY_A
         );
         if ( ! is_array( $row_pre ) || empty( $row_pre['intent_id'] ) ) {
@@ -381,7 +381,7 @@ final class ZarinPalRefundWorkflowService {
                 global $wpdb;
                 $tables = PaymentSchemaMigration::get_table_names();
                 $refund = $wpdb->get_row(
-                    $wpdb->prepare( "SELECT * FROM `{$tables['refunds']}` WHERE refund_id = %s LIMIT 1", $clean_refund_id ),
+                    $wpdb->prepare( 'SELECT * FROM %i WHERE refund_id = %s LIMIT 1', $tables['refunds'], $clean_refund_id ),
                     ARRAY_A
                 );
                 $intent = self::find_intent_by_id( $intent_id );
@@ -521,11 +521,13 @@ final class ZarinPalRefundWorkflowService {
                 "SELECT r.refund_id, r.intent_id, r.amount_irr, r.status, r.reason, r.created_at,
                         i.order_id, i.user_id, i.provider_id, i.provider_authority, i.provider_ref,
                         i.amount_irr AS intent_amount_irr, i.refunded_irr AS intent_refunded_irr, i.status AS intent_status
-                 FROM `{$tables['refunds']}` r
-                 INNER JOIN `{$tables['intents']}` i ON i.intent_id = r.intent_id
+                 FROM %i r
+                 INNER JOIN %i i ON i.intent_id = r.intent_id
                  WHERE r.status = %s
                  ORDER BY r.id DESC
                  LIMIT %d",
+                $tables['refunds'],
+                $tables['intents'],
                 'MANUAL_REVIEW',
                 $lim
             ),
@@ -574,7 +576,8 @@ final class ZarinPalRefundWorkflowService {
         $tables = PaymentSchemaMigration::get_table_names();
         $rows   = $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT * FROM `{$tables['intents']}` WHERE order_id = %d AND provider_id = %s ORDER BY id DESC LIMIT 10",
+                'SELECT * FROM %i WHERE order_id = %d AND provider_id = %s ORDER BY id DESC LIMIT 10',
+                $tables['intents'],
                 $order_id,
                 $clean_provider
             ),
@@ -601,7 +604,8 @@ final class ZarinPalRefundWorkflowService {
             $tables = PaymentSchemaMigration::get_table_names();
             $ts_str = $wpdb->get_var(
                 $wpdb->prepare(
-                    "SELECT occurred_at FROM `{$tables['events']}` WHERE intent_id = %s AND event_type = %s ORDER BY id ASC LIMIT 1",
+                    'SELECT occurred_at FROM %i WHERE intent_id = %s AND event_type = %s ORDER BY id ASC LIMIT 1',
+                    $tables['events'],
                     $intent_id,
                     PaymentStateMachine::EVENT_VERIFIED
                 )
@@ -643,7 +647,7 @@ final class ZarinPalRefundWorkflowService {
         }
         $tables = PaymentSchemaMigration::get_table_names();
         $row    = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE intent_id = %s LIMIT 1", $intent_id ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE intent_id = %s LIMIT 1', $tables['intents'], $intent_id ),
             ARRAY_A
         );
         return is_array( $row ) && ! empty( $row ) ? $row : null;

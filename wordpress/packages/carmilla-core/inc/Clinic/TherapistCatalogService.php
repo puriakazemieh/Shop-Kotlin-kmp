@@ -134,7 +134,7 @@ class TherapistCatalogService {
 		if ( $exists !== $table ) {
 			return [];
 		}
-		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT slot_time FROM {$table} WHERE therapist_id = %d", $therapist_id ) );
+		$rows = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM %i WHERE therapist_id = %d', $table, $therapist_id ) );
 		return is_array( $rows ) ? $rows : [];
 	}
 

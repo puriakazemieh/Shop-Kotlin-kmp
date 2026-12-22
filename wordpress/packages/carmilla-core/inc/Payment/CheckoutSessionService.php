@@ -182,7 +182,7 @@ final class CheckoutSessionService {
         global $wpdb;
         $tables = PaymentSchemaMigration::get_table_names();
         $row    = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE session_token = %s LIMIT 1", $clean_token ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE session_token = %s LIMIT 1', $tables['intents'], $clean_token ),
             ARRAY_A
         );
 
@@ -353,7 +353,7 @@ final class CheckoutSessionService {
         }
         $tables = PaymentSchemaMigration::get_table_names();
         $row    = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE idempotency_key = %s LIMIT 1", $idempotency_key ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE idempotency_key = %s LIMIT 1', $tables['intents'], $idempotency_key ),
             ARRAY_A
         );
         return is_array( $row ) && ! empty( $row ) ? $row : null;

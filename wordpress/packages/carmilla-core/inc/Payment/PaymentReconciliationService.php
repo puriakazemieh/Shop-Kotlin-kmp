@@ -158,12 +158,13 @@ final class PaymentReconciliationService {
 
             $pending_rows = $wpdb->get_results(
                 $wpdb->prepare(
-                    "SELECT * FROM `{$tables['intents']}`
+                    "SELECT * FROM %i
                      WHERE status IN ('CREATED', 'PENDING_REDIRECT', 'AUTHORIZED')
                        AND created_at <= %s
                        AND created_at >= %s
                      ORDER BY id ASC
                      LIMIT %d",
+                    $tables['intents'],
                     $cutoff_older_than,
                     $cutoff_recent,
                     $limit
@@ -308,7 +309,8 @@ final class PaymentReconciliationService {
             // Heal VERIFIED intents interrupted before WC_Order completion / outbox grant
             $verified_rows = $wpdb->get_results(
                 $wpdb->prepare(
-                    "SELECT intent_id FROM `{$tables['intents']}` WHERE status = %s ORDER BY id ASC LIMIT %d",
+                    'SELECT intent_id FROM %i WHERE status = %s ORDER BY id ASC LIMIT %d',
+                    $tables['intents'],
                     PaymentStateMachine::STATE_VERIFIED,
                     $limit
                 ),
@@ -337,11 +339,13 @@ final class PaymentReconciliationService {
             $dead_rows = $wpdb->get_results(
                 $wpdb->prepare(
                     "SELECT o.effect_key, o.intent_id, o.effect_type, o.attempts, i.order_id, i.amount_irr, i.status AS intent_status
-                     FROM `{$tables['outbox']}` o
-                     LEFT JOIN `{$tables['intents']}` i ON i.intent_id = o.intent_id
+                     FROM %i o
+                     LEFT JOIN %i i ON i.intent_id = o.intent_id
                      WHERE o.status = 'DEAD_LETTER'
                      ORDER BY o.id ASC
                      LIMIT %d",
+                    $tables['outbox'],
+                    $tables['intents'],
                     $limit
                 ),
                 ARRAY_A
@@ -402,11 +406,12 @@ final class PaymentReconciliationService {
 
             $intents = $wpdb->get_results(
                 $wpdb->prepare(
-                    "SELECT * FROM `{$tables['intents']}`
+                    "SELECT * FROM %i
                      WHERE status IN ('VERIFIED', 'DELIVERED', 'SETTLED', 'PARTIALLY_REFUNDED', 'REFUND_MANUAL_REVIEW', 'REFUNDED', 'REVERSED')
                        AND created_at >= %s
                      ORDER BY id DESC
                      LIMIT 500",
+                    $tables['intents'],
                     $since
                 ),
                 ARRAY_A
@@ -521,11 +526,13 @@ final class PaymentReconciliationService {
             $stuck_refunds = $wpdb->get_results(
                 $wpdb->prepare(
                     "SELECT r.refund_id, r.intent_id, r.amount_irr, r.created_at, i.order_id, i.status AS intent_status
-                     FROM `{$tables['refunds']}` r
-                     LEFT JOIN `{$tables['intents']}` i ON i.intent_id = r.intent_id
+                     FROM %i r
+                     LEFT JOIN %i i ON i.intent_id = r.intent_id
                      WHERE r.status = 'PENDING' AND r.created_at <= %s
                      ORDER BY r.id ASC
                      LIMIT 100",
+                    $tables['refunds'],
+                    $tables['intents'],
                     $stuck_cutoff
                 ),
                 ARRAY_A
@@ -572,7 +579,8 @@ final class PaymentReconciliationService {
                         }
                         $has_intent = $wpdb->get_var(
                             $wpdb->prepare(
-                                "SELECT intent_id FROM `{$tables['intents']}` WHERE order_id = %d AND status IN ('VERIFIED','DELIVERED','SETTLED','PARTIALLY_REFUNDED','REFUND_MANUAL_REVIEW','REFUNDED','REVERSED') LIMIT 1",
+                                "SELECT intent_id FROM %i WHERE order_id = %d AND status IN ('VERIFIED','DELIVERED','SETTLED','PARTIALLY_REFUNDED','REFUND_MANUAL_REVIEW','REFUNDED','REVERSED') LIMIT 1",
+                                $tables['intents'],
                                 $oid
                             )
                         );
@@ -634,7 +642,7 @@ final class PaymentReconciliationService {
         $json      = is_string( $json ) ? $json : '{}';
 
         $existing = $wpdb->get_row(
-            $wpdb->prepare( "SELECT id, status FROM `{$table}` WHERE mismatch_key = %s LIMIT 1", $clean_key ),
+            $wpdb->prepare( 'SELECT id, status FROM %i WHERE mismatch_key = %s LIMIT 1', $table, $clean_key ),
             ARRAY_A
         );
 
@@ -697,12 +705,12 @@ final class PaymentReconciliationService {
 
         if ( 'ALL' === $clean_st ) {
             $rows = $wpdb->get_results(
-                $wpdb->prepare( "SELECT * FROM `{$table}` ORDER BY id DESC LIMIT %d", $lim ),
+                $wpdb->prepare( 'SELECT * FROM %i ORDER BY id DESC LIMIT %d', $table, $lim ),
                 ARRAY_A
             );
         } else {
             $rows = $wpdb->get_results(
-                $wpdb->prepare( "SELECT * FROM `{$table}` WHERE status = %s ORDER BY id DESC LIMIT %d", $clean_st, $lim ),
+                $wpdb->prepare( 'SELECT * FROM %i WHERE status = %s ORDER BY id DESC LIMIT %d', $table, $clean_st, $lim ),
                 ARRAY_A
             );
         }
@@ -751,7 +759,7 @@ final class PaymentReconciliationService {
 
         $table = self::get_mismatch_table_name();
         $row   = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$table}` WHERE mismatch_key = %s LIMIT 1", $clean_key ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE mismatch_key = %s LIMIT 1', $table, $clean_key ),
             ARRAY_A
         );
         if ( ! is_array( $row ) || empty( $row ) ) {
@@ -802,7 +810,7 @@ final class PaymentReconciliationService {
         $open_count = 0;
         if ( is_object( $wpdb ) ) {
             $table      = self::get_mismatch_table_name();
-            $open_count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$table}` WHERE status = 'OPEN'" );
+            $open_count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE status = 'OPEN'", $table ) );
         }
 
         return [

@@ -100,9 +100,10 @@ class AdminItemOwnershipIndex {
 
 		$res = $wpdb->query(
 			$wpdb->prepare(
-				"INSERT INTO {$table} (item_type, item_id, user_id, meta_key, updated_at)
+				'INSERT INTO %i (item_type, item_id, user_id, meta_key, updated_at)
 				 VALUES (%s, %d, %d, %s, %d)
-				 ON DUPLICATE KEY UPDATE user_id = VALUES(user_id), meta_key = VALUES(meta_key), updated_at = VALUES(updated_at)",
+				 ON DUPLICATE KEY UPDATE user_id = VALUES(user_id), meta_key = VALUES(meta_key), updated_at = VALUES(updated_at)',
+				$table,
 				$item_type,
 				$item_id,
 				$user_id,
@@ -124,7 +125,8 @@ class AdminItemOwnershipIndex {
 		$table = self::table_name();
 		$wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$table} WHERE item_type = %s AND item_id = %d",
+				'DELETE FROM %i WHERE item_type = %s AND item_id = %d',
+				$table,
 				$item_type,
 				$item_id
 			)
@@ -147,7 +149,8 @@ class AdminItemOwnershipIndex {
 
 		$indexed_uid = $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT user_id FROM {$table} WHERE item_type = %s AND item_id = %d LIMIT 1",
+				'SELECT user_id FROM %i WHERE item_type = %s AND item_id = %d LIMIT 1',
+				$table,
 				$item_type,
 				$item_id
 			)
@@ -231,7 +234,7 @@ class AdminItemOwnershipIndex {
 
 		// Prune stale index rows no longer present in usermeta
 		$table       = self::table_name();
-		$existing    = $wpdb->get_results( "SELECT item_type, item_id FROM {$table}" );
+		$existing    = $wpdb->get_results( $wpdb->prepare( 'SELECT item_type, item_id FROM %i', $table ) );
 		$removed     = 0;
 		if ( is_array( $existing ) ) {
 			foreach ( $existing as $ex ) {
@@ -272,14 +275,16 @@ class AdminItemOwnershipIndex {
 		if ( null === $item_filter ) {
 			$total = (int) $wpdb->get_var(
 				$wpdb->prepare(
-					"SELECT COUNT(*) FROM {$table} WHERE item_type = %s",
+					'SELECT COUNT(*) FROM %i WHERE item_type = %s',
+					$table,
 					$item_type
 				)
 			);
 			$offset = $page * $per_page;
 			$rows   = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT item_id, user_id FROM {$table} WHERE item_type = %s ORDER BY id ASC LIMIT %d OFFSET %d",
+					'SELECT item_id, user_id FROM %i WHERE item_type = %s ORDER BY id ASC LIMIT %d OFFSET %d',
+					$table,
 					$item_type,
 					$per_page,
 					$offset
@@ -301,7 +306,8 @@ class AdminItemOwnershipIndex {
 		while ( true ) {
 			$chunk = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT id, item_id, user_id FROM {$table} WHERE item_type = %s AND id > %d ORDER BY id ASC LIMIT 200",
+					'SELECT id, item_id, user_id FROM %i WHERE item_type = %s AND id > %d ORDER BY id ASC LIMIT 200',
+					$table,
 					$item_type,
 					$last_id
 				)

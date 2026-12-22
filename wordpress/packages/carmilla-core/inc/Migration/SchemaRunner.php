@@ -294,7 +294,7 @@ class SchemaRunner {
             $table = $wpdb->prefix . 'carmilla_synthetic_test';
             $exists = false;
             if (method_exists($wpdb, 'get_var') && method_exists($wpdb, 'prepare')) {
-                $exists = (bool) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM `{$table}` WHERE `item_key` = %s", 'synthetic_alpha'));
+                $exists = (bool) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE `item_key` = %s', $table, 'synthetic_alpha'));
             }
             if (!$exists && method_exists($wpdb, 'insert')) {
                 $wpdb->insert($table, [
@@ -320,7 +320,7 @@ class SchemaRunner {
             $table = $wpdb->prefix . 'carmilla_synthetic_test';
             $exists = false;
             if (method_exists($wpdb, 'get_var') && method_exists($wpdb, 'prepare')) {
-                $exists = (bool) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM `{$table}` WHERE `item_key` = %s", 'synthetic_beta'));
+                $exists = (bool) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE `item_key` = %s', $table, 'synthetic_beta'));
             }
             if (!$exists && method_exists($wpdb, 'insert')) {
                 $wpdb->insert($table, [

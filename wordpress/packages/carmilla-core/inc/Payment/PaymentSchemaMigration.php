@@ -195,7 +195,7 @@ final class PaymentSchemaMigration {
         $repaired = [];
         foreach ( $required_uniques as $table => $indexes ) {
             foreach ( $indexes as $idx_name => $cols ) {
-                $existing = $wpdb->get_results( $wpdb->prepare( "SHOW INDEX FROM `{$table}` WHERE Key_name = %s", $idx_name ) );
+                $existing = $wpdb->get_results( $wpdb->prepare( 'SHOW INDEX FROM %i WHERE Key_name = %s', $table, $idx_name ) );
                 if ( empty( $existing ) ) {
                     $alter_sql = sprintf(
                         'ALTER TABLE `%s` ADD UNIQUE KEY `%s` %s',
@@ -223,7 +223,7 @@ final class PaymentSchemaMigration {
         $counts = [];
         foreach ( self::get_table_names() as $alias => $table ) {
             $exists = is_object( $wpdb ) ? $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) : null;
-            $counts[ $alias ] = ( $exists === $table ) ? (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$table}`" ) : 0;
+            $counts[ $alias ] = ( $exists === $table ) ? (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $table ) ) : 0;
         }
         return [
             'captured_at' => gmdate( 'c' ),
@@ -262,7 +262,7 @@ final class PaymentSchemaMigration {
             return;
         }
         foreach ( array_reverse( self::get_table_names() ) as $table ) {
-            $wpdb->query( "DROP TABLE IF EXISTS `{$table}`" );
+            $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $table ) );
         }
     }
 

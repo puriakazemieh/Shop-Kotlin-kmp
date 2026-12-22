@@ -73,7 +73,7 @@ final class SettlementLedgerService {
                 global $wpdb;
                 $tables = PaymentSchemaMigration::get_table_names();
                 $intent = $wpdb->get_row(
-                    $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE intent_id = %s LIMIT 1", $clean_intent_id ),
+                    $wpdb->prepare( 'SELECT * FROM %i WHERE intent_id = %s LIMIT 1', $tables['intents'], $clean_intent_id ),
                     ARRAY_A
                 );
 
@@ -83,7 +83,8 @@ final class SettlementLedgerService {
 
                 $existing = $wpdb->get_row(
                     $wpdb->prepare(
-                        "SELECT * FROM `{$tables['settlements']}` WHERE intent_id = %s AND batch_id = %s LIMIT 1",
+                        'SELECT * FROM %i WHERE intent_id = %s AND batch_id = %s LIMIT 1',
+                        $tables['settlements'],
                         $clean_intent_id,
                         $clean_batch_id
                     ),
@@ -234,13 +235,13 @@ final class SettlementLedgerService {
 
             $intent = null;
             if ( '' !== $intent_ref ) {
-                $intent = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE intent_id = %s LIMIT 1", $intent_ref ), ARRAY_A );
+                $intent = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE intent_id = %s LIMIT 1', $tables['intents'], $intent_ref ), ARRAY_A );
             } elseif ( '' !== $prov_ref ) {
-                $intent = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE provider_id = %s AND provider_ref = %s LIMIT 1", $clean_provider, $prov_ref ), ARRAY_A );
+                $intent = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE provider_id = %s AND provider_ref = %s LIMIT 1', $tables['intents'], $clean_provider, $prov_ref ), ARRAY_A );
             } elseif ( '' !== $authority ) {
-                $intent = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE provider_id = %s AND provider_authority = %s LIMIT 1", $clean_provider, $authority ), ARRAY_A );
+                $intent = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE provider_id = %s AND provider_authority = %s LIMIT 1', $tables['intents'], $clean_provider, $authority ), ARRAY_A );
             } elseif ( $order_ref > 0 ) {
-                $intent = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE order_id = %d ORDER BY id DESC LIMIT 1", $order_ref ), ARRAY_A );
+                $intent = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE order_id = %d ORDER BY id DESC LIMIT 1', $tables['intents'], $order_ref ), ARRAY_A );
             }
 
             if ( ! is_array( $intent ) || empty( $intent ) ) {
