@@ -75,6 +75,7 @@ class CB_Integrations_Controller {
         if ( ! $this->can_manage_integrations() ) {
             return;
         }
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin tab selection query arg.
         $active_tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'sms';
         if ( ! in_array( $active_tab, array( 'sms', 'email', 'templates', 'health', 'test' ), true ) ) {
             $active_tab = 'sms';

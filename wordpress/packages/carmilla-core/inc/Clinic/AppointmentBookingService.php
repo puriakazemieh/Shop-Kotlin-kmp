@@ -191,6 +191,9 @@ class AppointmentBookingService {
 			if ( $wpdb->query( 'COMMIT' ) === false ) {
 				throw new \RuntimeException( 'booking_commit' );
 			}
+			if ( function_exists( 'wp_cache_delete' ) ) {
+				wp_cache_delete( 'booked_slots_' . $tid, 'carmilla_clinic_slots' );
+			}
 			return $dto;
 		} catch ( \Throwable $error ) {
 			$wpdb->query( 'ROLLBACK' );
@@ -268,6 +271,9 @@ class AppointmentBookingService {
 			}
 			if ( $wpdb->query( 'COMMIT' ) === false ) {
 				throw new \RuntimeException( 'cancel_commit' );
+			}
+			if ( function_exists( 'wp_cache_delete' ) ) {
+				wp_cache_delete( 'booked_slots_' . $tid, 'carmilla_clinic_slots' );
 			}
 			return true;
 		} catch ( \Throwable $error ) {

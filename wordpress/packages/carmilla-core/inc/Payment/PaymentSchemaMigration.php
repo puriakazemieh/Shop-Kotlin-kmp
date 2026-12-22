@@ -203,7 +203,7 @@ final class PaymentSchemaMigration {
                         esc_sql( $idx_name ),
                         $cols
                     );
-                    // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- DDL with internal hardcoded table/index/column identifiers only.
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- DDL with internal hardcoded table/index/column identifiers only.
                     $wpdb->query( $alter_sql );
                     $repaired[] = "{$table}.{$idx_name}";
                 }

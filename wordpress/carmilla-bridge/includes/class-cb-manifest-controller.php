@@ -72,6 +72,7 @@ class CB_Manifest_Controller {
 			return;
 		}
 		$configured = self::normalize_configured_features( get_option( self::FEATURES_OPTION, array() ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect notice query arg after nonce-verified POST.
 		$manifest_error = isset( $_GET['cb_manifest_error'] ) && is_string( $_GET['cb_manifest_error'] )
 			? sanitize_text_field( wp_unslash( $_GET['cb_manifest_error'] ) ) : null;
 		?>
@@ -83,6 +84,7 @@ class CB_Manifest_Controller {
 				$manifest_error_msg = sprintf( __( 'Saved nothing. These features need an enabled parent: %s', 'carmilla-bridge' ), $manifest_error );
 				?>
 				<div class="notice notice-error"><p><?php echo esc_html( $manifest_error_msg ); ?></p></div>
+			<?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect notice query arg after nonce-verified POST. ?>
 			<?php elseif ( isset( $_GET['cb_manifest_updated'] ) ) : ?>
 				<div class="notice notice-success"><p><?php echo esc_html__( 'Manifest updated.', 'carmilla-bridge' ); ?></p></div>
 			<?php endif; ?>

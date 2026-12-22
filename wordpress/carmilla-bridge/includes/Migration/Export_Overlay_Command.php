@@ -47,7 +47,7 @@ class Export_Overlay_Command {
                 ...$denied_post_types
             );
         }
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- CLI overlay export query prepared immediately above.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- CLI overlay export query prepared immediately above.
         $records = $wpdb->get_results( $sql );
         if ( null === $records ) {
             \WP_CLI::error( 'Could not select records for overlay export: ' . $wpdb->last_error );

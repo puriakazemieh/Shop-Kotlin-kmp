@@ -25,7 +25,8 @@ final class CB_Managed_User_Deletion {
 
 	public function render_page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) { wp_die( esc_html__( 'دسترسی ندارید.', 'carmilla-bridge' ) ); }
-		$status = isset( $_GET['cb_delete_status'] ) ? sanitize_key( (string) $_GET['cb_delete_status'] ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect notice query arg after nonce-verified POST.
+		$status = isset( $_GET['cb_delete_status'] ) ? sanitize_key( wp_unslash( (string) $_GET['cb_delete_status'] ) ) : '';
 		echo '<div class="wrap"><h1>حذف امن حساب کارمیلا</h1>';
 		if ( $status ) { echo '<div class="notice notice-' . ( $status === 'deleted' ? 'success' : 'error' ) . '"><p>' . esc_html( $this->message( $status ) ) . '</p></div>'; }
 		echo '<p>این صفحه فقط حساب‌های دارای هویت کارمیلا را حذف می‌کند. حساب دارای محتوا، سفارش یا نظر وابسته حذف نمی‌شود.</p>';

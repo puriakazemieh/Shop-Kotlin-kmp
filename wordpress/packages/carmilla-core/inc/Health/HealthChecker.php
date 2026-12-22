@@ -337,7 +337,7 @@ class HealthChecker {
             'environment' => [
                 'php_version'         => PHP_VERSION,
                 'wp_version'          => $wp_version ?? 'unknown',
-                'server_software'     => $_SERVER['SERVER_SOFTWARE'] ?? 'CLI/Unknown',
+                'server_software'     => isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : 'CLI/Unknown',
                 'is_ssl'              => array_key_exists('is_ssl', $overrides) ? (bool) $overrides['is_ssl'] : (function_exists('is_ssl') ? is_ssl() : false),
                 'woocommerce_active'  => array_key_exists('woocommerce_active', $overrides) ? (bool) $overrides['woocommerce_active'] : class_exists('WooCommerce'),
                 'woocommerce_version' => defined('WC_VERSION') ? WC_VERSION : null,
