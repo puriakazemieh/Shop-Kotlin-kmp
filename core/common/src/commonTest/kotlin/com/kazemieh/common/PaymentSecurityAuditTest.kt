@@ -23,7 +23,8 @@ class PaymentSecurityAuditTest {
     @Test
     fun `opaque redirect parser extracts only session token or legacy token while ignoring forged status`() {
         val parsed = PaymentRedirectLinkParser.parseOpaqueResultUri(
-            "https://shop.example.ir/wp-json/carmilla/v1/api/payments/result?sessionToken=ps_sec023&status=success&amount=1&paid=true&merchant_id=bad"
+            "https://shop.example.ir/wp-json/carmilla/v1/api/payments/result" +
+                "?sessionToken=ps_sec023&status=success&amount=1&paid=true&merchant_id=bad"
         )
         assertNotNull(parsed)
         assertTrue(parsed.sessionToken == "ps_sec023")
@@ -36,7 +37,9 @@ class PaymentSecurityAuditTest {
         val authRedacted = "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.secret.sig".redactedForLog()
         assertFalse(authRedacted.contains("eyJhbGci"))
 
-        val merchantRedacted = "merchant_id=canary-zp-123&client_secret=canary-sec-456&terminal_id=8844".redactedForLog()
+        val merchantRedacted = (
+            "merchant_id=canary-zp-123&client_secret=canary-sec-456&terminal_id=8844"
+            ).redactedForLog()
         assertFalse(merchantRedacted.contains("canary-zp-123"))
         assertFalse(merchantRedacted.contains("canary-sec-456"))
         assertFalse(merchantRedacted.contains("8844"))

@@ -38,10 +38,10 @@ internal fun parsePaymentResultToken(
     scheme: String?,
     host: String?,
     token: String?
-): PaymentResult? {
-    if (scheme != "myapp" || host != "payment-result") return null
-    val cleanToken = token?.trim().orEmpty()
-    if (cleanToken.isEmpty()) return null
-    return PaymentResult(cleanToken)
-}
+): PaymentResult? =
+    if (scheme == "myapp" && host == "payment-result") {
+        token?.trim()?.takeIf(String::isNotEmpty)?.let(::PaymentResult)
+    } else {
+        null
+    }
 

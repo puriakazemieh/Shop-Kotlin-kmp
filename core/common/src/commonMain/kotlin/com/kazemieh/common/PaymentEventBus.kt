@@ -39,55 +39,47 @@ object PaymentRedirectLinkParser {
     private val digitsOnlyRegex = Regex("^\\d{1,19}$")
 
     fun parseOpaqueResultUri(uriOrQuery: String): PaymentResult? {
-        val raw = uriOrQuery.trim()
-        if (raw.isEmpty()) return null
-
-        val withoutFragment = raw.substringBefore('#')
-        val query = when {
-            withoutFragment.startsWith("?") -> withoutFragment.substring(1)
-            withoutFragment.contains("?") -> withoutFragment.substringAfter("?")
-            else -> return null
-        }
-
-        if (withoutFragment.contains("://")) {
-            val lower = withoutFragment.lowercase()
-            val allowedPrefix = lower.startsWith("https://") ||
-                lower.startsWith("http://") ||
-                lower.startsWith("myapp://payment-result") ||
-                lower.startsWith("carmilla://payment/result")
-            if (!allowedPrefix) return null
-        }
-
+        val withoutFragment = uriOrQuery.trim().substringBefore('#')
+        val query = extractAllowedQuery(withoutFragment) ?: return null
         val params = parseQueryParams(query)
         val rawSessionToken = params["sessionToken"]?.trim()?.takeIf { opaqueTokenRegex.matches(it) }
         val rawToken = params["token"]?.trim()
-
         val resolvedSessionToken = rawSessionToken
             ?: rawToken?.takeIf { !digitsOnlyRegex.matches(it) && opaqueTokenRegex.matches(it) }
         val resolvedNumericToken = rawToken?.takeIf { digitsOnlyRegex.matches(it) }
-
-        if (resolvedSessionToken == null && resolvedNumericToken == null) {
-            return null
+        return if (resolvedSessionToken == null && resolvedNumericToken == null) {
+            null
+        } else {
+            PaymentResult(token = resolvedNumericToken, sessionToken = resolvedSessionToken)
         }
+    }
 
-        return PaymentResult(
-            token = resolvedNumericToken,
-            sessionToken = resolvedSessionToken
-        )
+    private fun extractAllowedQuery(withoutFragment: String): String? {
+        val query = when {
+            withoutFragment.isEmpty() -> null
+            withoutFragment.startsWith("?") -> withoutFragment.substring(1)
+            withoutFragment.contains("?") -> withoutFragment.substringAfter("?")
+            else -> null
+        } ?: return null
+        return query.takeIf { !withoutFragment.contains("://") || isAllowedRedirectScheme(withoutFragment) }
+    }
+
+    private fun isAllowedRedirectScheme(uri: String): Boolean {
+        val lower = uri.lowercase()
+        return lower.startsWith("https://") ||
+            lower.startsWith("http://") ||
+            lower.startsWith("myapp://payment-result") ||
+            lower.startsWith("carmilla://payment/result")
     }
 
     fun isSafeExternalCheckoutUrl(url: String): Boolean {
-        val trimmed = url.trim()
-        if (trimmed.isEmpty()) return false
-        val lower = trimmed.lowercase()
-        if (lower.startsWith("javascript:") || lower.startsWith("data:") || lower.startsWith("file:")) {
-            return false
-        }
+        val lower = url.trim().lowercase()
+        val dangerousScheme = lower.startsWith("javascript:") ||
+            lower.startsWith("data:") ||
+            lower.startsWith("file:")
         val schemeOk = lower.startsWith("https://") ||
             lower.startsWith("http://localhost") ||
             lower.startsWith("http://127.0.0.1")
-        if (!schemeOk) return false
-
         // Reject accidental secret leakage in redirect URL query params.
         val forbiddenParams = listOf(
             "merchant_id=",
@@ -99,7 +91,7 @@ object PaymentRedirectLinkParser {
             "private_key=",
             "password="
         )
-        return forbiddenParams.none { lower.contains(it) }
+        return lower.isNotEmpty() && !dangerousScheme && schemeOk && forbiddenParams.none(lower::contains)
     }
 
     /**
@@ -108,11 +100,7 @@ object PaymentRedirectLinkParser {
      * Returns null when no payment-result parameters are present.
      */
     fun stripPaymentResultQueryParams(search: String): String? {
-        val raw = search.trim()
-        if (raw.isEmpty()) return null
-        val query = raw.removePrefix("?").substringBefore('#')
-        if (query.isBlank()) return null
-
+        val query = search.trim().removePrefix("?").substringBefore('#')
         val sensitiveKeys = setOf(
             "sessiontoken",
             "token",
@@ -133,18 +121,16 @@ object PaymentRedirectLinkParser {
             "password"
         )
         var removed = false
-        val kept = mutableListOf<String>()
-        query.split("&").forEach { part ->
-            if (part.isBlank()) return@forEach
-            val key = part.substringBefore('=').lowercase()
-            if (key in sensitiveKeys) {
-                removed = true
-            } else {
-                kept.add(part)
-            }
+        val kept = query.split("&").filter { it.isNotBlank() }.filter { part ->
+            val sensitive = part.substringBefore('=').lowercase() in sensitiveKeys
+            if (sensitive) removed = true
+            !sensitive
         }
-        if (!removed) return null
-        return if (kept.isEmpty()) "" else "?" + kept.joinToString("&")
+        return when {
+            !removed -> null
+            kept.isEmpty() -> ""
+            else -> "?" + kept.joinToString("&")
+        }
     }
 
     private fun parseQueryParams(query: String): Map<String, String> {

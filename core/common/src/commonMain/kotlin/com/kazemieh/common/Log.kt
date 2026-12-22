@@ -31,7 +31,10 @@ fun <T> T.le(message: String = ""): T {
 fun String.redactedForLog(): String =
     replace(
         Regex(
-            "(?i)(authorization|bearer|token|password|otp|authority|payment|merchant_id|merchant_key|client_secret|terminal_id|session_token|sessiontoken|refresh_token|access_token|api_key|private_key|signature|secret|sig(?=[=:\\s])|nonce(?=[=:\\s]))[^\\r\\n]*"
+            "(?i)(authorization|bearer|token|password|otp|authority|payment|" +
+                "merchant_id|merchant_key|client_secret|terminal_id|session_token|" +
+                "sessiontoken|refresh_token|access_token|api_key|private_key|" +
+                "signature|secret|sig(?=[=:\\s])|nonce(?=[=:\\s]))[^\\r\\n]*"
         ),
         "\$1=<redacted>"
     )
