@@ -6,8 +6,9 @@ require_once '/work/includes/class-cb-user-integrity-migration.php';
 try {
 	global $wpdb, $wp_version;
 	CB_Managed_User_Deletion::boot();
+	$wpdb->query( "DROP TRIGGER IF EXISTS `{$wpdb->prefix}identity_users_bd`" );
 	$install = Carmilla_Bridge_User_Integrity_Migration::install();
-	shared_check( ( $install['status'] ?? '' ) === 'installed', 'user integrity migration installed for managed deletion smoke' );
+	shared_check( ( $install['status'] ?? '' ) === 'installed', 'user integrity migration installed for managed deletion smoke: ' . wp_json_encode( $install ) );
 	$admin = get_user_by( 'login', 'qa_admin' ); if ( ! $admin instanceof WP_User ) { throw new RuntimeException(); }
 	wp_set_current_user( (int) $admin->ID );
 	$managed = shared_user( 'managed_delete', 'managed_delete@example.test' ); add_user_meta( $managed, 'cb_identity_managed', '1' );
