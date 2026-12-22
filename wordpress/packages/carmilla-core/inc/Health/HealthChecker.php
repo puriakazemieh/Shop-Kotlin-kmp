@@ -1,6 +1,10 @@
 <?php
 namespace Carmilla\Core\Health;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Carmilla\Core\Adapter\WooCommerceAdapter;
 use Carmilla\Core\Capabilities\CapabilityRegistry;
 

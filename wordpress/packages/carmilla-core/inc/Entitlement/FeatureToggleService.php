@@ -1,6 +1,10 @@
 <?php
 namespace Carmilla\Core\Entitlement;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Carmilla\Core\Capabilities\CapabilityRegistry;
 use Carmilla\Core\Catalog\CapabilityResolver;
 use Carmilla\Core\Catalog\EntitlementSchema;
@@ -355,7 +359,7 @@ class FeatureToggleService {
         $res = self::save_toggles($normalized_features, $uid, $nonce, true, $normalized_builders);
 
         if (!$res['ok'] && function_exists('wp_die')) {
-            wp_die(esc_html($res['message']), esc_html($res['code']), ['response' => $res['status']]);
+            wp_die(esc_html($res['message']), esc_html($res['code']), ['response' => (int) $res['status']]);
         }
 
         if (function_exists('wp_safe_redirect') && function_exists('admin_url')) {

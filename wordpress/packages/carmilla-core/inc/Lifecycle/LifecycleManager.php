@@ -1,6 +1,10 @@
 <?php
 namespace Carmilla\Core\Lifecycle;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Carmilla\Core\Capabilities\CapabilityRegistry;
 use Carmilla\Core\Migration\SchemaRunner;
 
@@ -358,7 +362,7 @@ class LifecycleManager {
 		$result = self::execute_explicit_cleanup( $user_id, $nonce, $opt_in );
 
 		if ( ! $result['ok'] && function_exists( 'wp_die' ) ) {
-			wp_die( esc_html( $result['message'] ), esc_html( $result['code'] ), array( 'response' => $result['status'] ) );
+			wp_die( esc_html( $result['message'] ), esc_html( $result['code'] ), array( 'response' => (int) $result['status'] ) );
 		}
 
 		if ( function_exists( 'wp_safe_redirect' ) && function_exists( 'admin_url' ) ) {

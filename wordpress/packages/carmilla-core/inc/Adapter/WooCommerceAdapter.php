@@ -1,6 +1,10 @@
 <?php
 namespace Carmilla\Core\Adapter;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Unified WooCommerce Adapter
  *

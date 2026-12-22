@@ -433,7 +433,7 @@ final class OutboxFulfillmentService {
                 }
                 $dp_res = DigiPayProvider::deliver_purchase( $intent, (string) max( 1, $order_id ), $products );
                 if ( is_wp_error( $dp_res ) ) {
-                    throw new \RuntimeException( 'DigiPay deliver failed: ' . $dp_res->get_error_message() );
+                    throw new \RuntimeException( 'DigiPay deliver failed: ' . esc_html( $dp_res->get_error_message() ) );
                 }
             }
         }
