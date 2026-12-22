@@ -81,7 +81,7 @@ final class CheckoutSessionService {
         if ( class_exists( PaymentPolicyRouter::class ) ) {
             $raw_platform = isset( $body['platform'] ) && is_string( $body['platform'] )
                 ? $body['platform']
-                : ( isset( $_SERVER['HTTP_X_CARMILLA_PLATFORM'] ) ? (string) $_SERVER['HTTP_X_CARMILLA_PLATFORM'] : 'web' );
+                : ( isset( $_SERVER['HTTP_X_CARMILLA_PLATFORM'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_CARMILLA_PLATFORM'] ) ) : 'web' );
             $policy       = PaymentPolicyRouter::evaluate( [
                 'order'      => $order,
                 'platform'   => $raw_platform,

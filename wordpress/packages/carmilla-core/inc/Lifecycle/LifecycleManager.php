@@ -356,8 +356,10 @@ class LifecycleManager {
 	 */
 	public static function handle_admin_cleanup_post(): void {
 		$user_id = function_exists( 'get_current_user_id' ) ? get_current_user_id() : 0;
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Nonce is verified inside self::execute_explicit_cleanup().
 		$nonce   = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
-		$opt_in  = ! empty( $_POST['carmilla_confirm_cleanup'] ) && '1' === (string) $_POST['carmilla_confirm_cleanup'];
+		$opt_in  = ! empty( $_POST['carmilla_confirm_cleanup'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['carmilla_confirm_cleanup'] ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		$result = self::execute_explicit_cleanup( $user_id, $nonce, $opt_in );
 
