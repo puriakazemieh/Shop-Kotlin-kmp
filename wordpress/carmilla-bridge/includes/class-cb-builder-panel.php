@@ -143,8 +143,9 @@ class CB_Builder_Panel {
 			wp_die( esc_html__( 'دسترسی غیرمجاز.', 'carmilla-bridge' ), 403 );
 		}
 
-		$notice = null;
-		if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) && isset( $_POST['carmilla_plugin_builder_nonce'] ) ) {
+		$notice         = null;
+		$request_method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+		if ( 'POST' === $request_method && isset( $_POST['carmilla_plugin_builder_nonce'] ) ) {
 			check_admin_referer( 'carmilla_plugin_builder_action', 'carmilla_plugin_builder_nonce' );
 			$notice = self::handle_action( wp_unslash( $_POST ) );
 		}

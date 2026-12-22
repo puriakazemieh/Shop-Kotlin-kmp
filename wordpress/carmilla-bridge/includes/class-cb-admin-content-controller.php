@@ -480,7 +480,7 @@ class CB_Admin_Content_Controller {
 		$minutes  = (int) get_post_meta( $id, 'cb_duration', true ) ?: 45;
 		global $wpdb;
 		$wpdb->last_error = '';
-		$booked   = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM ' . carmilla_bridge_bookings_table() . ' WHERE therapist_id = %d', $id ) );
+		$booked   = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM %i WHERE therapist_id = %d', carmilla_bridge_bookings_table(), $id ) );
 		if ( $wpdb->last_error !== '' || ! is_array( $booked ) ) {
 			return carmilla_bridge_error( 'زمان‌های آزاد فعلاً در دسترس نیست', 503, 'AVAILABILITY_UNAVAILABLE', 'api/admin/therapists' );
 		}

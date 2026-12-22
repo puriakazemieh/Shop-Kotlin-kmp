@@ -35,6 +35,7 @@ class Export_Overlay_Command {
         } else {
             $placeholders = implode( ', ', array_fill( 0, count( $denied_post_types ), '%s' ) );
             $sql          = $wpdb->prepare(
+                // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Internal $wpdb->prefix table and dynamic %s placeholders match $denied_post_types count.
                 "
                     SELECT p.ID, p.post_title, p.post_content, p.post_type, p.post_status, p.post_parent
                     FROM {$wpdb->posts} p
@@ -42,9 +43,11 @@ class Export_Overlay_Command {
                     WHERE p.post_type NOT IN ({$placeholders})
                       AND (s.id IS NULL OR p.post_modified_gmt > s.created_at)
                 ",
+                // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
                 ...$denied_post_types
             );
         }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- CLI overlay export query prepared immediately above.
         $records = $wpdb->get_results( $sql );
         if ( null === $records ) {
             \WP_CLI::error( 'Could not select records for overlay export: ' . $wpdb->last_error );

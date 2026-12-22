@@ -84,6 +84,7 @@ jobs:
           set +e
           "$RUNNER_TEMP/wpcs/vendor/bin/phpcs" \
             --standard=WordPress \
+            --extensions=php \
             --ignore='*/vendor/*,*/node_modules/*,*/tests/*' \
             --report=json \
             --report-file="$RUNNER_TEMP/wpcs-report.json" \

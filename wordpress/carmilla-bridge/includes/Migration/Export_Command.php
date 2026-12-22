@@ -36,10 +36,13 @@ class Export_Command {
         } else {
             $placeholders = implode( ', ', array_fill( 0, count( $denied_post_types ), '%s' ) );
             $posts_sql    = $wpdb->prepare(
+                // phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Dynamic %s placeholders match $denied_post_types count.
                 "SELECT ID, post_title, post_content, post_type, post_status, post_parent FROM {$wpdb->posts} WHERE post_type NOT IN ({$placeholders})",
+                // phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
                 ...$denied_post_types
             );
         }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- CLI export query prepared immediately above.
         $posts = $wpdb->get_results( $posts_sql );
         $posts_payload = '';
         foreach ( $posts as $post ) {
