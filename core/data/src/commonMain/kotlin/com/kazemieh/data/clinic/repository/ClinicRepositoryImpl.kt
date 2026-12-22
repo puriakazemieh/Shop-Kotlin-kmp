@@ -108,7 +108,11 @@ class ClinicRepositoryImpl(
         guard.guardOrError("clinic.booking") {
             safeApiCall {
                 api.requestSwitch(
-                    SwitchRequestRequestDto(fromTherapistId = fromTherapistId, toTherapistId = toTherapistId, reason = reason)
+                    SwitchRequestRequestDto(
+                    fromTherapistId = fromTherapistId,
+                    toTherapistId = toTherapistId,
+                    reason = reason
+                )
                 ).toDomain()
             }
         }

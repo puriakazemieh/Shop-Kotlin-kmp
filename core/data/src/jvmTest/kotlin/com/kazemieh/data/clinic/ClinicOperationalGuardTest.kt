@@ -76,7 +76,9 @@ class ClinicOperationalGuardTest {
             }
 
             // Server-side ownership / authorization simulation
-            if (path.contains("/api/clinic/appointments/999/cancel") || path.contains("/api/clinic/appointments/999/receipt")) {
+            if (path.contains("/api/clinic/appointments/999/cancel") ||
+                path.contains("/api/clinic/appointments/999/receipt")
+            ) {
                 val forbiddenBody = """{"message":"Access denied: appointment belongs to another patient"}"""
                 exchange.responseHeaders.add("Content-Type", "application/json")
                 val bytes = forbiddenBody.toByteArray(Charsets.UTF_8)
@@ -87,12 +89,18 @@ class ClinicOperationalGuardTest {
             }
 
             val responseBody = when {
-                path.contains("/api/therapists/sample-therapist") -> """{"id":1,"name":"Dr. Sara","slug":"sample-therapist","specialty":"CBT","sessionPrice":500000.0,"sessionDurationMinutes":50,"slots":[]}"""
+                path.contains("/api/therapists/sample-therapist") ->
+                    "{\"id\":1,\"name\":\"Dr. Sara\",\"slug\":\"sample-therapist\",\"specialty\":\"CBT\",\"sessionPr" +
+                    "ice\":500000.0,\"sessionDurationMinutes\":50,\"slots\":[]}"
                 path.contains("/api/therapists") -> """[]"""
                 path.contains("/api/clinic/my-appointments") -> """[]"""
-                path.contains("/api/clinic/appointments/1/receipt") -> """{"appointmentId":1,"patientName":"Ali","therapistName":"Dr. Sara","therapistSpecialty":"CBT","sessionMode":"ONLINE","sessionDate":"2026-11-22","sessionDurationMinutes":50,"amountPaid":500000.0}"""
+                path.contains("/api/clinic/appointments/1/receipt") ->
+                    "{\"appointmentId\":1,\"patientName\":\"Ali\",\"therapistName\":\"Dr. Sara\",\"therapistSpec" +
+                    "ialty\":\"CBT\",\"sessionMode\":\"ONLINE\",\"sessionDate\":\"2026-11-22\",\"sessionDurationM" +
+                    "inutes\":50,\"amountPaid\":500000.0}"
                 path.contains("/api/clinic/therapists/1/messages") -> """[]"""
-                path.contains("/api/clinic/therapists/1/messaging-status") -> """{"therapistId":1,"active":true,"freeMessagesRemaining":5}"""
+                path.contains("/api/clinic/therapists/1/messaging-status") ->
+                    """{"therapistId":1,"active":true,"freeMessagesRemaining":5}"""
                 path.contains("/api/clinic/homework") -> """[]"""
                 path.contains("/api/clinic/journal") -> """[]"""
                 path.contains("/api/clinic/therapist-match/questions") -> """[]"""
@@ -149,35 +157,50 @@ class ClinicOperationalGuardTest {
         assertIs<AppResult.Error>(therapistsResult)
         assertEquals(403, therapistsResult.code)
         assertTrue(therapistsResult.message.toString().contains("clinic.booking"))
-        assertEquals(0, requestCount.get(), "getTherapists must produce 0 network requests when clinic.booking is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "getTherapists must produce 0 network requests when clinic.booking is disabled"
+        )
 
         // 2. Clinic getTherapist detail check
         val detailResult = clinicRepo.getTherapist("sample-therapist")
         assertIs<AppResult.Error>(detailResult)
         assertEquals(403, detailResult.code)
         assertTrue(detailResult.message.toString().contains("clinic.booking"))
-        assertEquals(0, requestCount.get(), "getTherapist must produce 0 network requests when clinic.booking is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "getTherapist must produce 0 network requests when clinic.booking is disabled"
+        )
 
         // 3. Clinic getMyAppointments check
         val myAppointmentsResult = clinicRepo.getMyAppointments()
         assertIs<AppResult.Error>(myAppointmentsResult)
         assertEquals(403, myAppointmentsResult.code)
         assertTrue(myAppointmentsResult.message.toString().contains("clinic.booking"))
-        assertEquals(0, requestCount.get(), "getMyAppointments must produce 0 network requests when clinic.booking is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "getMyAppointments must produce 0 network requests when clinic.booking is disabled"
+        )
 
         // 4. Clinic messaging check
         val messagesResult = clinicRepo.listMessages(1L)
         assertIs<AppResult.Error>(messagesResult)
         assertEquals(403, messagesResult.code)
         assertTrue(messagesResult.message.toString().contains("clinic.messaging"))
-        assertEquals(0, requestCount.get(), "listMessages must produce 0 network requests when clinic.messaging is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "listMessages must produce 0 network requests when clinic.messaging is disabled"
+        )
 
         // 5. Clinic homework check
         val homeworkResult = clinicRepo.myHomework()
         assertIs<AppResult.Error>(homeworkResult)
         assertEquals(403, homeworkResult.code)
         assertTrue(homeworkResult.message.toString().contains("clinic.booking"))
-        assertEquals(0, requestCount.get(), "myHomework must produce 0 network requests when clinic.booking is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "myHomework must produce 0 network requests when clinic.booking is disabled"
+        )
 
         // 6. Clinic journal check
         val journalResult = clinicRepo.myJournal()
@@ -191,28 +214,40 @@ class ClinicOperationalGuardTest {
         assertIs<AppResult.Error>(matchResult)
         assertEquals(403, matchResult.code)
         assertTrue(matchResult.message.toString().contains("clinic.booking"))
-        assertEquals(0, requestCount.get(), "matchQuestions must produce 0 network requests when clinic.booking is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "matchQuestions must produce 0 network requests when clinic.booking is disabled"
+        )
 
         // 8. Admin Clinic listTherapists check
         val adminTherapistsResult = adminClinicRepo.listTherapists()
         assertIs<AppResult.Error>(adminTherapistsResult)
         assertEquals(403, adminTherapistsResult.code)
         assertTrue(adminTherapistsResult.message.toString().contains("clinic.booking"))
-        assertEquals(0, requestCount.get(), "Admin listTherapists must produce 0 network requests when clinic.booking is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "Admin listTherapists must produce 0 network requests when clinic.booking is disabled"
+        )
 
         // 9. Admin Clinic listAppointments check
         val adminAppointmentsResult = adminClinicRepo.listAppointments()
         assertIs<AppResult.Error>(adminAppointmentsResult)
         assertEquals(403, adminAppointmentsResult.code)
         assertTrue(adminAppointmentsResult.message.toString().contains("clinic.booking"))
-        assertEquals(0, requestCount.get(), "Admin listAppointments must produce 0 network requests when clinic.booking is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "Admin listAppointments must produce 0 network requests when clinic.booking is disabled"
+        )
 
         // 10. Admin Clinic listMessagesWithPatient check
         val adminMessagesResult = adminClinicRepo.listMessagesWithPatient(1L, 2L)
         assertIs<AppResult.Error>(adminMessagesResult)
         assertEquals(403, adminMessagesResult.code)
         assertTrue(adminMessagesResult.message.toString().contains("clinic.messaging"))
-        assertEquals(0, requestCount.get(), "Admin listMessagesWithPatient must produce 0 network requests when clinic.messaging is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "Admin listMessagesWithPatient must produce 0 network requests when clinic.messaging is disabled"
+        )
     }
 
     @Test
@@ -246,32 +281,50 @@ class ClinicOperationalGuardTest {
         // 1. getTherapists call with feature enabled
         val therapistsResult = clinicRepo.getTherapists()
         assertIs<AppResult.Success<*>>(therapistsResult)
-        assertEquals(1, requestCount.get(), "Enabled clinic.booking must forward getTherapists request to transport (count=1)")
+        assertEquals(
+            1, requestCount.get(),
+            "Enabled clinic.booking must forward getTherapists request to transport (count=1)"
+        )
 
         // 2. getMyAppointments call with feature enabled
         val appointmentsResult = clinicRepo.getMyAppointments()
         assertIs<AppResult.Success<*>>(appointmentsResult)
-        assertEquals(2, requestCount.get(), "Enabled clinic.booking must forward getMyAppointments request to transport (count=2)")
+        assertEquals(
+            2, requestCount.get(),
+            "Enabled clinic.booking must forward getMyAppointments request to transport (count=2)"
+        )
 
         // 3. listMessages call with feature enabled
         val messagesResult = clinicRepo.listMessages(1L)
         assertIs<AppResult.Success<*>>(messagesResult)
-        assertEquals(3, requestCount.get(), "Enabled clinic.messaging must forward listMessages request to transport (count=3)")
+        assertEquals(
+            3, requestCount.get(),
+            "Enabled clinic.messaging must forward listMessages request to transport (count=3)"
+        )
 
         // 4. myHomework call with feature enabled
         val homeworkResult = clinicRepo.myHomework()
         assertIs<AppResult.Success<*>>(homeworkResult)
-        assertEquals(4, requestCount.get(), "Enabled clinic.booking must forward myHomework request to transport (count=4)")
+        assertEquals(
+            4, requestCount.get(),
+            "Enabled clinic.booking must forward myHomework request to transport (count=4)"
+        )
 
         // 5. admin clinic listTherapists call with feature enabled
         val adminTherapistsResult = adminClinicRepo.listTherapists()
         assertIs<AppResult.Success<*>>(adminTherapistsResult)
-        assertEquals(5, requestCount.get(), "Enabled clinic.booking must forward admin listTherapists to transport (count=5)")
+        assertEquals(
+            5, requestCount.get(),
+            "Enabled clinic.booking must forward admin listTherapists to transport (count=5)"
+        )
 
         // 6. admin clinic listMessagesWithPatient call with feature enabled
         val adminMessagesResult = adminClinicRepo.listMessagesWithPatient(1L, 2L)
         assertIs<AppResult.Success<*>>(adminMessagesResult)
-        assertEquals(6, requestCount.get(), "Enabled clinic.messaging must forward admin listMessagesWithPatient to transport (count=6)")
+        assertEquals(
+            6, requestCount.get(),
+            "Enabled clinic.messaging must forward admin listMessagesWithPatient to transport (count=6)"
+        )
     }
 
     @Test
@@ -308,32 +361,45 @@ class ClinicOperationalGuardTest {
         assertIs<AppResult.Error>(messagesResult)
         assertEquals(403, messagesResult.code)
         assertTrue(messagesResult.message.toString().contains("clinic.messaging"))
-        assertEquals(1, requestCount.get(), "Disabled clinic.messaging must produce 0 additional requests (count stays 1)")
+        assertEquals(
+            1, requestCount.get(),
+            "Disabled clinic.messaging must produce 0 additional requests (count stays 1)"
+        )
 
         // 3. Messaging send call fails closed with 403 and produces 0 additional requests
         val sendResult = clinicRepo.sendMessage(1L, "Hello doctor")
         assertIs<AppResult.Error>(sendResult)
         assertEquals(403, sendResult.code)
         assertTrue(sendResult.message.toString().contains("clinic.messaging"))
-        assertEquals(1, requestCount.get(), "Disabled clinic.messaging must produce 0 additional requests (count stays 1)")
+        assertEquals(
+            1, requestCount.get(),
+            "Disabled clinic.messaging must produce 0 additional requests (count stays 1)"
+        )
 
         // 4. Messaging status call fails closed with 403 and produces 0 additional requests
         val statusResult = clinicRepo.messagingStatus(1L)
         assertIs<AppResult.Error>(statusResult)
         assertEquals(403, statusResult.code)
         assertTrue(statusResult.message.toString().contains("clinic.messaging"))
-        assertEquals(1, requestCount.get(), "Disabled clinic.messaging must produce 0 additional requests (count stays 1)")
+        assertEquals(
+            1, requestCount.get(),
+            "Disabled clinic.messaging must produce 0 additional requests (count stays 1)"
+        )
 
         // 5. Admin messaging call fails closed with 403 and produces 0 additional requests
         val adminMsgResult = adminClinicRepo.listMessagesWithPatient(1L, 2L)
         assertIs<AppResult.Error>(adminMsgResult)
         assertEquals(403, adminMsgResult.code)
         assertTrue(adminMsgResult.message.toString().contains("clinic.messaging"))
-        assertEquals(1, requestCount.get(), "Disabled clinic.messaging must produce 0 additional requests (count stays 1)")
+        assertEquals(
+            1, requestCount.get(),
+            "Disabled clinic.messaging must produce 0 additional requests (count stays 1)"
+        )
     }
 
     @Test
-    fun `auth token is forwarded when enabled and server ownership cannot be bypassed by client toggle`() = runBlocking {
+    fun `auth token is forwarded when enabled and server ownership cannot be bypassed by client toggle`() =
+        runBlocking {
         val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
             ResolvedFeatures.fromMap(
                 mapOf(
@@ -366,17 +432,24 @@ class ClinicOperationalGuardTest {
 
         val lastHeaders = synchronized(requestHeadersList) { requestHeadersList.lastOrNull() }
         val authHeader = lastHeaders?.entries?.firstOrNull { it.key.equals("Authorization", ignoreCase = true) }?.value
-        assertEquals("Bearer clinic-bearer-token-xyz", authHeader, "Authorization Bearer token must be forwarded on transport")
+        assertEquals(
+            "Bearer clinic-bearer-token-xyz", authHeader,
+            "Authorization Bearer token must be forwarded on transport"
+        )
 
         // 2. Call to forbidden appointment (another patient's appointment) - server denies access (HTTP 403)
         val forbiddenResult = clinicRepo.cancel(999L)
         assertIs<AppResult.Error>(forbiddenResult)
-        assertEquals(403, forbiddenResult.code, "Server ownership check must reject unauthorized access (403) even when client toggle is true")
+        assertEquals(
+            403, forbiddenResult.code,
+            "Server ownership check must reject unauthorized access (403) even when client toggle is true"
+        )
         assertEquals(2, requestCount.get(), "Request must have reached server where ownership was verified and denied")
     }
 
     @Test
-    fun `dynamic runtime transition - switching feature store state updates repository guard without DI rebuild`() = runBlocking {
+    fun `dynamic runtime transition - switching feature store state updates repository guard without DI rebuild`() =
+        runBlocking {
         val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
             ResolvedFeatures.fromMap(
                 mapOf(
@@ -420,6 +493,9 @@ class ClinicOperationalGuardTest {
         // Phase 3: Immediate call now succeeds and produces 1 request through the same repository instance
         val postUpdateResult = clinicRepo.getTherapists()
         assertIs<AppResult.Success<*>>(postUpdateResult)
-        assertEquals(1, requestCount.get(), "After dynamic store update, subsequent call must reach transport (count=1)")
+        assertEquals(
+            1, requestCount.get(),
+            "After dynamic store update, subsequent call must reach transport (count=1)"
+        )
     }
 }

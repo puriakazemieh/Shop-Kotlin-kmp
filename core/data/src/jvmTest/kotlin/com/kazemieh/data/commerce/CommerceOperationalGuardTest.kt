@@ -92,7 +92,8 @@ class CommerceOperationalGuardTest {
             }
 
             val responseBody = when {
-                path.contains("/api/cart") -> """{"items":[],"savedForLater":[],"total":0.0,"subtotal":0.0,"totalQty":0,"discountAmount":0.0}"""
+                path.contains("/api/cart") ->
+                    """{"items":[],"savedForLater":[],"total":0.0,"subtotal":0.0,"totalQty":0,"discountAmount":0.0}"""
                 path.contains("/api/orders") || path.contains("/api/order") -> """[]"""
                 path.contains("/api/wallet/balance") -> """{"balance":500.0,"userId":1}"""
                 path.contains("/api/products") -> """{"items":[],"total":0,"page":0,"size":10}"""
@@ -120,7 +121,8 @@ class CommerceOperationalGuardTest {
     }
 
     @Test
-    fun `when commerce core is disabled in DI then repositories emit 0 requests to transport and fail closed`() = runBlocking {
+    fun `when commerce core is disabled in DI then repositories emit 0 requests to transport and fail closed`() =
+        runBlocking {
         val fallback = ResolvedFeatures.fromMap(
             mapOf(
                 "commerce.core" to false,
@@ -166,7 +168,10 @@ class CommerceOperationalGuardTest {
         assertIs<AppResult.Error>(catalogResult)
         assertEquals(403, catalogResult.code)
         assertTrue(catalogResult.message.toString().contains("commerce.core"))
-        assertEquals(0, requestCount.get(), "Catalog call must produce 0 network requests when commerce.core is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "Catalog call must produce 0 network requests when commerce.core is disabled"
+        )
 
         // 4. Wallet check
         val walletResult = walletRepo.getBalance()
@@ -180,25 +185,35 @@ class CommerceOperationalGuardTest {
         assertIs<AppResult.Error>(returnResult)
         assertEquals(403, returnResult.code)
         assertTrue(returnResult.message.toString().contains("commerce.core"))
-        assertEquals(0, requestCount.get(), "Return request call must produce 0 network requests when commerce.core is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "Return request call must produce 0 network requests when commerce.core is disabled"
+        )
 
         // 6. Recurring order check
         val recurringResult = recurringRepo.listMine()
         assertIs<AppResult.Error>(recurringResult)
         assertEquals(403, recurringResult.code)
         assertTrue(recurringResult.message.toString().contains("commerce.core"))
-        assertEquals(0, requestCount.get(), "Recurring order call must produce 0 network requests when commerce.core is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "Recurring order call must produce 0 network requests when commerce.core is disabled"
+        )
 
         // 7. Bundle check
         val bundleResult = bundleRepo.listBundles()
         assertIs<AppResult.Error>(bundleResult)
         assertEquals(403, bundleResult.code)
         assertTrue(bundleResult.message.toString().contains("commerce.core"))
-        assertEquals(0, requestCount.get(), "Bundle call must produce 0 network requests when commerce.core is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "Bundle call must produce 0 network requests when commerce.core is disabled"
+        )
     }
 
     @Test
-    fun `when commerce core is enabled then valid requests reach transport and increment request counter`() = runBlocking {
+    fun `when commerce core is enabled then valid requests reach transport and increment request counter`() =
+        runBlocking {
         val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
             ResolvedFeatures.fromMap(
                 mapOf(

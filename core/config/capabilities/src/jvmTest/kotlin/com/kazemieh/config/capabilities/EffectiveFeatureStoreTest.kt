@@ -83,7 +83,10 @@ class EffectiveFeatureStoreTest {
         store.update(ManifestBootstrapState.Ready(rogueRemote, ManifestBootstrapSource.REMOTE, "rev-300"))
 
         assertTrue(store.features.value.isEnabled("allowed.feature"))
-        assertFalse(store.features.value.isEnabled("forbidden.feature"), "Forbidden feature must remain blocked by ceiling")
+        assertFalse(
+            store.features.value.isEnabled("forbidden.feature"),
+            "Forbidden feature must remain blocked by ceiling"
+        )
     }
 
     @Test

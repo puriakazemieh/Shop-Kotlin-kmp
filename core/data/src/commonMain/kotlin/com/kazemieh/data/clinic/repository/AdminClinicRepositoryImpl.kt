@@ -117,7 +117,14 @@ class AdminClinicRepositoryImpl(
     override suspend fun addSlot(therapistId: Long, startTime: String, endTime: String, capacity: Int): AppResult<Long> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
-                api.addSlot(therapistId, AdminAddSlotRequestDto(startTime = startTime, endTime = endTime, capacity = capacity))
+                api.addSlot(
+                therapistId,
+                AdminAddSlotRequestDto(
+                    startTime = startTime,
+                    endTime = endTime,
+                    capacity = capacity
+                )
+            )
             }
         }
 
@@ -206,7 +213,10 @@ class AdminClinicRepositoryImpl(
     override suspend fun reviewSwitchRequest(id: Long, approve: Boolean, adminNote: String?): AppResult<AdminSwitchRequest> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
-                api.reviewSwitchRequest(id, AdminReviewSwitchRequestDto(approve = approve, adminNote = adminNote)).toDomain()
+                api.reviewSwitchRequest(
+                id,
+                AdminReviewSwitchRequestDto(approve = approve, adminNote = adminNote)
+            ).toDomain()
             }
         }
 

@@ -149,7 +149,9 @@ class GeneratedProductSpecsTest {
             assertEquals(spec.tenant.id, ns.tenantId)
             assertEquals(spec.backendProfile.apiRoot, ns.origin)
 
-            val expectedFingerprint = "${spec.backendProfile.kind}|${spec.tenant.id}|${spec.backendProfile.apiRoot.removeSuffix("/").lowercase()}"
+            val expectedFingerprint =
+            "${spec.backendProfile.kind}|${spec.tenant.id}|" +
+                spec.backendProfile.apiRoot.removeSuffix("/").lowercase()
             assertEquals(expectedFingerprint, ns.fingerprint)
 
             val sessionKey = ns.key("authToken")

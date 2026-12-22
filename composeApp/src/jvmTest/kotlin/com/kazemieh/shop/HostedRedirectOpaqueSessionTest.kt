@@ -132,7 +132,9 @@ class HostedRedirectOpaqueSessionTest {
 
     @Test
     fun opaqueRedirectLinkParserIgnoresForgedStatusAndAmountParams() {
-        val forgedHttps = "https://shop.example.ir/wp-json/carmilla/v1/api/payments/result?sessionToken=ps_opaque_006&status=success&amount=1&cart=clear&paid=true"
+        val forgedHttps =
+            "https://shop.example.ir/wp-json/carmilla/v1/api/payments/result" +
+                "?sessionToken=ps_opaque_006&status=success&amount=1&cart=clear&paid=true"
         val parsedHttps = PaymentRedirectLinkParser.parseOpaqueResultUri(forgedHttps)
         assertNotNull(parsedHttps)
         assertEquals("ps_opaque_006", parsedHttps!!.sessionToken)
@@ -150,7 +152,11 @@ class HostedRedirectOpaqueSessionTest {
         assertNull(parsedNumeric.sessionToken)
 
         assertNull(PaymentRedirectLinkParser.parseOpaqueResultUri("evil://payment-result?sessionToken=ps_x"))
-        assertTrue(PaymentRedirectLinkParser.isSafeExternalCheckoutUrl("https://sandbox.zarinpal.com/pg/StartPay/A00001"))
+        assertTrue(
+            PaymentRedirectLinkParser.isSafeExternalCheckoutUrl(
+                "https://sandbox.zarinpal.com/pg/StartPay/A00001"
+            )
+        )
         assertFalse(PaymentRedirectLinkParser.isSafeExternalCheckoutUrl("javascript:alert(1)"))
         assertFalse(PaymentRedirectLinkParser.isSafeExternalCheckoutUrl("https://bank.test/pay?merchant_id=secret"))
     }
@@ -163,7 +169,8 @@ class HostedRedirectOpaqueSessionTest {
         val cartRepo = koin.get<CartRepository>()
 
         val parsed = PaymentRedirectLinkParser.parseOpaqueResultUri(
-            "https://shop.example.ir/wp-json/carmilla/v1/api/payments/result?sessionToken=ps_forged_006&status=success&amount=1"
+            "https://shop.example.ir/wp-json/carmilla/v1/api/payments/result" +
+                "?sessionToken=ps_forged_006&status=success&amount=1"
         )!!
 
         // 1. Server says PENDING_REDIRECT / paid=false -> cart MUST NOT clear despite status=success in URL

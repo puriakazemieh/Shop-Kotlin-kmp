@@ -161,7 +161,8 @@ class FoundationSmokeRealAdapterTest {
                             exchange.sendResponseHeaders(200, bytes.size.toLong())
                             exchange.responseBody.write(bytes)
                         } else {
-                            val errorResponse = """{"code": "invalid_credentials", "message": "نام کاربری یا رمز عبور اشتباه است"}"""
+                            val errorResponse =
+            """{"code": "invalid_credentials", "message": "نام کاربری یا رمز عبور اشتباه است"}"""
                             exchange.responseHeaders.set("Content-Type", "application/json; charset=utf-8")
                             val bytes = errorResponse.toByteArray(Charsets.UTF_8)
                             exchange.sendResponseHeaders(401, bytes.size.toLong())

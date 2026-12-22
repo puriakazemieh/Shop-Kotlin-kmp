@@ -90,10 +90,13 @@ class AcademyOperationalGuardTest {
             }
 
             val responseBody = when {
-                path.contains("/api/courses/sample-course") -> """{"id":1,"title":"Sample Course","slug":"sample-course","sections":[]}"""
+                path.contains("/api/courses/sample-course") ->
+                    """{"id":1,"title":"Sample Course","slug":"sample-course","sections":[]}"""
                 path.contains("/api/courses") -> """[]"""
                 path.contains("/api/academy/my-courses") -> """[]"""
-                path.contains("/api/academy/courses/1/quiz") -> """{"courseId":1,"title":"Quiz 1","passScore":70,"alreadyPassed":false,"hasQuiz":true,"questions":[]}"""
+                path.contains("/api/academy/courses/1/quiz") ->
+                    "{\"courseId\":1,\"title\":\"Quiz 1\",\"passScore\":70,\"alreadyPassed\":false,\"hasQuiz\":tr" +
+                    "ue,\"questions\":[]}"
                 path.contains("/api/academy/certificates") -> """[]"""
                 path.contains("/api/course-requests") -> """[]"""
                 path.contains("/api/admin/courses") -> """[]"""
@@ -120,7 +123,8 @@ class AcademyOperationalGuardTest {
     }
 
     @Test
-    fun `when academy is disabled in DI then repositories emit 0 requests to transport and fail closed`() = runBlocking {
+    fun `when academy is disabled in DI then repositories emit 0 requests to transport and fail closed`() =
+        runBlocking {
         val fallback = ResolvedFeatures.fromMap(
             mapOf(
                 "academy.core" to false,
@@ -163,7 +167,10 @@ class AcademyOperationalGuardTest {
         assertIs<AppResult.Error>(myCoursesResult)
         assertEquals(403, myCoursesResult.code)
         assertTrue(myCoursesResult.message.toString().contains("academy.core"))
-        assertEquals(0, requestCount.get(), "getMyCourses must produce 0 network requests when academy.core is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "getMyCourses must produce 0 network requests when academy.core is disabled"
+        )
 
         // 4. Academy quiz check
         val quizResult = academyRepo.getQuiz(1L)
@@ -177,21 +184,30 @@ class AcademyOperationalGuardTest {
         assertIs<AppResult.Error>(certsResult)
         assertEquals(403, certsResult.code)
         assertTrue(certsResult.message.toString().contains("academy.certificate"))
-        assertEquals(0, requestCount.get(), "getCertificates must produce 0 network requests when academy.certificate is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "getCertificates must produce 0 network requests when academy.certificate is disabled"
+        )
 
         // 6. Course request check
         val courseReqResult = courseRequestRepo.list()
         assertIs<AppResult.Error>(courseReqResult)
         assertEquals(403, courseReqResult.code)
         assertTrue(courseReqResult.message.toString().contains("academy.core"))
-        assertEquals(0, requestCount.get(), "CourseRequest list must produce 0 network requests when academy.core is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "CourseRequest list must produce 0 network requests when academy.core is disabled"
+        )
 
         // 7. Admin Academy check
         val adminCoursesResult = adminAcademyRepo.listCourses()
         assertIs<AppResult.Error>(adminCoursesResult)
         assertEquals(403, adminCoursesResult.code)
         assertTrue(adminCoursesResult.message.toString().contains("academy.core"))
-        assertEquals(0, requestCount.get(), "Admin listCourses must produce 0 network requests when academy.core is disabled")
+        assertEquals(
+            0, requestCount.get(),
+            "Admin listCourses must produce 0 network requests when academy.core is disabled"
+        )
     }
 
     @Test
@@ -227,7 +243,10 @@ class AcademyOperationalGuardTest {
         // 1. getCourses call with feature enabled
         val coursesResult = academyRepo.getCourses()
         assertIs<AppResult.Success<*>>(coursesResult)
-        assertEquals(1, requestCount.get(), "Enabled academy.core must forward getCourses request to transport (count=1)")
+        assertEquals(
+            1, requestCount.get(),
+            "Enabled academy.core must forward getCourses request to transport (count=1)"
+        )
 
         // 2. getQuiz call with feature enabled
         val quizResult = academyRepo.getQuiz(1L)
@@ -237,7 +256,10 @@ class AcademyOperationalGuardTest {
         // 3. getCertificates call with feature enabled
         val certsResult = academyRepo.getCertificates()
         assertIs<AppResult.Success<*>>(certsResult)
-        assertEquals(3, requestCount.get(), "Enabled academy.certificate must forward getCertificates request to transport (count=3)")
+        assertEquals(
+            3, requestCount.get(),
+            "Enabled academy.certificate must forward getCertificates request to transport (count=3)"
+        )
 
         // 4. course requests call with feature enabled
         val reqResult = courseRequestRepo.list()
@@ -247,11 +269,15 @@ class AcademyOperationalGuardTest {
         // 5. admin academy call with feature enabled
         val adminResult = adminAcademyRepo.listCourses()
         assertIs<AppResult.Success<*>>(adminResult)
-        assertEquals(5, requestCount.get(), "Enabled academy.core must forward admin listCourses to transport (count=5)")
+        assertEquals(
+            5, requestCount.get(),
+            "Enabled academy.core must forward admin listCourses to transport (count=5)"
+        )
     }
 
     @Test
-    fun `hierarchy of academy sub-features - quiz and certificate disabled while academy core is enabled`() = runBlocking {
+    fun `hierarchy of academy sub-features - quiz and certificate disabled while academy core is enabled`() =
+        runBlocking {
         val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
             ResolvedFeatures.fromMap(
                 mapOf(
@@ -291,11 +317,15 @@ class AcademyOperationalGuardTest {
         assertIs<AppResult.Error>(certsResult)
         assertEquals(403, certsResult.code)
         assertTrue(certsResult.message.toString().contains("academy.certificate"))
-        assertEquals(1, requestCount.get(), "Disabled academy.certificate must produce 0 additional requests (count stays 1)")
+        assertEquals(
+            1, requestCount.get(),
+            "Disabled academy.certificate must produce 0 additional requests (count stays 1)"
+        )
     }
 
     @Test
-    fun `auth token is forwarded when enabled and server ownership cannot be bypassed by client toggle`() = runBlocking {
+    fun `auth token is forwarded when enabled and server ownership cannot be bypassed by client toggle`() =
+        runBlocking {
         val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
             ResolvedFeatures.fromMap(
                 mapOf(
@@ -329,17 +359,24 @@ class AcademyOperationalGuardTest {
 
         val lastHeaders = synchronized(requestHeadersList) { requestHeadersList.lastOrNull() }
         val authHeader = lastHeaders?.entries?.firstOrNull { it.key.equals("Authorization", ignoreCase = true) }?.value
-        assertEquals("Bearer academy-bearer-token-xyz", authHeader, "Authorization Bearer token must be forwarded on transport")
+        assertEquals(
+            "Bearer academy-bearer-token-xyz", authHeader,
+            "Authorization Bearer token must be forwarded on transport"
+        )
 
         // 2. Call to forbidden course (another tenant/user's course) - server denies access (HTTP 403)
         val forbiddenResult = academyRepo.getCourse("forbidden-course")
         assertIs<AppResult.Error>(forbiddenResult)
-        assertEquals(403, forbiddenResult.code, "Server ownership check must reject unauthorized access (403) even when client toggle is true")
+        assertEquals(
+            403, forbiddenResult.code,
+            "Server ownership check must reject unauthorized access (403) even when client toggle is true"
+        )
         assertEquals(2, requestCount.get(), "Request must have reached server where ownership was verified and denied")
     }
 
     @Test
-    fun `dynamic runtime transition - switching feature store state updates repository guard without DI rebuild`() = runBlocking {
+    fun `dynamic runtime transition - switching feature store state updates repository guard without DI rebuild`() =
+        runBlocking {
         val store: EffectiveFeatureStore = DefaultEffectiveFeatureStore(
             ResolvedFeatures.fromMap(
                 mapOf(
@@ -385,6 +422,9 @@ class AcademyOperationalGuardTest {
         // Phase 3: Immediate call now succeeds and produces 1 request through the same repository instance
         val postUpdateResult = academyRepo.getCourses()
         assertIs<AppResult.Success<*>>(postUpdateResult)
-        assertEquals(1, requestCount.get(), "After dynamic store update, subsequent call must reach transport (count=1)")
+        assertEquals(
+            1, requestCount.get(),
+            "After dynamic store update, subsequent call must reach transport (count=1)"
+        )
     }
 }

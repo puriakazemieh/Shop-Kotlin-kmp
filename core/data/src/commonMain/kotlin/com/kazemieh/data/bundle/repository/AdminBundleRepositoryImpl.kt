@@ -31,7 +31,9 @@ class AdminBundleRepositoryImpl(
                 api.createBundle(
                     AdminCreateBundleRequestDto(
                         title = params.title, slug = params.slug, description = params.description,
-                        productId = params.productId, memberProductIds = params.memberProductIds, isActive = params.isActive
+                        productId = params.productId,
+                memberProductIds = params.memberProductIds,
+                isActive = params.isActive
                     )
                 )
             }

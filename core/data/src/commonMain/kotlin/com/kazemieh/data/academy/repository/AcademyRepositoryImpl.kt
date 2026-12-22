@@ -231,7 +231,10 @@ class AcademyRepositoryImpl(
     override suspend fun requestRefund(courseId: Long, reason: String?): AppResult<CourseRefundRequest> =
         guard.guardOrError("academy.core") {
             safeApiCall {
-                api.requestRefund(courseId, com.kazemieh.network.academy.dto.CourseRefundRequestRequestDto(reason)).toDomain()
+                api.requestRefund(
+                courseId,
+                com.kazemieh.network.academy.dto.CourseRefundRequestRequestDto(reason)
+            ).toDomain()
             }
         }
 

@@ -46,7 +46,10 @@ class PaymentViewModel(
                         val s = sessionResult.data
                         val statusUpper = s.status.uppercase()
                         val serverConfirmed = !s.expired && (
-                            s.paid || statusUpper == "VERIFIED" || statusUpper == "DELIVERED" || statusUpper == "SETTLED"
+                            s.paid ||
+                            statusUpper == "VERIFIED" ||
+                            statusUpper == "DELIVERED" ||
+                            statusUpper == "SETTLED"
                         )
                         if (serverConfirmed) {
                             clearCartUseCase()
@@ -54,7 +57,13 @@ class PaymentViewModel(
                         } else if (s.expired) {
                             _state.update { it.copy(result = AppResult.Error("نشست نتیجه پرداخت منقضی شده است")) }
                         } else {
-                            _state.update { it.copy(result = AppResult.Error("پرداخت توسط سرور تایید نشد (وضعیت: ${s.status})")) }
+                            _state.update {
+                            it.copy(
+                                result = AppResult.Error(
+                                    "پرداخت توسط سرور تایید نشد (وضعیت: ${s.status})"
+                                )
+                            )
+                        }
                         }
                         return@launch
                     }

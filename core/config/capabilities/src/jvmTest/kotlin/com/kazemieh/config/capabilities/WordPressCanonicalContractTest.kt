@@ -75,7 +75,10 @@ class WordPressCanonicalContractTest {
 
     @Test
     fun `rejects 401 403 tenant mismatch hostMode mismatch and backend mismatch`() = runBlocking {
-        val profile = BootstrapProfiles.wordpress("https://shop.example.com/wp-json/carmilla/v1", WordPressHostMode.CO_INSTALL)
+        val profile = BootstrapProfiles.wordpress(
+            "https://shop.example.com/wp-json/carmilla/v1",
+            WordPressHostMode.CO_INSTALL
+        )
 
         for (status in listOf(401, 403)) {
             val client = RemoteFeatureManifestClient(
@@ -126,11 +129,20 @@ class WordPressCanonicalContractTest {
             PrivateSessionNamespace(BackendKind.WORDPRESS, "1", "http://evil.example.com", WordPressHostMode.CO_INSTALL)
         }
 
-        val themeNs = BootstrapProfiles.wordpress("https://shop.example.com/wp-json/carmilla/v1", WordPressHostMode.THEME_ONLY)
+        val themeNs = BootstrapProfiles.wordpress(
+            "https://shop.example.com/wp-json/carmilla/v1",
+            WordPressHostMode.THEME_ONLY
+        )
             .privateSessionNamespace("1")
-        val pluginNs = BootstrapProfiles.wordpress("https://shop.example.com/wp-json/carmilla/v1", WordPressHostMode.PLUGIN_ONLY)
+        val pluginNs = BootstrapProfiles.wordpress(
+            "https://shop.example.com/wp-json/carmilla/v1",
+            WordPressHostMode.PLUGIN_ONLY
+        )
             .privateSessionNamespace("1")
-        val tenant2Ns = BootstrapProfiles.wordpress("https://shop.example.com/wp-json/carmilla/v1", WordPressHostMode.THEME_ONLY)
+        val tenant2Ns = BootstrapProfiles.wordpress(
+            "https://shop.example.com/wp-json/carmilla/v1",
+            WordPressHostMode.THEME_ONLY
+        )
             .privateSessionNamespace("2")
 
         assertNotEquals(themeNs.fingerprint, pluginNs.fingerprint)

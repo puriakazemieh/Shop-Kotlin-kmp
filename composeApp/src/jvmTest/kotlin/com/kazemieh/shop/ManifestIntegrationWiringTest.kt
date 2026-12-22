@@ -127,7 +127,10 @@ class ManifestIntegrationWiringTest {
                     return@createContext
                 }
 
-                val isSpring = path.contains("spring") || query.contains("spring") || path.contains("/api/v1/manifest") || headersMap["X-Backend-Kind"] == "SPRING"
+                val isSpring = path.contains("spring") ||
+            query.contains("spring") ||
+            path.contains("/api/v1/manifest") ||
+            headersMap["X-Backend-Kind"] == "SPRING"
                 val tenantId = if (query.contains("tenant=tenant-beta") || headersMap["X-Tenant-Id"] == "tenant-beta") {
                     "tenant-beta"
                 } else {
@@ -289,15 +292,22 @@ class ManifestIntegrationWiringTest {
         for (prof in profiles) {
             val client = RemoteFeatureManifestClient(prof, "tenant-alpha", transport, ceiling = ceiling)
             val result = client.fetch()
-            assertIs<RemoteManifestFetchResult.Success>(result, "Fetch must succeed for profile ${prof.kind} with hostMode ${prof.wordPressHostMode}")
+            assertIs<RemoteManifestFetchResult.Success>(
+            result,
+            "Fetch must succeed for profile ${prof.kind} with hostMode ${prof.wordPressHostMode}"
+        )
             assertEquals(prof.kind, result.manifest.backendKind)
             assertEquals("tenant-alpha", result.manifest.tenantId)
         }
-        assertEquals(4, manifestRequestCount.get(), "Each profile in matrix must issue exactly 1 request to manifest endpoint")
+        assertEquals(
+            4, manifestRequestCount.get(),
+            "Each profile in matrix must issue exactly 1 request to manifest endpoint"
+        )
     }
 
     @Test
-    fun `full pipeline wiring on and off across all five domains from bootstrap to menu to route guard to transport`() = runBlocking {
+    fun `full pipeline wiring on and off across all five domains from bootstrap to menu to route guard to transport`() =
+        runBlocking {
         // Setup initial state: all 5 product domains disabled
         val disabledFeatures = mapOf(
             "content.blog" to false,
@@ -339,7 +349,10 @@ class ManifestIntegrationWiringTest {
         } else {
             listOf(BottomBarDestination.ProductsOverview, BottomBarDestination.Search, BottomBarDestination.More)
         }
-        assertFalse(visibleDestinationsWhenDisabled.contains(BottomBarDestination.Cart), "Cart tab must be hidden when commerce.core is disabled")
+        assertFalse(
+            visibleDestinationsWhenDisabled.contains(BottomBarDestination.Cart),
+            "Cart tab must be hidden when commerce.core is disabled"
+        )
         assertFalse(store.features.value.isEnabled("academy.core"), "showAcademy in MoreScreen must be false")
         assertFalse(store.features.value.isEnabled("clinic.booking"), "showClinic in MoreScreen must be false")
         assertFalse(store.features.value.isEnabled("psych.tests"), "showPsychTests in MoreScreen must be false")
@@ -396,7 +409,10 @@ class ManifestIntegrationWiringTest {
         } else {
             listOf(BottomBarDestination.ProductsOverview, BottomBarDestination.Search, BottomBarDestination.More)
         }
-        assertTrue(visibleDestinationsWhenEnabled.contains(BottomBarDestination.Cart), "Cart tab must be visible when commerce.core is enabled")
+        assertTrue(
+            visibleDestinationsWhenEnabled.contains(BottomBarDestination.Cart),
+            "Cart tab must be visible when commerce.core is enabled"
+        )
         assertTrue(store.features.value.isEnabled("academy.core"), "showAcademy in MoreScreen must be true")
         assertTrue(store.features.value.isEnabled("clinic.booking"), "showClinic in MoreScreen must be true")
         assertTrue(store.features.value.isEnabled("psych.tests"), "showPsychTests in MoreScreen must be true")
@@ -484,7 +500,8 @@ class ManifestIntegrationWiringTest {
     }
 
     @Test
-    fun `stale manifest cache is rejected on network failure and falls back to safe local configuration`() = runBlocking {
+    fun `stale manifest cache is rejected on network failure and falls back to safe local configuration`() =
+        runBlocking {
         val serverPort = server.address.port
         val ceiling = CompiledFeatureCeiling(FeatureCatalog.knownFeatureIds)
 
@@ -507,7 +524,9 @@ class ManifestIntegrationWiringTest {
         val client = RemoteFeatureManifestClient(failingProfile, "tenant-stale-test", transport, ceiling = ceiling)
         val cache = InMemoryLastKnownGoodManifestCache(ceiling = ceiling)
 
-        val safeLocal = ResolvedFeatures.fromMap(mapOf("content.blog" to true, "commerce.core" to true, "psych.tests" to false))
+        val safeLocal = ResolvedFeatures.fromMap(
+            mapOf("content.blog" to true, "commerce.core" to true, "psych.tests" to false)
+        )
 
         // Pre-populate cache with a timestamp: issued at t=100L, ttl=50L
         cache.write(
@@ -536,7 +555,10 @@ class ManifestIntegrationWiringTest {
         )
         val freshState = freshCoordinator.load()
         assertIs<ManifestBootstrapState.Error>(freshState)
-        assertEquals(ManifestBootstrapSource.LAST_KNOWN_GOOD, freshState.source, "Within TTL, fresh cache should be used as fallback")
+        assertEquals(
+            ManifestBootstrapSource.LAST_KNOWN_GOOD, freshState.source,
+            "Within TTL, fresh cache should be used as fallback"
+        )
         assertTrue(freshState.features.isEnabled("commerce.core"))
 
         // Phase 2: Stale cache expired (now = 200L > 150L) -> Stale cache is REJECTED, falls back to safe LOCAL
@@ -551,9 +573,15 @@ class ManifestIntegrationWiringTest {
         )
         val staleState = staleCoordinator.load()
         assertIs<ManifestBootstrapState.Error>(staleState)
-        assertEquals(ManifestBootstrapSource.LOCAL, staleState.source, "Expired stale cache MUST be rejected in favor of safe LOCAL fallback")
+        assertEquals(
+            ManifestBootstrapSource.LOCAL, staleState.source,
+            "Expired stale cache MUST be rejected in favor of safe LOCAL fallback"
+        )
         assertTrue(staleState.features.isEnabled("commerce.core"), "Local safe configuration is preserved on fallback")
-        assertFalse(staleState.features.isEnabled("psych.tests"), "Local configuration does not enable unconfigured features")
+        assertFalse(
+            staleState.features.isEnabled("psych.tests"),
+            "Local configuration does not enable unconfigured features"
+        )
     }
 
     @Test

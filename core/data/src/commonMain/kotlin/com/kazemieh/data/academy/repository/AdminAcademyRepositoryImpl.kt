@@ -141,7 +141,12 @@ class AdminAcademyRepositoryImpl(
         guard.guardOrError("academy.core") {
             safeApiCall {
                 val subtitles = if (!subtitleUrl.isNullOrBlank()) {
-                    listOf(com.kazemieh.network.academy.dto.SubtitleTrackResponse(subtitleLanguage.orEmpty(), subtitleUrl))
+                    listOf(
+                    com.kazemieh.network.academy.dto.SubtitleTrackResponse(
+                        subtitleLanguage.orEmpty(),
+                        subtitleUrl
+                    )
+                )
                 } else emptyList()
                 api.addLesson(
                     courseId, sectionId,

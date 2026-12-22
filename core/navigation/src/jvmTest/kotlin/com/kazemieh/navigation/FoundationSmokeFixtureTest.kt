@@ -96,7 +96,11 @@ class FoundationSmokeFixtureTest {
 
         override suspend fun sendLoginOtp(mobile: String): AppResult<Unit> = AppResult.Success(Unit)
         override suspend fun loginWithOtp(mobile: String, otpCode: String): AppResult<Unit> = AppResult.Success(Unit)
-        override suspend fun resetPasswordWithOtp(mobile: String, otpCode: String, newPassword: String): AppResult<Unit> =
+        override suspend fun resetPasswordWithOtp(
+            mobile: String,
+            otpCode: String,
+            newPassword: String
+        ): AppResult<Unit> =
             AppResult.Success(Unit)
     }
 
@@ -156,9 +160,18 @@ class FoundationSmokeFixtureTest {
 
         override suspend fun getActiveCampaign(): AppResult<Campaign?> = AppResult.Success(null)
         override suspend fun getBanners(): AppResult<List<Banner>> = AppResult.Success(emptyList())
-        override suspend fun requestBackInStock(productId: Long, variantId: Long): AppResult<Unit> = AppResult.Success(Unit)
-        override suspend fun getFrequentlyBoughtTogether(productId: Long): AppResult<List<ProductSummary>> = AppResult.Success(emptyList())
-        override suspend fun subscribeToPriceAlert(productId: Long, variantId: Long, targetPrice: Double): AppResult<Unit> = AppResult.Success(Unit)
+        override suspend fun requestBackInStock(
+            productId: Long,
+            variantId: Long
+        ): AppResult<Unit> = AppResult.Success(Unit)
+        override suspend fun getFrequentlyBoughtTogether(
+            productId: Long
+        ): AppResult<List<ProductSummary>> = AppResult.Success(emptyList())
+        override suspend fun subscribeToPriceAlert(
+            productId: Long,
+            variantId: Long,
+            targetPrice: Double
+        ): AppResult<Unit> = AppResult.Success(Unit)
     }
 
     private class SyntheticCartFixtureRepository : CartRepository {
@@ -218,7 +231,10 @@ class FoundationSmokeFixtureTest {
         }
 
         override suspend fun setVariantQty(variantId: Long, qty: Int): AppResult<Cart> = AppResult.Success(buildCart())
-        override suspend fun adjustVariantQty(variantId: Long, delta: Int): AppResult<Cart> = AppResult.Success(buildCart())
+        override suspend fun adjustVariantQty(
+            variantId: Long,
+            delta: Int
+        ): AppResult<Cart> = AppResult.Success(buildCart())
         override suspend fun moveToSaveForLater(itemId: Long): AppResult<Cart> = AppResult.Success(buildCart())
         override suspend fun moveToCart(itemId: Long): AppResult<Cart> = AppResult.Success(buildCart())
         override suspend fun applyDiscount(code: String): AppResult<Cart> = AppResult.Success(buildCart())
@@ -256,7 +272,13 @@ class FoundationSmokeFixtureTest {
         }
 
         override fun getMyOrders(): Flow<AppResult<List<Order>>> = flowOf(AppResult.Success(emptyList()))
-        override suspend fun createOrder(items: List<Pair<Long, Int>>, addressId: Long?, useWallet: Boolean, isGift: Boolean, giftMessage: String?): AppResult<OrderDetail> =
+        override suspend fun createOrder(
+            items: List<Pair<Long, Int>>,
+            addressId: Long?,
+            useWallet: Boolean,
+            isGift: Boolean,
+            giftMessage: String?
+        ): AppResult<OrderDetail> =
             getOrder(900L)
         override suspend fun cancelOrder(id: Long): AppResult<Unit> = AppResult.Success(Unit)
         override suspend fun trackOrder(id: Long): AppResult<OrderTracking> = AppResult.Error("Not implemented")

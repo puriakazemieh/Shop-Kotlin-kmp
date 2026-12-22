@@ -17,9 +17,24 @@ class PrivateSessionNamespaceTest {
 
     @Test
     fun isolatesFingerprintAcrossWordPressHostModes() {
-        val themeOnly = PrivateSessionNamespace(BackendKind.WORDPRESS, "tenant-a", "https://shop.example.test/", WordPressHostMode.THEME_ONLY)
-        val pluginOnly = PrivateSessionNamespace(BackendKind.WORDPRESS, "tenant-a", "https://shop.example.test/", WordPressHostMode.PLUGIN_ONLY)
-        val coInstall = PrivateSessionNamespace(BackendKind.WORDPRESS, "tenant-a", "https://shop.example.test/", WordPressHostMode.CO_INSTALL)
+        val themeOnly = PrivateSessionNamespace(
+            BackendKind.WORDPRESS,
+            "tenant-a",
+            "https://shop.example.test/",
+            WordPressHostMode.THEME_ONLY
+        )
+        val pluginOnly = PrivateSessionNamespace(
+            BackendKind.WORDPRESS,
+            "tenant-a",
+            "https://shop.example.test/",
+            WordPressHostMode.PLUGIN_ONLY
+        )
+        val coInstall = PrivateSessionNamespace(
+            BackendKind.WORDPRESS,
+            "tenant-a",
+            "https://shop.example.test/",
+            WordPressHostMode.CO_INSTALL
+        )
 
         assertNotEquals(themeOnly.fingerprint, pluginOnly.fingerprint)
         assertNotEquals(themeOnly.fingerprint, coInstall.fingerprint)
@@ -36,7 +51,12 @@ class PrivateSessionNamespaceTest {
     @Test
     fun rejectsHostModeOnSpringSessionNamespace() {
         assertFailsWith<IllegalArgumentException> {
-            PrivateSessionNamespace(BackendKind.SPRING, "tenant-a", "https://api.example.test/", WordPressHostMode.THEME_ONLY)
+            PrivateSessionNamespace(
+            BackendKind.SPRING,
+            "tenant-a",
+            "https://api.example.test/",
+            WordPressHostMode.THEME_ONLY
+        )
         }
     }
 

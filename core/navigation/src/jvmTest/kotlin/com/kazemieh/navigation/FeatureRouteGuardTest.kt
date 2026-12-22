@@ -14,7 +14,9 @@ class FeatureRouteGuardTest {
 
     @Test
     fun `disabled direct route is blocked while home and enabled route pass`() {
-        val store = DefaultEffectiveFeatureStore(ResolvedFeatures.fromMap(mapOf("content.blog" to true, "commerce.core" to false)))
+        val store = DefaultEffectiveFeatureStore(
+            ResolvedFeatures.fromMap(mapOf("content.blog" to true, "commerce.core" to false))
+        )
         val guard = FeatureRouteGuard(store)
         assertEquals(RouteGuardDecision.Allowed, guard.checkRoute("com.kazemieh.common.Screen.HomeGraph"))
         assertEquals(RouteGuardDecision.Allowed, guard.checkRoute("com.kazemieh.common.Screen.BlogList"))

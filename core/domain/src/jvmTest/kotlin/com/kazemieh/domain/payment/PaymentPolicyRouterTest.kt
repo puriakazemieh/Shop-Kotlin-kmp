@@ -25,7 +25,11 @@ class PaymentPolicyRouterTest {
 
     @Test
     fun liveBasketAllowsExternalWithPlayReviewFlagAndBlocksCod() {
-        val playRes = PaymentPolicyRouter.evaluate(listOf(liveItem), DistributionChannel.ANDROID_PLAY, PaymentProviderKind.ZARINPAL)
+        val playRes = PaymentPolicyRouter.evaluate(
+            listOf(liveItem),
+            DistributionChannel.ANDROID_PLAY,
+            PaymentProviderKind.ZARINPAL
+        )
         assertTrue(playRes.allowed)
         assertTrue(playRes.playReviewRequired)
         assertEquals("EXTERNAL_WITH_PLAY_LIVE_REVIEW", playRes.policyCode)
@@ -38,20 +42,36 @@ class PaymentPolicyRouterTest {
 
     @Test
     fun digitalBasketBlockedForExternalCheckoutOnPlayAndAppStoreOnly() {
-        val webRes = PaymentPolicyRouter.evaluate(listOf(digitalItem), DistributionChannel.WEB, PaymentProviderKind.ZARINPAL)
+        val webRes = PaymentPolicyRouter.evaluate(
+            listOf(digitalItem),
+            DistributionChannel.WEB,
+            PaymentProviderKind.ZARINPAL
+        )
         assertTrue(webRes.allowed)
         assertEquals(PaymentRouteDecision.EXTERNAL_CHECKOUT, webRes.paymentRoute)
 
-        val directRes = PaymentPolicyRouter.evaluate(listOf(digitalItem), DistributionChannel.ANDROID_DIRECT, PaymentProviderKind.ZARINPAL)
+        val directRes = PaymentPolicyRouter.evaluate(
+            listOf(digitalItem),
+            DistributionChannel.ANDROID_DIRECT,
+            PaymentProviderKind.ZARINPAL
+        )
         assertTrue(directRes.allowed)
 
-        val playRes = PaymentPolicyRouter.evaluate(listOf(digitalItem), DistributionChannel.ANDROID_PLAY, PaymentProviderKind.ZARINPAL)
+        val playRes = PaymentPolicyRouter.evaluate(
+            listOf(digitalItem),
+            DistributionChannel.ANDROID_PLAY,
+            PaymentProviderKind.ZARINPAL
+        )
         assertFalse(playRes.allowed)
         assertEquals(PaymentRouteDecision.STORE_BILLING_OR_CONSUMPTION_ONLY, playRes.paymentRoute)
         assertEquals("PLAY_BILLING_OR_CONSUMPTION_ONLY", playRes.policyCode)
         assertTrue(playRes.allowedProviders.isEmpty())
 
-        val iosRes = PaymentPolicyRouter.evaluate(listOf(digitalItem), DistributionChannel.IOS_APPSTORE, PaymentProviderKind.DIRECT_PSP)
+        val iosRes = PaymentPolicyRouter.evaluate(
+            listOf(digitalItem),
+            DistributionChannel.IOS_APPSTORE,
+            PaymentProviderKind.DIRECT_PSP
+        )
         assertFalse(iosRes.allowed)
         assertEquals("APP_STORE_IAP_OR_CONSUMPTION_ONLY", iosRes.policyCode)
     }
@@ -66,7 +86,11 @@ class PaymentPolicyRouterTest {
         assertFalse(pwaRes.splitRequired)
         assertFalse(pwaRes.codAllowed)
 
-        val playRes = PaymentPolicyRouter.evaluate(mixed, DistributionChannel.ANDROID_PLAY, PaymentProviderKind.ZARINPAL)
+        val playRes = PaymentPolicyRouter.evaluate(
+            mixed,
+            DistributionChannel.ANDROID_PLAY,
+            PaymentProviderKind.ZARINPAL
+        )
         assertFalse(playRes.allowed)
         assertTrue(playRes.splitRequired)
         assertEquals(PaymentRouteDecision.SPLIT_REQUIRED, playRes.paymentRoute)

@@ -16,7 +16,9 @@ class PaymentDataSourceImpl(
         api.requestPayment(PaymentRequest(orderId))
     }
 
-    override suspend fun getPaymentSessionStatus(sessionToken: String): AppResult<PaymentSessionStatusDto> = safeApiCall {
+    override suspend fun getPaymentSessionStatus(
+        sessionToken: String
+    ): AppResult<PaymentSessionStatusDto> = safeApiCall {
         api.getPaymentSessionStatus(sessionToken)
     }
 }

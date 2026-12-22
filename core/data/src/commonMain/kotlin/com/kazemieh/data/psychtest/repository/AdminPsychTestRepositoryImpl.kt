@@ -85,7 +85,11 @@ class AdminPsychTestRepositoryImpl(
                 api.update(
                     id,
                     AdminUpdatePsychTestRequestDto(
-                        title = title, description = description, price = price, productId = productId, resultMode = resultMode,
+                        title = title,
+                    description = description,
+                    price = price,
+                    productId = productId,
+                    resultMode = resultMode,
                         questions = questions?.mapIndexed { i, q ->
                             TestQuestionResponse(
                                 index = i, text = q.text,
