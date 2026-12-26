@@ -3,7 +3,8 @@
 - **وضعیت:** `TODO`
 - **مالک / فاز:** WordPress Core Maintainer / Release Compatibility (`P04` / `P10`)
 - **اندازه:** `S`
-- **پیش‌نیازها:** `P02-T05-OWNER-APPROVED-215-20261226`
+- **پیش‌نیازها:** `—` (بدون پیش‌نیاز اجرایی در صف)
+- **مرجع سیاست و شواهد:** [owner-decision.md](../evidence/P02-T05-OWNER-APPROVED-215-20261226/owner-decision.md) *(شناسهٔ شواهد تصمیم مالک، نه کارت اجرایی)*
 - **جدول انتقال مرجع:** [handoff-table.md](../evidence/P02-T05-HANDOFF-108-20261226/handoff-table.md)
 
 ## دامنه

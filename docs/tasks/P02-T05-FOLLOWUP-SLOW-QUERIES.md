@@ -3,7 +3,8 @@
 - **وضعیت:** `TODO`
 - **مالک / فاز:** Core/Payment/Clinic Domain Owners (`P04` / `P05`)
 - **اندازه:** `M`
-- **پیش‌نیازها:** `P02-T05-OWNER-APPROVED-215-20261226`
+- **پیش‌نیازها:** `P02-T05-G8E-CLEANUP` (`DONE` — خروجی لازم: نسخهٔ پاک‌سازی‌شدهٔ `class-cb-clinic-controller.php` پیش از بررسی ۶ هشدار همان فایل)
+- **مرجع سیاست و شواهد:** [owner-decision.md](../evidence/P02-T05-OWNER-APPROVED-215-20261226/owner-decision.md) *(شناسهٔ شواهد تصمیم مالک، نه کارت اجرایی)*
 - **جدول انتقال مرجع:** [handoff-table.md](../evidence/P02-T05-HANDOFF-108-20261226/handoff-table.md)
 
 ## دامنه
