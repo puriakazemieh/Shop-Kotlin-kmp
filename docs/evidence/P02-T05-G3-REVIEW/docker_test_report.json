@@ -1,16 +1,18 @@
 {
-  "runAt": "2026-12-26T08:36:23.822Z",
-  "headSha": "c9fab5cec9e80811c2aea22c7106726efc49c0a3",
+  "runAt": "2026-12-26T09:13:55.298Z",
+  "headSha": "178c0fc474aa9187f680405b3861a118c9ff129b",
   "taskId": "P02-T05-G3-REVIEW",
   "groupId": "G3-PAYMENT-OUTBOX",
   "environment": {
-    "dbContainer": "carmilla-5g-db-1798274150598",
-    "wpContainer": "carmilla-5g-wp-1798274150598",
-    "tablePrefix": "qa_07a991c26d1f_",
-    "wordpress": "6.4.3",
-    "php": "8.1.27",
+    "dbContainer": "carmilla-g3-db-1798276435118",
+    "wpContainer": "carmilla-g3-wp-1798276435118",
+    "tablePrefix": "qa_7b2bf7f3f3d2_",
+    "wordpress": "7.1.3",
+    "php": "8.3.35",
     "mariadb": "10.6.28-MariaDB-ubu2204",
-    "woocommerce": "unavailable (curl: (35) OpenSSL SSL_connect: SSL_ERROR_SYSCALL in connection to downloads.wordpress.org:443)"
+    "woocommerce": "11.4.1",
+    "woocommerceZip": "D:\\woocommerce.11.4.1.zip",
+    "woocommerceZipSha256": "6070f03b539574e8f74e1fecbe46f310f8319bdc5b75e67f2c080c1f0834b478"
   },
   "package": {
     "packOut": "PACKED=164",
@@ -18,13 +20,17 @@
   },
   "suite": {
     "localTest": "wordpress/packages/carmilla-core/tests/test-payment-regression-matrix-021.php",
-    "command": "docker exec carmilla-5g-wp-1798274150598 php -d memory_limit=512M /tmp/test-payment-regression-matrix-021.php",
+    "command": "docker exec carmilla-g3-wp-1798276435118 php -d memory_limit=512M /var/www/html/wp-content/plugins/carmilla-bridge/packages/carmilla-core/tests/test-payment-regression-matrix-021.php",
     "exitCode": 0,
-    "durationMs": 148,
-    "passedCount": 0,
+    "durationMs": 5434,
+    "passedCount": 45,
     "failedCount": 0,
-    "stdout": "<!DOCTYPE html>\n<html dir='ltr'>\n<head>\n\t<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n\t<meta name=\"viewport\" content=\"width=device-width\">\n\t\t\t<title>Database Error</title>\n\t<style type=\"text/css\">\n\t\thtml {\n\t\t\tbackground: #f1f1f1;\n\t\t}\n\t\tbody {\n\t\t\tbackground: #fff;\n\t\t\tborder: 1px solid #ccd0d4;\n\t\t\tcolor: #444;\n\t\t\tfont-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif;\n\t\t\tmargin: 2em auto;\n\t\t\tpadding: 1em 2em;\n\t\t\tmax-width: 700px;\n\t\t\t-webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, .04);\n\t\t\tbox-shadow: 0 1px 1px rgba(0, 0, 0, .04);\n\t\t}\n\t\th1 {\n\t\t\tborder-bottom: 1px solid #dadada;\n\t\t\tclear: both;\n\t\t\tcolor: #666;\n\t\t\tfont-size: 24px;\n\t\t\tmargin: 30px 0 0 0;\n\t\t\tpadding: 0;\n\t\t\tpadding-bottom: 7px;\n\t\t}\n\t\t#error-page {\n\t\t\tmargin-top: 50px;\n\t\t}\n\t\t#error-page p,\n\t\t#error-page .wp-die-message {\n\t\t\tfont-size: 14px;\n\t\t\tline-height: 1.5;\n\t\t\tmargin: 25px 0 20px;\n\t\t}\n\t\t#error-page code {\n\t\t\tfont-family: Consolas, Monaco, monospace;\n\t\t}\n\t\tul li {\n\t\t\tmargin-bottom: 10px;\n\t\t\tfont-size: 14px ;\n\t\t}\n\t\ta {\n\t\t\tcolor: #0073aa;\n\t\t}\n\t\ta:hover,\n\t\ta:active {\n\t\t\tcolor: #006799;\n\t\t}\n\t\ta:focus {\n\t\t\tcolor: #124964;\n\t\t\t-webkit-box-shadow:\n\t\t\t\t0 0 0 1px #5b9dd9,\n\t\t\t\t0 0 2px 1px rgba(30, 140, 190, 0.8);\n\t\t\tbox-shadow:\n\t\t\t\t0 0 0 1px #5b9dd9,\n\t\t\t\t0 0 2px 1px rgba(30, 140, 190, 0.8);\n\t\t\toutline: none;\n\t\t}\n\t\t.button {\n\t\t\tbackground: #f3f5f6;\n\t\t\tborder: 1px solid #016087;\n\t\t\tcolor: #016087;\n\t\t\tdisplay: inline-block;\n\t\t\ttext-decoration: none;\n\t\t\tfont-size: 13px;\n\t\t\tline-height: 2;\n\t\t\theight: 28px;\n\t\t\tmargin: 0;\n\t\t\tpadding: 0 10px 1px;\n\t\t\tcursor: pointer;\n\t\t\t-webkit-border-radius: 3px;\n\t\t\t-webkit-appearance: none;\n\t\t\tborder-radius: 3px;\n\t\t\twhite-space: nowrap;\n\t\t\t-webkit-box-sizing: border-box;\n\t\t\t-moz-box-sizing:    border-box;\n\t\t\tbox-sizing:         border-box;\n\n\t\t\tvertical-align: top;\n\t\t}\n\n\t\t.button.button-large {\n\t\t\tline-height: 2.30769231;\n\t\t\tmin-height: 32px;\n\t\t\tpadding: 0 12px;\n\t\t}\n\n\t\t.button:hover,\n\t\t.button:focus {\n\t\t\tbackground: #f1f1f1;\n\t\t}\n\n\t\t.button:focus {\n\t\t\tbackground: #f3f5f6;\n\t\t\tborder-color: #007cba;\n\t\t\t-webkit-box-shadow: 0 0 0 1px #007cba;\n\t\t\tbox-shadow: 0 0 0 1px #007cba;\n\t\t\tcolor: #016087;\n\t\t\toutline: 2px solid transparent;\n\t\t\toutline-offset: 0;\n\t\t}\n\n\t\t.button:active {\n\t\t\tbackground: #f3f5f6;\n\t\t\tborder-color: #7e8993;\n\t\t\t-webkit-box-shadow: none;\n\t\t\tbox-shadow: none;\n\t\t}\n\n\t\t\t</style>\n</head>\n<body id=\"error-page\">\n\t<div class=\"wp-die-message\"><h1>Error establishing a database connection</h1></div></body>\n</html>\n\t",
+    "stdout": "====================================================================\n  P05-QA-AUTO-021: Three-Host Payment Regression Matrix             \n====================================================================\n\n\n-- Host Matrix Mode: theme --\n  [PASS] theme: Base SKU (no sku_commerce) locks all payment providers\n  [PASS] theme: sku_commerce opens ONLY Gate-PASSED ZarinPal and keeps unapproved providers DISABLED\n  [PASS] theme: Unapproved direct_psp rejected with 403\n  [PASS] theme: CheckoutSession ignores client amount and creates 250000 IRR intent under hostMode='theme'\n  [PASS] theme: Hosted redirect issued StartPay authority cleanly\n  [PASS] theme: First callback executes S2S verify once and completes order\n  [PASS] theme: Duplicate callback suppressed with zero extra S2S calls and financial_effects === 1\n  [PASS] theme: Zero duplicate debit (uniq_ledger_key & WalletService guard) and outbox single-grant enforced\n  [PASS] theme: Disabling new sales strictly blocks new checkout sessions (403)\n  [PASS] theme: Existing buyer can still inspect previously paid session status after new sales turned off\n  [PASS] theme: Non-admin stays blocked (403) from admin refund endpoint when sales disabled\n  [PASS] theme: Authorized admin can initiate post-sale refund when new sales are OFF\n  [PASS] theme: Authorized admin completes post-sale manual refund resolution -> REFUNDED when sales OFF\n  [PASS] theme: Authorized admin can export settlement CSV when sales OFF\n  [PASS] theme: Authorized admin can run daily reconciliation when sales OFF\n\n-- Host Matrix Mode: plugin --\n  [PASS] plugin: Base SKU (no sku_commerce) locks all payment providers\n  [PASS] plugin: sku_commerce opens ONLY Gate-PASSED ZarinPal and keeps unapproved providers DISABLED\n  [PASS] plugin: Unapproved direct_psp rejected with 403\n  [PASS] plugin: CheckoutSession ignores client amount and creates 250000 IRR intent under hostMode='plugin'\n  [PASS] plugin: Hosted redirect issued StartPay authority cleanly\n  [PASS] plugin: First callback executes S2S verify once and completes order\n  [PASS] plugin: Duplicate callback suppressed with zero extra S2S calls and financial_effects === 1\n  [PASS] plugin: Zero duplicate debit (uniq_ledger_key & WalletService guard) and outbox single-grant enforced\n  [PASS] plugin: Disabling new sales strictly blocks new checkout sessions (403)\n  [PASS] plugin: Existing buyer can still inspect previously paid session status after new sales turned off\n  [PASS] plugin: Non-admin stays blocked (403) from admin refund endpoint when sales disabled\n  [PASS] plugin: Authorized admin can initiate post-sale refund when new sales are OFF\n  [PASS] plugin: Authorized admin completes post-sale manual refund resolution -> REFUNDED when sales OFF\n  [PASS] plugin: Authorized admin can export settlement CSV when sales OFF\n  [PASS] plugin: Authorized admin can run daily reconciliation when sales OFF\n\n-- Host Matrix Mode: co-install --\n  [PASS] co-install: Base SKU (no sku_commerce) locks all payment providers\n  [PASS] co-install: sku_commerce opens ONLY Gate-PASSED ZarinPal and keeps unapproved providers DISABLED\n  [PASS] co-install: Unapproved direct_psp rejected with 403\n  [PASS] co-install: CheckoutSession ignores client amount and creates 250000 IRR intent under hostMode='co-install'\n  [PASS] co-install: Hosted redirect issued StartPay authority cleanly\n  [PASS] co-install: First callback executes S2S verify once and completes order\n  [PASS] co-install: Duplicate callback suppressed with zero extra S2S calls and financial_effects === 1\n  [PASS] co-install: Zero duplicate debit (uniq_ledger_key & WalletService guard) and outbox single-grant enforced\n  [PASS] co-install: Disabling new sales strictly blocks new checkout sessions (403)\n  [PASS] co-install: Existing buyer can still inspect previously paid session status after new sales turned off\n  [PASS] co-install: Non-admin stays blocked (403) from admin refund endpoint when sales disabled\n  [PASS] co-install: Authorized admin can initiate post-sale refund when new sales are OFF\n  [PASS] co-install: Authorized admin completes post-sale manual refund resolution -> REFUNDED when sales OFF\n  [PASS] co-install: Authorized admin can export settlement CSV when sales OFF\n  [PASS] co-install: Authorized admin can run daily reconciliation when sales OFF\n\nP05-QA-AUTO-021 MATRIX SUMMARY: 45 passed, 0 failed.\n",
     "stderr": ""
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
   },
   "exitCode": 0
 }
