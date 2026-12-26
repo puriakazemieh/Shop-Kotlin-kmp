@@ -11,10 +11,6 @@ const reportSha256 = '50f0c694447c4b9aab40b1d66c4091cecdad0614ba18c8f70208c3f2b3
 const currentLedgerId = 'P02-CI-CODE-010C3C4D';
 const currentReportSha256 = '3c45375b51d1c525be3accd509ddc5f6d11e7c37fc27c5f6974cf2465c2fecbb';
 const currentLedgerSha256 = '35275460c102242c4a47c58247d4c3af44c775ab442f24b588f880cf914937cc';
-const archLedgerId = 'P02-T05-ARCH-DISPOSITIONS-20261222';
-const archReportSha256 = '5545a2c61762086b2c15490094685dcbecb4f8e451ede84e1069417ac9f9cb56';
-const archLedgerSha256 = 'baf46a9822b36e8b5a7fbdd91271a91a3dd56445e9b1cc524e55868e803c8dab';
-const archCount = 323;
 const scannerVersion = '2.1.0';
 const actionRef = '10857da14b6c2246d15402b3e69f777edcf8c12e';
 const wpVersion = '6.4.3';
@@ -105,29 +101,6 @@ function currentApprovedRows() {
   }
   return rows;
 }
-function archApprovedRows() {
-  const evidenceDir=path.join(root,'docs/evidence',archLedgerId);
-  const ledgerBytes=fs.readFileSync(path.join(evidenceDir,'ledger.json'));
-  if(sha(ledgerBytes)!==archLedgerSha256)fail('Arch disposition ledger hash drift');
-  const ledger=JSON.parse(ledgerBytes);
-  if(ledger.schema!==1||ledger.taskId!==archLedgerId||ledger.reportSha256!==archReportSha256||ledger.count!==archCount||!Array.isArray(ledger.findings)||ledger.findings.length!==archCount)fail('Malformed arch disposition ledger');
-  const raw=zlib.gunzipSync(fs.readFileSync(path.join(evidenceDir,'plugin-check-current.txt.gz')));
-  if(sha(raw)!==archReportSha256)fail('Arch disposition report changed');
-  const report=new Map(parseReport(raw).map(x=>[key(x),x]));
-  const seen=new Set(), rows=[];
-  for(const f of ledger.findings){
-    if(!f||typeof f.shippedZipPath!=='string'||!Number.isInteger(f.line)||!Number.isInteger(f.column)||typeof f.code!=='string'||typeof f.message!=='string'||!['ERROR','WARNING'].includes(f.severity)||!f.disposition||!f.reason||f.verificationTaskId!==archLedgerId||!f.sourceTrace)fail('Incomplete arch disposition finding');
-    if(f.fixTaskId&&!fs.existsSync(path.join(root,'docs/tasks',f.fixTaskId+'.md')))fail(`Missing fix owner: ${f.fixTaskId}`);
-    const row={path:f.shippedZipPath,line:f.line,column:f.column,code:f.code,message:f.message,severity:f.severity,policy:'allow'};
-    const k=key(row);
-    if(seen.has(k))fail(`Duplicate arch disposition finding: ${k}`);
-    seen.add(k);
-    const original=report.get(k);
-    if(!original||original.message!==row.message||original.severity!==row.severity)fail(`Arch ledger/report mismatch: ${k}`);
-    rows.push(row);
-  }
-  return rows;
-}
 function args(argv){const out={};for(let i=0;i<argv.length;i++){const a=argv[i];if(a==='--generate'){out.generate=true;continue;}if(!['--report','--scanner-version','--action-ref','--wp-version','--baseline'].includes(a)||!argv[i+1])fail(`Unknown or missing argument: ${a}`);out[a.slice(2)]=argv[++i];}return out;}
 function main(){
   const opts=args(process.argv.slice(2));
@@ -154,11 +127,9 @@ function main(){
   const actual=parseReport(data);
   const allowed=new Map(baseline.findings.map(x=>[key(x),x]));
   for(const row of currentApproved){if(allowed.has(key(row)))fail(`Duplicate reviewed finding: ${key(row)}`);allowed.set(key(row),row);}
-  const archApproved=archApprovedRows();
-  for(const row of archApproved){if(allowed.has(key(row)))fail(`Duplicate reviewed finding: ${key(row)}`);allowed.set(key(row),row);}
   const problems=[];
   for(const row of actual){const known=allowed.get(key(row));if(!known)problems.push(`New finding: ${key(row)}`);else if(known.message!==row.message||known.severity!==row.severity)problems.push(`Changed finding: ${key(row)}`);else if(known.policy!=='allow')problems.push(`Previously fixed finding remains: ${key(row)}`);}
   if(problems.length)fail(problems.slice(0,20).join('\n')+(problems.length>20?`\n... ${problems.length-20} more`:''));
-  console.log(`PASS Plugin Check exact baseline: actual=${actual.length} reviewed=${rows.length+currentApproved.length+archApproved.length} resolved=${rows.length+currentApproved.length+archApproved.length-actual.length}`);
+  console.log(`PASS Plugin Check exact baseline: actual=${actual.length} reviewed=${rows.length+currentApproved.length} resolved=${rows.length+currentApproved.length-actual.length}`);
 }
 try{main();}catch(error){console.error(`FAIL Plugin Check baseline: ${error.message}`);process.exitCode=1;}
