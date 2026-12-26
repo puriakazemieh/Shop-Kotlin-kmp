@@ -1,0 +1,88 @@
+{
+  "runAt": "2026-12-26T06:40:30.050Z",
+  "headSha": "8e8659f5a3aee51eafd2830bf4ae042b10c2f271",
+  "environment": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204",
+    "tablePrefix": "qa_79f72610b975_",
+    "dbContainer": "carmilla-g9o6-db-1798267230049",
+    "wpContainer": "carmilla-g9o6-wp-1798267230049"
+  },
+  "package": {
+    "packOut": "PACKED=365",
+    "zipSha256": "7230c419e903773a4f5a612f3693890c36a705b16e1dc30c20b92dfb15efd7f6"
+  },
+  "concurrency": {
+    "target_user_id": 2,
+    "w1_locked_before_w2_started": true,
+    "distinct_conn_ids": true,
+    "worker1": {
+      "conn_id": 9,
+      "status": "deleted",
+      "elapsed_ms": 1317,
+      "commits": 1,
+      "rollbacks": 0
+    },
+    "worker2": {
+      "conn_id": 11,
+      "status": "unavailable",
+      "elapsed_ms": 1009,
+      "commits": 0,
+      "rollbacks": 1
+    },
+    "after_user_count": 0,
+    "after_meta_count": 0,
+    "pass": true
+  },
+  "rollbackBranches": {
+    "DQ-241_line58_lock_error_rollback": {
+      "mode": "real_innodb_lock_wait_timeout_1205",
+      "status": "unavailable",
+      "rollbacks_executed": 1,
+      "commits_executed": 0,
+      "pass": true
+    },
+    "DQ-242_line60_dependencies_null_rollback": {
+      "mode": "fail_dep_posts",
+      "status": "unavailable",
+      "fault_injected_hit": true,
+      "rollbacks_executed": 1,
+      "commits_executed": 0,
+      "before_user": 1,
+      "after_user": 1,
+      "before_meta": 1,
+      "after_meta": 1,
+      "pass": true
+    },
+    "DQ-248_line66_verify_count_rollback": {
+      "mode": "fail_verify_count",
+      "status": "unavailable",
+      "fault_injected_hit": true,
+      "rollbacks_executed": 1,
+      "commits_executed": 0,
+      "before_user": 1,
+      "after_user": 1,
+      "before_meta": 1,
+      "after_meta": 1,
+      "pass": true
+    },
+    "DQ-250_line71_throwable_catch_rollback": {
+      "mode": "throw_on_user_delete",
+      "status": "unavailable",
+      "fault_injected_hit": true,
+      "rollbacks_executed": 1,
+      "commits_executed": 0,
+      "before_user": 1,
+      "after_user": 1,
+      "before_meta": 1,
+      "after_meta": 1,
+      "pass": true
+    }
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  },
+  "exitCode": 0
+}
