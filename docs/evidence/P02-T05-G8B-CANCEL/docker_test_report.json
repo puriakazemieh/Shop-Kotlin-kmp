@@ -1,0 +1,112 @@
+{
+  "runAt": "2026-12-26T10:58:07.773Z",
+  "headSha": "001f28758935545002c8fbff0a2769ca66e7d2ee",
+  "taskId": "P02-T05-G8B-CANCEL",
+  "groupId": "G8-CLINIC-BOOKING-LOCK",
+  "ids": [
+    "DQ-210",
+    "DQ-211",
+    "DQ-212",
+    "DQ-213",
+    "DQ-214",
+    "DQ-215",
+    "DQ-216",
+    "DQ-217",
+    "DQ-218",
+    "DQ-219"
+  ],
+  "environment": {
+    "dbContainer": "carmilla-g8b-db-1798282687713",
+    "wpContainer": "carmilla-g8b-wp-1798282687713",
+    "tablePrefix": "qa_fcd05dd5397b_",
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204"
+  },
+  "package": {
+    "packOut": "PACKED=164",
+    "zipSha256": "87aab64278cfaf45d1b02dad5211ed427a1e7e862ee0763dc539301ce35539e6"
+  },
+  "probe": {
+    "exitCode": 0,
+    "data": {
+      "results": {
+        "engine_unreadable": {
+          "injected": true,
+          "http_status": 503,
+          "error_code": "CANCELLATION_UNAVAILABLE",
+          "before": {
+            "status": "PENDING",
+            "lock_count": 1
+          },
+          "after": {
+            "status": "PENDING",
+            "lock_count": 1
+          },
+          "pass": true
+        },
+        "engine_unsupported": {
+          "injected": true,
+          "http_status": 503,
+          "error_code": "CANCELLATION_UNAVAILABLE",
+          "before": {
+            "status": "PENDING",
+            "lock_count": 1
+          },
+          "after": {
+            "status": "PENDING",
+            "lock_count": 1
+          },
+          "pass": true
+        },
+        "rollback_slot_release_failure": {
+          "injected": true,
+          "rollback_seen": true,
+          "http_status": 503,
+          "error_code": "CANCELLATION_UNAVAILABLE",
+          "before": {
+            "status": "PENDING",
+            "lock_count": 1
+          },
+          "after": {
+            "status": "PENDING",
+            "lock_count": 1
+          },
+          "pass": true
+        },
+        "healthy_cancel": {
+          "commit_seen": true,
+          "returned_true": true,
+          "before": {
+            "status": "PENDING",
+            "lock_count": 1
+          },
+          "after": {
+            "status": "CANCELLED",
+            "lock_count": 0
+          },
+          "pass": true
+        },
+        "repeat_cancel_idempotent": {
+          "returned_true": true,
+          "before": {
+            "status": "CANCELLED",
+            "lock_count": 0
+          },
+          "after": {
+            "status": "CANCELLED",
+            "lock_count": 0
+          },
+          "pass": true
+        }
+      },
+      "all_pass": true
+    },
+    "stderr": "[26-Dec-2026 10:58:22 UTC] WordPress database error Table 'wpdb.cb_qa_g8b_missing_engine' doesn't exist for query SELECT TABLE_NAME,ENGINE FROM cb_qa_g8b_missing_engine made by Carmilla\\Core\\Clinic\\AppointmentBookingService::cancel\n[26-Dec-2026 10:58:22 UTC] WordPress database error Table 'wpdb.cb_qa_g8b_missing_delete' doesn't exist for query DELETE FROM cb_qa_g8b_missing_delete WHERE id=1 made by Carmilla\\Core\\Clinic\\AppointmentBookingService::cancel\n"
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  },
+  "exitCode": 0
+}
