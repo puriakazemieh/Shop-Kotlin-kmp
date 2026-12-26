@@ -2,7 +2,7 @@
 /** Inactive, bounded synthetic exact-byte research audit. Not a migration gate. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-final class CB_Identity_Exact_Audit {
+final class Carmilla_Bridge_Identity_Exact_Audit {
 
 	private $db;
 	public function __construct( $db ) { $this->db = $db; }
@@ -59,3 +59,5 @@ final class CB_Identity_Exact_Audit {
 		);
 	}
 }
+
+if ( ! class_exists( 'CB_Identity_Exact_Audit', false ) ) { class_alias( 'Carmilla_Bridge_Identity_Exact_Audit', 'CB_Identity_Exact_Audit' ); }

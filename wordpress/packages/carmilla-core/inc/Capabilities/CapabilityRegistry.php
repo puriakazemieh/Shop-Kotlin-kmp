@@ -1,6 +1,10 @@
 <?php
 namespace Carmilla\Core\Capabilities;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Shared Capability Registry & Role Access Manager
  *

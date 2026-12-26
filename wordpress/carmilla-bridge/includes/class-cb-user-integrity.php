@@ -2,7 +2,7 @@
 /** Read-only database contract for managed user deletion. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-final class CB_User_Integrity {
+final class Carmilla_Bridge_User_Integrity {
 	public static function names( string $posts, string $comments ): array {
 		return array(
 			'posts_column' => 'cb_author_user_ref',
@@ -83,3 +83,5 @@ final class CB_User_Integrity {
 		return $wpdb->last_error === '' ? ( $row ?: array() ) : null;
 	}
 }
+
+if ( ! class_exists( 'CB_User_Integrity', false ) ) { class_alias( 'Carmilla_Bridge_User_Integrity', 'CB_User_Integrity' ); }

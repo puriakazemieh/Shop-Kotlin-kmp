@@ -22,6 +22,7 @@ import com.kazemieh.designsystem.util.DisplayResult
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
 @Composable
 fun PaymentCompleted(
     orderId: Long?,
@@ -44,52 +45,51 @@ fun PaymentCompleted(
     }
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface)
-            .systemBarsPadding()
-            .padding(all = 24.dp)
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.surface)
+                .systemBarsPadding()
+                .padding(all = 24.dp),
     ) {
         state.result.DisplayResult(
             onLoading = { LoadingCard(modifier = Modifier.fillMaxSize()) },
             onSuccess = {
-                Column {
-                    Box(
-                        modifier = Modifier.weight(1f),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        InfoCard(
-                            title = stringResource(Resources.String.Success),
-                            subtitle = stringResource(Resources.String.PurchaseOnTheWay),
-                            image = Resources.Image.Checkmark
-                        )
-                    }
-                    PrimaryButton(
-                        text = stringResource(Resources.String.GoBack),
-                        icon = Resources.Icon.RightArrow,
-                        onClick = { viewModel.handleIntent(PaymentIntent.OnBackClick) }
-                    )
-                }
+                PaymentResultContent(
+                    title = stringResource(Resources.String.Success),
+                    subtitle = stringResource(Resources.String.PurchaseOnTheWay),
+                    image = Resources.Image.Checkmark,
+                    onBack = { viewModel.handleIntent(PaymentIntent.OnBackClick) },
+                )
             },
             onError = { message ->
-                Column {
-                    Box(
-                        modifier = Modifier.weight(1f),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        InfoCard(
-                            title = stringResource(Resources.String.Oops),
-                            subtitle = message,
-                            image = Resources.Image.Cat
-                        )
-                    }
-                    PrimaryButton(
-                        text = stringResource(Resources.String.GoBack),
-                        icon = Resources.Icon.RightArrow,
-                        onClick = { viewModel.handleIntent(PaymentIntent.OnBackClick) }
-                    )
-                }
-            }
+                PaymentResultContent(
+                    title = stringResource(Resources.String.Oops),
+                    subtitle = message.toString(),
+                    image = Resources.Image.Cat,
+                    onBack = { viewModel.handleIntent(PaymentIntent.OnBackClick) },
+                )
+            },
+        )
+    }
+}
+
+@Suppress("FunctionNaming", "ktlint:standard:function-naming")
+@Composable
+private fun PaymentResultContent(
+    title: String,
+    subtitle: String,
+    image: org.jetbrains.compose.resources.DrawableResource,
+    onBack: () -> Unit,
+) {
+    Column {
+        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            InfoCard(title = title, subtitle = subtitle, image = image)
+        }
+        PrimaryButton(
+            text = stringResource(Resources.String.GoBack),
+            icon = Resources.Icon.RightArrow,
+            onClick = onBack,
         )
     }
 }

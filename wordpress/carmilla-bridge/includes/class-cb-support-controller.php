@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Support_Controller {
+class Carmilla_Bridge_Support_Controller {
 
 	public function register_routes(): void {
 		if ( class_exists( '\Carmilla\Core\Support\SupportRestController' ) ) {
@@ -127,3 +127,5 @@ class CB_Support_Controller {
 		return carmilla_bridge_response( $this->detail_dto( $found, $uid ) );
 	}
 }
+
+if ( ! class_exists( 'CB_Support_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Support_Controller', 'CB_Support_Controller' ); }

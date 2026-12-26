@@ -169,7 +169,7 @@ class HostAdoptionService {
 		$bookings_count = 0;
 		$has_bookings   = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $bookings_table ) );
 		if ( $has_bookings ) {
-			$bookings_count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$bookings_table}`" );
+			$bookings_count = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $bookings_table ) );
 		}
 
 		$payload = [

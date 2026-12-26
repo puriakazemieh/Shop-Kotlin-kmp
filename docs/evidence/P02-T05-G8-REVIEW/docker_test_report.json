@@ -1,0 +1,39 @@
+{
+  "runAt": "2026-12-26T08:36:44.444Z",
+  "headSha": "c9fab5cec9e80811c2aea22c7106726efc49c0a3",
+  "taskId": "P02-T05-G8-REVIEW",
+  "groupId": "G8-CLINIC-BOOKING-LOCK",
+  "environment": {
+    "dbContainer": "carmilla-g8-db-1798274204382",
+    "wpContainer": "carmilla-g8-wp-1798274204382",
+    "tablePrefix": "qa_c9dc6aa01a24_",
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204"
+  },
+  "package": {
+    "packOut": "PACKED=164",
+    "zipSha256": "87aab64278cfaf45d1b02dad5211ed427a1e7e862ee0763dc539301ce35539e6"
+  },
+  "suite": {
+    "localTest": "wordpress/carmilla-bridge/tests/smoke-booking-atomic-real-wp.php",
+    "exitCode": 1,
+    "passedCount": 4,
+    "failedCount": 3,
+    "stdout": "PASS engine_unreadable injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS engine_unsupported injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nFAIL post_insert injected=no api=201 lock=1 appointment_id=8 posts=1 meta=5\nFAIL meta_insert injected=no api=201 lock=1 appointment_id=10 posts=1 meta=5\nFAIL booking_update injected=no api=201 lock=1 appointment_id=12 posts=1 meta=5\nPASS healthy injected=no api=201 lock=1 appointment_id=14 posts=1 meta=5\nPASS duplicate slot keeps one lock status=409 rows=1\nFailures: 3.\n",
+    "stderr": "[26-Dec-2026 08:36:56 UTC] WordPress database error Table 'wpdb.cb_qa_missing_booking_engine' doesn't exist for query SELECT TABLE_NAME,ENGINE FROM cb_qa_missing_booking_engine made by Carmilla_Bridge_Clinic_Controller->book, Carmilla\\Core\\Clinic\\AppointmentBookingService::book\n"
+  },
+  "backtickRollbackProbe": {
+    "reason": "AppointmentBookingService::book() uses $wpdb->prepare('INSERT IGNORE INTO %i ...') producing backticked table name; original smoke checks unbackticked string.",
+    "exitCode": 0,
+    "passedCount": 7,
+    "failedCount": 0,
+    "stdout": "PASS engine_unreadable injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS engine_unsupported injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS post_insert injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS meta_insert injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS booking_update injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS healthy injected=no api=201 lock=1 appointment_id=23 posts=1 meta=5\nPASS duplicate slot keeps one lock status=409 rows=1\nFailures: 0.\n",
+    "stderr": "[26-Dec-2026 08:36:57 UTC] WordPress database error Table 'wpdb.cb_qa_missing_booking_engine' doesn't exist for query SELECT TABLE_NAME,ENGINE FROM cb_qa_missing_booking_engine made by Carmilla_Bridge_Clinic_Controller->book, Carmilla\\Core\\Clinic\\AppointmentBookingService::book\n[26-Dec-2026 08:36:57 UTC] WordPress database error Table 'wpdb.cb_qa_missing_booking_stage' doesn't exist for query UPDATE cb_qa_missing_booking_stage SET x=1 made by Carmilla_Bridge_Clinic_Controller->book, Carmilla\\Core\\Clinic\\AppointmentBookingService::book, wp_insert_post\n[26-Dec-2026 08:36:57 UTC] WordPress database error Table 'wpdb.cb_qa_missing_booking_stage' doesn't exist for query UPDATE cb_qa_missing_booking_stage SET x=1 made by Carmilla_Bridge_Clinic_Controller->book, Carmilla\\Core\\Clinic\\AppointmentBookingService::book, update_post_meta, update_metadata, add_metadata\n[26-Dec-2026 08:36:57 UTC] WordPress database error Table 'wpdb.cb_qa_missing_booking_stage' doesn't exist for query UPDATE cb_qa_missing_booking_stage SET x=1 made by Carmilla_Bridge_Clinic_Controller->book, Carmilla\\Core\\Clinic\\AppointmentBookingService::book\n"
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  },
+  "exitCode": 0
+}

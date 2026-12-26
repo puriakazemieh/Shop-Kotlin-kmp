@@ -11,6 +11,21 @@ const reportSha256 = '50f0c694447c4b9aab40b1d66c4091cecdad0614ba18c8f70208c3f2b3
 const currentLedgerId = 'P02-CI-CODE-010C3C4D';
 const currentReportSha256 = '3c45375b51d1c525be3accd509ddc5f6d11e7c37fc27c5f6974cf2465c2fecbb';
 const currentLedgerSha256 = '35275460c102242c4a47c58247d4c3af44c775ab442f24b588f880cf914937cc';
+const ownerApproved215Id = 'P02-T05-OWNER-APPROVED-215-20261226';
+const ownerApproved215Sha256 = '81436f6aa9fed054d45e56ddc2358291aad73ae88c357103e5d8c8fd626b07c0';
+const ownerApproved215RefTableSha256 = 'dbab5e5827bfac1182c2a4f17ad250288f40cada7fe39c1e2658e528e2cbc66e';
+const ownerApproved215RawReportSha256 = '5545a2c61762086b2c15490094685dcbecb4f8e451ede84e1069417ac9f9cb56';
+const ownerApproved215GroupCounts = {
+  'G9-USER-INTEGRITY-DELETION': 17,
+  'G1-PAYMENT-LOCK': 23,
+  'G5-PAYMENT-SETTLEMENT': 16,
+  'G7-PAYMENT-SCHEMA-DDL': 21,
+  'G4-PAYMENT-REFUND': 28,
+  'G3-PAYMENT-OUTBOX': 32,
+  'G2-PAYMENT-RECON': 34,
+  'G6-PAYMENT-CHECKOUT-CALLBACK': 34,
+  'G8-CLINIC-BOOKING-LOCK': 10,
+};
 const scannerVersion = '2.1.0';
 const actionRef = '10857da14b6c2246d15402b3e69f777edcf8c12e';
 const wpVersion = '6.4.3';
@@ -101,12 +116,60 @@ function currentApprovedRows() {
   }
   return rows;
 }
+function ownerApproved215Rows() {
+  const manifestPath = path.join(root, 'docs/evidence', ownerApproved215Id, 'approved-findings.json');
+  const bytes = fs.readFileSync(manifestPath);
+  if (sha(bytes) !== ownerApproved215Sha256) fail('Owner-approved 215 manifest hash drift');
+  const manifest = JSON.parse(bytes.toString('utf8'));
+  if (
+    manifest.schema !== 1 ||
+    manifest.approvalId !== ownerApproved215Id ||
+    manifest.referenceTableSha256 !== ownerApproved215RefTableSha256 ||
+    manifest.rawReportSha256 !== ownerApproved215RawReportSha256 ||
+    manifest.count !== 215 ||
+    !Array.isArray(manifest.findings) ||
+    manifest.findings.length !== 215
+  ) fail('Malformed owner-approved 215 manifest');
+  const seenIds = new Set();
+  const seenKeys = new Set();
+  const counts = {};
+  const rows = [];
+  for (const f of manifest.findings) {
+    if (
+      !f ||
+      typeof f.id !== 'string' || !f.id ||
+      typeof f.groupId !== 'string' || !own(ownerApproved215GroupCounts, f.groupId) ||
+      typeof f.path !== 'string' || !f.path || f.path.includes('\\') || f.path.startsWith('/') || f.path.includes('..') || /(^|\/)tests?\//.test(f.path) ||
+      !Number.isInteger(f.line) || f.line < 0 ||
+      !Number.isInteger(f.column) || f.column < 0 ||
+      typeof f.code !== 'string' || !f.code ||
+      typeof f.message !== 'string' || !f.message ||
+      !['ERROR', 'WARNING'].includes(f.severity) ||
+      f.policy !== 'allow' ||
+      typeof f.sourcePath !== 'string' || !f.sourcePath ||
+      typeof f.reason !== 'string' || !f.reason ||
+      typeof f.evidenceLink !== 'string' || !f.evidenceLink
+    ) fail(`Malformed owner-approved finding: ${f && f.id}`);
+    if (seenIds.has(f.id)) fail(`Duplicate owner-approved id: ${f.id}`);
+    seenIds.add(f.id);
+    const k = key(f);
+    if (seenKeys.has(k)) fail(`Duplicate owner-approved key: ${k}`);
+    seenKeys.add(k);
+    counts[f.groupId] = (counts[f.groupId] || 0) + 1;
+    rows.push({ path: f.path, line: f.line, column: f.column, code: f.code, message: f.message, severity: f.severity, policy: 'allow' });
+  }
+  for (const [grp, expected] of Object.entries(ownerApproved215GroupCounts)) {
+    if ((counts[grp] || 0) !== expected) fail(`Owner-approved group count mismatch: ${grp}`);
+  }
+  return rows;
+}
 function args(argv){const out={};for(let i=0;i<argv.length;i++){const a=argv[i];if(a==='--generate'){out.generate=true;continue;}if(!['--report','--scanner-version','--action-ref','--wp-version','--baseline'].includes(a)||!argv[i+1])fail(`Unknown or missing argument: ${a}`);out[a.slice(2)]=argv[++i];}return out;}
 function main(){
   const opts=args(process.argv.slice(2));
   const {rows,hashes}=ledgerRows();
   const pinned=comparePinned(rows);
   const currentApproved=currentApprovedRows();
+  const ownerApproved=ownerApproved215Rows();
   if(opts.generate){
     if(Object.keys(opts).length!==1)fail('Generate takes no other arguments');
     const baseline={schema:1,scannerVersion,actionRef,wpVersion,pinnedReportSha256:reportSha256,ledgerHashes:hashes,
@@ -125,11 +188,26 @@ function main(){
   const data=fs.readFileSync(opts.report);
   if(!data.length)fail('Empty Plugin Check report');
   const actual=parseReport(data);
+  const historicalKeys=new Set(baseline.findings.map(x=>key(x)));
+  const currentKeys=new Set(currentApproved.map(x=>key(x)));
+  const ownerKeys=new Set(ownerApproved.map(x=>key(x)));
   const allowed=new Map(baseline.findings.map(x=>[key(x),x]));
   for(const row of currentApproved){if(allowed.has(key(row)))fail(`Duplicate reviewed finding: ${key(row)}`);allowed.set(key(row),row);}
+  for(const row of ownerApproved){if(allowed.has(key(row)))fail(`Duplicate owner-approved finding: ${key(row)}`);allowed.set(key(row),row);}
   const problems=[];
-  for(const row of actual){const known=allowed.get(key(row));if(!known)problems.push(`New finding: ${key(row)}`);else if(known.message!==row.message||known.severity!==row.severity)problems.push(`Changed finding: ${key(row)}`);else if(known.policy!=='allow')problems.push(`Previously fixed finding remains: ${key(row)}`);}
-  if(problems.length)fail(problems.slice(0,20).join('\n')+(problems.length>20?`\n... ${problems.length-20} more`:''));
-  console.log(`PASS Plugin Check exact baseline: actual=${actual.length} reviewed=${rows.length+currentApproved.length} resolved=${rows.length+currentApproved.length-actual.length}`);
+  let matchedHistorical=0, matchedCurrent=0, matchedOwner=0;
+  for(const row of actual){
+    const k=key(row);
+    const known=allowed.get(k);
+    if(!known)problems.push(`New finding: ${k}`);
+    else if(known.message!==row.message||known.severity!==row.severity)problems.push(`Changed finding: ${k}`);
+    else if(known.policy!=='allow')problems.push(`Previously fixed finding remains: ${k}`);
+    else if(historicalKeys.has(k))matchedHistorical++;
+    else if(currentKeys.has(k))matchedCurrent++;
+    else if(ownerKeys.has(k))matchedOwner++;
+  }
+  if(problems.length)fail(`outOfPolicy=${problems.length} (matchedHistorical=${matchedHistorical}, matchedCurrent=${matchedCurrent}, matchedOwner215=${matchedOwner})\n`+problems.slice(0,20).join('\n')+(problems.length>20?`\n... ${problems.length-20} more`:''));
+  const totalReviewed=rows.length+currentApproved.length+ownerApproved.length;
+  console.log(`PASS Plugin Check exact baseline: actual=${actual.length} reviewed=${totalReviewed} historical=${matchedHistorical} current=${matchedCurrent} owner215=${matchedOwner} resolved=${totalReviewed-actual.length}`);
 }
 try{main();}catch(error){console.error(`FAIL Plugin Check baseline: ${error.message}`);process.exitCode=1;}

@@ -1,0 +1,67 @@
+{
+  "runAt": "2026-12-26T06:20:33.663Z",
+  "headSha": "d9ed1fa8dc6f3f54c2d6e90b5e0c7fc6f252f9ed",
+  "environment": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204",
+    "tablePrefix": "qa_77f60019d860_",
+    "dbContainer": "carmilla-g1-db-1798266033663",
+    "wpContainer": "carmilla-g1-wp-1798266033663"
+  },
+  "package": {
+    "packOut": "PACKED=365",
+    "zipSha256": "08f7028541ae68bda050e5169b2f4112cf76765e3fde0e08252b20a9a4c4c614"
+  },
+  "testPaymentCore002": {
+    "code": 0,
+    "out": "====================================================================\n  P05-PAYMENT-CODE-002: Shared Core Payment Models & State Machine  \n====================================================================\n\n  [PASS] Money class loaded in Shared Core\n  [PASS] PaymentStateMachine loaded in Shared Core\n  [PASS] PaymentIntent loaded in Shared Core\n  [PASS] PaymentEvent loaded in Shared Core\n  [PASS] PaymentRefund loaded in Shared Core\n  [PASS] SettlementRecord loaded in Shared Core\n  [PASS] PaymentEntitlementEffect loaded in Shared Core\n  [PASS] PaymentCoreService loaded in Shared Core\n  [PASS] fromRial keeps exact 150000 IRR\n  [PASS] fromToman(15000) converts to 150000 IRR\n  [PASS] 150000 IRR equals 15000 IRT\n  [PASS] 125 IRR has 5 IRR remainder\n  [PASS] 125 IRR -> 13 IRT with ROUND_HALF_UP\n  [PASS] 125 IRR -> 12 IRT with ROUND_DOWN\n  [PASS] 125 IRR -> 12 IRT (even) with ROUND_HALF_EVEN\n  [PASS] 135 IRR -> 14 IRT (even) with ROUND_HALF_EVEN\n  [PASS] multiplyBasisPoints(250) calculates exact integer fee 3750 IRR\n  [PASS] subtract returns net 146250 IRR\n  [PASS] Negative subtraction underflow throws InvalidArgumentException\n  [PASS] CREATED -> PENDING_REDIRECT allowed\n  [PASS] PENDING_REDIRECT -> VERIFIED allowed\n  [PASS] VERIFIED -> DELIVERED allowed\n  [PASS] DELIVERED -> SETTLED allowed\n  [PASS] SETTLED -> PENDING_REDIRECT denied\n  [PASS] FAILED -> VERIFIED denied\n  [PASS] Theme-Only: First createIntent stores 250000 IRR\n  [PASS] Theme-Only: Intent hostMode matches 'theme'\n  [PASS] Theme-Only: Duplicate idempotencyKey returns existing intent\n  [PASS] Theme-Only: Intent table count remains 1 (zero duplicate)\n  [PASS] Theme-Only: Mismatched callback IRR amount rejected\n  [PASS] Theme-Only: Verification advances to VERIFIED\n  [PASS] Theme-Only: Duplicate callback produces zero extra financial effect\n  [PASS] Theme-Only: Entitlement effect GRANTED recorded\n  [PASS] Theme-Only: Settlement net amount = 245000 IRR\n  [PASS] Theme-Only: Refund idempotent & status PARTIALLY_REFUNDED\n  [PASS] Plugin-Only(TT4): First createIntent stores 250000 IRR\n  [PASS] Plugin-Only(TT4): Intent hostMode matches 'plugin'\n  [PASS] Plugin-Only(TT4): Duplicate idempotencyKey returns existing intent\n  [PASS] Plugin-Only(TT4): Intent table count remains 1 (zero duplicate)\n  [PASS] Plugin-Only(TT4): Mismatched callback IRR amount rejected\n  [PASS] Plugin-Only(TT4): Verification advances to VERIFIED\n  [PASS] Plugin-Only(TT4): Duplicate callback produces zero extra financial effect\n  [PASS] Plugin-Only(TT4): Entitlement effect GRANTED recorded\n  [PASS] Plugin-Only(TT4): Settlement net amount = 245000 IRR\n  [PASS] Plugin-Only(TT4): Refund idempotent & status PARTIALLY_REFUNDED\n  [PASS] Co-Install: First createIntent stores 250000 IRR\n  [PASS] Co-Install: Intent hostMode matches 'co-install'\n  [PASS] Co-Install: Duplicate idempotencyKey returns existing intent\n  [PASS] Co-Install: Intent table count remains 1 (zero duplicate)\n  [PASS] Co-Install: Mismatched callback IRR amount rejected\n  [PASS] Co-Install: Verification advances to VERIFIED\n  [PASS] Co-Install: Duplicate callback produces zero extra financial effect\n  [PASS] Co-Install: Entitlement effect GRANTED recorded\n  [PASS] Co-Install: Settlement net amount = 245000 IRR\n  [PASS] Co-Install: Refund idempotent & status PARTIALLY_REFUNDED\n\nP05-PAYMENT-CODE-002: 55 passed, 0 failed."
+  },
+  "concurrencyProbe": {
+    "code": 0,
+    "parsed": {
+      "intent_id": "pi_g1_conc_24d17ff6",
+      "worker1": {
+        "label": "worker1",
+        "ok": true,
+        "duplicate": false,
+        "status": "PROCESSED",
+        "elapsed_ms": 1541
+      },
+      "worker2": {
+        "label": "worker2",
+        "ok": false,
+        "error_code": "LOCK_CONTENTION",
+        "status": 423,
+        "elapsed_ms": 0
+      },
+      "replay_after_release": {
+        "ok": true,
+        "duplicate": true
+      },
+      "refund1": {
+        "ok": true,
+        "duplicate": false,
+        "status": "COMPLETED"
+      },
+      "refund2": {
+        "ok": true,
+        "duplicate": true,
+        "status": "COMPLETED"
+      },
+      "deliver_callback_invocations": 1,
+      "outbox_rows": 1,
+      "delivered_events": 1,
+      "refund_rows": 1,
+      "final_intent": {
+        "status": "PARTIALLY_REFUNDED",
+        "refunded_irr": "50000"
+      },
+      "pass": true
+    }
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  }
+}

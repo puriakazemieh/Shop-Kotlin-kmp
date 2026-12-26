@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Catalog_Controller {
+class Carmilla_Bridge_Catalog_Controller {
 
 	public function register_routes(): void {
 		if ( class_exists( '\Carmilla\Core\Catalog\CatalogRestController' ) ) {
@@ -543,3 +543,5 @@ class CB_Catalog_Controller {
 		return carmilla_bridge_response( array(), 200 );
 	}
 }
+
+if ( ! class_exists( 'CB_Catalog_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Catalog_Controller', 'CB_Catalog_Controller' ); }

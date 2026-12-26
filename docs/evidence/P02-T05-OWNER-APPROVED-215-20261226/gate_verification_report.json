@@ -1,0 +1,41 @@
+{
+  "runAt": "2026-12-26T10:24:58.661Z",
+  "allAssertionsPassed": true,
+  "results": {
+    "existingSuite": {
+      "code": 0,
+      "stdout": "PASS approved subset\nPASS current shipped reviewed report\nPASS current report new finding rejected\nPASS resolved finding may disappear\nPASS unresolved P02 finding rejected\nPASS new security\nPASS new DB\nPASS new other\nPASS message mutation rejected\nPASS duplicate report finding rejected\nPASS empty report rejected\nPASS missing report rejected\nPASS version drift rejected\nPASS malformed baseline rejected\nPASS fixture ledgers accepted\nPASS current ledger tamper rejected\nPASS current report tamper rejected\nPASS duplicate or tampered ledger rejected\nPASS missing ledger rejected\nPASS all baseline scenarios",
+      "stderr": ""
+    },
+    "fullRawReportExpectedFail": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "FAIL Plugin Check baseline: outOfPolicy=108 (matchedHistorical=73, matchedCurrent=0, matchedOwner215=215)\nNew finding: carmilla-bridge.php\u000058\u00005\u0000PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound\nNew finding: carmilla-bridge.php\u000060\u00009\u0000PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound\nNew finding: packages/carmilla-core/inc/Payment/OutboxFulfillmentService.php\u0000591\u000029\u0000WordPress.DB.SlowDBQuery.slow_db_query_meta_key\nNew finding: packages/carmilla-core/inc/Payment/OutboxFulfillmentService.php\u0000592\u000029\u0000WordPress.DB.SlowDBQuery.slow_db_query_meta_value\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000198\u000042\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000198\u000042\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000263\u000042\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000263\u000042\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000335\u000029\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000335\u000029\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000345\u000041\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000345\u000041\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000354\u000033\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000354\u000033\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000377\u00009\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000232\u000020\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000232\u000020\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000245\u000014\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000251\u000021\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000251\u000021\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\n... 88 more"
+    },
+    "positiveExactDq200": {
+      "code": 0,
+      "stdout": "PASS Plugin Check exact baseline: actual=1 reviewed=533 historical=0 current=0 owner215=1 resolved=532",
+      "stderr": ""
+    },
+    "negativeMessageDrift": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "FAIL Plugin Check baseline: outOfPolicy=1 (matchedHistorical=0, matchedCurrent=0, matchedOwner215=0)\nChanged finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000123\u000020\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery"
+    },
+    "negativeSeverityDrift": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "FAIL Plugin Check baseline: outOfPolicy=1 (matchedHistorical=0, matchedCurrent=0, matchedOwner215=0)\nChanged finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000123\u000020\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery"
+    },
+    "negativeUnapprovedDq210": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "FAIL Plugin Check baseline: outOfPolicy=1 (matchedHistorical=0, matchedCurrent=0, matchedOwner215=0)\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000232\u000020\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery"
+    },
+    "negativeManifestHashDrift": {
+      "code": 1,
+      "stdout": "",
+      "stderr": "FAIL Plugin Check baseline: Owner-approved 215 manifest hash drift"
+    }
+  }
+}

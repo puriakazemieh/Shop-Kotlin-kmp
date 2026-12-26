@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Account_Controller {
+class Carmilla_Bridge_Account_Controller {
 
 	public function register_routes(): void {
 		$ns    = CB_REST_NAMESPACE;
@@ -205,3 +205,5 @@ class CB_Account_Controller {
 		return carmilla_bridge_response( carmilla_bridge_address_dto( $found ) );
 	}
 }
+
+if ( ! class_exists( 'CB_Account_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Account_Controller', 'CB_Account_Controller' ); }

@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/class-cb-web-auth-login.php';
 require_once __DIR__ . '/class-cb-identity-supported-writer.php';
 
-final class CB_Web_Browser_Registration {
+final class Carmilla_Bridge_Web_Browser_Registration {
 	private $policy;
 	private $issue;
 	private $writer;
@@ -42,3 +42,5 @@ final class CB_Web_Browser_Registration {
 		return new CB_Web_Auth_Result( 201, $result->body(), $result->cookie() );
 	}
 }
+
+if ( ! class_exists( 'CB_Web_Browser_Registration', false ) ) { class_alias( 'Carmilla_Bridge_Web_Browser_Registration', 'CB_Web_Browser_Registration' ); }

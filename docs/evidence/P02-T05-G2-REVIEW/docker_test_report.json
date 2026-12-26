@@ -1,0 +1,32 @@
+{
+  "runAt": "2026-12-26T09:09:10.039Z",
+  "headSha": "178c0fc474aa9187f680405b3861a118c9ff129b",
+  "taskId": "P02-T05-G2-REVIEW",
+  "groupId": "G2-PAYMENT-RECON",
+  "environment": {
+    "dbContainer": "carmilla-4w-db-1798276123663",
+    "wpContainer": "carmilla-4w-wp-1798276123663",
+    "tablePrefix": "qa_21e3f9a897a8_",
+    "wordpress": "7.1.3",
+    "php": "8.3.35",
+    "mariadb": "10.6.28-MariaDB-ubu2204",
+    "woocommerce": "11.4.1",
+    "woocommerceZip": "D:\\woocommerce.11.4.1.zip",
+    "woocommerceZipSha256": "6070f03b539574e8f74e1fecbe46f310f8319bdc5b75e67f2c080c1f0834b478"
+  },
+  "package": {
+    "packOut": "PACKED=164",
+    "zipSha256": "87aab64278cfaf45d1b02dad5211ed427a1e7e862ee0763dc539301ce35539e6"
+  },
+  "suite": {
+    "localTest": "wordpress/packages/carmilla-core/tests/test-payment-reconciliation-012.php",
+    "command": "docker exec carmilla-4w-wp-1798276123663 php -d memory_limit=512M /tmp/test-payment-reconciliation-012.php",
+    "exitCode": 0,
+    "durationMs": 3720,
+    "passedCount": 17,
+    "failedCount": 0,
+    "stdout": "PASS: PaymentReconciliationService class is loaded\nPASS: Near-real-time and daily cron events are scheduled once\nPASS: Near-real-time recovery heals PENDING_REDIRECT intent with PAID inquiry\nPASS: Recovery runs authoritative verify.json rather than trusting inquiry status alone\nPASS: Recovered intent marks WC_Order paid and completes delivery outbox\nPASS: Transient timeout keeps PENDING_REDIRECT alive for retry (no silent drop)\nPASS: Subsequent reconciliation retry recovers deferred pending payment\nPASS: Near-RT reconciliation repairs unpaid WC_Order for VERIFIED intent\nPASS: Daily reconciliation completes cleanly\nPASS: Mismatch queued cleanly: outbox_dead_letter:dead_pi_012_verified_unpaid_e14dd45b\nPASS: Mismatch queued cleanly: paid_order_gateway_failed:pi_012_paid_gw_fail_92713f32\nPASS: Mismatch queued cleanly: daily_order_amount_mismatch:pi_012_amt_drift_94524509\nPASS: Mismatch queued cleanly: stuck_pending_refund:rf_stuck_pi_012_amt_drift_94524509\nPASS: Non-admin rejected from /api/admin/payments/mismatches\nPASS: Admin status endpoint returns reconciliation telemetry\nPASS: Admin POST /reconciliation/run executes both near-RT & daily sweeps\nPASS: Admin REST endpoint resolves mismatch item cleanly\nALL P05-PAYMENT-OPS-012 TESTS PASSED\n",
+    "stderr": "sh: 1: /usr/sbin/sendmail: not found\nsh: 1: /usr/sbin/sendmail: not found\nsh: 1: /usr/sbin/sendmail: not found\nsh: 1: /usr/sbin/sendmail: not found\nsh: 1: /usr/sbin/sendmail: not found\nsh: 1: /usr/sbin/sendmail: not found\nsh: 1: /usr/sbin/sendmail: not found\nsh: 1: /usr/sbin/sendmail: not found\nsh: 1: /usr/sbin/sendmail: not found\nsh: 1: /usr/sbin/sendmail: not found\n"
+  },
+  "exitCode": 0
+}

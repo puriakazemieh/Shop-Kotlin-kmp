@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Course_Request_Controller {
+class Carmilla_Bridge_Course_Request_Controller {
 
 	public function register_routes(): void {
 		$ns    = CB_REST_NAMESPACE;
@@ -105,3 +105,5 @@ class CB_Course_Request_Controller {
 		return carmilla_bridge_response( array( 'liked' => $liked, 'likeCount' => count( $likers ) ) );
 	}
 }
+
+if ( ! class_exists( 'CB_Course_Request_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Course_Request_Controller', 'CB_Course_Request_Controller' ); }

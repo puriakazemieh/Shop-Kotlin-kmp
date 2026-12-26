@@ -2,9 +2,9 @@
 /** Inactive incident storage. No hooks, migrations, routes or notices. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-final class CB_Deletion_Incident_Storage_Exception extends RuntimeException {}
+final class Carmilla_Bridge_Deletion_Incident_Storage_Exception extends RuntimeException {}
 
-final class CB_Deletion_Incident_Store {
+final class Carmilla_Bridge_Deletion_Incident_Store {
 
 	private $db;
 	private $table;
@@ -123,3 +123,6 @@ final class CB_Deletion_Incident_Store {
 		} catch ( Throwable $e ) { throw new CB_Deletion_Incident_Storage_Exception( 'Incident storage unavailable.' ); }
 	}
 }
+
+if ( ! class_exists( 'CB_Deletion_Incident_Storage_Exception', false ) ) { class_alias( 'Carmilla_Bridge_Deletion_Incident_Storage_Exception', 'CB_Deletion_Incident_Storage_Exception' ); }
+if ( ! class_exists( 'CB_Deletion_Incident_Store', false ) ) { class_alias( 'Carmilla_Bridge_Deletion_Incident_Store', 'CB_Deletion_Incident_Store' ); }

@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Admin_B2B_Controller {
+class Carmilla_Bridge_Admin_B2B_Controller {
 
 	public function register_routes(): void {
 		$ns    = CB_REST_NAMESPACE;
@@ -111,3 +111,5 @@ class CB_Admin_B2B_Controller {
 		return carmilla_bridge_error( 'صندلی خالی موجود نیست', 409, 'NO_FREE_SEAT', 'api/admin/organizations' );
 	}
 }
+
+if ( ! class_exists( 'CB_Admin_B2B_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Admin_B2B_Controller', 'CB_Admin_B2B_Controller' ); }

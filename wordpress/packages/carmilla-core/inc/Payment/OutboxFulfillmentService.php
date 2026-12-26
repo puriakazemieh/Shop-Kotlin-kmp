@@ -50,7 +50,7 @@ final class OutboxFulfillmentService {
         $tables = PaymentSchemaMigration::get_table_names();
 
         $intent = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE intent_id = %s LIMIT 1", $intent_id ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE intent_id = %s LIMIT 1', $tables['intents'], $intent_id ),
             ARRAY_A
         );
         if ( ! is_array( $intent ) || empty( $intent ) ) {
@@ -59,7 +59,7 @@ final class OutboxFulfillmentService {
 
         $effect_key = 'grant_' . $intent_id;
         $existing   = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['outbox']}` WHERE effect_key = %s LIMIT 1", $effect_key ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE effect_key = %s LIMIT 1', $tables['outbox'], $effect_key ),
             ARRAY_A
         );
         if ( is_array( $existing ) && ! empty( $existing ) ) {
@@ -93,7 +93,7 @@ final class OutboxFulfillmentService {
 
         if ( false === $inserted ) {
             $raced = $wpdb->get_row(
-                $wpdb->prepare( "SELECT * FROM `{$tables['outbox']}` WHERE effect_key = %s LIMIT 1", $effect_key ),
+                $wpdb->prepare( 'SELECT * FROM %i WHERE effect_key = %s LIMIT 1', $tables['outbox'], $effect_key ),
                 ARRAY_A
             );
             if ( is_array( $raced ) && ! empty( $raced ) ) {
@@ -116,7 +116,7 @@ final class OutboxFulfillmentService {
         $tables = PaymentSchemaMigration::get_table_names();
 
         $intent = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE intent_id = %s LIMIT 1", $intent_id ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE intent_id = %s LIMIT 1', $tables['intents'], $intent_id ),
             ARRAY_A
         );
         if ( ! is_array( $intent ) || empty( $intent ) ) {
@@ -125,7 +125,7 @@ final class OutboxFulfillmentService {
 
         $effect_key = 'revoke_' . $intent_id;
         $existing   = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['outbox']}` WHERE effect_key = %s LIMIT 1", $effect_key ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE effect_key = %s LIMIT 1', $tables['outbox'], $effect_key ),
             ARRAY_A
         );
         if ( is_array( $existing ) && ! empty( $existing ) ) {
@@ -169,7 +169,8 @@ final class OutboxFulfillmentService {
         $tables = PaymentSchemaMigration::get_table_names();
         $rows   = $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT * FROM `{$tables['outbox']}` WHERE intent_id = %s AND status = 'PENDING' ORDER BY id ASC",
+                "SELECT * FROM %i WHERE intent_id = %s AND status = 'PENDING' ORDER BY id ASC",
+                $tables['outbox'],
                 $intent_id
             ),
             ARRAY_A
@@ -204,7 +205,8 @@ final class OutboxFulfillmentService {
         $tables = PaymentSchemaMigration::get_table_names();
         $rows   = $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT * FROM `{$tables['outbox']}` WHERE status = 'PENDING' ORDER BY id ASC LIMIT %d",
+                "SELECT * FROM %i WHERE status = 'PENDING' ORDER BY id ASC LIMIT %d",
+                $tables['outbox'],
                 max( 1, $limit )
             ),
             ARRAY_A
@@ -267,7 +269,7 @@ final class OutboxFulfillmentService {
 
         // Re-read authoritative row under lock.
         $fresh = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['outbox']}` WHERE id = %d LIMIT 1", $outbox_id ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d LIMIT 1', $tables['outbox'], $outbox_id ),
             ARRAY_A
         );
         if ( ! is_array( $fresh ) || 'PENDING' !== (string) ( $fresh['status'] ?? '' ) ) {
@@ -275,7 +277,7 @@ final class OutboxFulfillmentService {
         }
 
         $intent = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE intent_id = %s LIMIT 1", $intent_id ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE intent_id = %s LIMIT 1', $tables['intents'], $intent_id ),
             ARRAY_A
         );
         if ( ! is_array( $intent ) || empty( $intent ) ) {
@@ -433,7 +435,7 @@ final class OutboxFulfillmentService {
                 }
                 $dp_res = DigiPayProvider::deliver_purchase( $intent, (string) max( 1, $order_id ), $products );
                 if ( is_wp_error( $dp_res ) ) {
-                    throw new \RuntimeException( 'DigiPay deliver failed: ' . $dp_res->get_error_message() );
+                    throw new \RuntimeException( 'DigiPay deliver failed: ' . esc_html( $dp_res->get_error_message() ) );
                 }
             }
         }

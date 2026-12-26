@@ -1,6 +1,10 @@
 <?php
 namespace Carmilla\Core\Settings;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Carmilla\Core\Capabilities\CapabilityRegistry;
 use Carmilla\Core\Health\HealthChecker;
 use Carmilla\Core\Rest\RestInfrastructure;

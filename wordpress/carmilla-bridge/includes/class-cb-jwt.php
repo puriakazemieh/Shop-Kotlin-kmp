@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_JWT {
+class Carmilla_Bridge_JWT {
 
 	const ACCESS_TTL  = 900;        // 15 minutes
 	const REFRESH_TTL = 2592000;    // 30 days
@@ -127,3 +127,5 @@ class CB_JWT {
 		update_user_meta( $user_id, 'cb_jwt_revoked_before', time() );
 	}
 }
+
+if ( ! class_exists( 'CB_JWT', false ) ) { class_alias( 'Carmilla_Bridge_JWT', 'CB_JWT' ); }

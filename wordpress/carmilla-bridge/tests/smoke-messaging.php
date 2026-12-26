@@ -24,6 +24,9 @@ function get_option($key, $default = false) {
 
 function esc_html($str) { return htmlspecialchars($str); }
 function sanitize_text_field($str) { return trim(strip_tags($str)); }
+function sanitize_key($key) { return preg_replace('/[^a-z0-9_\-]/', '', strtolower((string) $key)); }
+function wp_parse_url($url, $component = -1) { return parse_url($url, $component); }
+function wp_json_encode($data, $options = 0, $depth = 512) { return json_encode($data, $options, $depth); }
 function wp_kses_post($str) { return strip_tags($str, '<b><i><strong><em><a>'); }
 
 $GLOBALS['remote_requests'] = [];
@@ -76,14 +79,28 @@ if (is_wp_error($result) && strpos($result->get_error_message(), 'HTTPS') !== fa
     exit(1);
 }
 
+// Test 1b: SSRF Defense (HTTPS loopback must also be rejected)
+echo "Test 1b: SSRF Defense (HTTPS Loopback)...\n";
+$GLOBALS['wp_options']['carmilla_message_settings']['sms_api_url'] = 'https://127.0.0.1/internal';
+$result = CB_SMS_HTTP_Adapter::send('09123456789', 'test');
+if (is_wp_error($result) && $result->get_error_code() === 'invalid_config') {
+    echo "PASS: HTTPS loopback rejected by validate_outbound_url.\n";
+} else {
+    echo "FAIL: HTTPS loopback SSRF check failed.\n";
+    exit(1);
+}
+
 // Test 2: Valid HTTPS Request & Masking
 echo "Test 2: Valid HTTPS Request and Masking...\n";
 $GLOBALS['wp_options']['carmilla_message_settings']['sms_api_url'] = 'https://api.sms.com/send';
 $result = CB_SMS_HTTP_Adapter::send('09123456789', 'test');
-if ($result['success'] === true && $result['masked_key_used'] === 'fake***') {
+if (!is_wp_error($result) && is_array($result) && ($result['success'] ?? false) === true && ($result['masked_key_used'] ?? '') === 'fake***') {
     echo "PASS: Sent successfully with masked key.\n";
 } else {
     echo "FAIL: Valid request failed.\n";
+    if (is_wp_error($result)) {
+        echo "  WP_Error(" . $result->get_error_code() . "): " . $result->get_error_message() . "\n";
+    }
     exit(1);
 }
 
