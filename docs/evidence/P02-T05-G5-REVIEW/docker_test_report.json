@@ -1,0 +1,75 @@
+{
+  "runAt": "2026-12-26T07:12:56.655Z",
+  "headSha": "de116ce443d5f0078ff786056c7732f62f2a9249",
+  "environment": {
+    "dbContainer": "carmilla-g5-db-1798269176592",
+    "wpContainer": "carmilla-g5-wp-1798269176592",
+    "tablePrefix": "qa_a7d84b12a888_",
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204"
+  },
+  "package": {
+    "zipSha256": "87aab64278cfaf45d1b02dad5211ed427a1e7e862ee0763dc539301ce35539e6",
+    "packOut": "PACKED=164"
+  },
+  "suite013": {
+    "command": "docker exec carmilla-g5-wp-1798269176592 php /tmp/test-settlement-ledger-013.php",
+    "exitCode": 0,
+    "passedCount": 15,
+    "failedCount": 0,
+    "stdout": "PASS: SettlementLedgerService class is loaded\nPASS: Settlement record persists cleanly\nPASS: Separates exact integer gross (500000), fee (5000), reserve (25000), net (470000), and date (2026-12-14)\nPASS: Intent transitions to SETTLED on settlement record\nPASS: Duplicate (intent_id, batch_id) is idempotent without double row\nPASS: Rejects settlement where fee + reserve exceeds gross IRR\nPASS: CSV fallback import settles matching row and flags gross mismatch row instead of corrupting ledger\nPASS: CSV gross drift queued cleanly into mismatch queue\nPASS: Ledger dashboard separates daily and overall gross, fee, reserve, and net totals\nPASS: CSV export emits canonical separate columns with exact IRR figures and date\nPASS: Non-admin denied from /api/admin/payments/settlements\nPASS: Admin GET /api/admin/payments/settlements returns dashboard payload\nPASS: Admin GET /api/admin/payments/settlements/export returns CSV fallback\nPASS: Admin POST /api/admin/payments/settlements creates settlement entry\nPASS: Shared wp-admin page renders Settlement Ledger dashboard & CSV fallback controls\nALL P05-PAYMENT-OPS-013 TESTS PASSED\n",
+    "stderr": ""
+  },
+  "probe": {
+    "exitCode": 0,
+    "data": {
+      "import_by_intent_id": {
+        "importedCount": 1,
+        "mismatchCount": 0
+      },
+      "import_by_provider_authority": {
+        "importedCount": 1,
+        "mismatchCount": 0
+      },
+      "import_by_order_id": {
+        "importedCount": 1,
+        "mismatchCount": 0
+      },
+      "idempotency_conflict": {
+        "is_wp_error": true,
+        "code": "IDEMPOTENCY_CONFLICT",
+        "status": 409
+      },
+      "settled_event_rows_for_intent": 1,
+      "concurrency": {
+        "w1_locked_before_w2_started": true,
+        "distinct_conn_ids": true,
+        "worker1": {
+          "worker": "hold",
+          "conn_id": 12,
+          "ok": true
+        },
+        "worker2": {
+          "worker": "contend",
+          "conn_id": 14,
+          "ok": false,
+          "error_code": "LOCK_CONTENTION",
+          "status": 423,
+          "elapsed_ms": 0
+        },
+        "after_release_ok": true,
+        "replay_duplicate": true,
+        "settlement_rows": 1,
+        "settled_event_rows": 1
+      },
+      "pass": true
+    },
+    "stderr": ""
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  },
+  "exitCode": 0
+}
