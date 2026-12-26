@@ -243,7 +243,15 @@ val dataModule = module {
         AdminBundleRepositoryImpl(get(), getOrNull<FeatureUseCaseGuard>())
     }
 
-    single { TokenManager(settings = createTokenSettings(get()), namespace = get()) }
+    single {
+        TokenManager(
+            settings = createTokenSettings(get()),
+            namespace = get(),
+            onNamespaceChanged = { previous, _ ->
+                getOrNull<com.kazemieh.config.capabilities.InMemoryLastKnownGoodManifestCache>()?.invalidate(previous)
+            }
+        )
+    }
     single<TokenProvider> { get<TokenManager>() }
 
 }
