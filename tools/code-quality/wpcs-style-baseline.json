@@ -15484,7 +15484,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 92,
+      "line": 100,
       "column": 16,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 12 spaces but found 1 space",
@@ -15493,7 +15493,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 94,
+      "line": 102,
       "column": 16,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 13 spaces but found 2 spaces",
@@ -15502,8 +15502,8 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 95,
-      "column": 34,
+      "line": 103,
+      "column": 32,
       "source": "WordPress.PHP.YodaConditions.NotYoda",
       "message": "Use Yoda Condition checks, you must.",
       "type": "ERROR",
@@ -15511,7 +15511,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 100,
+      "line": 114,
       "column": 13,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function requires_purchase()",
@@ -15520,7 +15520,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 104,
+      "line": 118,
       "column": 13,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function session_minutes()",
@@ -15529,7 +15529,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 109,
+      "line": 123,
       "column": 19,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function slot_id()",
@@ -15538,7 +15538,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 113,
+      "line": 127,
       "column": 19,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function decode_slot()",
@@ -15547,7 +15547,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 117,
+      "line": 131,
       "column": 13,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function slot_dtos()",
@@ -15556,7 +15556,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 118,
+      "line": 132,
       "column": 18,
       "source": "Generic.Formatting.MultipleStatementAlignment.IncorrectWarning",
       "message": "Equals sign not aligned correctly; expected 1 space but found 2 spaces",
@@ -15565,7 +15565,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 119,
+      "line": 133,
       "column": 22,
       "source": "WordPress.PHP.YodaConditions.NotYoda",
       "message": "Use Yoda Condition checks, you must.",
@@ -15574,7 +15574,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 119,
+      "line": 133,
       "column": 33,
       "source": "Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace",
       "message": "Newline required after opening brace",
@@ -15583,7 +15583,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 126,
+      "line": 140,
       "column": 18,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 4 spaces but found 2 spaces",
@@ -15592,7 +15592,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 140,
+      "line": 154,
       "column": 13,
       "source": "Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed",
       "message": "The method parameter $uid is never used",
@@ -15601,7 +15601,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 140,
+      "line": 154,
       "column": 13,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function therapist_summary()",
@@ -15610,7 +15610,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 141,
+      "line": 155,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 4 spaces but found 3 spaces",
@@ -15619,7 +15619,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 142,
+      "line": 156,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
@@ -15628,7 +15628,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 144,
+      "line": 158,
       "column": 21,
       "source": "WordPress.PHP.YodaConditions.NotYoda",
       "message": "Use Yoda Condition checks, you must.",
@@ -15637,7 +15637,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 144,
+      "line": 158,
       "column": 32,
       "source": "Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace",
       "message": "Newline required after opening brace",
@@ -15646,7 +15646,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 149,
+      "line": 163,
       "column": 80,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -15655,7 +15655,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 150,
+      "line": 164,
       "column": 80,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -15664,7 +15664,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 154,
+      "line": 168,
       "column": 43,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -15673,7 +15673,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 161,
+      "line": 175,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.WrongStyle",
       "message": "You must use \"/**\" style comments for a function comment",
@@ -15682,7 +15682,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 163,
+      "line": 177,
       "column": 116,
       "source": "WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound",
       "message": "When a multi-item array is declared with explicit keys, each value should start on a new line.",
@@ -15691,7 +15691,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 167,
+      "line": 181,
       "column": 27,
       "source": "WordPress.PHP.YodaConditions.NotYoda",
       "message": "Use Yoda Condition checks, you must.",
@@ -15700,7 +15700,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 167,
+      "line": 181,
       "column": 38,
       "source": "Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace",
       "message": "Newline required after opening brace",
@@ -15709,7 +15709,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 173,
+      "line": 187,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function therapist_detail()",
@@ -15718,7 +15718,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 178,
+      "line": 192,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 4 spaces but found 3 spaces",
@@ -15727,7 +15727,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 179,
+      "line": 193,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 3 spaces but found 2 spaces",
@@ -15736,7 +15736,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 180,
+      "line": 194,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
@@ -15745,7 +15745,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 182,
+      "line": 196,
       "column": 21,
       "source": "WordPress.PHP.YodaConditions.NotYoda",
       "message": "Use Yoda Condition checks, you must.",
@@ -15754,7 +15754,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 182,
+      "line": 196,
       "column": 32,
       "source": "Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace",
       "message": "Newline required after opening brace",
@@ -15763,190 +15763,10 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 183,
+      "line": 197,
       "column": 16,
       "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
       "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 184,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 21 space(s) between \"'id'\" and double arrow, but found 20.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 185,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 19 space(s) between \"'name'\" and double arrow, but found 18.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 186,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 19 space(s) between \"'slug'\" and double arrow, but found 18.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 187,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 14 space(s) between \"'specialty'\" and double arrow, but found 13.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 187,
-      "column": 83,
-      "source": "Universal.Operators.DisallowShortTernary.Found",
-      "message": "Using short ternaries is not allowed as they are rarely used correctly",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 188,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 20 space(s) between \"'bio'\" and double arrow, but found 19.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 188,
-      "column": 82,
-      "source": "Universal.Operators.DisallowShortTernary.Found",
-      "message": "Using short ternaries is not allowed as they are rarely used correctly",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 188,
-      "column": 104,
-      "source": "Universal.Operators.DisallowShortTernary.Found",
-      "message": "Using short ternaries is not allowed as they are rarely used correctly",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 189,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 15 space(s) between \"'photoUrl'\" and double arrow, but found 14.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 189,
-      "column": 82,
-      "source": "Universal.Operators.DisallowShortTernary.Found",
-      "message": "Using short ternaries is not allowed as they are rarely used correctly",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 190,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 11 space(s) between \"'sessionPrice'\" and double arrow, but found 10.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 192,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 18 space(s) between \"'slots'\" and double arrow, but found 17.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 193,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 7 space(s) between \"'requiresPurchase'\" and double arrow, but found 6.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 194,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 12 space(s) between \"'productSlug'\" and double arrow, but found 11.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 194,
-      "column": 46,
-      "source": "Universal.Operators.DisallowShortTernary.Found",
-      "message": "Using short ternaries is not allowed as they are rarely used correctly",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 195,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 17 space(s) between \"'isPaid'\" and double arrow, but found 16.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 196,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 19 space(s) between \"'mode'\" and double arrow, but found 18.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 196,
-      "column": 78,
-      "source": "Universal.Operators.DisallowShortTernary.Found",
-      "message": "Using short ternaries is not allowed as they are rarely used correctly",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 197,
-      "column": 37,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 15 space(s) between \"'location'\" and double arrow, but found 14.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 197,
-      "column": 82,
-      "source": "Universal.Operators.DisallowShortTernary.Found",
-      "message": "Using short ternaries is not allowed as they are rarely used correctly",
       "type": "ERROR",
       "count": 1
     },
@@ -15955,13 +15775,193 @@
       "line": 198,
       "column": 37,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 14 space(s) between \"'productId'\" and double arrow, but found 13.",
+      "message": "Array double arrow not aligned correctly; expected 21 space(s) between \"'id'\" and double arrow, but found 20.",
       "type": "WARNING",
       "count": 1
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
       "line": 199,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 19 space(s) between \"'name'\" and double arrow, but found 18.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 200,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 19 space(s) between \"'slug'\" and double arrow, but found 18.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 201,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 14 space(s) between \"'specialty'\" and double arrow, but found 13.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 201,
+      "column": 83,
+      "source": "Universal.Operators.DisallowShortTernary.Found",
+      "message": "Using short ternaries is not allowed as they are rarely used correctly",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 202,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 20 space(s) between \"'bio'\" and double arrow, but found 19.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 202,
+      "column": 82,
+      "source": "Universal.Operators.DisallowShortTernary.Found",
+      "message": "Using short ternaries is not allowed as they are rarely used correctly",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 202,
+      "column": 104,
+      "source": "Universal.Operators.DisallowShortTernary.Found",
+      "message": "Using short ternaries is not allowed as they are rarely used correctly",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 203,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 15 space(s) between \"'photoUrl'\" and double arrow, but found 14.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 203,
+      "column": 82,
+      "source": "Universal.Operators.DisallowShortTernary.Found",
+      "message": "Using short ternaries is not allowed as they are rarely used correctly",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 204,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 11 space(s) between \"'sessionPrice'\" and double arrow, but found 10.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 206,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 18 space(s) between \"'slots'\" and double arrow, but found 17.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 207,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 7 space(s) between \"'requiresPurchase'\" and double arrow, but found 6.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 208,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 12 space(s) between \"'productSlug'\" and double arrow, but found 11.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 208,
+      "column": 46,
+      "source": "Universal.Operators.DisallowShortTernary.Found",
+      "message": "Using short ternaries is not allowed as they are rarely used correctly",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 209,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 17 space(s) between \"'isPaid'\" and double arrow, but found 16.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 210,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 19 space(s) between \"'mode'\" and double arrow, but found 18.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 210,
+      "column": 78,
+      "source": "Universal.Operators.DisallowShortTernary.Found",
+      "message": "Using short ternaries is not allowed as they are rarely used correctly",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 211,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 15 space(s) between \"'location'\" and double arrow, but found 14.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 211,
+      "column": 82,
+      "source": "Universal.Operators.DisallowShortTernary.Found",
+      "message": "Using short ternaries is not allowed as they are rarely used correctly",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 212,
+      "column": 37,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 14 space(s) between \"'productId'\" and double arrow, but found 13.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 213,
       "column": 11,
       "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
       "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
@@ -15970,7 +15970,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 202,
+      "line": 216,
       "column": 13,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function product_id_for_slug()",
@@ -15979,7 +15979,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 212,
+      "line": 226,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.WrongStyle",
       "message": "You must use \"/**\" style comments for a function comment",
@@ -15988,7 +15988,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 220,
+      "line": 234,
       "column": 23,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 3 spaces but found 1 space",
@@ -15997,7 +15997,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 229,
+      "line": 243,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function cancel()",
@@ -16006,7 +16006,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 233,
+      "line": 247,
       "column": 23,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 3 spaces but found 1 space",
@@ -16015,7 +16015,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 242,
+      "line": 256,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function my_appointments()",
@@ -16024,7 +16024,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 244,
+      "line": 258,
       "column": 18,
       "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
       "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
@@ -16033,7 +16033,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 252,
+      "line": 266,
       "column": 11,
       "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
       "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
@@ -16042,7 +16042,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 253,
+      "line": 267,
       "column": 14,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 3 spaces but found 1 space",
@@ -16051,7 +16051,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 260,
+      "line": 274,
       "column": 13,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function appointment_dto()",
@@ -16060,7 +16060,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 263,
+      "line": 277,
       "column": 65,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -16069,7 +16069,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 264,
+      "line": 278,
       "column": 68,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -16078,7 +16078,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 265,
+      "line": 279,
       "column": 38,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -16087,7 +16087,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 267,
+      "line": 281,
       "column": 32,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 16 space(s) between \"'id'\" and double arrow, but found 15.",
@@ -16096,7 +16096,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 268,
+      "line": 282,
       "column": 32,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 5 space(s) between \"'therapistName'\" and double arrow, but found 4.",
@@ -16105,7 +16105,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 269,
+      "line": 283,
       "column": 81,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -16114,7 +16114,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 270,
+      "line": 284,
       "column": 32,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 12 space(s) between \"'status'\" and double arrow, but found 11.",
@@ -16123,7 +16123,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 271,
+      "line": 285,
       "column": 32,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 10 space(s) between \"'dayLabel'\" and double arrow, but found 9.",
@@ -16132,7 +16132,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 272,
+      "line": 286,
       "column": 32,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 9 space(s) between \"'timeLabel'\" and double arrow, but found 8.",
@@ -16141,7 +16141,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 273,
+      "line": 287,
       "column": 32,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 6 space(s) between \"'videoRoomUrl'\" and double arrow, but found 5.",
@@ -16150,7 +16150,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 274,
+      "line": 288,
       "column": 32,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 11 space(s) between \"'canJoin'\" and double arrow, but found 10.",
@@ -16159,7 +16159,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 274,
+      "line": 288,
       "column": 43,
       "source": "WordPress.PHP.YodaConditions.NotYoda",
       "message": "Use Yoda Condition checks, you must.",
@@ -16168,7 +16168,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 275,
+      "line": 289,
       "column": 32,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 13 space(s) between \"'notes'\" and double arrow, but found 12.",
@@ -16177,7 +16177,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 275,
+      "line": 289,
       "column": 80,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -16186,7 +16186,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 276,
+      "line": 290,
       "column": 32,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 14 space(s) between \"'mode'\" and double arrow, but found 13.",
@@ -16195,7 +16195,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 276,
+      "line": 290,
       "column": 74,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -16204,7 +16204,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 280,
+      "line": 294,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function receipt()",
@@ -16213,7 +16213,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 282,
+      "line": 296,
       "column": 42,
       "source": "WordPress.PHP.YodaConditions.NotYoda",
       "message": "Use Yoda Condition checks, you must.",
@@ -16222,7 +16222,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 288,
+      "line": 302,
       "column": 16,
       "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
       "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
@@ -16231,7 +16231,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 292,
+      "line": 306,
       "column": 85,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -16240,7 +16240,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 293,
+      "line": 307,
       "column": 80,
       "source": "Universal.Operators.DisallowShortTernary.Found",
       "message": "Using short ternaries is not allowed as they are rarely used correctly",
@@ -16249,7 +16249,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 297,
+      "line": 311,
       "column": 11,
       "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
       "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
@@ -16258,7 +16258,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 302,
+      "line": 316,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.WrongStyle",
       "message": "You must use \"/**\" style comments for a function comment",
@@ -16267,7 +16267,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 318,
+      "line": 332,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function mood_history()",
@@ -16276,7 +16276,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 322,
+      "line": 336,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function my_journal()",
@@ -16285,7 +16285,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 326,
+      "line": 340,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function add_journal()",
@@ -16294,7 +16294,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 331,
+      "line": 345,
       "column": 36,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 20 space(s) between \"'id'\" and double arrow, but found 19.",
@@ -16303,7 +16303,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 332,
+      "line": 346,
       "column": 36,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 15 space(s) between \"'content'\" and double arrow, but found 14.",
@@ -16312,7 +16312,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 334,
+      "line": 348,
       "column": 36,
       "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
       "message": "Array double arrow not aligned correctly; expected 13 space(s) between \"'createdAt'\" and double arrow, but found 12.",
@@ -16321,7 +16321,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 341,
+      "line": 355,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function delete_journal()",
@@ -16330,7 +16330,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 344,
+      "line": 358,
       "column": 17,
       "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
       "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
@@ -16339,7 +16339,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 344,
+      "line": 358,
       "column": 31,
       "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
       "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
@@ -16348,7 +16348,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 344,
+      "line": 358,
       "column": 85,
       "source": "PEAR.Functions.FunctionCallSignature.MultipleArguments",
       "message": "Only one argument is allowed per line in a multi-line function call",
@@ -16357,7 +16357,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 346,
+      "line": 360,
       "column": 11,
       "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
       "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
@@ -16366,7 +16366,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 346,
+      "line": 360,
       "column": 13,
       "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
       "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
@@ -16375,7 +16375,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 351,
+      "line": 365,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function my_homework()",
@@ -16384,7 +16384,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 355,
+      "line": 369,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function complete_homework()",
@@ -16393,7 +16393,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 356,
+      "line": 370,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 3 spaces but found 2 spaces",
@@ -16402,7 +16402,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 357,
+      "line": 371,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 4 spaces but found 3 spaces",
@@ -16411,7 +16411,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 358,
+      "line": 372,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
@@ -16420,7 +16420,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 377,
+      "line": 391,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.WrongStyle",
       "message": "You must use \"/**\" style comments for a function comment",
@@ -16429,7 +16429,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 378,
+      "line": 392,
       "column": 14,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 6 spaces but found 1 space",
@@ -16438,7 +16438,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 379,
+      "line": 393,
       "column": 14,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 6 spaces but found 1 space",
@@ -16447,7 +16447,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 380,
+      "line": 394,
       "column": 21,
       "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
       "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
@@ -16456,7 +16456,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 388,
+      "line": 402,
       "column": 11,
       "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
       "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
@@ -16465,7 +16465,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 389,
+      "line": 403,
       "column": 14,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
       "message": "Equals sign not aligned with surrounding assignments; expected 6 spaces but found 1 space",
@@ -16474,7 +16474,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 401,
+      "line": 415,
       "column": 12,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function send_message()",
@@ -16483,7 +16483,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 405,
+      "line": 419,
       "column": 20,
       "source": "WordPress.PHP.YodaConditions.NotYoda",
       "message": "Use Yoda Condition checks, you must.",
@@ -16492,7 +16492,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 409,
+      "line": 423,
       "column": 17,
       "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
       "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
@@ -16501,7 +16501,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 416,
+      "line": 430,
       "column": 11,
       "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
       "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
@@ -16510,7 +16510,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 418,
+      "line": 432,
       "column": 16,
       "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
       "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
@@ -16519,7 +16519,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 423,
+      "line": 437,
       "column": 12,
       "source": "PEAR.Functions.FunctionCallSignature.MultipleArguments",
       "message": "Only one argument is allowed per line in a multi-line function call",
@@ -16528,89 +16528,8 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 423,
+      "line": 437,
       "column": 16,
-      "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
-      "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 426,
-      "column": 12,
-      "source": "Squiz.Commenting.FunctionComment.Missing",
-      "message": "Missing doc comment for function messaging_status()",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 427,
-      "column": 15,
-      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 6 spaces but found 2 spaces",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 428,
-      "column": 15,
-      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 6 spaces but found 2 spaces",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 429,
-      "column": 15,
-      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 5 spaces but found 1 space",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 429,
-      "column": 149,
-      "source": "WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound",
-      "message": "When a multi-item array is declared with explicit keys, each value should start on a new line.",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 431,
-      "column": 16,
-      "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
-      "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 432,
-      "column": 36,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 11 space(s) between \"'therapistId'\" and double arrow, but found 10.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 433,
-      "column": 36,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 16 space(s) between \"'active'\" and double arrow, but found 15.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 435,
-      "column": 11,
       "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
       "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
       "type": "ERROR",
@@ -16620,8 +16539,8 @@
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
       "line": 440,
       "column": 12,
-      "source": "Squiz.Commenting.FunctionComment.WrongStyle",
-      "message": "You must use \"/**\" style comments for a function comment",
+      "source": "Squiz.Commenting.FunctionComment.Missing",
+      "message": "Missing doc comment for function messaging_status()",
       "type": "ERROR",
       "count": 1
     },
@@ -16630,7 +16549,7 @@
       "line": 441,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 3 spaces but found 2 spaces",
+      "message": "Equals sign not aligned with surrounding assignments; expected 6 spaces but found 2 spaces",
       "type": "WARNING",
       "count": 1
     },
@@ -16639,7 +16558,7 @@
       "line": 442,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
+      "message": "Equals sign not aligned with surrounding assignments; expected 6 spaces but found 2 spaces",
       "type": "WARNING",
       "count": 1
     },
@@ -16648,194 +16567,23 @@
       "line": 443,
       "column": 15,
       "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
+      "message": "Equals sign not aligned with surrounding assignments; expected 5 spaces but found 1 space",
       "type": "WARNING",
       "count": 1
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 444,
-      "column": 15,
-      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 4 spaces but found 3 spaces",
-      "type": "WARNING",
+      "line": 443,
+      "column": 149,
+      "source": "WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound",
+      "message": "When a multi-item array is declared with explicit keys, each value should start on a new line.",
+      "type": "ERROR",
       "count": 1
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
       "line": 445,
-      "column": 15,
-      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 447,
-      "column": 32,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 16 space(s) between \"'id'\" and double arrow, but found 15.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 448,
-      "column": 32,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 3 space(s) between \"'fromTherapistId'\" and double arrow, but found 2.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 450,
-      "column": 32,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 5 space(s) between \"'toTherapistId'\" and double arrow, but found 4.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 451,
-      "column": 32,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 3 space(s) between \"'toTherapistName'\" and double arrow, but found 2.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 452,
-      "column": 32,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 12 space(s) between \"'reason'\" and double arrow, but found 11.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 453,
-      "column": 32,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 12 space(s) between \"'status'\" and double arrow, but found 11.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 454,
-      "column": 32,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 9 space(s) between \"'adminNote'\" and double arrow, but found 8.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 455,
-      "column": 32,
-      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
-      "message": "Array double arrow not aligned correctly; expected 9 space(s) between \"'createdAt'\" and double arrow, but found 8.",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 462,
-      "column": 12,
-      "source": "Squiz.Commenting.FunctionComment.Missing",
-      "message": "Missing doc comment for function my_switches()",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 468,
-      "column": 12,
-      "source": "Squiz.Commenting.FunctionComment.WrongStyle",
-      "message": "You must use \"/**\" style comments for a function comment",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 472,
-      "column": 12,
-      "source": "Squiz.Commenting.FunctionComment.Missing",
-      "message": "Missing doc comment for function submit_match()",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 473,
       "column": 16,
-      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 3 spaces but found 2 spaces",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 474,
-      "column": 16,
-      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 4 spaces but found 3 spaces",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 475,
-      "column": 16,
-      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
-      "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
-      "type": "WARNING",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 475,
-      "column": 116,
-      "source": "WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound",
-      "message": "When a multi-item array is declared with explicit keys, each value should start on a new line.",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 482,
-      "column": 31,
-      "source": "WordPress.PHP.YodaConditions.NotYoda",
-      "message": "Use Yoda Condition checks, you must.",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 482,
-      "column": 42,
-      "source": "Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace",
-      "message": "Newline required after opening brace",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 483,
-      "column": 84,
-      "source": "WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound",
-      "message": "When a multi-item array is declared with explicit keys, each value should start on a new line.",
-      "type": "ERROR",
-      "count": 1
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 486,
-      "column": 9,
       "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
       "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
       "type": "ERROR",
@@ -16843,16 +16591,25 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 486,
-      "column": 25,
-      "source": "PEAR.Functions.FunctionCallSignature.MultipleArguments",
-      "message": "Only one argument is allowed per line in a multi-line function call",
-      "type": "ERROR",
+      "line": 446,
+      "column": 36,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 11 space(s) between \"'therapistId'\" and double arrow, but found 10.",
+      "type": "WARNING",
       "count": 1
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 488,
+      "line": 447,
+      "column": 36,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 16 space(s) between \"'active'\" and double arrow, but found 15.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 449,
       "column": 11,
       "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
       "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
@@ -16861,7 +16618,250 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 492,
+      "line": 454,
+      "column": 12,
+      "source": "Squiz.Commenting.FunctionComment.WrongStyle",
+      "message": "You must use \"/**\" style comments for a function comment",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 455,
+      "column": 15,
+      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
+      "message": "Equals sign not aligned with surrounding assignments; expected 3 spaces but found 2 spaces",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 456,
+      "column": 15,
+      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
+      "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 457,
+      "column": 15,
+      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
+      "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 458,
+      "column": 15,
+      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
+      "message": "Equals sign not aligned with surrounding assignments; expected 4 spaces but found 3 spaces",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 459,
+      "column": 15,
+      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
+      "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 461,
+      "column": 32,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 16 space(s) between \"'id'\" and double arrow, but found 15.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 462,
+      "column": 32,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 3 space(s) between \"'fromTherapistId'\" and double arrow, but found 2.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 464,
+      "column": 32,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 5 space(s) between \"'toTherapistId'\" and double arrow, but found 4.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 465,
+      "column": 32,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 3 space(s) between \"'toTherapistName'\" and double arrow, but found 2.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 466,
+      "column": 32,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 12 space(s) between \"'reason'\" and double arrow, but found 11.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 467,
+      "column": 32,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 12 space(s) between \"'status'\" and double arrow, but found 11.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 468,
+      "column": 32,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 9 space(s) between \"'adminNote'\" and double arrow, but found 8.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 469,
+      "column": 32,
+      "source": "WordPress.Arrays.MultipleStatementAlignment.DoubleArrowNotAligned",
+      "message": "Array double arrow not aligned correctly; expected 9 space(s) between \"'createdAt'\" and double arrow, but found 8.",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 476,
+      "column": 12,
+      "source": "Squiz.Commenting.FunctionComment.Missing",
+      "message": "Missing doc comment for function my_switches()",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 482,
+      "column": 12,
+      "source": "Squiz.Commenting.FunctionComment.WrongStyle",
+      "message": "You must use \"/**\" style comments for a function comment",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 486,
+      "column": 12,
+      "source": "Squiz.Commenting.FunctionComment.Missing",
+      "message": "Missing doc comment for function submit_match()",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 487,
+      "column": 16,
+      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
+      "message": "Equals sign not aligned with surrounding assignments; expected 3 spaces but found 2 spaces",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 488,
+      "column": 16,
+      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
+      "message": "Equals sign not aligned with surrounding assignments; expected 4 spaces but found 3 spaces",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 489,
+      "column": 16,
+      "source": "Generic.Formatting.MultipleStatementAlignment.NotSameWarning",
+      "message": "Equals sign not aligned with surrounding assignments; expected 2 spaces but found 1 space",
+      "type": "WARNING",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 489,
+      "column": 116,
+      "source": "WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound",
+      "message": "When a multi-item array is declared with explicit keys, each value should start on a new line.",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 496,
+      "column": 31,
+      "source": "WordPress.PHP.YodaConditions.NotYoda",
+      "message": "Use Yoda Condition checks, you must.",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 496,
+      "column": 42,
+      "source": "Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace",
+      "message": "Newline required after opening brace",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 497,
+      "column": 84,
+      "source": "WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound",
+      "message": "When a multi-item array is declared with explicit keys, each value should start on a new line.",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 500,
+      "column": 9,
+      "source": "PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket",
+      "message": "Opening parenthesis of a multi-line function call must be the last content on the line",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 500,
+      "column": 25,
+      "source": "PEAR.Functions.FunctionCallSignature.MultipleArguments",
+      "message": "Only one argument is allowed per line in a multi-line function call",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 502,
+      "column": 11,
+      "source": "PEAR.Functions.FunctionCallSignature.CloseBracketLine",
+      "message": "Closing parenthesis of a multi-line function call must be on a line by itself",
+      "type": "ERROR",
+      "count": 1
+    },
+    {
+      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
+      "line": 506,
       "column": 5,
       "source": "Squiz.Commenting.FunctionComment.MissingParamTag",
       "message": "Doc comment for parameter \"$haystack\" missing",
@@ -16870,7 +16870,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 492,
+      "line": 506,
       "column": 5,
       "source": "Squiz.Commenting.FunctionComment.MissingParamTag",
       "message": "Doc comment for parameter \"$tags\" missing",
@@ -16879,7 +16879,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 497,
+      "line": 511,
       "column": 23,
       "source": "WordPress.PHP.YodaConditions.NotYoda",
       "message": "Use Yoda Condition checks, you must.",
@@ -16888,7 +16888,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 498,
+      "line": 512,
       "column": 23,
       "source": "Universal.Operators.DisallowStandalonePostIncrementDecrement.PostIncrementFound",
       "message": "Stand-alone post-increment statement found. Use pre-increment instead: ++$score.",
@@ -16897,7 +16897,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 506,
+      "line": 520,
       "column": 13,
       "source": "Squiz.Commenting.FunctionComment.WrongStyle",
       "message": "You must use \"/**\" style comments for a function comment",
@@ -16906,7 +16906,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 511,
+      "line": 525,
       "column": 13,
       "source": "Squiz.Commenting.FunctionComment.Missing",
       "message": "Missing doc comment for function next_seq()",
@@ -16915,7 +16915,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 518,
+      "line": 532,
       "column": 56,
       "source": "Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace",
       "message": "Newline required after opening brace",
