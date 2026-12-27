@@ -1,6 +1,6 @@
 # P02-T05-FOLLOWUP-MIGRATION-IMPORT — پیگیری ۲۹ یافتهٔ `G10-OWNERSHIP-INDEX-MIGRATION`
 
-- **وضعیت:** `READY`
+- **وضعیت:** `DONE`
 - **مالک / فاز:** Core Platform & Migration Owner (`P04`)
 - **اندازه:** `M`
 - **پیش‌نیازها:** `P02-T05-FOLLOWUP-CLINIC` (برای رفع ریشه‌ای `.gitattributes` در سطح مخزن)
@@ -18,4 +18,5 @@
 
 ## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
 
-وضعیت جاری `TODO` برای بازتولیدپذیری گیت است. فایل مانیفست با `CRLF` checkout می‌شود و هش ثبت‌شده برای فایل `LF` را ندارد. تصویب استثناها در رکورد تصمیم ثبت است. [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)
+- وضعیت جاری: `DONE`. روی کامیت `5b6d21a5` تحت `core.autocrlf=true`، مانیفست ۲۹ موردی با `i/lf w/lf attr/text eol=lf` و هش دقیق `a234247a54b52ef5e5f9c8376bd91f6c14023fc77103d684a91c719298e21130` تأیید شد و `node tools/code-quality/test_plugin_check_baseline.cjs` با خروج `0` (**۱۹/۱۹ پاس**) اجرا گردید.
+- شواهد: [summary.md](../evidence/P02-T05-FOLLOWUP-MIGRATION-IMPORT/summary.md)

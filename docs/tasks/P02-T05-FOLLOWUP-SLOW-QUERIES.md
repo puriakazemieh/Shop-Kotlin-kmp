@@ -1,6 +1,6 @@
 # P02-T05-FOLLOWUP-SLOW-QUERIES — پیگیری ۳۵ یافتهٔ `OTHER-META-QUERY`
 
-- **وضعیت:** `TODO`
+- **وضعیت:** `DONE`
 - **مالک / فاز:** Core/Payment/Clinic Domain Owners (`P04` / `P05`)
 - **اندازه:** `M`
 - **پیش‌نیازها:** `P02-T05-FOLLOWUP-CLINIC` (برای رفع ریشه‌ای `.gitattributes` در سطح مخزن)
@@ -17,4 +17,5 @@
 
 ## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
 
-وضعیت جاری `TODO` برای بازتولیدپذیری گیت است. فایل مانیفست با `CRLF` checkout می‌شود و هش ثبت‌شده برای فایل `LF` را ندارد. تصویب استثناها در رکورد تصمیم ثبت است. [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)
+- وضعیت جاری: `DONE`. روی کامیت `5b6d21a5` تحت `core.autocrlf=true`، مانیفست ۳۵ موردی با `i/lf w/lf attr/text eol=lf` و هش دقیق `95b51f3d402fc47d0c578ebd70ce28eb4726c60d613be45db143b39a3987af8b` تأیید شد و `node tools/code-quality/test_plugin_check_baseline.cjs` با خروج `0` (**۱۹/۱۹ پاس**) اجرا گردید.
+- شواهد: [summary.md](../evidence/P02-T05-FOLLOWUP-SLOW-QUERIES/summary.md)

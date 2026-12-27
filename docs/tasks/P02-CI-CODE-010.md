@@ -48,7 +48,7 @@ P02-CI-CODE-010
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P02 / CI / CODE
 - Priority/Risk/Size: P1/MEDIUM / L (decomposed into 010A then 010B then 010C)
 - Owner: AI
@@ -160,4 +160,9 @@ This card spans Kotlin lint/detekt, PHP WPCS, Plugin Check, Theme Check and an e
 
 ## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
 
-وضعیت جاری `TODO` است. اجرای GitHub روی Linux پاس شد. آزمون baseline روی checkout معمول Windows با خطای SHA-256 برای مانیفست‌های مصوب جدید متوقف می‌شود. [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)
+- وضعیت جاری: `AWAITING_MANUAL_QA`.
+- اصلاح CRLF در `.gitattributes` روی کامیت `5b6d21a5` تأیید شد و هر چهار کارت پیگیری `P02-T05-FOLLOWUP-*` تحت `core.autocrlf=true` با `i/lf w/lf attr/text eol=lf`، هش‌های دقیق و **۱۹/۱۹ پاس** در `test_plugin_check_baseline.cjs` بسته شدند.
+- `Theme Check baseline (23)` و `rhysd/actionlint:1.7.7` نیز در اجرای محلی پاس شدند.
+- مانع برای `DONE`: اجرای واقعی GitHub Actions (`WordPress Plugin Check`) پس از push کامیت `5b6d21a5` هنوز ثبت نشده است.
+- یافته‌های جداگانه (خارج از محدودهٔ CRLF): ۳۲ هشدار سبک `WPCS` در `wordpress/carmilla-bridge/assets/css/carmilla-public-scoped.css` و شکست `composer:2` zip builder پس از ساخت `/tmp/theme.zip`.
+- شواهد: [summary-20261227.md](../evidence/P02-CI-CODE-010/summary-20261227.md) · [گزارش ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)
