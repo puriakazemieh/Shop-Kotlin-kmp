@@ -48,7 +48,7 @@ P03-ANDROID-CODE-017
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P03 / ANDROID / CODE
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: BOTH
@@ -108,7 +108,7 @@ dimension backend فقط `wordpress/spring`؛ tenant config جدا
 - [x] خروجی با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [x] تست دستی واقعی build/profile روی دستگاه تا `P03-QA-MANUAL-020` عمداً انجام نشده است.
+- [ ] تست دستی واقعی build/profile روی دستگاه تا `P03-QA-MANUAL-020` عمداً انجام نشده است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -124,6 +124,12 @@ dimension backend فقط `wordpress/spring`؛ tenant config جدا
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+
+مدل دو پروفایل در کد مشترک وجود دارد. `androidApp/build.gradle.kts` همچنان یک dimension به نام `brand` و شش flavor قدیمی دارد. دو خروجی قابل‌نصب با BuildSpec صریح و مهاجرت مرحله‌ای شناسه‌های موجود باید اثبات شوند.
+
+[شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
+
 - Started at: 2026-08-26
 - Completed at: 2026-08-26
 - Changed files: `core/config/capabilities/src/commonMain/kotlin/com/kazemieh/config/capabilities/ConfigurationModels.kt`, `core/config/capabilities/src/commonMain/kotlin/com/kazemieh/config/capabilities/UrlResolvers.kt`, `composeApp/src/commonMain/kotlin/com/kazemieh/shop/App.kt`, `composeApp/src/commonMain/kotlin/com/kazemieh/shop/GeneratedLocalFeatureManifest.kt`, `core/config/capabilities/src/jvmTest/kotlin/com/kazemieh/config/capabilities/ConfigurationModelsTest.kt`

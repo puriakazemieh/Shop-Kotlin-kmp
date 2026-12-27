@@ -1,6 +1,6 @@
 # P03-MANIFEST-CODE-011B — client امن remote manifest
 
-- Status: DONE
+- Status: TODO
 - Owner: AI
 - Depends on: P03-MANIFEST-CODE-011A
 - Blocks: P03-MANIFEST-CODE-011C
@@ -21,6 +21,12 @@ client دریافت manifest tenant با timeout، ETag و decode/validation fai
 - Evidence در `docs/evidence/P03-MANIFEST-CODE-011B/` ثبت شود.
 
 ## تکمیل
+
+**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+
+اعتبارسنجی schema، backend، tenant و حالت میزبان پیاده شده است. فیلد `integrity` خوانده می‌شود ولی اعتبار امضا بررسی نمی‌شود و `issuedAt`، `expiresAt` و `minimumAppVersion` در پذیرش پاسخ به کار نمی‌روند. این بخش باید با قرارداد ADR-004 و `P03-T07` تطبیق داده شود.
+
+[شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 
 - Commands and exit codes: `.\gradlew.bat --no-daemon :core:config:capabilities:jvmTest` (exit 0, BUILD SUCCESSFUL).
 - Evidence paths: `docs/evidence/P03-MANIFEST-CODE-011B/summary.md`.

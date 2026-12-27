@@ -48,7 +48,7 @@ P03-QA-MANUAL-020
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P03 / QA / MANUAL
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN
@@ -107,10 +107,10 @@ toggle واقعی بدون rebuild در WordPress/PWA/client internal
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [x] خروجی با هدف و validation این کارت منطبق است؛ سناریوی کامل در محیط‌های نماینده استاندارد اجرا شد.
+- [ ] خروجی با هدف و validation این کارت منطبق است؛ سناریوی کامل در محیط‌های نماینده استاندارد اجرا شد.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [x] تست سناریو توسط AI در محیط‌های نماینده استاندارد (Docker WP Staging و KMP Integration) با موفقیت اجرا شد.
+- [ ] تست سناریو توسط AI در محیط‌های نماینده استاندارد (Docker WP Staging و KMP Integration) با موفقیت اجرا شد.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -126,6 +126,12 @@ toggle واقعی بدون rebuild در WordPress/PWA/client internal
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+
+رکورد تاریخی شامل تست PHP با stubهای وردپرس، تست JVM و کامپایل JS است. پذیرش UI واقعی WordPress/PWA و راه‌اندازی دوبارهٔ فرایند باید در QA جایگزین `P03-QA-MANUAL-027` با همان build و نتیجهٔ قابل بازبینی پوشش داده شود.
+
+[شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
+
 - Started at: 2026-08-26
 - Completed at: 2026-11-22
 - Changed files: `docs/tasks.md`, `docs/tasks/P03-QA-MANUAL-020.md`, `docs/evidence/P03-QA-MANUAL-020/summary.md`, `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`

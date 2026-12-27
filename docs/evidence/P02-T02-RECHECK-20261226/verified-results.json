@@ -1,0 +1,407 @@
+{
+  "junit": [
+    {
+      "task": ":androidApp:testAcademyDebugUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testAcademyReleaseUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testAtrisDebugUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testAtrisReleaseUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testCarmilaDebugUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testCarmilaReleaseUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testChronosDebugUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testChronosReleaseUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testPsychDebugUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testPsychReleaseUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testWpDebugUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":androidApp:testWpReleaseUnitTest",
+      "suites": 1,
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":composeApp:jvmTest",
+      "suites": 4,
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":core:common:jvmTest",
+      "suites": 2,
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":core:config:capabilities:jvmTest",
+      "suites": 17,
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":core:data:jsBrowserTest",
+      "suites": 2,
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":core:data:jvmTest",
+      "suites": 5,
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":core:domain:jvmTest",
+      "suites": 2,
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":core:navigation:jvmTest",
+      "suites": 5,
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":core:network:jsBrowserTest",
+      "suites": 7,
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "task": ":core:network:jvmTest",
+      "suites": 8,
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "wordpress": [
+    {
+      "version": "7.4",
+      "passed": 14,
+      "entries": [
+        {
+          "file": "smoke.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-legacy-migration.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-manifest-security.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-manifest.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-messaging.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-p07-seed-migration.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase2.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase3.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase4.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase5.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase6.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase7.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-security.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-web-request-policy.php",
+          "exitCode": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "version": "8.1",
+      "passed": 14,
+      "entries": [
+        {
+          "file": "smoke.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-legacy-migration.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-manifest-security.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-manifest.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-messaging.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-p07-seed-migration.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase2.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase3.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase4.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase5.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase6.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase7.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-security.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-web-request-policy.php",
+          "exitCode": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "version": "8.2",
+      "passed": 14,
+      "entries": [
+        {
+          "file": "smoke.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-legacy-migration.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-manifest-security.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-manifest.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-messaging.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-p07-seed-migration.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase2.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase3.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase4.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase5.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase6.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-phase7.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-security.php",
+          "exitCode": 0,
+          "passed": true
+        },
+        {
+          "file": "smoke-web-request-policy.php",
+          "exitCode": 0,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "canonicalTests": [
+    "rejects 401 403 tenant mismatch hostMode mismatch and backend mismatch[jvm]",
+    "enforces trusted origin and tenant-hostMode cache isolation[jvm]",
+    "decodes canonical WordPress manifest across all three host modes and syncs feature-off[jvm]"
+  ]
+}

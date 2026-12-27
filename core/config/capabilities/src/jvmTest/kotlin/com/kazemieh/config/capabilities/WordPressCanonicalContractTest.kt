@@ -84,7 +84,7 @@ class WordPressCanonicalContractTest {
 
     @Test
     fun `rejects 401 403 tenant mismatch hostMode mismatch and backend mismatch`() =
-        runBlocking {
+        runBlocking<Unit> {
             val profile =
                 BootstrapProfiles.wordpress(
                     "https://shop.example.com/wp-json/carmilla/v1",
