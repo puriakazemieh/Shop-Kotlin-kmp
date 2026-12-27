@@ -216,6 +216,14 @@ jobs:
       - name: Install WordPress
         run: |
           set -euo pipefail
+          if ! command -v wp >/dev/null 2>&1; then
+            echo "wp-cli missing from setup-php; installing fallback wp-cli.phar"
+            curl --fail --location --retry 3 --silent --show-error \
+              https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
+              --output "$RUNNER_TEMP/wp"
+            chmod +x "$RUNNER_TEMP/wp"
+            sudo mv "$RUNNER_TEMP/wp" /usr/local/bin/wp
+          fi
           mkdir wp-env
           cd wp-env
           if [ "${{ matrix.wp }}" = "latest" ]; then

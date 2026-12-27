@@ -10,7 +10,9 @@ import com.kazemieh.config.capabilities.PrivateSessionNamespace
 class TokenManager(
     private val settings: Settings,
     private var namespace: PrivateSessionNamespace,
-    private val onNamespaceChanged: ((previous: PrivateSessionNamespace, next: PrivateSessionNamespace) -> Unit)? = null,
+    private val onNamespaceChanged: (
+        (previous: PrivateSessionNamespace, next: PrivateSessionNamespace) -> Unit
+    )? = null,
 ) : TokenProvider {
 
     companion object {
