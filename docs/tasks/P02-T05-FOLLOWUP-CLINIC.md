@@ -22,3 +22,9 @@
 - **۲۰۲۶-۱۲-۲۷:**
   - `DQ-258` در PR `#39` (`db33411c`) رفع، در Docker واقعی راستی‌آزمایی و در اسکن زنده تأیید شد.
   - ۱۱ استثنای ضروری باقیمانده (`DQ-210..DQ-219` و `DQ-257` در خط `102`) در [approved-findings.json](../evidence/P02-T05-FOLLOWUP-CLINIC-APPROVED-11-20261227/approved-findings.json) (`SHA-256: b08b04b32d86168da9574d29a3001aac8dc3254430b9a12c959a7554174c0250`) ثبت و به `check_plugin_check_baseline.cjs` متصل شدند.
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+- وضعیت جاری: `DONE`. اصلاح سطح مخزن در `.gitattributes` (`docs/evidence/*/approved-findings.json text eol=lf` و `docs/evidence/*/ledger.json text eol=lf`) انجام شد.
+- تحت `core.autocrlf=true` روی Windows، هش مانیفست ۱۱ موردی کلینیک (`b08b04b3...`) و هر ۳ مانیفست دیگر با قفل SHA-256 تطبیق کامل داشت و `node tools/code-quality/test_plugin_check_baseline.cjs` با خروج `0` (**۱۹/۱۹ پاس**، شامل رد ورودی‌های دست‌کاری‌شده) اجرا شد.
+- شواهد: [summary.md](../evidence/P02-T05-FOLLOWUP-CLINIC/summary.md) · اجرای واقعی جدید GitHub Actions پس از push در `P02-CI-CODE-010` پیگیری می‌شود.

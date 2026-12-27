@@ -1,0 +1,64 @@
+{
+  "runAt": "2026-12-27T07:19:11.548Z",
+  "headSha": "11732556f5d2ac5e333c3ae9a01b3a0d26f06a40",
+  "taskId": "P02-T05-FOLLOWUP-CLINIC",
+  "fixedFindingId": "DQ-258",
+  "environment": {
+    "dbContainer": "carmilla-dq258-db-1798355951478",
+    "wpContainer": "carmilla-dq258-wp-1798355951478",
+    "tablePrefix": "qa_63a0703b7638_",
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204"
+  },
+  "package": {
+    "packOut": "PACKED=164",
+    "zipSha256": "09d0d53e02075cc1bb6d291dd8ea7fd8189aa622482f12ff41b45d3b98009122"
+  },
+  "phpLint": {
+    "exitCode": 0,
+    "output": "No syntax errors detected in /var/www/html/wp-content/plugins/carmilla-bridge/includes/class-cb-clinic-controller.php"
+  },
+  "probe": {
+    "exitCode": 0,
+    "stderr": "[27-Dec-2026 07:19:25 UTC] WordPress database error Table 'wpdb.cb_qa_dq258_missing' doesn't exist for query SELECT slot_time FROM cb_qa_dq258_missing made by Carmilla_Bridge_Clinic_Controller->therapist_detail, Carmilla_Bridge_Clinic_Controller->slot_dtos, Carmilla_Bridge_Clinic_Controller->booked_slot_times\n",
+    "data": {
+      "cold_read": {
+        "http_status": 200,
+        "slot_count": 1,
+        "sql_queries": 1,
+        "cached_value": []
+      },
+      "warm_cache_hit": {
+        "http_status": 200,
+        "slot_count": 1,
+        "sql_queries": 0,
+        "cached_value": []
+      },
+      "book_status": 201,
+      "after_book": {
+        "http_status": 200,
+        "slot_count": 0,
+        "sql_queries": 1,
+        "cached_value": [
+          "2026-12-28 07:19:25"
+        ]
+      },
+      "cancel_status": 200,
+      "after_cancel": {
+        "http_status": 200,
+        "slot_count": 1,
+        "sql_queries": 1,
+        "cached_value": []
+      },
+      "db_error_status": 503,
+      "cache_after_error": false,
+      "all_pass": true
+    }
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  },
+  "exitCode": 0
+}

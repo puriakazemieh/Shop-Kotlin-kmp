@@ -53,7 +53,7 @@ P02-CI-CODE-010
 - Priority/Risk/Size: P1/MEDIUM / L (decomposed into 010A then 010B then 010C)
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P02-CI-CODE-010C (ordered children 010A → 010B → 010C; original prerequisite 009 moves to 010A)
+- Depends on: P02-CI-CODE-010C, P02-T05-FOLLOWUP-CLINIC, P02-T05-FOLLOWUP-MIGRATION-IMPORT, P02-T05-FOLLOWUP-WP-COMPAT-I18N, P02-T05-FOLLOWUP-SLOW-QUERIES (ordered children 010A → 010B → 010C plus Windows LF manifest follow-ups)
 - Blocks: P02-CI-CODE-011
 - Requirement source: Master checklist row P02-CI-CODE-010 و Source audit بخش CI
 
@@ -106,7 +106,7 @@ baseline debt جدا؛ کد جدید violation اضافه نکند
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] خروجی جاری با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
 - [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
@@ -157,3 +157,10 @@ baseline debt جدا؛ کد جدید violation اضافه نکند
 ## Size gate — 2026-10-31
 
 This card spans Kotlin lint/detekt, PHP WPCS, Plugin Check, Theme Check and an existing-debt/new-violation policy. Existing CI at `e8f3798` has missing detekt/WPCS action repositories, Theme Check is absent, and Plugin Check reports product-code findings. The original card is L and crosses CI/tooling/product boundaries. The owner-authorized split is 010A Kotlin tools, 010B WordPress/Theme tool execution, then 010C baseline debt and regression gate. The parent remains TODO until all acceptance criteria have real CI evidence. See `docs/evidence/P02-CI-CODE-010/decomposition-20261031.md`.
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+- وضعیت جاری: `DONE`.
+- اصلاح CRLF در `.gitattributes` تأیید شد و هر چهار کارت پیگیری `P02-T05-FOLLOWUP-*` تحت `core.autocrlf=true` روی Windows با `i/lf w/lf attr/text eol=lf`، هش‌های دقیق و **۱۹/۱۹ پاس** در `test_plugin_check_baseline.cjs` بسته شدند.
+- اجرای واقعی GitHub Actions روی PR #45 (کامیت `6247868e`): **۳۶/۳۶ کنترل پاس** شامل `Lint & Code Quality` #82 (`WordPress Plugin Check`، `WordPress Theme Check`، `WordPress Coding Standards`، `detekt`، `ktlint`)، `PR Gate` #194 (`Run Architecture Check` و ماتریس ۲۷/۲۷)، و `Security Scan` #194.
+- شواهد: [summary-20261227.md](../evidence/P02-CI-CODE-010/summary-20261227.md) · [PR #45](https://github.com/puriakazemieh/Shop-Kotlin-kmp/pull/45)

@@ -1,4 +1,5 @@
-tasks.register("architectureCheck") {
+val architectureCheckTask =
+    tasks.register("architectureCheck") {
     group = "verification"
     description = "Checks that feature modules do not depend on other feature modules."
     
@@ -38,6 +39,12 @@ tasks.register("architectureCheck") {
         }
         
         println("Architecture check passed! Existing violations: \n" + violations.joinToString("\n"))
+    }
+}
+
+subprojects {
+    tasks.matching { it.name in setOf("check", "lint", "test", "assembleDebug") }.configureEach {
+        dependsOn(architectureCheckTask)
     }
 }
 

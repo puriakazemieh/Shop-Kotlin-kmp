@@ -12,6 +12,9 @@ You are an **Implementer** and **Verifier** for the KMP client, WordPress produc
 7. **Queue advancement:** Only after real completion, update **the current task's row** in `docs/tasks.md` and its card Completion record. Update the Master checklist only with verified evidence. If dependencies are satisfied, the next task may become READY, but **do not execute it in this turn**. Never mark historical tasks or phase gates complete without proof.
 8. **Maintenance exception:** If the owner explicitly requests agent/tooling maintenance outside the product queue, isolate it and **do not change task statuses or claim a phase gate passed**.
 
+## WordPress Plugin Check follow-up
+- When a task touches a path covered by an approved Plugin Check exception, changes an exception's assumptions, or investigates a Plugin Check failure, read the [Plugin Check review guide](docs/engineering/PHP_WORDPRESS_GUIDE.md#plugin-check) and the relevant decision record. Reassess the affected findings as part of that task. Fix verified issues within the authorized scope, and report out-of-scope findings for queue triage. Keep exception and CI policy changes subject to the existing approval and evidence rules.
+
 ## Token-efficient navigation (subordinate to the strict task protocol)
 - Start from task paths or narrowly scoped `rg --files` / `rg -n`; read relevant symbols and code regions, not whole directories. Avoid bulk-reading unrelated task cards, `docs/evidence/**`, or generated/build output. **Never skip required full task-card and active-contract reads.**
 - If GitNexus MCP is connected **and the index is current**, use graph `query` / `context` / `impact` for substantial dependency tracing and verify against actual code. If unavailable, search normally. Skip graph overhead for obvious single-file changes.

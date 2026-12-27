@@ -50,10 +50,10 @@ P02-CORE-CODE-015
 
 - Status: DONE
 - Phase/Area/Type: P02 / CORE / CODE
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / S (ارزیابی مجدد والد پس از تکمیل 015A و 015B)
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P02-ARCH-CODE-014
+- Depends on: P02-CORE-CODE-015A, P02-CORE-CODE-015B
 - Blocks: P02-CI-OPS-016
 - Requirement source: Master checklist row P02-CORE-CODE-015 و Source audit بخش CORE
 
@@ -69,7 +69,7 @@ architecture test مانع import معکوس جدید شود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P02-ARCH-CODE-014
+- Dependencyها: P02-CORE-CODE-015A و P02-CORE-CODE-015B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -106,10 +106,10 @@ architecture test مانع import معکوس جدید شود
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است (QA کاملاً خودکار و فنی است).
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -133,3 +133,9 @@ architecture test مانع import معکوس جدید شود
 - Evidence paths: docs/evidence/P02-CORE-CODE-015/EVIDENCE.md
 - Remaining risks/blockers: None
 - Final status: DONE
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+- وضعیت جاری: `DONE`. هر دو زیرکارت `P02-CORE-CODE-015A` (`DONE`) و `P02-CORE-CODE-015B` (`DONE`) تأیید شدند و بازآزمایی `node tools/architecture/verify_feature_inversion.cjs` با خروج `0` (۴/۴ پاس) روی درخت کاری فعلی انجام شد.
+- چهار استثنای مصوب معماری در `architecture-check.gradle.kts` حفظ و در `P09-QA-GATE-018` ردیابی می‌شوند.
+- شواهد: [summary.md](../evidence/P02-CORE-CODE-015/summary.md) · [015A](../evidence/P02-CORE-CODE-015A/summary.md) · [015B](../evidence/P02-CORE-CODE-015B/summary.md)

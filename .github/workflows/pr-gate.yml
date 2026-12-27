@@ -29,6 +29,9 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Run Architecture Check
+        run: ./gradlew architectureCheck --no-daemon --stacktrace
+
       - name: Run Lint
         run: ./gradlew lint --no-daemon --stacktrace
 

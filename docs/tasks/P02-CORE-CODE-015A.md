@@ -60,6 +60,7 @@ P02-CORE-CODE-015A
 - docs/**
 - architecture-check.gradle.kts
 - build.gradle.kts
+- .github/workflows/pr-gate.yml
 
 ## Evidence
 - مسیر: docs/evidence/P02-CORE-CODE-015A/
@@ -73,3 +74,9 @@ P02-CORE-CODE-015A
 - Evidence paths: docs/evidence/P02-CORE-CODE-015A/EVIDENCE.md
 - Remaining risks/blockers: None
 - Final status: DONE
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+- وضعیت جاری: `DONE`. `architectureCheck` در `architecture-check.gradle.kts` به وظایف `check`، `lint`، `test` و `assembleDebug` تمام `subprojects` متصل شد و گام صریح `Run Architecture Check` در `.github/workflows/pr-gate.yml` اضافه شد.
+- جفت آزمون منفی/مثبت روی مسیر عادی `:androidApp:assembleDebug` (خروج `1` با تزریق `:feature:profile -> :feature:cart` و خروج `0` بدون آن، با حفظ ۴ استثنای مصوب) و حضور `:architectureCheck` در گراف dry-run مسیر PR ثبت شد.
+- شواهد: [summary.md](../evidence/P02-CORE-CODE-015A/summary.md) · [گزارش ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)
