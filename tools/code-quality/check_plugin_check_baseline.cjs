@@ -38,6 +38,13 @@ const migApproved29GroupCounts = {
   'G10-OWNERSHIP-INDEX': 18,
   'G10-SEED-IMPORTER': 11,
 };
+const wpCompatApproved12Id = 'P02-T05-FOLLOWUP-WP-COMPAT-I18N-APPROVED-12-20261227';
+const wpCompatApproved12Sha256 = 'a9df12f1b3862e4330c8730f18cb874b5f27dc3644dbf3180dd58dcb9256b56f';
+const wpCompatApproved12GroupCounts = {
+  'G11-OTHER-DIRECTQUERY': 8,
+  'OTHER-I18N': 2,
+  'OTHER-CONST': 2,
+};
 const scannerVersion = '2.1.0';
 const actionRef = '10857da14b6c2246d15402b3e69f777edcf8c12e';
 const wpVersion = '6.4.3';
@@ -226,6 +233,9 @@ function clinicApproved11Rows() {
 function migApproved29Rows() {
   return loadApprovedManifest(migApproved29Id, migApproved29Sha256, 29, migApproved29GroupCounts, 'Migration-approved 29');
 }
+function wpCompatApproved12Rows() {
+  return loadApprovedManifest(wpCompatApproved12Id, wpCompatApproved12Sha256, 12, wpCompatApproved12GroupCounts, 'WP-compat-approved 12');
+}
 function args(argv){const out={};for(let i=0;i<argv.length;i++){const a=argv[i];if(a==='--generate'){out.generate=true;continue;}if(!['--report','--scanner-version','--action-ref','--wp-version','--baseline'].includes(a)||!argv[i+1])fail(`Unknown or missing argument: ${a}`);out[a.slice(2)]=argv[++i];}return out;}
 function main(){
   const opts=args(process.argv.slice(2));
@@ -235,6 +245,7 @@ function main(){
   const ownerApproved=ownerApproved215Rows();
   const clinicApproved=clinicApproved11Rows();
   const migApproved=migApproved29Rows();
+  const wpCompatApproved=wpCompatApproved12Rows();
   if(opts.generate){
     if(Object.keys(opts).length!==1)fail('Generate takes no other arguments');
     const baseline={schema:1,scannerVersion,actionRef,wpVersion,pinnedReportSha256:reportSha256,ledgerHashes:hashes,
@@ -258,13 +269,15 @@ function main(){
   const ownerKeys=new Set(ownerApproved.map(x=>key(x)));
   const clinicKeys=new Set(clinicApproved.map(x=>key(x)));
   const migKeys=new Set(migApproved.map(x=>key(x)));
+  const wpCompatKeys=new Set(wpCompatApproved.map(x=>key(x)));
   const allowed=new Map(baseline.findings.map(x=>[key(x),x]));
   for(const row of currentApproved){if(allowed.has(key(row)))fail(`Duplicate reviewed finding: ${key(row)}`);allowed.set(key(row),row);}
   for(const row of ownerApproved){if(allowed.has(key(row)))fail(`Duplicate owner-approved finding: ${key(row)}`);allowed.set(key(row),row);}
   for(const row of clinicApproved){if(allowed.has(key(row)))fail(`Duplicate clinic-approved finding: ${key(row)}`);allowed.set(key(row),row);}
   for(const row of migApproved){if(allowed.has(key(row)))fail(`Duplicate migration-approved finding: ${key(row)}`);allowed.set(key(row),row);}
+  for(const row of wpCompatApproved){if(allowed.has(key(row)))fail(`Duplicate wp-compat-approved finding: ${key(row)}`);allowed.set(key(row),row);}
   const problems=[];
-  let matchedHistorical=0, matchedCurrent=0, matchedOwner=0, matchedClinic=0, matchedMig=0;
+  let matchedHistorical=0, matchedCurrent=0, matchedOwner=0, matchedClinic=0, matchedMig=0, matchedWpCompat=0;
   for(const row of actual){
     const k=key(row);
     const known=allowed.get(k);
@@ -276,9 +289,10 @@ function main(){
     else if(ownerKeys.has(k))matchedOwner++;
     else if(clinicKeys.has(k))matchedClinic++;
     else if(migKeys.has(k))matchedMig++;
+    else if(wpCompatKeys.has(k))matchedWpCompat++;
   }
-  if(problems.length)fail(`outOfPolicy=${problems.length} (matchedHistorical=${matchedHistorical}, matchedCurrent=${matchedCurrent}, matchedOwner215=${matchedOwner}, matchedClinic11=${matchedClinic}, matchedMig29=${matchedMig})\n`+problems.slice(0,20).join('\n')+(problems.length>20?`\n... ${problems.length-20} more`:''));
-  const totalReviewed=rows.length+currentApproved.length+ownerApproved.length+clinicApproved.length+migApproved.length;
-  console.log(`PASS Plugin Check exact baseline: actual=${actual.length} reviewed=${totalReviewed} historical=${matchedHistorical} current=${matchedCurrent} owner215=${matchedOwner} clinic11=${matchedClinic} mig29=${matchedMig} resolved=${totalReviewed-actual.length}`);
+  if(problems.length)fail(`outOfPolicy=${problems.length} (matchedHistorical=${matchedHistorical}, matchedCurrent=${matchedCurrent}, matchedOwner215=${matchedOwner}, matchedClinic11=${matchedClinic}, matchedMig29=${matchedMig}, matchedWpCompat12=${matchedWpCompat})\n`+problems.slice(0,20).join('\n')+(problems.length>20?`\n... ${problems.length-20} more`:''));
+  const totalReviewed=rows.length+currentApproved.length+ownerApproved.length+clinicApproved.length+migApproved.length+wpCompatApproved.length;
+  console.log(`PASS Plugin Check exact baseline: actual=${actual.length} reviewed=${totalReviewed} historical=${matchedHistorical} current=${matchedCurrent} owner215=${matchedOwner} clinic11=${matchedClinic} mig29=${matchedMig} wpCompat12=${matchedWpCompat} resolved=${totalReviewed-actual.length}`);
 }
 try{main();}catch(error){console.error(`FAIL Plugin Check baseline: ${error.message}`);process.exitCode=1;}
