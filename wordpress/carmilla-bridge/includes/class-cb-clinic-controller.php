@@ -88,11 +88,25 @@ class Carmilla_Bridge_Clinic_Controller {
 	}
 
 	private function booked_slot_times( int $tid ): ?array {
+		$cache_key   = 'booked_slots_' . $tid;
+		$cache_group = 'carmilla_clinic_slots';
+		if ( function_exists( 'wp_cache_get' ) ) {
+			$cached = wp_cache_get( $cache_key, $cache_group );
+			if ( is_array( $cached ) ) {
+				return $cached;
+			}
+		}
 		global $wpdb;
 		$table = carmilla_bridge_bookings_table();
 		$wpdb->last_error = '';
 		$rows  = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM %i WHERE therapist_id = %d', $table, $tid ) );
-		return $wpdb->last_error === '' && is_array( $rows ) ? $rows : null;
+		if ( $wpdb->last_error !== '' || ! is_array( $rows ) ) {
+			return null;
+		}
+		if ( function_exists( 'wp_cache_set' ) ) {
+			wp_cache_set( $cache_key, $rows, $cache_group, 60 );
+		}
+		return $rows;
 	}
 
 
