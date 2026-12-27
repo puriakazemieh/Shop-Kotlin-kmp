@@ -26,6 +26,12 @@ const ownerApproved215GroupCounts = {
   'G6-PAYMENT-CHECKOUT-CALLBACK': 34,
   'G8-CLINIC-BOOKING-LOCK': 10,
 };
+const clinicApproved11Id = 'P02-T05-FOLLOWUP-CLINIC-APPROVED-11-20261227';
+const clinicApproved11Sha256 = 'b08b04b32d86168da9574d29a3001aac8dc3254430b9a12c959a7554174c0250';
+const clinicApproved11GroupCounts = {
+  'G8-CLINIC-CANCEL-LOCK': 10,
+  'G8-CLINIC-SLOTS-CACHED': 1,
+};
 const scannerVersion = '2.1.0';
 const actionRef = '10857da14b6c2246d15402b3e69f777edcf8c12e';
 const wpVersion = '6.4.3';
@@ -163,6 +169,51 @@ function ownerApproved215Rows() {
   }
   return rows;
 }
+function clinicApproved11Rows() {
+  const manifestPath = path.join(root, 'docs/evidence', clinicApproved11Id, 'approved-findings.json');
+  const bytes = fs.readFileSync(manifestPath);
+  if (sha(bytes) !== clinicApproved11Sha256) fail('Clinic-approved 11 manifest hash drift');
+  const manifest = JSON.parse(bytes.toString('utf8'));
+  if (
+    manifest.schema !== 1 ||
+    manifest.approvalId !== clinicApproved11Id ||
+    manifest.count !== 11 ||
+    !Array.isArray(manifest.findings) ||
+    manifest.findings.length !== 11
+  ) fail('Malformed clinic-approved 11 manifest');
+  const seenIds = new Set();
+  const seenKeys = new Set();
+  const counts = {};
+  const rows = [];
+  for (const f of manifest.findings) {
+    if (
+      !f ||
+      typeof f.id !== 'string' || !f.id ||
+      typeof f.groupId !== 'string' || !own(clinicApproved11GroupCounts, f.groupId) ||
+      typeof f.path !== 'string' || !f.path || f.path.includes('\\') || f.path.startsWith('/') || f.path.includes('..') || /(^|\/)tests?\//.test(f.path) ||
+      !Number.isInteger(f.line) || f.line < 0 ||
+      !Number.isInteger(f.column) || f.column < 0 ||
+      typeof f.code !== 'string' || !f.code ||
+      typeof f.message !== 'string' || !f.message ||
+      !['ERROR', 'WARNING'].includes(f.severity) ||
+      f.policy !== 'allow' ||
+      typeof f.sourcePath !== 'string' || !f.sourcePath ||
+      typeof f.reason !== 'string' || !f.reason ||
+      typeof f.evidenceLink !== 'string' || !f.evidenceLink
+    ) fail(`Malformed clinic-approved finding: ${f && f.id}`);
+    if (seenIds.has(f.id)) fail(`Duplicate clinic-approved id: ${f.id}`);
+    seenIds.add(f.id);
+    const k = key(f);
+    if (seenKeys.has(k)) fail(`Duplicate clinic-approved key: ${k}`);
+    seenKeys.add(k);
+    counts[f.groupId] = (counts[f.groupId] || 0) + 1;
+    rows.push({ path: f.path, line: f.line, column: f.column, code: f.code, message: f.message, severity: f.severity, policy: 'allow' });
+  }
+  for (const [grp, expected] of Object.entries(clinicApproved11GroupCounts)) {
+    if ((counts[grp] || 0) !== expected) fail(`Clinic-approved group count mismatch: ${grp}`);
+  }
+  return rows;
+}
 function args(argv){const out={};for(let i=0;i<argv.length;i++){const a=argv[i];if(a==='--generate'){out.generate=true;continue;}if(!['--report','--scanner-version','--action-ref','--wp-version','--baseline'].includes(a)||!argv[i+1])fail(`Unknown or missing argument: ${a}`);out[a.slice(2)]=argv[++i];}return out;}
 function main(){
   const opts=args(process.argv.slice(2));
@@ -170,6 +221,7 @@ function main(){
   const pinned=comparePinned(rows);
   const currentApproved=currentApprovedRows();
   const ownerApproved=ownerApproved215Rows();
+  const clinicApproved=clinicApproved11Rows();
   if(opts.generate){
     if(Object.keys(opts).length!==1)fail('Generate takes no other arguments');
     const baseline={schema:1,scannerVersion,actionRef,wpVersion,pinnedReportSha256:reportSha256,ledgerHashes:hashes,
@@ -191,11 +243,13 @@ function main(){
   const historicalKeys=new Set(baseline.findings.map(x=>key(x)));
   const currentKeys=new Set(currentApproved.map(x=>key(x)));
   const ownerKeys=new Set(ownerApproved.map(x=>key(x)));
+  const clinicKeys=new Set(clinicApproved.map(x=>key(x)));
   const allowed=new Map(baseline.findings.map(x=>[key(x),x]));
   for(const row of currentApproved){if(allowed.has(key(row)))fail(`Duplicate reviewed finding: ${key(row)}`);allowed.set(key(row),row);}
   for(const row of ownerApproved){if(allowed.has(key(row)))fail(`Duplicate owner-approved finding: ${key(row)}`);allowed.set(key(row),row);}
+  for(const row of clinicApproved){if(allowed.has(key(row)))fail(`Duplicate clinic-approved finding: ${key(row)}`);allowed.set(key(row),row);}
   const problems=[];
-  let matchedHistorical=0, matchedCurrent=0, matchedOwner=0;
+  let matchedHistorical=0, matchedCurrent=0, matchedOwner=0, matchedClinic=0;
   for(const row of actual){
     const k=key(row);
     const known=allowed.get(k);
@@ -205,9 +259,10 @@ function main(){
     else if(historicalKeys.has(k))matchedHistorical++;
     else if(currentKeys.has(k))matchedCurrent++;
     else if(ownerKeys.has(k))matchedOwner++;
+    else if(clinicKeys.has(k))matchedClinic++;
   }
-  if(problems.length)fail(`outOfPolicy=${problems.length} (matchedHistorical=${matchedHistorical}, matchedCurrent=${matchedCurrent}, matchedOwner215=${matchedOwner})\n`+problems.slice(0,20).join('\n')+(problems.length>20?`\n... ${problems.length-20} more`:''));
-  const totalReviewed=rows.length+currentApproved.length+ownerApproved.length;
-  console.log(`PASS Plugin Check exact baseline: actual=${actual.length} reviewed=${totalReviewed} historical=${matchedHistorical} current=${matchedCurrent} owner215=${matchedOwner} resolved=${totalReviewed-actual.length}`);
+  if(problems.length)fail(`outOfPolicy=${problems.length} (matchedHistorical=${matchedHistorical}, matchedCurrent=${matchedCurrent}, matchedOwner215=${matchedOwner}, matchedClinic11=${matchedClinic})\n`+problems.slice(0,20).join('\n')+(problems.length>20?`\n... ${problems.length-20} more`:''));
+  const totalReviewed=rows.length+currentApproved.length+ownerApproved.length+clinicApproved.length;
+  console.log(`PASS Plugin Check exact baseline: actual=${actual.length} reviewed=${totalReviewed} historical=${matchedHistorical} current=${matchedCurrent} owner215=${matchedOwner} clinic11=${matchedClinic} resolved=${totalReviewed-actual.length}`);
 }
 try{main();}catch(error){console.error(`FAIL Plugin Check baseline: ${error.message}`);process.exitCode=1;}
