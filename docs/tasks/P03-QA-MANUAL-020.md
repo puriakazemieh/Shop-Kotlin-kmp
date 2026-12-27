@@ -50,10 +50,10 @@ P03-QA-MANUAL-020
 
 - Status: TODO
 - Phase/Area/Type: P03 / QA / MANUAL
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (پوشش جایگزین در P03-QA-MANUAL-027)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P03-QA-AUTO-019
+- Depends on: P03-QA-AUTO-019, P03-QA-MANUAL-027
 - Blocks: P03-MANIFEST-OPS-021
 - Requirement source: Master checklist row P03-QA-MANUAL-020 و Source audit بخش QA
 

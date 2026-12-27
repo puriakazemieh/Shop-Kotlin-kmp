@@ -122,6 +122,150 @@ class RemoteFeatureManifestClientTest {
         assertTrue(springResult is RemoteManifestFetchResult.Failure)
     }
 
+    @Test
+    fun `integrity verification enforces algorithm keyId canonical payload and never leaks signature`() = runBlocking {
+        val sig = "a".repeat(88)
+        val signedPayload = validPayload().dropLast(1) +
+            ""","integrity":{"algorithm":"Ed25519","keyId":"key-v1","signature":"$sig"}}"""
+        val ceiling = CompiledFeatureCeiling(setOf("content.blog", "commerce.core", "commerce.physical", "commerce.digital", "wallet"))
+
+        var seenCanonical: String? = null
+        val accepted = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, signedPayload, null) },
+            ceiling = ceiling,
+            requireIntegrity = true,
+            integrityVerifier = ManifestIntegrityVerifier { canonical, integrity ->
+                seenCanonical = canonical
+                integrity.algorithm == "Ed25519" && integrity.keyId == "key-v1" && integrity.signature == sig
+            }
+        ).fetch()
+        assertTrue(accepted is RemoteManifestFetchResult.Success)
+        assertTrue(seenCanonical != null && !seenCanonical!!.contains("\"integrity\""))
+
+        // Rejected signature must fail closed without leaking the signature string
+        val rejected = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, signedPayload, null) },
+            ceiling = ceiling,
+            requireIntegrity = true,
+            integrityVerifier = ManifestIntegrityVerifier { _, _ -> false }
+        ).fetch()
+        assertTrue(rejected is RemoteManifestFetchResult.Failure)
+        assertTrue(!(rejected as RemoteManifestFetchResult.Failure).reason.contains(sig))
+
+        // Missing integrity when required fails closed
+        val missing = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, validPayload(), null) },
+            ceiling = ceiling,
+            requireIntegrity = true
+        ).fetch()
+        assertTrue(missing is RemoteManifestFetchResult.Failure)
+
+        // Unknown algorithm fails closed
+        val badAlg = signedPayload.replace("\"Ed25519\"", "\"HS256\"")
+        val badAlgResult = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, badAlg, null) },
+            ceiling = ceiling,
+            integrityVerifier = ManifestIntegrityVerifier { _, _ -> true }
+        ).fetch()
+        assertTrue(badAlgResult is RemoteManifestFetchResult.Failure)
+    }
+
+    @Test
+    fun `temporal bounds reject expired future inverted and malformed timestamps`() = runBlocking {
+        val ceiling = CompiledFeatureCeiling(setOf("content.blog", "commerce.core", "commerce.physical", "commerce.digital", "wallet"))
+        val withinWindow = RemoteFeatureManifestClient.parseIso8601EpochMillis("2026-08-26T12:00:00Z")
+        val afterExpiry = RemoteFeatureManifestClient.parseIso8601EpochMillis("2026-08-27T00:00:01Z")
+        val beforeIssued = RemoteFeatureManifestClient.parseIso8601EpochMillis("2026-08-25T23:50:00Z")
+
+        val valid = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, validPayload(), null) },
+            ceiling = ceiling,
+            nowMillisProvider = { withinWindow }
+        ).fetch()
+        assertTrue(valid is RemoteManifestFetchResult.Success)
+
+        val expired = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, validPayload(), null) },
+            ceiling = ceiling,
+            nowMillisProvider = { afterExpiry }
+        ).fetch()
+        assertTrue(expired is RemoteManifestFetchResult.Failure)
+
+        val future = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, validPayload(), null) },
+            ceiling = ceiling,
+            nowMillisProvider = { beforeIssued }
+        ).fetch()
+        assertTrue(future is RemoteManifestFetchResult.Failure)
+
+        val invertedPayload = validPayload()
+            .replace("2026-08-26T00:00:00Z", "2026-08-28T00:00:00Z")
+        val inverted = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, invertedPayload, null) },
+            ceiling = ceiling
+        ).fetch()
+        assertTrue(inverted is RemoteManifestFetchResult.Failure)
+
+        val badDate = validPayload().replace("2026-08-26T00:00:00Z", "not-a-date")
+        val malformed = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, badDate, null) },
+            ceiling = ceiling
+        ).fetch()
+        assertTrue(malformed is RemoteManifestFetchResult.Failure)
+    }
+
+    @Test
+    fun `minimumAppVersion rejects older app versions and invalid semver`() = runBlocking {
+        val ceiling = CompiledFeatureCeiling(setOf("content.blog", "commerce.core", "commerce.physical", "commerce.digital", "wallet"))
+        val payloadMin120 = validPayload().replace("\"minimumAppVersion\":\"1.0.0\"", "\"minimumAppVersion\":\"1.2.0\"")
+
+        val ok = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, payloadMin120, null) },
+            ceiling = ceiling,
+            appVersion = "1.2.0"
+        ).fetch()
+        assertTrue(ok is RemoteManifestFetchResult.Success)
+
+        val tooOld = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, payloadMin120, null) },
+            ceiling = ceiling,
+            appVersion = "1.1.9"
+        ).fetch()
+        assertTrue(tooOld is RemoteManifestFetchResult.Failure)
+
+        val badMin = validPayload().replace("\"minimumAppVersion\":\"1.0.0\"", "\"minimumAppVersion\":\"1.x\"")
+        val invalidMin = RemoteFeatureManifestClient(
+            profile = profile,
+            expectedTenantId = "tenant-1",
+            transport = RemoteManifestTransport { RemoteManifestResponse(200, badMin, null) },
+            ceiling = ceiling,
+            appVersion = "1.0.0"
+        ).fetch()
+        assertTrue(invalidMin is RemoteManifestFetchResult.Failure)
+    }
+
     private fun validPayload() =
         """{"schemaVersion":1,"manifestVersion":"2026.08.1","backendProfile":"WORDPRESS","tenantId":"tenant-1","minimumAppVersion":"1.0.0","issuedAt":"2026-08-26T00:00:00Z","expiresAt":"2026-08-27T00:00:00Z","features":{"content.blog":true,"commerce.core":true,"commerce.physical":true,"commerce.digital":false}}"""
 }

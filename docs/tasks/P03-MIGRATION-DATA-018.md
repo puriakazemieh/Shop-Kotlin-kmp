@@ -48,9 +48,9 @@ P03-MIGRATION-DATA-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P03 / MIGRATION / DATA
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P03-ANDROID-CODE-017
@@ -121,9 +121,9 @@ mapping flavor/package/token legacy و one-time migration
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+**بازتأیید در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `AWAITING_MANUAL_QA`**
 
-مهاجرت Theme Mod وردپرس و اجرای تکراری آن اثبات شده است. ارتقای شش بستهٔ Android از نسخهٔ قبلی، حفظ signing و versionCode و رفتار token و cache روی دستگاه هنوز شاهد ندارد.
+مهاجرت Theme Mod وردپرس (`smoke-legacy-migration.php`: ۴/۴ PASS) و امنیت مسیر (`smoke-manifest-security.php`: ۵/۵ PASS) در Docker `php:8.1-cli` روی کامیت `ba7adfd2` تأیید شدند و تمام ۶ `applicationId` و `versionCode=1` در `androidApp/build.gradle.kts` حفظ شده‌اند. کلید signing و APKهای منتشرشدهٔ قبلی در مخزن نیستند؛ تکمیل کارت نیازمند تأیید وضعیت انتشار و تست ارتقای واقعی ۶ بسته توسط مالک است. [شواهد](../evidence/P03-MIGRATION-DATA-018/summary-20261227.md)
 
 [شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 

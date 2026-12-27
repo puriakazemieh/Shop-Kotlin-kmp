@@ -23,16 +23,22 @@ class DefaultEffectiveFeatureStore(
     override var revision: String? = null
         private set
 
+    private val acceptedRevisions = mutableSetOf<String>()
+
     override fun update(state: ManifestBootstrapState) {
         when (state) {
             is ManifestBootstrapState.Ready -> {
-                // رد replay revision: اگر ریویژن تکراری باشد، تغییر نادیده گرفته می‌شود
-                if (state.etag != null && state.etag == revision) return
-                
+                val incomingEtag = state.etag
+                // رد replay revision: هم ریویژن جاری و هم ریویژن‌های قدیمیِ قبلاً پذیرفته‌شده رد می‌شوند
+                if (incomingEtag != null && (incomingEtag == revision || incomingEtag in acceptedRevisions)) return
+
                 // اعمال سقف کامپایل‌شده: هیچ افزایشی بالاتر از ceiling مجاز نیست
                 val effective = ceiling?.apply(state.features) ?: state.features
                 _features.value = effective
-                revision = state.etag
+                revision = incomingEtag
+                if (incomingEtag != null) {
+                    acceptedRevisions.add(incomingEtag)
+                }
             }
             is ManifestBootstrapState.Error -> {
                 // حالت fail-closed در شرایط stale یا invalid: بازگشت به fallback امن و ابطال ریویژن
