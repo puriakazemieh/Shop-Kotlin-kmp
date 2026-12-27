@@ -48,12 +48,12 @@ P02-CORE-CODE-015
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P02 / CORE / CODE
 - Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P02-ARCH-CODE-014
+- Depends on: P02-CORE-CODE-015A, P02-CORE-CODE-015B
 - Blocks: P02-CI-OPS-016
 - Requirement source: Master checklist row P02-CORE-CODE-015 و Source audit بخش CORE
 
@@ -69,7 +69,7 @@ architecture test مانع import معکوس جدید شود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P02-ARCH-CODE-014
+- Dependencyها: P02-CORE-CODE-015A و P02-CORE-CODE-015B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -133,3 +133,8 @@ architecture test مانع import معکوس جدید شود
 - Evidence paths: docs/evidence/P02-CORE-CODE-015/EVIDENCE.md
 - Remaining risks/blockers: None
 - Final status: DONE
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+- وضعیت جاری: `TODO` تا تکمیل `P02-CORE-CODE-015A`. جداسازی Profile و Admin در `P02-CORE-CODE-015B` شاهد مستقل دارد. اجرای کنترل جلوگیری از وابستگی جدید در مسیر عادی اعتبارسنجی باز است.
+- [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)

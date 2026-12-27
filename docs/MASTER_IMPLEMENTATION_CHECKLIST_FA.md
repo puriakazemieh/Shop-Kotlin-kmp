@@ -536,7 +536,7 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 - Approved by: USER (تأیید نهایی مجدد با شواهد کامل در ۲۷ اکتبر ۲۰۲۶)
 - Evidence index ثبت‌شده: `docs/evidence/P00-PROGRAM-GATE-019/summary.md`؛ پوشه بازیابی و گواهی جامع خروج فاز ۰۰ همراه با تأیید تست دستی P00-T05 و تصمیم P00-T07 در ۲۷ اکتبر ۲۰۲۶ ثبت شد.
 
-### بازبینی جاری فاز صفر — ۱۸ اکتبر ۲۰۲۶
+### سابقهٔ بازبینی فاز صفر — ۱۸ اکتبر ۲۰۲۶
 
 تیک‌های ۱۹ کارت اصلی و Gate بالا تاریخچه‌اند، نه تأیید خودکار برای build و دامنه جاری. در ثبت ۲۰ اکتبر، [صف](tasks.md) شامل ۵۰ `DONE`، ۹ `TODO`، ۹ `BLOCKED` و ۷ `AWAITING_MANUAL_QA` برای P00 است؛ بعضی والد و فرزند یک زنجیره‌اند و نباید مستقل یا درصد پیشرفت شمرده شوند. بازبینی زودهنگام مدارک ورود در [۰۲۱C08](evidence/P00-PWA-AUTH-WP-021C08/evidence-map.md) موانع را مشخص کرده و جمع‌بندی نهایی نیست.
 
@@ -657,23 +657,24 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x]   | `P02-QA-CODE-007`    | AI    | P0/MEDIUM   | harness WordPress فاز ۱ به integration environment با WP/Woo/PHP matrix ارتقا یابد         | clean install، activation و smokeهای موجود در CI واقعاً اجرا شوند     |
 | [x]   | `P02-QA-CODE-008`    | AI    | P1/MEDIUM   | Spring test profile یا Testcontainers مستقل شود                                            | context test بدون PostgreSQL دستی سبز؛ production config استفاده نشود |
 | [x]   | `P02-CI-CODE-009`    | AI    | P0/MEDIUM   | PR gate برای lint/unit/integration/package و artifact report                               | failure تست PR را fail کند؛ best-effort برای gate حیاتی ممنوع         |
-| [x]   | `P02-CI-CODE-010`    | AI    | P1/MEDIUM   | ktlint/detekt و WPCS/Plugin Check/Theme Check تنظیم شوند                                   | baseline debt جدا؛ کد جدید violation اضافه نکند                       |
+| [ ]   | `P02-CI-CODE-010`    | AI    | P1/MEDIUM   | ktlint/detekt و WPCS/Plugin Check/Theme Check تنظیم شوند                                   | baseline debt جدا؛ کد جدید violation اضافه نکند                       |
 | [x]   | `P02-CI-CODE-011`    | AI    | P1/MEDIUM   | dependency locking/verification و secret scan اضافه شود                                    | tampered dependency/known secret fixture CI را fail کند               |
 | [x]   | `P02-ARCH-ADR-012`   | BOTH  | P0/HIGH     | ADR جداسازی Android application shell برای AGP 9                                           | package/signing/resources/source-set migration و rollback روشن        |
 | [x]   | `P02-ARCH-CODE-013`  | BOTH  | P2/HIGH     | thin `androidApp` ایجاد و application plugin از shared KMP جدا شود؛ deadline قبل از فاز ۱۱ | current applicationIdها و build behavior حفظ؛ upgrade test            |
 | [x]   | `P02-ARCH-CODE-014`  | AI    | P2/MEDIUM   | Navigation تدریجی به graphهای feature تقسیم شود؛ full split پیش‌شرط Manifest نیست          | navigation characterization/deep-link tests قبل و بعد یکسان           |
-| [x]   | `P02-CORE-CODE-015`  | AI    | P1/MEDIUM   | dependency inversionهای navigation/profile/admin به‌صورت Taskهای کوچک                      | architecture test مانع import معکوس جدید شود                          |
-| [x]   | `P02-CORE-CODE-015A` | AI    | P1/MEDIUM   | ایجاد اسکریپت تست معماری در گریدل برای جلوگیری از وابستگی مستقیم فیچرها                    | fail شدن بیلد در صورت وجود وابستگی غیرمجاز                            |
+| [ ]   | `P02-CORE-CODE-015`  | AI    | P1/MEDIUM   | dependency inversionهای navigation/profile/admin به‌صورت Taskهای کوچک                      | architecture test مانع import معکوس جدید شود                          |
+| [ ]   | `P02-CORE-CODE-015A` | AI    | P1/MEDIUM   | ایجاد اسکریپت تست معماری در گریدل برای جلوگیری از وابستگی مستقیم فیچرها                    | fail شدن بیلد در صورت وجود وابستگی غیرمجاز                            |
 | [x] | `P02-CORE-CODE-015B` | AI    | P1/MEDIUM   | حل Dependency Inversion‌های ماژول‌های Profile و Admin                                      | رفع کامل وابستگی‌های متقاطع فیچرها و سبز شدن تست معماری               |
 | [x] | `P02-CI-OPS-016`     | BOTH  | P1/MEDIUM   | release artifact workflow از debug build جدا شود                                           | artifact دارای version/checksum/SBOM و retention                      |
 | [x]   | `P02-QA-MANUAL-017`  | BOTH  | P0/MEDIUM   | smoke کامل رفتار قبل/بعد Foundation                                                        | auth/home/product/cart/payment-return روی fixture                     |
-| [x]   | `P02-CORE-GATE-018`  | HUMAN | P0/HIGH     | Gate حداقل Foundation برای ورود به Manifest/WordPress                                      | کنترل‌های باقی‌مانده به P09-QA-GATE-018 منتقل شده‌اند                |
+| [ ]   | `P02-CORE-GATE-018`  | HUMAN | P0/HIGH     | Gate حداقل Foundation برای ورود به Manifest/WordPress                                      | کنترل‌های باقی‌مانده به P09-QA-GATE-018 منتقل شده‌اند                |
 
 ### Gate فاز ۲
 
 - بازبینی ۲۶ دسامبر ۲۰۲۶: پس از اصلاح خطای راه‌اندازی JUnit و اجرای دوبارهٔ مجموعه‌های JVM، Android، مرورگری و WordPress، بند `P02-T02` در راهنمای دستی دوباره پاس شد. فایل‌های Skiko در اجرای عادی تست مرورگری به‌صورت خودکار در Gradle آماده شدند. [شواهد اجرای خودکار](evidence/P02-T02-SKIKO-20261226/summary.md)
 
-- Gate decision: `PASS` — ۲۱ دسامبر ۲۰۲۶ (تأیید نهایی پس از تکمیل `P02-CI-CODE-011`، `P02-CI-OPS-016`، مقایسهٔ واقعی دو build `9ab5ff85` و `ae512a38` در `P02-QA-MANUAL-017`، تمرین ارتقا/بازیابی `f71a2aa2` و `fa64fe20` و نصب و فعال‌سازی کامل بستهٔ واقعی `f71a2aa2` روی کپی تازهٔ snapshot `1.0.3` همراه با اجرای REST، صفحات مدیریت و `wp carmilla export-overlay` در `P02-CORE-GATE-018`). شواهد در `docs/evidence/P02-CORE-GATE-018/summary.md` و `docs/evidence/P02-CORE-GATE-018/old_plugin_activation_report.json`.
+- Gate decision جاری: `NOT_EVALUATED` — ۲۷ دسامبر ۲۰۲۶. اجرای الزامی کنترل معماری و بازتولید قفل Plugin Check در checkout ویندوز باز هستند. [شواهد ممیزی](evidence/P02-STATUS-AUDIT-20261227/summary.md).
+- Gate decision تاریخی: `PASS` — ۲۱ دسامبر ۲۰۲۶ (تأیید نهایی پس از تکمیل `P02-CI-CODE-011`، `P02-CI-OPS-016`، مقایسهٔ واقعی دو build `9ab5ff85` و `ae512a38` در `P02-QA-MANUAL-017`، تمرین ارتقا/بازیابی `f71a2aa2` و `fa64fe20` و نصب و فعال‌سازی کامل بستهٔ واقعی `f71a2aa2` روی کپی تازهٔ snapshot `1.0.3` همراه با اجرای REST، صفحات مدیریت و `wp carmilla export-overlay` در `P02-CORE-GATE-018`). شواهد در `docs/evidence/P02-CORE-GATE-018/summary.md` و `docs/evidence/P02-CORE-GATE-018/old_plugin_activation_report.json`.
 ---
 
 ## ۱۰. فاز ۳ — دو Backend Profile و Feature Manifest انتها‌به‌انتها

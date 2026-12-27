@@ -1,6 +1,6 @@
 # P02-T05-FOLLOWUP-CLINIC — پیگیری ۳۲ یافتهٔ `Plugin Check` در دامنهٔ کلینیک
 
-- **وضعیت:** `DONE`
+- **وضعیت:** `TODO`
 - **مالک / فاز:** Clinic Domain Owner (`P04` / `P06`)
 - **اندازه:** `M`
 - **پیش‌نیازها:** `P02-T05-G8E-CLEANUP` (`DONE`, کامیت `acd00aba`)
@@ -22,3 +22,7 @@
 - **۲۰۲۶-۱۲-۲۷:**
   - `DQ-258` در PR `#39` (`db33411c`) رفع، در Docker واقعی راستی‌آزمایی و در اسکن زنده تأیید شد.
   - ۱۱ استثنای ضروری باقیمانده (`DQ-210..DQ-219` و `DQ-257` در خط `102`) در [approved-findings.json](../evidence/P02-T05-FOLLOWUP-CLINIC-APPROVED-11-20261227/approved-findings.json) (`SHA-256: b08b04b32d86168da9574d29a3001aac8dc3254430b9a12c959a7554174c0250`) ثبت و به `check_plugin_check_baseline.cjs` متصل شدند.
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+وضعیت جاری `TODO` برای بازتولیدپذیری گیت است. فایل مانیفست با `CRLF` checkout می‌شود و هش ثبت‌شده برای فایل `LF` را ندارد. تصویب استثناها در رکورد تصمیم ثبت است. [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)

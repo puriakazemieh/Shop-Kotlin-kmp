@@ -48,12 +48,12 @@ P02-CORE-GATE-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P02 / CORE / GATE
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P02-QA-MANUAL-017
+- Depends on: P02-QA-MANUAL-017, P02-CORE-CODE-015
 - Blocks: طبق Gate و نقشه وابستگی Master checklist.
 - Requirement source: Master checklist row P02-CORE-GATE-018 و Source audit بخش CORE
 
@@ -69,7 +69,7 @@ test/CI/boundary ضروری سبز؛ refactorهای مؤخر owner/deadline دا
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P02-QA-MANUAL-017
+- Dependencyها: P02-QA-MANUAL-017 و P02-CORE-CODE-015
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -107,7 +107,7 @@ test/CI/boundary ضروری سبز؛ refactorهای مؤخر owner/deadline دا
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [x] خروجی با هدف و validation این کارت منطبق است.
+- [ ] خروجی جاری با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
 - [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
@@ -153,3 +153,9 @@ test/CI/boundary ضروری سبز؛ refactorهای مؤخر owner/deadline دا
 - Rollback drill: Executed via run_foundation_rollback_drill.cjs covering Git forward-fix/revert in isolated worktree, database never delete, repair or downgrade doctrine, and release artifact immutability.
 - Architecture exceptions governance: All 4 permitted exceptions in architecture-check.gradle.kts have been formally assigned technical owners, target implementation phases (P04, P13, P14), and hard deadlines (P09-QA-GATE-018).
 - Gate decision: Fresh reviewed decision recorded as PASS on 2026-11-22.
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+- وضعیت جاری: `TODO`. پذیرش جاری حداقل Foundation پس از اتصال کنترل مرز وابستگی فیچرها به مسیر عادی build و PR و بازتولید قفل Plugin Check در checkout ویندوز دوباره ارزیابی می‌شود. تصمیم `PASS` و شواهد buildهای ثبت‌شده در رکورد تاریخی بالا حفظ شده‌اند.
+- کنترل‌های منتقل‌شده به P09 در معیار انتشار خود پیگیری می‌شوند.
+- [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)

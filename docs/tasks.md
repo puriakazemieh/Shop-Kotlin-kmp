@@ -7,7 +7,7 @@
 - سه خانواده محصول: Theme مستقل، Plugin مستقل با UI عمومی روی قالب دیگر، کلاینت‌های Android/iOS/Desktop/Web/PWA مستقل. WooCommerce طبق پاسخ مالک محصول مجاز است.
 - حق خرید، محتوای بسته و toggle جدا هستند؛ App Builder از هر دو میزبان مستقل عرضه و هدف‌های آن جداگانه مجاز می‌شوند.
 - DONEهای قبلی تاریخچه‌اند؛ انطباق جدید باید در کارت‌های جبرانی ثابت شود. به‌ویژه QA020 و ADR001 فاز چهار، شواهد ناقص/متناقض دارند و مجوز Gate جدید نیستند.
-- **وضعیت فعلی صف:** مسیر P00 ورود/ثبت‌نام تا رفع مانع حذف و اثبات ایمنی هویت باز است. مالک در ۱۸ اکتبر ۲۰۲۶ گزینهٔ حفظ حذف معمول وردپرس، همراه با طراحی تشخیص خطا و بازیابی را انتخاب کرد؛ این انتخاب به معنی اثبات سازگاری، تکمیل ثبت‌نام یا اجازهٔ تغییر سایت‌های نگهداری‌شده نیست. `021C04B03C02A`–`021C04B03C02F` آزمایش‌های محدود و ساختگی تکمیل‌شده‌اند، نه اصلاح متصل به محصول؛ `021C04B03C02` تا رفع واقعی مانع `BLOCKED` می‌ماند. هشدار دائمی و اتصال محصول جداگانه بررسی می‌شوند؛ اثر callbackها قابل بازگردانی فرض نمی‌شود. `P03-QA-REVIEW-023` با Evidence تکمیل شده است. در بازبینی ۲۶ دسامبر ۲۰۲۶، ده کارت فاز ۰۳ از جمله `P03-QA-MANUAL-027` و `P03-MANIFEST-GATE-022` به `TODO` برگشتند. اعتبارسنجی Manifest، QA واقعی و شواهد ارتقای Android برای ارزیابی دوبارهٔ گیت باز هستند. [شواهد](evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). `P11-ANDROID-DISC-001` تا PASS شدن Gateهای P03، P05 و P08 در `TODO` می‌ماند.
+- **وضعیت فعلی صف:** زنجیرهٔ P00 در ۲۷ اکتبر ۲۰۲۶ با گواهی خروج P00 بسته شد. وضعیت مانع حذف و محدودیت آزمایش‌های ساختگی در بخش تاریخی ۱۸ اکتبر ثبت شده است. `P03-QA-REVIEW-023` با Evidence تکمیل شده است. در بازبینی ۲۶ دسامبر ۲۰۲۶، ده کارت فاز ۰۳ از جمله `P03-QA-MANUAL-027` و `P03-MANIFEST-GATE-022` به `TODO` برگشتند. اعتبارسنجی Manifest، QA واقعی و شواهد ارتقای Android برای ارزیابی دوبارهٔ گیت باز هستند. [شواهد](evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). `P11-ANDROID-DISC-001` تا PASS شدن Gateهای P03، P05 و P08 در `TODO` می‌ماند.
 - ترتیب فازها اولویت اجراست؛ dependencyهای شروع iOS/Desktop/LMS/Clinic به محصول نامرتبط وابسته نیستند. فروش هر ترکیب محصول/فیچر/backend/پلتفرم فقط پس از Gate همان ترکیب؛ fixture یا mock خروجی قابل فروش نیست.
 - P04 فقط kernel/میزبان/SKU و قرارداد آزمایشی Builder را آماده می‌کند. build واقعی Android/Web/PWA در P12 و تکمیل iOS/Desktop در P16/P17 است. Gate پایه P04 به آینده وابسته نمی‌شود.
 
@@ -53,7 +53,7 @@
 - DONE: فقط پس از Evidence و authority لازم؛آن‌وقت checkbox Master هم تیک می‌خورد.
 - BLOCKED: دلیل،Evidence و اقدام لازم برای رفع blocker ثبت شود.
 
-### همگام‌سازی وضعیت P00 — ۱۸ اکتبر ۲۰۲۶
+### سابقهٔ همگام‌سازی وضعیت P00 — ۱۸ اکتبر ۲۰۲۶
 
 - ۱۹ کارت اصلی و PASS تاریخی Gate در جای خود حفظ شده‌اند؛ این به معنی تکمیل بازبینی جاری، اصلاح ورود PWA یا PASS جدید نیست. در ثبت ۱۹ اکتبر، ردیف‌های P00 شامل ۵۰ `DONE`، ۹ `TODO`، ۹ `BLOCKED` و ۶ `AWAITING_MANUAL_QA` هستند؛ والدها و زیرکارت‌ها جدا شمرده شده‌اند و این اعداد درصد پیشرفت نیستند. dependency حل‌نشده به‌معنی مجوز فعال‌سازی نیست.
 - بازبینی جاری در [راهنمای تست دستی، بخش فاز صفر](راهنمای%20جامع%20تست%20دستی%20فازهای%20۰۰%20تا%20۱۰.md) شامل smoke و تأیید انسانی Web/PWA (`P00-T05`)، روشن‌شدن قرارداد و تست سازگاری (`P00-T07`) و تأییدهای انسانی/خارجی کسب‌وکار (`P00-T08`) باز است. Android، Desktop و iOS خارج از چرخه مورد تأیید فعلی‌اند، نه PASS آن.
@@ -199,6 +199,8 @@
 
 ### P02 — Engineering Foundation و Quality Harness
 
+بازبینی ۲۷ دسامبر ۲۰۲۶: اجرای کنترل وابستگی فیچرها در مسیر عادی build و PR، بازتولید قفل مانیفست‌های Plugin Check در checkout ویندوز و بازبینی جاری گیت Foundation باز هستند. [شواهد ممیزی](evidence/P02-STATUS-AUDIT-20261227/summary.md).
+
 | Status | Task ID | Owner | Depends on | کارت |
 |--------|---|---|---|---|
 | DONE   | P02-CORE-DISC-001 | AI | P01-SECURITY-GATE-023 | [P02-CORE-DISC-001](tasks/P02-CORE-DISC-001.md) |
@@ -322,17 +324,17 @@
 | DONE | P02-CI-CODE-010C3 | AI | P02-CI-CODE-010C3E | [P02-CI-CODE-010C3](tasks/P02-CI-CODE-010C3.md) |
 | DONE | P02-CI-CODE-010C4 | BOTH | P02-CI-CODE-010C3 | [P02-CI-CODE-010C4](tasks/P02-CI-CODE-010C4.md) |
 | DONE | P02-CI-CODE-010C | AI | P02-CI-CODE-010C4 | [P02-CI-CODE-010C](tasks/P02-CI-CODE-010C.md) |
-| DONE | P02-CI-CODE-010 | AI | P02-CI-CODE-010C | [P02-CI-CODE-010](tasks/P02-CI-CODE-010.md) |
+| TODO | P02-CI-CODE-010 | AI | P02-CI-CODE-010C | [P02-CI-CODE-010](tasks/P02-CI-CODE-010.md) |
 | DONE | P02-CI-CODE-011 | AI | P02-CI-CODE-010 | [P02-CI-CODE-011](tasks/P02-CI-CODE-011.md) |
 | DONE   | P02-ARCH-ADR-012 | BOTH | P02-CI-CODE-011 | [P02-ARCH-ADR-012](tasks/P02-ARCH-ADR-012.md) |
 | DONE | P02-ARCH-CODE-013 | BOTH | P02-ARCH-ADR-012 | [P02-ARCH-CODE-013](tasks/P02-ARCH-CODE-013.md) |
 | DONE   | P02-ARCH-CODE-014 | AI | P02-ARCH-CODE-013 | [P02-ARCH-CODE-014](tasks/P02-ARCH-CODE-014.md) |
-| DONE   | P02-CORE-CODE-015 | AI | P02-ARCH-CODE-014 | [P02-CORE-CODE-015](tasks/P02-CORE-CODE-015.md) |
-| DONE   | P02-CORE-CODE-015A | AI | P02-CORE-CODE-015 | [P02-CORE-CODE-015A](tasks/P02-CORE-CODE-015A.md) |
+| TODO | P02-CORE-CODE-015 | AI | P02-CORE-CODE-015A, P02-CORE-CODE-015B | [P02-CORE-CODE-015](tasks/P02-CORE-CODE-015.md) |
+| TODO | P02-CORE-CODE-015A | AI | P02-ARCH-CODE-014 | [P02-CORE-CODE-015A](tasks/P02-CORE-CODE-015A.md) |
 | DONE | P02-CORE-CODE-015B | AI | P02-CORE-CODE-015A | [P02-CORE-CODE-015B](tasks/P02-CORE-CODE-015B.md) |
 | DONE | P02-CI-OPS-016 | BOTH | P02-CORE-CODE-015B | [P02-CI-OPS-016](tasks/P02-CI-OPS-016.md) |
 | DONE | P02-QA-MANUAL-017 | BOTH | P02-CI-OPS-016 | [P02-QA-MANUAL-017](tasks/P02-QA-MANUAL-017.md) |
-| DONE | P02-CORE-GATE-018 | HUMAN | P02-QA-MANUAL-017 | [P02-CORE-GATE-018](tasks/P02-CORE-GATE-018.md) |
+| TODO | P02-CORE-GATE-018 | HUMAN | P02-QA-MANUAL-017, P02-CORE-CODE-015 | [P02-CORE-GATE-018](tasks/P02-CORE-GATE-018.md) |
 | DONE | P02-T05-G9-REVIEW | AI | P02-CORE-GATE-018 | [P02-T05-G9-REVIEW](tasks/P02-T05-G9-REVIEW.md) |
 | DONE | P02-T05-G1-REVIEW | AI | P02-T05-G9-REVIEW | [P02-T05-G1-REVIEW](tasks/P02-T05-G1-REVIEW.md) |
 | DONE | P02-T05-G9-OPEN6 | AI | P02-T05-G9-REVIEW | [P02-T05-G9-OPEN6](tasks/P02-T05-G9-OPEN6.md) |
@@ -347,10 +349,10 @@
 | DONE | P02-T05-G8C-SLOTS | AI | P02-T05-G8B-CANCEL | [P02-T05-G8C-SLOTS](tasks/P02-T05-G8C-SLOTS.md) |
 | DONE | P02-T05-G8D-LEGACY-CTRL | AI | P02-T05-G8C-SLOTS | [P02-T05-G8D-LEGACY-CTRL](tasks/P02-T05-G8D-LEGACY-CTRL.md) |
 | DONE | P02-T05-G8E-CLEANUP | AI | P02-T05-G8D-LEGACY-CTRL | [P02-T05-G8E-CLEANUP](tasks/P02-T05-G8E-CLEANUP.md) |
-| DONE | P02-T05-FOLLOWUP-CLINIC | AI | P02-T05-G8E-CLEANUP | [P02-T05-FOLLOWUP-CLINIC](tasks/P02-T05-FOLLOWUP-CLINIC.md) |
-| DONE | P02-T05-FOLLOWUP-MIGRATION-IMPORT | AI | — | [P02-T05-FOLLOWUP-MIGRATION-IMPORT](tasks/P02-T05-FOLLOWUP-MIGRATION-IMPORT.md) |
-| DONE | P02-T05-FOLLOWUP-WP-COMPAT-I18N | AI | — | [P02-T05-FOLLOWUP-WP-COMPAT-I18N](tasks/P02-T05-FOLLOWUP-WP-COMPAT-I18N.md) |
-| DONE | P02-T05-FOLLOWUP-SLOW-QUERIES | AI | P02-T05-G8E-CLEANUP | [P02-T05-FOLLOWUP-SLOW-QUERIES](tasks/P02-T05-FOLLOWUP-SLOW-QUERIES.md) |
+| TODO | P02-T05-FOLLOWUP-CLINIC | AI | P02-T05-G8E-CLEANUP | [P02-T05-FOLLOWUP-CLINIC](tasks/P02-T05-FOLLOWUP-CLINIC.md) |
+| TODO | P02-T05-FOLLOWUP-MIGRATION-IMPORT | AI | — | [P02-T05-FOLLOWUP-MIGRATION-IMPORT](tasks/P02-T05-FOLLOWUP-MIGRATION-IMPORT.md) |
+| TODO | P02-T05-FOLLOWUP-WP-COMPAT-I18N | AI | — | [P02-T05-FOLLOWUP-WP-COMPAT-I18N](tasks/P02-T05-FOLLOWUP-WP-COMPAT-I18N.md) |
+| TODO | P02-T05-FOLLOWUP-SLOW-QUERIES | AI | P02-T05-G8E-CLEANUP | [P02-T05-FOLLOWUP-SLOW-QUERIES](tasks/P02-T05-FOLLOWUP-SLOW-QUERIES.md) |
 
 ### P03 — دو پروفایل داده، BuildSpec مستقل و Manifest مؤثر انتها‌به‌انتها
 

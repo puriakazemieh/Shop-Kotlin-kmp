@@ -1,6 +1,6 @@
 # P02-T05-FOLLOWUP-SLOW-QUERIES — پیگیری ۳۵ یافتهٔ `OTHER-META-QUERY`
 
-- **وضعیت:** `DONE`
+- **وضعیت:** `TODO`
 - **مالک / فاز:** Core/Payment/Clinic Domain Owners (`P04` / `P05`)
 - **اندازه:** `M`
 - **پیش‌نیازها:** `P02-T05-G8E-CLEANUP` (`DONE`)
@@ -14,3 +14,7 @@
 ## سابقهٔ اجرا (Completion record)
 
 - **۲۰۲۶-۱۲-۲۷:** هر ۳۵ یافته با تفویض صریح مالک بررسی و در [approved-findings.json](../evidence/P02-T05-FOLLOWUP-SLOW-QUERIES-APPROVED-35-20261227/approved-findings.json) (`SHA-256: 95b51f3d402fc47d0c578ebd70ce28eb4726c60d613be45db143b39a3987af8b`) ثبت و در `check_plugin_check_baseline.cjs` قفل شدند.
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+وضعیت جاری `TODO` برای بازتولیدپذیری گیت است. فایل مانیفست با `CRLF` checkout می‌شود و هش ثبت‌شده برای فایل `LF` را ندارد. تصویب استثناها در رکورد تصمیم ثبت است. [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)

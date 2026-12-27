@@ -48,7 +48,7 @@ P02-CI-CODE-010
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P02 / CI / CODE
 - Priority/Risk/Size: P1/MEDIUM / L (decomposed into 010A then 010B then 010C)
 - Owner: AI
@@ -106,7 +106,7 @@ baseline debt جدا؛ کد جدید violation اضافه نکند
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [x] خروجی با هدف و validation این کارت منطبق است.
+- [ ] خروجی جاری با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
 - [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
@@ -157,3 +157,7 @@ baseline debt جدا؛ کد جدید violation اضافه نکند
 ## Size gate — 2026-10-31
 
 This card spans Kotlin lint/detekt, PHP WPCS, Plugin Check, Theme Check and an existing-debt/new-violation policy. Existing CI at `e8f3798` has missing detekt/WPCS action repositories, Theme Check is absent, and Plugin Check reports product-code findings. The original card is L and crosses CI/tooling/product boundaries. The owner-authorized split is 010A Kotlin tools, 010B WordPress/Theme tool execution, then 010C baseline debt and regression gate. The parent remains TODO until all acceptance criteria have real CI evidence. See `docs/evidence/P02-CI-CODE-010/decomposition-20261031.md`.
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+وضعیت جاری `TODO` است. اجرای GitHub روی Linux پاس شد. آزمون baseline روی checkout معمول Windows با خطای SHA-256 برای مانیفست‌های مصوب جدید متوقف می‌شود. [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)

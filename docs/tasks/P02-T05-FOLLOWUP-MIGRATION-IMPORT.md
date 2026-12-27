@@ -1,6 +1,6 @@
 # P02-T05-FOLLOWUP-MIGRATION-IMPORT — پیگیری ۲۹ یافتهٔ `G10-OWNERSHIP-INDEX-MIGRATION`
 
-- **وضعیت:** `DONE`
+- **وضعیت:** `TODO`
 - **مالک / فاز:** Core Platform & Migration Owner (`P04`)
 - **اندازه:** `M`
 - **پیش‌نیازها:** `—` (بدون پیش‌نیاز اجرایی در صف)
@@ -15,3 +15,7 @@
 ## سابقهٔ اجرا (Completion record)
 
 - **۲۰۲۶-۱۲-۲۷:** هر ۲۹ یافته با آزمون واقعی Docker (`WordPress 6.4.3 / PHP 8.1.27 / MariaDB 10.6`، `all_pass: true`) بررسی و با تفویض صریح مالک در [approved-findings.json](../evidence/P02-T05-FOLLOWUP-MIGRATION-IMPORT-APPROVED-29-20261227/approved-findings.json) (`SHA-256: a234247a54b52ef5e5f9c8376bd91f6c14023fc77103d684a91c719298e21130`) ثبت و در `check_plugin_check_baseline.cjs` قفل شدند.
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+وضعیت جاری `TODO` برای بازتولیدپذیری گیت است. فایل مانیفست با `CRLF` checkout می‌شود و هش ثبت‌شده برای فایل `LF` را ندارد. تصویب استثناها در رکورد تصمیم ثبت است. [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)

@@ -36,7 +36,7 @@ P02-CORE-CODE-015A
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P02 / CORE / CODE
 - Priority/Risk/Size: P1/MEDIUM / S
 - Owner: AI
@@ -73,3 +73,9 @@ P02-CORE-CODE-015A
 - Evidence paths: docs/evidence/P02-CORE-CODE-015A/EVIDENCE.md
 - Remaining risks/blockers: None
 - Final status: DONE
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+- وضعیت جاری: `TODO`. اجرای مستقیم Gradle، کنترل `architectureCheck` را در دسترس قرار می‌دهد. این کنترل به taskهای build و مسیر عادی PR وصل نشده است و معیار Master برای شکست build در صورت وابستگی غیرمجاز کامل نشده است.
+- پذیرش باقی‌مانده: اجرای کنترل در مسیر عادی اعتبارسنجی و ثبت شاهد مثبت و منفی در همان مسیر، با حفظ چهار استثنای مصوب.
+- [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)

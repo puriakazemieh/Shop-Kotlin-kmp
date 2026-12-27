@@ -1,6 +1,6 @@
 # P02-T05-FOLLOWUP-WP-COMPAT-I18N — پیگیری ۱۲ یافتهٔ `G11`، `OTHER-I18N` و `OTHER-CONST`
 
-- **وضعیت:** `DONE`
+- **وضعیت:** `TODO`
 - **مالک / فاز:** WordPress Core Maintainer / Release Compatibility (`P04` / `P10`)
 - **اندازه:** `S`
 - **پیش‌نیازها:** `—` (بدون پیش‌نیاز اجرایی در صف)
@@ -16,3 +16,7 @@
 ## سابقهٔ اجرا (Completion record)
 
 - **۲۰۲۶-۱۲-۲۷:** هر ۱۲ یافته با تفویض صریح مالک بررسی و در [approved-findings.json](../evidence/P02-T05-FOLLOWUP-WP-COMPAT-I18N-APPROVED-12-20261227/approved-findings.json) (`SHA-256: a9df12f1b3862e4330c8730f18cb874b5f27dc3644dbf3180dd58dcb9256b56f`) ثبت و در `check_plugin_check_baseline.cjs` قفل شدند.
+
+## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
+
+وضعیت جاری `TODO` برای بازتولیدپذیری گیت است. فایل مانیفست با `CRLF` checkout می‌شود و هش ثبت‌شده برای فایل `LF` را ندارد. تصویب استثناها در رکورد تصمیم ثبت است. [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)
