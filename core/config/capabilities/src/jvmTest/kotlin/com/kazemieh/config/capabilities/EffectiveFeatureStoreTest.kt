@@ -111,4 +111,53 @@ class EffectiveFeatureStoreTest {
             assertTrue(store.features.value.isEnabled("core"))
             assertNull(store.revision)
         }
+
+    @Test
+    fun `store rejects replay of previously accepted older revision different from current`() =
+        runBlocking {
+            val fallback = ResolvedFeatures.fromMap(mapOf("feature.a" to false))
+            val store = DefaultEffectiveFeatureStore(fallback)
+
+            val rev1 = ResolvedFeatures.fromMap(mapOf("feature.a" to true))
+            val rev2 = ResolvedFeatures.fromMap(mapOf("feature.a" to false))
+
+            store.update(ManifestBootstrapState.Ready(rev1, ManifestBootstrapSource.REMOTE, "rev-1"))
+            assertTrue(store.features.value.isEnabled("feature.a"))
+            assertEquals("rev-1", store.revision)
+
+            store.update(ManifestBootstrapState.Ready(rev2, ManifestBootstrapSource.REMOTE, "rev-2"))
+            assertFalse(store.features.value.isEnabled("feature.a"))
+            assertEquals("rev-2", store.revision)
+
+            // Replaying older "rev-1" after "rev-2" must be rejected
+            store.update(ManifestBootstrapState.Ready(rev1, ManifestBootstrapSource.REMOTE, "rev-1"))
+            assertFalse(store.features.value.isEnabled("feature.a"))
+            assertEquals("rev-2", store.revision)
+        }
+
+    @Test
+    fun `revoked revision cannot be replayed but new revision succeeds as controlled rollback`() =
+        runBlocking {
+            val fallback = ResolvedFeatures.fromMap(mapOf("core" to true, "beta" to false))
+            val store = DefaultEffectiveFeatureStore(fallback)
+
+            val rev1 = ResolvedFeatures.fromMap(mapOf("core" to true, "beta" to true))
+            store.update(ManifestBootstrapState.Ready(rev1, ManifestBootstrapSource.REMOTE, "rev-10"))
+            assertTrue(store.features.value.isEnabled("beta"))
+
+            store.revoke()
+            assertFalse(store.features.value.isEnabled("beta"))
+            assertNull(store.revision)
+
+            // Replaying revoked "rev-10" must be rejected
+            store.update(ManifestBootstrapState.Ready(rev1, ManifestBootstrapSource.REMOTE, "rev-10"))
+            assertFalse(store.features.value.isEnabled("beta"))
+            assertNull(store.revision)
+
+            // A brand new revision representing a controlled rollback succeeds
+            val rev2 = ResolvedFeatures.fromMap(mapOf("core" to true, "beta" to false))
+            store.update(ManifestBootstrapState.Ready(rev2, ManifestBootstrapSource.REMOTE, "rev-11"))
+            assertFalse(store.features.value.isEnabled("beta"))
+            assertEquals("rev-11", store.revision)
+        }
 }

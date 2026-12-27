@@ -21,6 +21,18 @@ android {
         versionName = "1.0"
 
         buildConfigField("String", "BRAND", "\"carmila\"")
+        val backendProfileProp =
+            (project.findProperty("backendProfile") as String?)
+                ?.trim()
+                ?.uppercase()
+                ?.ifEmpty { null }
+                ?: "WORDPRESS"
+        if (backendProfileProp !in setOf("WORDPRESS", "SPRING")) {
+            throw GradleException(
+                "Unsupported backendProfile '$backendProfileProp'. Only WORDPRESS and SPRING are allowed.",
+            )
+        }
+        buildConfigField("String", "BACKEND_PROFILE", "\"$backendProfileProp\"")
         val carmillaApiBase = (project.findProperty("carmillaApiBase") as String?)?.trim().orEmpty()
         buildConfigField("String", "API_BASE_OVERRIDE", "\"$carmillaApiBase\"")
     }

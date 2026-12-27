@@ -7,7 +7,7 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P03 / MANIFEST / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -78,9 +78,9 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 
 ## Completion record
 
-**بازبینی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+**بازتأیید در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
 
-اتصال Store به منو و گارد مسیر در سورس تأیید شد و تست ناوبری پاس شد. پوشش ثبت‌شده شامل اجرای منو و لینک مستقیم در کلاینت نصب‌شده و مشاهدهٔ رفتار back stack بعد از restart نیست. این گام‌ها در `P03-QA-MANUAL-027` پوشش داده می‌شوند.
+ارجاع مستقیم به `brand.features` در `core/navigation/`، `feature/main/` و `composeApp/` برابر `0` تأیید شد و `FeatureRouteGuardTest` (**۴/۴ پاس**، `:core:navigation:jvmTest` `exit 0`) روی تغییرات جدید `011B`/`025` اجرا گردید. QA زندهٔ منو، لینک مستقیم، restart و back stack در `P03-QA-MANUAL-027` ردیابی می‌شود. [شواهد](../evidence/P03-MANIFEST-CODE-025A/summary-20261227.md)
 
 [شواهد ممیزی](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 

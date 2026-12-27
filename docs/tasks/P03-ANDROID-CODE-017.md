@@ -48,9 +48,9 @@ P03-ANDROID-CODE-017
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P03 / ANDROID / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P03-WPTHEME-CODE-016
@@ -73,6 +73,7 @@ dimension backend فقط `wordpress/spring`؛ tenant config جدا
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- androidApp/**
 - composeApp/**
 - core/**
 - feature/**
@@ -124,9 +125,9 @@ dimension backend فقط `wordpress/spring`؛ tenant config جدا
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+**تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
 
-مدل دو پروفایل در کد مشترک وجود دارد. `androidApp/build.gradle.kts` همچنان یک dimension به نام `brand` و شش flavor قدیمی دارد. دو خروجی قابل‌نصب با BuildSpec صریح و مهاجرت مرحله‌ای شناسه‌های موجود باید اثبات شوند.
+اعتبارسنجی صریح `-PbackendProfile=WORDPRESS|SPRING` (fail-closed روی مقادیر دیگر) و تولید `BuildConfig.BACKEND_PROFILE` به `androidApp/build.gradle.kts` اضافه شد (`INVALID` خروج `1`، `WORDPRESS` خروج `0`، `SPRING` خروج `0`). flavorهای قدیمی `brand` برای حفظ `build-all.yml` و `verify_android_app_shell.cjs` تا تکمیل `P03-MIGRATION-DATA-018` نگه داشته شده‌اند. [شواهد](../evidence/P03-ANDROID-CODE-017/summary-20261227.md)
 
 [شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 

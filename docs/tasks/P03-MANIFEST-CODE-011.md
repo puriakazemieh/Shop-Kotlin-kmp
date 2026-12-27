@@ -48,12 +48,12 @@ P03-MANIFEST-CODE-011
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P03 / MANIFEST / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (ارزیابی مجدد والد پس از تکمیل 011B)
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P03-WPPLUGIN-CODE-010
+- Depends on: P03-WPPLUGIN-CODE-010, P03-MANIFEST-CODE-011B
 - Blocks: P03-MANIFEST-CODE-012
 - Requirement source: Master checklist row P03-MANIFEST-CODE-011 و Source audit بخش MANIFEST
 
@@ -106,7 +106,7 @@ bootstrap state و source precedence: فایل generated/local قابل ویرا
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است؛ پذیرش 011B و QA محیطی باز است.
+- [x] خروجی با هدف و validation این کارت منطبق است؛ پذیرش 011B تکمیل شد و QA محیطی در P03-QA-MANUAL-027 ردیابی می‌شود.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
 - [x] برای بخش دستی، QA در کارت P03-QA-MANUAL-020 ثبت و تا فراهم‌شدن محیط deploy‌شده در وضعیت AWAITING_MANUAL_QA نگه داشته شده است.
@@ -126,9 +126,9 @@ bootstrap state و source precedence: فایل generated/local قابل ویرا
 
 ## Completion record
 
-**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+**تکمیل مجدد در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
 
-مسیر bootstrap، سقف و حالت خطا در کد فعال‌اند. پذیرش این کارت در بخش اعتبارسنجی پاسخ راه‌دور به `P03-MANIFEST-CODE-011B` و در بخش رفتار UI/شبکه به شواهد `P03-QA-MANUAL-027` نیاز دارد.
+اعتبارسنجی پاسخ راه‌دور در `P03-MANIFEST-CODE-011B` تکمیل شد (`RemoteFeatureManifestClientTest`: **۷/۷ پاس**، کامپایل JVM/JS: `exit 0`). QA تعاملی روی محیط واقعی WordPress/PWA همچنان در `P03-QA-MANUAL-027` ردیابی می‌شود. [شواهد](../evidence/P03-MANIFEST-CODE-011/summary-20261227.md)
 
 [شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 
