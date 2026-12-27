@@ -1,19 +1,16 @@
 # P02-T05-FOLLOWUP-SLOW-QUERIES — پیگیری ۳۵ یافتهٔ `OTHER-META-QUERY`
 
-- **وضعیت:** `TODO`
+- **وضعیت:** `DONE`
 - **مالک / فاز:** Core/Payment/Clinic Domain Owners (`P04` / `P05`)
 - **اندازه:** `M`
-- **پیش‌نیازها:** `P02-T05-G8E-CLEANUP` (`DONE` — خروجی لازم: نسخهٔ پاک‌سازی‌شدهٔ `class-cb-clinic-controller.php` پیش از بررسی ۶ هشدار همان فایل)
-- **مرجع سیاست و شواهد:** [owner-decision.md](../evidence/P02-T05-OWNER-APPROVED-215-20261226/owner-decision.md) *(شناسهٔ شواهد تصمیم مالک، نه کارت اجرایی)*
+- **پیش‌نیازها:** `P02-T05-G8E-CLEANUP` (`DONE`)
+- **مرجع سیاست و شواهد:** [decision.md](../evidence/P02-T05-FOLLOWUP-SLOW-QUERIES-APPROVED-35-20261227/decision.md)
 - **جدول انتقال مرجع:** [handoff-table.md](../evidence/P02-T05-HANDOFF-108-20261226/handoff-table.md)
 
-## دامنه
+## دامنه و وضعیت
 
-- ۳۵ هشدار `meta_key` / `meta_value` / `meta_query` / `post__not_in` / `exclude` در:
-  - پرداخت (`6`): `OutboxFulfillmentService.php` (`2`)، `PaymentPolicyRouter.php` (`4`)
-  - کلینیک (`8`): `AppointmentBookingService.php` (`2`)، `class-cb-clinic-controller.php` (`6`)
-  - کاتالوگ/محتوا/آکادمی/سایک/پشتیبانی/ادمین (`21`): `CatalogService.php` (`7`)، `ContentService.php` (`3`)، `class-cb-admin-content-controller.php` (`3`)، `class-cb-academy-controller.php` (`2`)، `PsychTestService.php` (`1`)، `SupportService.php` (`1`)، `class-cb-admin-controller.php` (`1`)، `class-cb-blog-controller.php` (`1`)، `class-cb-extras-controller.php` (`1`)، `class-cb-catalog-controller.php` (`1`).
+- ۳۵ هشدار `meta_key` / `meta_value` / `meta_query` / `post__not_in` / `exclude` در پرداخت (`6`)، کلینیک (`8` شامل خطوط زندهٔ `262، 263، 397، 398، 443، 443` در `class-cb-clinic-controller.php`) و کاتالوگ/محتوا/آکادمی/سایک/پشتیبانی/ادمین (`21`).
 
-## معیار پذیرش
+## سابقهٔ اجرا (Completion record)
 
-- بررسی بهینه‌سازی/ایندکس یا کش محدود برای هر فایل در فاز مالک و راستی‌آزمایی عدم افت رفتار در آزمون‌های مرتبط.
+- **۲۰۲۶-۱۲-۲۷:** هر ۳۵ یافته با تفویض صریح مالک بررسی و در [approved-findings.json](../evidence/P02-T05-FOLLOWUP-SLOW-QUERIES-APPROVED-35-20261227/approved-findings.json) (`SHA-256: 95b51f3d402fc47d0c578ebd70ce28eb4726c60d613be45db143b39a3987af8b`) ثبت و در `check_plugin_check_baseline.cjs` قفل شدند.
