@@ -45,6 +45,13 @@ const wpCompatApproved12GroupCounts = {
   'OTHER-I18N': 2,
   'OTHER-CONST': 2,
 };
+const slowQueryApproved35Id = 'P02-T05-FOLLOWUP-SLOW-QUERIES-APPROVED-35-20261227';
+const slowQueryApproved35Sha256 = '95b51f3d402fc47d0c578ebd70ce28eb4726c60d613be45db143b39a3987af8b';
+const slowQueryApproved35GroupCounts = {
+  'SLOW-QUERY-PAYMENT': 6,
+  'SLOW-QUERY-CLINIC': 8,
+  'SLOW-QUERY-DOMAIN': 21,
+};
 const scannerVersion = '2.1.0';
 const actionRef = '10857da14b6c2246d15402b3e69f777edcf8c12e';
 const wpVersion = '6.4.3';
@@ -236,6 +243,9 @@ function migApproved29Rows() {
 function wpCompatApproved12Rows() {
   return loadApprovedManifest(wpCompatApproved12Id, wpCompatApproved12Sha256, 12, wpCompatApproved12GroupCounts, 'WP-compat-approved 12');
 }
+function slowQueryApproved35Rows() {
+  return loadApprovedManifest(slowQueryApproved35Id, slowQueryApproved35Sha256, 35, slowQueryApproved35GroupCounts, 'SlowQuery-approved 35');
+}
 function args(argv){const out={};for(let i=0;i<argv.length;i++){const a=argv[i];if(a==='--generate'){out.generate=true;continue;}if(!['--report','--scanner-version','--action-ref','--wp-version','--baseline'].includes(a)||!argv[i+1])fail(`Unknown or missing argument: ${a}`);out[a.slice(2)]=argv[++i];}return out;}
 function main(){
   const opts=args(process.argv.slice(2));
@@ -246,6 +256,7 @@ function main(){
   const clinicApproved=clinicApproved11Rows();
   const migApproved=migApproved29Rows();
   const wpCompatApproved=wpCompatApproved12Rows();
+  const slowQueryApproved=slowQueryApproved35Rows();
   if(opts.generate){
     if(Object.keys(opts).length!==1)fail('Generate takes no other arguments');
     const baseline={schema:1,scannerVersion,actionRef,wpVersion,pinnedReportSha256:reportSha256,ledgerHashes:hashes,
@@ -270,14 +281,16 @@ function main(){
   const clinicKeys=new Set(clinicApproved.map(x=>key(x)));
   const migKeys=new Set(migApproved.map(x=>key(x)));
   const wpCompatKeys=new Set(wpCompatApproved.map(x=>key(x)));
+  const slowQueryKeys=new Set(slowQueryApproved.map(x=>key(x)));
   const allowed=new Map(baseline.findings.map(x=>[key(x),x]));
   for(const row of currentApproved){if(allowed.has(key(row)))fail(`Duplicate reviewed finding: ${key(row)}`);allowed.set(key(row),row);}
   for(const row of ownerApproved){if(allowed.has(key(row)))fail(`Duplicate owner-approved finding: ${key(row)}`);allowed.set(key(row),row);}
   for(const row of clinicApproved){if(allowed.has(key(row)))fail(`Duplicate clinic-approved finding: ${key(row)}`);allowed.set(key(row),row);}
   for(const row of migApproved){if(allowed.has(key(row)))fail(`Duplicate migration-approved finding: ${key(row)}`);allowed.set(key(row),row);}
   for(const row of wpCompatApproved){if(allowed.has(key(row)))fail(`Duplicate wp-compat-approved finding: ${key(row)}`);allowed.set(key(row),row);}
+  for(const row of slowQueryApproved){if(allowed.has(key(row)))fail(`Duplicate slow-query-approved finding: ${key(row)}`);allowed.set(key(row),row);}
   const problems=[];
-  let matchedHistorical=0, matchedCurrent=0, matchedOwner=0, matchedClinic=0, matchedMig=0, matchedWpCompat=0;
+  let matchedHistorical=0, matchedCurrent=0, matchedOwner=0, matchedClinic=0, matchedMig=0, matchedWpCompat=0, matchedSlowQuery=0;
   for(const row of actual){
     const k=key(row);
     const known=allowed.get(k);
@@ -290,9 +303,10 @@ function main(){
     else if(clinicKeys.has(k))matchedClinic++;
     else if(migKeys.has(k))matchedMig++;
     else if(wpCompatKeys.has(k))matchedWpCompat++;
+    else if(slowQueryKeys.has(k))matchedSlowQuery++;
   }
-  if(problems.length)fail(`outOfPolicy=${problems.length} (matchedHistorical=${matchedHistorical}, matchedCurrent=${matchedCurrent}, matchedOwner215=${matchedOwner}, matchedClinic11=${matchedClinic}, matchedMig29=${matchedMig}, matchedWpCompat12=${matchedWpCompat})\n`+problems.slice(0,20).join('\n')+(problems.length>20?`\n... ${problems.length-20} more`:''));
-  const totalReviewed=rows.length+currentApproved.length+ownerApproved.length+clinicApproved.length+migApproved.length+wpCompatApproved.length;
-  console.log(`PASS Plugin Check exact baseline: actual=${actual.length} reviewed=${totalReviewed} historical=${matchedHistorical} current=${matchedCurrent} owner215=${matchedOwner} clinic11=${matchedClinic} mig29=${matchedMig} wpCompat12=${matchedWpCompat} resolved=${totalReviewed-actual.length}`);
+  if(problems.length)fail(`outOfPolicy=${problems.length} (matchedHistorical=${matchedHistorical}, matchedCurrent=${matchedCurrent}, matchedOwner215=${matchedOwner}, matchedClinic11=${matchedClinic}, matchedMig29=${matchedMig}, matchedWpCompat12=${matchedWpCompat}, matchedSlowQuery35=${matchedSlowQuery})\n`+problems.slice(0,20).join('\n')+(problems.length>20?`\n... ${problems.length-20} more`:''));
+  const totalReviewed=rows.length+currentApproved.length+ownerApproved.length+clinicApproved.length+migApproved.length+wpCompatApproved.length+slowQueryApproved.length;
+  console.log(`PASS Plugin Check exact baseline: actual=${actual.length} reviewed=${totalReviewed} historical=${matchedHistorical} current=${matchedCurrent} owner215=${matchedOwner} clinic11=${matchedClinic} mig29=${matchedMig} wpCompat12=${matchedWpCompat} slowQuery35=${matchedSlowQuery} resolved=${totalReviewed-actual.length}`);
 }
 try{main();}catch(error){console.error(`FAIL Plugin Check baseline: ${error.message}`);process.exitCode=1;}
