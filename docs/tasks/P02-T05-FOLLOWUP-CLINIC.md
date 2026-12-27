@@ -1,6 +1,6 @@
 # P02-T05-FOLLOWUP-CLINIC — پیگیری ۳۲ یافتهٔ `Plugin Check` در دامنهٔ کلینیک
 
-- **وضعیت:** `TODO`
+- **وضعیت:** `DONE`
 - **مالک / فاز:** Clinic Domain Owner (`P04` / `P06`)
 - **اندازه:** `M`
 - **پیش‌نیازها:** `P02-T05-G8E-CLEANUP` (`DONE`, کامیت `acd00aba`)
@@ -25,4 +25,6 @@
 
 ## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
 
-وضعیت جاری `TODO` برای بازتولیدپذیری گیت است. فایل مانیفست با `CRLF` checkout می‌شود و هش ثبت‌شده برای فایل `LF` را ندارد. تصویب استثناها در رکورد تصمیم ثبت است. [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)
+- وضعیت جاری: `DONE`. اصلاح سطح مخزن در `.gitattributes` (`docs/evidence/*/approved-findings.json text eol=lf` و `docs/evidence/*/ledger.json text eol=lf`) انجام شد.
+- تحت `core.autocrlf=true` روی Windows، هش مانیفست ۱۱ موردی کلینیک (`b08b04b3...`) و هر ۳ مانیفست دیگر با قفل SHA-256 تطبیق کامل داشت و `node tools/code-quality/test_plugin_check_baseline.cjs` با خروج `0` (**۱۹/۱۹ پاس**، شامل رد ورودی‌های دست‌کاری‌شده) اجرا شد.
+- شواهد: [summary.md](../evidence/P02-T05-FOLLOWUP-CLINIC/summary.md) · اجرای واقعی جدید GitHub Actions پس از push در `P02-CI-CODE-010` پیگیری می‌شود.

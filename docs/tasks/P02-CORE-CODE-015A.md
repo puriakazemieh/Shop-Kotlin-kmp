@@ -36,7 +36,7 @@ P02-CORE-CODE-015A
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P02 / CORE / CODE
 - Priority/Risk/Size: P1/MEDIUM / S
 - Owner: AI
@@ -60,6 +60,7 @@ P02-CORE-CODE-015A
 - docs/**
 - architecture-check.gradle.kts
 - build.gradle.kts
+- .github/workflows/pr-gate.yml
 
 ## Evidence
 - مسیر: docs/evidence/P02-CORE-CODE-015A/
@@ -76,6 +77,6 @@ P02-CORE-CODE-015A
 
 ## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
 
-- وضعیت جاری: `TODO`. اجرای مستقیم Gradle، کنترل `architectureCheck` را در دسترس قرار می‌دهد. این کنترل به taskهای build و مسیر عادی PR وصل نشده است و معیار Master برای شکست build در صورت وابستگی غیرمجاز کامل نشده است.
-- پذیرش باقی‌مانده: اجرای کنترل در مسیر عادی اعتبارسنجی و ثبت شاهد مثبت و منفی در همان مسیر، با حفظ چهار استثنای مصوب.
-- [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)
+- وضعیت جاری: `DONE`. `architectureCheck` در `architecture-check.gradle.kts` به وظایف `check`، `lint`، `test` و `assembleDebug` تمام `subprojects` متصل شد و گام صریح `Run Architecture Check` در `.github/workflows/pr-gate.yml` اضافه شد.
+- جفت آزمون منفی/مثبت روی مسیر عادی `:androidApp:assembleDebug` (خروج `1` با تزریق `:feature:profile -> :feature:cart` و خروج `0` بدون آن، با حفظ ۴ استثنای مصوب) و حضور `:architectureCheck` در گراف dry-run مسیر PR ثبت شد.
+- شواهد: [summary.md](../evidence/P02-CORE-CODE-015A/summary.md) · [گزارش ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)

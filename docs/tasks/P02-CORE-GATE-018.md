@@ -50,10 +50,10 @@ P02-CORE-GATE-018
 
 - Status: TODO
 - Phase/Area/Type: P02 / CORE / GATE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S (ارزیابی مجدد گیت پس از تکمیل 015 و 010)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P02-QA-MANUAL-017, P02-CORE-CODE-015
+- Depends on: P02-QA-MANUAL-017, P02-CORE-CODE-015, P02-CI-CODE-010
 - Blocks: طبق Gate و نقشه وابستگی Master checklist.
 - Requirement source: Master checklist row P02-CORE-GATE-018 و Source audit بخش CORE
 

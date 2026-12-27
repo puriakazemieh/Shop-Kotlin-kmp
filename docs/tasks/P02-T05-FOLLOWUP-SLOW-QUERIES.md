@@ -3,7 +3,7 @@
 - **وضعیت:** `TODO`
 - **مالک / فاز:** Core/Payment/Clinic Domain Owners (`P04` / `P05`)
 - **اندازه:** `M`
-- **پیش‌نیازها:** `P02-T05-G8E-CLEANUP` (`DONE`)
+- **پیش‌نیازها:** `P02-T05-FOLLOWUP-CLINIC` (برای رفع ریشه‌ای `.gitattributes` در سطح مخزن)
 - **مرجع سیاست و شواهد:** [decision.md](../evidence/P02-T05-FOLLOWUP-SLOW-QUERIES-APPROVED-35-20261227/decision.md)
 - **جدول انتقال مرجع:** [handoff-table.md](../evidence/P02-T05-HANDOFF-108-20261226/handoff-table.md)
 

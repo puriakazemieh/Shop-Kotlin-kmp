@@ -53,7 +53,7 @@ P02-CI-CODE-010
 - Priority/Risk/Size: P1/MEDIUM / L (decomposed into 010A then 010B then 010C)
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P02-CI-CODE-010C (ordered children 010A → 010B → 010C; original prerequisite 009 moves to 010A)
+- Depends on: P02-CI-CODE-010C, P02-T05-FOLLOWUP-CLINIC, P02-T05-FOLLOWUP-MIGRATION-IMPORT, P02-T05-FOLLOWUP-WP-COMPAT-I18N, P02-T05-FOLLOWUP-SLOW-QUERIES (ordered children 010A → 010B → 010C plus Windows LF manifest follow-ups)
 - Blocks: P02-CI-CODE-011
 - Requirement source: Master checklist row P02-CI-CODE-010 و Source audit بخش CI
 

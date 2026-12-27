@@ -1,9 +1,9 @@
 # P02-T05-FOLLOWUP-MIGRATION-IMPORT — پیگیری ۲۹ یافتهٔ `G10-OWNERSHIP-INDEX-MIGRATION`
 
-- **وضعیت:** `TODO`
+- **وضعیت:** `READY`
 - **مالک / فاز:** Core Platform & Migration Owner (`P04`)
 - **اندازه:** `M`
-- **پیش‌نیازها:** `—` (بدون پیش‌نیاز اجرایی در صف)
+- **پیش‌نیازها:** `P02-T05-FOLLOWUP-CLINIC` (برای رفع ریشه‌ای `.gitattributes` در سطح مخزن)
 - **مرجع سیاست و شواهد:** [decision.md](../evidence/P02-T05-FOLLOWUP-MIGRATION-IMPORT-APPROVED-29-20261227/decision.md) و [docker_test_report.json](../evidence/P02-T05-FOLLOWUP-MIGRATION-IMPORT-APPROVED-29-20261227/docker_test_report.json)
 - **جدول انتقال مرجع:** [handoff-table.md](../evidence/P02-T05-HANDOFF-108-20261226/handoff-table.md)
 

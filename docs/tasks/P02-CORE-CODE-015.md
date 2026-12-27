@@ -48,9 +48,9 @@ P02-CORE-CODE-015
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P02 / CORE / CODE
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / S (ارزیابی مجدد والد پس از تکمیل 015A و 015B)
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P02-CORE-CODE-015A, P02-CORE-CODE-015B
@@ -106,10 +106,10 @@ architecture test مانع import معکوس جدید شود
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است (QA کاملاً خودکار و فنی است).
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -136,5 +136,6 @@ architecture test مانع import معکوس جدید شود
 
 ## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
 
-- وضعیت جاری: `TODO` تا تکمیل `P02-CORE-CODE-015A`. جداسازی Profile و Admin در `P02-CORE-CODE-015B` شاهد مستقل دارد. اجرای کنترل جلوگیری از وابستگی جدید در مسیر عادی اعتبارسنجی باز است.
-- [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)
+- وضعیت جاری: `DONE`. هر دو زیرکارت `P02-CORE-CODE-015A` (`DONE`) و `P02-CORE-CODE-015B` (`DONE`) تأیید شدند و بازآزمایی `node tools/architecture/verify_feature_inversion.cjs` با خروج `0` (۴/۴ پاس) روی درخت کاری فعلی انجام شد.
+- چهار استثنای مصوب معماری در `architecture-check.gradle.kts` حفظ و در `P09-QA-GATE-018` ردیابی می‌شوند.
+- شواهد: [summary.md](../evidence/P02-CORE-CODE-015/summary.md) · [015A](../evidence/P02-CORE-CODE-015A/summary.md) · [015B](../evidence/P02-CORE-CODE-015B/summary.md)

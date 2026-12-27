@@ -3,7 +3,7 @@
 - **وضعیت:** `TODO`
 - **مالک / فاز:** WordPress Core Maintainer / Release Compatibility (`P04` / `P10`)
 - **اندازه:** `S`
-- **پیش‌نیازها:** `—` (بدون پیش‌نیاز اجرایی در صف)
+- **پیش‌نیازها:** `P02-T05-FOLLOWUP-CLINIC` (برای رفع ریشه‌ای `.gitattributes` در سطح مخزن)
 - **مرجع سیاست و شواهد:** [decision.md](../evidence/P02-T05-FOLLOWUP-WP-COMPAT-I18N-APPROVED-12-20261227/decision.md)
 - **جدول انتقال مرجع:** [handoff-table.md](../evidence/P02-T05-HANDOFF-108-20261226/handoff-table.md)
 
