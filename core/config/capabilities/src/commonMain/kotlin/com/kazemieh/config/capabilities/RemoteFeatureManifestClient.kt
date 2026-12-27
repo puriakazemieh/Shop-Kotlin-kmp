@@ -21,14 +21,14 @@ import kotlinx.serialization.json.jsonObject
 data class ManifestIntegrity(
     val algorithm: String,
     val keyId: String,
-    val signature: String
+    val signature: String,
 )
 
 /** بررسی‌کنندهٔ قابل‌تزریق امضای canonical مانیفست بدون شیء `integrity`. */
 fun interface ManifestIntegrityVerifier {
     fun verify(
         canonicalPayloadWithoutIntegrity: String,
-        integrity: ManifestIntegrity
+        integrity: ManifestIntegrity,
     ): Boolean
 }
 
@@ -36,13 +36,13 @@ fun interface ManifestIntegrityVerifier {
 data class RemoteManifestRequest(
     val url: String,
     val timeoutMillis: Long,
-    val ifNoneMatch: String?
+    val ifNoneMatch: String?,
 )
 
 data class RemoteManifestResponse(
     val statusCode: Int,
     val body: String,
-    val etag: String?
+    val etag: String?,
 )
 
 fun interface RemoteManifestTransport {
@@ -52,16 +52,17 @@ fun interface RemoteManifestTransport {
 /** transport واقعی Ktor؛ origin فقط از BackendProfile trusted ساخته می‌شود. */
 class KtorRemoteManifestTransport(private val client: HttpClient) : RemoteManifestTransport {
     override suspend fun execute(request: RemoteManifestRequest): RemoteManifestResponse {
-        val response = withTimeout(request.timeoutMillis) {
-            client.get {
-                url(request.url)
-                request.ifNoneMatch?.let { header(HttpHeaders.IfNoneMatch, it) }
+        val response =
+            withTimeout(request.timeoutMillis) {
+                client.get {
+                    url(request.url)
+                    request.ifNoneMatch?.let { header(HttpHeaders.IfNoneMatch, it) }
+                }
             }
-        }
         return RemoteManifestResponse(
             statusCode = response.status.value,
             body = if (response.status == HttpStatusCode.NotModified) "" else response.bodyAsText(),
-            etag = response.headers[HttpHeaders.ETag]
+            etag = response.headers[HttpHeaders.ETag],
         )
     }
 }
@@ -78,7 +79,7 @@ private data class RemoteFeatureManifestPayload(
     val issuedAt: String = "",
     val expiresAt: String = "",
     val integrity: ManifestIntegrity? = null,
-    val features: Map<String, Boolean>
+    val features: Map<String, Boolean>,
 ) {
     fun toManifest(): FeatureManifest =
         FeatureManifest(
@@ -86,7 +87,7 @@ private data class RemoteFeatureManifestPayload(
             manifestVersion = manifestVersion,
             backendKind = BackendKind.valueOf(backendProfile),
             tenantId = tenantId,
-            features = features
+            features = features,
         )
 }
 
@@ -94,7 +95,7 @@ sealed interface RemoteManifestFetchResult {
     data class Success(
         val manifest: FeatureManifest,
         val features: ResolvedFeatures,
-        val etag: String?
+        val etag: String?,
     ) : RemoteManifestFetchResult
 
     data class NotModified(val etag: String?) : RemoteManifestFetchResult
@@ -103,6 +104,7 @@ sealed interface RemoteManifestFetchResult {
 }
 
 /** دریافت و اعتبارسنجی fail-closed manifest tenant. */
+@Suppress("LongParameterList")
 class RemoteFeatureManifestClient(
     private val profile: BackendProfile,
     private val expectedTenantId: String,
@@ -115,7 +117,7 @@ class RemoteFeatureManifestClient(
     private val nowMillisProvider: (() -> Long)? = null,
     private val maxClockSkewMillis: Long = DEFAULT_MAX_CLOCK_SKEW_MILLIS,
     private val integrityVerifier: ManifestIntegrityVerifier? = null,
-    private val requireIntegrity: Boolean = false
+    private val requireIntegrity: Boolean = false,
 ) {
     init {
         require(expectedTenantId.isNotBlank()) { "Tenant id must not be blank." }
@@ -125,15 +127,17 @@ class RemoteFeatureManifestClient(
 
     suspend fun fetch(ifNoneMatch: String? = null): RemoteManifestFetchResult =
         runCatching {
-            val response = transport.execute(
-                RemoteManifestRequest(
-                    url = profile.resolveManifestUrl(),
-                    timeoutMillis = timeoutMillis,
-                    ifNoneMatch = ifNoneMatch
+            val response =
+                transport.execute(
+                    RemoteManifestRequest(
+                        url = profile.resolveManifestUrl(),
+                        timeoutMillis = timeoutMillis,
+                        ifNoneMatch = ifNoneMatch,
+                    ),
                 )
-            )
             when (response.statusCode) {
-                HttpStatusCode.NotModified.value -> RemoteManifestFetchResult.NotModified(response.etag ?: ifNoneMatch)
+                HttpStatusCode.NotModified.value ->
+                    RemoteManifestFetchResult.NotModified(response.etag ?: ifNoneMatch)
                 HttpStatusCode.OK.value -> decode(response.body, response.etag)
                 else -> RemoteManifestFetchResult.Failure("Manifest HTTP ${response.statusCode}.")
             }
@@ -143,7 +147,7 @@ class RemoteFeatureManifestClient(
 
     private fun decode(
         body: String,
-        etag: String?
+        etag: String?,
     ): RemoteManifestFetchResult {
         val rawElement = json.parseToJsonElement(body).jsonObject
         val payload = json.decodeFromString<RemoteFeatureManifestPayload>(body)
@@ -172,7 +176,7 @@ class RemoteFeatureManifestClient(
 
     private fun validateIntegrity(
         rawObject: JsonObject,
-        integrity: ManifestIntegrity?
+        integrity: ManifestIntegrity?,
     ) {
         if (integrity == null) {
             require(!requireIntegrity && integrityVerifier == null) {
@@ -186,13 +190,15 @@ class RemoteFeatureManifestClient(
         require(KEY_ID_REGEX.matches(integrity.keyId)) {
             "Invalid manifest integrity keyId."
         }
-        require(integrity.signature.isNotBlank() && integrity.signature.length in MIN_SIGNATURE_LENGTH..MAX_SIGNATURE_LENGTH) {
+        val sigLen = integrity.signature.length
+        require(integrity.signature.isNotBlank() && sigLen in MIN_SIGNATURE_LENGTH..MAX_SIGNATURE_LENGTH) {
             "Invalid manifest integrity signature format."
         }
         val verifier = integrityVerifier ?: return
-        val canonicalWithoutIntegrity = canonicalizeJson(
-            JsonObject(rawObject.filterKeys { it != "integrity" })
-        )
+        val canonicalWithoutIntegrity =
+            canonicalizeJson(
+                JsonObject(rawObject.filterKeys { it != "integrity" }),
+            )
         require(verifier.verify(canonicalWithoutIntegrity, integrity)) {
             "Manifest integrity verification failed."
         }
@@ -200,7 +206,7 @@ class RemoteFeatureManifestClient(
 
     private fun validateTemporalBounds(
         issuedAtRaw: String,
-        expiresAtRaw: String
+        expiresAtRaw: String,
     ) {
         val nowMillis = nowMillisProvider?.invoke()
         if (nowMillis != null) {
@@ -234,6 +240,7 @@ class RemoteFeatureManifestClient(
         }
     }
 
+    @Suppress("MagicNumber")
     companion object {
         const val DEFAULT_TIMEOUT_MILLIS = 5_000L
         const val DEFAULT_MAX_CLOCK_SKEW_MILLIS = 5 * 60_000L
@@ -242,49 +249,58 @@ class RemoteFeatureManifestClient(
         private const val MAX_SIGNATURE_LENGTH = 512
         private val KEY_ID_REGEX = Regex("^[A-Za-z0-9._-]{1,64}$")
         private val SEMVER_REGEX = Regex("^([0-9]+)\\.([0-9]+)\\.([0-9]+)$")
-        private val ISO_8601_REGEX = Regex(
-            "^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.\\d{1,9})?(Z|([+-])(\\d{2}):(\\d{2}))$"
-        )
+        private val ISO_8601_REGEX =
+            Regex(
+                "^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.\\d{1,9})?(Z|([+-])(\\d{2}):(\\d{2}))$",
+            )
 
-        val strictJson: Json = Json {
-            ignoreUnknownKeys = false
-            isLenient = false
-            explicitNulls = true
-        }
+        val strictJson: Json =
+            Json {
+                ignoreUnknownKeys = false
+                isLenient = false
+                explicitNulls = true
+            }
 
         internal fun canonicalizeJson(element: JsonElement): String =
             when (element) {
-                is JsonObject -> element.entries
-                    .sortedBy { it.key }
-                    .joinToString(prefix = "{", postfix = "}", separator = ",") { (k, v) ->
-                        "${JsonPrimitive(k)}:${canonicalizeJson(v)}"
+                is JsonObject ->
+                    element.entries
+                        .sortedBy { it.key }
+                        .joinToString(prefix = "{", postfix = "}", separator = ",") { (k, v) ->
+                            "${JsonPrimitive(k)}:${canonicalizeJson(v)}"
+                        }
+                is JsonArray ->
+                    element.joinToString(prefix = "[", postfix = "]", separator = ",") {
+                        canonicalizeJson(it)
                     }
-                is JsonArray -> element.joinToString(prefix = "[", postfix = "]", separator = ",") { canonicalizeJson(it) }
                 is JsonPrimitive -> element.toString()
             }
 
         internal fun parseSemVer(version: String): Triple<Int, Int, Int> {
-            val match = SEMVER_REGEX.matchEntire(version)
-                ?: throw IllegalArgumentException("Invalid semantic version format.")
+            val match =
+                SEMVER_REGEX.matchEntire(version)
+                    ?: throw IllegalArgumentException("Invalid semantic version format.")
             return Triple(
                 match.groupValues[1].toInt(),
                 match.groupValues[2].toInt(),
-                match.groupValues[3].toInt()
+                match.groupValues[3].toInt(),
             )
         }
 
         internal fun compareSemVer(
             a: Triple<Int, Int, Int>,
-            b: Triple<Int, Int, Int>
-        ): Int {
-            if (a.first != b.first) return a.first.compareTo(b.first)
-            if (a.second != b.second) return a.second.compareTo(b.second)
-            return a.third.compareTo(b.third)
-        }
+            b: Triple<Int, Int, Int>,
+        ): Int =
+            when {
+                a.first != b.first -> a.first.compareTo(b.first)
+                a.second != b.second -> a.second.compareTo(b.second)
+                else -> a.third.compareTo(b.third)
+            }
 
         internal fun parseIso8601EpochMillis(value: String): Long {
-            val match = ISO_8601_REGEX.matchEntire(value)
-                ?: throw IllegalArgumentException("Invalid ISO-8601 timestamp format.")
+            val match =
+                ISO_8601_REGEX.matchEntire(value)
+                    ?: throw IllegalArgumentException("Invalid ISO-8601 timestamp format.")
             val year = match.groupValues[1].toInt()
             val month = match.groupValues[2].toInt()
             val day = match.groupValues[3].toInt()
@@ -295,26 +311,26 @@ class RemoteFeatureManifestClient(
             require(month in 1..12) { "Invalid ISO-8601 month." }
             require(day in 1..daysInMonth(year, month)) { "Invalid ISO-8601 day." }
             require(hour in 0..23 && minute in 0..59 && second in 0..59) { "Invalid ISO-8601 time." }
-            val offsetSeconds = if (tz == "Z") {
-                0L
-            } else {
-                val sign = if (match.groupValues[8] == "+") 1L else -1L
-                val offHour = match.groupValues[9].toInt()
-                val offMin = match.groupValues[10].toInt()
-                require(offHour in 0..23 && offMin in 0..59) { "Invalid ISO-8601 timezone offset." }
-                sign * (offHour * 3600L + offMin * 60L)
-            }
+            val offsetSeconds =
+                if (tz == "Z") {
+                    0L
+                } else {
+                    val sign = if (match.groupValues[8] == "+") 1L else -1L
+                    val offHour = match.groupValues[9].toInt()
+                    val offMin = match.groupValues[10].toInt()
+                    require(offHour in 0..23 && offMin in 0..59) { "Invalid ISO-8601 timezone offset." }
+                    sign * (offHour * 3600L + offMin * 60L)
+                }
             val epochDays = daysFromCivil(year, month, day)
             val totalSeconds = epochDays * 86_400L + hour * 3600L + minute * 60L + second - offsetSeconds
             return totalSeconds * 1000L
         }
 
-        private fun isLeapYear(year: Int): Boolean =
-            (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)
+        private fun isLeapYear(year: Int): Boolean = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)
 
         private fun daysInMonth(
             year: Int,
-            month: Int
+            month: Int,
         ): Int =
             when (month) {
                 1, 3, 5, 7, 8, 10, 12 -> 31
@@ -327,7 +343,7 @@ class RemoteFeatureManifestClient(
         private fun daysFromCivil(
             y: Int,
             m: Int,
-            d: Int
+            d: Int,
         ): Long {
             val adjY = if (m <= 2) y - 1 else y
             val era = (if (adjY >= 0) adjY else adjY - 399) / 400

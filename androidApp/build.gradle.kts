@@ -29,7 +29,7 @@ android {
                 ?: "WORDPRESS"
         if (backendProfileProp !in setOf("WORDPRESS", "SPRING")) {
             throw GradleException(
-                "Unsupported backendProfile '$backendProfileProp'. Only WORDPRESS and SPRING are allowed."
+                "Unsupported backendProfile '$backendProfileProp'. Only WORDPRESS and SPRING are allowed.",
             )
         }
         buildConfigField("String", "BACKEND_PROFILE", "\"$backendProfileProp\"")
