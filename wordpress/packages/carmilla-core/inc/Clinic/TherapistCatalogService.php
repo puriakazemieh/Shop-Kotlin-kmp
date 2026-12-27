@@ -126,16 +126,30 @@ class TherapistCatalogService {
 		if ( ! isset( $wpdb ) || ! is_object( $wpdb ) ) {
 			return [];
 		}
+		$cache_key   = 'booked_slots_' . $therapist_id;
+		$cache_group = 'carmilla_clinic_slots';
+		if ( function_exists( 'wp_cache_get' ) ) {
+			$cached = wp_cache_get( $cache_key, $cache_group );
+			if ( is_array( $cached ) ) {
+				return $cached;
+			}
+		}
 		$table = $wpdb->prefix . 'cb_bookings';
 		if ( function_exists( 'carmilla_bridge_bookings_table' ) ) {
 			$table = carmilla_bridge_bookings_table();
 		}
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Table existence probe before cached slot lookup.
 		$exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
 		if ( $exists !== $table ) {
 			return [];
 		}
-		$rows = $wpdb->get_col( $wpdb->prepare( "SELECT slot_time FROM {$table} WHERE therapist_id = %d", $therapist_id ) );
-		return is_array( $rows ) ? $rows : [];
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Cached immediately below via wp_cache_set().
+		$rows = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM %i WHERE therapist_id = %d', $table, $therapist_id ) );
+		$slots = is_array( $rows ) ? $rows : [];
+		if ( function_exists( 'wp_cache_set' ) ) {
+			wp_cache_set( $cache_key, $slots, $cache_group, 60 );
+		}
+		return $slots;
 	}
 
 	public static function session_minutes( int $therapist_id ): int {

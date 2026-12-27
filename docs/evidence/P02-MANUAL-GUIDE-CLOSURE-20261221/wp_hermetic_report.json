@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-21T14:02:13.367Z",
+  "date": "2026-12-21T14:26:54.183Z",
   "suite": "WordPress Hermetic Smokes (wordpress-integration.yml matrix)",
   "results": {
     "php:7.4-cli": {
       "total": 14,
-      "passed": 13,
-      "failed": 1,
+      "passed": 14,
+      "failed": 0,
       "skipped": 0,
       "entries": [
         {
@@ -34,9 +34,9 @@
         },
         {
           "file": "smoke-messaging.php",
-          "exitCode": 255,
-          "passed": false,
-          "outputTail": "Running Messaging Smoke Tests...\nTest 1: SSRF Defense (Localhost)...\nPASS: Non-HTTPS rejected.\nTest 2: Valid HTTPS Request and Masking...\n\nFatal error: Uncaught Error: Cannot use object of type WP_Error as array in /wp/carmilla-bridge/tests/smoke-messaging.php:83\nStack trace:\n#0 {main}\n  thrown in /wp/carmilla-bridge/tests/smoke-messaging.php on line 83"
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "Running Messaging Smoke Tests...\nTest 1: SSRF Defense (Localhost)...\nPASS: Non-HTTPS rejected.\nTest 1b: SSRF Defense (HTTPS Loopback)...\nPASS: HTTPS loopback rejected by validate_outbound_url.\nTest 2: Valid HTTPS Request and Masking...\nPASS: Sent successfully with masked key.\nTest 3: Template Engine RTL & Sanitization...\nPASS: Template sanitized and RTL applied.\nAll Messaging Smoke Tests PASSED."
         },
         {
           "file": "smoke-p07-seed-migration.php",
@@ -96,8 +96,8 @@
     },
     "php:8.1-cli": {
       "total": 14,
-      "passed": 13,
-      "failed": 1,
+      "passed": 14,
+      "failed": 0,
       "skipped": 0,
       "entries": [
         {
@@ -126,9 +126,9 @@
         },
         {
           "file": "smoke-messaging.php",
-          "exitCode": 255,
-          "passed": false,
-          "outputTail": "Running Messaging Smoke Tests...\nTest 1: SSRF Defense (Localhost)...\nPASS: Non-HTTPS rejected.\nTest 2: Valid HTTPS Request and Masking...\n\nFatal error: Uncaught Error: Cannot use object of type WP_Error as array in /wp/carmilla-bridge/tests/smoke-messaging.php:83\nStack trace:\n#0 {main}\n  thrown in /wp/carmilla-bridge/tests/smoke-messaging.php on line 83"
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "Running Messaging Smoke Tests...\nTest 1: SSRF Defense (Localhost)...\nPASS: Non-HTTPS rejected.\nTest 1b: SSRF Defense (HTTPS Loopback)...\nPASS: HTTPS loopback rejected by validate_outbound_url.\nTest 2: Valid HTTPS Request and Masking...\nPASS: Sent successfully with masked key.\nTest 3: Template Engine RTL & Sanitization...\nPASS: Template sanitized and RTL applied.\nAll Messaging Smoke Tests PASSED."
         },
         {
           "file": "smoke-p07-seed-migration.php",
@@ -188,8 +188,8 @@
     },
     "php:8.2-cli": {
       "total": 14,
-      "passed": 13,
-      "failed": 1,
+      "passed": 14,
+      "failed": 0,
       "skipped": 0,
       "entries": [
         {
@@ -218,9 +218,9 @@
         },
         {
           "file": "smoke-messaging.php",
-          "exitCode": 255,
-          "passed": false,
-          "outputTail": "Running Messaging Smoke Tests...\nTest 1: SSRF Defense (Localhost)...\nPASS: Non-HTTPS rejected.\nTest 2: Valid HTTPS Request and Masking...\n\nFatal error: Uncaught Error: Cannot use object of type WP_Error as array in /wp/carmilla-bridge/tests/smoke-messaging.php:83\nStack trace:\n#0 {main}\n  thrown in /wp/carmilla-bridge/tests/smoke-messaging.php on line 83"
+          "exitCode": 0,
+          "passed": true,
+          "outputTail": "Running Messaging Smoke Tests...\nTest 1: SSRF Defense (Localhost)...\nPASS: Non-HTTPS rejected.\nTest 1b: SSRF Defense (HTTPS Loopback)...\nPASS: HTTPS loopback rejected by validate_outbound_url.\nTest 2: Valid HTTPS Request and Masking...\nPASS: Sent successfully with masked key.\nTest 3: Template Engine RTL & Sanitization...\nPASS: Template sanitized and RTL applied.\nAll Messaging Smoke Tests PASSED."
         },
         {
           "file": "smoke-p07-seed-migration.php",

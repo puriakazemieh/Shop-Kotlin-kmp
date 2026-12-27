@@ -59,8 +59,10 @@ jobs:
           $WP config create --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1:3306
           $WP core install --url=$WP_BASE --title="Carmilla Demo" \
             --admin_user=admin --admin_password=admin123 --admin_email=demo@example.com --skip-email
-          ln -s "$GITHUB_WORKSPACE/wordpress/carmilla-bridge" "$WP_PATH/wp-content/plugins/carmilla-bridge"
-          ln -s "$GITHUB_WORKSPACE/wordpress/carmilla-theme"  "$WP_PATH/wp-content/themes/carmilla-theme"
+          bash "$GITHUB_WORKSPACE/wordpress/build-bridge-zip.sh" "$RUNNER_TEMP/carmilla-bridge.zip"
+          bash "$GITHUB_WORKSPACE/wordpress/build-theme-zip.sh" "$RUNNER_TEMP/carmilla-theme.zip"
+          unzip -q "$RUNNER_TEMP/carmilla-bridge.zip" -d "$WP_PATH/wp-content/plugins"
+          unzip -q "$RUNNER_TEMP/carmilla-theme.zip" -d "$WP_PATH/wp-content/themes"
       - name: Seed demo content
         run: bash .github/ci/seed-wordpress.sh
       - name: Start WordPress server

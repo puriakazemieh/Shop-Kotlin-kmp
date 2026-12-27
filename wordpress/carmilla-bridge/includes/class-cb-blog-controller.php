@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Blog_Controller {
+class Carmilla_Bridge_Blog_Controller {
 
 	public function register_routes(): void {
 		if ( class_exists( '\Carmilla\Core\Content\ContentRestController' ) ) {
@@ -416,3 +416,5 @@ class CB_Blog_Controller {
 		return $status === 'publish' ? 'PUBLISHED' : 'DRAFT';
 	}
 }
+
+if ( ! class_exists( 'CB_Blog_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Blog_Controller', 'CB_Blog_Controller' ); }

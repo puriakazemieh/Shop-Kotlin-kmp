@@ -3,7 +3,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/class-cb-user-integrity.php';
 
-final class CB_Managed_User_Deletion {
+final class Carmilla_Bridge_Managed_User_Deletion {
 	private static $instance;
 
 	public static function boot(): void {
@@ -25,7 +25,8 @@ final class CB_Managed_User_Deletion {
 
 	public function render_page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) { wp_die( esc_html__( 'دسترسی ندارید.', 'carmilla-bridge' ) ); }
-		$status = isset( $_GET['cb_delete_status'] ) ? sanitize_key( (string) $_GET['cb_delete_status'] ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect notice query arg after nonce-verified POST.
+		$status = isset( $_GET['cb_delete_status'] ) ? sanitize_key( wp_unslash( (string) $_GET['cb_delete_status'] ) ) : '';
 		echo '<div class="wrap"><h1>حذف امن حساب کارمیلا</h1>';
 		if ( $status ) { echo '<div class="notice notice-' . ( $status === 'deleted' ? 'success' : 'error' ) . '"><p>' . esc_html( $this->message( $status ) ) . '</p></div>'; }
 		echo '<p>این صفحه فقط حساب‌های دارای هویت کارمیلا را حذف می‌کند. حساب دارای محتوا، سفارش یا نظر وابسته حذف نمی‌شود.</p>';
@@ -39,7 +40,7 @@ final class CB_Managed_User_Deletion {
 		if ( ! current_user_can( 'manage_options' ) ) { wp_die( esc_html__( 'دسترسی ندارید.', 'carmilla-bridge' ) ); }
 		check_admin_referer( 'cb_managed_user_delete' );
 		$id = isset( $_POST['account_id'] ) ? absint( $_POST['account_id'] ) : 0;
-		$confirmed = isset( $_POST['confirmation'] ) && hash_equals( 'حذف', trim( (string) wp_unslash( $_POST['confirmation'] ) ) );
+		$confirmed = isset( $_POST['confirmation'] ) && hash_equals( 'حذف', trim( sanitize_text_field( wp_unslash( $_POST['confirmation'] ) ) ) );
 		$status = $confirmed ? $this->delete( $id ) : 'confirmation_required';
 		wp_safe_redirect( add_query_arg( 'cb_delete_status', $status, admin_url( 'admin.php?page=carmilla-managed-user-delete' ) ) );
 		exit;
@@ -90,3 +91,5 @@ final class CB_Managed_User_Deletion {
 		return $messages[ $status ] ?? 'درخواست نامعتبر است.';
 	}
 }
+
+if ( ! class_exists( 'CB_Managed_User_Deletion', false ) ) { class_alias( 'Carmilla_Bridge_Managed_User_Deletion', 'CB_Managed_User_Deletion' ); }

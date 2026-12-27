@@ -14,7 +14,7 @@ require_once __DIR__ . '/class-cb-identity-supported-writer.php';
 require_once __DIR__ . '/class-cb-otp-atomic-consumer.php';
 require_once __DIR__ . '/class-cb-reset-atomic-consumer.php';
 
-class CB_Auth_Controller {
+class Carmilla_Bridge_Auth_Controller {
 
 	public function register_routes(): void {
 		$ns = CB_REST_NAMESPACE;
@@ -383,3 +383,5 @@ class CB_Auth_Controller {
 		);
 	}
 }
+
+if ( ! class_exists( 'CB_Auth_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Auth_Controller', 'CB_Auth_Controller' ); }

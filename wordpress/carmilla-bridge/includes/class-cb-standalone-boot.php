@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Handles standalone / headless bootstrap logic when Carmilla Theme is absent.
  */
-class CB_Standalone_Boot {
+class Carmilla_Bridge_Standalone_Boot {
 
 	/**
 	 * Tracks whether the standalone bootstrap has already run in the current lifecycle.
@@ -541,3 +541,5 @@ function carmilla_bridge_standalone_init(): void {
 
 // Hook to plugins_loaded with priority 5 so that standalone adapters run early.
 add_action( 'plugins_loaded', 'carmilla_bridge_standalone_init', 5 );
+
+if ( ! class_exists( 'CB_Standalone_Boot', false ) ) { class_alias( 'Carmilla_Bridge_Standalone_Boot', 'CB_Standalone_Boot' ); }

@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Legacy_Migration {
+class Carmilla_Bridge_Legacy_Migration {
 	private const VERSION_OPTION = 'cb_legacy_migration_version';
 	private const VERSION = 1;
 
@@ -58,3 +58,5 @@ class CB_Legacy_Migration {
 		return array( 'status' => empty( $manifest ) ? 'no_legacy_flags' : 'migrated', 'features' => array_keys( $manifest ) );
 	}
 }
+
+if ( ! class_exists( 'CB_Legacy_Migration', false ) ) { class_alias( 'Carmilla_Bridge_Legacy_Migration', 'CB_Legacy_Migration' ); }

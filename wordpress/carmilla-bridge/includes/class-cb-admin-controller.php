@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Admin_Controller {
+class Carmilla_Bridge_Admin_Controller {
 
 	public function register_routes(): void {
 		$ns    = CB_REST_NAMESPACE;
@@ -501,3 +501,5 @@ class CB_Admin_Controller {
 		return carmilla_bridge_error( 'درخواست یافت نشد', 404, 'NOT_FOUND', 'api/admin/return-requests' );
 	}
 }
+
+if ( ! class_exists( 'CB_Admin_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Admin_Controller', 'CB_Admin_Controller' ); }

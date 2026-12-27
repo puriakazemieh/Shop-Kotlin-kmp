@@ -1,0 +1,129 @@
+{
+  "runAt": "2026-12-26T11:18:07.924Z",
+  "headSha": "f4011114159b4e79fc77efa6c80724d559bf1d54",
+  "taskId": "P02-T05-G8D-LEGACY-CTRL",
+  "groupId": "G8-CLINIC-BOOKING-LOCK",
+  "ids": [
+    "DQ-259",
+    "DQ-260",
+    "DQ-261",
+    "DQ-262",
+    "DQ-263",
+    "DQ-264",
+    "DQ-265",
+    "DQ-266",
+    "DQ-267",
+    "DQ-268",
+    "DQ-269",
+    "DQ-270",
+    "DQ-271",
+    "DQ-272",
+    "DQ-273",
+    "DQ-274",
+    "DQ-275",
+    "DQ-276",
+    "DQ-277",
+    "DQ-278"
+  ],
+  "environment": {
+    "dbContainer": "carmilla-g8d-db-1798283887863",
+    "wpContainer": "carmilla-g8d-wp-1798283887863",
+    "tablePrefix": "qa_94a7a99f7ef7_",
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204"
+  },
+  "package": {
+    "packOut": "PACKED=164",
+    "zipSha256": "87aab64278cfaf45d1b02dad5211ed427a1e7e862ee0763dc539301ce35539e6"
+  },
+  "probe": {
+    "exitCode": 0,
+    "data": {
+      "shared_core_classes": {
+        "TherapistCatalogRestController": true,
+        "AppointmentBookingRestController": true,
+        "AppointmentBookingService": true
+      },
+      "registered_routes": {
+        "/carmilla/v1/api/therapists": [
+          {
+            "methods": [
+              "GET"
+            ],
+            "callback": "Carmilla\\Core\\Clinic\\TherapistCatalogRestController::list_therapists"
+          }
+        ],
+        "/carmilla/v1/api/therapists/(?P<slug>[a-zA-Z0-9\\-_%]+)": [
+          {
+            "methods": [
+              "GET"
+            ],
+            "callback": "Carmilla\\Core\\Clinic\\TherapistCatalogRestController::therapist_detail"
+          }
+        ],
+        "/carmilla/v1/api/clinic/my-appointments": [
+          {
+            "methods": [
+              "GET"
+            ],
+            "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::my_appointments"
+          }
+        ],
+        "/carmilla/v1/api/clinic/appointments": [
+          {
+            "methods": [
+              "POST"
+            ],
+            "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::book"
+          }
+        ],
+        "/carmilla/v1/api/clinic/appointments/(?P<id>\\d+)/cancel": [
+          {
+            "methods": [
+              "POST"
+            ],
+            "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::cancel"
+          }
+        ],
+        "/carmilla/v1/api/clinic/appointments/(?P<id>\\d+)/receipt": [
+          {
+            "methods": [
+              "GET"
+            ],
+            "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::receipt"
+          }
+        ]
+      },
+      "legacy_controller_registered_for_book_or_cancel": false,
+      "live_execution": {
+        "book": {
+          "http_status": 201,
+          "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::book",
+          "appointment_id": 6,
+          "before_lock": 0,
+          "after_lock": 1
+        },
+        "cancel": {
+          "http_status": 200,
+          "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::cancel",
+          "after_lock": 0,
+          "after_status": "CANCELLED"
+        },
+        "repeat_cancel": {
+          "http_status": 200,
+          "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::cancel",
+          "after_lock": 0,
+          "after_status": "CANCELLED"
+        }
+      },
+      "all_pass": true
+    },
+    "stderr": ""
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  },
+  "exitCode": 0
+}

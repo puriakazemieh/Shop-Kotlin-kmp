@@ -1,0 +1,61 @@
+{
+  "runAt": "2026-12-26T05:58:18.565Z",
+  "headSha": "4e2396d385f15923a9d048854e78af4995148246",
+  "environment": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204",
+    "tablePrefix": "qa_8f61c86e41be_",
+    "network": "carmilla-g9-net-1798264698565",
+    "dbContainer": "carmilla-g9-db-1798264698565",
+    "wpContainer": "carmilla-g9-wp-1798264698565"
+  },
+  "commands": [
+    {
+      "step": "core_install",
+      "code": 0
+    },
+    {
+      "step": "plugin_install_activate",
+      "code": 0,
+      "tail": "Plugin 'carmilla-bridge' activated. | Success: Installed 1 of 1 plugins."
+    }
+  ],
+  "smokeResult": {
+    "code": 0,
+    "out": "PASS transactional synthetic users\nPASS transactional synthetic usermeta\nPASS create claims table\nPASS create reference table\nPASS create add-reference procedure\nPASS create remove-reference procedure\nPASS create users insert trigger\nPASS create users update trigger\nPASS create users delete guard trigger\nPASS create users delete trigger\nPASS create meta insert trigger\nPASS create meta update trigger\nPASS create meta delete trigger\nPASS same owner login and duplicate WordPress mobile references\nPASS changing login preserves both mobile references\nPASS other owner cannot claim an existing mobile\nPASS deleting one WordPress reference keeps claim\nPASS updating last WordPress reference releases only old claim\nPASS direct metadata insert tracked\nPASS direct update joins existing same-owner claim\nPASS direct delete preserves remaining reference\nPASS WordPress delete removes last reference and claim\nPASS WordPress update moves duplicate mobile rows\nPASS WordPress delete removes duplicate mobile rows\nPASS same-owner login and email share one claim\nPASS WordPress email update preserves login reference\nPASS billing phone is excluded from identity claims\nPASS unsupported synthetic mobile values rejected\nPASS conflicting metadata update rolls back previous reference\nPASS invalid metadata update preserves previous reference\nPASS transaction rollback restores metadata reference\nPASS direct user delete with mobile fails closed\nPASS user delete after mobile removal releases final claims\nPASS WordPress user delete removes metadata then final claims\nSequential synthetic reference model only; not production protection.\nPASS user integrity migration installed for managed deletion smoke: {\"status\":\"installed\",\"changed\":true}\nPASS native deletion capability is denied only for a managed account\nPASS native deletion remains available for a normal WordPress account\nPASS managed deletion commits only after metadata and account are removed\nPASS managed deletion refuses an account with dependent content without writes\nPASS managed user deletion WP 6.4.3 PHP 8.1.27"
+  },
+  "probes": {
+    "code": 0,
+    "parsed": {
+      "comment_dependency": {
+        "status": "dependencies_exist",
+        "user_preserved": true,
+        "pass": true
+      },
+      "rollback_atomicity": {
+        "in_tx_count": 0,
+        "after_rollback_user": 1,
+        "after_rollback_meta": 1,
+        "pass": true
+      },
+      "concurrent_for_update_lock": {
+        "conn1_ok": true,
+        "conn2_ok": false,
+        "conn2_errno": 1205,
+        "conn2_error": "Lock wait timeout exceeded; try restarting transaction",
+        "wait_seconds": 1,
+        "pass": true
+      }
+    }
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0,
+    "net": 0
+  },
+  "package": {
+    "packOut": "PACKED=365",
+    "zipSha256": "c53b37bfa7539b5820b897febe77fec4f3ee48d9165e77709e0ca9b75aa4dff8"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "runAt": "2026-12-26T09:13:55.298Z",
+  "headSha": "178c0fc474aa9187f680405b3861a118c9ff129b",
+  "taskId": "P02-T05-G3-REVIEW",
+  "groupId": "G3-PAYMENT-OUTBOX",
+  "environment": {
+    "dbContainer": "carmilla-g3-db-1798276435118",
+    "wpContainer": "carmilla-g3-wp-1798276435118",
+    "tablePrefix": "qa_7b2bf7f3f3d2_",
+    "wordpress": "7.1.3",
+    "php": "8.3.35",
+    "mariadb": "10.6.28-MariaDB-ubu2204",
+    "woocommerce": "11.4.1",
+    "woocommerceZip": "D:\\woocommerce.11.4.1.zip",
+    "woocommerceZipSha256": "6070f03b539574e8f74e1fecbe46f310f8319bdc5b75e67f2c080c1f0834b478"
+  },
+  "package": {
+    "packOut": "PACKED=164",
+    "zipSha256": "87aab64278cfaf45d1b02dad5211ed427a1e7e862ee0763dc539301ce35539e6"
+  },
+  "suite": {
+    "localTest": "wordpress/packages/carmilla-core/tests/test-payment-regression-matrix-021.php",
+    "command": "docker exec carmilla-g3-wp-1798276435118 php -d memory_limit=512M /var/www/html/wp-content/plugins/carmilla-bridge/packages/carmilla-core/tests/test-payment-regression-matrix-021.php",
+    "exitCode": 0,
+    "durationMs": 5434,
+    "passedCount": 45,
+    "failedCount": 0,
+    "stdout": "====================================================================\n  P05-QA-AUTO-021: Three-Host Payment Regression Matrix             \n====================================================================\n\n\n-- Host Matrix Mode: theme --\n  [PASS] theme: Base SKU (no sku_commerce) locks all payment providers\n  [PASS] theme: sku_commerce opens ONLY Gate-PASSED ZarinPal and keeps unapproved providers DISABLED\n  [PASS] theme: Unapproved direct_psp rejected with 403\n  [PASS] theme: CheckoutSession ignores client amount and creates 250000 IRR intent under hostMode='theme'\n  [PASS] theme: Hosted redirect issued StartPay authority cleanly\n  [PASS] theme: First callback executes S2S verify once and completes order\n  [PASS] theme: Duplicate callback suppressed with zero extra S2S calls and financial_effects === 1\n  [PASS] theme: Zero duplicate debit (uniq_ledger_key & WalletService guard) and outbox single-grant enforced\n  [PASS] theme: Disabling new sales strictly blocks new checkout sessions (403)\n  [PASS] theme: Existing buyer can still inspect previously paid session status after new sales turned off\n  [PASS] theme: Non-admin stays blocked (403) from admin refund endpoint when sales disabled\n  [PASS] theme: Authorized admin can initiate post-sale refund when new sales are OFF\n  [PASS] theme: Authorized admin completes post-sale manual refund resolution -> REFUNDED when sales OFF\n  [PASS] theme: Authorized admin can export settlement CSV when sales OFF\n  [PASS] theme: Authorized admin can run daily reconciliation when sales OFF\n\n-- Host Matrix Mode: plugin --\n  [PASS] plugin: Base SKU (no sku_commerce) locks all payment providers\n  [PASS] plugin: sku_commerce opens ONLY Gate-PASSED ZarinPal and keeps unapproved providers DISABLED\n  [PASS] plugin: Unapproved direct_psp rejected with 403\n  [PASS] plugin: CheckoutSession ignores client amount and creates 250000 IRR intent under hostMode='plugin'\n  [PASS] plugin: Hosted redirect issued StartPay authority cleanly\n  [PASS] plugin: First callback executes S2S verify once and completes order\n  [PASS] plugin: Duplicate callback suppressed with zero extra S2S calls and financial_effects === 1\n  [PASS] plugin: Zero duplicate debit (uniq_ledger_key & WalletService guard) and outbox single-grant enforced\n  [PASS] plugin: Disabling new sales strictly blocks new checkout sessions (403)\n  [PASS] plugin: Existing buyer can still inspect previously paid session status after new sales turned off\n  [PASS] plugin: Non-admin stays blocked (403) from admin refund endpoint when sales disabled\n  [PASS] plugin: Authorized admin can initiate post-sale refund when new sales are OFF\n  [PASS] plugin: Authorized admin completes post-sale manual refund resolution -> REFUNDED when sales OFF\n  [PASS] plugin: Authorized admin can export settlement CSV when sales OFF\n  [PASS] plugin: Authorized admin can run daily reconciliation when sales OFF\n\n-- Host Matrix Mode: co-install --\n  [PASS] co-install: Base SKU (no sku_commerce) locks all payment providers\n  [PASS] co-install: sku_commerce opens ONLY Gate-PASSED ZarinPal and keeps unapproved providers DISABLED\n  [PASS] co-install: Unapproved direct_psp rejected with 403\n  [PASS] co-install: CheckoutSession ignores client amount and creates 250000 IRR intent under hostMode='co-install'\n  [PASS] co-install: Hosted redirect issued StartPay authority cleanly\n  [PASS] co-install: First callback executes S2S verify once and completes order\n  [PASS] co-install: Duplicate callback suppressed with zero extra S2S calls and financial_effects === 1\n  [PASS] co-install: Zero duplicate debit (uniq_ledger_key & WalletService guard) and outbox single-grant enforced\n  [PASS] co-install: Disabling new sales strictly blocks new checkout sessions (403)\n  [PASS] co-install: Existing buyer can still inspect previously paid session status after new sales turned off\n  [PASS] co-install: Non-admin stays blocked (403) from admin refund endpoint when sales disabled\n  [PASS] co-install: Authorized admin can initiate post-sale refund when new sales are OFF\n  [PASS] co-install: Authorized admin completes post-sale manual refund resolution -> REFUNDED when sales OFF\n  [PASS] co-install: Authorized admin can export settlement CSV when sales OFF\n  [PASS] co-install: Authorized admin can run daily reconciliation when sales OFF\n\nP05-QA-AUTO-021 MATRIX SUMMARY: 45 passed, 0 failed.\n",
+    "stderr": ""
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  },
+  "exitCode": 0
+}

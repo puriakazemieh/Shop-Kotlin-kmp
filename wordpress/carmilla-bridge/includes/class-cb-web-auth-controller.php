@@ -5,7 +5,7 @@ require_once __DIR__ . '/class-cb-web-auth-registration.php';
 require_once __DIR__ . '/class-cb-web-auth-session.php';
 require_once __DIR__ . '/class-cb-web-session-migration.php';
 
-final class CB_Web_Auth_Controller {
+final class Carmilla_Bridge_Web_Auth_Controller {
 	private $policy;
 	private $login;
 	private $registration;
@@ -136,3 +136,5 @@ final class CB_Web_Auth_Controller {
 		return $result;
 	}
 }
+
+if ( ! class_exists( 'CB_Web_Auth_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Web_Auth_Controller', 'CB_Web_Auth_Controller' ); }

@@ -135,6 +135,7 @@ final class PaymentSchemaMigration {
                 if ( ! is_object( $wpdb ) || ! method_exists( $wpdb, 'query' ) ) {
                     return;
                 }
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Static DDL statements from self::get_ddl_definitions().
                 $wpdb->query( $sql );
             } );
         }
@@ -194,9 +195,16 @@ final class PaymentSchemaMigration {
         $repaired = [];
         foreach ( $required_uniques as $table => $indexes ) {
             foreach ( $indexes as $idx_name => $cols ) {
-                $existing = $wpdb->get_results( $wpdb->prepare( "SHOW INDEX FROM `{$table}` WHERE Key_name = %s", $idx_name ) );
+                $existing = $wpdb->get_results( $wpdb->prepare( 'SHOW INDEX FROM %i WHERE Key_name = %s', $table, $idx_name ) );
                 if ( empty( $existing ) ) {
-                    $wpdb->query( "ALTER TABLE `{$table}` ADD UNIQUE KEY `{$idx_name}` {$cols}" );
+                    $alter_sql = sprintf(
+                        'ALTER TABLE `%s` ADD UNIQUE KEY `%s` %s',
+                        esc_sql( $table ),
+                        esc_sql( $idx_name ),
+                        $cols
+                    );
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- DDL with internal hardcoded table/index/column identifiers only.
+                    $wpdb->query( $alter_sql );
                     $repaired[] = "{$table}.{$idx_name}";
                 }
             }
@@ -215,7 +223,7 @@ final class PaymentSchemaMigration {
         $counts = [];
         foreach ( self::get_table_names() as $alias => $table ) {
             $exists = is_object( $wpdb ) ? $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) : null;
-            $counts[ $alias ] = ( $exists === $table ) ? (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$table}`" ) : 0;
+            $counts[ $alias ] = ( $exists === $table ) ? (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i', $table ) ) : 0;
         }
         return [
             'captured_at' => gmdate( 'c' ),
@@ -254,7 +262,7 @@ final class PaymentSchemaMigration {
             return;
         }
         foreach ( array_reverse( self::get_table_names() ) as $table ) {
-            $wpdb->query( "DROP TABLE IF EXISTS `{$table}`" );
+            $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $table ) );
         }
     }
 

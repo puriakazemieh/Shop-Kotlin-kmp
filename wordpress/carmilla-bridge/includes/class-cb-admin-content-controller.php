@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Admin_Content_Controller {
+class Carmilla_Bridge_Admin_Content_Controller {
 
 	public function register_routes(): void {
 		$ns    = CB_REST_NAMESPACE;
@@ -480,7 +480,7 @@ class CB_Admin_Content_Controller {
 		$minutes  = (int) get_post_meta( $id, 'cb_duration', true ) ?: 45;
 		global $wpdb;
 		$wpdb->last_error = '';
-		$booked   = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM ' . carmilla_bridge_bookings_table() . ' WHERE therapist_id = %d', $id ) );
+		$booked   = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM %i WHERE therapist_id = %d', carmilla_bridge_bookings_table(), $id ) );
 		if ( $wpdb->last_error !== '' || ! is_array( $booked ) ) {
 			return carmilla_bridge_error( 'زمان‌های آزاد فعلاً در دسترس نیست', 503, 'AVAILABILITY_UNAVAILABLE', 'api/admin/therapists' );
 		}
@@ -519,6 +519,7 @@ class CB_Admin_Content_Controller {
 	// ---- course media / sections / lesson files / lesson quiz --------------
 
 	public function upload_media( WP_REST_Request $request ): WP_REST_Response {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- REST endpoint authenticated via permission_callback.
 		if ( empty( $_FILES['file'] ) ) {
 			return carmilla_bridge_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/admin/courses/media/upload' );
 		}
@@ -566,6 +567,7 @@ class CB_Admin_Content_Controller {
 	}
 
 	public function add_lesson_file( WP_REST_Request $request ): WP_REST_Response {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- REST endpoint authenticated via permission_callback.
 		if ( empty( $_FILES['file'] ) ) {
 			return carmilla_bridge_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/admin/courses' );
 		}
@@ -936,3 +938,5 @@ class CB_Admin_Content_Controller {
 		return carmilla_bridge_error( 'یافت نشد', 404, 'NOT_FOUND', $path );
 	}
 }
+
+if ( ! class_exists( 'CB_Admin_Content_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Admin_Content_Controller', 'CB_Admin_Content_Controller' ); }

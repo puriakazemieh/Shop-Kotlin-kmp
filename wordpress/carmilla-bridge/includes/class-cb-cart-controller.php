@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Cart_Controller {
+class Carmilla_Bridge_Cart_Controller {
 
 	public function register_routes(): void {
 		if ( class_exists( '\Carmilla\Core\Commerce\CartOrderRestController' ) ) {
@@ -253,3 +253,5 @@ class CB_Cart_Controller {
 		return $this->ok();
 	}
 }
+
+if ( ! class_exists( 'CB_Cart_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Cart_Controller', 'CB_Cart_Controller' ); }

@@ -1,6 +1,8 @@
 package com.kazemieh.data.clinic.repository
 
 import com.kazemieh.common.AppResult
+import com.kazemieh.config.capabilities.FeatureUseCaseGuard
+import com.kazemieh.data.common.guardOrError
 import com.kazemieh.domain.clinic.AdminAppointment
 import com.kazemieh.domain.clinic.AdminAppointmentStatus
 import com.kazemieh.domain.clinic.AdminClinicRepository
@@ -51,14 +53,11 @@ import com.kazemieh.network.clinic.dto.SendMessageRequestDto
 import com.kazemieh.network.clinic.dto.TherapistMatchQuestionResponse
 import com.kazemieh.network.clinic.dto.TherapistSummaryResponse
 import com.kazemieh.network.common.safeApiCall
-import com.kazemieh.config.capabilities.FeatureUseCaseGuard
-import com.kazemieh.data.common.guardOrError
 
 class AdminClinicRepositoryImpl(
     private val api: AdminClinicApi,
-    private val guard: FeatureUseCaseGuard? = null
+    private val guard: FeatureUseCaseGuard? = null,
 ) : AdminClinicRepository {
-
     override suspend fun listTherapists(): AppResult<List<TherapistSummary>> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
@@ -82,13 +81,16 @@ class AdminClinicRepositoryImpl(
                         messagingProductId = params.messagingProductId,
                         isActive = params.isActive,
                         mode = params.mode,
-                        location = params.location
-                    )
+                        location = params.location,
+                    ),
                 )
             }
         }
 
-    override suspend fun updateTherapist(id: Long, params: AdminTherapistUpdateParams): AppResult<Unit> =
+    override suspend fun updateTherapist(
+        id: Long,
+        params: AdminTherapistUpdateParams,
+    ): AppResult<Unit> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
                 api.updateTherapist(
@@ -101,8 +103,8 @@ class AdminClinicRepositoryImpl(
                         sessionPrice = params.sessionPrice,
                         sessionDurationMinutes = params.sessionDurationMinutes,
                         isActive = params.isActive,
-                        messagingProductId = params.messagingProductId
-                    )
+                        messagingProductId = params.messagingProductId,
+                    ),
                 )
             }
         }
@@ -114,17 +116,43 @@ class AdminClinicRepositoryImpl(
             }
         }
 
-    override suspend fun addSlot(therapistId: Long, startTime: String, endTime: String, capacity: Int): AppResult<Long> =
+    override suspend fun addSlot(
+        therapistId: Long,
+        startTime: String,
+        endTime: String,
+        capacity: Int,
+    ): AppResult<Long> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
-                api.addSlot(therapistId, AdminAddSlotRequestDto(startTime = startTime, endTime = endTime, capacity = capacity))
+                api.addSlot(
+                    therapistId,
+                    AdminAddSlotRequestDto(
+                        startTime = startTime,
+                        endTime = endTime,
+                        capacity = capacity,
+                    ),
+                )
             }
         }
 
-    override suspend fun generateSlots(therapistId: Long, windowStart: String, windowEnd: String, slotMinutes: Int?, capacity: Int): AppResult<Int> =
+    override suspend fun generateSlots(
+        therapistId: Long,
+        windowStart: String,
+        windowEnd: String,
+        slotMinutes: Int?,
+        capacity: Int,
+    ): AppResult<Int> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
-                api.generateSlots(therapistId, AdminGenerateSlotsRequestDto(windowStart = windowStart, windowEnd = windowEnd, slotMinutes = slotMinutes, capacity = capacity))
+                api.generateSlots(
+                    therapistId,
+                    AdminGenerateSlotsRequestDto(
+                        windowStart = windowStart,
+                        windowEnd = windowEnd,
+                        slotMinutes = slotMinutes,
+                        capacity = capacity,
+                    ),
+                )
             }
         }
 
@@ -142,7 +170,10 @@ class AdminClinicRepositoryImpl(
             }
         }
 
-    override suspend fun confirmAppointment(id: Long, videoRoomUrl: String): AppResult<Unit> =
+    override suspend fun confirmAppointment(
+        id: Long,
+        videoRoomUrl: String,
+    ): AppResult<Unit> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
                 api.confirmAppointment(id, AdminConfirmAppointmentRequestDto(videoRoomUrl = videoRoomUrl))
@@ -163,7 +194,10 @@ class AdminClinicRepositoryImpl(
             }
         }
 
-    override suspend fun addPatientNote(appointmentId: Long, note: String): AppResult<Long> =
+    override suspend fun addPatientNote(
+        appointmentId: Long,
+        note: String,
+    ): AppResult<Long> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
                 api.addPatientNote(appointmentId, AdminAddPatientNoteRequestDto(note = note))
@@ -177,21 +211,31 @@ class AdminClinicRepositoryImpl(
             }
         }
 
-    override suspend fun setPatientTags(therapistId: Long, userId: Long, tags: List<String>): AppResult<Unit> =
+    override suspend fun setPatientTags(
+        therapistId: Long,
+        userId: Long,
+        tags: List<String>,
+    ): AppResult<Unit> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
                 api.setPatientTags(therapistId, userId, AdminSetPatientTagsRequestDto(tags = tags))
             }
         }
 
-    override suspend fun getPatientFile(therapistId: Long, userId: Long): AppResult<PatientFile> =
+    override suspend fun getPatientFile(
+        therapistId: Long,
+        userId: Long,
+    ): AppResult<PatientFile> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
                 val r = api.getPatientFile(therapistId, userId)
                 PatientFile(
-                    userId = r.userId, userName = r.userName, therapistId = r.therapistId, tags = r.tags,
+                    userId = r.userId,
+                    userName = r.userName,
+                    therapistId = r.therapistId,
+                    tags = r.tags,
                     appointments = r.appointments.map { it.toDomain() },
-                    testResults = r.testResults.map { it.toDomain() }
+                    testResults = r.testResults.map { it.toDomain() },
                 )
             }
         }
@@ -203,42 +247,74 @@ class AdminClinicRepositoryImpl(
             }
         }
 
-    override suspend fun reviewSwitchRequest(id: Long, approve: Boolean, adminNote: String?): AppResult<AdminSwitchRequest> =
+    override suspend fun reviewSwitchRequest(
+        id: Long,
+        approve: Boolean,
+        adminNote: String?,
+    ): AppResult<AdminSwitchRequest> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
-                api.reviewSwitchRequest(id, AdminReviewSwitchRequestDto(approve = approve, adminNote = adminNote)).toDomain()
+                api
+                    .reviewSwitchRequest(
+                        id,
+                        AdminReviewSwitchRequestDto(approve = approve, adminNote = adminNote),
+                    ).toDomain()
             }
         }
 
-    override suspend fun listMessagesWithPatient(therapistId: Long, userId: Long): AppResult<List<ClinicMessage>> =
+    override suspend fun listMessagesWithPatient(
+        therapistId: Long,
+        userId: Long,
+    ): AppResult<List<ClinicMessage>> =
         guard.guardOrError("clinic.messaging") {
             safeApiCall {
                 api.listMessagesWithPatient(therapistId, userId).map { it.toDomain() }
             }
         }
 
-    override suspend fun sendMessageToPatient(therapistId: Long, userId: Long, body: String): AppResult<ClinicMessage> =
+    override suspend fun sendMessageToPatient(
+        therapistId: Long,
+        userId: Long,
+        body: String,
+    ): AppResult<ClinicMessage> =
         guard.guardOrError("clinic.messaging") {
             safeApiCall {
                 api.sendMessageToPatient(therapistId, userId, SendMessageRequestDto(body = body)).toDomain()
             }
         }
 
-    override suspend fun listHomeworkForPatient(therapistId: Long, userId: Long): AppResult<List<Homework>> =
+    override suspend fun listHomeworkForPatient(
+        therapistId: Long,
+        userId: Long,
+    ): AppResult<List<Homework>> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
                 api.listHomeworkForPatient(therapistId, userId).map { it.toDomain() }
             }
         }
 
-    override suspend fun assignHomework(therapistId: Long, userId: Long, title: String, description: String?, dueDate: String?): AppResult<Homework> =
+    override suspend fun assignHomework(
+        therapistId: Long,
+        userId: Long,
+        title: String,
+        description: String?,
+        dueDate: String?,
+    ): AppResult<Homework> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
-                api.assignHomework(therapistId, userId, AdminAssignHomeworkRequestDto(title = title, description = description, dueDate = dueDate)).toDomain()
+                api
+                    .assignHomework(
+                        therapistId,
+                        userId,
+                        AdminAssignHomeworkRequestDto(title = title, description = description, dueDate = dueDate),
+                    ).toDomain()
             }
         }
 
-    override suspend fun sharedJournal(therapistId: Long, userId: Long): AppResult<List<JournalEntry>> =
+    override suspend fun sharedJournal(
+        therapistId: Long,
+        userId: Long,
+    ): AppResult<List<JournalEntry>> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
                 api.sharedJournal(therapistId, userId).map { it.toDomain() }
@@ -255,9 +331,14 @@ class AdminClinicRepositoryImpl(
     override suspend fun createMatchQuestion(params: AdminMatchQuestionParams): AppResult<TherapistMatchQuestion> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
-                api.createMatchQuestion(
-                    AdminCreateMatchQuestionRequestDto(questionText = params.questionText, tag = params.tag, displayOrder = params.displayOrder)
-                ).toDomain()
+                api
+                    .createMatchQuestion(
+                        AdminCreateMatchQuestionRequestDto(
+                            questionText = params.questionText,
+                            tag = params.tag,
+                            displayOrder = params.displayOrder,
+                        ),
+                    ).toDomain()
             }
         }
 
@@ -268,10 +349,21 @@ class AdminClinicRepositoryImpl(
             }
         }
 
-    override suspend fun buyClinicSeats(organizationId: Long, therapistId: Long, sessionCount: Int, count: Int): AppResult<List<ClinicOrgSeat>> =
+    override suspend fun buyClinicSeats(
+        organizationId: Long,
+        therapistId: Long,
+        sessionCount: Int,
+        count: Int,
+    ): AppResult<List<ClinicOrgSeat>> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
-                api.buyClinicSeats(organizationId, BuyClinicSeatsRequestDto(therapistId = therapistId, sessionCount = sessionCount, count = count)).map { it.toDomain() }
+                api
+                    .buyClinicSeats(
+                        organizationId,
+                        BuyClinicSeatsRequestDto(therapistId = therapistId, sessionCount = sessionCount, count = count),
+                    ).map {
+                        it.toDomain()
+                    }
             }
         }
 
@@ -282,104 +374,189 @@ class AdminClinicRepositoryImpl(
             }
         }
 
-    override suspend fun assignClinicSeat(organizationId: Long, therapistId: Long, email: String): AppResult<ClinicOrgSeat> =
+    override suspend fun assignClinicSeat(
+        organizationId: Long,
+        therapistId: Long,
+        email: String,
+    ): AppResult<ClinicOrgSeat> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
                 api.assignClinicSeat(organizationId, AssignClinicSeatRequestDto(therapistId = therapistId, email = email)).toDomain()
             }
         }
 
-    private fun ClinicMessageResponse.toDomain() = ClinicMessage(
-        id = id,
-        senderType = when (senderType) {
-            "PATIENT" -> MessageSenderType.PATIENT
-            "THERAPIST" -> MessageSenderType.THERAPIST
-            else -> MessageSenderType.UNKNOWN
-        },
-        body = body, createdAt = createdAt
-    )
+    private fun ClinicMessageResponse.toDomain() =
+        ClinicMessage(
+            id = id,
+            senderType =
+                when (senderType) {
+                    "PATIENT" -> MessageSenderType.PATIENT
+                    "THERAPIST" -> MessageSenderType.THERAPIST
+                    else -> MessageSenderType.UNKNOWN
+                },
+            body = body,
+            createdAt = createdAt,
+        )
 
-    private fun HomeworkResponse.toDomain() = Homework(
-        id = id, therapistId = therapistId, therapistName = therapistName, title = title, description = description,
-        status = when (status) {
-            "ASSIGNED" -> HomeworkStatus.ASSIGNED
-            "COMPLETED" -> HomeworkStatus.COMPLETED
-            else -> HomeworkStatus.UNKNOWN
-        },
-        dueDate = dueDate, completedAt = completedAt, createdAt = createdAt
-    )
+    private fun HomeworkResponse.toDomain() =
+        Homework(
+            id = id,
+            therapistId = therapistId,
+            therapistName = therapistName,
+            title = title,
+            description = description,
+            status =
+                when (status) {
+                    "ASSIGNED" -> HomeworkStatus.ASSIGNED
+                    "COMPLETED" -> HomeworkStatus.COMPLETED
+                    else -> HomeworkStatus.UNKNOWN
+                },
+            dueDate = dueDate,
+            completedAt = completedAt,
+            createdAt = createdAt,
+        )
 
-    private fun JournalEntryResponse.toDomain() = JournalEntry(
-        id = id, content = content, sharedWithTherapistId = sharedWithTherapistId, createdAt = createdAt
-    )
+    private fun JournalEntryResponse.toDomain() =
+        JournalEntry(
+            id = id,
+            content = content,
+            sharedWithTherapistId = sharedWithTherapistId,
+            createdAt = createdAt,
+        )
 
-    private fun TherapistMatchQuestionResponse.toDomain() = TherapistMatchQuestion(
-        id = id, questionText = questionText, tag = tag
-    )
+    private fun TherapistMatchQuestionResponse.toDomain() =
+        TherapistMatchQuestion(
+            id = id,
+            questionText = questionText,
+            tag = tag,
+        )
 
-    private fun ClinicSeatResponse.toDomain() = ClinicOrgSeat(
-        id = id, organizationId = organizationId, therapistId = therapistId, sessionCount = sessionCount,
-        assignedUserId = assignedUserId, assignedEmail = assignedEmail, assignedAt = assignedAt
-    )
+    private fun ClinicSeatResponse.toDomain() =
+        ClinicOrgSeat(
+            id = id,
+            organizationId = organizationId,
+            therapistId = therapistId,
+            sessionCount = sessionCount,
+            assignedUserId = assignedUserId,
+            assignedEmail = assignedEmail,
+            assignedAt = assignedAt,
+        )
 
-    private fun AdminSwitchRequestResponse.toDomain() = AdminSwitchRequest(
-        id = id, userId = userId, userName = userName,
-        fromTherapistId = fromTherapistId, fromTherapistName = fromTherapistName,
-        toTherapistId = toTherapistId, toTherapistName = toTherapistName, reason = reason,
-        status = when (status) {
-            "PENDING" -> SwitchRequestStatus.PENDING
-            "APPROVED" -> SwitchRequestStatus.APPROVED
-            "REJECTED" -> SwitchRequestStatus.REJECTED
-            else -> SwitchRequestStatus.UNKNOWN
-        },
-        adminNote = adminNote, createdAt = createdAt
-    )
+    private fun AdminSwitchRequestResponse.toDomain() =
+        AdminSwitchRequest(
+            id = id,
+            userId = userId,
+            userName = userName,
+            fromTherapistId = fromTherapistId,
+            fromTherapistName = fromTherapistName,
+            toTherapistId = toTherapistId,
+            toTherapistName = toTherapistName,
+            reason = reason,
+            status =
+                when (status) {
+                    "PENDING" -> SwitchRequestStatus.PENDING
+                    "APPROVED" -> SwitchRequestStatus.APPROVED
+                    "REJECTED" -> SwitchRequestStatus.REJECTED
+                    else -> SwitchRequestStatus.UNKNOWN
+                },
+            adminNote = adminNote,
+            createdAt = createdAt,
+        )
 
-    private fun AdminPatientSummaryResponse.toDomain() = AdminPatientSummary(
-        userId = userId, userName = userName, therapistId = therapistId,
-        appointmentCount = appointmentCount, lastAppointmentAt = lastAppointmentAt, tags = tags
-    )
+    private fun AdminPatientSummaryResponse.toDomain() =
+        AdminPatientSummary(
+            userId = userId,
+            userName = userName,
+            therapistId = therapistId,
+            appointmentCount = appointmentCount,
+            lastAppointmentAt = lastAppointmentAt,
+            tags = tags,
+        )
 
-    private fun PatientFileAppointmentResponse.toDomain() = PatientFileAppointment(
-        id = id,
-        status = when (status) {
-            "PENDING" -> AdminAppointmentStatus.PENDING
-            "CONFIRMED" -> AdminAppointmentStatus.CONFIRMED
-            "COMPLETED" -> AdminAppointmentStatus.COMPLETED
-            "CANCELLED" -> AdminAppointmentStatus.CANCELLED
-            else -> AdminAppointmentStatus.UNKNOWN
-        },
-        dayLabel = dayLabel, timeLabel = timeLabel,
-        notes = notes.map { PatientNote(id = it.id, appointmentId = it.appointmentId, counselorId = it.counselorId, note = it.note, createdAt = it.createdAt) }
-    )
+    private fun PatientFileAppointmentResponse.toDomain() =
+        PatientFileAppointment(
+            id = id,
+            status =
+                when (status) {
+                    "PENDING" -> AdminAppointmentStatus.PENDING
+                    "CONFIRMED" -> AdminAppointmentStatus.CONFIRMED
+                    "COMPLETED" -> AdminAppointmentStatus.COMPLETED
+                    "CANCELLED" -> AdminAppointmentStatus.CANCELLED
+                    else -> AdminAppointmentStatus.UNKNOWN
+                },
+            dayLabel = dayLabel,
+            timeLabel = timeLabel,
+            notes =
+                notes.map {
+                    PatientNote(
+                        id = it.id,
+                        appointmentId = it.appointmentId,
+                        counselorId = it.counselorId,
+                        note = it.note,
+                        createdAt = it.createdAt,
+                    )
+                },
+        )
 
-    private fun PatientFileTestResultResponse.toDomain() = PatientFileTestResult(
-        testTitle = testTitle, totalScore = totalScore, interpretation = interpretation, completedAt = completedAt
-    )
+    private fun PatientFileTestResultResponse.toDomain() =
+        PatientFileTestResult(
+            testTitle = testTitle,
+            totalScore = totalScore,
+            interpretation = interpretation,
+            completedAt = completedAt,
+        )
 
-    private fun PatientNoteResponse.toDomain() = PatientNote(
-        id = id, appointmentId = appointmentId, counselorId = counselorId, note = note, createdAt = createdAt
-    )
+    private fun PatientNoteResponse.toDomain() =
+        PatientNote(
+            id = id,
+            appointmentId = appointmentId,
+            counselorId = counselorId,
+            note = note,
+            createdAt = createdAt,
+        )
 
-    private fun TherapistSummaryResponse.toDomain() = TherapistSummary(
-        id = id, name = name, slug = slug, specialty = specialty, photoUrl = photoUrl,
-        sessionPrice = sessionPrice, availableSlotCount = availableSlotCount,
-        requiresPurchase = requiresPurchase, productSlug = productSlug, sessionCredits = sessionCredits
-    )
+    private fun TherapistSummaryResponse.toDomain() =
+        TherapistSummary(
+            id = id,
+            name = name,
+            slug = slug,
+            specialty = specialty,
+            photoUrl = photoUrl,
+            sessionPrice = sessionPrice,
+            availableSlotCount = availableSlotCount,
+            requiresPurchase = requiresPurchase,
+            productSlug = productSlug,
+            sessionCredits = sessionCredits,
+        )
 
-    private fun AdminSlotResponse.toDomain() = AdminSlot(
-        id = id, startTime = startTime, endTime = endTime, isBooked = isBooked, capacity = capacity, bookedCount = bookedCount
-    )
+    private fun AdminSlotResponse.toDomain() =
+        AdminSlot(
+            id = id,
+            startTime = startTime,
+            endTime = endTime,
+            isBooked = isBooked,
+            capacity = capacity,
+            bookedCount = bookedCount,
+        )
 
-    private fun AdminAppointmentResponse.toDomain() = AdminAppointment(
-        id = id, userId = userId, therapistId = therapistId, therapistName = therapistName,
-        status = when (status) {
-            "PENDING" -> AdminAppointmentStatus.PENDING
-            "CONFIRMED" -> AdminAppointmentStatus.CONFIRMED
-            "COMPLETED" -> AdminAppointmentStatus.COMPLETED
-            "CANCELLED" -> AdminAppointmentStatus.CANCELLED
-            else -> AdminAppointmentStatus.UNKNOWN
-        },
-        dayLabel = dayLabel, timeLabel = timeLabel, videoRoomUrl = videoRoomUrl, notes = notes, mode = mode
-    )
+    private fun AdminAppointmentResponse.toDomain() =
+        AdminAppointment(
+            id = id,
+            userId = userId,
+            therapistId = therapistId,
+            therapistName = therapistName,
+            status =
+                when (status) {
+                    "PENDING" -> AdminAppointmentStatus.PENDING
+                    "CONFIRMED" -> AdminAppointmentStatus.CONFIRMED
+                    "COMPLETED" -> AdminAppointmentStatus.COMPLETED
+                    "CANCELLED" -> AdminAppointmentStatus.CANCELLED
+                    else -> AdminAppointmentStatus.UNKNOWN
+                },
+            dayLabel = dayLabel,
+            timeLabel = timeLabel,
+            videoRoomUrl = videoRoomUrl,
+            notes = notes,
+            mode = mode,
+        )
 }

@@ -50,7 +50,7 @@ P03-SECURITY-CODE-006
 
 - Status: DONE
 - Phase/Area/Type: P03 / SECURITY / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M (تعیین‌شده در ۲۶ دسامبر ۲۰۲۶)
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P03-ARCH-CODE-005
@@ -125,6 +125,27 @@ token/cache namespace بر اساس backend+tenant+origin
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+
+**تکمیل در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
+
+- **اندازه:** `M`
+- **تغییرات:**
+  - `core/data/src/commonMain/kotlin/com/kazemieh/data/local/TokenManager.kt`: افزودن `onNamespaceChanged`، `currentNamespace()` و فراخوانی قطعی `clearTokens()` ← `onNamespaceChanged(previous, next)` ← `notifyTokenExpired()` در `switchNamespace(next)`.
+  - `core/data/src/commonMain/kotlin/com/kazemieh/data/di/dataModule.kt`: اتصال `onNamespaceChanged` به `InMemoryLastKnownGoodManifestCache.invalidate(previous)`.
+  - افزودن تست‌های واحد JVM و JS در `TokenSettingsSecurityTest.kt`.
+- **فرمان و کد خروج:** `.\gradlew.bat :core:data:jvmTest :core:config:capabilities:jvmTest :core:data:compileTestKotlinJs :composeApp:compileKotlinJvm :composeApp:compileKotlinJs --no-daemon --stacktrace` → **`exit 0` (`BUILD SUCCESSFUL in 1m 21s`)**؛ `TokenSettingsSecurityTest`: **`2/2 PASS`** (`core:data:jvmTest`: **`21/21 PASS`**).
+- **شواهد:** [summary.md](../evidence/P03-SECURITY-CODE-006/summary.md).
+- **محدودیت:** اجرای UI/مرورگر زنده در این نوبت انجام نشد؛ تغییرات ازپیش‌موجود کاربر حفظ شدند.
+
+---
+*(سابقهٔ بازگشایی قبلی:)*
+
+**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+
+جداسازی کلید نشست بر اساس backend/tenant/origin در bootstrap وجود دارد. `switchNamespace` در مسیر اجرایی تغییر tenant فراخوانی نمی‌شود و پاک‌سازی cache خصوصی مخزن و نشست قبلی در همان تغییر اثبات نشده است.
+
+[شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
+
 - Started at: 2026-08-26
 - Completed at: 2026-08-26
 - Changed files: `core/config/capabilities/**`، `core/data/**`، `composeApp/src/commonMain/kotlin/com/kazemieh/shop/App.kt`، صف، checklist و evidence همین Task.

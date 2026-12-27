@@ -3,7 +3,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/class-cb-deletion-incident-store.php';
 
-final class CB_Deletion_Incident_Observer {
+final class Carmilla_Bridge_Deletion_Incident_Observer {
 	private $db;
 	private $users;
 	private $meta;
@@ -77,3 +77,5 @@ final class CB_Deletion_Incident_Observer {
 		} catch ( Throwable $e ) { throw new RuntimeException( 'Observer unavailable.' ); }
 	}
 }
+
+if ( ! class_exists( 'CB_Deletion_Incident_Observer', false ) ) { class_alias( 'Carmilla_Bridge_Deletion_Incident_Observer', 'CB_Deletion_Incident_Observer' ); }

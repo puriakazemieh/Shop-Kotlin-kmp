@@ -8,7 +8,7 @@ BASE="${WP_BASE:-http://localhost:8090}"
 
 echo "== plugins/theme =="
 $WP plugin install woocommerce --activate || echo "woo install failed (continuing)"
-$WP plugin activate carmilla-bridge || echo "bridge activate failed (continuing)"
+$WP plugin activate carmilla-bridge
 $WP theme activate carmilla-theme
 # Pretty permalinks are REQUIRED: the Kotlin web/app talks to /wp-json/carmilla/v1/,
 # which 404s under plain permalinks. wp-cli's `wp server` router handles the

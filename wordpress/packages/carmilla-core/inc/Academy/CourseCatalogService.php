@@ -362,6 +362,7 @@ class CourseCatalogService {
 			'id'                        => $id,
 			'title'                     => get_the_title( $course ),
 			'slug'                      => $course->post_name,
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WordPress content filter.
 			'description'               => apply_filters( 'the_content', $course->post_content ) ?: null,
 			'thumbnailUrl'              => get_the_post_thumbnail_url( $course, 'large' ) ?: null,
 			'instructor'                => get_post_meta( $id, 'cb_instructor', true ) ?: null,

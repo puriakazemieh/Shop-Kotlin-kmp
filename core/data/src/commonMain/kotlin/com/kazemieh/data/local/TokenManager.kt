@@ -9,7 +9,10 @@ import com.kazemieh.config.capabilities.PrivateSessionNamespace
 
 class TokenManager(
     private val settings: Settings,
-    private var namespace: PrivateSessionNamespace
+    private var namespace: PrivateSessionNamespace,
+    private val onNamespaceChanged: (
+        (previous: PrivateSessionNamespace, next: PrivateSessionNamespace) -> Unit
+    )? = null,
 ) : TokenProvider {
 
     companion object {
@@ -49,11 +52,16 @@ class TokenManager(
         return !getAccessToken().isNullOrEmpty()
     }
 
+    fun currentNamespace(): PrivateSessionNamespace = namespace
+
     /** تغییر tenant/backend/origin باید logout و پاک‌سازی دادهٔ خصوصی فعال را اجباری کند. */
     fun switchNamespace(next: PrivateSessionNamespace): Boolean {
-        if (namespace.fingerprint == next.fingerprint) return false
+        val previous = namespace
+        if (previous.fingerprint == next.fingerprint) return false
         clearTokens()
         namespace = next
+        onNamespaceChanged?.invoke(previous, next)
+        notifyTokenExpired()
         return true
     }
 }

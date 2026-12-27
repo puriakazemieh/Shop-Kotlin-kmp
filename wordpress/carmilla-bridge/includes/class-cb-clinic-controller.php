@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Clinic_Controller {
+class Carmilla_Bridge_Clinic_Controller {
 
 	const SLOT_BASE = 100000;
 	const FREE_MESSAGES = 3;
@@ -91,7 +91,7 @@ class CB_Clinic_Controller {
 		global $wpdb;
 		$table = carmilla_bridge_bookings_table();
 		$wpdb->last_error = '';
-		$rows  = $wpdb->get_col( $wpdb->prepare( "SELECT slot_time FROM $table WHERE therapist_id = %d", $tid ) );
+		$rows  = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM %i WHERE therapist_id = %d', $table, $tid ) );
 		return $wpdb->last_error === '' && is_array( $rows ) ? $rows : null;
 	}
 
@@ -223,83 +223,7 @@ class CB_Clinic_Controller {
 			}
 			return carmilla_bridge_response( $res, 201 );
 		}
-		global $wpdb;
-		$body    = $request->get_json_params();
-		$slot_id = (int) ( $body['slotId'] ?? 0 );
-		$notes   = isset( $body['notes'] ) ? sanitize_text_field( (string) $body['notes'] ) : null;
-		list( $tid, $index ) = self::decode_slot( $slot_id );
-
-		$therapist = get_post( $tid );
-		if ( ! $therapist || $therapist->post_type !== 'cb_therapist' ) {
-			return carmilla_bridge_error( 'درمانگر یافت نشد', 404, 'NOT_FOUND', 'api/clinic/appointments' );
-		}
-		$slots = $this->all_slots( $tid );
-		if ( ! isset( $slots[ $index ] ) ) {
-			return carmilla_bridge_error( 'این بازه معتبر نیست', 400, 'INVALID_SLOT', 'api/clinic/appointments' );
-		}
-		$slot_time = $slots[ $index ];
-		$uid       = get_current_user_id();
-
-		// Atomic lock: UNIQUE(therapist_id, slot_time) rejects a double booking.
-		$table    = carmilla_bridge_bookings_table();
-		$wpdb->last_error = '';
-		$engines = $wpdb->get_results( $wpdb->prepare(
-			'SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN (%s,%s,%s)',
-			$wpdb->posts, $wpdb->postmeta, $table
-		), ARRAY_A );
-		if ( $wpdb->last_error !== '' || ! is_array( $engines ) || count( $engines ) !== 3 ) {
-			return carmilla_bridge_error( 'رزرو در حال حاضر در دسترس نیست', 503, 'BOOKING_UNAVAILABLE', 'api/clinic/appointments' );
-		}
-		foreach ( $engines as $engine ) {
-			if ( strcasecmp( (string) $engine['ENGINE'], 'InnoDB' ) !== 0 ) {
-				return carmilla_bridge_error( 'رزرو در حال حاضر در دسترس نیست', 503, 'BOOKING_UNAVAILABLE', 'api/clinic/appointments' );
-			}
-		}
-		if ( $wpdb->query( 'START TRANSACTION' ) === false ) {
-			return carmilla_bridge_error( 'رزرو در حال حاضر در دسترس نیست', 503, 'BOOKING_UNAVAILABLE', 'api/clinic/appointments' );
-		}
-		$appt_id = 0;
-		try {
-			$wpdb->last_error = '';
-			$inserted = $wpdb->query( $wpdb->prepare(
-				"INSERT IGNORE INTO $table (therapist_id, slot_time, user_id, created_at) VALUES (%d, %s, %d, %s)",
-				$tid, $slot_time, $uid, current_time( 'mysql', true )
-			) );
-			if ( $inserted === 0 && $wpdb->last_error === '' ) {
-				$wpdb->query( 'ROLLBACK' );
-				return carmilla_bridge_error( 'این بازه هم‌اکنون رزرو شد', 409, 'SLOT_TAKEN', 'api/clinic/appointments' );
-			}
-			if ( $inserted !== 1 || $wpdb->last_error !== '' ) { throw new RuntimeException( 'slot_lock' ); }
-			$booking_id = (int) $wpdb->insert_id;
-			if ( $booking_id < 1 ) { throw new RuntimeException( 'slot_lock_id' ); }
-
-			$appt_id = wp_insert_post( array(
-				'post_type'   => 'cb_appointment',
-				'post_status' => 'publish',
-				'post_title'  => 'نوبت ' . get_the_title( $therapist ) . ' — ' . $slot_time,
-				'post_author' => $uid,
-			), true );
-			if ( is_wp_error( $appt_id ) || ! is_int( $appt_id ) || $appt_id < 1 ) { throw new RuntimeException( 'appointment_post' ); }
-			foreach ( array( 'cb_therapist_id' => $tid, 'cb_user_id' => $uid, 'cb_slot' => $slot_time, 'cb_status' => 'PENDING' ) as $key => $value ) {
-				if ( update_post_meta( $appt_id, $key, $value ) === false ) { throw new RuntimeException( 'appointment_meta' ); }
-			}
-			if ( $notes && update_post_meta( $appt_id, 'cb_notes', $notes ) === false ) { throw new RuntimeException( 'appointment_notes' ); }
-			if ( $wpdb->update( $table, array( 'appointment_id' => $appt_id ), array( 'id' => $booking_id ), array( '%d' ), array( '%d' ) ) !== 1 ) { throw new RuntimeException( 'slot_link' ); }
-			$linked = $wpdb->get_var( $wpdb->prepare( "SELECT appointment_id FROM $table WHERE id=%d AND therapist_id=%d AND user_id=%d", $booking_id, $tid, $uid ) );
-			if ( $wpdb->last_error !== '' || (int) $linked !== $appt_id ) { throw new RuntimeException( 'slot_link_check' ); }
-			$appointment = get_post( $appt_id );
-			if ( ! $appointment instanceof WP_Post ) { throw new RuntimeException( 'appointment_read' ); }
-			$dto = $this->appointment_dto( $appointment );
-			if ( $wpdb->query( 'COMMIT' ) === false ) { throw new RuntimeException( 'booking_commit' ); }
-			return carmilla_bridge_response( $dto, 201 );
-		} catch ( Throwable $error ) {
-			$wpdb->query( 'ROLLBACK' );
-			if ( is_int( $appt_id ) && $appt_id > 0 ) {
-				clean_post_cache( $appt_id );
-				wp_cache_delete( $appt_id, 'post_meta' );
-			}
-			return carmilla_bridge_error( 'رزرو در حال حاضر در دسترس نیست', 503, 'BOOKING_UNAVAILABLE', 'api/clinic/appointments' );
-		}
+		return $this->disabled_feature();
 	}
 
 	public function cancel( WP_REST_Request $request ): WP_REST_Response {
@@ -312,47 +236,7 @@ class CB_Clinic_Controller {
 			}
 			return carmilla_bridge_response( null, 200 );
 		}
-		global $wpdb;
-		$appt = get_post( (int) $request['id'] );
-		if ( ! $appt || $appt->post_type !== 'cb_appointment' || (int) get_post_meta( $appt->ID, 'cb_user_id', true ) !== get_current_user_id() ) {
-			return carmilla_bridge_error( 'نوبت یافت نشد', 404, 'NOT_FOUND', 'api/clinic/appointments' );
-		}
-		$tid = (int) get_post_meta( $appt->ID, 'cb_therapist_id', true );
-		$slot = (string) get_post_meta( $appt->ID, 'cb_slot', true );
-		$table = carmilla_bridge_bookings_table();
-		if ( $tid < 1 || $slot === '' ) { return carmilla_bridge_error( 'لغو نوبت در دسترس نیست', 503, 'CANCELLATION_UNAVAILABLE', 'api/clinic/appointments' ); }
-		$wpdb->last_error = '';
-		$engines = $wpdb->get_results( $wpdb->prepare(
-			'SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN (%s,%s)',
-			$wpdb->postmeta, $table
-		), ARRAY_A );
-		if ( $wpdb->last_error !== '' || ! is_array( $engines ) || count( $engines ) !== 2 ) {
-			return carmilla_bridge_error( 'لغو نوبت در دسترس نیست', 503, 'CANCELLATION_UNAVAILABLE', 'api/clinic/appointments' );
-		}
-		foreach ( $engines as $engine ) {
-			if ( strcasecmp( (string) $engine['ENGINE'], 'InnoDB' ) !== 0 ) {
-				return carmilla_bridge_error( 'لغو نوبت در دسترس نیست', 503, 'CANCELLATION_UNAVAILABLE', 'api/clinic/appointments' );
-			}
-		}
-		if ( $wpdb->query( 'START TRANSACTION' ) === false ) {
-			return carmilla_bridge_error( 'لغو نوبت در دسترس نیست', 503, 'CANCELLATION_UNAVAILABLE', 'api/clinic/appointments' );
-		}
-		try {
-			$wpdb->last_error = '';
-			$lock = $wpdb->get_row( $wpdb->prepare( "SELECT id,appointment_id FROM $table WHERE therapist_id=%d AND slot_time=%s FOR UPDATE", $tid, $slot ), ARRAY_A );
-			if ( $wpdb->last_error !== '' || ( $lock && (int) $lock['appointment_id'] !== $appt->ID ) ) { throw new RuntimeException( 'slot_lock' ); }
-			$wpdb->last_error = '';
-			$status = $wpdb->get_var( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id=%d AND meta_key='cb_status' ORDER BY meta_id DESC LIMIT 1 FOR UPDATE", $appt->ID ) );
-			if ( $wpdb->last_error !== '' || ! is_string( $status ) || ( ! $lock && $status !== 'CANCELLED' ) ) { throw new RuntimeException( 'appointment_status' ); }
-			if ( $status !== 'CANCELLED' && update_post_meta( $appt->ID, 'cb_status', 'CANCELLED' ) === false ) { throw new RuntimeException( 'status_update' ); }
-			if ( $lock && $wpdb->delete( $table, array( 'id' => (int) $lock['id'] ), array( '%d' ) ) !== 1 ) { throw new RuntimeException( 'slot_release' ); }
-			if ( $wpdb->query( 'COMMIT' ) === false ) { throw new RuntimeException( 'cancel_commit' ); }
-			return carmilla_bridge_response( null, 200 );
-		} catch ( Throwable $error ) {
-			$wpdb->query( 'ROLLBACK' );
-			wp_cache_delete( $appt->ID, 'post_meta' );
-			return carmilla_bridge_error( 'لغو نوبت در دسترس نیست', 503, 'CANCELLATION_UNAVAILABLE', 'api/clinic/appointments' );
-		}
+		return $this->disabled_feature();
 	}
 
 	public function my_appointments(): WP_REST_Response {
@@ -630,3 +514,5 @@ class CB_Clinic_Controller {
 		return $n;
 	}
 }
+
+if ( ! class_exists( 'CB_Clinic_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Clinic_Controller', 'CB_Clinic_Controller' ); }

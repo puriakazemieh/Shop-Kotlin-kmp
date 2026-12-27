@@ -81,7 +81,7 @@ final class CheckoutSessionService {
         if ( class_exists( PaymentPolicyRouter::class ) ) {
             $raw_platform = isset( $body['platform'] ) && is_string( $body['platform'] )
                 ? $body['platform']
-                : ( isset( $_SERVER['HTTP_X_CARMILLA_PLATFORM'] ) ? (string) $_SERVER['HTTP_X_CARMILLA_PLATFORM'] : 'web' );
+                : ( isset( $_SERVER['HTTP_X_CARMILLA_PLATFORM'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_CARMILLA_PLATFORM'] ) ) : 'web' );
             $policy       = PaymentPolicyRouter::evaluate( [
                 'order'      => $order,
                 'platform'   => $raw_platform,
@@ -182,7 +182,7 @@ final class CheckoutSessionService {
         global $wpdb;
         $tables = PaymentSchemaMigration::get_table_names();
         $row    = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE session_token = %s LIMIT 1", $clean_token ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE session_token = %s LIMIT 1', $tables['intents'], $clean_token ),
             ARRAY_A
         );
 
@@ -353,7 +353,7 @@ final class CheckoutSessionService {
         }
         $tables = PaymentSchemaMigration::get_table_names();
         $row    = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE idempotency_key = %s LIMIT 1", $idempotency_key ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE idempotency_key = %s LIMIT 1', $tables['intents'], $idempotency_key ),
             ARRAY_A
         );
         return is_array( $row ) && ! empty( $row ) ? $row : null;

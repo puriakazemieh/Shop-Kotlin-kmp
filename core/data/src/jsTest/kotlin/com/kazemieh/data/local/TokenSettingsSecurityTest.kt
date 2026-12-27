@@ -16,7 +16,15 @@ class TokenSettingsSecurityTest {
         val refreshKey = "carmilla.settings.${first.key("refresh_token")}"
         assertNull(window.localStorage.getItem(accessKey), "Test key must not already exist")
         assertNull(window.localStorage.getItem(refreshKey), "Test key must not already exist")
-        val tokens = TokenManager(createTokenSettings(createSettings()), first)
+        var purgedPrevious: PrivateSessionNamespace? = null
+        var logoutCount = 0
+        val tokens =
+            TokenManager(
+                settings = createTokenSettings(createSettings()),
+                namespace = first,
+                onNamespaceChanged = { previous, _ -> purgedPrevious = previous },
+            )
+        tokens.setOnTokenExpiredListener { logoutCount++ }
         try {
             tokens.saveTokens("synthetic-access", "synthetic-refresh")
             assertEquals("synthetic-access", tokens.getAccessToken())
@@ -25,9 +33,12 @@ class TokenSettingsSecurityTest {
             assertNull(window.sessionStorage.getItem(accessKey))
             assertNull(window.sessionStorage.getItem(refreshKey))
             tokens.switchNamespace(second)
+            assertEquals(first, purgedPrevious)
+            assertEquals(1, logoutCount)
             assertNull(tokens.getAccessToken())
             assertNull(tokens.getRefreshToken())
             tokens.switchNamespace(first)
+            assertEquals(2, logoutCount)
             assertNull(tokens.getAccessToken())
             assertNull(tokens.getRefreshToken())
             assertNull(TokenManager(createTokenSettings(createSettings()), first).getAccessToken())

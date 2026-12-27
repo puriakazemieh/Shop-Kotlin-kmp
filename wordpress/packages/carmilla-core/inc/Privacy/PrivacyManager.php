@@ -1,6 +1,10 @@
 <?php
 namespace Carmilla\Core\Privacy;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 use Carmilla\Core\Capabilities\CapabilityRegistry;
 use Carmilla\Core\Migration\SchemaRunner;
 

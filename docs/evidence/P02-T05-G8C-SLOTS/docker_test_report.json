@@ -1,0 +1,90 @@
+{
+  "runAt": "2026-12-26T11:08:46.218Z",
+  "headSha": "87250561f9b0d84b6408004331b0f57d6cb2ae46",
+  "taskId": "P02-T05-G8C-SLOTS",
+  "groupId": "G8-CLINIC-BOOKING-LOCK",
+  "ids": [
+    "DQ-257",
+    "DQ-258"
+  ],
+  "environment": {
+    "dbContainer": "carmilla-g8c-db-1798283326156",
+    "wpContainer": "carmilla-g8c-wp-1798283326156",
+    "tablePrefix": "qa_8c7c7fa57478_",
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204",
+    "persistentObjectCache": false
+  },
+  "package": {
+    "packOut": "PACKED=164",
+    "zipSha256": "87aab64278cfaf45d1b02dad5211ed427a1e7e862ee0763dc539301ce35539e6"
+  },
+  "probe": {
+    "exitCode": 0,
+    "data": {
+      "therapist_id": 5,
+      "therapist_slug": "qa-g8c-4938d13d",
+      "target_slot_id": 500000,
+      "target_slot_time": "2026-12-27 11:09:01",
+      "core_therapist_catalog_controller_active": true,
+      "persistent_object_cache": null,
+      "trace": {
+        "ctrl_before_1": {
+          "http_status": 200,
+          "slot_count": 1,
+          "target_slot_present": true
+        },
+        "ctrl_before_2_repeat": {
+          "http_status": 200,
+          "slot_count": 1,
+          "target_slot_present": true
+        },
+        "live_rest_before_1": {
+          "http_status": 200,
+          "slot_count": 1,
+          "target_slot_present": true
+        },
+        "live_rest_before_2_repeat": {
+          "http_status": 200,
+          "slot_count": 1,
+          "target_slot_present": true
+        },
+        "book_action": {
+          "http_status": 201,
+          "appointment_id": 6
+        },
+        "ctrl_after_book": {
+          "http_status": 200,
+          "slot_count": 0,
+          "target_slot_present": false
+        },
+        "live_rest_after_book": {
+          "http_status": 200,
+          "slot_count": 0,
+          "target_slot_present": false
+        },
+        "cancel_action": {
+          "http_status": 200
+        },
+        "ctrl_after_cancel": {
+          "http_status": 200,
+          "slot_count": 1,
+          "target_slot_present": true
+        },
+        "live_rest_after_cancel": {
+          "http_status": 200,
+          "slot_count": 1,
+          "target_slot_present": true
+        }
+      },
+      "all_pass": true
+    },
+    "stderr": ""
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  },
+  "exitCode": 0
+}

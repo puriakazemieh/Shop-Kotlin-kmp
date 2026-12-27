@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Story_Controller {
+class Carmilla_Bridge_Story_Controller {
 
 	public function register_routes(): void {
 		register_rest_route( CB_REST_NAMESPACE, '/api/stories', array(
@@ -56,3 +56,5 @@ class CB_Story_Controller {
 		return carmilla_bridge_response( $out );
 	}
 }
+
+if ( ! class_exists( 'CB_Story_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Story_Controller', 'CB_Story_Controller' ); }

@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class CB_Integrations_Controller {
+class Carmilla_Bridge_Integrations_Controller {
 
     public function init() {
         // The Shared Core creates the parent Carmilla menu at the default
@@ -75,6 +75,7 @@ class CB_Integrations_Controller {
         if ( ! $this->can_manage_integrations() ) {
             return;
         }
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin tab selection query arg.
         $active_tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : 'sms';
         if ( ! in_array( $active_tab, array( 'sms', 'email', 'templates', 'health', 'test' ), true ) ) {
             $active_tab = 'sms';
@@ -209,3 +210,5 @@ class CB_Integrations_Controller {
         return current_user_can('manage_options') || current_user_can('manage_carmilla_integrations');
     }
 }
+
+if ( ! class_exists( 'CB_Integrations_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Integrations_Controller', 'CB_Integrations_Controller' ); }

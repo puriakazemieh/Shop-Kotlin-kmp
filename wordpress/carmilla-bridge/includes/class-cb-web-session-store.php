@@ -11,9 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-final class CB_Web_Session_Storage_Exception extends RuntimeException {}
+final class Carmilla_Bridge_Web_Session_Storage_Exception extends RuntimeException {}
 
-final class CB_Web_Session_Store {
+final class Carmilla_Bridge_Web_Session_Store {
 	const ABSOLUTE_TTL = 2592000;
 	const IDLE_TTL = 1209600;
 
@@ -325,3 +325,6 @@ final class CB_Web_Session_Store {
 		}
 	}
 }
+
+if ( ! class_exists( 'CB_Web_Session_Storage_Exception', false ) ) { class_alias( 'Carmilla_Bridge_Web_Session_Storage_Exception', 'CB_Web_Session_Storage_Exception' ); }
+if ( ! class_exists( 'CB_Web_Session_Store', false ) ) { class_alias( 'Carmilla_Bridge_Web_Session_Store', 'CB_Web_Session_Store' ); }

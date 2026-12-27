@@ -206,7 +206,9 @@ class SchemaRunner {
                 dbDelta($sql1);
                 dbDelta($sql2);
             } elseif (method_exists($wpdb, 'query')) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fallback CREATE TABLE DDL when dbDelta() is unavailable.
                 $wpdb->query($sql1);
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fallback CREATE TABLE DDL when dbDelta() is unavailable.
                 $wpdb->query($sql2);
             }
         });
@@ -242,6 +244,7 @@ class SchemaRunner {
                 require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
                 dbDelta($sql);
             } elseif (method_exists($wpdb, 'query')) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fallback CREATE TABLE DDL when dbDelta() is unavailable.
                 $wpdb->query($sql);
             }
         });
@@ -277,6 +280,7 @@ class SchemaRunner {
             if (function_exists('dbDelta')) {
                 dbDelta($sql);
             } elseif (method_exists($wpdb, 'query')) {
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fallback CREATE TABLE DDL when dbDelta() is unavailable.
                 $wpdb->query($sql);
             }
         });
@@ -290,7 +294,7 @@ class SchemaRunner {
             $table = $wpdb->prefix . 'carmilla_synthetic_test';
             $exists = false;
             if (method_exists($wpdb, 'get_var') && method_exists($wpdb, 'prepare')) {
-                $exists = (bool) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM `{$table}` WHERE `item_key` = %s", 'synthetic_alpha'));
+                $exists = (bool) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE `item_key` = %s', $table, 'synthetic_alpha'));
             }
             if (!$exists && method_exists($wpdb, 'insert')) {
                 $wpdb->insert($table, [
@@ -316,7 +320,7 @@ class SchemaRunner {
             $table = $wpdb->prefix . 'carmilla_synthetic_test';
             $exists = false;
             if (method_exists($wpdb, 'get_var') && method_exists($wpdb, 'prepare')) {
-                $exists = (bool) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM `{$table}` WHERE `item_key` = %s", 'synthetic_beta'));
+                $exists = (bool) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE `item_key` = %s', $table, 'synthetic_beta'));
             }
             if (!$exists && method_exists($wpdb, 'insert')) {
                 $wpdb->insert($table, [

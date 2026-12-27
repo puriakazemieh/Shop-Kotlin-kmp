@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/class-cb-deletion-incident-observer.php';
 require_once __DIR__ . '/class-cb-deletion-incident-notice.php';
 
-final class CB_Deletion_Incident_Runtime {
+final class Carmilla_Bridge_Deletion_Incident_Runtime {
 	private static $instance = null;
 	private $connection;
 	private $observer;
@@ -87,3 +87,5 @@ final class CB_Deletion_Incident_Runtime {
 		}
 	}
 }
+
+if ( ! class_exists( 'CB_Deletion_Incident_Runtime', false ) ) { class_alias( 'Carmilla_Bridge_Deletion_Incident_Runtime', 'CB_Deletion_Incident_Runtime' ); }

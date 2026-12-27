@@ -8,22 +8,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! class_exists( 'Carmilla_Kernel' ) ) {
-	$core_candidates = array(
-		dirname( __DIR__ ) . '/packages/carmilla-core/Carmilla_Kernel.php',
-		dirname( __DIR__, 2 ) . '/packages/carmilla-core/Carmilla_Kernel.php',
-		dirname( __DIR__, 3 ) . '/packages/carmilla-core/Carmilla_Kernel.php',
-		'/var/www/html/wp-content/plugins/carmilla-bridge/packages/carmilla-core/Carmilla_Kernel.php',
-		'/var/www/html/wp-content/themes/carmilla-theme/packages/carmilla-core/Carmilla_Kernel.php',
-	);
-	foreach ( $core_candidates as $candidate ) {
-		if ( file_exists( $candidate ) ) {
-			require_once $candidate;
-			break;
+	( static function () {
+		$core_candidates = array(
+			dirname( __DIR__ ) . '/packages/carmilla-core/Carmilla_Kernel.php',
+			dirname( __DIR__, 2 ) . '/packages/carmilla-core/Carmilla_Kernel.php',
+			dirname( __DIR__, 3 ) . '/packages/carmilla-core/Carmilla_Kernel.php',
+			'/var/www/html/wp-content/plugins/carmilla-bridge/packages/carmilla-core/Carmilla_Kernel.php',
+			'/var/www/html/wp-content/themes/carmilla-theme/packages/carmilla-core/Carmilla_Kernel.php',
+		);
+		foreach ( $core_candidates as $candidate ) {
+			if ( file_exists( $candidate ) ) {
+				require_once $candidate;
+				break;
+			}
 		}
-	}
+	} )();
 }
 
-class CB_Manifest_Controller {
+class Carmilla_Bridge_Manifest_Controller {
 	private const FEATURES_OPTION = 'cb_manifest_features';
 	private const AUDIT_OPTION = 'cb_manifest_audit_log';
 
@@ -43,7 +45,7 @@ class CB_Manifest_Controller {
 		}
 		check_admin_referer( 'cb_save_manifest_settings' );
 		$submitted = isset( $_POST['cb_manifest_features'] ) && is_array( $_POST['cb_manifest_features'] )
-			? $_POST['cb_manifest_features'] : array();
+			? map_deep( wp_unslash( $_POST['cb_manifest_features'] ), 'sanitize_text_field' ) : array();
 		$configured = array();
 		foreach ( self::feature_defaults() as $id => $default ) {
 			$configured[ $id ] = ! empty( $submitted[ $id ] );
@@ -72,8 +74,10 @@ class CB_Manifest_Controller {
 			return;
 		}
 		$configured = self::normalize_configured_features( get_option( self::FEATURES_OPTION, array() ) );
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only redirect notice query arg after nonce-verified POST.
 		$manifest_error = isset( $_GET['cb_manifest_error'] ) && is_string( $_GET['cb_manifest_error'] )
 			? sanitize_text_field( wp_unslash( $_GET['cb_manifest_error'] ) ) : null;
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html__( 'Carmilla Feature Manifest', 'carmilla-bridge' ); ?></h1>
@@ -83,6 +87,7 @@ class CB_Manifest_Controller {
 				$manifest_error_msg = sprintf( __( 'Saved nothing. These features need an enabled parent: %s', 'carmilla-bridge' ), $manifest_error );
 				?>
 				<div class="notice notice-error"><p><?php echo esc_html( $manifest_error_msg ); ?></p></div>
+			<?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect notice query arg after nonce-verified POST. ?>
 			<?php elseif ( isset( $_GET['cb_manifest_updated'] ) ) : ?>
 				<div class="notice notice-success"><p><?php echo esc_html__( 'Manifest updated.', 'carmilla-bridge' ); ?></p></div>
 			<?php endif; ?>
@@ -318,3 +323,5 @@ class CB_Manifest_Controller {
 		update_option( self::AUDIT_OPTION, array_slice( $entries, -50 ), false );
 	}
 }
+
+if ( ! class_exists( 'CB_Manifest_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Manifest_Controller', 'CB_Manifest_Controller' ); }

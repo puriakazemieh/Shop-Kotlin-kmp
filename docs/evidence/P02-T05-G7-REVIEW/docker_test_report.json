@@ -1,0 +1,61 @@
+{
+  "runAt": "2026-12-26T08:08:43.928Z",
+  "headSha": "bc846525c613d629825876948dafd27347092de5",
+  "environment": {
+    "dbContainer": "carmilla-g7-db-1798272523869",
+    "wpContainer": "carmilla-g7-wp-1798272523869",
+    "tablePrefix": "qa_802eae1a2a8b_",
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204"
+  },
+  "package": {
+    "zipSha256": "87aab64278cfaf45d1b02dad5211ed427a1e7e862ee0763dc539301ce35539e6",
+    "packOut": "PACKED=164"
+  },
+  "suite003": {
+    "command": "docker exec carmilla-g7-wp-1798272523869 php /tmp/test-payment-schema-003.php",
+    "exitCode": 0,
+    "passedCount": 26,
+    "failedCount": 0,
+    "stdout": "====================================================================\n  P05-PAYMENT-DATA-003: Payment Tables, Unique Keys & Migrations    \n====================================================================\n\n  [PASS] PaymentSchemaMigration class loaded\n  [PASS] Defines all 7 payment/wallet tables\n  [PASS] Fault-injected migration stops safely\n  [PASS] Partial checkpoints persisted accurately\n  [PASS] Resumed migration finishes cleanly\n  [PASS] Recorded payment schema version 1.0.0\n  [PASS] MariaDB table exists: intents\n  [PASS] MariaDB table exists: events\n  [PASS] MariaDB table exists: refunds\n  [PASS] MariaDB table exists: settlements\n  [PASS] MariaDB table exists: outbox\n  [PASS] MariaDB table exists: wallet_account\n  [PASS] MariaDB table exists: wallet_ledger\n  [PASS] First payment intent row inserted cleanly\n  [PASS] MariaDB rejects duplicate idempotency_key on carmilla_payment_intents\n  [PASS] MariaDB rejects duplicate non-NULL (provider_id, provider_ref)\n  [PASS] MariaDB rejects duplicate settlement (intent_id, batch_id)\n  [PASS] MariaDB rejects duplicate outbox effect_key\n  [PASS] MariaDB rejects duplicate wallet ledger_key\n  [PASS] Forward-fix restores missing UNIQUE index without deleting existing row\n  [PASS] Incompatible schema downgrade rejected\n  [PASS] Rollback without backup & opt-in confirmation rejected\n  [PASS] Guarded rollback succeeds only with verified backup metadata and opt-in\n  [PASS] Host mode 'theme': boots cleanly with payment schema v1.0.0\n  [PASS] Host mode 'plugin': boots cleanly with payment schema v1.0.0\n  [PASS] Host mode 'co-install': boots cleanly with payment schema v1.0.0\n\nP05-PAYMENT-DATA-003: 26 passed, 0 failed.\n",
+    "stderr": ""
+  },
+  "probe": {
+    "exitCode": 0,
+    "data": {
+      "schema_runner": {
+        "fail_status": "failed",
+        "alpha_after_fail": 1,
+        "beta_after_fail": 0,
+        "resume_success": true,
+        "alpha_after_resume": 1,
+        "beta_after_resume": 1,
+        "rerun_success": true,
+        "alpha_after_rerun": 1,
+        "beta_after_rerun": 1,
+        "version": "1.0.3"
+      },
+      "host_adoption_snapshot": {
+        "course_id": 5,
+        "snap1_course_count": 1,
+        "snap1_bookings_count": 1,
+        "snap2_bookings_count": 2,
+        "snap1_schema_version": null,
+        "fresh_read_delta_ok": true
+      },
+      "payment_backup_metadata": {
+        "version": "1.0.0",
+        "outbox_count": 1,
+        "has_all_7_counts": true
+      },
+      "pass": true
+    },
+    "stderr": ""
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  },
+  "exitCode": 0
+}

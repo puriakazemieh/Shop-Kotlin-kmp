@@ -65,6 +65,7 @@ class AppointmentBookingService {
 		if ( function_exists( 'dbDelta' ) ) {
 			dbDelta( $sql );
 		} else {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fallback CREATE TABLE DDL when dbDelta() is unavailable.
 			$wpdb->query( $sql );
 		}
 		self::$table_ensured = true;
@@ -140,8 +141,8 @@ class AppointmentBookingService {
 		try {
 			$wpdb->last_error = '';
 			$inserted = $wpdb->query( $wpdb->prepare(
-				"INSERT IGNORE INTO $table (therapist_id, slot_time, user_id, created_at) VALUES (%d, %s, %d, %s)",
-				$tid, $slot_time, $user_id, current_time( 'mysql', true )
+				'INSERT IGNORE INTO %i (therapist_id, slot_time, user_id, created_at) VALUES (%d, %s, %d, %s)',
+				$table, $tid, $slot_time, $user_id, current_time( 'mysql', true )
 			) );
 			if ( $inserted === 0 && $wpdb->last_error === '' ) {
 				$wpdb->query( 'ROLLBACK' );
@@ -176,8 +177,8 @@ class AppointmentBookingService {
 				throw new \RuntimeException( 'slot_link' );
 			}
 			$linked = $wpdb->get_var( $wpdb->prepare(
-				"SELECT appointment_id FROM $table WHERE id=%d AND therapist_id=%d AND user_id=%d",
-				$booking_id, $tid, $user_id
+				'SELECT appointment_id FROM %i WHERE id=%d AND therapist_id=%d AND user_id=%d',
+				$table, $booking_id, $tid, $user_id
 			) );
 			if ( $wpdb->last_error !== '' || (int) $linked !== $appt_id ) {
 				throw new \RuntimeException( 'slot_link_check' );
@@ -189,6 +190,9 @@ class AppointmentBookingService {
 			$dto = self::appointment_dto( $appointment );
 			if ( $wpdb->query( 'COMMIT' ) === false ) {
 				throw new \RuntimeException( 'booking_commit' );
+			}
+			if ( function_exists( 'wp_cache_delete' ) ) {
+				wp_cache_delete( 'booked_slots_' . $tid, 'carmilla_clinic_slots' );
 			}
 			return $dto;
 		} catch ( \Throwable $error ) {
@@ -245,8 +249,8 @@ class AppointmentBookingService {
 		try {
 			$wpdb->last_error = '';
 			$lock = $wpdb->get_row( $wpdb->prepare(
-				"SELECT id,appointment_id FROM $table WHERE therapist_id=%d AND slot_time=%s FOR UPDATE",
-				$tid, $slot
+				'SELECT id,appointment_id FROM %i WHERE therapist_id=%d AND slot_time=%s FOR UPDATE',
+				$table, $tid, $slot
 			), ARRAY_A );
 			if ( $wpdb->last_error !== '' || ( $lock && (int) $lock['appointment_id'] !== $appt->ID ) ) {
 				throw new \RuntimeException( 'slot_lock' );
@@ -267,6 +271,9 @@ class AppointmentBookingService {
 			}
 			if ( $wpdb->query( 'COMMIT' ) === false ) {
 				throw new \RuntimeException( 'cancel_commit' );
+			}
+			if ( function_exists( 'wp_cache_delete' ) ) {
+				wp_cache_delete( 'booked_slots_' . $tid, 'carmilla_clinic_slots' );
 			}
 			return true;
 		} catch ( \Throwable $error ) {

@@ -2,7 +2,7 @@
 /** Local-only OTP sink for disposable browser QA. Never activates off localhost. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-final class CB_Local_QA_OTP_Sink {
+final class Carmilla_Bridge_Local_QA_OTP_Sink {
 	private const OPTION = 'cb_local_qa_otp_sink';
 	private const PREFIX = 'cb_local_qa_otp_';
 
@@ -44,3 +44,5 @@ final class CB_Local_QA_OTP_Sink {
 		return is_string( $host ) && in_array( strtolower( $host ), array( 'localhost', '127.0.0.1', '::1' ), true );
 	}
 }
+
+if ( ! class_exists( 'CB_Local_QA_OTP_Sink', false ) ) { class_alias( 'Carmilla_Bridge_Local_QA_OTP_Sink', 'CB_Local_QA_OTP_Sink' ); }

@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Psychtest_Controller {
+class Carmilla_Bridge_Psychtest_Controller {
 
 	public function register_routes(): void {
 		if ( class_exists( '\Carmilla\Core\Psych\PsychTestRestController' ) ) {
@@ -328,3 +328,5 @@ class CB_Psychtest_Controller {
 		return carmilla_bridge_response( $this->attempt_dto( $attempts[ $idx ] ) );
 	}
 }
+
+if ( ! class_exists( 'CB_Psychtest_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Psychtest_Controller', 'CB_Psychtest_Controller' ); }

@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /** Privacy-first aggregate telemetry; no user, payment or free-text payload is stored. */
-class CB_Telemetry_Controller {
+class Carmilla_Bridge_Telemetry_Controller {
 	private const OPTION = 'cb_telemetry_aggregate_v1';
 	private const EVENTS = array( 'app_activated', 'pwa_installed', 'catalog_viewed', 'cart_changed', 'checkout_started', 'checkout_result', 'app_error', 'support_opened' );
 
@@ -45,3 +45,5 @@ class CB_Telemetry_Controller {
 		<div class="wrap"><h1>Carmilla Telemetry</h1><p>Only consented, aggregated and redacted synthetic/product events are shown.</p><table class="widefat"><thead><tr><th>Bucket</th><th>Count</th></tr></thead><tbody><?php foreach ( $aggregate as $key => $count ) : ?><tr><td><?php echo esc_html( $key ); ?></td><td><?php echo esc_html( (string) $count ); ?></td></tr><?php endforeach; ?></tbody></table></div><?php
 	}
 }
+
+if ( ! class_exists( 'CB_Telemetry_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Telemetry_Controller', 'CB_Telemetry_Controller' ); }

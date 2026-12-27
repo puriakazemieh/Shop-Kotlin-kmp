@@ -114,7 +114,7 @@ final class PaymentStateMachine {
     public static function assertTransition( string $from, string $to ): void {
         if ( ! self::canTransition( $from, $to ) ) {
             throw new \InvalidArgumentException(
-                sprintf( 'Illegal payment state transition: %s -> %s', $from, $to )
+                sprintf( 'Illegal payment state transition: %s -> %s', esc_html( $from ), esc_html( $to ) )
             );
         }
     }

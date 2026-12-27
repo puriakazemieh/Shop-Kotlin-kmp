@@ -187,7 +187,7 @@ final class PaymentLockIdempotencyService {
             }
 
             $existing = $wpdb->get_row(
-                $wpdb->prepare( "SELECT * FROM `{$tables['outbox']}` WHERE effect_key = %s LIMIT 1", $clean_effect ),
+                $wpdb->prepare( 'SELECT * FROM %i WHERE effect_key = %s LIMIT 1', $tables['outbox'], $clean_effect ),
                 ARRAY_A
             );
 
@@ -324,7 +324,7 @@ final class PaymentLockIdempotencyService {
             }
 
             $existing = $wpdb->get_row(
-                $wpdb->prepare( "SELECT * FROM `{$tables['refunds']}` WHERE idempotency_key = %s LIMIT 1", $clean_idem ),
+                $wpdb->prepare( 'SELECT * FROM %i WHERE idempotency_key = %s LIMIT 1', $tables['refunds'], $clean_idem ),
                 ARRAY_A
             );
 
@@ -457,7 +457,7 @@ final class PaymentLockIdempotencyService {
         }
         $tables = PaymentSchemaMigration::get_table_names();
         $row    = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE intent_id = %s LIMIT 1", $intent_id ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE intent_id = %s LIMIT 1', $tables['intents'], $intent_id ),
             ARRAY_A
         );
         return is_array( $row ) && ! empty( $row ) ? $row : null;

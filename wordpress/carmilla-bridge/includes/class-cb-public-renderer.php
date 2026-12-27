@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( 'CB_Public_Renderer', false ) ) {
 
-class CB_Public_Renderer {
+class Carmilla_Bridge_Public_Renderer {
 
 	private static bool $booted = false;
 
@@ -1253,3 +1253,5 @@ class CB_Public_Renderer {
 }
 
 }
+
+if ( ! class_exists( 'CB_Public_Renderer', false ) ) { class_alias( 'Carmilla_Bridge_Public_Renderer', 'CB_Public_Renderer' ); }

@@ -448,7 +448,7 @@ final class HostedRedirectService {
         }
         $tables = PaymentSchemaMigration::get_table_names();
         $row    = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM `{$tables['intents']}` WHERE session_token = %s LIMIT 1", $clean_token ),
+            $wpdb->prepare( 'SELECT * FROM %i WHERE session_token = %s LIMIT 1', $tables['intents'], $clean_token ),
             ARRAY_A
         );
         return is_array( $row ) && ! empty( $row ) ? $row : null;

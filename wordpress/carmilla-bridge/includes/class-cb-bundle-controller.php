@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Bundle_Controller {
+class Carmilla_Bridge_Bundle_Controller {
 
 	public function register_routes(): void {
 		$ns = CB_REST_NAMESPACE;
@@ -66,3 +66,5 @@ class CB_Bundle_Controller {
 		) );
 	}
 }
+
+if ( ! class_exists( 'CB_Bundle_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Bundle_Controller', 'CB_Bundle_Controller' ); }

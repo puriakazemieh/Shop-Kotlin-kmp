@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CB_Extras_Controller {
+class Carmilla_Bridge_Extras_Controller {
 
 	public function register_routes(): void {
 		$ns    = CB_REST_NAMESPACE;
@@ -307,3 +307,5 @@ class CB_Extras_Controller {
 		return carmilla_bridge_response( $out );
 	}
 }
+
+if ( ! class_exists( 'CB_Extras_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Extras_Controller', 'CB_Extras_Controller' ); }

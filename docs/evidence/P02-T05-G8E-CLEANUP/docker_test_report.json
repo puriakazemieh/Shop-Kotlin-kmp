@@ -1,0 +1,90 @@
+{
+  "runAt": "2026-12-26T11:32:08.714Z",
+  "baseHeadSha": "5a89e91e5159971565670fa6e8ff3631029f431b",
+  "taskId": "P02-T05-G8E-CLEANUP",
+  "environment": {
+    "dbContainer": "carmilla-g8e-db-1798284728645",
+    "wpContainer": "carmilla-g8e-wp-1798284728645",
+    "tablePrefix": "qa_8897334945b3_",
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6.28-MariaDB-ubu2204"
+  },
+  "package": {
+    "packOut": "PACKED=164",
+    "zipSha256": "d9878262058f7eee28b013965fc88d565d80b65a1d0679ec086b34148ca4adc7"
+  },
+  "phpLint": {
+    "exitCode": 0,
+    "output": "No syntax errors detected in /var/www/html/wp-content/plugins/carmilla-bridge/includes/class-cb-clinic-controller.php"
+  },
+  "sourceRemovalCheck": {
+    "deletedIdsCount": 20,
+    "remainingLegacySqlCount": 0,
+    "remainingPatterns": [],
+    "bookedSlotTimesPreserved": true
+  },
+  "dockerProbe": {
+    "exitCode": 0,
+    "stderr": "",
+    "data": {
+      "registered": {
+        "/carmilla/v1/api/clinic/appointments": [
+          {
+            "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::book"
+          }
+        ],
+        "/carmilla/v1/api/clinic/appointments/(?P<id>\\d+)/cancel": [
+          {
+            "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::cancel"
+          }
+        ],
+        "/carmilla/v1/api/clinic/appointments/(?P<id>\\d+)/receipt": [
+          {
+            "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::receipt"
+          }
+        ]
+      },
+      "book": {
+        "status": 201,
+        "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::book",
+        "appointment_id": 6,
+        "before_lock": 0,
+        "after_lock": 1
+      },
+      "cancel": {
+        "status": 200,
+        "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::cancel",
+        "after_lock": 0,
+        "after_status": "CANCELLED"
+      },
+      "repeat_cancel": {
+        "status": 200,
+        "callback": "Carmilla\\Core\\Clinic\\AppointmentBookingRestController::cancel",
+        "after_lock": 0
+      },
+      "all_pass": true
+    }
+  },
+  "smokeCancel": {
+    "exitCode": 0,
+    "stdout": "PASS unreadable engine metadata refuses cancellation without writes\nPASS status metadata SQL fault preserves appointment and lock\nPASS slot-delete SQL fault rolls back CANCELLED status and preserves lock\nPASS successful cancellation updates status and releases one lock\nPASS repeat cancellation is idempotent\nPASS other user cannot cancel appointment\nFailures: 0.",
+    "stderr": "[26-Dec-2026 11:32:25 UTC] WordPress database error Table 'wpdb.cb_qa_missing_cancel_engine' doesn't exist for query SELECT TABLE_NAME,ENGINE FROM cb_qa_missing_cancel_engine made by Carmilla_Bridge_Clinic_Controller->cancel, Carmilla\\Core\\Clinic\\AppointmentBookingService::cancel\n[26-Dec-2026 11:32:25 UTC] WordPress database error Table 'wpdb.cb_qa_missing_cancel_status' doesn't exist for query UPDATE cb_qa_missing_cancel_status SET x=1 made by Carmilla_Bridge_Clinic_Controller->cancel, Carmilla\\Core\\Clinic\\AppointmentBookingService::cancel, update_post_meta, update_metadata\n[26-Dec-2026 11:32:25 UTC] WordPress database error Table 'wpdb.cb_qa_missing_cancel_lock' doesn't exist for query DELETE FROM cb_qa_missing_cancel_lock WHERE id=1 made by Carmilla_Bridge_Clinic_Controller->cancel, Carmilla\\Core\\Clinic\\AppointmentBookingService::cancel"
+  },
+  "smokeBookBacktick": {
+    "exitCode": 0,
+    "stdout": "PASS engine_unreadable injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS engine_unsupported injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS post_insert injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS meta_insert injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS booking_update injected=yes api=503 lock=0 appointment_id=0 posts=0 meta=0\nPASS healthy injected=no api=201 lock=1 appointment_id=17 posts=1 meta=5\nPASS duplicate slot keeps one lock status=409 rows=1\nFailures: 0.",
+    "stderr": "[26-Dec-2026 11:32:26 UTC] WordPress database error Table 'wpdb.cb_qa_missing_booking_engine' doesn't exist for query SELECT TABLE_NAME,ENGINE FROM cb_qa_missing_booking_engine made by Carmilla_Bridge_Clinic_Controller->book, Carmilla\\Core\\Clinic\\AppointmentBookingService::book\n[26-Dec-2026 11:32:26 UTC] WordPress database error Table 'wpdb.cb_qa_missing_booking_stage' doesn't exist for query UPDATE cb_qa_missing_booking_stage SET x=1 made by Carmilla_Bridge_Clinic_Controller->book, Carmilla\\Core\\Clinic\\AppointmentBookingService::book, wp_insert_post\n[26-Dec-2026 11:32:26 UTC] WordPress database error Table 'wpdb.cb_qa_missing_booking_stage' doesn't exist for query UPDATE cb_qa_missing_booking_stage SET x=1 made by Carmilla_Bridge_Clinic_Controller->book, Carmilla\\Core\\Clinic\\AppointmentBookingService::book, update_post_meta, update_metadata, add_metadata\n[26-Dec-2026 11:32:26 UTC] WordPress database error Table 'wpdb.cb_qa_missing_booking_stage' doesn't exist for query UPDATE cb_qa_missing_booking_stage SET x=1 made by Carmilla_Bridge_Clinic_Controller->book, Carmilla\\Core\\Clinic\\AppointmentBookingService::book"
+  },
+  "gateAfterRemoval": {
+    "mode": "simulated_post_cleanup_report_from_5545a2c6",
+    "removedCount": 20,
+    "exitCode": 1,
+    "stderr": "FAIL Plugin Check baseline: outOfPolicy=88 (matchedHistorical=73, matchedCurrent=0, matchedOwner215=215)\nNew finding: carmilla-bridge.php\u000058\u00005\u0000PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound\nNew finding: carmilla-bridge.php\u000060\u00009\u0000PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound\nNew finding: packages/carmilla-core/inc/Payment/OutboxFulfillmentService.php\u0000591\u000029\u0000WordPress.DB.SlowDBQuery.slow_db_query_meta_key\nNew finding: packages/carmilla-core/inc/Payment/OutboxFulfillmentService.php\u0000592\u000029\u0000WordPress.DB.SlowDBQuery.slow_db_query_meta_value\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000198\u000042\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000198\u000042\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000263\u000042\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000263\u000042\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000335\u000029\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000335\u000029\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000345\u000041\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000345\u000041\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000354\u000033\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000354\u000033\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Import/Carmilla_Importer.php\u0000377\u00009\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000232\u000020\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000232\u000020\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000245\u000014\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000251\u000021\u0000WordPress.DB.DirectDatabaseQuery.DirectQuery\nNew finding: packages/carmilla-core/inc/Clinic/AppointmentBookingService.php\u0000251\u000021\u0000WordPress.DB.DirectDatabaseQuery.NoCaching\n... 68 more"
+  },
+  "cleanup": {
+    "wp": 0,
+    "db": 0
+  },
+  "exitCode": 0
+}

@@ -14,14 +14,67 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: ktlint via reviewdog
-        uses: ScaCap/action-ktlint@fc3c592ee82e12540946363cc0a0ef165a9aae5f
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          reporter: github-pr-review
-          fail_on_error: true
-          # reviewdog only reports on the lines changed in the PR, 
-          # so existing tech debt is ignored automatically!
+          fetch-depth: 0
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install pinned ktlint CLI 1.5.0
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error \
+            https://github.com/pinterest/ktlint/releases/download/1.5.0/ktlint \
+            --output "$RUNNER_TEMP/ktlint"
+          chmod +x "$RUNNER_TEMP/ktlint"
+          "$RUNNER_TEMP/ktlint" --version
+      - name: Check changed Kotlin lines with ktlint
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          changed_files="$(git diff --name-only --diff-filter=ACMR "origin/${{ github.base_ref }}...HEAD" -- '*.kt' '*.kts')"
+          if [ -z "$changed_files" ]; then
+            echo "No Kotlin files changed in this PR."
+            exit 0
+          fi
+          git diff -U0 "origin/${{ github.base_ref }}...HEAD" -- '*.kt' '*.kts' > "$RUNNER_TEMP/pr.diff"
+          set +e
+          echo "$changed_files" | xargs "$RUNNER_TEMP/ktlint" --reporter=plain --relative > "$RUNNER_TEMP/ktlint.out" 2>&1
+          set -e
+          python3 - "$RUNNER_TEMP/pr.diff" "$RUNNER_TEMP/ktlint.out" <<'PY'
+          import re, sys
+          diff_path, out_path = sys.argv[1], sys.argv[2]
+          changed = {}
+          cur_file = None
+          cur_line = 0
+          for line in open(diff_path, encoding="utf-8", errors="replace"):
+              if line.startswith("+++ b/"):
+                  cur_file = line[6:].strip()
+                  changed.setdefault(cur_file, set())
+              elif line.startswith("@@ "):
+                  m = re.search(r"\+(\d+)", line)
+                  cur_line = int(m.group(1)) if m else 0
+              elif line.startswith("+") and not line.startswith("+++"):
+                  if cur_file:
+                      changed[cur_file].add(cur_line)
+                  cur_line += 1
+          hits = []
+          pat = re.compile(r"^([^:\s][^:]*):(\d+):(\d+):\s+(.*)$")
+          for line in open(out_path, encoding="utf-8", errors="replace"):
+              m = pat.match(line.rstrip("\n"))
+              if not m:
+                  continue
+              f, ln = m.group(1).replace("\\", "/"), int(m.group(2))
+              if ln in changed.get(f, set()):
+                  hits.append(line.rstrip("\n"))
+          if hits:
+              print(f"ktlint found {len(hits)} issue(s) on changed PR lines:")
+              for h in hits[:40]:
+                  print(h)
+              sys.exit(1)
+          print("PASS: 0 ktlint issues on changed PR lines.")
+          PY
 
   detekt:
     name: detekt
@@ -79,6 +132,7 @@ jobs:
           set +e
           "$RUNNER_TEMP/wpcs/vendor/bin/phpcs" \
             --standard=WordPress \
+            --extensions=php \
             --ignore='*/vendor/*,*/node_modules/*,*/tests/*' \
             --report=json \
             --report-file="$RUNNER_TEMP/wpcs-report.json" \

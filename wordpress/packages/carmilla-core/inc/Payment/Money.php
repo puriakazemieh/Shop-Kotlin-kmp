@@ -32,7 +32,7 @@ final class Money {
             throw new \InvalidArgumentException( 'Monetary amount in IRR minor unit cannot be negative.' );
         }
         if ( self::CURRENCY_IRR !== $currency ) {
-            throw new \InvalidArgumentException( sprintf( 'Canonical Money unit must be IRR, got %s.', $currency ) );
+            throw new \InvalidArgumentException( sprintf( 'Canonical Money unit must be IRR, got %s.', esc_html( $currency ) ) );
         }
         $this->irrAmount = $irrAmount;
         $this->currency  = $currency;
@@ -140,7 +140,7 @@ final class Money {
 
     private function assertSameCurrency( self $other ): void {
         if ( $this->currency !== $other->currency ) {
-            throw new \InvalidArgumentException( sprintf( 'Currency mismatch: %s vs %s.', $this->currency, $other->currency ) );
+            throw new \InvalidArgumentException( sprintf( 'Currency mismatch: %s vs %s.', esc_html( $this->currency ), esc_html( $other->currency ) ) );
         }
     }
 
@@ -165,7 +165,7 @@ final class Money {
             return $quotient;
         }
 
-        throw new \InvalidArgumentException( sprintf( 'Unsupported rounding mode: %d', $roundingMode ) );
+        throw new \InvalidArgumentException( sprintf( 'Unsupported rounding mode: %d', (int) $roundingMode ) );
     }
 }
 

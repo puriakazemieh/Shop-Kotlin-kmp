@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class CB_Message_Queue {
+class Carmilla_Bridge_Message_Queue {
 
     public static function init() {
         add_action('cb_process_sms_queue', [__CLASS__, 'process_sms'], 10, 2);
@@ -56,6 +56,7 @@ class CB_Message_Queue {
             // Non-retryable errors: config or permanent 4xx client/auth errors.
             if ($code === 'invalid_config' || $code === 'missing_config' || strpos($code, '400') !== false || $non_retryable_status) {
                 $safe_code = $non_retryable_status ? ('http_' . $m[1]) : (($code === 'invalid_config' || $code === 'missing_config') ? $code : 'http_400');
+                // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Operational non-retryable SMS error code telemetry (no PII).
                 error_log('CB SMS Non-retryable error: ' . $safe_code);
                 return; // don't throw, so Action Scheduler does not retry
             }
@@ -71,3 +72,5 @@ class CB_Message_Queue {
         }
     }
 }
+
+if ( ! class_exists( 'CB_Message_Queue', false ) ) { class_alias( 'Carmilla_Bridge_Message_Queue', 'CB_Message_Queue' ); }

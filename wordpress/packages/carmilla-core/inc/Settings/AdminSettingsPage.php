@@ -67,6 +67,7 @@ class AdminSettingsPage {
             
             <p>در این بخش می‌توانید وضعیت لایسنس، فعال/غیرفعال‌سازی قابلیت‌های خریداری‌شده و اهداف ساخت را مدیریت کنید.</p>
 
+            <?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only redirect notice flag after nonce-verified POST save. ?>
             <?php if (!empty($_GET['carmilla_toggles_saved'])) : ?>
                 <div class="notice notice-success is-dismissible" role="status">
                     <p>تنظیمات قابلیت‌ها با موفقیت ذخیره شد (اطلاعات موجود سایت دست‌نخورده حفظ شدند).</p>

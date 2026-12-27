@@ -3,9 +3,9 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 require_once __DIR__ . '/class-cb-web-session-store.php';
 
-final class CB_Web_Session_Migration_Exception extends RuntimeException {}
+final class Carmilla_Bridge_Web_Session_Migration_Exception extends RuntimeException {}
 
-final class CB_Web_Session_Migration {
+final class Carmilla_Bridge_Web_Session_Migration {
 	private $db;
 	private $prefix;
 
@@ -89,3 +89,6 @@ final class CB_Web_Session_Migration {
 	private function rows( string $sql, string $types, array $params ): array { $stmt = $this->statement( $sql, $types, $params ); try { $result = $stmt->get_result(); if ( ! $result ) { throw new RuntimeException(); } return $result->fetch_all( MYSQLI_ASSOC ); } finally { $stmt->close(); } }
 	private function statement( string $sql, string $types, array $params ): mysqli_stmt { $stmt = $this->db->prepare( $sql ); if ( ! $stmt ) { throw new RuntimeException(); } if ( ! $stmt->bind_param( $types, ...$params ) || ! $stmt->execute() ) { $stmt->close(); throw new RuntimeException(); } return $stmt; }
 }
+
+if ( ! class_exists( 'CB_Web_Session_Migration_Exception', false ) ) { class_alias( 'Carmilla_Bridge_Web_Session_Migration_Exception', 'CB_Web_Session_Migration_Exception' ); }
+if ( ! class_exists( 'CB_Web_Session_Migration', false ) ) { class_alias( 'Carmilla_Bridge_Web_Session_Migration', 'CB_Web_Session_Migration' ); }

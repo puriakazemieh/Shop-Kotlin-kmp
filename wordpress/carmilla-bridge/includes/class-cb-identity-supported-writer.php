@@ -10,7 +10,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-final class CB_Identity_Supported_Writer {
+final class Carmilla_Bridge_Identity_Supported_Writer {
 	private $db;
 
 	public function __construct( $db = null ) {
@@ -139,3 +139,5 @@ final class CB_Identity_Supported_Writer {
 		update_user_meta( $user_id, 'cb_identity_writer_state', 'needs_recovery' );
 	}
 }
+
+if ( ! class_exists( 'CB_Identity_Supported_Writer', false ) ) { class_alias( 'Carmilla_Bridge_Identity_Supported_Writer', 'CB_Identity_Supported_Writer' ); }
