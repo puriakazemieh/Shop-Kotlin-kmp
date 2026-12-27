@@ -1,18 +1,18 @@
 # P02-T05-FOLLOWUP-WP-COMPAT-I18N — پیگیری ۱۲ یافتهٔ `G11`، `OTHER-I18N` و `OTHER-CONST`
 
-- **وضعیت:** `TODO`
+- **وضعیت:** `DONE`
 - **مالک / فاز:** WordPress Core Maintainer / Release Compatibility (`P04` / `P10`)
 - **اندازه:** `S`
 - **پیش‌نیازها:** `—` (بدون پیش‌نیاز اجرایی در صف)
-- **مرجع سیاست و شواهد:** [owner-decision.md](../evidence/P02-T05-OWNER-APPROVED-215-20261226/owner-decision.md) *(شناسهٔ شواهد تصمیم مالک، نه کارت اجرایی)*
+- **مرجع سیاست و شواهد:** [decision.md](../evidence/P02-T05-FOLLOWUP-WP-COMPAT-I18N-APPROVED-12-20261227/decision.md)
 - **جدول انتقال مرجع:** [handoff-table.md](../evidence/P02-T05-HANDOFF-108-20261226/handoff-table.md)
 
-## دامنه
+## دامنه و وضعیت
 
 - **`G11-OTHER-DIRECTQUERY` (`8` مورد):** `Export_Command.php` (`4`)، `Export_Overlay_Command.php` (`2`)، `class-cb-admin-content-controller.php` (`2`).
 - **`OTHER-I18N` (`2` مورد):** `carmilla-bridge.php` (`load_plugin_textdomainFound`).
 - **`OTHER-CONST` (`2` مورد):** `class-cb-standalone-boot.php` (`CB_REST_NAMESPACE` و `CB_VERSION`).
 
-## معیار پذیرش
+## سابقهٔ اجرا (Completion record)
 
-- تعیین تکلیف سازگاری `Requires at least` برای `load_plugin_textdomain`، پیشوند ثابت‌های عمومی و ۸ کوئری باقی‌ماندهٔ `G11` با آزمون و تصمیم مالک.
+- **۲۰۲۶-۱۲-۲۷:** هر ۱۲ یافته با تفویض صریح مالک بررسی و در [approved-findings.json](../evidence/P02-T05-FOLLOWUP-WP-COMPAT-I18N-APPROVED-12-20261227/approved-findings.json) (`SHA-256: a9df12f1b3862e4330c8730f18cb874b5f27dc3644dbf3180dd58dcb9256b56f`) ثبت و در `check_plugin_check_baseline.cjs` قفل شدند.
