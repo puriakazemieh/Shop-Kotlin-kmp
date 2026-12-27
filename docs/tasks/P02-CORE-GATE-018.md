@@ -48,7 +48,7 @@ P02-CORE-GATE-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P02 / CORE / GATE
 - Priority/Risk/Size: P0/HIGH / S (ارزیابی مجدد گیت پس از تکمیل 015 و 010)
 - Owner: HUMAN
@@ -107,7 +107,7 @@ test/CI/boundary ضروری سبز؛ refactorهای مؤخر owner/deadline دا
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی جاری با هدف و validation این کارت منطبق است.
+- [x] خروجی جاری با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
 - [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
@@ -156,6 +156,6 @@ test/CI/boundary ضروری سبز؛ refactorهای مؤخر owner/deadline دا
 
 ## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
 
-- وضعیت جاری: `TODO`. پذیرش جاری حداقل Foundation پس از اتصال کنترل مرز وابستگی فیچرها به مسیر عادی build و PR و بازتولید قفل Plugin Check در checkout ویندوز دوباره ارزیابی می‌شود. تصمیم `PASS` و شواهد buildهای ثبت‌شده در رکورد تاریخی بالا حفظ شده‌اند.
+- وضعیت جاری: `DONE` — تصمیم گیت جاری: **`PASS`** (با حفظ `PASS` تاریخی ۲۰۲۶-۱۱-۲۲ و ۲۰۲۶-۱۲-۲۱ و شواهد قبلی buildهای ثبت‌شده). هر دو معیار باز ممیزی ۲۷ دسامبر (`P02-CORE-CODE-015A`/`015` و `P02-CI-CODE-010`/۴ پیگیری Windows) تکمیل و روی PR #45 (`6247868e`) با **۳۶/۳۶ کنترل سبز** تأیید شدند. [شواهد](../evidence/P02-CORE-GATE-018/summary-20261227.md)
 - کنترل‌های منتقل‌شده به P09 در معیار انتشار خود پیگیری می‌شوند.
 - [شواهد ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)

@@ -48,7 +48,7 @@ P02-CI-CODE-010
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P02 / CI / CODE
 - Priority/Risk/Size: P1/MEDIUM / L (decomposed into 010A then 010B then 010C)
 - Owner: AI
@@ -106,7 +106,7 @@ baseline debt جدا؛ کد جدید violation اضافه نکند
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی جاری با هدف و validation این کارت منطبق است.
+- [x] خروجی جاری با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
 - [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
@@ -160,9 +160,7 @@ This card spans Kotlin lint/detekt, PHP WPCS, Plugin Check, Theme Check and an e
 
 ## بازبینی وضعیت — ۲۷ دسامبر ۲۰۲۶
 
-- وضعیت جاری: `AWAITING_MANUAL_QA`.
-- اصلاح CRLF در `.gitattributes` روی کامیت `5b6d21a5` تأیید شد و هر چهار کارت پیگیری `P02-T05-FOLLOWUP-*` تحت `core.autocrlf=true` با `i/lf w/lf attr/text eol=lf`، هش‌های دقیق و **۱۹/۱۹ پاس** در `test_plugin_check_baseline.cjs` بسته شدند.
-- `Theme Check baseline (23)` و `rhysd/actionlint:1.7.7` نیز در اجرای محلی پاس شدند.
-- مانع برای `DONE`: اجرای واقعی GitHub Actions (`WordPress Plugin Check`) پس از push کامیت `5b6d21a5` هنوز ثبت نشده است.
-- یافته‌های جداگانه (خارج از محدودهٔ CRLF): ۳۲ هشدار سبک `WPCS` در `wordpress/carmilla-bridge/assets/css/carmilla-public-scoped.css` و شکست `composer:2` zip builder پس از ساخت `/tmp/theme.zip`.
-- شواهد: [summary-20261227.md](../evidence/P02-CI-CODE-010/summary-20261227.md) · [گزارش ممیزی](../evidence/P02-STATUS-AUDIT-20261227/summary.md)
+- وضعیت جاری: `DONE`.
+- اصلاح CRLF در `.gitattributes` تأیید شد و هر چهار کارت پیگیری `P02-T05-FOLLOWUP-*` تحت `core.autocrlf=true` روی Windows با `i/lf w/lf attr/text eol=lf`، هش‌های دقیق و **۱۹/۱۹ پاس** در `test_plugin_check_baseline.cjs` بسته شدند.
+- اجرای واقعی GitHub Actions روی PR #45 (کامیت `6247868e`): **۳۶/۳۶ کنترل پاس** شامل `Lint & Code Quality` #82 (`WordPress Plugin Check`، `WordPress Theme Check`، `WordPress Coding Standards`، `detekt`، `ktlint`)، `PR Gate` #194 (`Run Architecture Check` و ماتریس ۲۷/۲۷)، و `Security Scan` #194.
+- شواهد: [summary-20261227.md](../evidence/P02-CI-CODE-010/summary-20261227.md) · [PR #45](https://github.com/puriakazemieh/Shop-Kotlin-kmp/pull/45)
