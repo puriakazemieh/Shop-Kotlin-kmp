@@ -249,7 +249,7 @@ val dataModule = module {
             namespace = get(),
             onNamespaceChanged = { previous, _ ->
                 getOrNull<com.kazemieh.config.capabilities.InMemoryLastKnownGoodManifestCache>()?.invalidate(previous)
-            }
+            },
         )
     }
     single<TokenProvider> { get<TokenManager>() }

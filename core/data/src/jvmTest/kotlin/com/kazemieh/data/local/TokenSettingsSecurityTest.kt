@@ -40,9 +40,10 @@ class TokenSettingsSecurityTest {
     fun switchingTenantPurgesPreviousPrivateCacheClearsTokensAndTriggersLogout() {
         val tenantA = PrivateSessionNamespace(BackendKind.WORDPRESS, "tenant-a", "https://example.test")
         val tenantB = PrivateSessionNamespace(BackendKind.WORDPRESS, "tenant-b", "https://example.test")
-        val cache = InMemoryLastKnownGoodManifestCache(
-            ceiling = CompiledFeatureCeiling(setOf("content.blog"))
-        )
+        val cache =
+            InMemoryLastKnownGoodManifestCache(
+                ceiling = CompiledFeatureCeiling(setOf("content.blog")),
+            )
         val manifestA = FeatureManifest(1, "v1", BackendKind.WORDPRESS, "tenant-a", mapOf("content.blog" to true))
         val manifestB = FeatureManifest(1, "v1", BackendKind.WORDPRESS, "tenant-b", mapOf("content.blog" to true))
         cache.write(tenantA, manifestA, null, expiresAtEpochMillis = 2_000L, nowEpochMillis = 1_000L)
@@ -50,14 +51,15 @@ class TokenSettingsSecurityTest {
 
         var logoutCount = 0
         val purged = mutableListOf<PrivateSessionNamespace>()
-        val tokens = TokenManager(
-            settings = createTokenSettings(createSettings()),
-            namespace = tenantA,
-            onNamespaceChanged = { previous, _ ->
-                purged += previous
-                cache.invalidate(previous)
-            }
-        )
+        val tokens =
+            TokenManager(
+                settings = createTokenSettings(createSettings()),
+                namespace = tenantA,
+                onNamespaceChanged = { previous, _ ->
+                    purged += previous
+                    cache.invalidate(previous)
+                },
+            )
         tokens.setOnTokenExpiredListener { logoutCount++ }
         tokens.saveTokens("synthetic-a-access", "synthetic-a-refresh")
 
