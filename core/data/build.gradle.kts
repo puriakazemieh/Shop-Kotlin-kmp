@@ -1,5 +1,6 @@
 plugins {
     id("carmilla.kmp.library")
+    id("carmilla.skiko.browser-test")
     alias(libs.plugins.kotlinxSerialization)
 }
 

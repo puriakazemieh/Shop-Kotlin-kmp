@@ -48,7 +48,7 @@ P03-MIGRATION-DATA-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P03 / MIGRATION / DATA
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: BOTH
@@ -105,7 +105,7 @@ mapping flavor/package/token legacy و one-time migration
 - [x] خروجی با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [x] تست واقعی upgrade/package/signing و tenant purge به QA دستی فاز ۳ موکول شده است.
+- [ ] تست واقعی upgrade/package/signing و tenant purge به QA دستی فاز ۳ موکول شده است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -121,6 +121,12 @@ mapping flavor/package/token legacy و one-time migration
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+
+مهاجرت Theme Mod وردپرس و اجرای تکراری آن اثبات شده است. ارتقای شش بستهٔ Android از نسخهٔ قبلی، حفظ signing و versionCode و رفتار token و cache روی دستگاه هنوز شاهد ندارد.
+
+[شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
+
 - Started at: 2026-08-26
 - Completed at: 2026-08-26
 - Changed files: `wordpress/carmilla-bridge/carmilla-bridge.php`, `wordpress/carmilla-bridge/includes/class-cb-legacy-migration.php`, `wordpress/carmilla-bridge/tests/smoke-legacy-migration.php`, `docs/migrations/P03-LEGACY-FLAVOR-MAPPING_FA.md`

@@ -48,7 +48,7 @@ P03-MANIFEST-CODE-011
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P03 / MANIFEST / CODE
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: AI
@@ -106,7 +106,7 @@ bootstrap state و source precedence: فایل generated/local قابل ویرا
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [x] خروجی با هدف و validation این کارت منطبق است؛ پیاده‌سازی در زیرتسک‌های 011A تا 011E تکمیل شده است.
+- [ ] خروجی با هدف و validation این کارت منطبق است؛ پذیرش 011B و QA محیطی باز است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
 - [x] برای بخش دستی، QA در کارت P03-QA-MANUAL-020 ثبت و تا فراهم‌شدن محیط deploy‌شده در وضعیت AWAITING_MANUAL_QA نگه داشته شده است.
@@ -125,6 +125,13 @@ bootstrap state و source precedence: فایل generated/local قابل ویرا
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+
+**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+
+مسیر bootstrap، سقف و حالت خطا در کد فعال‌اند. پذیرش این کارت در بخش اعتبارسنجی پاسخ راه‌دور به `P03-MANIFEST-CODE-011B` و در بخش رفتار UI/شبکه به شواهد `P03-QA-MANUAL-027` نیاز دارد.
+
+[شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
+
 - Started at: 2026-08-26T17:08:00+03:30
 - Completed at: 2026-08-26T21:10:00+03:30
 - Changed files: پیاده‌سازی در کارت‌های `P03-MANIFEST-CODE-011A` تا `P03-MANIFEST-CODE-011E`؛ این کارت فقط به‌عنوان parent split‌شده به‌روزرسانی شد.

@@ -7,7 +7,7 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P03 / MANIFEST / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -76,6 +76,12 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 - نگه‌داری: تغییر بعدی SKU/feature/host/target باید fixture و ماتریس همین قرارداد را به‌روز کند.
 
 ## Completion record
+
+**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+
+وضعیت واکنشی و سقف قابلیت کار می‌کنند. `DefaultEffectiveFeatureStore` فقط `ETag` برابر با مقدار جاری را رد می‌کند. سابقهٔ نسخه‌ها یا ترتیب ریویژن بررسی نمی‌شود؛ بازپخش ریویژن قدیمیِ متفاوت با ریویژن جاری پوشش ندارد.
+
+[شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 
 - Started at: 2026-11-14T17:36
 - Completed at: 2026-11-14T17:52

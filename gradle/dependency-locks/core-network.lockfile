@@ -384,6 +384,7 @@ org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0=androidCompileClasspath,i
 org.jetbrains.skiko:skiko-iosarm64:0.9.37.3=iosArm64CompileKlibraries
 org.jetbrains.skiko:skiko-iossimulatorarm64:0.9.37.3=iosSimulatorArm64CompileKlibraries
 org.jetbrains.skiko:skiko-iosx64:0.9.37.3=iosX64CompileKlibraries
+org.jetbrains.skiko:skiko-js-wasm-runtime:0.9.37.3=skikoBrowserTestRuntime
 org.jetbrains.skiko:skiko:0.9.37.3=iosArm64CompileKlibraries,iosSimulatorArm64CompileKlibraries,iosX64CompileKlibraries
 org.jetbrains:annotations:13.0=kotlinBuildToolsApiClasspath,kotlinCompilerClasspath,kotlinCompilerPluginClasspathJsMain,kotlinCompilerPluginClasspathJvmMain
 org.jetbrains:annotations:23.0.0=androidCompileClasspath,jvmCompileClasspath

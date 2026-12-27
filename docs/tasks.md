@@ -7,7 +7,7 @@
 - سه خانواده محصول: Theme مستقل، Plugin مستقل با UI عمومی روی قالب دیگر، کلاینت‌های Android/iOS/Desktop/Web/PWA مستقل. WooCommerce طبق پاسخ مالک محصول مجاز است.
 - حق خرید، محتوای بسته و toggle جدا هستند؛ App Builder از هر دو میزبان مستقل عرضه و هدف‌های آن جداگانه مجاز می‌شوند.
 - DONEهای قبلی تاریخچه‌اند؛ انطباق جدید باید در کارت‌های جبرانی ثابت شود. به‌ویژه QA020 و ADR001 فاز چهار، شواهد ناقص/متناقض دارند و مجوز Gate جدید نیستند.
-- **وضعیت فعلی صف:** مسیر P00 ورود/ثبت‌نام تا رفع مانع حذف و اثبات ایمنی هویت باز است. مالک در ۱۸ اکتبر ۲۰۲۶ گزینهٔ حفظ حذف معمول وردپرس، همراه با طراحی تشخیص خطا و بازیابی را انتخاب کرد؛ این انتخاب به معنی اثبات سازگاری، تکمیل ثبت‌نام یا اجازهٔ تغییر سایت‌های نگهداری‌شده نیست. `021C04B03C02A`–`021C04B03C02F` آزمایش‌های محدود و ساختگی تکمیل‌شده‌اند، نه اصلاح متصل به محصول؛ `021C04B03C02` تا رفع واقعی مانع `BLOCKED` می‌ماند. هشدار دائمی و اتصال محصول جداگانه بررسی می‌شوند؛ اثر callbackها قابل بازگردانی فرض نمی‌شود. `P03-QA-REVIEW-023` با Evidence تکمیل شده است؛ گیت فاز ۳ (`P03-MANIFEST-GATE-022`) با شواهد `P03-QA-AUTO-026` و `P03-QA-MANUAL-027` تکمیل و تصویب شد؛ فاز ۰۴ با `P04-PRODUCT-ADR-038` آغاز می‌شود. `P11-ANDROID-DISC-001` تا PASS شدن Gateهای P03، P05 و P08 در `TODO` می‌ماند.
+- **وضعیت فعلی صف:** مسیر P00 ورود/ثبت‌نام تا رفع مانع حذف و اثبات ایمنی هویت باز است. مالک در ۱۸ اکتبر ۲۰۲۶ گزینهٔ حفظ حذف معمول وردپرس، همراه با طراحی تشخیص خطا و بازیابی را انتخاب کرد؛ این انتخاب به معنی اثبات سازگاری، تکمیل ثبت‌نام یا اجازهٔ تغییر سایت‌های نگهداری‌شده نیست. `021C04B03C02A`–`021C04B03C02F` آزمایش‌های محدود و ساختگی تکمیل‌شده‌اند، نه اصلاح متصل به محصول؛ `021C04B03C02` تا رفع واقعی مانع `BLOCKED` می‌ماند. هشدار دائمی و اتصال محصول جداگانه بررسی می‌شوند؛ اثر callbackها قابل بازگردانی فرض نمی‌شود. `P03-QA-REVIEW-023` با Evidence تکمیل شده است. در بازبینی ۲۶ دسامبر ۲۰۲۶، ده کارت فاز ۰۳ از جمله `P03-QA-MANUAL-027` و `P03-MANIFEST-GATE-022` به `TODO` برگشتند. اعتبارسنجی Manifest، QA واقعی و شواهد ارتقای Android برای ارزیابی دوبارهٔ گیت باز هستند. [شواهد](evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). `P11-ANDROID-DISC-001` تا PASS شدن Gateهای P03، P05 و P08 در `TODO` می‌ماند.
 - ترتیب فازها اولویت اجراست؛ dependencyهای شروع iOS/Desktop/LMS/Clinic به محصول نامرتبط وابسته نیستند. فروش هر ترکیب محصول/فیچر/backend/پلتفرم فقط پس از Gate همان ترکیب؛ fixture یا mock خروجی قابل فروش نیست.
 - P04 فقط kernel/میزبان/SKU و قرارداد آزمایشی Builder را آماده می‌کند. build واقعی Android/Web/PWA در P12 و تکمیل iOS/Desktop در P16/P17 است. Gate پایه P04 به آینده وابسته نمی‌شود.
 
@@ -366,9 +366,9 @@
 | DONE | P03-MANIFEST-CODE-008 | AI | P03-MANIFEST-CODE-007 | [P03-MANIFEST-CODE-008](tasks/P03-MANIFEST-CODE-008.md) |
 | DONE | P03-WPPLUGIN-CODE-009 | BOTH | P03-MANIFEST-CODE-008 | [P03-WPPLUGIN-CODE-009](tasks/P03-WPPLUGIN-CODE-009.md) |
 | DONE | P03-WPPLUGIN-CODE-010 | BOTH | P03-WPPLUGIN-CODE-009 | [P03-WPPLUGIN-CODE-010](tasks/P03-WPPLUGIN-CODE-010.md) |
-| DONE | P03-MANIFEST-CODE-011 | AI | P03-WPPLUGIN-CODE-010 | [P03-MANIFEST-CODE-011](tasks/P03-MANIFEST-CODE-011.md) |
+| TODO | P03-MANIFEST-CODE-011 | AI | P03-WPPLUGIN-CODE-010 | [P03-MANIFEST-CODE-011](tasks/P03-MANIFEST-CODE-011.md) |
 | DONE | P03-MANIFEST-CODE-011A | AI | P03-WPPLUGIN-CODE-010 | [P03-MANIFEST-CODE-011A](tasks/P03-MANIFEST-CODE-011A.md) |
-| DONE | P03-MANIFEST-CODE-011B | AI | P03-MANIFEST-CODE-011A | [P03-MANIFEST-CODE-011B](tasks/P03-MANIFEST-CODE-011B.md) |
+| TODO | P03-MANIFEST-CODE-011B | AI | P03-MANIFEST-CODE-011A | [P03-MANIFEST-CODE-011B](tasks/P03-MANIFEST-CODE-011B.md) |
 | DONE | P03-MANIFEST-CODE-011C | AI | P03-MANIFEST-CODE-011B | [P03-MANIFEST-CODE-011C](tasks/P03-MANIFEST-CODE-011C.md) |
 | DONE | P03-MANIFEST-CODE-011D | AI | P03-MANIFEST-CODE-011C | [P03-MANIFEST-CODE-011D](tasks/P03-MANIFEST-CODE-011D.md) |
 | DONE | P03-MANIFEST-CODE-011E | AI | P03-MANIFEST-CODE-011D | [P03-MANIFEST-CODE-011E](tasks/P03-MANIFEST-CODE-011E.md) |
@@ -377,25 +377,25 @@
 | DONE | P03-MANIFEST-CODE-014 | AI | P03-MANIFEST-CODE-013 | [P03-MANIFEST-CODE-014](tasks/P03-MANIFEST-CODE-014.md) |
 | DONE | P03-WPPLUGIN-SEC-015 | BOTH | P03-MANIFEST-CODE-014 | [P03-WPPLUGIN-SEC-015](tasks/P03-WPPLUGIN-SEC-015.md) |
 | DONE | P03-WPTHEME-CODE-016 | AI | P03-WPPLUGIN-SEC-015 | [P03-WPTHEME-CODE-016](tasks/P03-WPTHEME-CODE-016.md) |
-| DONE | P03-ANDROID-CODE-017 | BOTH | P03-WPTHEME-CODE-016 | [P03-ANDROID-CODE-017](tasks/P03-ANDROID-CODE-017.md) |
-| DONE | P03-MIGRATION-DATA-018 | BOTH | P03-ANDROID-CODE-017 | [P03-MIGRATION-DATA-018](tasks/P03-MIGRATION-DATA-018.md) |
+| TODO | P03-ANDROID-CODE-017 | BOTH | P03-WPTHEME-CODE-016 | [P03-ANDROID-CODE-017](tasks/P03-ANDROID-CODE-017.md) |
+| TODO | P03-MIGRATION-DATA-018 | BOTH | P03-ANDROID-CODE-017 | [P03-MIGRATION-DATA-018](tasks/P03-MIGRATION-DATA-018.md) |
 | DONE | P03-QA-AUTO-019 | AI | P03-MIGRATION-DATA-018 | [P03-QA-AUTO-019](tasks/P03-QA-AUTO-019.md) |
-| DONE | P03-QA-MANUAL-020 | HUMAN | P03-QA-AUTO-019 | [P03-QA-MANUAL-020](tasks/P03-QA-MANUAL-020.md) |
+| TODO | P03-QA-MANUAL-020 | HUMAN | P03-QA-AUTO-019 | [P03-QA-MANUAL-020](tasks/P03-QA-MANUAL-020.md) |
 | DONE | P03-QA-REVIEW-023 | AI | P03-QA-AUTO-019 | [P03-QA-REVIEW-023](tasks/P03-QA-REVIEW-023.md) |
 | DONE | P03-MANIFEST-OPS-021 | BOTH | P03-QA-REVIEW-023 | [P03-MANIFEST-OPS-021](tasks/P03-MANIFEST-OPS-021.md) |
 | DONE | P03-ARCH-CODE-024 | BOTH | P03-MANIFEST-OPS-021 | [P03-ARCH-CODE-024](tasks/P03-ARCH-CODE-024.md) |
 | DONE | P03-ARCH-CODE-024A | BOTH | P03-ARCH-CODE-024 | [P03-ARCH-CODE-024A](tasks/P03-ARCH-CODE-024A.md) |
 | DONE | P03-ARCH-CODE-024B | BOTH | P03-ARCH-CODE-024A | [P03-ARCH-CODE-024B](tasks/P03-ARCH-CODE-024B.md) |
 | DONE | P03-ARCH-ADR-026 | BOTH | P03-ARCH-CODE-024B | [P03-ARCH-ADR-026](tasks/P03-ARCH-ADR-026.md) |
-| DONE | P03-MANIFEST-CODE-025 | BOTH | P03-ARCH-ADR-026 | [P03-MANIFEST-CODE-025](tasks/P03-MANIFEST-CODE-025.md) |
-| DONE | P03-MANIFEST-CODE-025A | BOTH | P03-MANIFEST-CODE-025 | [P03-MANIFEST-CODE-025A](tasks/P03-MANIFEST-CODE-025A.md) |
+| TODO | P03-MANIFEST-CODE-025 | BOTH | P03-ARCH-ADR-026 | [P03-MANIFEST-CODE-025](tasks/P03-MANIFEST-CODE-025.md) |
+| TODO | P03-MANIFEST-CODE-025A | BOTH | P03-MANIFEST-CODE-025 | [P03-MANIFEST-CODE-025A](tasks/P03-MANIFEST-CODE-025A.md) |
 | DONE | P03-MANIFEST-CODE-025B | BOTH | P03-MANIFEST-CODE-025A | [P03-MANIFEST-CODE-025B](tasks/P03-MANIFEST-CODE-025B.md) |
 | DONE | P03-MANIFEST-CODE-025C | BOTH | P03-MANIFEST-CODE-025B | [P03-MANIFEST-CODE-025C](tasks/P03-MANIFEST-CODE-025C.md) |
 | DONE | P03-MANIFEST-CODE-025D | BOTH | P03-MANIFEST-CODE-025C | [P03-MANIFEST-CODE-025D](tasks/P03-MANIFEST-CODE-025D.md) |
 | DONE | P03-MANIFEST-CODE-025E | BOTH | P03-MANIFEST-CODE-025D | [P03-MANIFEST-CODE-025E](tasks/P03-MANIFEST-CODE-025E.md) |
 | DONE | P03-QA-AUTO-026 | BOTH | P03-MANIFEST-CODE-025E | [P03-QA-AUTO-026](tasks/P03-QA-AUTO-026.md) |
-| DONE | P03-QA-MANUAL-027 | HUMAN | P03-QA-AUTO-026 | [P03-QA-MANUAL-027](tasks/P03-QA-MANUAL-027.md) |
-| DONE | P03-MANIFEST-GATE-022 | HUMAN | P03-MANIFEST-OPS-021, P03-QA-MANUAL-027 | [P03-MANIFEST-GATE-022](tasks/P03-MANIFEST-GATE-022.md) |
+| TODO | P03-QA-MANUAL-027 | HUMAN | P03-QA-AUTO-026 | [P03-QA-MANUAL-027](tasks/P03-QA-MANUAL-027.md) |
+| TODO | P03-MANIFEST-GATE-022 | HUMAN | P03-MANIFEST-OPS-021, P03-QA-MANUAL-027 | [P03-MANIFEST-GATE-022](tasks/P03-MANIFEST-GATE-022.md) |
 
 ### P04 — پوسته و افزونه مستقل، فروش قابلیت‌ها و سازگاری نصب هم‌زمان
 
