@@ -44,6 +44,7 @@ try{
  const currentDir='docs/evidence/P02-CI-CODE-010C3C4D';
  for(const name of ['ledger.json','plugin-check-current.txt.gz']){const relative=`${currentDir}/${name}`;fs.mkdirSync(path.dirname(path.join(fixture,relative)),{recursive:true});fs.copyFileSync(path.join(root,relative),path.join(fixture,relative));}
  const owner215Relative='docs/evidence/P02-T05-OWNER-APPROVED-215-20261226/approved-findings.json';fs.mkdirSync(path.dirname(path.join(fixture,owner215Relative)),{recursive:true});fs.copyFileSync(path.join(root,owner215Relative),path.join(fixture,owner215Relative));
+ const clinic11Relative='docs/evidence/P02-T05-FOLLOWUP-CLINIC-APPROVED-11-20261227/approved-findings.json';fs.mkdirSync(path.dirname(path.join(fixture,clinic11Relative)),{recursive:true});fs.copyFileSync(path.join(root,clinic11Relative),path.join(fixture,clinic11Relative));
  for(const id of new Set(baseline.findings.map(x=>x.fixTaskId).filter(Boolean))){const relative=`docs/tasks/${id}.md`;const target=path.join(fixture,relative);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(root,relative),target);}
  const env={CARMILLA_PLUGIN_CHECK_FIXTURE_ROOT:fixture};run('fixture ledgers accepted',good,true,[],env);
  const currentLedgerPath=path.join(fixture,currentDir,'ledger.json'),currentLedgerBytes=fs.readFileSync(currentLedgerPath);
