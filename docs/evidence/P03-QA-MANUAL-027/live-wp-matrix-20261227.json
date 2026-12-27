@@ -1,0 +1,164 @@
+{
+  "task": "P03-QA-MANUAL-027",
+  "date": "2026-12-27T14:50:06.586Z",
+  "environment": {
+    "wordpressImage": "wordpress:6.4.3-php8.1-apache",
+    "mariadbImage": "mariadb:10.6",
+    "baseUrl": "http://127.0.0.1:18097",
+    "disposable": true
+  },
+  "modes": {
+    "THEME_ONLY": {
+      "theme": "carmilla-theme",
+      "bridgeActive": false,
+      "initialEtag": "\"4edd3b4a625029775761e56c403252d459ee4c1b48d5a55ab335394dc4fe5a4d\"",
+      "updatedEtag": "\"0694c33cb583d9a930392ae79bf0813cb297accb9c3c1be95cc2b51757b64d0e\"",
+      "hostModeReturned": "theme",
+      "checks": [
+        {
+          "ok": true,
+          "check": "THEME_ONLY: GET client-manifest returns HTTP 200 (got 200)"
+        },
+        {
+          "ok": true,
+          "check": "THEME_ONLY: schemaVersion === 1"
+        },
+        {
+          "ok": true,
+          "check": "THEME_ONLY: ETag header present (\"4edd3b4a625029775761e56c403252d459ee4c1b48d5a55ab335394dc4fe5a4d\")"
+        },
+        {
+          "ok": true,
+          "check": "THEME_ONLY: academy.core is false initially"
+        },
+        {
+          "ok": true,
+          "check": "THEME_ONLY: matching If-None-Match returns HTTP 304 (got 304)"
+        },
+        {
+          "ok": true,
+          "check": "THEME_ONLY: disabled academy route returns HTTP 403 FEATURE_DISABLED (got status=403, code=FEATURE_DISABLED, body={\"code\":\"FEATURE_DISABLED\",\"message\":\"\\u0627\\u06cc\\u0646 \\u0642\\u0627\\u0628\\u0644\\u06cc\\u062a \\u062f\\u0631 \\u062d\\u0627\\)"
+        },
+        {
+          "ok": true,
+          "check": "THEME_ONLY: old ETag returns HTTP 200 after toggle ON (got 200)"
+        },
+        {
+          "ok": true,
+          "check": "THEME_ONLY: ETag changed after toggle ON (\"4edd3b4a625029775761e56c403252d459ee4c1b48d5a55ab335394dc4fe5a4d\" -> \"0694c33cb583d9a930392ae79bf0813cb297accb9c3c1be95cc2b51757b64d0e\")"
+        },
+        {
+          "ok": true,
+          "check": "THEME_ONLY: manifest immediately reflects academy.core === true"
+        },
+        {
+          "ok": true,
+          "check": "THEME_ONLY: enabled academy route is no longer blocked by FEATURE_DISABLED (got status=200)"
+        }
+      ]
+    },
+    "PLUGIN_ONLY": {
+      "theme": "twentytwentyfour",
+      "bridgeActive": true,
+      "initialEtag": "\"cd01052ca5c9699a809ad4585bd808f7413c94320fda43b3dc4ffb19b7cfcc7a\"",
+      "updatedEtag": "\"a8dfe0ed0bd06c76544e4c81a23df5a6d0591c3761b6878704e549c12007be8c\"",
+      "hostModeReturned": "plugin",
+      "checks": [
+        {
+          "ok": true,
+          "check": "PLUGIN_ONLY: GET client-manifest returns HTTP 200 (got 200)"
+        },
+        {
+          "ok": true,
+          "check": "PLUGIN_ONLY: schemaVersion === 1"
+        },
+        {
+          "ok": true,
+          "check": "PLUGIN_ONLY: ETag header present (\"cd01052ca5c9699a809ad4585bd808f7413c94320fda43b3dc4ffb19b7cfcc7a\")"
+        },
+        {
+          "ok": true,
+          "check": "PLUGIN_ONLY: academy.core is false initially"
+        },
+        {
+          "ok": true,
+          "check": "PLUGIN_ONLY: matching If-None-Match returns HTTP 304 (got 304)"
+        },
+        {
+          "ok": true,
+          "check": "PLUGIN_ONLY: disabled academy route returns HTTP 403 FEATURE_DISABLED (got status=403, code=FEATURE_DISABLED, body={\"code\":\"FEATURE_DISABLED\",\"message\":\"\\u0627\\u06cc\\u0646 \\u0642\\u0627\\u0628\\u0644\\u06cc\\u062a \\u062f\\u0631 \\u062d\\u0627\\)"
+        },
+        {
+          "ok": true,
+          "check": "PLUGIN_ONLY: old ETag returns HTTP 200 after toggle ON (got 200)"
+        },
+        {
+          "ok": true,
+          "check": "PLUGIN_ONLY: ETag changed after toggle ON (\"cd01052ca5c9699a809ad4585bd808f7413c94320fda43b3dc4ffb19b7cfcc7a\" -> \"a8dfe0ed0bd06c76544e4c81a23df5a6d0591c3761b6878704e549c12007be8c\")"
+        },
+        {
+          "ok": true,
+          "check": "PLUGIN_ONLY: manifest immediately reflects academy.core === true"
+        },
+        {
+          "ok": true,
+          "check": "PLUGIN_ONLY: enabled academy route is no longer blocked by FEATURE_DISABLED (got status=200)"
+        }
+      ]
+    },
+    "CO_INSTALL": {
+      "theme": "carmilla-theme",
+      "bridgeActive": true,
+      "initialEtag": "\"36485229c53470391c669d90121beb5e0b6cc49bc286b1f94d7716b697d5b2e3\"",
+      "updatedEtag": "\"4532302b7011548472f11ea10bdf1c9e45632e919381ac2f748cc9349c2f5a6e\"",
+      "hostModeReturned": "co-install",
+      "checks": [
+        {
+          "ok": true,
+          "check": "CO_INSTALL: GET client-manifest returns HTTP 200 (got 200)"
+        },
+        {
+          "ok": true,
+          "check": "CO_INSTALL: schemaVersion === 1"
+        },
+        {
+          "ok": true,
+          "check": "CO_INSTALL: ETag header present (\"36485229c53470391c669d90121beb5e0b6cc49bc286b1f94d7716b697d5b2e3\")"
+        },
+        {
+          "ok": true,
+          "check": "CO_INSTALL: academy.core is false initially"
+        },
+        {
+          "ok": true,
+          "check": "CO_INSTALL: matching If-None-Match returns HTTP 304 (got 304)"
+        },
+        {
+          "ok": true,
+          "check": "CO_INSTALL: disabled academy route returns HTTP 403 FEATURE_DISABLED (got status=403, code=FEATURE_DISABLED, body={\"code\":\"FEATURE_DISABLED\",\"message\":\"\\u0627\\u06cc\\u0646 \\u0642\\u0627\\u0628\\u0644\\u06cc\\u062a \\u062f\\u0631 \\u062d\\u0627\\)"
+        },
+        {
+          "ok": true,
+          "check": "CO_INSTALL: old ETag returns HTTP 200 after toggle ON (got 200)"
+        },
+        {
+          "ok": true,
+          "check": "CO_INSTALL: ETag changed after toggle ON (\"36485229c53470391c669d90121beb5e0b6cc49bc286b1f94d7716b697d5b2e3\" -> \"4532302b7011548472f11ea10bdf1c9e45632e919381ac2f748cc9349c2f5a6e\")"
+        },
+        {
+          "ok": true,
+          "check": "CO_INSTALL: manifest immediately reflects academy.core === true"
+        },
+        {
+          "ok": true,
+          "check": "CO_INSTALL: enabled academy route is no longer blocked by FEATURE_DISABLED (got status=200)"
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0
+  }
+}

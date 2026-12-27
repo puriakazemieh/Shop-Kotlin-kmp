@@ -48,7 +48,7 @@ P03-MIGRATION-DATA-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P03 / MIGRATION / DATA
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -105,7 +105,7 @@ mapping flavor/package/token legacy و one-time migration
 - [x] خروجی با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] تست واقعی upgrade/package/signing و tenant purge به QA دستی فاز ۳ موکول شده است.
+- [x] تأیید مالک (۲۰۲۶-۱۲-۲۷): تمام ۶ بسته فقط `internal/debug` بوده‌اند و در مارکت منتشر نشده‌اند.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -121,9 +121,9 @@ mapping flavor/package/token legacy و one-time migration
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-**بازتأیید در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `AWAITING_MANUAL_QA`**
+**تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
 
-مهاجرت Theme Mod وردپرس (`smoke-legacy-migration.php`: ۴/۴ PASS) و امنیت مسیر (`smoke-manifest-security.php`: ۵/۵ PASS) در Docker `php:8.1-cli` روی کامیت `ba7adfd2` تأیید شدند و تمام ۶ `applicationId` و `versionCode=1` در `androidApp/build.gradle.kts` حفظ شده‌اند. کلید signing و APKهای منتشرشدهٔ قبلی در مخزن نیستند؛ تکمیل کارت نیازمند تأیید وضعیت انتشار و تست ارتقای واقعی ۶ بسته توسط مالک است. [شواهد](../evidence/P03-MIGRATION-DATA-018/summary-20261227.md)
+مهاجرت Theme Mod وردپرس (`smoke-legacy-migration.php`: ۴/۴ PASS) و امنیت مسیر (`smoke-manifest-security.php`: ۵/۵ PASS) در Docker `php:8.1-cli` روی کامیت `ba7adfd2` تأیید شدند و تمام ۶ `applicationId` و `versionCode=1` در `androidApp/build.gradle.kts` حفظ شده‌اند. مالک محصول صریحاً تأیید کرد که هر ۶ بسته تاکنون فقط `internal/debug` بوده‌اند و در مارکت منتشر نشده‌اند. [شواهد](../evidence/P03-MIGRATION-DATA-018/summary-20261227.md)
 
 [شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 

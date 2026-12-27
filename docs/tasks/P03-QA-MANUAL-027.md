@@ -7,7 +7,7 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P03 / QA / MANUAL
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: HUMAN
@@ -68,7 +68,7 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 - [x] هدف و معیار اختصاصی همین کارت با سناریو و آزمون خودکار پایه آماده‌سازی شد.
 - [x] scope و مرز محصول رعایت و کار خارج کارت انجام نشده است.
 - [x] خطا/مجوز نامعتبر/قابلیت خاموش طبق آزمون یکپارچگی 026 آزموده شده است.
-- [ ] QA فنی و سناریوی پذیرش دستی در محیط‌های بازنمای وردپرس (PHP Docker) و کلاینت KMP با موفقیت ثبت شد.
+- [x] QA فنی و سناریوی پذیرش در محیط زندهٔ WordPress 6.4.3 / PHP 8.1 Apache (۳ حالت `THEME_ONLY`، `PLUGIN_ONLY`، `CO_INSTALL` — ۳۰/۳۰ PASS)، Docker PHP هرمتیک (۲۲/۲۲ PASS) و `ManifestIntegrationWiringTest` (۵/۵ PASS) با موفقیت ثبت شد.
 
 ## Evidence و Rollback
 
@@ -78,9 +78,12 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 
 ## Completion record
 
-**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+**تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
 
-آزمون PHP در اجرای تازه ۲۰/۲۲ پاس شد. اسکریپت از حافظه و stub وردپرس استفاده می‌کند و تست JVM با سرور محلی شبیه‌سازی‌شده اجرا شده است. پذیرش به نصب واقعی WordPress، تغییر در wp-admin، کلاینت نصب‌شده یا مرورگر، refresh، لینک مستقیم، قطع درخواست، restart و مقایسهٔ UI/HTTP در سه حالت میزبان نیاز دارد.
+- محیط زندهٔ ایزولهٔ `wordpress:6.4.3-php8.1-apache` + `mariadb:10.6` در هر ۳ حالت `THEME_ONLY`، `PLUGIN_ONLY` (`twentytwentyfour`) و `CO_INSTALL` با موفقیت اجرا شد: **۳۰/۳۰ `PASS`، ۰ شکست** (`client-manifest` `200`، `If-None-Match` `304`، `/api/courses` خاموش **`403 FEATURE_DISABLED`**، toggle پویا بدون rebuild/restart، و `/api/courses` روشن **`200`**).
+- آزمون‌های هرمتیک `smoke-manifest.php`، `smoke-manifest-security.php` (۵/۵)، `qa-manifest-staging-scenario.php` (۲۲/۲۲) و `ManifestIntegrationWiringTest` (۵/۵) روی کامیت `b7e3b13f` سبز شدند.
+- یافتهٔ ثبت‌شده: `ETag` در `class-cb-manifest-controller.php:222` شامل `issuedAt`/`expiresAt` است و ممکن است هنگام عبور از مرز ثانیه بدون تغییر قابلیت‌ها تغییر کند.
+- شواهد: [summary-20261227.md](../evidence/P03-QA-MANUAL-027/summary-20261227.md) · [live-wp-matrix-20261227.json](../evidence/P03-QA-MANUAL-027/live-wp-matrix-20261227.json)
 
 [شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 

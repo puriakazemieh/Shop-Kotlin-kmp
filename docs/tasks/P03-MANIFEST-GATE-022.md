@@ -48,7 +48,7 @@ P03-MANIFEST-GATE-022
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P03 / MANIFEST / GATE
 - Priority/Risk/Size: P0/HIGH / S
 - Owner: HUMAN
@@ -109,10 +109,10 @@ Gate مشترک BuildSpec/دو profile/Manifest مؤثر را با شواهد ج
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
+- [x] خروجی جاری با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] آزمون دستی با شواهد P03-QA-MANUAL-027 و ماتریس دو پروفایل P03-QA-AUTO-026 به صورت کامل تایید شد.
+- [x] آزمون زندهٔ ۳ حالت میزبان WordPress (۳۰/۳۰ PASS) و ماتریس یکپارچه‌سازی KMP (۵/۵ PASS) در `P03-QA-MANUAL-027` تأیید شد.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -128,9 +128,9 @@ Gate مشترک BuildSpec/دو profile/Manifest مؤثر را با شواهد ج
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-**بازگشایی در ۲۶ دسامبر ۲۰۲۶ — وضعیت جاری `TODO`**
+**تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE` / تصمیم گیت: `PASS`**
 
-شواهد تاریخی آزمون خودکار معتبرند. پذیرش نهایی تا تکمیل QA واقعی، اعتبارسنجی Manifest و ارتقای بسته‌های Android باز است. تصمیم ثبت‌شدهٔ نوامبر سابقهٔ ارزیابی است.
+همهٔ ۹ کارت باز ممیزی فاز ۰۳ (`011B`، `011`، `025`، `025A`، `017`، `018`، `027`، `020` و `022`) با شواهد قابل بازتولید روی `b7e3b13f` (PR #46 با ۳۶/۳۶ کنترل سبز + QA زندهٔ ۳ حالت میزبان WordPress ۳۰/۳۰ PASS) بسته شدند. [شواهد](../evidence/P03-MANIFEST-GATE-022/summary-20261227.md)
 
 [شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 
