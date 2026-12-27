@@ -1,18 +1,17 @@
 # P02-T05-FOLLOWUP-MIGRATION-IMPORT — پیگیری ۲۹ یافتهٔ `G10-OWNERSHIP-INDEX-MIGRATION`
 
-- **وضعیت:** `TODO`
+- **وضعیت:** `DONE`
 - **مالک / فاز:** Core Platform & Migration Owner (`P04`)
 - **اندازه:** `M`
 - **پیش‌نیازها:** `—` (بدون پیش‌نیاز اجرایی در صف)
-- **مرجع سیاست و شواهد:** [owner-decision.md](../evidence/P02-T05-OWNER-APPROVED-215-20261226/owner-decision.md) *(شناسهٔ شواهد تصمیم مالک، نه کارت اجرایی)*
+- **مرجع سیاست و شواهد:** [decision.md](../evidence/P02-T05-FOLLOWUP-MIGRATION-IMPORT-APPROVED-29-20261227/decision.md) و [docker_test_report.json](../evidence/P02-T05-FOLLOWUP-MIGRATION-IMPORT-APPROVED-29-20261227/docker_test_report.json)
 - **جدول انتقال مرجع:** [handoff-table.md](../evidence/P02-T05-HANDOFF-108-20261226/handoff-table.md)
 
-## دامنه
+## دامنه و وضعیت
 
-- `packages/carmilla-core/inc/Admin/AdminItemOwnershipIndex.php`: `18` مورد
-- `packages/carmilla-core/inc/Import/Carmilla_Importer.php`: `11` مورد
-- **وضعیت فعلی:** شواهد ناکافی / بررسی امکان کش کوتاه‌مدت یا تأیید ضرورت کوئری مستقیم همراه با آزمون واقعی Docker (`test-seed-importer-002.php`).
+- `packages/carmilla-core/inc/Admin/AdminItemOwnershipIndex.php`: `18` مورد (`DQ-220..DQ-237`) — استثنای ضروری جدول اختصاصی `carmilla_admin_item_ownership` / اسکن محدود `wp_usermeta`، تأییدشده در Docker (`all_pass: true`).
+- `packages/carmilla-core/inc/Import/Carmilla_Importer.php`: `11` مورد (`DQ-177..DQ-187`) — استثنای ضروری جدول اختصاصی `carmilla_seed_objects` برای ایمپورت idempotent و rollback امن، تأییدشده در Docker (`all_pass: true`).
 
-## معیار پذیرش
+## سابقهٔ اجرا (Completion record)
 
-- بررسی موردی هر ۲۹ شناسه با آزمون واقعی Docker، تفکیک اصلاح سورس از استثنای ضروری پیشنهادی و ثبت تصمیم مالک پیش از فعال‌سازی در گیت.
+- **۲۰۲۶-۱۲-۲۷:** هر ۲۹ یافته با آزمون واقعی Docker (`WordPress 6.4.3 / PHP 8.1.27 / MariaDB 10.6`، `all_pass: true`) بررسی و با تفویض صریح مالک در [approved-findings.json](../evidence/P02-T05-FOLLOWUP-MIGRATION-IMPORT-APPROVED-29-20261227/approved-findings.json) (`SHA-256: a234247a54b52ef5e5f9c8376bd91f6c14023fc77103d684a91c719298e21130`) ثبت و در `check_plugin_check_baseline.cjs` قفل شدند.
