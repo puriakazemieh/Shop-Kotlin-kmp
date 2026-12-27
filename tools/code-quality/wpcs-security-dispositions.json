@@ -175,7 +175,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 94,
+      "line": 102,
       "column": 18,
       "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
       "message": "Use of a direct database call is discouraged.",
@@ -187,19 +187,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 94,
-      "column": 18,
-      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
-      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
-      "type": "WARNING",
-      "count": 1,
-      "disposition": "context_justified",
-      "reason": "Availability query uses internal bookings table and prepared therapist ID; uncached read now fails closed on SQL error.",
-      "evidence": "docs/evidence/P02-SEC-CODE-010C2B3A1/verification.md"
-    },
-    {
-      "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 248,
+      "line": 262,
       "column": 13,
       "source": "WordPress.DB.SlowDBQuery.slow_db_query_meta_key",
       "message": "Detected usage of meta_key, possible slow query.",
@@ -212,7 +200,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 249,
+      "line": 263,
       "column": 13,
       "source": "WordPress.DB.SlowDBQuery.slow_db_query_meta_value",
       "message": "Detected usage of meta_value, possible slow query.",
@@ -225,7 +213,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 383,
+      "line": 397,
       "column": 13,
       "source": "WordPress.DB.SlowDBQuery.slow_db_query_meta_key",
       "message": "Detected usage of meta_key, possible slow query.",
@@ -238,7 +226,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 384,
+      "line": 398,
       "column": 13,
       "source": "WordPress.DB.SlowDBQuery.slow_db_query_meta_value",
       "message": "Detected usage of meta_value, possible slow query.",
@@ -251,7 +239,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 429,
+      "line": 443,
       "column": 83,
       "source": "WordPress.DB.SlowDBQuery.slow_db_query_meta_key",
       "message": "Detected usage of meta_key, possible slow query.",
@@ -264,7 +252,7 @@
     },
     {
       "path": "wordpress/carmilla-bridge/includes/class-cb-clinic-controller.php",
-      "line": 429,
+      "line": 443,
       "column": 111,
       "source": "WordPress.DB.SlowDBQuery.slow_db_query_meta_value",
       "message": "Detected usage of meta_value, possible slow query.",
