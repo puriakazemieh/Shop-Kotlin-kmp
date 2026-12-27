@@ -106,10 +106,10 @@ P02-CORE-CODE-004
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -125,11 +125,10 @@ P02-CORE-CODE-004
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Completed at: 2026-12-27 (reconciled against repository state)
+- Changed files: `build-logic/settings.gradle.kts`, `build-logic/convention/src/main/kotlin/carmilla.kmp.library.gradle.kts`, `settings.gradle.kts`
+- Commands and exit codes: Verified via `settings.gradle.kts` `includeBuild("build-logic")` and `carmilla.kmp.library` plugin applied to core modules; Gradle build & PR Gate #194 (`6247868e`) green.
+- Manual tester/date/result: N/A (build configuration task)
+- Evidence paths: `docs/evidence/P02-CORE-CODE-004/EVIDENCE.md`
+- Remaining risks/blockers: None.
+- Final status: DONE

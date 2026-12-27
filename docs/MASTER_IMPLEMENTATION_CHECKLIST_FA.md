@@ -652,7 +652,7 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x]   | `P02-CORE-CODE-004`  | AI    | P2/MEDIUM   | `build-logic` و اولین convention plugin برای KMP library ساخته شود                         | دو ماژول pilot build؛ سپس rollout taskهای کوچک                        |
 | [x]   | `P02-CORE-CODE-005A` | AI    | P2/SMALL    | Apply carmilla.kmp.library to remaining core modules                                       | All core targets compile                                              |
 | [x]   | `P02-CORE-CODE-005B` | AI    | P2/MEDIUM   | Create carmilla.compose and apply to feature modules                                       | All feature targets compile                                           |
-| [x]   | `P02-CORE-CODE-005C` | BOTH  | P2/SMALL    | Create carmilla.android.application and apply to composeApp                                | app module compiles                                                   |
+| [x]   | `P02-CORE-CODE-005C` | BOTH  | P2/SMALL    | Create `carmilla.compose.application` and apply to `composeApp` (shell `androidApp` جدا در `013`) | app module compiles; `androidApp` دارای `dependencyLocking`                                          |
 | [x]   | `P02-QA-CODE-006`    | AI    | P0/MEDIUM   | harness امنیت فاز ۱ به `commonTest` و fixture foundation عمومی ارتقا یابد                  | یک unit test واقعی domain و یک network contract test در CI            |
 | [x]   | `P02-QA-CODE-007`    | AI    | P0/MEDIUM   | harness WordPress فاز ۱ به integration environment با WP/Woo/PHP matrix ارتقا یابد         | clean install، activation و smokeهای موجود در CI واقعاً اجرا شوند     |
 | [x]   | `P02-QA-CODE-008`    | AI    | P1/MEDIUM   | Spring test profile یا Testcontainers مستقل شود                                            | context test بدون PostgreSQL دستی سبز؛ production config استفاده نشود |
@@ -673,7 +673,7 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 
 - بازبینی ۲۶ دسامبر ۲۰۲۶: پس از اصلاح خطای راه‌اندازی JUnit و اجرای دوبارهٔ مجموعه‌های JVM، Android، مرورگری و WordPress، بند `P02-T02` در راهنمای دستی دوباره پاس شد. فایل‌های Skiko در اجرای عادی تست مرورگری به‌صورت خودکار در Gradle آماده شدند. [شواهد اجرای خودکار](evidence/P02-T02-SKIKO-20261226/summary.md)
 
-- Gate decision جاری: `NOT_EVALUATED` — ۲۷ دسامبر ۲۰۲۶. اجرای الزامی کنترل معماری و بازتولید قفل Plugin Check در checkout ویندوز باز هستند. [شواهد ممیزی](evidence/P02-STATUS-AUDIT-20261227/summary.md).
+- Gate decision جاری: **`PASS`** — ۲۷ دسامبر ۲۰۲۶ (پس از تکمیل `P02-CORE-CODE-015A`/`015`، قفل `eol=lf` برای Plugin Check در `P02-CI-CODE-010` و چهار پیگیری، سبزشدن ۳۶/۳۶ کنترل PR #45 روی `6247868e`، افزودن `dependencyLocking` به `:androidApp` و ثبت صریح وضعیت ۴ استثنای معماری در `docs/evidence/P09-QA-GATE-018/summary.md`). [شواهد گیت جاری](evidence/P02-CORE-GATE-018/summary-20261227.md) · [گزارش ممیزی اولیه](evidence/P02-STATUS-AUDIT-20261227/summary.md).
 - Gate decision تاریخی: `PASS` — ۲۱ دسامبر ۲۰۲۶ (تأیید نهایی پس از تکمیل `P02-CI-CODE-011`، `P02-CI-OPS-016`، مقایسهٔ واقعی دو build `9ab5ff85` و `ae512a38` در `P02-QA-MANUAL-017`، تمرین ارتقا/بازیابی `f71a2aa2` و `fa64fe20` و نصب و فعال‌سازی کامل بستهٔ واقعی `f71a2aa2` روی کپی تازهٔ snapshot `1.0.3` همراه با اجرای REST، صفحات مدیریت و `wp carmilla export-overlay` در `P02-CORE-GATE-018`). شواهد در `docs/evidence/P02-CORE-GATE-018/summary.md` و `docs/evidence/P02-CORE-GATE-018/old_plugin_activation_report.json`.
 ---
 

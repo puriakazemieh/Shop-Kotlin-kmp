@@ -100,3 +100,12 @@ dependencies {
     debugImplementation(libs.compose.uiTooling)
     testImplementation(libs.junit)
 }
+
+dependencyLocking {
+    lockAllConfigurations()
+    lockFile.set(
+        rootProject.layout.projectDirectory.file(
+            "gradle/dependency-locks/androidApp.lockfile"
+        )
+    )
+}

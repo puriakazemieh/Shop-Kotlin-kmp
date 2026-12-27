@@ -38,3 +38,12 @@
 
 ## Gate Outcome (`2026-12-20`)
 - Owner explicitly approved Option 1: create official `P10` follow-up cards for the 3 untracked items and close **`P09-QA-GATE-018`** as **`PASS (DONE)`**.
+
+## Phase 02 Permitted Architecture Exceptions Disposition (`2026-12-27`)
+Reconciled from `docs/evidence/P02-CORE-GATE-018/report.md` (`P02-T09`):
+- The 4 pre-existing `feature -> feature` dependencies remain explicitly allowlisted in `architecture-check.gradle.kts` (which now runs automatically on `check`, `lint`, `test`, `assembleDebug`, and in `pr-gate.yml`, blocking any new violation):
+  1. `:feature:academy -> :feature:details` (`ProductReviewsSection`, `VideoPlayer`) — Target refactor phase: **P13**
+  2. `:feature:clinic -> :feature:details` (`ProductReviewsSection`) — Target refactor phase: **P14**
+  3. `:feature:main -> :feature:cart` (`CartScreen`) — Target refactor phase: **P04/UI shell follow-up**
+  4. `:feature:main -> :feature:catalog` (`ProductsOverviewScreen`, `SearchScreen`) — Target refactor phase: **P04/UI shell follow-up**
+- **Disposition:** Explicitly tracked as deferred architectural debt (zero new violations permitted); not silently dropped. Does not block Phase 02 Foundation `PASS`.
