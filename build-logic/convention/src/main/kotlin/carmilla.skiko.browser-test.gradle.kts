@@ -2,12 +2,14 @@ import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.language.jvm.tasks.ProcessResources
 
 val browserTestClasspath = configurations.named("jsTestRuntimeClasspath")
-val skikoRuntimeDependency = browserTestClasspath.map { classpath ->
-    val skiko = classpath.incoming.resolutionResult.allComponents
-        .mapNotNull { it.id as? ModuleComponentIdentifier }
-        .single { it.group == "org.jetbrains.skiko" && it.module == "skiko-js" }
-    dependencies.create("org.jetbrains.skiko:skiko-js-wasm-runtime:${skiko.version}")
-}
+val skikoRuntimeDependency =
+    browserTestClasspath.map { classpath ->
+        val skiko =
+            classpath.incoming.resolutionResult.allComponents
+                .mapNotNull { it.id as? ModuleComponentIdentifier }
+                .single { it.group == "org.jetbrains.skiko" && it.module == "skiko-js" }
+        dependencies.create("org.jetbrains.skiko:skiko-js-wasm-runtime:${skiko.version}")
+    }
 
 val skikoBrowserTestRuntime by configurations.creating {
     isCanBeConsumed = false
