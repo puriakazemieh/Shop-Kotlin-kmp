@@ -1,0 +1,36 @@
+{
+  "runAt": "2026-12-27T10:26:55Z",
+  "sourceCommit": "fbd9a94bbd83bcfc47fb025445101fae8552f623",
+  "environment": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "mariadb": "10.6",
+    "tablePrefix": "qa_670d5f938334_"
+  },
+  "ownershipIndex": {
+    "repairedUid": 2,
+    "expectedUid": 2,
+    "orphanUid": null,
+    "backfill": {
+      "scannedRows": 2,
+      "indexedItems": 3,
+      "removedStale": 1
+    },
+    "fastPageTotal": 3,
+    "filteredTotal": 2,
+    "afterRemove": null,
+    "pass": true
+  },
+  "importer": {
+    "postRegistryCountAfterDoubleImport": 1,
+    "optValAfterImport": "initial_val",
+    "rollback": {
+      "deleted": 2,
+      "skipped_modified": 0
+    },
+    "optAfterRollback": false,
+    "seedCountAfterRollback": 0,
+    "pass": true
+  },
+  "all_pass": true
+}
