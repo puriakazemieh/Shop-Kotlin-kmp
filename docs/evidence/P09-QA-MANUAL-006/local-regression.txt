@@ -1,0 +1,6 @@
+Repository root, Windows PowerShell, after the current PWA changes:
+.\gradlew.bat --offline --no-daemon --max-workers=2 --console=plain '-Pkotlin.compiler.execution.strategy=in-process' :composeApp:compileKotlinJvm :composeApp:compileKotlinJs :composeApp:jvmTest
+
+BUILD SUCCESSFUL in 2m 30s (exit 0)
+298 actionable tasks: 31 executed, 267 up-to-date
+:composeApp:jvmTest ran. Seven XML suites reported 30 tests, 0 failures, 0 errors, 0 skipped.
