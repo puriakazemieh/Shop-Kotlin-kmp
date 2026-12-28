@@ -1,0 +1,17 @@
+Android + PWA Gradle build
+BUILD SUCCESSFUL in 3m 56s
+
+JVM transport regression
+BUILD SUCCESSFUL in 2m 4s
+Capabilities JVM: 65 passed, 0 failed
+ComposeApp ManifestSigningBootstrapTest JVM: 5 passed, 0 failed
+
+PHP shared contract fixture
+PASS canonical-encoding
+PASS valid-wordpress: accepted
+PASS valid-spring-contract: accepted
+PASS missing-integrity: missing-integrity
+PASS changed-feature: invalid-signature
+PASS untrusted-key-for-profile: unknown-key
+PASS wrong-tenant: tenant-mismatch
+PASS wrong-profile: profile-mismatch

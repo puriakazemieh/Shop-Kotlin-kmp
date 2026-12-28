@@ -1,0 +1,1199 @@
+{
+  "commands": {
+    "endpoint": "http://127.0.0.1:18751"
+  },
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "sodium": "1.0.18",
+    "woocommerce": "8.9.3",
+    "database": "10.6.28-MariaDB-ubu2204",
+    "chrome": "153.0.8010.36",
+    "android": "Android/sdk_phone64_x86_64/emulator64_x86_64:12/SE1A.220826.006.A1/10064458:userdebug/test-keys",
+    "androidApi": "31"
+  },
+  "artifacts": {
+    "pwa": "31e68d1d14a56673ed1d18f068538595c84ac8f83f8710fb9441082e7fc8d55b",
+    "apk": "0cf9c66c9cb74ac62215e3f5202d11f7b11c6390c7e8d7395bc153e11c16a2e2"
+  },
+  "cases": [
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "signed-v1",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "unsigned",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "tampered",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "304-without-trusted-record",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "rotated-to-preinstalled-pin",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "unpinned-signer",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "result": "FAIL",
+      "error": "\u001b[31mTimed out 35000ms waiting for \u001b[39mexpect(locator).toHaveCount(expected)\nLocator: getByRole('button', { name: 'آیکون نوار پایین', exact: true })\nExpected: 3\nReceived: 0\nCall log:"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "restored-after-restart",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "signed-record-304",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "result": "FAIL",
+      "error": "page.evaluate: Error_0"
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "signed-v1",
+      "result": "FAIL",
+      "error": "The expression evaluated to a falsy value:\n  assert(row.wordpressSignatureValid && row.keyId === 'fixture-v1')"
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "unsigned",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "tampered",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "304-without-trusted-record",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "rotated-to-preinstalled-pin",
+      "result": "FAIL",
+      "error": "The expression evaluated to a falsy value:\n  assert(firstEtag)"
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "unpinned-signer",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "offline-after-restart",
+      "result": "PASS"
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "restored-after-restart",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "signed-v1",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "unsigned",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "tampered",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "304-without-trusted-record",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "rotated-to-preinstalled-pin",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "unpinned-signer",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "result": "FAIL",
+      "error": "\u001b[31mTimed out 35000ms waiting for \u001b[39mexpect(locator).toHaveCount(expected)\nLocator: getByRole('button', { name: 'آیکون نوار پایین', exact: true })\nExpected: 3\nReceived: 0\nCall log:"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "restored-after-restart",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "signed-record-304",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "result": "FAIL",
+      "error": "page.evaluate: Error_0"
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "signed-v1",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "unsigned",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "tampered",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "304-without-trusted-record",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "rotated-to-preinstalled-pin",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "unpinned-signer",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "offline-after-restart",
+      "result": "PASS"
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "restored-after-restart",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "signed-v1",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "unsigned",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "tampered",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "304-without-trusted-record",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "rotated-to-preinstalled-pin",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "unpinned-signer",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "result": "FAIL",
+      "error": "\u001b[31mTimed out 35000ms waiting for \u001b[39mexpect(locator).toHaveCount(expected)\nLocator: getByRole('button', { name: 'آیکون نوار پایین', exact: true })\nExpected: 3\nReceived: 0\nCall log:"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "restored-after-restart",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "signed-record-304",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "result": "FAIL",
+      "error": "page.evaluate: Error_0"
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "signed-v1",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "unsigned",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "tampered",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "304-without-trusted-record",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "rotated-to-preinstalled-pin",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "unpinned-signer",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "offline-after-restart",
+      "result": "PASS"
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "restored-after-restart",
+      "result": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "signed-v1",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"35b78c7d4fcc8765b2c51402b6d2e4086f1fcb790837aaf6e2b2674afb99d16b\"",
+      "provider": "theme",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "unsigned",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"02ebd931a8389a614432eee0ac25d6a5345d713a9825b9a87ca2bf2629cfe519\"",
+      "provider": "theme",
+      "keyId": null,
+      "wordpressSignatureValid": false
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "tampered",
+      "fault": "tampered",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"35b78c7d4fcc8765b2c51402b6d2e4086f1fcb790837aaf6e2b2674afb99d16b\"",
+      "provider": "theme",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "304-without-trusted-record",
+      "fault": "unsolicited-304",
+      "conditional": false,
+      "status": 304
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "rotated-to-preinstalled-pin",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"e64104946c9438988412d43f99efcedb05a60dc8772fc20b7fe6b4fea7bceed1\"",
+      "provider": "theme",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "unpinned-signer",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"bb140c570c1e32ea582654ed0b6ca9a177870273f55e34c099f74e7261429a92\"",
+      "provider": "theme",
+      "keyId": "fixture-v3",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "restored-after-restart",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"e64104946c9438988412d43f99efcedb05a60dc8772fc20b7fe6b4fea7bceed1\"",
+      "provider": "theme",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "signed-record-304",
+      "fault": "none",
+      "conditional": true,
+      "status": 304,
+      "etag": "\"e64104946c9438988412d43f99efcedb05a60dc8772fc20b7fe6b4fea7bceed1\""
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "signed-v1",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"e64104946c9438988412d43f99efcedb05a60dc8772fc20b7fe6b4fea7bceed1\"",
+      "provider": "theme",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "unsigned",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"02ebd931a8389a614432eee0ac25d6a5345d713a9825b9a87ca2bf2629cfe519\"",
+      "provider": "theme",
+      "keyId": null,
+      "wordpressSignatureValid": false
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "tampered",
+      "fault": "tampered",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"35b78c7d4fcc8765b2c51402b6d2e4086f1fcb790837aaf6e2b2674afb99d16b\"",
+      "provider": "theme",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "304-without-trusted-record",
+      "fault": "unsolicited-304",
+      "conditional": false,
+      "status": 304
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "rotated-to-preinstalled-pin",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"e64104946c9438988412d43f99efcedb05a60dc8772fc20b7fe6b4fea7bceed1\"",
+      "provider": "theme",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "unpinned-signer",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"bb140c570c1e32ea582654ed0b6ca9a177870273f55e34c099f74e7261429a92\"",
+      "provider": "theme",
+      "keyId": "fixture-v3",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "theme",
+      "client": "android",
+      "scenario": "restored-after-restart",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"e64104946c9438988412d43f99efcedb05a60dc8772fc20b7fe6b4fea7bceed1\"",
+      "provider": "theme",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "signed-v1",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"8ae30d32e31ad18944df411a4704ec22651c489dc3c31c705052f5705ea8fc5c\"",
+      "provider": "plugin",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "unsigned",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"50fba9cd9562e77f98c8c52917d24f1cbcfdfc7f0ab4b11fa5d7b0139c580c04\"",
+      "provider": "plugin",
+      "keyId": null,
+      "wordpressSignatureValid": false
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "tampered",
+      "fault": "tampered",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"8ae30d32e31ad18944df411a4704ec22651c489dc3c31c705052f5705ea8fc5c\"",
+      "provider": "plugin",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "304-without-trusted-record",
+      "fault": "unsolicited-304",
+      "conditional": false,
+      "status": 304
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "rotated-to-preinstalled-pin",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"977c51ba4c38a3534ca045301451a92ae5545370844b88a4724d1bebd134a53f\"",
+      "provider": "plugin",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "unpinned-signer",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"2036a0c24f5dedbbe929d32f9e5ead8f97b47c7f5b4dd42730c20a492fc507ea\"",
+      "provider": "plugin",
+      "keyId": "fixture-v3",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "restored-after-restart",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"977c51ba4c38a3534ca045301451a92ae5545370844b88a4724d1bebd134a53f\"",
+      "provider": "plugin",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "signed-record-304",
+      "fault": "none",
+      "conditional": true,
+      "status": 304,
+      "etag": "\"977c51ba4c38a3534ca045301451a92ae5545370844b88a4724d1bebd134a53f\""
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "signed-v1",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"8ae30d32e31ad18944df411a4704ec22651c489dc3c31c705052f5705ea8fc5c\"",
+      "provider": "plugin",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "unsigned",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"50fba9cd9562e77f98c8c52917d24f1cbcfdfc7f0ab4b11fa5d7b0139c580c04\"",
+      "provider": "plugin",
+      "keyId": null,
+      "wordpressSignatureValid": false
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "tampered",
+      "fault": "tampered",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"8ae30d32e31ad18944df411a4704ec22651c489dc3c31c705052f5705ea8fc5c\"",
+      "provider": "plugin",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "304-without-trusted-record",
+      "fault": "unsolicited-304",
+      "conditional": false,
+      "status": 304
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "rotated-to-preinstalled-pin",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"977c51ba4c38a3534ca045301451a92ae5545370844b88a4724d1bebd134a53f\"",
+      "provider": "plugin",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "unpinned-signer",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"2036a0c24f5dedbbe929d32f9e5ead8f97b47c7f5b4dd42730c20a492fc507ea\"",
+      "provider": "plugin",
+      "keyId": "fixture-v3",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "plugin",
+      "client": "android",
+      "scenario": "restored-after-restart",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"977c51ba4c38a3534ca045301451a92ae5545370844b88a4724d1bebd134a53f\"",
+      "provider": "plugin",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "signed-v1",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"59145ea55b52af03d1c211b980494dfb09463c5a99c5ab6cd7aa937b346eb0a5\"",
+      "provider": "co-install",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "unsigned",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"472343a2d10c8f0c1348e22072bb062dc32e655374abb7e9f4d3588b927b40a1\"",
+      "provider": "co-install",
+      "keyId": null,
+      "wordpressSignatureValid": false
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "tampered",
+      "fault": "tampered",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"59145ea55b52af03d1c211b980494dfb09463c5a99c5ab6cd7aa937b346eb0a5\"",
+      "provider": "co-install",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "304-without-trusted-record",
+      "fault": "unsolicited-304",
+      "conditional": false,
+      "status": 304
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "rotated-to-preinstalled-pin",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"f9066e61394270fb0d0b7f6c6029022a3c3ee33920071523cfc51ce38820e4da\"",
+      "provider": "co-install",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "unpinned-signer",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"d1b52d8e25c35d34191242ef82585555c10a4f2f4b8cf8f6fdcfd28f89e9f528\"",
+      "provider": "co-install",
+      "keyId": "fixture-v3",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "restored-after-restart",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"f9066e61394270fb0d0b7f6c6029022a3c3ee33920071523cfc51ce38820e4da\"",
+      "provider": "co-install",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "signed-record-304",
+      "fault": "none",
+      "conditional": true,
+      "status": 304,
+      "etag": "\"f9066e61394270fb0d0b7f6c6029022a3c3ee33920071523cfc51ce38820e4da\""
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "pwa",
+      "scenario": "offline-with-trusted-record",
+      "fault": "offline",
+      "conditional": true,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "signed-v1",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"59145ea55b52af03d1c211b980494dfb09463c5a99c5ab6cd7aa937b346eb0a5\"",
+      "provider": "co-install",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "unsigned",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"472343a2d10c8f0c1348e22072bb062dc32e655374abb7e9f4d3588b927b40a1\"",
+      "provider": "co-install",
+      "keyId": null,
+      "wordpressSignatureValid": false
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "tampered",
+      "fault": "tampered",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"59145ea55b52af03d1c211b980494dfb09463c5a99c5ab6cd7aa937b346eb0a5\"",
+      "provider": "co-install",
+      "keyId": "fixture-v1",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "304-without-trusted-record",
+      "fault": "unsolicited-304",
+      "conditional": false,
+      "status": 304
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "rotated-to-preinstalled-pin",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"f9066e61394270fb0d0b7f6c6029022a3c3ee33920071523cfc51ce38820e4da\"",
+      "provider": "co-install",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "unpinned-signer",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"d1b52d8e25c35d34191242ef82585555c10a4f2f4b8cf8f6fdcfd28f89e9f528\"",
+      "provider": "co-install",
+      "keyId": "fixture-v3",
+      "wordpressSignatureValid": true
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "offline-after-restart",
+      "fault": "offline",
+      "conditional": false,
+      "status": "connection closed"
+    },
+    {
+      "host": "co-install",
+      "client": "android",
+      "scenario": "restored-after-restart",
+      "fault": "none",
+      "conditional": false,
+      "status": 200,
+      "etag": "\"f9066e61394270fb0d0b7f6c6029022a3c3ee33920071523cfc51ce38820e4da\"",
+      "provider": "co-install",
+      "keyId": "fixture-v2",
+      "wordpressSignatureValid": true
+    }
+  ],
+  "pageErrors": []
+}

@@ -59,6 +59,8 @@ fun interface RemoteManifestTransport {
 
 fun interface SignedManifestRequestOptions {
     fun configure(request: HttpRequestBuilder)
+
+    fun isEngineConnectionFailure(error: Throwable): Boolean = false
 }
 
 /** transport واقعی Ktor؛ origin فقط از BackendProfile trusted ساخته می‌شود. */
@@ -81,7 +83,9 @@ class KtorRemoteManifestTransport(
                 } catch (error: CancellationException) {
                     throw error
                 } catch (error: Throwable) {
-                    if (error is Error) throw error
+                    if (error is Error &&
+                        (request.followRedirects || signedRequestOptions?.isEngineConnectionFailure(error) != true)
+                    ) throw error
                     // Platform engines may throw their own error type before returning HTTP.
                     throw ManifestRequestUnavailable()
                 }

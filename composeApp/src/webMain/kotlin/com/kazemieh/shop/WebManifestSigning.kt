@@ -3,6 +3,7 @@ package com.kazemieh.shop
 import com.kazemieh.config.capabilities.ManifestSignatureVerifier
 import com.kazemieh.config.capabilities.SignedManifestRequestOptions
 import io.ktor.client.fetchOptions
+import io.ktor.client.request.HttpRequestBuilder
 import kotlinx.browser.window
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.await
@@ -13,8 +14,14 @@ internal fun webManifestSigningModule() = module {
     single<ManifestSignatureVerifier> { WebManifestVerifier }
     bundledManifestSigningTrust?.let { trust -> single { trust } }
     single<SignedManifestRequestOptions> {
-        SignedManifestRequestOptions { request ->
-            request.fetchOptions { asDynamic().cache = "no-store" }
+        object : SignedManifestRequestOptions {
+            override fun configure(request: HttpRequestBuilder) {
+                request.fetchOptions { asDynamic().cache = "no-store" }
+            }
+
+            // Ktor 3.3.3 wraps a rejected browser fetch in Kotlin Error with the rejection as its cause.
+            override fun isEngineConnectionFailure(error: Throwable): Boolean =
+                error is Error && error.message == "Fail to fetch" && error.cause != null
         }
     }
 }

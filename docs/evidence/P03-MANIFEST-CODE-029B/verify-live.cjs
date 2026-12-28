@@ -155,10 +155,19 @@ function checkSignature(mode, result, publicKey, keyId, commerce) {
   return { ...payload, integrity };
 }
 
-async function run() {
+async function withWordPressFixture(test) {
   docker(['network', 'create', network]);
   try {
     const versions = await provision();
+    return await test({ origin, versions, php, createKey, configure, setFeatures });
+  } finally {
+    docker(['rm', '-f', '-v', wp, db], undefined, true);
+    docker(['network', 'rm', network], undefined, true);
+  }
+}
+
+async function run() {
+  await withWordPressFixture(async ({ versions }) => {
     const key1 = createKey('fixture-v1');
     const key2 = createKey('fixture-v2');
     php(`file_put_contents('${lockbox}/invalid.key', str_repeat('A', 86));`);
@@ -212,13 +221,14 @@ async function run() {
       bridge: sha256('packed-bridge.zip'), theme: sha256('packed-theme.zip') },
     publicFixtureKeys: { 'fixture-v1': key1, 'fixture-v2': key2 }, rows, examples }, null, 2));
     if (baseline && rows.some(row => row.hasIntegrity === false)) process.exitCode = 1;
-  } finally {
-    docker(['rm', '-f', '-v', wp, db], undefined, true);
-    docker(['network', 'rm', network], undefined, true);
-  }
+  });
 }
 
-run().catch(error => {
-  console.error(error.stack || error.message);
-  process.exitCode = 1;
-});
+module.exports = { withWordPressFixture, canonical };
+
+if (require.main === module) {
+  run().catch(error => {
+    console.error(error.stack || error.message);
+    process.exitCode = 1;
+  });
+}
