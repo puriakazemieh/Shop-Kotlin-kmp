@@ -48,7 +48,7 @@ P08-PWA-CODE-008
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P08 / PWA / CODE
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: BOTH
@@ -131,4 +131,15 @@ logout سپس offline داده خصوصی نشان ندهد
 - Manual tester/date/result: AI / 2026-09-08 / PASS
 - Evidence paths: docs/evidence/P08-PWA-CODE-008/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: خروج و انقضای نشست در Web همهٔ Cache Storage همان origin را پاک می‌کند. باید cache خصوصی و نشست tenant جاری پاک شوند و cache سایت دیگر در همان origin حفظ شود.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P08-PWA-CODE-008/logout-recheck.md)

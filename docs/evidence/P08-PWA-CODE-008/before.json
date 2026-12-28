@@ -1,0 +1,17 @@
+{
+  "browser": "153.0.8010.36",
+  "build": "compiled PWA",
+  "signal": "existing browser sign-out event",
+  "before": [
+    "carmilla-cache-local-default-v12",
+    "compose_web_resources_cache",
+    "second-product-fixture-cache"
+  ],
+  "after": [
+    "carmilla-cache-local-default-v12",
+    "compose_web_resources_cache",
+    "second-product-fixture-cache"
+  ],
+  "neighboringCacheRemoved": false,
+  "currentPrivateMarkerRetained": true
+}
