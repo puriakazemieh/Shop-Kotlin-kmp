@@ -17,6 +17,7 @@ class ShopApplication : Application() {
             installedAppVersion = BuildConfig.VERSION_NAME
         ) {
             androidContext(this@ShopApplication)
+            modules(androidManifestSigningModule())
         }
     }
 }

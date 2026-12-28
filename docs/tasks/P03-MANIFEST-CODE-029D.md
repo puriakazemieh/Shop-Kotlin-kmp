@@ -1,6 +1,6 @@
 # P03-MANIFEST-CODE-029D — verifier در Android و Desktop/JVM
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P03 / MANIFEST / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: AI
@@ -12,5 +12,9 @@
 
 verifier مصوب 029A را با کتابخانهٔ تثبیت‌شده در ورودی‌های Android و Desktop/JVM وصل کن. تغییر به source setهای همین دو هدف، تنظیمات ضروری راه‌اندازی و آزمون‌های مربوط محدود است.
 
-- [ ] بیلد واقعی Android روی حداقل API پشتیبانی‌شده در محیط آزمون، و بیلد Desktop/JVM روی میزبان نماینده، fixture معتبر را بپذیرند و پاسخ فاقد امضا یا با امضای نامعتبر را رد کنند.
-- [ ] خروجی build، مشخصات شبیه‌ساز و میزبان، مسیر bootstrap، اثر انگشت بیلد و نتیجهٔ مثبت و منفی در `docs/evidence/P03-MANIFEST-CODE-029D/` ثبت شوند.
+- [x] APK واقعی روی Android API 24 و API 31 و تصویر اجرایی Desktop/JVM روی Windows پاسخ معتبر را پذیرفتند. پاسخ فاقد امضا و پاسخ دست‌کاری‌شده در هر سه محیط به حالت امن منتهی شدند.
+- [x] خروجی build، مشخصات شبیه‌ساز و میزبان، مسیر bootstrap، اثر انگشت بیلد و نتیجهٔ مثبت و منفی در [شواهد 029D](../evidence/P03-MANIFEST-CODE-029D/summary.md) ثبت شدند.
+
+## Completion record
+
+در ۲۸ دسامبر ۲۰۲۶، کارت پس از تأیید پیش‌نیاز `029C` از `READY` به `DONE` رسید. شش بررسی HTTP و UI روی Android، سه بررسی HTTP و UI روی Desktop و پنج آزمون JVM پاس شدند. تصویر اجرایی Windows با JAR خروجی Compose و `jpackage` ساخته شد. [گزارش و محدودیت‌های اجرا](../evidence/P03-MANIFEST-CODE-029D/summary.md)

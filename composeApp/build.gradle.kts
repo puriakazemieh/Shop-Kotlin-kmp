@@ -1,5 +1,8 @@
 import groovy.json.JsonSlurper
+import groovy.json.JsonOutput
 import com.android.build.api.dsl.androidLibrary
+import java.net.URI
+import java.util.Base64
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -8,6 +11,58 @@ plugins {
 }
 
 val desktopAndWebVersion = "1.0.0"
+
+val nativeManifestTrustFile = providers.gradleProperty("carmillaManifestTrustFile").map { rootProject.file(it) }
+val generateNativeManifestTrust by tasks.registering {
+    val output = layout.buildDirectory.dir("generated/source/manifestTrust/kotlin")
+    inputs.files(nativeManifestTrustFile).withPathSensitivity(PathSensitivity.NONE)
+    inputs.property("bundled", nativeManifestTrustFile.isPresent)
+    outputs.dir(output)
+
+    doLast {
+        val source = nativeManifestTrustFile.orNull?.let { file ->
+            val record = JsonSlurper().parse(file) as? Map<*, *> ?: error("Invalid Manifest trust record.")
+            require(record.keys == setOf("backendProfile", "tenantId", "origin", "keySetVersion", "keys")) {
+                "Manifest trust record must contain only the documented public fields."
+            }
+            val backend = record["backendProfile"]
+            require(backend in setOf("WORDPRESS", "SPRING")) { "Invalid Manifest trust backend." }
+            val tenant = record["tenantId"] as? String
+            val version = record["keySetVersion"] as? String
+            require(!tenant.isNullOrBlank() && !version.isNullOrBlank()) { "Invalid Manifest trust tenant or version." }
+            val origin = URI(record["origin"] as? String ?: error("Invalid Manifest trust origin."))
+            require(origin.scheme in setOf("http", "https") && origin.host != null && origin.userInfo == null &&
+                origin.rawPath in setOf("", "/") && origin.rawQuery == null && origin.rawFragment == null &&
+                (origin.port == -1 || origin.port in 1..65535)) { "Invalid Manifest trust origin." }
+            val keys = record["keys"] as? Map<*, *> ?: error("Invalid Manifest trust pins.")
+            require(keys.isNotEmpty()) { "At least one Manifest trust pin is required." }
+            val pins = keys.entries.associate { (id, value) ->
+                require(id is String && id.matches(Regex("[A-Za-z0-9._-]{1,64}"))) { "Invalid Manifest trust key ID." }
+                require(value is String && value.matches(Regex("[A-Za-z0-9_-]{43}"))) { "Invalid Manifest public key." }
+                val publicKey = Base64.getUrlDecoder().decode(value)
+                require(publicKey.size == 32 && Base64.getUrlEncoder().withoutPadding().encodeToString(publicKey) == value) {
+                    "Invalid Manifest public key."
+                }
+                id to value
+            }.toSortedMap()
+            fun literal(value: String) = JsonOutput.toJson(value).replace("$", "\\$")
+            val entries = pins.entries.joinToString { (id, key) -> "${literal(id)} to ${literal(key)}" }
+            "ManifestSigningTrust(BackendKind.$backend, ${literal(tenant)}, ${literal(origin.toString())}, ${literal(version)}, mapOf($entries))"
+        } ?: "null"
+        val target = output.get().file("com/kazemieh/shop/BundledManifestSigningTrust.kt").asFile
+        target.parentFile.mkdirs()
+        target.writeText(
+            """
+            package com.kazemieh.shop
+
+            import com.kazemieh.config.capabilities.BackendKind
+            import com.kazemieh.config.capabilities.ManifestSigningTrust
+
+            internal val bundledManifestSigningTrust: ManifestSigningTrust? = $source
+            """.trimIndent() + "\n"
+        )
+    }
+}
 
 val generateProductSpecs by tasks.registering {
     val inputFile = rootProject.file("tools/build-config/products.json")
@@ -114,9 +169,11 @@ kotlin {
         namespace = "com.kazemieh.shop"
     }
     sourceSets {
+        androidMain { kotlin.srcDir(generateNativeManifestTrust.map { it.outputs.files.singleFile }) }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
             implementation(libs.koin.android)
+            implementation(libs.tink.android)
         }
         commonMain { kotlin.srcDir(generateProductSpecs.map { it.outputs.files.singleFile }) }
         commonMain.dependencies {
@@ -169,6 +226,7 @@ kotlin {
 
         }
 
+        jvmMain { kotlin.srcDir(generateNativeManifestTrust.map { it.outputs.files.singleFile }) }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
@@ -196,6 +254,7 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
+            modules("jdk.crypto.ec")
             packageName = "com.kazemieh.shop"
             packageVersion = desktopAndWebVersion
         }

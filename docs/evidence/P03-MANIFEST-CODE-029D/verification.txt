@@ -1,0 +1,53 @@
+2026-12-28 · Windows 11, build 26100 · Temurin 17.0.17 · feature · baseline 7a7673a7
+
+Android APK
+> Task :androidApp:packageWordpressDebug
+> Task :androidApp:assembleWordpressDebug
+APK: androidApp/build/outputs/apk/wordpress/debug/androidApp-wordpress-debug.apk
+Application ID: com.kazemieh.shop.qa029d · version 1.0 · minSdk 24 · targetSdk 36
+SHA-256: 03807EBEA9914051AD9C81077B437900324CFD16E15C6681243B28B1B6C67EFD
+
+Android Emulator 37.3.10 build 16970787 · WHPX · software renderer
+API 24: Android/sdk_phone_x86_64/generic_x86_64:7.0/NYC/4174735:userdebug/test-keys
+System image: x86_64-24_r08.zip, SHA-1 f6559e1949a5879f31a9662f4f0e50ad60181684 (Google SDK metadata)
+Initial run after first boot: valid HTTP 200, safe-mode banner observed. Retested below after the emulator stabilized.
+API 24 retest (installed APK above, three force-stop and start cycles)
+PASS valid HTTP=200 safe-mode=False
+PASS unsigned HTTP=200 safe-mode=True
+PASS invalid HTTP=200 safe-mode=True
+
+API 31: Android/sdk_phone64_x86_64/emulator64_x86_64:12/SE1A.220826.006.A1/10064458:userdebug/test-keys
+API 31 (same installed APK, three force-stop and start cycles)
+PASS valid HTTP=200 safe-mode=False
+PASS unsigned HTTP=200 safe-mode=True
+PASS invalid HTTP=200 safe-mode=True
+
+Fixture HTTP log matched to the Android launches
+{"utc":"2026-12-28T14:05:35.315Z","mode":"valid","status":200,"fixtureSignatureValid":true}
+{"utc":"2026-12-28T14:05:37.772Z","mode":"unsigned","status":200,"fixtureSignatureValid":false}
+{"utc":"2026-12-28T14:05:40.193Z","mode":"invalid","status":200,"fixtureSignatureValid":false}
+{"utc":"2026-12-28T14:09:44.356Z","mode":"valid","status":200,"fixtureSignatureValid":true}
+{"utc":"2026-12-28T14:09:50.689Z","mode":"unsigned","status":200,"fixtureSignatureValid":false}
+{"utc":"2026-12-28T14:09:56.272Z","mode":"invalid","status":200,"fixtureSignatureValid":false}
+
+Desktop Windows/JVM
+Compose createDistributable: downloadWix failed its onlyIf predicate in the initial combined run.
+Offline retry excluding downloadWix: unzipWix lacked wix311.zip and checkRuntime lacked the 1.10.0 JDK version probe.
+The focused Compose JVM suite ran in the retry: ManifestSigningBootstrapTest 5 tests, 0 failures, 0 errors, 0 skipped.
+The application image was produced by Gradle's Windows uber JAR task and jpackage app-image mode with the installed Temurin JDK 17.
+> Task :composeApp:packageUberJarForCurrentOS
+BUILD SUCCESSFUL in 1m 22s
+244 actionable tasks: 32 executed, 212 up-to-date
+jpackage 17.0.17 app-image: exit 0
+Bundled runtime JAVA_VERSION=17.0.17, jdk.crypto.ec present
+SHA-256 com.kazemieh.shop.exe: 442BD775DB104234B44642C2126A01895A392654CBE455EB18601E8883B548A4
+SHA-256 app/composeApp.jar: B10CA7FEE5A72F5E8370101552E25377B352AD5F3B11621CDB85F367AA15D1FF
+SHA-256 runtime/lib/modules: 1FEA7F49B4C4CFDD057EC9161B1300667F9942DA07699936D5F4DF006C629CC2
+
+Desktop packaged launcher, fresh process for each case
+{"utc":"2026-12-28T14:18:34.376Z","mode":"valid","status":200,"fixtureSignatureValid":true}
+PASS valid: safe-mode banner absent, shopping cart navigation present (desktop-valid.jpg)
+{"utc":"2026-12-28T14:19:31.345Z","mode":"unsigned","status":200,"fixtureSignatureValid":false}
+PASS unsigned: safe-mode banner present, shopping cart navigation absent (desktop-unsigned.jpg)
+{"utc":"2026-12-28T14:19:47.967Z","mode":"invalid","status":200,"fixtureSignatureValid":false}
+PASS invalid: safe-mode banner present, shopping cart navigation absent (desktop-invalid.jpg)

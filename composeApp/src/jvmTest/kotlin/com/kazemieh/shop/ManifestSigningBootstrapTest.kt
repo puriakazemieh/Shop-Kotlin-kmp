@@ -23,9 +23,6 @@ import com.sun.net.httpserver.HttpServer
 import io.ktor.client.HttpClient
 import java.io.File
 import java.net.InetSocketAddress
-import java.security.KeyFactory
-import java.security.Signature
-import java.security.spec.X509EncodedKeySpec
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.runBlocking
 import kotlinx.io.IOException
@@ -232,7 +229,7 @@ class ManifestSigningBootstrapTest {
         cache: InMemoryLastKnownGoodManifestCache? = null,
         tenantId: String = tenant,
         signingTrust: ManifestSigningTrust = trust(),
-        adapter: ManifestSignatureVerifier? = jcaFixtureVerifier,
+        adapter: ManifestSignatureVerifier? = DesktopManifestVerifier,
         backendProfile: BackendProfile = profile,
         http: HttpClient? = null,
     ) : AutoCloseable {
@@ -276,14 +273,4 @@ class ManifestSigningBootstrapTest {
     private fun body(id: String): String = cases.getValue(id).getValue("payload").toString()
     private fun JsonObject.text(name: String): String = getValue(name).jsonPrimitive.content
 
-    private val jcaFixtureVerifier = ManifestSignatureVerifier { bytes, signature, rawKey ->
-        // RFC 8410 SubjectPublicKeyInfo header for an Ed25519 public key.
-        val header = byteArrayOf(48, 42, 48, 5, 6, 3, 43, 101, 112, 3, 33, 0)
-        val key = KeyFactory.getInstance("Ed25519").generatePublic(X509EncodedKeySpec(header + rawKey))
-        Signature.getInstance("Ed25519").run {
-            initVerify(key)
-            update(bytes)
-            verify(signature)
-        }
-    }
 }

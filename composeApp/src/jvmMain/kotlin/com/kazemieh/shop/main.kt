@@ -14,7 +14,9 @@ fun main(args: Array<String>) = application {
     val sku = System.getProperty("brand")?.takeIf { it.isNotBlank() } ?: "carmila"
     val apiOverride = System.getProperty("api")?.takeIf { it.isNotBlank() }
     
-    initKoin(sku = sku, apiBaseUrlOverride = apiOverride)
+    initKoin(sku = sku, apiBaseUrlOverride = apiOverride) {
+        modules(desktopManifestSigningModule())
+    }
 
     // Handle deep link from arguments (if app was launched with URI)
     args.firstOrNull()?.let { handleUri(it) }
