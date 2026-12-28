@@ -1,0 +1,427 @@
+{
+  "baseline": false,
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "sodium": "1.0.18",
+    "woocommerce": "8.9.3",
+    "database": "10.6.28-MariaDB-ubu2204"
+  },
+  "archiveSha256": {
+    "bridge": "59527ceeca2ac6b15bb60bd16b2d063e072b8b0d82cf2a723a315cd4f52a9569",
+    "theme": "48b706769607108497b348cf605b42beb249cabbec90451a0a7b86c2f5923b17"
+  },
+  "publicFixtureKeys": {
+    "fixture-v1": "jdn03I0DW2isAwPIFaNUx3bnWH2eXuNIWiHUwdiG9a0",
+    "fixture-v2": "bW72YshK_edfKkyyDuueE0fx3iGCjE_jHwmfyTHzvNY"
+  },
+  "rows": [
+    {
+      "mode": "theme",
+      "name": "unsigned before opt-in",
+      "status": 200,
+      "etag": "\"ae08a1b9afb4007586cd2aac52c7d1b463a1d6f109cd458f891e3bcd50b00600\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 694
+    },
+    {
+      "mode": "theme",
+      "name": "signed response",
+      "status": 200,
+      "etag": "\"02f9e9be92de343b6f98578fa30a96eaaaa849532a9e047cab39465e6ba8dab8\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 852,
+      "verified": true,
+      "keyId": "fixture-v1",
+      "commerce": true
+    },
+    {
+      "mode": "theme",
+      "name": "matching signed ETag",
+      "status": 304,
+      "etag": "\"02f9e9be92de343b6f98578fa30a96eaaaa849532a9e047cab39465e6ba8dab8\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 0
+    },
+    {
+      "mode": "theme",
+      "name": "partial representation rejected",
+      "status": 400,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 46
+    },
+    {
+      "mode": "theme",
+      "name": "feature toggle",
+      "status": 200,
+      "etag": "\"50578d4ab438b85706dd9332f23a7a5a6af2072b954e766eec991c4c579176ad\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 855,
+      "verified": true,
+      "keyId": "fixture-v1",
+      "commerce": false
+    },
+    {
+      "mode": "theme",
+      "name": "rotated key",
+      "status": 200,
+      "etag": "\"46ea75aab1bd8729f94708014872aab82036aa59064c14dd9182c5f733ce4530\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 855,
+      "verified": true,
+      "keyId": "fixture-v2",
+      "commerce": false
+    },
+    {
+      "mode": "theme",
+      "name": "matching rotated ETag",
+      "status": 304,
+      "etag": "\"46ea75aab1bd8729f94708014872aab82036aa59064c14dd9182c5f733ce4530\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 0
+    },
+    {
+      "mode": "theme",
+      "name": "missing key",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "theme",
+      "name": "invalid key material",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "theme",
+      "name": "wrong origin",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "theme",
+      "name": "wrong tenant",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "plugin",
+      "name": "unsigned before opt-in",
+      "status": 200,
+      "etag": "\"55f37d1ebd661ecd7699fb3a4974ec11f6918a1a5b207a19d950468fb65a1e53\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 706
+    },
+    {
+      "mode": "plugin",
+      "name": "signed response",
+      "status": 200,
+      "etag": "\"f0e16361299d290f1b9f859364c8ef40caa4a961dc73e5f39ee11404e8445c90\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 864,
+      "verified": true,
+      "keyId": "fixture-v1",
+      "commerce": true
+    },
+    {
+      "mode": "plugin",
+      "name": "matching signed ETag",
+      "status": 304,
+      "etag": "\"f0e16361299d290f1b9f859364c8ef40caa4a961dc73e5f39ee11404e8445c90\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 0
+    },
+    {
+      "mode": "plugin",
+      "name": "partial representation rejected",
+      "status": 400,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 46
+    },
+    {
+      "mode": "plugin",
+      "name": "feature toggle",
+      "status": 200,
+      "etag": "\"e3386ec200321e3dc90eee71ea006c365127d6364711d85262d4142634465db1\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 867,
+      "verified": true,
+      "keyId": "fixture-v1",
+      "commerce": false
+    },
+    {
+      "mode": "plugin",
+      "name": "rotated key",
+      "status": 200,
+      "etag": "\"b26f07afea1719d95d5691acb6e616ba26430a2a8b73ffb64aaaee57d77866f1\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 867,
+      "verified": true,
+      "keyId": "fixture-v2",
+      "commerce": false
+    },
+    {
+      "mode": "plugin",
+      "name": "matching rotated ETag",
+      "status": 304,
+      "etag": "\"b26f07afea1719d95d5691acb6e616ba26430a2a8b73ffb64aaaee57d77866f1\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 0
+    },
+    {
+      "mode": "plugin",
+      "name": "missing key",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "plugin",
+      "name": "invalid key material",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "plugin",
+      "name": "wrong origin",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "plugin",
+      "name": "wrong tenant",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "co-install",
+      "name": "unsigned before opt-in",
+      "status": 200,
+      "etag": "\"772c4d747976f58397ac0170c860a0a27f73057f626de0f8cb4de2985207f40f\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 707
+    },
+    {
+      "mode": "co-install",
+      "name": "signed response",
+      "status": 200,
+      "etag": "\"cb1e2ee01e3aa2705b3cce62eb46f0152f24101662b1b43367876ed7bd11b0e0\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 865,
+      "verified": true,
+      "keyId": "fixture-v1",
+      "commerce": true
+    },
+    {
+      "mode": "co-install",
+      "name": "matching signed ETag",
+      "status": 304,
+      "etag": "\"cb1e2ee01e3aa2705b3cce62eb46f0152f24101662b1b43367876ed7bd11b0e0\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 0
+    },
+    {
+      "mode": "co-install",
+      "name": "partial representation rejected",
+      "status": 400,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 46
+    },
+    {
+      "mode": "co-install",
+      "name": "feature toggle",
+      "status": 200,
+      "etag": "\"deabba056e948082702257fbb8afea79e5cdc92473d7c52c3dc328eb532c1b2c\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 868,
+      "verified": true,
+      "keyId": "fixture-v1",
+      "commerce": false
+    },
+    {
+      "mode": "co-install",
+      "name": "rotated key",
+      "status": 200,
+      "etag": "\"9b1468ff4ffa1ee8d30805033f3df547d0d445e57ebf83729a502d2f50332b04\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 868,
+      "verified": true,
+      "keyId": "fixture-v2",
+      "commerce": false
+    },
+    {
+      "mode": "co-install",
+      "name": "matching rotated ETag",
+      "status": 304,
+      "etag": "\"9b1468ff4ffa1ee8d30805033f3df547d0d445e57ebf83729a502d2f50332b04\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 0
+    },
+    {
+      "mode": "co-install",
+      "name": "missing key",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "co-install",
+      "name": "invalid key material",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "co-install",
+      "name": "wrong origin",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    },
+    {
+      "mode": "co-install",
+      "name": "wrong tenant",
+      "status": 503,
+      "etag": null,
+      "cache": "no-store",
+      "bytes": 39
+    }
+  ],
+  "examples": {
+    "theme": {
+      "schemaVersion": 1,
+      "manifestVersion": "2026.12.29",
+      "backendProfile": "WORDPRESS",
+      "hostMode": "theme",
+      "providerMetadata": {
+        "mode": "theme",
+        "backendProfile": "WORDPRESS",
+        "kernelVersion": "1.0.0",
+        "themeVersion": "0.8.0",
+        "pluginVersion": null,
+        "wooCommerceActive": true,
+        "activeTheme": "Carmilla"
+      },
+      "tenantId": "fixture-wp-029b",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T12:00:00+00:00",
+      "expiresAt": "2026-12-29T12:00:00+00:00",
+      "features": {
+        "content.blog": true,
+        "commerce.core": true,
+        "commerce.physical": true,
+        "commerce.digital": true,
+        "academy.core": false,
+        "academy.quiz": false,
+        "academy.certificate": false,
+        "clinic.booking": false,
+        "clinic.messaging": false,
+        "psych.tests": false,
+        "wallet": false,
+        "admin.mobile": false
+      },
+      "integrity": {
+        "algorithm": "Ed25519",
+        "keyId": "fixture-v1",
+        "signature": "vllxmFs-5Cu429DjNnehuepgwnp-JBzmHel6f4ABHg9vVy5oVyi_buMNxSDDYSw7rz6Vicze5LOG131JdCygDg"
+      }
+    },
+    "plugin": {
+      "schemaVersion": 1,
+      "manifestVersion": "2026.12.29",
+      "backendProfile": "WORDPRESS",
+      "hostMode": "plugin",
+      "providerMetadata": {
+        "mode": "plugin",
+        "backendProfile": "WORDPRESS",
+        "kernelVersion": "1.0.0",
+        "themeVersion": null,
+        "pluginVersion": "1.0.0",
+        "wooCommerceActive": true,
+        "activeTheme": "Twenty Twenty-Four"
+      },
+      "tenantId": "fixture-wp-029b",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T12:00:00+00:00",
+      "expiresAt": "2026-12-29T12:00:00+00:00",
+      "features": {
+        "content.blog": true,
+        "commerce.core": true,
+        "commerce.physical": true,
+        "commerce.digital": true,
+        "academy.core": false,
+        "academy.quiz": false,
+        "academy.certificate": false,
+        "clinic.booking": false,
+        "clinic.messaging": false,
+        "psych.tests": false,
+        "wallet": false,
+        "admin.mobile": false
+      },
+      "integrity": {
+        "algorithm": "Ed25519",
+        "keyId": "fixture-v1",
+        "signature": "NIv6h0NjG1YBr-BYhEog_LZzwxrLSEF_AiX0BOFgb0r6sdRh6PGmL4fEmTtZcIz-nptw9VYHVsV4d9wTNVapAQ"
+      }
+    },
+    "co-install": {
+      "schemaVersion": 1,
+      "manifestVersion": "2026.12.29",
+      "backendProfile": "WORDPRESS",
+      "hostMode": "co-install",
+      "providerMetadata": {
+        "mode": "co-install",
+        "backendProfile": "WORDPRESS",
+        "kernelVersion": "1.0.0",
+        "themeVersion": "0.8.0",
+        "pluginVersion": "1.0.0",
+        "wooCommerceActive": true,
+        "activeTheme": "Carmilla"
+      },
+      "tenantId": "fixture-wp-029b",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T12:00:00+00:00",
+      "expiresAt": "2026-12-29T12:00:00+00:00",
+      "features": {
+        "content.blog": true,
+        "commerce.core": true,
+        "commerce.physical": true,
+        "commerce.digital": true,
+        "academy.core": false,
+        "academy.quiz": false,
+        "academy.certificate": false,
+        "clinic.booking": false,
+        "clinic.messaging": false,
+        "psych.tests": false,
+        "wallet": false,
+        "admin.mobile": false
+      },
+      "integrity": {
+        "algorithm": "Ed25519",
+        "keyId": "fixture-v1",
+        "signature": "-0xwJAWpL3W8q9O1hat7prHoqZmFXp7oO9jrdZ5DdV1DZSGfWH79SbrswLNUD-C5e6yInPcN4Py6EW6in4JhCA"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "baseline": true,
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "sodium": "1.0.18",
+    "woocommerce": "8.9.3",
+    "database": "10.6.28-MariaDB-ubu2204"
+  },
+  "archiveSha256": {
+    "bridge": "9926e45410d85a92b55792665e75087f84749698d85b8b5966d31f8a92a5f4e3",
+    "theme": "4dd030cd3f68eb98675928f847bdfaed538c0640213f7e081a95953ebbbf4067"
+  },
+  "publicFixtureKeys": {
+    "fixture-v1": "ripA-3vnmkmENDs2b5kTaHb0nVuHLKHigVxMxr2Orgw",
+    "fixture-v2": "2Yx0sH2C-QlA5dciFaPyLce9YB1hGJ9fq1KJ4j2oerI"
+  },
+  "rows": [
+    {
+      "mode": "theme",
+      "name": "unsigned before opt-in",
+      "status": 200,
+      "etag": "\"ae08a1b9afb4007586cd2aac52c7d1b463a1d6f109cd458f891e3bcd50b00600\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 694
+    },
+    {
+      "mode": "theme",
+      "name": "signed response",
+      "status": 200,
+      "etag": "\"ae08a1b9afb4007586cd2aac52c7d1b463a1d6f109cd458f891e3bcd50b00600\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 694,
+      "hasIntegrity": false
+    },
+    {
+      "mode": "plugin",
+      "name": "unsigned before opt-in",
+      "status": 200,
+      "etag": "\"55f37d1ebd661ecd7699fb3a4974ec11f6918a1a5b207a19d950468fb65a1e53\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 706
+    },
+    {
+      "mode": "plugin",
+      "name": "signed response",
+      "status": 200,
+      "etag": "\"55f37d1ebd661ecd7699fb3a4974ec11f6918a1a5b207a19d950468fb65a1e53\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 706,
+      "hasIntegrity": false
+    },
+    {
+      "mode": "co-install",
+      "name": "unsigned before opt-in",
+      "status": 200,
+      "etag": "\"772c4d747976f58397ac0170c860a0a27f73057f626de0f8cb4de2985207f40f\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 707
+    },
+    {
+      "mode": "co-install",
+      "name": "signed response",
+      "status": 200,
+      "etag": "\"772c4d747976f58397ac0170c860a0a27f73057f626de0f8cb4de2985207f40f\"",
+      "cache": "no-cache, max-age=0, must-revalidate",
+      "bytes": 707,
+      "hasIntegrity": false
+    }
+  ],
+  "examples": {}
+}

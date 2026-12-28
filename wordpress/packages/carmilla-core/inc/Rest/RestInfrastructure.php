@@ -303,12 +303,49 @@ class RestInfrastructure {
      */
     public static function get_manifest_response( $request = null ) {
         $payload = self::get_manifest_payload();
-        $etag    = '"' . hash( 'sha256', function_exists( 'wp_json_encode' ) ? wp_json_encode( $payload ) : json_encode( $payload ) ) . '"';
+        $signing_enabled = defined( 'CARMILLA_MANIFEST_SIGNERS' );
+        if ( $signing_enabled ) {
+            if ( $request instanceof \WP_REST_Request ) {
+                foreach ( [ '_fields', '_embed', '_envelope', '_jsonp' ] as $parameter ) {
+                    if ( $request->has_param( $parameter ) ) {
+                        $error = new \WP_REST_Response( [ 'code' => 'MANIFEST_REPRESENTATION_UNSUPPORTED' ], 400 );
+                        $error->header( 'Cache-Control', 'no-store' );
+                        return $error;
+                    }
+                }
+            }
+            try {
+                require_once __DIR__ . '/ManifestSigner.php';
+                $payload['integrity'] = ManifestSigner::sign( $payload );
+                $body = wp_json_encode( $payload, JSON_HEX_TAG );
+                if ( ! is_string( $body ) ) {
+                    throw new \RuntimeException( 'Manifest encoding failed.' );
+                }
+            } catch ( \Throwable $exception ) {
+                $error = new \WP_REST_Response( [ 'code' => 'MANIFEST_SIGNING_UNAVAILABLE' ], 503 );
+                $error->header( 'Cache-Control', 'no-store' );
+                return $error;
+            }
+        } else {
+            $body = function_exists( 'wp_json_encode' ) ? wp_json_encode( $payload ) : json_encode( $payload );
+        }
+        $etag = '"' . hash( 'sha256', $body ) . '"';
 
         $not_modified = is_object( $request ) && method_exists( $request, 'get_header' ) && $request->get_header( 'if-none-match' ) === $etag;
         $response     = new \WP_REST_Response( $not_modified ? null : $payload, $not_modified ? 304 : 200 );
         $response->header( 'ETag', $etag );
         $response->header( 'Cache-Control', 'no-cache, max-age=0, must-revalidate' );
+        if ( $signing_enabled && ! $not_modified && $request instanceof \WP_REST_Request && 'GET' === $request->get_method() ) {
+            // Serve the same JSON bytes that were used to calculate the strong ETag.
+            add_filter( 'rest_pre_serve_request', static function ( $served, $result, $current_request ) use ( $request, $response, $body ) {
+                if ( $served || $current_request !== $request || $result !== $response || 200 !== $result->get_status() ) {
+                    return $served;
+                }
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The fixed response body is JSON encoded with JSON_HEX_TAG above.
+                echo $body;
+                return true;
+            }, 10, 3 );
+        }
         return $response;
     }
 

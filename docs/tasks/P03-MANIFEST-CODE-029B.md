@@ -1,6 +1,6 @@
 # P03-MANIFEST-CODE-029B — انتشار Manifest امضاشده در WordPress
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P03 / MANIFEST / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: AI
@@ -14,10 +14,14 @@
 
 ## پذیرش و شواهد
 
-- [ ] fixture قرارداد با پاسخ صادرشده و امضای قابل اعتبارسنجی تطبیق داده شود. نبود پیکربندی لازم یا خطای امضا در محیطی که امضا اجباری است به پاسخ خطای تعریف‌شده در 029A برسد.
-- [ ] در WordPress واقعی، Theme-only، Plugin-only و co-install هر سه پاسخ معتبر `200` بدهند. درخواست شرطی، تغییر قابلیت و تعویض کلید آزمایشی مطابق سیاست ETag در 029A آزموده شوند.
-- [ ] نمونه‌های مصنوعی HTTP، فرمان‌ها، نتیجه و نسخهٔ بسته‌ها در `docs/evidence/P03-MANIFEST-CODE-029B/` ثبت شوند.
+- [x] بایت‌های canonical با fixture قرارداد تطبیق داده شدند و امضای پاسخ واقعی با verifier مستقل معتبر بود. فقدان یا نامعتبر بودن کلید و ناهماهنگی origin یا tenant با `503` و `no-store` پاسخ داده شدند.
+- [x] در WordPress واقعی، Theme-only، Plugin-only و co-install هر کدام ۱۱/۱۱ بررسی پاس شدند. `304`، تغییر قابلیت و گردش کلید با ETag جدید تأیید شدند.
+- [x] نمونه‌های مصنوعی HTTP، فرمان‌ها، نتیجه و اثر انگشت بسته‌ها در [شواهد 029B](../evidence/P03-MANIFEST-CODE-029B/summary.md) ثبت شدند.
 
 ## بازگشت
 
 نسخه و پیکربندی قبلی endpoint را مطابق ترتیب rollout مصوب برگردان و سناریوی سازگاری و وضعیت امن کلاینت را بررسی کن.
+
+## Completion record
+
+در ۲۸ دسامبر ۲۰۲۶، کارت پس از تأیید پیش‌نیاز `029A` از `READY` به `DONE` رسید. ۳۳/۳۳ بررسی HTTP، تطبیق canonical، PHP lint، smoke دسترسی و Plugin Check پاس شدند. سیاست اعتبارسنجی کلاینت در کارت `029C` باقی است. [گزارش آزمون](../evidence/P03-MANIFEST-CODE-029B/summary.md)

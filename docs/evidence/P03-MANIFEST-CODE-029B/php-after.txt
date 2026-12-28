@@ -1,0 +1,17 @@
+No syntax errors detected in wordpress/packages/carmilla-core/inc/Rest/ManifestSigner.php
+No syntax errors detected in wordpress/packages/carmilla-core/inc/Rest/RestInfrastructure.php
+PASS valid-wordpress: canonical bytes match 029A fixture
+PASS valid-spring-contract: canonical bytes match 029A fixture
+PASS missing-integrity: canonical bytes match 029A fixture
+PASS changed-feature: canonical bytes match 029A fixture
+PASS untrusted-key-for-profile: canonical bytes match 029A fixture
+PASS wrong-tenant: canonical bytes match 029A fixture
+PASS wrong-profile: canonical bytes match 029A fixture
+PASS canonical encoding probe
+PASS: v1 wire IDs, boolean values, fail-closed defaults, feature-off and internal alias isolation.
+PASS  Blog route maps to content.blog
+PASS  Auth route remains available
+PASS  Enabled feature reaches its callback
+PASS  Disabled feature returns FEATURE_DISABLED
+PASS  Disabled feature uses HTTP 403
+ALL PASSED
