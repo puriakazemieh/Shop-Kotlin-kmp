@@ -1,0 +1,21 @@
+{
+  "browser": "153.0.8010.36",
+  "preview": "non-loopback hostname mapped to loopback HTTP server",
+  "observations": [
+    {
+      "query": "",
+      "manifest": "./manifest-wp.json",
+      "config": "/app-config-wp.json",
+      "backend": "WORDPRESS",
+      "sku": "carmila"
+    },
+    {
+      "query": "?api=spring",
+      "manifest": "./manifest-spring.json",
+      "config": "/app-config-spring.json",
+      "backend": "SPRING",
+      "sku": "atris"
+    }
+  ],
+  "backendChangedByQuery": true
+}

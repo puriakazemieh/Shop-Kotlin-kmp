@@ -48,7 +48,7 @@ P08-PWA-CODE-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P08 / PWA / CODE
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: AI
@@ -135,4 +135,15 @@ app-config.json از BuildSpec دارای backend، originهای مجاز، tena
 - Manual tester/date/result: User / 2026-10-13 / PASS — WordPress data and remote configuration reviewed after service-worker refresh.
 - Evidence paths: docs/evidence/P08-PWA-CODE-003/summary.md
 - Remaining risks/blockers: None for this task; separate production/staging release controls remain out of scope.
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: انتخاب پروفایل در `pwa-bootstrap.js` همچنان با پارامتر `api` انجام می‌شود. تولید تنظیمات نیز SKU و auth host محلی ثابت دارد. دادهٔ BuildSpec مورد اعتماد باید در مسیر release تعیین‌کننده باشد.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P08-PWA-CODE-003/trusted-profile-blocker.md)
