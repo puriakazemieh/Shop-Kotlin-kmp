@@ -1,6 +1,6 @@
 # P08-PWA-CODE-003A — تولید هویت و تنظیمات Web/PWA از BuildSpec
 
-- Status: READY
+- Status: DONE
 - Size: M
 - Depends on: P08-PWA-CODE-002
 - Blocks: P08-PWA-CODE-003B
@@ -12,3 +12,8 @@
 ## Completion record
 
 - این کارت مطابق [تقسیم ثبت‌شدهٔ قبلی](../evidence/P08-PWA-CODE-003/trusted-profile-blocker.md) است.
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `DONE`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P08-PWA-CODE-003A/web-build-config.md)

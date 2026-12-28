@@ -715,6 +715,105 @@ kotlin.sourceSets.configureEach {
     }
 }
 
+val webBuildSpecFile = providers.gradleProperty("carmillaWebBuildSpecFile").map { rootProject.file(it) }
+val webBuildConfigSource = layout.buildDirectory.dir("generated/webBuildConfig/kotlin")
+val webBuildConfigResources = layout.buildDirectory.dir("generated/webBuildConfig/resources")
+val generateWebBuildConfig by tasks.registering {
+    val catalogFile = rootProject.file("tools/build-config/products.json")
+    inputs.file(catalogFile)
+    inputs.files(webBuildSpecFile.map { listOf(it) }.orElse(emptyList())).withPathSensitivity(PathSensitivity.NONE)
+    inputs.property("explicitWebBuild", webBuildSpecFile.isPresent)
+    outputs.dirs(webBuildConfigSource, webBuildConfigResources)
+
+    doLast {
+        val configFile = webBuildConfigResources.get().file("app-config.json").asFile
+        configFile.parentFile.mkdirs()
+        // A change from an explicit build to local development must not retain the previous tenant.
+        if (configFile.exists()) check(configFile.delete()) { "Cannot clear the previous generated Web config." }
+
+        val config = webBuildSpecFile.orNull?.let { file ->
+            val spec = JsonSlurper().parse(file) as? Map<*, *> ?: error("Invalid Web BuildSpec.")
+            require(spec.keys == setOf("schemaVersion", "environment", "platform", "sku", "tenantId", "backend", "features")) {
+                "Web BuildSpec must contain only the documented public fields."
+            }
+            require(spec["schemaVersion"] == 1) { "Unsupported Web BuildSpec version." }
+            val environment = spec["environment"]
+            require(environment in setOf("release", "fixture")) { "Invalid Web BuildSpec environment." }
+            require(spec["platform"] in setOf("WEB", "PWA")) { "Invalid Web BuildSpec platform." }
+            val tenant = spec["tenantId"]
+            require(tenant is String && tenant.matches(Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,127}"))) { "Invalid Web tenant ID." }
+            val catalog = JsonSlurper().parse(catalogFile) as Map<*, *>
+            val product = catalog[spec["sku"]] as? Map<*, *> ?: error("Unknown Web BuildSpec SKU.")
+            require(product["productKind"] == "APP") { "Web BuildSpec requires an app SKU." }
+            val ceiling = (product["compiledFeatureIds"] as List<*>).filterIsInstance<String>().toSet()
+            val requested = spec["features"] as? List<*> ?: error("Invalid Web BuildSpec features.")
+            require(requested.toSet().size == requested.size && requested.all { it is String && it in ceiling }) {
+                "Web BuildSpec features must be unique and within the catalog ceiling."
+            }
+
+            val backend = spec["backend"] as? Map<*, *> ?: error("Invalid Web BuildSpec backend.")
+            require(backend.keys == setOf("kind", "apiRoot", "assetRoot", "allowedAuthHosts", "manifestPath")) {
+                "Web BuildSpec backend must contain only the documented public fields."
+            }
+            require(backend["kind"] in setOf("WORDPRESS", "SPRING")) { "Unsupported Web backend kind." }
+            val fixture = environment == "fixture"
+            val dnsName = Regex("(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?")
+            fun validHost(host: String): Boolean = if (fixture) {
+                host in setOf("localhost", "127.0.0.1", "[::1]")
+            } else {
+                dnsName.matches(host) && host.substringAfterLast('.') !in setOf("localhost", "local", "lan", "internal")
+            }
+            val pathPattern = Regex("(?:/[A-Za-z0-9._~-]+)*/?")
+            fun validPath(path: String): Boolean = pathPattern.matches(path) && path.split('/').none { it == "." || it == ".." }
+            fun endpoint(field: String): URI {
+                val raw = backend[field] as? String ?: error("Missing Web $field.")
+                val uri = runCatching { URI(raw) }.getOrNull() ?: error("Invalid Web $field.")
+                require((uri.scheme == "https" || (fixture && uri.scheme == "http")) &&
+                    uri.host?.lowercase()?.let(::validHost) == true && uri.rawUserInfo == null &&
+                    uri.rawQuery == null && uri.rawFragment == null && validPath(uri.rawPath ?: "") &&
+                    (uri.port == -1 || uri.port in 1..65535)) { "Invalid Web $field." }
+                return uri
+            }
+            val apiRoot = endpoint("apiRoot")
+            val assetRoot = endpoint("assetRoot")
+            val rawHosts = backend["allowedAuthHosts"] as? List<*> ?: error("Invalid Web auth hosts.")
+            val authHosts = rawHosts.filterIsInstance<String>().map { it.lowercase() }.toSortedSet()
+            require(authHosts.size == rawHosts.size && authHosts.all(::validHost) && apiRoot.host.lowercase() in authHosts) {
+                "Web auth hosts must be explicit, distinct, and include the API hostname."
+            }
+            val manifestPath = backend["manifestPath"]
+            require(manifestPath is String && manifestPath.length > 1 && manifestPath.startsWith('/') && validPath(manifestPath)) {
+                "Invalid Web Manifest path."
+            }
+            JsonOutput.toJson(linkedMapOf(
+                "schemaVersion" to 1,
+                "environment" to environment,
+                "platform" to spec["platform"],
+                "sku" to spec["sku"],
+                "tenantId" to tenant,
+                "branding" to product["branding"],
+                "backend" to linkedMapOf(
+                    "kind" to backend["kind"],
+                    "apiRoot" to (apiRoot.toASCIIString().trimEnd('/') + "/"),
+                    "assetRoot" to assetRoot.toASCIIString(),
+                    "allowedAuthHosts" to authHosts,
+                    "contractVersion" to 1,
+                    "manifestPath" to manifestPath,
+                ),
+                "features" to requested.filterIsInstance<String>().sorted(),
+                "compiledFeatureIds" to ceiling.sorted(),
+            ))
+        }
+        if (config != null) configFile.writeText(config + "\n")
+        val code = config?.let { JsonOutput.toJson(it).replace("$", "\\$") } ?: "null"
+        val target = webBuildConfigSource.get().file("com/kazemieh/shop/BundledWebBuildConfig.kt").asFile
+        target.parentFile.mkdirs()
+        target.writeText("package com.kazemieh.shop\n\ninternal val bundledWebBuildConfigJson: String? = $code\n")
+    }
+}
+
 kotlin.sourceSets.getByName("jsMain") {
     resources.srcDir(generatePwaFiles.map { it.outputs.files.singleFile })
+    resources.srcDir(generateWebBuildConfig.map { webBuildConfigResources.get() })
+    kotlin.srcDir(generateWebBuildConfig.map { webBuildConfigSource.get() })
 }

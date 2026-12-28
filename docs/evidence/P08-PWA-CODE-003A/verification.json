@@ -1,0 +1,58 @@
+[
+  {
+    "case": "wordpress-release",
+    "exitCode": 0,
+    "sha256": "663cdb3a62f10262fd312cbb2d6b69d737420043070f6e96c0c563536162f6ad",
+    "tenant": "tenant-wp",
+    "brand": "carmila",
+    "backend": "WORDPRESS",
+    "compiledConfigMatches": true
+  },
+  {
+    "case": "spring-release",
+    "exitCode": 0,
+    "sha256": "565e1f0e6b5c208dc1fdd87a9178c972868c96bb7ff40be520aeac3a4816ced7",
+    "tenant": "tenant-spring",
+    "brand": "carmila",
+    "backend": "SPRING",
+    "compiledConfigMatches": true
+  },
+  {
+    "case": "explicit-fixture",
+    "exitCode": 0,
+    "sha256": "b4dffca98f356e58f5543a3d8d4a86423b97043439a798806628a183c5af8139",
+    "tenant": "fixture-wp",
+    "brand": "carmila",
+    "backend": "WORDPRESS",
+    "compiledConfigMatches": true
+  },
+  {
+    "case": "unknown-backend",
+    "exitCode": 1,
+    "rejected": true,
+    "message": "Unsupported Web backend kind."
+  },
+  {
+    "case": "insecure-release",
+    "exitCode": 1,
+    "rejected": true,
+    "message": "Invalid Web apiRoot."
+  },
+  {
+    "case": "missing-api-host",
+    "exitCode": 1,
+    "rejected": true,
+    "message": "Web auth hosts must be explicit, distinct, and include the API hostname."
+  },
+  {
+    "case": "feature-outside-ceiling",
+    "exitCode": 1,
+    "rejected": true,
+    "message": "Web BuildSpec features must be unique and within the catalog ceiling."
+  },
+  {
+    "case": "no-spec-after-explicit",
+    "exitCode": 0,
+    "configAbsent": true
+  }
+]
