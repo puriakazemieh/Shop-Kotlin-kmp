@@ -14,13 +14,15 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.kazemieh.shop"
+        val customAppId = (project.findProperty("carmillaApplicationId") as String?)?.trim().orEmpty()
+        applicationId = customAppId.ifEmpty { "com.kazemieh.shop" }
         minSdk = 24
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
-        buildConfigField("String", "BRAND", "\"carmila\"")
+        val brandProp = (project.findProperty("carmillaBrand") as String?)?.trim().orEmpty().ifEmpty { "carmila" }
+        buildConfigField("String", "BRAND", "\"$brandProp\"")
         val backendProfileProp =
             (project.findProperty("backendProfile") as String?)
                 ?.trim()
@@ -43,40 +45,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    flavorDimensions += "brand"
+    flavorDimensions += "backend"
     productFlavors {
-        create("carmila") {
-            dimension = "brand"
+        create("wordpress") {
+            dimension = "backend"
+            buildConfigField("String", "BACKEND_PROFILE", "\"WORDPRESS\"")
         }
-        create("atris") {
-            dimension = "brand"
-            applicationIdSuffix = ".atris"
-            versionNameSuffix = "-atris"
-            buildConfigField("String", "BRAND", "\"atris\"")
-        }
-        create("chronos") {
-            dimension = "brand"
-            applicationIdSuffix = ".chronos"
-            versionNameSuffix = "-chronos"
-            buildConfigField("String", "BRAND", "\"chronos\"")
-        }
-        create("academy") {
-            dimension = "brand"
-            applicationIdSuffix = ".academy"
-            versionNameSuffix = "-academy"
-            buildConfigField("String", "BRAND", "\"academy\"")
-        }
-        create("psych") {
-            dimension = "brand"
-            applicationIdSuffix = ".psych"
-            versionNameSuffix = "-psych"
-            buildConfigField("String", "BRAND", "\"psych\"")
-        }
-        create("wp") {
-            dimension = "brand"
-            applicationIdSuffix = ".wp"
-            versionNameSuffix = "-wp"
-            buildConfigField("String", "BRAND", "\"wp\"")
+        create("spring") {
+            dimension = "backend"
+            buildConfigField("String", "BACKEND_PROFILE", "\"SPRING\"")
         }
     }
     packaging {

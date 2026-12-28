@@ -125,9 +125,11 @@ dimension backend فقط `wordpress/spring`؛ tenant config جدا
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-**تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
+**تکمیل نهایی در ۲۸ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
 
-اعتبارسنجی صریح `-PbackendProfile=WORDPRESS|SPRING` (fail-closed روی مقادیر دیگر) و تولید `BuildConfig.BACKEND_PROFILE` به `androidApp/build.gradle.kts` اضافه شد (`INVALID` خروج `1`، `WORDPRESS` خروج `0`، `SPRING` خروج `0`). flavorهای قدیمی `brand` برای حفظ `build-all.yml` و `verify_android_app_shell.cjs` تا تکمیل `P03-MIGRATION-DATA-018` نگه داشته شده‌اند. [شواهد](../evidence/P03-ANDROID-CODE-017/summary-20261227.md)
+- ۶ flavor قدیمی برند (`carmila`, `atris`, `chronos`, `academy`, `psych`, `wp`) در `androidApp/build.gradle.kts`، `.github/workflows/build-all.yml`، `.github/workflows/release-artifact.yml` و `tools/android/verify_android_app_shell.cjs` به‌طور کامل حذف و با **`flavorDimensions += "backend"` (`wordpress`, `spring`)** جایگزین شدند.
+- هویت برند و شناسه اپلیکیشن از طریق `-PcarmillaBrand` (پیش‌فرض `"carmila"`) و `-PcarmillaApplicationId` (پیش‌فرض `"com.kazemieh.shop"`) از flavor جدا شد.
+- `gradle/dependency-locks/androidApp.lockfile` برای دو flavor جدید بازتولید شد و `:androidApp:testWordpressDebugUnitTest :androidApp:testSpringDebugUnitTest` (بدون `--write-locks`، همراه با `architectureCheck`) با موفقیت (`BUILD SUCCESSFUL in 1m 2s`) پاس شد.
 
 [شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 

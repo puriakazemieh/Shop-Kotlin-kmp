@@ -121,9 +121,11 @@ mapping flavor/package/token legacy و one-time migration
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-**تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
+**تکمیل نهایی در ۲۸ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
 
-مهاجرت Theme Mod وردپرس (`smoke-legacy-migration.php`: ۴/۴ PASS) و امنیت مسیر (`smoke-manifest-security.php`: ۵/۵ PASS) در Docker `php:8.1-cli` روی کامیت `ba7adfd2` تأیید شدند و تمام ۶ `applicationId` و `versionCode=1` در `androidApp/build.gradle.kts` حفظ شده‌اند. مالک محصول صریحاً تأیید کرد که هر ۶ بسته تاکنون فقط `internal/debug` بوده‌اند و در مارکت منتشر نشده‌اند. [شواهد](../evidence/P03-MIGRATION-DATA-018/summary-20261227.md)
+- طبق تأیید مجدد مالک محصول (۲۰۲۶-۱۲-۲۸)، تاکنون هیچ نسخه عمومی منتشر نشده است؛ بنابراین نیازی به migration یا تست ارتقای بسته‌های legacy نبود و ساختار به دو flavor بک‌اند (`wordpress` / `spring`) و پارامترهای مستقل `-PcarmillaBrand` / `-PcarmillaApplicationId` منتقل شد.
+- **یادآور مهم پس از اولین انتشار عمومی:** پس از انتشار اولین نسخه در مارکت، باید `applicationId`، کلید امضا (`signing key`)، افزایش یکنوای `versionCode` و migration توکن/نشست کاربر به‌صورت سخت‌گیرانه حفظ و تست شوند.
+- مهاجرت Theme Mod وردپرس (`smoke-legacy-migration.php`: ۴/۴ PASS) و امنیت مسیر (`smoke-manifest-security.php`: ۵/۵ PASS) قبلاً در Docker `php:8.1-cli` روی کامیت `ba7adfd2` تأیید شده است. [شواهد قبلی](../evidence/P03-MIGRATION-DATA-018/summary-20261227.md)
 
 [شواهد بازبینی جاری](../evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). رکورد زیر سابقهٔ ارزیابی قبلی است.
 

@@ -72,15 +72,11 @@ try {
   recordResult('SDK Compliance (RTK.md)', false, e.message);
 }
 
-// 3. Multi-Flavor Build & ApplicationId Stability Verification
-console.log('--- Test 3: Multi-Flavor Build & ApplicationId Stability ---');
+// 3. Backend Profile Build & ApplicationId Stability Verification
+console.log('--- Test 3: Backend Profile Build & ApplicationId Stability ---');
 const expectedFlavors = [
-  { flavor: 'carmila', expectedAppId: 'com.kazemieh.shop', expectedVersion: '1.0' },
-  { flavor: 'academy', expectedAppId: 'com.kazemieh.shop.academy', expectedVersion: '1.0-academy' },
-  { flavor: 'atris', expectedAppId: 'com.kazemieh.shop.atris', expectedVersion: '1.0-atris' },
-  { flavor: 'chronos', expectedAppId: 'com.kazemieh.shop.chronos', expectedVersion: '1.0-chronos' },
-  { flavor: 'psych', expectedAppId: 'com.kazemieh.shop.psych', expectedVersion: '1.0-psych' },
-  { flavor: 'wp', expectedAppId: 'com.kazemieh.shop.wp', expectedVersion: '1.0-wp' },
+  { flavor: 'wordpress', expectedAppId: 'com.kazemieh.shop', expectedVersion: '1.0' },
+  { flavor: 'spring', expectedAppId: 'com.kazemieh.shop', expectedVersion: '1.0' },
 ];
 
 let allFlavorsValid = true;
@@ -124,14 +120,14 @@ try {
 
   const isWindows = process.platform === 'win32';
   const gradlewCmd = isWindows ? '.\\gradlew.bat' : './gradlew';
-  const res = spawnSync(gradlewCmd, [':androidApp:assembleCarmilaDebug', '--no-daemon'], {
+  const res = spawnSync(gradlewCmd, [':androidApp:assembleWordpressDebug', '--no-daemon'], {
     cwd: repoRoot,
     encoding: 'utf-8',
     shell: true,
   });
 
-  const carmilaMetaPath = path.join(apkOutputDir, 'carmila', 'debug', 'output-metadata.json');
-  const upgradedMeta = JSON.parse(fs.readFileSync(carmilaMetaPath, 'utf-8'));
+  const wpMetaPath = path.join(apkOutputDir, 'wordpress', 'debug', 'output-metadata.json');
+  const upgradedMeta = JSON.parse(fs.readFileSync(wpMetaPath, 'utf-8'));
   const upgradedCode = upgradedMeta.elements[0].versionCode;
   const upgradedName = upgradedMeta.elements[0].versionName;
   const upgradedAppId = upgradedMeta.applicationId;

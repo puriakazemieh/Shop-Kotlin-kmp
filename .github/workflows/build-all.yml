@@ -12,13 +12,17 @@ name: Build All
 on:
   workflow_dispatch:
     inputs:
-      flavor:
-        description: 'Android brand flavor to build'
+      backend:
+        description: 'Android backend profile to build'
         type: choice
         default: all
-        options: [all, carmila, atris, chronos, academy, psych, wp]
+        options: [all, wordpress, spring]
+      brand:
+        description: 'Tenant/SKU brand identifier (e.g. carmila)'
+        type: string
+        default: 'carmila'
       base_url:
-        description: 'Optional API base URL baked into the APK (e.g. https://kazemieh.com/wp-json/carmilla/v1/). Empty = flavor default.'
+        description: 'Optional API base URL baked into the APK (e.g. https://kazemieh.com/wp-json/carmilla/v1/). Empty = profile default.'
         type: string
         default: ''
       android:
@@ -56,26 +60,26 @@ jobs:
       - name: Build debug APK(s)
         run: |
           chmod +x gradlew
-          FLAVOR="${{ inputs.flavor }}"
+          BACKEND="${{ inputs.backend }}"
+          BRAND="${{ inputs.brand || 'carmila' }}"
           BASE="${{ inputs.base_url }}"
-          # map flavor → assemble task(s)
-          if [ "$FLAVOR" = "all" ]; then
-            TASKS="assembleCarmilaDebug assembleAtrisDebug assembleChronosDebug assembleAcademyDebug assemblePsychDebug assembleWpDebug"
+          if [ "$BACKEND" = "all" ]; then
+            TASKS=":androidApp:assembleWordpressDebug :androidApp:assembleSpringDebug"
           else
-            CAP="$(echo "${FLAVOR:0:1}" | tr '[:lower:]' '[:upper:]')${FLAVOR:1}"
-            TASKS="assemble${CAP}Debug"
+            CAP="$(echo "${BACKEND:0:1}" | tr '[:lower:]' '[:upper:]')${BACKEND:1}"
+            TASKS=":androidApp:assemble${CAP}Debug"
           fi
-          echo "tasks: $TASKS"
+          echo "tasks: $TASKS (brand=$BRAND)"
           if [ -n "$BASE" ]; then
-            ./gradlew --no-daemon --stacktrace $TASKS -PcarmillaApiBase="$BASE"
+            ./gradlew --no-daemon --stacktrace $TASKS -PcarmillaBrand="$BRAND" -PcarmillaApiBase="$BASE"
           else
-            ./gradlew --no-daemon --stacktrace $TASKS
+            ./gradlew --no-daemon --stacktrace $TASKS -PcarmillaBrand="$BRAND"
           fi
       - name: Collect APKs
         if: always()
         run: |
           mkdir -p out
-          find composeApp/build/outputs/apk -name '*.apk' -exec cp {} out/ \; 2>/dev/null || true
+          find androidApp/build/outputs/apk -name '*.apk' -exec cp {} out/ \; 2>/dev/null || true
           ls -la out || true
       - uses: actions/upload-artifact@v4
         if: always()
@@ -83,13 +87,13 @@ jobs:
           name: android-apks
           path: out/*.apk
           if-no-files-found: warn
-      - name: Package WordPress plugin (wp / all flavor)
-        if: ${{ inputs.flavor == 'wp' || inputs.flavor == 'all' }}
+      - name: Package WordPress plugin (wordpress / all backend)
+        if: ${{ inputs.backend == 'wordpress' || inputs.backend == 'all' }}
         run: |
           zip -rq wordpress-plugin.zip wordpress/carmilla-bridge -x '*/tests/*' -x '*/.DS_Store'
           ls -la wordpress-plugin.zip
       - uses: actions/upload-artifact@v4
-        if: ${{ inputs.flavor == 'wp' || inputs.flavor == 'all' }}
+        if: ${{ inputs.backend == 'wordpress' || inputs.backend == 'all' }}
         with:
           name: wordpress-plugin
           path: wordpress-plugin.zip

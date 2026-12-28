@@ -11,11 +11,15 @@ on:
       - 'v*'
   workflow_dispatch:
     inputs:
-      flavor:
-        description: 'Android brand flavor for release APK'
+      backend:
+        description: 'Android backend profile for release APK'
         type: choice
         default: all
-        options: [all, carmila, atris, chronos, academy, psych, wp]
+        options: [all, wordpress, spring]
+      brand:
+        description: 'Tenant/SKU brand identifier (e.g. carmila)'
+        type: string
+        default: 'carmila'
       build_android:
         description: 'Build Android Release APK(s)'
         type: boolean
@@ -74,15 +78,16 @@ jobs:
       - name: Build Android Release APK(s)
         if: ${{ github.event_name == 'push' || inputs.build_android }}
         run: |
-          FLAVOR="${{ inputs.flavor || 'all' }}"
-          if [ "$FLAVOR" = "all" ]; then
-            TASKS=":androidApp:assembleCarmilaRelease :androidApp:assembleAtrisRelease :androidApp:assembleChronosRelease :androidApp:assembleAcademyRelease :androidApp:assemblePsychRelease :androidApp:assembleWpRelease"
+          BACKEND="${{ inputs.backend || 'all' }}"
+          BRAND="${{ inputs.brand || 'carmila' }}"
+          if [ "$BACKEND" = "all" ]; then
+            TASKS=":androidApp:assembleWordpressRelease :androidApp:assembleSpringRelease"
           else
-            CAP="$(echo "${FLAVOR:0:1}" | tr '[:lower:]' '[:upper:]')${FLAVOR:1}"
+            CAP="$(echo "${BACKEND:0:1}" | tr '[:lower:]' '[:upper:]')${BACKEND:1}"
             TASKS=":androidApp:assemble${CAP}Release"
           fi
-          echo "Building Android release tasks: $TASKS"
-          ./gradlew $TASKS --no-daemon -Pandroid.injected.lint.vital=false
+          echo "Building Android release tasks: $TASKS (brand=$BRAND)"
+          ./gradlew $TASKS --no-daemon -Pandroid.injected.lint.vital=false -PcarmillaBrand="$BRAND"
           COPIED=$(find androidApp/build/outputs/apk -name '*release*.apk' -exec cp -v {} dist/ \; | wc -l)
           if [ "$COPIED" -eq 0 ]; then
             echo "Error: No release APK found to copy to dist/!" >&2
