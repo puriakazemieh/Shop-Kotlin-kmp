@@ -51,8 +51,19 @@ class Carmilla_Bridge_Legacy_Migration {
 			}
 		}
 		$manifest = self::plan( $legacy );
-		if ( ! empty( $manifest ) ) {
-			update_option( 'cb_manifest_features', $manifest, false );
+		if ( ! empty( $manifest ) && ! update_option( 'cb_manifest_features', $manifest, false ) ) {
+			// A parallel request may have written the option after this request cached its absence.
+			wp_cache_delete( 'notoptions', 'options' );
+			wp_cache_delete( 'cb_manifest_features', 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
+			$saved = get_option( 'cb_manifest_features', null );
+			if ( ! is_array( $saved ) || empty( $saved ) ) {
+				return array( 'status' => 'retry_required' );
+			}
+			if ( $saved !== $manifest ) {
+				update_option( self::VERSION_OPTION, self::VERSION, false );
+				return array( 'status' => 'canonical_preserved' );
+			}
 		}
 		update_option( self::VERSION_OPTION, self::VERSION, false );
 		return array( 'status' => empty( $manifest ) ? 'no_legacy_flags' : 'migrated', 'features' => array_keys( $manifest ) );

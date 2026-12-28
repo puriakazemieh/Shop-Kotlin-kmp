@@ -1,0 +1,13 @@
+No syntax errors detected in wordpress/carmilla-bridge/includes/class-cb-standalone-boot.php
+No syntax errors detected in wordpress/carmilla-bridge/includes/class-cb-legacy-migration.php
+PASS  Legacy mapping is allowlisted
+PASS  First run migrates legacy flags
+PASS  Disabled shop flag is preserved
+PASS  Second run is idempotent
+ALL PASSED
+PASS  Blog route maps to content.blog
+PASS  Auth route remains available
+PASS  Enabled feature reaches its callback
+PASS  Disabled feature returns FEATURE_DISABLED
+PASS  Disabled feature uses HTTP 403
+ALL PASSED

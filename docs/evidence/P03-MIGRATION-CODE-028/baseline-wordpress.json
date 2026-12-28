@@ -1,0 +1,38 @@
+{
+  "wordpress": "6.4.3",
+  "hostMode": "plugin",
+  "manifestHttpStatus": 200,
+  "manifestHasIntegrity": false,
+  "before": {
+    "legacyShop": false,
+    "legacyBlog": true,
+    "marker": 0,
+    "canonical": null
+  },
+  "afterActivationAndHttp": {
+    "legacyShop": false,
+    "legacyBlog": true,
+    "marker": 0,
+    "canonical": null
+  },
+  "automaticMigrationPassed": false,
+  "manualRun": {
+    "status": "migrated",
+    "features": [
+      "commerce.core",
+      "content.blog"
+    ]
+  },
+  "afterExplicitRun": {
+    "legacyShop": false,
+    "legacyBlog": true,
+    "marker": 1,
+    "canonical": {
+      "commerce.core": false,
+      "content.blog": true
+    }
+  },
+  "repeatedRun": {
+    "status": "already_migrated"
+  }
+}

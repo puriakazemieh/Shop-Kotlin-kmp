@@ -179,6 +179,11 @@ class Carmilla_Bridge_Standalone_Boot {
 			}
 		}
 
+		// Transfer legacy site settings before the kernel resolves features on init.
+		if ( class_exists( 'Carmilla_Bridge_Legacy_Migration' ) ) {
+			Carmilla_Bridge_Legacy_Migration::run();
+		}
+
 		// Boot primary bridge instance.
 		if ( class_exists( 'CB_Plugin' ) ) {
 			CB_Plugin::instance();
