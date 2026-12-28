@@ -53,7 +53,7 @@ P03-MANIFEST-GATE-022
 - Priority/Risk/Size: P0/HIGH / S
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P03-MANIFEST-OPS-021, P03-QA-MANUAL-027, P03-MIGRATION-CODE-028
+- Depends on: P03-MANIFEST-OPS-021, P03-QA-MANUAL-027, P03-MIGRATION-CODE-028, P03-MANIFEST-CODE-029
 - Blocks: P04-WPPLUGIN-ADR-001, P04-PRODUCT-ADR-038, P04-WPPLUGIN-ADR-002, P11-ANDROID-DISC-001, P15-SPRING-BIZ-001, P16-IOS-BIZ-001, P17-DESKTOP-BIZ-001
 - Requirement source: Master checklist row P03-MANIFEST-GATE-022 و Source audit بخش MANIFEST
 
@@ -71,7 +71,7 @@ Gate مشترک BuildSpec/دو profile/Manifest مؤثر را با شواهد ج
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P03-MANIFEST-OPS-021, P03-QA-MANUAL-027, P03-MIGRATION-CODE-028
+- Dependencyها: P03-MANIFEST-OPS-021, P03-QA-MANUAL-027, P03-MIGRATION-CODE-028, P03-MANIFEST-CODE-029
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

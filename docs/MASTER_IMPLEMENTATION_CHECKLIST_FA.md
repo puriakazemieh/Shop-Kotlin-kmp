@@ -723,6 +723,7 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x] | `P03-QA-AUTO-026` | BOTH | P0/HIGH | آزمون wiring واقعی Manifest و دو پروفایل | روشن/خاموش، tenant switch، manifest stale و سقف خرید شبیه‌سازی‌شده با شمار request بررسی؛ صرف lambda fake به‌عنوان تست DI پذیرفته نیست. |
 | [x] | `P03-QA-MANUAL-027` | HUMAN | P0/HIGH | QA انسانی جایگزین Manifest پس از اتصال runtime | پس از اصلاح v1، آزمون PWA واقعی در سه میزبان ۳۳/۳۳ پاس شد. toggle، دیپ‌لینک، قطع و وصل شبکه و restart با fingerprint همان build ثبت شدند. [شواهد بازآزمایی](evidence/P03-QA-MANUAL-027/retest-v1-20261228/summary.md) |
 | [x] | `P03-MIGRATION-CODE-028` | AI | P0/HIGH | اجرای خودکار مهاجرت Theme Mod در Bridge | فعال‌سازی و ارتقا با HTTP واقعی، ثبت marker و تنظیمات، حفظ canonical و تلاش مجدد پس از خطا. [شواهد](evidence/P03-MIGRATION-CODE-028/summary.md) |
+| [ ] | `P03-MANIFEST-CODE-029` | BOTH | P0/HIGH | امضای اجباری Manifest v1 | پذیرش پاسخ معتبر و رد پاسخ فاقد امضا یا نامعتبر روی بیلد و HTTP واقعی پس از تکمیل [زیرکارت‌های 029A تا 029G](tasks/P03-MANIFEST-CODE-029.md) |
 | [ ] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | دو build profile و ماتریس زندهٔ ۳۳/۳۳ تأیید شدند. امضای اجباری و مهاجرت خودکار در WordPress شکست خوردند. [شواهد](evidence/P03-MANIFEST-GATE-022/report-20261228.md) |
 
 ### Gate فاز ۳
