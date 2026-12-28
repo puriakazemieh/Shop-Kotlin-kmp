@@ -44,24 +44,36 @@ class FeatureManifestBootstrapCoordinator(
     private suspend fun fetchRemote(): ManifestBootstrapState {
         state = ManifestBootstrapState.Loading
         val cached = cache.read(namespace, nowEpochMillis())
-        state = when (val result = remoteClient.fetch(cached?.etag)) {
+        val result = remoteClient.fetch(cached?.etag)
+        val now = nowEpochMillis()
+        val stillValid = cached?.takeIf { it.expiresAtEpochMillis > now }
+        state = when (result) {
             is RemoteManifestFetchResult.Success -> {
-                val now = nowEpochMillis()
-                cache.write(namespace, result.manifest, result.etag, now + cacheTtlMillis, now)
-                val remoteFeatures = result.features.restrictedTo(localFeatures)
-                val effectiveFeatures = shadowMode?.observe(localFeatures, remoteFeatures, result.manifest.manifestVersion)
-                    ?: remoteFeatures
-                ManifestBootstrapState.Ready(effectiveFeatures, ManifestBootstrapSource.REMOTE, result.etag)
+                val cacheExpiry = minOf(now + cacheTtlMillis, result.expiresAtEpochMillis ?: Long.MAX_VALUE)
+                if (cacheExpiry <= now) {
+                    ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, "Manifest has expired.")
+                } else {
+                    cache.write(namespace, result.manifest, result.etag, cacheExpiry, now)
+                    val remoteFeatures = result.features.restrictedTo(localFeatures)
+                    val effectiveFeatures = shadowMode?.observe(localFeatures, remoteFeatures, result.manifest.manifestVersion)
+                        ?: remoteFeatures
+                    ManifestBootstrapState.Ready(effectiveFeatures, ManifestBootstrapSource.REMOTE, result.etag)
+                }
             }
             is RemoteManifestFetchResult.NotModified -> {
-                cached?.let {
+                stillValid?.let {
                     ManifestBootstrapState.Ready(cache.resolve(it).restrictedTo(localFeatures), ManifestBootstrapSource.LAST_KNOWN_GOOD, it.etag)
                 } ?: ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, "Remote manifest not modified without valid cache.")
             }
             is RemoteManifestFetchResult.Failure -> {
-                cached?.let {
-                    ManifestBootstrapState.Error(cache.resolve(it).restrictedTo(localFeatures), ManifestBootstrapSource.LAST_KNOWN_GOOD, result.reason)
-                } ?: ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, result.reason)
+                if (result.requiresAppUpdate) {
+                    cache.invalidate(namespace)
+                    ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, result.reason)
+                } else {
+                    stillValid?.let {
+                        ManifestBootstrapState.Error(cache.resolve(it).restrictedTo(localFeatures), ManifestBootstrapSource.LAST_KNOWN_GOOD, result.reason)
+                    } ?: ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, result.reason)
+                }
             }
         }
         return state

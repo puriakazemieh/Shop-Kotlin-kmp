@@ -4,6 +4,7 @@ import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 
 class FeatureManifestBootstrapCoordinatorTest {
@@ -43,6 +44,57 @@ class FeatureManifestBootstrapCoordinatorTest {
         now = 201L
         val staleState = FeatureManifestBootstrapCoordinator(local, client(RemoteManifestResponse(503, "", null)), cache, namespace, { now }, 50L).load()
         assertEquals(ManifestBootstrapSource.LOCAL, (staleState as ManifestBootstrapState.Error).source)
+    }
+
+    @Test
+    fun `304 received at expiration cannot revive remote manifest`() = runBlocking {
+        var now = 1_000L
+        val timedPayload = payload.replace(
+            "\"features\":",
+            "\"issuedAt\":\"1970-01-01T00:00:01Z\",\"expiresAt\":\"1970-01-01T00:00:03Z\",\"features\":"
+        )
+        val ceiling = CompiledFeatureCeiling(setOf("content.blog", "commerce.core", "commerce.physical", "commerce.digital"))
+        val etag = "\"timed\""
+        val requests = mutableListOf<String?>()
+        val transport = RemoteManifestTransport { request ->
+            requests += request.ifNoneMatch
+            if (requests.size == 1) {
+                RemoteManifestResponse(200, timedPayload, etag)
+            } else {
+                now = 3_000L
+                RemoteManifestResponse(304, "", etag)
+            }
+        }
+        val client = RemoteFeatureManifestClient(profile, namespace.tenantId, transport, ceiling = ceiling, nowMillisProvider = { now })
+        val coordinator = FeatureManifestBootstrapCoordinator(local, client, InMemoryLastKnownGoodManifestCache(ceiling = ceiling), namespace, { now })
+
+        assertIs<ManifestBootstrapState.Ready>(coordinator.load())
+        val inFlightExpiry = coordinator.retry()
+        val afterExpiry = coordinator.retry()
+
+        assertEquals(listOf(null, etag, null), requests)
+        assertEquals(ManifestBootstrapSource.LOCAL, assertIs<ManifestBootstrapState.Error>(inFlightExpiry).source)
+        assertEquals(ManifestBootstrapSource.LOCAL, assertIs<ManifestBootstrapState.Error>(afterExpiry).source)
+    }
+
+    @Test
+    fun `higher minimum version discards last known good manifest`() = runBlocking {
+        var minimumVersion = "1.0.0"
+        val ceiling = CompiledFeatureCeiling(setOf("content.blog", "commerce.core", "commerce.physical", "commerce.digital"))
+        val client = RemoteFeatureManifestClient(
+            profile, namespace.tenantId, RemoteManifestTransport {
+                RemoteManifestResponse(200, payload.replace("\"features\":", "\"minimumAppVersion\":\"$minimumVersion\",\"features\":"), "\"tag\"")
+            }, ceiling = ceiling, appVersion = "1.0.0"
+        )
+        val cache = InMemoryLastKnownGoodManifestCache(ceiling = ceiling)
+        val coordinator = FeatureManifestBootstrapCoordinator(local, client, cache, namespace, { 100L })
+
+        assertIs<ManifestBootstrapState.Ready>(coordinator.load())
+        minimumVersion = "1.0.1"
+        val state = assertIs<ManifestBootstrapState.Error>(coordinator.retry())
+
+        assertEquals(ManifestBootstrapSource.LOCAL, state.source)
+        assertEquals(null, cache.read(namespace, 100L))
     }
 
     private fun client(response: RemoteManifestResponse): RemoteFeatureManifestClient =

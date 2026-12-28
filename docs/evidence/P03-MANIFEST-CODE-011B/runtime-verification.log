@@ -1,0 +1,27 @@
+Gradle verification on 2026-12-28, exit 0
+
+Gradle output excerpt
+> Task :composeApp:generateProductSpecs
+> Task :core:config:capabilities:jvmTest
+> Task :composeApp:compileKotlinJs
+> Task :androidApp:compileSpringDebugKotlin
+> Task :androidApp:compileWordpressDebugKotlin
+> Task :composeApp:compileKotlinJvm
+> Task :androidApp:testWordpressDebugUnitTest
+> Task :composeApp:jvmTest
+> Task :androidApp:testSpringDebugUnitTest
+BUILD SUCCESSFUL in 7m 1s
+666 actionable tasks: 69 executed, 597 up-to-date
+
+JUnit XML results
+:core:config:capabilities:jvmTest: 62 tests, 0 failures, 0 skips
+  PASS higher minimum version discards last known good manifest[jvm]
+  PASS 304 received at expiration cannot revive remote manifest[jvm]
+  PASS remote is reduced by local source and compiled ceiling[jvm]
+  PASS valid cache is used on remote failure and stale cache is ignored[jvm]
+  PASS remote failure keeps safe local fallback and retry only calls remote[jvm]
+:composeApp:jvmTest: 24 tests, 0 failures, 0 skips
+  PASS manifest expired according to the system clock is rejected over HTTP[jvm]
+  PASS manifest rejects a minimum above a native two part app version over HTTP[jvm]
+:androidApp:testWordpressDebugUnitTest: 5 tests, 0 failures, 0 skips
+:androidApp:testSpringDebugUnitTest: 5 tests, 0 failures, 0 skips

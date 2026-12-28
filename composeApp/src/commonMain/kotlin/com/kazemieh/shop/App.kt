@@ -189,6 +189,7 @@ fun initKoin(
     sku: String,
     apiBaseUrlOverride: String? = null,
     telemetryClient: String = "web",
+    installedAppVersion: String? = null,
     config: KoinAppDeclaration? = null
 ) {
     val spec = GeneratedProductSpecs.specs[sku] ?: throw IllegalStateException("Unknown SKU: $sku")
@@ -218,16 +219,7 @@ fun initKoin(
                 single<EndpointResolver> { ProfileEndpointResolver(get()) }
                 single<AssetUrlResolver> { ProfileAssetUrlResolver(get()) }
                 single { TelemetryTransport(get<HttpClient>(), get<EndpointResolver>()) }
-                single<RemoteManifestTransport> { KtorRemoteManifestTransport(get()) }
                 single { InMemoryLastKnownGoodManifestCache(ceiling = get()) }
-                single {
-                    RemoteFeatureManifestClient(
-                        profile = get(),
-                        expectedTenantId = get<TenantConfig>().id,
-                        transport = get(),
-                        ceiling = get()
-                    )
-                }
                 single<FeatureFlagShadowReporter> { FeatureFlagShadowReporter { } }
                 single { FeatureFlagShadowMode(get()) }
                 single {
@@ -252,6 +244,7 @@ fun initKoin(
                     )
                 }
             },
+            remoteManifestModule(installedAppVersion ?: spec.buildIdentity.versionName),
             platformModule(),
             networkModule,
             dataModule,
@@ -289,6 +282,20 @@ fun initKoin(
         dispatch = { application.koin.get<TelemetryTransport>().send(it) }
     )
     Telemetry.logEvent(com.kazemieh.common.AnalyticsEvent("app_activated"))
+}
+
+internal fun remoteManifestModule(appVersion: String) = org.koin.dsl.module {
+    single<RemoteManifestTransport> { KtorRemoteManifestTransport(get()) }
+    single {
+        RemoteFeatureManifestClient(
+            profile = get(),
+            expectedTenantId = get<TenantConfig>().id,
+            transport = get(),
+            ceiling = get(),
+            appVersion = appVersion,
+            nowMillisProvider = { Clock.System.now().toEpochMilliseconds() },
+        )
+    }
 }
 
 private const val TELEMETRY_CONSENT_KEY = "telemetry_consent_v1"

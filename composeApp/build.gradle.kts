@@ -7,10 +7,13 @@ plugins {
     id("carmilla.compose.application")
 }
 
+val desktopAndWebVersion = "1.0.0"
+
 val generateProductSpecs by tasks.registering {
     val inputFile = rootProject.file("tools/build-config/products.json")
     val outputDir = layout.buildDirectory.dir("generated/source/buildConfig/commonMain/kotlin")
     inputs.file(inputFile)
+    inputs.property("appVersion", desktopAndWebVersion)
     outputs.dir(outputDir)
 
     doLast {
@@ -77,7 +80,7 @@ val generateProductSpecs by tasks.registering {
             sb.appendLine("            platform = ClientPlatform.${spec["platform"]},")
             sb.appendLine("            tenant = TenantConfig(\"${tenant["id"]}\"),")
             sb.appendLine("            branding = BrandingConfig(\"${branding["id"]}\", \"${branding["displayName"]}\", \"${branding["currency"]}\"),")
-            sb.appendLine("            buildIdentity = BuildIdentity(\"com.kazemieh.shop\", \"1.0\", 1),")
+            sb.appendLine("            buildIdentity = BuildIdentity(\"com.kazemieh.shop\", \"$desktopAndWebVersion\", 1),")
             sb.appendLine("            backendProfile = BackendProfile(BackendKind.${backend["kind"]}, \"${backend["apiRoot"]}\", \"${backend["assetRoot"]}\", setOf(${authHosts}), ${backend["contractVersion"]}, \"${backend["manifestPath"]}\"),")
             sb.appendLine("            compiledFeatureIds = setOf(${featuresString})")
             sb.appendLine("        ),")
@@ -194,7 +197,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "com.kazemieh.shop"
-            packageVersion = "1.0.0"
+            packageVersion = desktopAndWebVersion
         }
     }
 }

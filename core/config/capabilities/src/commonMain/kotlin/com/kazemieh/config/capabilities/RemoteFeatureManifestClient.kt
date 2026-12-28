@@ -96,11 +96,12 @@ sealed interface RemoteManifestFetchResult {
         val manifest: FeatureManifest,
         val features: ResolvedFeatures,
         val etag: String?,
+        val expiresAtEpochMillis: Long?,
     ) : RemoteManifestFetchResult
 
     data class NotModified(val etag: String?) : RemoteManifestFetchResult
 
-    data class Failure(val reason: String) : RemoteManifestFetchResult
+    data class Failure(val reason: String, val requiresAppUpdate: Boolean = false) : RemoteManifestFetchResult
 }
 
 /** دریافت و اعتبارسنجی fail-closed manifest tenant. */
@@ -167,11 +168,16 @@ class RemoteFeatureManifestClient(
             }
         }
         validateIntegrity(rawElement, payload.integrity)
-        validateTemporalBounds(payload.issuedAt, payload.expiresAt)
-        validateMinimumAppVersion(payload.minimumAppVersion)
+        val expiresAt = validateTemporalBounds(payload.issuedAt, payload.expiresAt)
+        if (!meetsMinimumAppVersion(payload.minimumAppVersion)) {
+            return RemoteManifestFetchResult.Failure(
+                "App version is below manifest minimumAppVersion.",
+                requiresAppUpdate = true,
+            )
+        }
         val manifest = payload.toManifest()
         val resolved = ceiling.apply(catalog.resolve(manifest))
-        return RemoteManifestFetchResult.Success(manifest, resolved, etag)
+        return RemoteManifestFetchResult.Success(manifest, resolved, etag, expiresAt)
     }
 
     private fun validateIntegrity(
@@ -207,7 +213,7 @@ class RemoteFeatureManifestClient(
     private fun validateTemporalBounds(
         issuedAtRaw: String,
         expiresAtRaw: String,
-    ) {
+    ): Long? {
         val nowMillis = nowMillisProvider?.invoke()
         if (nowMillis != null) {
             require(issuedAtRaw.isNotBlank()) { "Manifest issuedAt is required." }
@@ -224,20 +230,20 @@ class RemoteFeatureManifestClient(
             require(issuedAtMillis <= nowMillis + maxClockSkewMillis) {
                 "Manifest issuedAt is in the future."
             }
-            require(nowMillis <= expiresAtMillis) {
+            require(nowMillis < expiresAtMillis) {
                 "Manifest has expired."
             }
         }
+        return expiresAtMillis
     }
 
-    private fun validateMinimumAppVersion(minimumAppVersion: String) {
-        if (minimumAppVersion.isBlank()) return
+    private fun meetsMinimumAppVersion(minimumAppVersion: String): Boolean {
+        if (minimumAppVersion.isBlank()) return true
         val minParts = parseSemVer(minimumAppVersion)
-        val currentVersion = appVersion ?: return
-        val currentParts = parseSemVer(currentVersion)
-        require(compareSemVer(currentParts, minParts) >= 0) {
-            "App version is below manifest minimumAppVersion."
-        }
+        val currentVersion = appVersion ?: return true
+        // Native packages may use major.minor. The server still sends three components.
+        val normalizedVersion = if (currentVersion.count { it == '.' } == 1) "$currentVersion.0" else currentVersion
+        return compareSemVer(parseSemVer(normalizedVersion), minParts) >= 0
     }
 
     @Suppress("MagicNumber")

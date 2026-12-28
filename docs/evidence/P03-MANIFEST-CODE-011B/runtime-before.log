@@ -1,0 +1,52 @@
+Type-safe project accessors is an incubating feature.
+> Task :build-logic:convention:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:convention:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:convention:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:convention:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:convention:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:convention:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:convention:compileKotlin UP-TO-DATE
+> Task :build-logic:convention:compileJava NO-SOURCE
+> Task :build-logic:convention:pluginDescriptors UP-TO-DATE
+> Task :build-logic:convention:processResources UP-TO-DATE
+> Task :build-logic:convention:classes UP-TO-DATE
+> Task :build-logic:convention:jar UP-TO-DATE
+> Task :core:config:capabilities:kmpPartiallyResolvedDependenciesChecker
+> Task :core:config:capabilities:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:config:capabilities:compileKotlinJvm UP-TO-DATE
+> Task :core:config:capabilities:compileJvmMainJava NO-SOURCE
+> Task :core:config:capabilities:jvmProcessResources NO-SOURCE
+> Task :core:config:capabilities:processJvmMainResources SKIPPED
+> Task :core:config:capabilities:jvmMainClasses UP-TO-DATE
+> Task :core:config:capabilities:jvmJar UP-TO-DATE
+> Task :core:config:capabilities:jvmTestProcessResources NO-SOURCE
+> Task :core:config:capabilities:processJvmTestResources SKIPPED
+
+> Task :core:config:capabilities:compileTestKotlinJvm
+w: file:///D:/Android/AndroidStudioProjects/kmp-shop/core/config/capabilities/src/jvmTest/kotlin/com/kazemieh/config/capabilities/FeatureManifestBootstrapCoordinatorTest.kt:20:61 No cast needed.
+w: file:///D:/Android/AndroidStudioProjects/kmp-shop/core/config/capabilities/src/jvmTest/kotlin/com/kazemieh/config/capabilities/FeatureManifestBootstrapCoordinatorTest.kt:33:60 No cast needed.
+
+> Task :core:config:capabilities:compileJvmTestJava NO-SOURCE
+> Task :core:config:capabilities:jvmTestClasses
+
+> Task :core:config:capabilities:jvmTest FAILED
+
+FeatureManifestBootstrapCoordinatorTest[jvm] > higher minimum version discards last known good manifest[jvm] FAILED
+    java.lang.AssertionError at FeatureManifestBootstrapCoordinatorTest.kt:81
+
+FeatureManifestBootstrapCoordinatorTest[jvm] > 304 received at expiration cannot revive remote manifest[jvm] FAILED
+    java.lang.AssertionError at FeatureManifestBootstrapCoordinatorTest.kt:50
+
+5 tests completed, 2 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:config:capabilities:jvmTest'.
+> There were failing tests. See the report at: file:///D:/Android/AndroidStudioProjects/kmp-shop/core/config/capabilities/build/reports/tests/jvmTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+14 actionable tasks: 3 executed, 11 up-to-date
+
+BUILD FAILED in 11s
