@@ -48,7 +48,7 @@ P07-QA-AUTO-023
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P07 / QA / AUTO
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: AI
@@ -138,4 +138,15 @@ dry-run/upsert/resume/rollback و data counts/hash؛ عدم ورود قابلی�
 - Manual tester/date/result: AI / 2026-09-08 / PASS
 - Evidence paths: docs/evidence/P07-QA-AUTO-023/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: رکورد تکمیل، ایجاد فایل و عبارت `exit code 0 expected` دارد. آزمون‌های عملکردی Seed/Migration جداگانه اجرا شدند. ماتریس مشترک سه میزبان و SKUها به‌صورت بازتولیدپذیر کامل نشده است.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P07-QA-AUTO-023/matrix-recheck.md)

@@ -48,7 +48,7 @@ P07-SEED-GATE-026
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P07 / SEED / GATE
 - Priority/Risk/Size: P0/HIGH / S
 - Owner: HUMAN
@@ -129,4 +129,15 @@ feature-aware،repeat/resume/rollback و safety pass
 - Manual tester/date/result: AI Gate Review under owner delegation (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-GATE-026/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: PASS آزمایش‌های Seed در محیط دسامبر حفظ شد. برای گیت جاری، schema نصب تازه و ماتریس مستقل سه میزبان و SKU برای base/shop باید تأیید شوند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P07-SEED-GATE-026/recheck-current.md)

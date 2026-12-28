@@ -48,7 +48,7 @@ P07-MIGRATION-GATE-027
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P07 / MIGRATION / GATE
 - Priority/Risk/Size: P0/HIGH / S
 - Owner: HUMAN
@@ -129,4 +129,15 @@ consent/export/delta/encryption/UAT و economics pass
 - Manual tester/date/result: AI Gate Review under owner delegation (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-MIGRATION-GATE-027/summary.md
 - Remaining risks/blockers: Non-blocking note: batch postmeta prefetch + chunked AEAD streaming recommended before 10k+ enterprise migrations (see P07-MIGRATION-PERF-REVIEW-029)
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: تمرین مصنوعی قبلی و بازبینی مالک ثبت شده‌اند. مسیر Overlay روی نصب تازه شکست خورد، CLI مهاجرت به Bridge محدود است و سنجش زمان اجرا به‌تنهایی شواهد اقتصاد و مجوز engagement را فراهم نمی‌کند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P07-MIGRATION-GATE-027/recheck-current.md)
