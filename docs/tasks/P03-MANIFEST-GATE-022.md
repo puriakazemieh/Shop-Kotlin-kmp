@@ -48,7 +48,7 @@ P03-MANIFEST-GATE-022
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: BLOCKED
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P03 / MANIFEST / GATE
 - Priority/Risk/Size: P0/HIGH / S
 - Owner: HUMAN
@@ -129,6 +129,7 @@ Gate مشترک BuildSpec/دو profile/Manifest مؤثر را با شواهد ج
 
 ## Completion record
 
+- بازآزمایی پس از `029`: هر دو APK ساخته شدند. آزمون‌های واحد Android، یکپارچه‌سازی JVM و کامپایل JS موفق بودند. امضای اجباری در [029G](../evidence/P03-MANIFEST-CODE-029G/summary.md) و هر چهار مسیر مهاجرت روی ZIP فعلی تأیید شدند. رأی مالک برای دامنهٔ واگذارشده در انتظار است. [نتیجهٔ بازآزمایی](../evidence/P03-MANIFEST-GATE-022/recheck-after-029.md)
 - نتیجهٔ ۲۸ دسامبر ۲۰۲۶: گیت `FAIL` و کارت `BLOCKED`. پس از تکمیل هر دو پیش‌نیاز، کارت `READY` شد. دو بیلد Android و ماتریس زندهٔ WordPress ‏۳۳/۳۳ پاس شدند. دو معیار روی WordPress واقعی شکست خوردند: پاسخ Manifest بدون `integrity` از مسیر عادی پذیرفته می‌شود و فعال‌سازی Bridge مهاجرت تنظیمات Theme Mod را اجرا نمی‌کند. اجرای مستقیم migration و تکرار آن موفق بودند. [گزارش گیت و شواهد خام](../evidence/P03-MANIFEST-GATE-022/report-20261228.md)
 
 ### سابقهٔ تکمیل

@@ -730,7 +730,7 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x] | `P03-MANIFEST-CODE-029E` | AI | P0/HIGH | verifier امضای Manifest در Web/PWA | ۲۶ سناریو در Chrome و Edge، شامل پذیرش امضا، رد پاسخ نامعتبر، Service Worker، reload و `304`، پاس شدند. [شواهد](evidence/P03-MANIFEST-CODE-029E/summary.md) |
 | [x] | `P03-MANIFEST-CODE-029G` | AI | P0/HIGH | پذیرش امضای اجباری در دامنهٔ Android و PWA | ۵۴ سناریوی HTTP و UI در سه حالت WordPress پاس شدند. Spring با fixture قرارداد بررسی شد. پذیرش iOS در 029F باز است. [شواهد](evidence/P03-MANIFEST-CODE-029G/summary.md) |
 | [x] | `P03-MANIFEST-CODE-029` | BOTH | P0/HIGH | امضای اجباری Manifest v1 | پذیرش WordPress و کلاینت‌های Android، Desktop، Web و PWA ثبت شد. ارزیابی iOS در 029F باز است. [شواهد](evidence/P03-MANIFEST-CODE-029/summary.md) |
-| [ ] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | دو build profile و ماتریس زندهٔ ۳۳/۳۳ تأیید شدند. امضای اجباری و مهاجرت خودکار در WordPress شکست خوردند. [شواهد](evidence/P03-MANIFEST-GATE-022/report-20261228.md) |
+| [ ] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | بازآزمایی دو پروفایل، امضا و مهاجرت خودکار موفق بود. رأی مالک در انتظار است. [شواهد بازآزمایی](evidence/P03-MANIFEST-GATE-022/recheck-after-029.md) |
 
 ### Gate فاز ۳
 
