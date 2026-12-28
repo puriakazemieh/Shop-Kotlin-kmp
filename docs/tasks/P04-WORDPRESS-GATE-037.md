@@ -15,7 +15,7 @@ AGENTS.md،سه dependency Gate/UAT،artifact checksums و Evidence را review 
 پاسخ نهایی: Outcome،Evidence reviewed،Acceptance،Decision،Checklist،Risks،Rollback.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P04 / WORDPRESS / GATE
 - Priority/Risk/Size: P0 / CRITICAL / S
 - Owner: HUMAN
@@ -70,13 +70,13 @@ AGENTS.md،سه dependency Gate/UAT،artifact checksums و Evidence را review 
 
 ## Acceptance Criteria
 
-- [x] هر سه mode،دو ترتیب نصب/upgrade و SKU متفاوت با شواهد؛ بدون duplicate/data loss؛ حفظ خدمات API مستقل از روشن‌بودن builder؛ این Gate پایان همه قابلیت‌ها و پلتفرم‌ها نیست.
+- [ ] هر سه mode،دو ترتیب نصب/upgrade و SKU متفاوت با شواهد؛ بدون duplicate/data loss؛ حفظ خدمات API مستقل از روشن‌بودن builder؛ این Gate پایان همه قابلیت‌ها و پلتفرم‌ها نیست.
 
-- [x] هر سه mode و upgrade/rollback پاس‌اند.
+- [ ] هر سه mode و upgrade/rollback پاس‌اند.
 - [x] دو Gate محصول PASS هستند.
 - [x] ZIPها reproducible/versioned/checksumدارند.
 - [x] P0 صفر و risk register دارای owner/date است.
-- [x] تصمیم جمعی و readiness فاز بعد ثبت شده است.
+- [ ] تصمیم جمعی و readiness فاز بعد ثبت شده است.
 
 ## Security/Privacy/Migration checks
 
@@ -91,6 +91,11 @@ AGENTS.md،سه dependency Gate/UAT،artifact checksums و Evidence را review 
 در FAIL فاز ۵ READY نشود؛defectها به Task مستقل برگردند و RC منتشر نشود.
 
 ## Completion record
+
+- وضعیت جاری در بازبینی ۲۸ دسامبر ۲۰۲۶: `TODO`. استقلال دو ZIP، نصب هم‌زمان، تغییر میزبان و حفظ داده شواهد دارند. برای شرط صریح Gate، شواهد نصب در دو ترتیب مستقل و تمرین ارتقا/rollback هر دو ترتیب روی ZIP و checksum مشخص ناقص‌اند. پذیرش 051 در مسیر کلاینت نیز باز است. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+
+### سابقهٔ تکمیل
+
 
 - Reviewed at: 2026-12-14T12:10:00+03:30
 - Commit/artifact checksums: HEAD `9516e425`; co-install SKU SHA256s in `docs/evidence/P04-WORDPRESS-GATE-037/summary.md`

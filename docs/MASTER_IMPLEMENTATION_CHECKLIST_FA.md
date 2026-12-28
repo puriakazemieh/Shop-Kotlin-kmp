@@ -706,7 +706,7 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x] | `P03-ANDROID-CODE-017` | BOTH | P0/HIGH | dimension backend فقط `wordpress/spring`؛ tenant config جدا | دو profile build (`wordpress`/`spring`)؛ شش brand flavor حذف شدند |
 | [x] | `P03-MIGRATION-DATA-018` | BOTH | P0/HIGH | mapping flavor/package/token legacy و one-time migration | بدون انتشار قبلی (تأیید مالک ۲۰۲۶-۱۲-۲۸)؛ یادآور حفظ `applicationId`/signing/migration پس از اولین انتشار |
 | [x] | `P03-QA-AUTO-019` | AI | P0/HIGH | matrix tests برای F0/F1/F2/F3/F4 و دو profile fixture | UI/route/network/backend expectations |
-| [x] | `P03-QA-MANUAL-020` | HUMAN | P0/HIGH | toggle واقعی بدون rebuild در WordPress/PWA/client internal | خاموش/روشن، stale/invalid، deep link و process restart |
+| [ ] | `P03-QA-MANUAL-020` | HUMAN | P0/HIGH | toggle واقعی بدون rebuild در WordPress/PWA/client internal | خاموش/روشن، stale/invalid، deep link و process restart |
 | [x] | `P03-QA-REVIEW-023` | AI | P0/HIGH | تطبیق شواهد تاریخی Manifest و ثبت مبنای QA جایگزین | گزارش ادعا/شاهد/وضعیت واقعی/کارت جبرانی کامل؛ DONE گذشته بدون بازنویسی؛ عدم استفاده از آن به‌عنوان مجوز Gate جدید. |
 | [x] | `P03-MANIFEST-OPS-021` | BOTH | P1/MEDIUM | aliasهای legacy با deprecation/telemetry نگه داشته شوند | یک client cycle؛ حذف در Task جدا |
 | [x] | `P03-ARCH-CODE-024` | BOTH | P0/HIGH | مدل نسخه‌دار ProductBuildSpec مستقل از برند | serialization roundtrip؛ برند یکسان با هر دو backend؛ tenant واقعی اجباری در release؛ SKU نامعتبر/feature ناشناخته و تغییر origin از remote رد شود. |
@@ -721,18 +721,19 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x] | `P03-MANIFEST-CODE-025E` | BOTH | P0/HIGH | اعمال guard عملیاتی تست روان‌شناسی | با transport شمارنده واقعی در DI، feature خاموش صفر request ایجاد کند؛ روشن مجاز request درست؛ auth/ownership با toggle دور زده نشود. |
 | [x] | `P03-QA-AUTO-026` | BOTH | P0/HIGH | آزمون wiring واقعی Manifest و دو پروفایل | روشن/خاموش، tenant switch، manifest stale و سقف خرید شبیه‌سازی‌شده با شمار request بررسی؛ صرف lambda fake به‌عنوان تست DI پذیرفته نیست. |
 | [ ] | `P03-QA-MANUAL-027` | HUMAN | P0/HIGH | QA انسانی جایگزین Manifest پس از اتصال runtime | `BLOCKED`: روی PWA واقعی و هر سه میزبان، toggle و enforcement سرور تأیید شد. شناسه‌های ناشناخته در Manifest، اعمال toggle و مسدودشدن deep link در کلاینت را شکست دادند. قطع شبکه و restart ثبت شدند. [شواهد](evidence/P03-QA-MANUAL-027/live-client-qa-20261228.md) |
-| [x] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | دو build profile، zero bypass و migration pass |
+| [ ] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | دو build profile، zero bypass و migration pass |
 
 ### Gate فاز ۳
 
 - [x] فقط دو Backend Profile در dimension مربوط وجود دارد. (`wordpress` و `spring` در `androidApp/build.gradle.kts`، کامیت `0a92d897`)
 - [x] customer identity و branding flavor جدید نمی‌سازند.
-- [x] manifest schema/version/dependency/fail-closed تست شده است. (PR #46، `b7e3b13f` — `RemoteFeatureManifestClientTest` ۷/۷ و `EffectiveFeatureStoreTest` ۸/۸)
-- [x] feature خاموش در UI، route، deep link، background و API قابل استفاده نیست. (`FeatureRouteGuardTest` ۴/۴، `30/30` زنده WP)
+- [ ] manifest schema/version/dependency/fail-closed در مسیر اجرای برنامه تست شده است. پوشش JVM برقرار است؛ اتصال ساعت و حداقل نسخه در runtime باز است.
+- [ ] feature خاموش در UI، route، deep link، background و API غیرقابل استفاده است. تست مسیر و HTTP وردپرس ثبت شده‌اند؛ آزمون کلاینت متصل باز است.
 - [x] authorization همچنان server-side است.
 - [x] package/signing نصب‌های قبلی حفظ شده‌اند. (بدون انتشار قبلی در مارکت؛ تأیید مالک ۲۰۲۶-۱۲-۲۸ + یادآور حفظ پس از اولین انتشار)
 - [x] shadow rollout و rollback revision وجود دارد.
-- Gate decision: **`PASS`** — ۲۷ دسامبر ۲۰۲۶ (تکمیل کامل و پاک‌سازی ۶ flavor در ۲۸ دسامبر ۲۰۲۶). [شواهد گیت](evidence/P03-MANIFEST-GATE-022/summary-20261227.md)
+- Gate decision جاری: `NOT_EVALUATED` — اعتبارسنجی در runtime، ETag و QA روی کلاینت واقعی باز هستند. [ممیزی](evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+- Gate decision ثبت‌شده در ۲۷ دسامبر: **`PASS`** — ۲۷ دسامبر ۲۰۲۶ (تکمیل کامل و پاک‌سازی ۶ flavor در ۲۸ دسامبر ۲۰۲۶). [شواهد گیت](evidence/P03-MANIFEST-GATE-022/summary-20261227.md)
 
 ---
 
@@ -811,7 +812,7 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 | [x] | `P04-WPPLUGIN-DOC-023` | AI | P1/MEDIUM | مستند دو ZIP، مانیفست ساخت، تنظیمات و اتصال کلاینت | دو مثال خروجی با inventory تطبیق کنند؛ اتصال app به API از خرید builder جدا؛ چهار target مستقل؛ runner آزمایشی و Gate تجاری جدا توضیح داده شوند. |
 | [x] | `P04-WPTHEME-GATE-036` | HUMAN | P0/HIGH | Gate زیرساخت پوسته مستقل و بسته‌های انتخابی | شاهد ZIP/checksum و UAT همان SKU؛ builder panel مستقل با fake runner فقط قرارداد P04 را پاس می‌کند؛ فروش هدف واقعی محتاج Gate P12/P16/P17 و فروش دامنه محتاج Gate تخصصی مربوط است. |
 | [x] | `P04-WPPLUGIN-GATE-024` | HUMAN | P0/HIGH | Gate زیرساخت افزونه مستقل و نمایش روی قالب ثالث | قالب پیش‌فرض و ثالث آزموده‌شده،هیچ Carmilla Theme لازم نیست؛ SKU و toggle معتبر؛ Gate خدمات آینده و امضای artifact موبایل در این Gate ادعا نشود. |
-| [x] | `P04-WORDPRESS-GATE-037` | HUMAN | P0/HIGH | Gate سازگاری دو ZIP مستقل و نصب هم‌زمان | هر سه mode،دو ترتیب نصب/upgrade و SKU متفاوت با شواهد؛ بدون duplicate/data loss؛ حفظ خدمات API مستقل از روشن‌بودن builder؛ این Gate پایان همه قابلیت‌ها و پلتفرم‌ها نیست. |
+| [ ] | `P04-WORDPRESS-GATE-037` | HUMAN | P0/HIGH | Gate سازگاری دو ZIP مستقل و نصب هم‌زمان | هر سه mode،دو ترتیب نصب/upgrade و SKU متفاوت با شواهد؛ بدون duplicate/data loss؛ حفظ خدمات API مستقل از روشن‌بودن builder؛ این Gate پایان همه قابلیت‌ها و پلتفرم‌ها نیست. |
 
 ### قرارداد تکمیلی فاز ۴
 
@@ -828,13 +829,14 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 - [x] تمام featureهای موجود پروژه در capability matrix هر دو artifact وضعیت و parity اثبات‌شده دارند.
 - [x] تغییر Theme یا deactivate کردن Bridge داده را حذف نمی‌کند.
 - [x] App Builder در WordPress فقط control plane است و build native را روی هاست اجرا نمی‌کند.
-- [x] clean install و upgrade/rollback موفق‌اند.
+- [ ] نصب پاک در دو ترتیب و ارتقا/rollback دوترتیبی روی ZIPها و snapshot مشخص ثبت شده است. UAT نصب مستقل و تغییر میزبان موجود است.
 - [x] Woo HPOS و Checkout Blocks پاس‌اند.
 - [x] privacy/export/erase/uninstall policy تست شده است.
 - [x] Theme-only،Bridge-only و co-install خودکار و دستی سبزند.
 - [x] ZIPهای مستقل RC versioned،reproducible و checksumدارند.
-- [x] قرارداد طراحی فروشگاه، چرخهٔ دو لایهٔ قابلیت و API canonical در سه mode پیش از Gate اثبات شده‌اند؛ P12 فقط artifact واقعی ساخته‌شده را دوباره می‌پذیرد.
-- Gate decision: `PASS (2026-12-14 — Product Owner + Agent Verifier, HEAD 9516e425)`
+- [ ] پذیرش کامل قرارداد طراحی، چرخهٔ دو لایه و API canonical. طراحی، lifecycle و قرارداد wire شواهد دارند؛ ماتریس کلاینت متصل کارت 051 باز است.
+- Gate decision جاری co-install: `NOT_EVALUATED` — اثبات دو ترتیب نصب/ارتقا و rollback روی ZIPهای مشخص باز است. دو Gate محصول برای SKUهای ثبت‌شده سابقهٔ PASS دارند. [ممیزی](evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+- Gate decision تاریخی: `PASS (2026-12-14 — Product Owner + Agent Verifier, HEAD 9516e425)`
 
 ---
 
@@ -869,9 +871,9 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 | [x] | `P05-PAYMENT-CODE-019` | BOTH | P2/HIGH | adapter PSP منتخب | token/redirect/callback/verify/settle/refund contract tests |
 | [x] | `P05-PAYMENT-CODE-020` | BOTH | P0/HIGH | Product/Platform Payment Policy Router | physical/live/digital/mixed basket rules |
 | [x] | `P05-QA-AUTO-021` | AI | P0/HIGH | رگرسیون پرداخت در دو بسته مستقل و نصب هم‌زمان | گزارش ماتریس سه میزبان؛ duplicate callback/debit صفر؛ خاموشی فروش جدید مانع رسیدگی مجاز به سفارش قبلی نشود. |
-| [x] | `P05-QA-MANUAL-022` | HUMAN | P0/HIGH | QA دستی checkout و بازپرداخت هر میزبان مستقل | در checkout هر میزبان سفارش synthetic بساز، موفق/ناموفق/بازگشت/تکرار را اجرا کن؛ مبلغ و state نهایی فقط با verify سرور معتبر باشند. |
+| [ ] | `P05-QA-MANUAL-022` | HUMAN | P0/HIGH | QA دستی checkout و بازپرداخت هر میزبان مستقل | در checkout هر میزبان سفارش synthetic بساز، موفق/ناموفق/بازگشت/تکرار را اجرا کن؛ مبلغ و state نهایی فقط با verify سرور معتبر باشند. |
 | [x] | `P05-SECURITY-SEC-023` | BOTH | P0/HIGH | review مستقل payment threat/replay/secret/log | Sev0/Sev1 صفر؛ merchant key client-side صفر ([گزارش و شواهد](evidence/P05-SECURITY-SEC-023/summary.md)) |
-| [x] | `P05-PAYMENT-GATE-024` | HUMAN | P0/HIGH | Gate هسته پرداخت و زرین‌پال برای هر دو محصول | PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز؛ نام provider تأییدنشده در ادعای فروش SKU نیاید ([گزارش گیت](evidence/P05-PAYMENT-GATE-024/summary.md)). |
+| [ ] | `P05-PAYMENT-GATE-024` | HUMAN | P0/HIGH | Gate هسته پرداخت و زرین‌پال برای هر دو محصول | PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز؛ نام provider تأییدنشده در ادعای فروش SKU نیاید ([گزارش گیت](evidence/P05-PAYMENT-GATE-024/summary.md)). |
 | [ ] | `P05-PAYMENT-GATE-025` | HUMAN/EXTERNAL | P1/HIGH | Gate مستقل DigiPay | contract+sandbox+callback/deliver/refund/settlement/kill-switch |
 | [ ] | `P05-PAYMENT-GATE-026` | HUMAN/EXTERNAL | P1/HIGH | Gate مستقل SnappPay | merchant docs+sandbox+callback/deliver/refund/settlement/kill-switch |
 | [ ] | `P05-PAYMENT-GATE-027` | HUMAN/EXTERNAL | P2/HIGH | Gate مستقل PSP مستقیم منتخب | terminal contract+sandbox/callback/verify/refund/settlement/kill-switch |
@@ -900,10 +902,11 @@ Taskهای `P05-PAYMENT-GATE-025` تا `027` اگر provider هنوز انتخا
 - [x] duplicate callback/write/refund صفر است.
 - [x] Order، Payment و Entitlement state جدا و هماهنگ‌اند.
 - [x] reconciliation mismatch قابل مشاهده و actionable است.
-- [x] ZarinPal sandbox و recovery pass است.
+- [ ] ZarinPal sandbox و recovery پایان‌به‌انتها در هر سه حالت میزبان پاس است. recovery فنی و بخشی از سناریوی sandbox شواهد دارند.
 - [x] هر BNPL advertised Gate مستقل دارد.
 - [x] Android/PWA هیچ merchant secret ندارد.
-- Gate decision: `PASS` (هسته پرداخت و زرین‌پال در سه حالت `theme`/`plugin`/`co-install` — [گزارش گیت](evidence/P05-PAYMENT-GATE-024/summary.md)؛ providerهای DigiPay، SnappPay و SEP تا Pass شدن Gateهای مستقل `025`–`027` غیرفعال/`DEFERRED` می‌مانند)
+- Gate decision جاری Core/ZarinPal: `NOT_EVALUATED` — QA هر سه میزبان، بازگشت واقعی مرورگر، تطبیق گزارش sandbox، refund و rollback عملیاتی بازند. [ممیزی](evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+- Gate decision ثبت‌شده در ۲۰ دسامبر: `PASS` (هسته پرداخت و زرین‌پال در سه حالت `theme`/`plugin`/`co-install` — [گزارش گیت](evidence/P05-PAYMENT-GATE-024/summary.md)؛ providerهای DigiPay، SnappPay و SEP تا Pass شدن Gateهای مستقل `025`–`027` غیرفعال/`DEFERRED` می‌مانند)
 
 ---
 

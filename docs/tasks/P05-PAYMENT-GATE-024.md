@@ -48,7 +48,7 @@ P05-PAYMENT-GATE-024
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P05 / PAYMENT / GATE
 - Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده هنگام READY: مرور گیت شواهد دو میزبان و co-install در docs/evidence)
 - Owner: HUMAN
@@ -111,10 +111,10 @@ PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز�
 - reviewer، تاریخ، نسخه سند/artifact و نتیجه PASS/FAIL/BLOCKED ثبت شود.
 
 ## Acceptance Criteria
-- [x] PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز؛ نام provider تأییدنشده در ادعای فروش SKU نیاید.
+- [ ] PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز؛ نام provider تأییدنشده در ادعای فروش SKU نیاید.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -130,6 +130,11 @@ PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز�
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+
+- وضعیت جاری در بازبینی ۲۸ دسامبر ۲۰۲۶: `TODO`. verify، replay، reconciliation و refund workflow شواهد فنی دارند. PASS جاری به QA کامل هر سه mode، reconciliation با گزارش sandbox، refund کامل/جزئی و آزمون rollback روی snapshot پرداخت نیاز دارد. محدودیت redirect به localhost همچنان در Evidence قبلی ثبت است. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+
+### سابقهٔ تکمیل
+
 - Started at: 2026-12-20T10:47:20+03:30
 - Completed at: 2026-12-20T11:06:30+03:30
 - Changed files: docs/evidence/P05-PAYMENT-GATE-024/summary.md, docs/tasks/P05-PAYMENT-GATE-024.md, docs/tasks.md, docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md

@@ -7,7 +7,7 @@
 - سه خانواده محصول: Theme مستقل، Plugin مستقل با UI عمومی روی قالب دیگر، کلاینت‌های Android/iOS/Desktop/Web/PWA مستقل. WooCommerce طبق پاسخ مالک محصول مجاز است.
 - حق خرید، محتوای بسته و toggle جدا هستند؛ App Builder از هر دو میزبان مستقل عرضه و هدف‌های آن جداگانه مجاز می‌شوند.
 - DONEهای قبلی تاریخچه‌اند؛ انطباق جدید باید در کارت‌های جبرانی ثابت شود. به‌ویژه QA020 و ADR001 فاز چهار، شواهد ناقص/متناقض دارند و مجوز Gate جدید نیستند.
-- **وضعیت فعلی صف:** زنجیرهٔ P00 در ۲۷ اکتبر ۲۰۲۶ با گواهی خروج P00 بسته شد. وضعیت مانع حذف و محدودیت آزمایش‌های ساختگی در بخش تاریخی ۱۸ اکتبر ثبت شده است. `P03-QA-REVIEW-023` با Evidence تکمیل شده است. در بازبینی ۲۶ دسامبر ۲۰۲۶، ده کارت فاز ۰۳ از جمله `P03-QA-MANUAL-027` و `P03-MANIFEST-GATE-022` به `TODO` برگشتند. اعتبارسنجی Manifest، QA واقعی و شواهد ارتقای Android برای ارزیابی دوبارهٔ گیت باز هستند. [شواهد](evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). `P11-ANDROID-DISC-001` تا PASS شدن Gateهای P03، P05 و P08 در `TODO` می‌ماند.
+- **وضعیت فعلی صف:** در ممیزی ۲۸ دسامبر ۲۰۲۶، ده کارت P03/P04/P05 به `TODO` برگشتند. دلایل، شواهد مثبت و پیش‌نیازهای پذیرش در [گزارش فازهای ۰۰ تا ۰۵](evidence/P00-P05-STATUS-AUDIT-20261228/summary.md) ثبت شده‌اند. `P11-ANDROID-DISC-001` تا PASS شدن Gateهای P03، P05 و P08 در `TODO` می‌ماند.
 - ترتیب فازها اولویت اجراست؛ dependencyهای شروع iOS/Desktop/LMS/Clinic به محصول نامرتبط وابسته نیستند. فروش هر ترکیب محصول/فیچر/backend/پلتفرم فقط پس از Gate همان ترکیب؛ fixture یا mock خروجی قابل فروش نیست.
 - P04 فقط kernel/میزبان/SKU و قرارداد آزمایشی Builder را آماده می‌کند. build واقعی Android/Web/PWA در P12 و تکمیل iOS/Desktop در P16/P17 است. Gate پایه P04 به آینده وابسته نمی‌شود.
 
@@ -382,7 +382,7 @@
 | DONE | P03-ANDROID-CODE-017 | BOTH | P03-WPTHEME-CODE-016 | [P03-ANDROID-CODE-017](tasks/P03-ANDROID-CODE-017.md) |
 | DONE | P03-MIGRATION-DATA-018 | BOTH | P03-ANDROID-CODE-017 | [P03-MIGRATION-DATA-018](tasks/P03-MIGRATION-DATA-018.md) |
 | DONE | P03-QA-AUTO-019 | AI | P03-MIGRATION-DATA-018 | [P03-QA-AUTO-019](tasks/P03-QA-AUTO-019.md) |
-| DONE | P03-QA-MANUAL-020 | HUMAN | P03-QA-AUTO-019, P03-QA-MANUAL-027 | [P03-QA-MANUAL-020](tasks/P03-QA-MANUAL-020.md) |
+| TODO | P03-QA-MANUAL-020 | HUMAN | P03-QA-AUTO-019, P03-QA-MANUAL-027 | [P03-QA-MANUAL-020](tasks/P03-QA-MANUAL-020.md) |
 | DONE | P03-QA-REVIEW-023 | AI | P03-QA-AUTO-019 | [P03-QA-REVIEW-023](tasks/P03-QA-REVIEW-023.md) |
 | DONE | P03-MANIFEST-OPS-021 | BOTH | P03-QA-REVIEW-023 | [P03-MANIFEST-OPS-021](tasks/P03-MANIFEST-OPS-021.md) |
 | DONE | P03-ARCH-CODE-024 | BOTH | P03-MANIFEST-OPS-021 | [P03-ARCH-CODE-024](tasks/P03-ARCH-CODE-024.md) |
@@ -397,7 +397,7 @@
 | DONE | P03-MANIFEST-CODE-025E | BOTH | P03-MANIFEST-CODE-025D | [P03-MANIFEST-CODE-025E](tasks/P03-MANIFEST-CODE-025E.md) |
 | DONE | P03-QA-AUTO-026 | BOTH | P03-MANIFEST-CODE-025E | [P03-QA-AUTO-026](tasks/P03-QA-AUTO-026.md) |
 | BLOCKED | P03-QA-MANUAL-027 | HUMAN | P03-QA-AUTO-026, P03-MANIFEST-CODE-011B, P03-MANIFEST-CODE-025A, P03-MIGRATION-DATA-018 | [P03-QA-MANUAL-027](tasks/P03-QA-MANUAL-027.md) |
-| DONE | P03-MANIFEST-GATE-022 | HUMAN | P03-MANIFEST-OPS-021, P03-QA-MANUAL-027 | [P03-MANIFEST-GATE-022](tasks/P03-MANIFEST-GATE-022.md) |
+| TODO | P03-MANIFEST-GATE-022 | HUMAN | P03-MANIFEST-OPS-021, P03-QA-MANUAL-027 | [P03-MANIFEST-GATE-022](tasks/P03-MANIFEST-GATE-022.md) |
 
 ### P04 — پوسته و افزونه مستقل، فروش قابلیت‌ها و سازگاری نصب هم‌زمان
 
@@ -479,7 +479,7 @@
 | DONE | P04-WPPLUGIN-DOC-023 | AI | P04-QA-MANUAL-022 | [P04-WPPLUGIN-DOC-023](tasks/P04-WPPLUGIN-DOC-023.md) |
 | DONE | P04-WPTHEME-GATE-036 | HUMAN | P04-WPPLUGIN-DOC-023, P04-QA-MANUAL-021 | [P04-WPTHEME-GATE-036](tasks/P04-WPTHEME-GATE-036.md) |
 | DONE | P04-WPPLUGIN-GATE-024 | HUMAN | P04-WPPLUGIN-DOC-023, P04-WPPLUGIN-MANUAL-034 | [P04-WPPLUGIN-GATE-024](tasks/P04-WPPLUGIN-GATE-024.md) |
-| DONE | P04-WORDPRESS-GATE-037 | HUMAN | P04-WPTHEME-GATE-036, P04-WPPLUGIN-GATE-024, P04-WORDPRESS-MANUAL-035 | [P04-WORDPRESS-GATE-037](tasks/P04-WORDPRESS-GATE-037.md) |
+| TODO | P04-WORDPRESS-GATE-037 | HUMAN | P04-WPTHEME-GATE-036, P04-WPPLUGIN-GATE-024, P04-WORDPRESS-MANUAL-035 | [P04-WORDPRESS-GATE-037](tasks/P04-WORDPRESS-GATE-037.md) |
 
 ### P05 — Payment Platform، زرین‌پال، BNPL و بانک مستقیم
 
@@ -506,9 +506,9 @@
 | DONE | P05-PAYMENT-CODE-019 | BOTH | P05-PAYMENT-ADR-018 | [P05-PAYMENT-CODE-019](tasks/P05-PAYMENT-CODE-019.md) |
 | DONE | P05-PAYMENT-CODE-020 | BOTH | P05-PAYMENT-CODE-019 | [P05-PAYMENT-CODE-020](tasks/P05-PAYMENT-CODE-020.md) |
 | DONE | P05-QA-AUTO-021 | AI | P05-PAYMENT-CODE-020 | [P05-QA-AUTO-021](tasks/P05-QA-AUTO-021.md) |
-| DONE | P05-QA-MANUAL-022 | HUMAN | P05-QA-AUTO-021 | [P05-QA-MANUAL-022](tasks/P05-QA-MANUAL-022.md) |
+| TODO | P05-QA-MANUAL-022 | HUMAN | P05-QA-AUTO-021 | [P05-QA-MANUAL-022](tasks/P05-QA-MANUAL-022.md) |
 | DONE | P05-SECURITY-SEC-023 | BOTH | P05-QA-MANUAL-022 | [P05-SECURITY-SEC-023](tasks/P05-SECURITY-SEC-023.md) |
-| DONE | P05-PAYMENT-GATE-024 | HUMAN | P05-SECURITY-SEC-023 | [P05-PAYMENT-GATE-024](tasks/P05-PAYMENT-GATE-024.md) |
+| TODO | P05-PAYMENT-GATE-024 | HUMAN | P05-SECURITY-SEC-023 | [P05-PAYMENT-GATE-024](tasks/P05-PAYMENT-GATE-024.md) |
 | TODO | P05-PAYMENT-GATE-025 | HUMAN/EXTERNAL | P05-PAYMENT-GATE-024 | [P05-PAYMENT-GATE-025](tasks/P05-PAYMENT-GATE-025.md) |
 | TODO | P05-PAYMENT-GATE-026 | HUMAN/EXTERNAL | P05-PAYMENT-GATE-025 | [P05-PAYMENT-GATE-026](tasks/P05-PAYMENT-GATE-026.md) |
 | TODO | P05-PAYMENT-GATE-027 | HUMAN/EXTERNAL | P05-PAYMENT-GATE-026 | [P05-PAYMENT-GATE-027](tasks/P05-PAYMENT-GATE-027.md) |

@@ -48,7 +48,7 @@ P03-QA-MANUAL-020
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P03 / QA / MANUAL
 - Priority/Risk/Size: P0/HIGH / S (پوشش جایگزین در P03-QA-MANUAL-027)
 - Owner: HUMAN
@@ -107,10 +107,10 @@ toggle واقعی بدون rebuild در WordPress/PWA/client internal
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [x] خروجی با هدف و validation این کارت منطبق است؛ سناریوی کامل در `P03-QA-MANUAL-027` اجرا شد.
+- [ ] خروجی با هدف و validation این کارت منطبق است؛ سناریوی کامل در `P03-QA-MANUAL-027` اجرا شد.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [x] سناریوی زندهٔ WordPress (۳ حالت میزبان، ۳۰/۳۰ PASS) و KMP Integration (۵/۵ PASS) در `P03-QA-MANUAL-027` با موفقیت اجرا و ثبت شد.
+- [ ] سناریوی زندهٔ WordPress (۳ حالت میزبان، ۳۰/۳۰ PASS) و KMP Integration (۵/۵ PASS) در `P03-QA-MANUAL-027` با موفقیت اجرا و ثبت شد.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -126,7 +126,12 @@ toggle واقعی بدون rebuild در WordPress/PWA/client internal
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-**تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
+
+- وضعیت جاری در بازبینی ۲۸ دسامبر ۲۰۲۶: `TODO`. شواهد جایگزین `027`، HTTP زندهٔ وردپرس و آزمون JVM را پوشش می‌دهد. اجرای toggle در UI کلاینت متصل، لینک مستقیم، قطع شبکه و restart واقعی ثبت نشده است. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+
+### سابقهٔ تکمیل
+
+**تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت ثبت‌شده در آن تاریخ `DONE`**
 
 با شواهد زنده و جایگزین `P03-QA-MANUAL-027` (۳۰/۳۰ PASS در سه حالت `THEME_ONLY`، `PLUGIN_ONLY` و `CO_INSTALL` روی `wordpress:6.4.3-php8.1-apache` + ۲۲/۲۲ PHP + ۵/۵ `ManifestIntegrationWiringTest`) بسته شد. [شواهد](../evidence/P03-QA-MANUAL-020/summary-20261227.md) · [QA-027](../evidence/P03-QA-MANUAL-027/summary-20261227.md)
 

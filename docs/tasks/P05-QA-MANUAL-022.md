@@ -48,7 +48,7 @@ P05-QA-MANUAL-022
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P05 / QA / MANUAL
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
@@ -112,10 +112,10 @@ P05-QA-MANUAL-022
 - تا تأیید انسانی برای تغییر UI/network/migration وضعیت AWAITING_MANUAL_QA بماند؛ QA اجرا‌نشده PASS نشود.
 
 ## Acceptance Criteria
-- [x] در checkout هر میزبان سفارش synthetic بساز، موفق/ناموفق/بازگشت/تکرار را اجرا کن؛ مبلغ و state نهایی فقط با verify سرور معتبر باشند.
+- [ ] در checkout هر میزبان سفارش synthetic بساز، موفق/ناموفق/بازگشت/تکرار را اجرا کن؛ مبلغ و state نهایی فقط با verify سرور معتبر باشند.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -131,6 +131,11 @@ P05-QA-MANUAL-022
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+
+- وضعیت جاری در بازبینی ۲۸ دسامبر ۲۰۲۶: `TODO`. شاهد Theme-only شامل verify موفق با بازکردن مستقیم callback است. Plugin-only فقط لغو را ثبت کرده و co-install تا ایجاد session/نمایش تکی درگاه رسیده است. success/cancel/replay، بازگشت طبیعی مرورگر و کلاینت متصل در هر سه mode هنوز شواهد کامل ندارند. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+
+### سابقهٔ تکمیل
+
 - Started at: 2026-12-15T14:27:10+03:30
 - Completed at: 2026-12-15T14:46:00+03:30
 - Changed files: wordpress/packages/carmilla-core/inc/Payment/CarmillaWooBlocksSupport.php, wordpress/packages/carmilla-core/inc/Payment/CarmillaGatewayBootstrap.php, docs/evidence/P05-QA-MANUAL-022/summary.md, docs/evidence/P05-QA-MANUAL-022/sandbox-theme-checkout-redacted.png, docs/evidence/P05-QA-MANUAL-022/sandbox-plugin-tt4-checkout-redacted.png
