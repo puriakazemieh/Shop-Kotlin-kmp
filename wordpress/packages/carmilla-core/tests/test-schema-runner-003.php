@@ -162,8 +162,8 @@ assert_test(SchemaRunner::get_current_schema_version() === '0.0.0', 'Initial sch
 $res_clean = SchemaRunner::run_migrations(['force_run' => true]);
 assert_test($res_clean['success'] === true, 'Clean migration run succeeds');
 assert_test($res_clean['status'] === 'migrated', 'Clean run status is migrated');
-assert_test($res_clean['to'] === SchemaRunner::CURRENT_SCHEMA_VERSION, 'Target schema version reached (1.0.3)');
-assert_test(SchemaRunner::get_current_schema_version() === '1.0.3', 'Option carmilla_schema_version is 1.0.3');
+assert_test($res_clean['to'] === SchemaRunner::CURRENT_SCHEMA_VERSION, 'Target schema version reached');
+assert_test(SchemaRunner::get_current_schema_version() === SchemaRunner::CURRENT_SCHEMA_VERSION, 'Current schema version recorded');
 
 // Check that synthetic table and rows were created
 assert_test(isset($GLOBALS['wpdb']->tables['wp_carmilla_synthetic_test']), 'Synthetic test table was created');
@@ -290,8 +290,8 @@ SchemaRunner::reset_checkpoints();
 $res_resumed_run = SchemaRunner::run_migrations(['force_run' => true]);
 assert_test($res_resumed_run['success'] === true, 'Run 2 (retry) succeeds');
 assert_test($res_resumed_run['status'] === 'migrated', 'Run 2 status is migrated');
-assert_test($res_resumed_run['to'] === '1.0.3', 'Target version 1.0.3 reached');
-assert_test(SchemaRunner::get_current_schema_version() === '1.0.3', 'Option carmilla_schema_version updated to 1.0.3');
+assert_test($res_resumed_run['to'] === SchemaRunner::CURRENT_SCHEMA_VERSION, 'Current target version reached');
+assert_test(SchemaRunner::get_current_schema_version() === SchemaRunner::CURRENT_SCHEMA_VERSION, 'Current schema version recorded after retry');
 
 // VERIFY ZERO DUPLICATE DATA:
 $alpha_count = $GLOBALS['wpdb']->get_count('wp_carmilla_synthetic_test', 'item_key', 'synthetic_alpha');

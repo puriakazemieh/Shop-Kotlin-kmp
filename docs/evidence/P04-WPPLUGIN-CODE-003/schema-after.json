@@ -1,0 +1,135 @@
+{
+  "hosts": [
+    {
+      "mode": "theme",
+      "clean": {
+        "version": "1.0.4",
+        "columns": [
+          "id",
+          "pack_id",
+          "feature",
+          "wp_entity_type",
+          "wp_entity_id",
+          "seed_entity_id",
+          "created_at"
+        ],
+        "indexes": [
+          "PRIMARY",
+          "pack_feature",
+          "seed_entity",
+          "wp_entity_id"
+        ],
+        "rows": [],
+        "checkpoint": true
+      }
+    },
+    {
+      "mode": "plugin",
+      "clean": {
+        "version": "1.0.4",
+        "columns": [
+          "id",
+          "pack_id",
+          "feature",
+          "wp_entity_type",
+          "wp_entity_id",
+          "seed_entity_id",
+          "created_at"
+        ],
+        "indexes": [
+          "PRIMARY",
+          "pack_feature",
+          "seed_entity",
+          "wp_entity_id"
+        ],
+        "rows": [],
+        "checkpoint": true
+      }
+    },
+    {
+      "mode": "co-install",
+      "clean": {
+        "version": "1.0.4",
+        "columns": [
+          "id",
+          "pack_id",
+          "feature",
+          "wp_entity_type",
+          "wp_entity_id",
+          "seed_entity_id",
+          "created_at"
+        ],
+        "indexes": [
+          "PRIMARY",
+          "pack_feature",
+          "seed_entity",
+          "wp_entity_id"
+        ],
+        "rows": [],
+        "checkpoint": true
+      }
+    }
+  ],
+  "upgraded": {
+    "failed": {
+      "version": "1.0.3",
+      "columns": [
+        "id",
+        "pack_id",
+        "feature",
+        "wp_entity_type",
+        "wp_entity_id",
+        "seed_entity_id"
+      ],
+      "indexes": [
+        "PRIMARY",
+        "pack_feature",
+        "seed_entity"
+      ],
+      "rows": [
+        {
+          "pack_id": "synthetic",
+          "feature": "content.core",
+          "wp_entity_id": "42",
+          "seed_entity_id": "qa-record"
+        }
+      ],
+      "checkpoint": false
+    },
+    "resumed": {
+      "version": "1.0.4",
+      "columns": [
+        "id",
+        "pack_id",
+        "feature",
+        "wp_entity_type",
+        "wp_entity_id",
+        "seed_entity_id",
+        "created_at"
+      ],
+      "indexes": [
+        "PRIMARY",
+        "pack_feature",
+        "seed_entity",
+        "wp_entity_id"
+      ],
+      "rows": [
+        {
+          "pack_id": "synthetic",
+          "feature": "content.core",
+          "wp_entity_id": "42",
+          "seed_entity_id": "qa-record"
+        }
+      ],
+      "checkpoint": true
+    },
+    "overlappingRequests": 2
+  },
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "sodium": "1.0.18",
+    "woocommerce": "8.9.3",
+    "database": "10.6.28-MariaDB-ubu2204"
+  }
+}

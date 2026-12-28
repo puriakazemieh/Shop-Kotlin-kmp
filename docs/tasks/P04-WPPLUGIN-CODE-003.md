@@ -145,6 +145,17 @@ P04-WPPLUGIN-CODE-003
 - Manual tester/date/result: Codex automated verification (PASS). Clean DB install, incompatible downgrade rejection, lock concurrency, and mid-step fault recovery tested with zero duplicate rows.
 - Evidence paths: `docs/evidence/P04-WPPLUGIN-CODE-003/summary.md`
 - Remaining risks/blockers: Downstream task P04-WPPLUGIN-CODE-004 will bundle this kernel into both artifacts.
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت در زمان ممیزی: **`TODO`**
+- نتیجهٔ ممیزی: در نصب تازهٔ Theme → Bridge، schema جاری اعلام شد ولی `created_at` جدول `carmilla_seed_objects` وجود نداشت و خروجی Overlay خطا داد. مسیر upgrade از schema قدیمی و retry باید روی DB واقعی تأیید شود.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### پذیرش اصلاح schema
+
+- نصب تازه در Theme-only، Bridge-only و co-install روی ZIP واقعی به نسخهٔ `1.0.4` رسید. در ارتقا از schema قدیمی، شکست مصنوعی نسخه و checkpoint را تغییر نداد. دو درخواست HTTP هم‌پوشان ارتقا را به نتیجه رساندند و یک رکورد موجود بدون تغییر باقی ماند.
+- رگرسیون import تکراری، rollback، denylist و Plugin Check روی بستهٔ واقعی موفق بودند. [شواهد جاری](../evidence/P04-WPPLUGIN-CODE-003/live-schema-1.0.4.md)
 
 </div>

@@ -23,7 +23,7 @@ class SchemaRunner {
     public const SCHEMA_VERSION_KEY = 'carmilla_schema_version';
     public const SCHEMA_LOCK_KEY = 'carmilla_schema_lock';
     public const CHECKPOINTS_KEY = 'carmilla_schema_checkpoints';
-    public const CURRENT_SCHEMA_VERSION = '1.0.3';
+    public const CURRENT_SCHEMA_VERSION = '1.0.4';
     public const LOCK_TIMEOUT_SECONDS = 60;
 
     /**
@@ -137,10 +137,7 @@ class SchemaRunner {
 
     /**
      * Executes migration batches in strictly increasing semver order.
-     *
-     * @param string $from_version
-     * @param string $to_version
-     * @return void
+     * A newer repair keeps the old checkpoints so sites can resume across upgrades.
      */
     private static function migrate_up(string $from_version, string $to_version): void {
         if (version_compare($from_version, '1.0.0', '<') && version_compare($to_version, '1.0.0', '>=')) {
@@ -150,10 +147,13 @@ class SchemaRunner {
             self::migrate_to_1_0_1();
         }
         if (version_compare($from_version, '1.0.2', '<') && version_compare($to_version, '1.0.2', '>=')) {
-            self::migrate_to_1_0_2();
+            self::sync_seed_objects_schema('1.0.2_upgrade_seed_indexes');
         }
         if (version_compare($from_version, '1.0.3', '<') && version_compare($to_version, '1.0.3', '>=')) {
             self::migrate_to_1_0_3();
+        }
+        if (version_compare($from_version, '1.0.4', '<') && version_compare($to_version, '1.0.4', '>=')) {
+            self::sync_seed_objects_schema('1.0.4_repair_seed_objects');
         }
     }
 
@@ -217,8 +217,8 @@ class SchemaRunner {
     /**
      * Version 1.0.2: Seed objects index upgrade.
      */
-    private static function migrate_to_1_0_2(): void {
-        self::run_resumable_step('1.0.2_upgrade_seed_indexes', function() {
+    private static function sync_seed_objects_schema(string $step_key): void {
+        self::run_resumable_step($step_key, function() {
             global $wpdb;
             if (!$wpdb) {
                 return;
@@ -240,9 +240,9 @@ class SchemaRunner {
                 KEY wp_entity_id (wp_entity_id)
             ) $charset_collate;";
 
-            if (function_exists('dbDelta')) {
+            if (defined('ABSPATH') && file_exists(ABSPATH . 'wp-admin/includes/upgrade.php')) {
                 require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
-                dbDelta($sql);
+                self::apply_seed_objects_schema($table, $sql);
             } elseif (method_exists($wpdb, 'query')) {
                 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fallback CREATE TABLE DDL when dbDelta() is unavailable.
                 $wpdb->query($sql);
@@ -464,5 +464,21 @@ class SchemaRunner {
      */
     public static function reset_checkpoints(): void {
         self::$in_memory_checkpoints = [];
+    }
+
+    private static function apply_seed_objects_schema(string $table, string $create_if_missing): void {
+        global $wpdb;
+
+        // dbDelta reads the token after CREATE TABLE as the table name.
+        dbDelta(str_replace('CREATE TABLE IF NOT EXISTS ', 'CREATE TABLE ', $create_if_missing));
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Verify the actual post-DDL column before recording a checkpoint.
+        $created_at = $wpdb->get_var($wpdb->prepare('SHOW COLUMNS FROM %i WHERE Field = %s', $table, 'created_at'));
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Verify the actual post-DDL index in the same request.
+        $indexed_column = $wpdb->get_var($wpdb->prepare('SHOW INDEX FROM %i WHERE Key_name = %s', $table, 'wp_entity_id'), 4);
+
+        if ($created_at !== 'created_at' || $indexed_column !== 'wp_entity_id') {
+            throw new \RuntimeException('Seed registry schema upgrade did not complete.');
+        }
     }
 }

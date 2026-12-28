@@ -160,7 +160,7 @@ SchemaRunner::reset_checkpoints();
 // Run migrations on real MariaDB
 $mig_result = SchemaRunner::run_migrations(['force_run' => true]);
 check_wp($mig_result['success'] === true, "Real MariaDB migration execution succeeded");
-check_wp(SchemaRunner::get_current_schema_version() === '1.0.3', "Target schema version 1.0.3 reached in MariaDB");
+check_wp(SchemaRunner::get_current_schema_version() === SchemaRunner::CURRENT_SCHEMA_VERSION, 'Current schema version reached in MariaDB');
 
 // Verify table exists in MariaDB
 $table_exists = $wpdb->get_var("SHOW TABLES LIKE '{$synthetic_table}'") === $synthetic_table;

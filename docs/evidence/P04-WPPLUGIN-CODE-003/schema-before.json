@@ -1,0 +1,33 @@
+{
+  "hosts": [
+    {
+      "mode": "theme",
+      "clean": {
+        "version": "1.0.3",
+        "columns": [
+          "id",
+          "pack_id",
+          "feature",
+          "wp_entity_type",
+          "wp_entity_id",
+          "seed_entity_id"
+        ],
+        "indexes": [
+          "PRIMARY",
+          "pack_feature",
+          "seed_entity"
+        ],
+        "rows": [],
+        "checkpoint": false
+      }
+    }
+  ],
+  "upgraded": null,
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "sodium": "1.0.18",
+    "woocommerce": "8.9.3",
+    "database": "10.6.28-MariaDB-ubu2204"
+  }
+}

@@ -1,0 +1,37 @@
+test-seed-importer-002.php
+PASS: Shared Carmilla_Importer class is loaded from carmilla-core
+PASS: dry_run reports 2 create / 1 skip / 0 update without writing options
+PASS: active lock rejects concurrent import
+PASS: first import creates 2 chunks and skips 1 unlicensed chunk
+PASS: wp_options chunk persisted
+PASS: unlicensed chunk was not written
+PASS: lock released after import
+PASS: exactly 1 post recorded in carmilla_seed_objects
+PASS: second run skips all 3 chunks with zero collision or duplicate
+PASS: post count remains 1 after second run
+
+SUMMARY: 10 passed, 0 failed
+test-seed-rollback-007.php
+PASS: Created unrelated customer post
+PASS: Both seed posts created and registered
+PASS: Rollback deleted=2 and skipped_modified=2
+PASS: Unmodified seed post was deleted
+PASS: Unmodified seed option was deleted
+PASS: Customer-modified seed post was preserved
+PASS: Customer-modified seed option was preserved
+PASS: Unrelated customer post was untouched
+PASS: State and cursor reset after rollback
+PASS: Deleted seed post removed from carmilla_seed_objects registry
+
+SUMMARY: 10 passed, 0 failed
+test-migration-denylist-022.php
+PASS: All sensitive CPTs denied by default
+PASS: Safe content types (page, post) allowed
+PASS: Sensitive billing/shipping/payment/secret/token meta keys denied
+PASS: Safe custom meta key allowed
+PASS: shop_order excluded from export
+PASS: cb_health_record excluded from export
+PASS: Denied meta values stripped from exported page
+PASS: Safe page and safe meta key exported
+
+SUMMARY: 8 passed, 0 failed
