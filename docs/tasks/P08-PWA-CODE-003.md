@@ -48,7 +48,7 @@ P08-PWA-CODE-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: BLOCKED
+- Status: DONE
 - Phase/Area/Type: P08 / PWA / CODE
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: AI
@@ -137,13 +137,18 @@ app-config.json از BuildSpec دارای backend، originهای مجاز، tena
 - Remaining risks/blockers: None for this task; separate production/staging release controls remain out of scope.
 - Historical final status: DONE
 
-### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+### خط مبنای بازبینی در ۲۸ دسامبر ۲۰۲۶
 
-- وضعیت فعلی: **`BLOCKED`**
-- نتیجهٔ ممیزی: انتخاب پروفایل در `pwa-bootstrap.js` همچنان با پارامتر `api` انجام می‌شود. تولید تنظیمات نیز SKU و auth host محلی ثابت دارد. دادهٔ BuildSpec مورد اعتماد باید در مسیر release تعیین‌کننده باشد.
+- وضعیت در آن بازبینی: **`BLOCKED`**
+- نتیجهٔ ممیزی آن بیلد: پروفایل در `pwa-bootstrap.js` با پارامتر `api` انتخاب می‌شد و تولید تنظیمات از SKU و auth host محلی ثابت استفاده می‌کرد.
 - شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### خط مبنای پیش از اتصال BuildSpec
+
+- نتیجهٔ خط مبنا: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P08-PWA-CODE-003/trusted-profile-blocker.md)
 
 ### بازآزمایی روی نسخهٔ فعلی
 
-- نتیجهٔ این بازآزمایی: `BLOCKED`
-- [فرمان‌ها، نتایج و شواهد](../evidence/P08-PWA-CODE-003/trusted-profile-blocker.md)
+- نتیجهٔ این بازآزمایی: `DONE`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P08-PWA-CODE-003/trusted-profile-verification.md)
