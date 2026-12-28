@@ -53,7 +53,7 @@ P08-PWA-CODE-008
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P08-PWA-CODE-007
+- Depends on: [P08-PWA-CODE-008C](P08-PWA-CODE-008C.md)
 - Blocks: P08-PWA-CODE-009
 - Requirement source: Master checklist row P08-PWA-CODE-008 و Source audit بخش PWA
 
@@ -69,7 +69,7 @@ logout سپس offline داده خصوصی نشان ندهد
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P08-PWA-CODE-007
+- Dependencyها: P08-PWA-CODE-008C
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -143,3 +143,4 @@ logout سپس offline داده خصوصی نشان ندهد
 
 - نتیجهٔ این بازآزمایی: `BLOCKED`
 - [فرمان‌ها، نتایج و شواهد](../evidence/P08-PWA-CODE-008/logout-recheck.md)
+- [جداسازی دادهٔ خصوصی و پیام خروج](P08-PWA-CODE-008A.md)، [پاک‌سازی کش](P08-PWA-CODE-008B.md) و [پذیرش دو نشست](P08-PWA-CODE-008C.md) برای رفع این مانع در صف ثبت شده‌اند.

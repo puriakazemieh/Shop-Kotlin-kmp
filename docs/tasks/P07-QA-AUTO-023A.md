@@ -2,7 +2,7 @@
 
 - Status: BLOCKED
 - Size: M
-- Depends on: P07-SEED-DATA-003, P07-SEED-CODE-007
+- Depends on: [P07-SEED-CODE-031B](P07-SEED-CODE-031B.md)
 - Blocks: P07-SEED-GATE-026
 - Parent: [P07-QA-AUTO-023](P07-QA-AUTO-023.md)
 - Scope: سنجش Seed روی ZIPهای base، تک‌قابلیت و ترکیبی، در Theme-only، Bridge-only و co-install. از WordPress و MariaDB یک‌بارمصرف و دادهٔ مصنوعی استفاده شود. پذیرش Customer Migration مستقل است.
