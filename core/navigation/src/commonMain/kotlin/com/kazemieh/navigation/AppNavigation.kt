@@ -32,6 +32,9 @@ import com.kazemieh.details.DetailsScreen
 import com.kazemieh.main.MainGraphScreen
 import com.kazemieh.support.ContactUsScreen
 import com.kazemieh.catalog.CategorySearchScreen
+import com.kazemieh.catalog.ProductsOverviewScreen
+import com.kazemieh.catalog.SearchScreen
+import com.kazemieh.cart.CartScreen
 import com.kazemieh.cart.checkout.CheckoutScreen
 import com.kazemieh.cart.payment_completed.PaymentCompleted
 import com.kazemieh.profile.WalletScreen
@@ -294,6 +297,32 @@ fun AppNavHost(
                 },
                 navigateToTherapistMatch = {
                     navController.navigate(Screen.TherapistMatch)
+                },
+                productsOverviewContent = {
+                    ProductsOverviewScreen(
+                        navigateToDetails = { slug -> navController.navigate(Screen.ProductDetail(slug = slug)) },
+                        navigateToCategorySearch = { categoryId, categoryName ->
+                            navController.navigate(Screen.CategorySearch(id = categoryId, name = categoryName))
+                        },
+                        navigateToBlogDetail = { slug -> navController.navigate(Screen.BlogDetail(slug)) },
+                        navigateToAuth = { navController.navigate(Screen.AuthGraph) },
+                        navigateToCourseDetail = { slug -> navController.navigate(Screen.CourseDetail(slug)) },
+                        navigateToCourseCatalog = { navController.navigate(Screen.CourseCatalog) },
+                        navigateToTherapistDetail = { slug -> navController.navigate(Screen.TherapistDetail(slug)) },
+                        navigateToTherapistCatalog = { navController.navigate(Screen.TherapistCatalog) },
+                        navigateToPsychTestCatalog = { navController.navigate(Screen.PsychTestCatalog) },
+                    )
+                },
+                searchContent = {
+                    SearchScreen(
+                        navigateToDetails = { slug -> navController.navigate(Screen.ProductDetail(slug = slug)) },
+                        navigateToAuth = { navController.navigate(Screen.AuthGraph) },
+                    )
+                },
+                cartContent = {
+                    CartScreen(
+                        navigateToCheckout = { totalAmount -> navController.navigate(Screen.Checkout(totalAmount)) },
+                    )
                 },
             )
         }

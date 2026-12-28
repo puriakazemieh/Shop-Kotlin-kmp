@@ -27,9 +27,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.kazemieh.cart.CartScreen
-import com.kazemieh.catalog.ProductsOverviewScreen
-import com.kazemieh.catalog.SearchScreen
 import com.kazemieh.common.Screen
 import com.kazemieh.config.capabilities.EffectiveFeatureStore
 import com.kazemieh.designsystem.brand.BrandConfig
@@ -86,6 +83,9 @@ fun MainGraphScreen(
     navigateToHomework: () -> Unit = {},
     navigateToJournal: () -> Unit = {},
     navigateToTherapistMatch: () -> Unit = {},
+    productsOverviewContent: @Composable () -> Unit = {},
+    searchContent: @Composable () -> Unit = {},
+    cartContent: @Composable () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsState()
     val brand = koinInject<BrandConfig>()
@@ -177,26 +177,13 @@ fun MainGraphScreen(
             startDestination = Screen.ProductsOverview,
         ) {
             composable<Screen.ProductsOverview> {
-                ProductsOverviewScreen(
-                    navigateToDetails = navigateToDetails,
-                    navigateToCategorySearch = navigateToCategorySearch,
-                    navigateToBlogDetail = navigateToBlogDetail,
-                    navigateToAuth = navigateToAuth,
-                    navigateToCourseDetail = navigateToCourseDetail,
-                    navigateToCourseCatalog = navigateToCourseCatalog,
-                    navigateToTherapistDetail = navigateToTherapistDetail,
-                    navigateToTherapistCatalog = navigateToTherapistCatalog,
-                    navigateToPsychTestCatalog = navigateToPsychTests,
-                )
+                productsOverviewContent()
             }
             composable<Screen.Search> {
-                SearchScreen(
-                    navigateToDetails = navigateToDetails,
-                    navigateToAuth = navigateToAuth,
-                )
+                searchContent()
             }
             composable<Screen.Cart> {
-                CartScreen(navigateToCheckout = navigateToCheckout)
+                cartContent()
             }
             composable<Screen.Categories> {
                 MoreScreen(

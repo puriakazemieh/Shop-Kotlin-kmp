@@ -49,7 +49,6 @@ import com.kazemieh.designsystem.AppTheme
 import com.kazemieh.designsystem.responsiveMaxWidth
 import com.kazemieh.designsystem.FontSize
 import com.kazemieh.designsystem.Radius
-import com.kazemieh.details.VideoPlayer
 import com.kazemieh.domain.academy.Lesson
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -62,7 +61,8 @@ fun CourseLearnScreen(
     navigateBack: () -> Unit,
     navigateToQuiz: (Long) -> Unit = {},
     navigateToLessonQuiz: (Long) -> Unit = {},
-    navigateToProject: (Long) -> Unit = {}
+    navigateToProject: (Long) -> Unit = {},
+    videoPlayerContent: @Composable (url: String, modifier: Modifier) -> Unit = { _, _ -> },
 ) {
     val viewModel = koinViewModel<CourseLearnViewModel>()
     val state by viewModel.state.collectAsState()
@@ -125,7 +125,7 @@ fun CourseLearnScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         if (activeUrl != null) {
-                            VideoPlayer(url = activeUrl, modifier = Modifier.fillMaxSize())
+                            videoPlayerContent(activeUrl, Modifier.fillMaxSize())
                         } else {
                             Text(
                                 "این درس برای مشاهده نیازمندِ ثبت‌نام است",

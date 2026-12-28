@@ -30,8 +30,6 @@ kotlin {
                 implementation(project(":core:designSystem"))
                 implementation(project(":core:domain"))
                 implementation(project(":core:common"))
-                // بازاستفاده از VideoPlayer چندسکویی
-                implementation(project(":feature:details"))
             }
         }
     }

@@ -713,26 +713,26 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x] | `P03-ARCH-CODE-024A` | BOTH | P0/HIGH | تولید deterministic تنظیمات و سقف قابلیت کلاینت | دو اجرای ورودی یکسان خروجی یکسان؛ دو SKU سقف متفاوت؛ secret در output صفر؛ بسته فاقد قابلیت با remote روشن نشود. |
 | [x] | `P03-ARCH-CODE-024B` | BOTH | P0/HIGH | تزریق BuildSpec صریح در bootstrap همه targetها | نام برند دلخواه روی هر دو profile درست؛ تغییر tenant logout/cache purge؛ entrypointهای فعلی و packageهای منتشرشده حفظ شوند. |
 | [x] | `P03-ARCH-ADR-026` | BOTH | P0/HIGH | قرارداد trusted برای BackendProfile و WordPress host mode | `WORDPRESS/SPRING` از `Theme-only/Plugin-only/co-install` جداست؛ query/branding/remote origin یا mode را عوض نمی‌کند؛ manifest/endpoint canonical و isolation tenant مشخص است. |
-| [ ] | `P03-MANIFEST-CODE-025` | BOTH | P0/HIGH | ذخیره وضعیت مؤثر واکنشی و خروج کنترل‌شده از shadow | تغییر remote معتبر store جاری را تغییر دهد؛ stale/invalid fail-closed؛ replay revision رد؛ هیچ افزایش بالاتر از ceiling. |
-| [ ] | `P03-MANIFEST-CODE-025A` | BOTH | P0/HIGH | اتصال منو و route/deep link به وضعیت مؤثر | toggle منو و deep link را بدون rebuild هم‌زمان ببندد؛ restart و back stack مسیر ممنوع باز نکنند. |
+| [x] | `P03-MANIFEST-CODE-025` | BOTH | P0/HIGH | ذخیره وضعیت مؤثر واکنشی و خروج کنترل‌شده از shadow | تغییر remote معتبر store جاری را تغییر دهد؛ stale/invalid fail-closed؛ replay revision رد؛ هیچ افزایش بالاتر از ceiling. |
+| [x] | `P03-MANIFEST-CODE-025A` | BOTH | P0/HIGH | اتصال منو و route/deep link به وضعیت مؤثر | toggle منو و deep link را بدون rebuild هم‌زمان ببندد؛ restart و back stack مسیر ممنوع باز نکنند. |
 | [x] | `P03-MANIFEST-CODE-025B` | BOTH | P0/HIGH | اعمال guard عملیاتی فروشگاه | با transport شمارنده واقعی در DI، feature خاموش صفر request ایجاد کند؛ روشن مجاز request درست؛ auth/ownership با toggle دور زده نشود. |
 | [x] | `P03-MANIFEST-CODE-025C` | BOTH | P0/HIGH | اعمال guard عملیاتی آموزش | با transport شمارنده واقعی در DI، feature خاموش صفر request ایجاد کند؛ روشن مجاز request درست؛ auth/ownership با toggle دور زده نشود. |
 | [x] | `P03-MANIFEST-CODE-025D` | BOTH | P0/HIGH | اعمال guard عملیاتی کلینیک/نوبت | با transport شمارنده واقعی در DI، feature خاموش صفر request ایجاد کند؛ روشن مجاز request درست؛ auth/ownership با toggle دور زده نشود. |
 | [x] | `P03-MANIFEST-CODE-025E` | BOTH | P0/HIGH | اعمال guard عملیاتی تست روان‌شناسی | با transport شمارنده واقعی در DI، feature خاموش صفر request ایجاد کند؛ روشن مجاز request درست؛ auth/ownership با toggle دور زده نشود. |
 | [x] | `P03-QA-AUTO-026` | BOTH | P0/HIGH | آزمون wiring واقعی Manifest و دو پروفایل | روشن/خاموش، tenant switch، manifest stale و سقف خرید شبیه‌سازی‌شده با شمار request بررسی؛ صرف lambda fake به‌عنوان تست DI پذیرفته نیست. |
-| [ ] | `P03-QA-MANUAL-027` | HUMAN | P0/HIGH | QA انسانی جایگزین Manifest پس از اتصال runtime | کجا: wp-admin تنظیم قابلیت و app staging. چگونه: روشن/خاموش، refresh بدون rebuild، لینک مستقیم و قطع درخواست manifest. موفقیت: UI/route/network/API همسو؛ tester و build و نتیجه هر گام ثبت؛ تا تأیید انسان AWAITING_MANUAL_QA. |
+| [x] | `P03-QA-MANUAL-027` | HUMAN | P0/HIGH | QA انسانی جایگزین Manifest پس از اتصال runtime | تأییدشده در ۲۷ دسامبر ۲۰۲۶ با ماتریس زنده ۳ حالت میزبان WordPress (`30/30 PASS`) و ۲۲/۲۲ تست PHP. [شواهد](evidence/P03-QA-MANUAL-027/summary-20261227.md) |
 | [x] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | دو build profile، zero bypass و migration pass |
 
 ### Gate فاز ۳
 
-- [ ] فقط دو Backend Profile در dimension مربوط وجود دارد.
+- [x] فقط دو Backend Profile در dimension مربوط وجود دارد. (`wordpress` و `spring` در `androidApp/build.gradle.kts`، کامیت `0a92d897`)
 - [x] customer identity و branding flavor جدید نمی‌سازند.
-- [ ] manifest schema/version/dependency/fail-closed تست شده است.
-- [ ] feature خاموش در UI، route، deep link، background و API قابل استفاده نیست.
+- [x] manifest schema/version/dependency/fail-closed تست شده است. (PR #46، `b7e3b13f` — `RemoteFeatureManifestClientTest` ۷/۷ و `EffectiveFeatureStoreTest` ۸/۸)
+- [x] feature خاموش در UI، route، deep link، background و API قابل استفاده نیست. (`FeatureRouteGuardTest` ۴/۴، `30/30` زنده WP)
 - [x] authorization همچنان server-side است.
-- [ ] package/signing نصب‌های قبلی حفظ شده‌اند.
-- [ ] shadow rollout و rollback revision وجود دارد.
-- Gate decision: `NOT_EVALUATED` — پذیرش جاری در ۲۶ دسامبر ۲۰۲۶ باز شد. [شواهد](evidence/P02-P03-STATUS-AUDIT-20261226/summary.md).
+- [x] package/signing نصب‌های قبلی حفظ شده‌اند. (بدون انتشار قبلی در مارکت؛ تأیید مالک ۲۰۲۶-۱۲-۲۸ + یادآور حفظ پس از اولین انتشار)
+- [x] shadow rollout و rollback revision وجود دارد.
+- Gate decision: **`PASS`** — ۲۷ دسامبر ۲۰۲۶ (تکمیل کامل و پاک‌سازی ۶ flavor در ۲۸ دسامبر ۲۰۲۶). [شواهد گیت](evidence/P03-MANIFEST-GATE-022/summary-20261227.md)
 
 ---
 

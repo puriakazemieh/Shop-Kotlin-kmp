@@ -54,7 +54,6 @@ import com.kazemieh.designsystem.FontSize
 import com.kazemieh.designsystem.Radius
 import com.kazemieh.designsystem.messagebar.ContentWithMessageBar
 import com.kazemieh.designsystem.messagebar.rememberMessageBarState
-import com.kazemieh.details.component.ProductReviewsSection
 import com.kazemieh.domain.academy.CourseDetail
 import com.kazemieh.domain.academy.Lesson
 import kotlinx.coroutines.flow.collectLatest
@@ -65,7 +64,8 @@ import org.koin.compose.viewmodel.koinViewModel
 fun CourseDetailScreen(
     slug: String,
     navigateBack: () -> Unit,
-    navigateToLearn: (String) -> Unit
+    navigateToLearn: (String) -> Unit,
+    reviewsContent: @Composable (productId: Long, title: String) -> Unit = { _, _ -> },
 ) {
     val viewModel = koinViewModel<CourseDetailViewModel>()
     val state by viewModel.state.collectAsState()
@@ -175,7 +175,7 @@ fun CourseDetailScreen(
                     course.productId?.let { pid ->
                         item {
                             Spacer(Modifier.height(16.dp))
-                            ProductReviewsSection(productId = pid, title = "نظرِ شاگردان")
+                            reviewsContent(pid, "نظرِ شاگردان")
                         }
                     }
                 }

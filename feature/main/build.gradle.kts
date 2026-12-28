@@ -34,8 +34,6 @@ kotlin {
                 implementation(project(":core:config:capabilities"))
                 implementation(project(":core:domain"))
                 implementation(project(":core:common"))
-                implementation(project(":feature:cart"))
-                implementation(project(":feature:catalog"))
             }
         }
 

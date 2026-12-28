@@ -24,13 +24,7 @@ val architectureCheckTask =
             }
         }
         
-        val allowedViolations = setOf(
-
-            ":feature:academy -> :feature:details",
-            ":feature:clinic -> :feature:details",
-            ":feature:main -> :feature:cart",
-            ":feature:main -> :feature:catalog"
-        )
+        val allowedViolations = emptySet<String>()
         
         val newViolations = violations.filter { !allowedViolations.contains(it) }
         

@@ -55,7 +55,8 @@ fun TherapistDetailScreen(
     navigateBack: () -> Unit,
     navigateToMyAppointments: () -> Unit,
     navigateToProduct: (String) -> Unit = {},
-    navigateToMessaging: (Long) -> Unit = {}
+    navigateToMessaging: (Long) -> Unit = {},
+    reviewsContent: @Composable (productId: Long, title: String) -> Unit = { _, _ -> },
 ) {
     val viewModel = koinViewModel<TherapistDetailViewModel>()
     val state by viewModel.state.collectAsState()
@@ -191,7 +192,7 @@ fun TherapistDetailScreen(
                         therapist.productId?.let { pid ->
                             item {
                                 Spacer(Modifier.height(16.dp))
-                                com.kazemieh.details.component.ProductReviewsSection(productId = pid, title = "نظرِ مراجعان")
+                                reviewsContent(pid, "نظرِ مراجعان")
                             }
                         }
 

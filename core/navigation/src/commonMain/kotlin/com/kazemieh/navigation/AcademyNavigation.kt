@@ -16,6 +16,8 @@ import com.kazemieh.academy.project.ProjectSubmissionScreen
 import com.kazemieh.academy.peerreview.PeerReviewScreen
 import com.kazemieh.academy.cert.CertificateVerifyScreen
 import com.kazemieh.academy.placement.PlacementQuizScreen
+import com.kazemieh.details.VideoPlayer
+import com.kazemieh.details.component.ProductReviewsSection
 
 fun NavGraphBuilder.academyNavGraph(navController: NavController) {
         composable<Screen.CourseCatalog> {
@@ -33,7 +35,10 @@ fun NavGraphBuilder.academyNavGraph(navController: NavController) {
             CourseDetailScreen(
                 slug = args.slug,
                 navigateBack = { navController.navigateBack() },
-                navigateToLearn = { slug -> navController.navigate(Screen.CourseLearn(slug)) }
+                navigateToLearn = { slug -> navController.navigate(Screen.CourseLearn(slug)) },
+                reviewsContent = { productId, title ->
+                    ProductReviewsSection(productId = productId, title = title)
+                },
             )
         }
 
@@ -44,7 +49,10 @@ fun NavGraphBuilder.academyNavGraph(navController: NavController) {
                 navigateBack = { navController.navigateBack() },
                 navigateToQuiz = { courseId -> navController.navigate(Screen.CourseQuiz(courseId)) },
                 navigateToLessonQuiz = { lessonId -> navController.navigate(Screen.LessonQuiz(lessonId)) },
-                navigateToProject = { courseId -> navController.navigate(Screen.ProjectSubmission(courseId)) }
+                navigateToProject = { courseId -> navController.navigate(Screen.ProjectSubmission(courseId)) },
+                videoPlayerContent = { url, modifier ->
+                    VideoPlayer(url = url, modifier = modifier)
+                },
             )
         }
 

@@ -15,6 +15,7 @@ import com.kazemieh.clinic.messaging.MessagingScreen
 import com.kazemieh.clinic.homework.HomeworkScreen
 import com.kazemieh.clinic.journal.JournalScreen
 import com.kazemieh.clinic.match.TherapistMatchScreen
+import com.kazemieh.details.component.ProductReviewsSection
 
 fun NavGraphBuilder.clinicNavGraph(navController: NavController) {
         composable<Screen.TherapistCatalog> {
@@ -41,7 +42,10 @@ fun NavGraphBuilder.clinicNavGraph(navController: NavController) {
                 },
                 navigateToMessaging = { therapistId ->
                     navController.navigate(Screen.MessagingThread(therapistId))
-                }
+                },
+                reviewsContent = { productId, title ->
+                    ProductReviewsSection(productId = productId, title = title)
+                },
             )
         }
 
