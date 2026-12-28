@@ -203,6 +203,10 @@ class Carmilla_Bridge_Manifest_Controller {
 	}
 
 	public function get_manifest( WP_REST_Request $request ): WP_REST_Response {
+		if ( is_callable( array( '\Carmilla\Core\Rest\RestInfrastructure', 'get_manifest_response' ) ) ) {
+			return \Carmilla\Core\Rest\RestInfrastructure::get_manifest_response( $request );
+		}
+
 		$provider_meta = class_exists( '\Carmilla\Core\Rest\RestInfrastructure' )
 			? \Carmilla\Core\Rest\RestInfrastructure::get_provider_metadata()
 			: array( 'mode' => 'plugin', 'backendProfile' => 'WORDPRESS' );

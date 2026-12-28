@@ -36,6 +36,8 @@ class RestInfrastructure {
      */
     public const MAX_PER_PAGE = 100;
 
+    private const MANIFEST_RENEWAL_INTERVAL = 3600;
+
     /**
      * Track if infrastructure hooks have been initialized.
      *
@@ -239,6 +241,9 @@ class RestInfrastructure {
      */
     public static function get_manifest_payload(): array {
         $provider_meta = self::get_provider_metadata();
+        // Renew the representation hourly so revalidation is stable between renewals.
+        $now           = time();
+        $issued_at     = $now - ( $now % self::MANIFEST_RENEWAL_INTERVAL );
         
         $features = [];
         if ( class_exists( '\Carmilla\Core\Catalog\CapabilityResolver' ) ) {
@@ -258,8 +263,8 @@ class RestInfrastructure {
             'providerMetadata'  => $provider_meta,
             'tenantId'          => function_exists( 'get_current_blog_id' ) ? sanitize_key( (string) get_option( 'cb_manifest_tenant_id', get_current_blog_id() ) ) : '1',
             'minimumAppVersion' => function_exists( 'get_option' ) ? (string) get_option( 'cb_manifest_min_client', '1.0.0' ) : '1.0.0',
-            'issuedAt'          => gmdate( 'c' ),
-            'expiresAt'         => gmdate( 'c', time() + ( defined( 'DAY_IN_SECONDS' ) ? DAY_IN_SECONDS : 86400 ) ),
+            'issuedAt'          => gmdate( 'c', $issued_at ),
+            'expiresAt'         => gmdate( 'c', $issued_at + ( defined( 'DAY_IN_SECONDS' ) ? DAY_IN_SECONDS : 86400 ) ),
             'features'          => $features,
         ];
     }
@@ -274,13 +279,8 @@ class RestInfrastructure {
         $payload = self::get_manifest_payload();
         $etag    = '"' . hash( 'sha256', function_exists( 'wp_json_encode' ) ? wp_json_encode( $payload ) : json_encode( $payload ) ) . '"';
 
-        if ( is_object( $request ) && method_exists( $request, 'get_header' ) && $request->get_header( 'if-none-match' ) === $etag ) {
-            $response = new \WP_REST_Response( null, 304 );
-            $response->header( 'ETag', $etag );
-            return $response;
-        }
-
-        $response = new \WP_REST_Response( $payload, 200 );
+        $not_modified = is_object( $request ) && method_exists( $request, 'get_header' ) && $request->get_header( 'if-none-match' ) === $etag;
+        $response     = new \WP_REST_Response( $not_modified ? null : $payload, $not_modified ? 304 : 200 );
         $response->header( 'ETag', $etag );
         $response->header( 'Cache-Control', 'no-cache, max-age=0, must-revalidate' );
         return $response;

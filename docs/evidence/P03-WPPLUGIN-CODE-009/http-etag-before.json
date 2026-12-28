@@ -1,0 +1,209 @@
+{
+  "wordpressImage": "wordpress:6.4.3-php8.1-apache",
+  "databaseImage": "mariadb:10.6",
+  "passed": 27,
+  "failed": 6,
+  "results": [
+    {
+      "mode": "theme",
+      "name": "200 + ETag",
+      "passed": true
+    },
+    {
+      "mode": "theme",
+      "name": "canonical public manifest",
+      "passed": true
+    },
+    {
+      "mode": "theme",
+      "name": "valid bounded timestamps",
+      "passed": true
+    },
+    {
+      "mode": "theme",
+      "name": "no credential fields",
+      "passed": true
+    },
+    {
+      "mode": "theme",
+      "name": "academy initially available",
+      "passed": true
+    },
+    {
+      "mode": "theme",
+      "name": "delayed 304 with matching ETag and empty body",
+      "passed": false,
+      "detail": {
+        "status": 200,
+        "sameETag": false,
+        "bytes": 1557
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "mandatory revalidation on both responses",
+      "passed": true
+    },
+    {
+      "mode": "theme",
+      "name": "unchanged representation on a fresh GET",
+      "passed": false
+    },
+    {
+      "mode": "theme",
+      "name": "feature change returns 200 and a new ETag",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "changedETag": true
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "disabled feature is rejected by HTTP",
+      "passed": true,
+      "detail": {
+        "status": 403
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "new ETag revalidates to 304",
+      "passed": true
+    },
+    {
+      "mode": "plugin",
+      "name": "200 + ETag",
+      "passed": true
+    },
+    {
+      "mode": "plugin",
+      "name": "canonical public manifest",
+      "passed": true
+    },
+    {
+      "mode": "plugin",
+      "name": "valid bounded timestamps",
+      "passed": true
+    },
+    {
+      "mode": "plugin",
+      "name": "no credential fields",
+      "passed": true
+    },
+    {
+      "mode": "plugin",
+      "name": "academy initially available",
+      "passed": true
+    },
+    {
+      "mode": "plugin",
+      "name": "delayed 304 with matching ETag and empty body",
+      "passed": false,
+      "detail": {
+        "status": 200,
+        "sameETag": false,
+        "bytes": 1569
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "mandatory revalidation on both responses",
+      "passed": true
+    },
+    {
+      "mode": "plugin",
+      "name": "unchanged representation on a fresh GET",
+      "passed": false
+    },
+    {
+      "mode": "plugin",
+      "name": "feature change returns 200 and a new ETag",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "changedETag": true
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "disabled feature is rejected by HTTP",
+      "passed": true,
+      "detail": {
+        "status": 403
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "new ETag revalidates to 304",
+      "passed": true
+    },
+    {
+      "mode": "co-install",
+      "name": "200 + ETag",
+      "passed": true
+    },
+    {
+      "mode": "co-install",
+      "name": "canonical public manifest",
+      "passed": true
+    },
+    {
+      "mode": "co-install",
+      "name": "valid bounded timestamps",
+      "passed": true
+    },
+    {
+      "mode": "co-install",
+      "name": "no credential fields",
+      "passed": true
+    },
+    {
+      "mode": "co-install",
+      "name": "academy initially available",
+      "passed": true
+    },
+    {
+      "mode": "co-install",
+      "name": "delayed 304 with matching ETag and empty body",
+      "passed": false,
+      "detail": {
+        "status": 200,
+        "sameETag": false,
+        "bytes": 1570
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "mandatory revalidation on both responses",
+      "passed": true
+    },
+    {
+      "mode": "co-install",
+      "name": "unchanged representation on a fresh GET",
+      "passed": false
+    },
+    {
+      "mode": "co-install",
+      "name": "feature change returns 200 and a new ETag",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "changedETag": true
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "disabled feature is rejected by HTTP",
+      "passed": true,
+      "detail": {
+        "status": 403
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "new ETag revalidates to 304",
+      "passed": true
+    }
+  ]
+}

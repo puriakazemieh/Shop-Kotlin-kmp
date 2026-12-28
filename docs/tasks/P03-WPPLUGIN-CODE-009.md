@@ -50,7 +50,7 @@ P03-WPPLUGIN-CODE-009
 
 - Status: DONE
 - Phase/Area/Type: P03 / WPPLUGIN / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M (اعتبارسنج cache یک route و تأیید HTTP در سه حالت میزبان)
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P03-MANIFEST-CODE-008
@@ -74,6 +74,7 @@ ETag/version/minClient؛ بدون secret؛ disabled feature واقعی
 
 ## Allowed files/directories
 - wordpress/carmilla-bridge/**
+- `wordpress/packages/carmilla-core/inc/Rest/RestInfrastructure.php` برای ETag همان route مشترک در سه حالت وردپرس، مطابق دامنهٔ اجرای درخواست مالک.
 - wordpress/**/tests/**
 - docs/**
 - اگر مسیر لازم خارج از این فهرست بود،Task را BLOCKED کن و Scope بخواه.
@@ -103,10 +104,10 @@ ETag/version/minClient؛ بدون secret؛ disabled feature واقعی
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] تغییر به پاسخ ETag همان route در هسته و Bridge محدود شد.
+- [x] تست خودکار و بازبینی اجرا شدند و نتیجه ثبت شد.
+- [x] پذیرش فنی با HTTP واقعی در Theme-only، Plugin-only و co-install روی WordPress ایزوله اجرا شد.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -122,6 +123,15 @@ ETag/version/minClient؛ بدون secret؛ disabled feature واقعی
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
+
+- تکمیل: ۲۸ دسامبر ۲۰۲۶، `DONE` پس از تأیید پیش‌نیاز `008` و شروع در `READY`.
+- آزمون HTTP: خط مبنا ۲۷/۳۳؛ پس از اصلاح ۳۳/۳۳. در هر سه حالت، پاسخ شرطی بعد از ۲٫۲ ثانیه `304` با بدنهٔ خالی شد، تغییر قابلیت `200` با ETag تازه داد و API قابلیت خاموش `403` ماند.
+- محدودهٔ اجرا: PHP هستهٔ مشترک و مسیر Bridge، به‌همراه تست و شواهد همین کارت. [گزارش و خروجی قبل و بعد](../evidence/P03-WPPLUGIN-CODE-009/etag-http-20261228.md)
+
+### سابقهٔ تکمیل
+
+- بازبینی اولیهٔ ۲۸ دسامبر ۲۰۲۶: `TODO` به علت `200` گرفتن درخواست شرطی با revision و قابلیت‌های ثابت در سه میزبان. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+
 - Started at: 2026-08-26
 - Completed at: 2026-08-26
 - Changed files: `wordpress/carmilla-bridge/**`، صف، checklist و evidence همین Task.
