@@ -1,0 +1,12 @@
+FAIL: The v1 response must contain only v1 boolean flags, with missing or malformed flags disabled.
+{
+    "commerce.cart": true,
+    "commerce.core": true,
+    "commerce.digital": false,
+    "commerce.physical": true,
+    "content.blog": true,
+    "content.core": true,
+    "shop": true,
+    "theme.base": true,
+    "wallet": "1"
+}

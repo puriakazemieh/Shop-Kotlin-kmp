@@ -39,6 +39,27 @@ class RestInfrastructure {
     private const MANIFEST_RENEWAL_INTERVAL = 3600;
 
     /**
+     * Wire IDs recognized by FeatureManifest v1 (ADR-004).
+     * The capability resolver also returns WordPress-only IDs and legacy aliases.
+     *
+     * @var string[]
+     */
+    private const CLIENT_MANIFEST_V1_FEATURE_IDS = [
+        'content.blog',
+        'commerce.core',
+        'commerce.physical',
+        'commerce.digital',
+        'academy.core',
+        'academy.quiz',
+        'academy.certificate',
+        'clinic.booking',
+        'clinic.messaging',
+        'psych.tests',
+        'wallet',
+        'admin.mobile',
+    ];
+
+    /**
      * Track if infrastructure hooks have been initialized.
      *
      * @var bool
@@ -255,6 +276,11 @@ class RestInfrastructure {
             $features = \Carmilla_Kernel::get_active_features();
         }
 
+        $client_features = [];
+        foreach ( self::CLIENT_MANIFEST_V1_FEATURE_IDS as $feature_id ) {
+            $client_features[ $feature_id ] = true === ( $features[ $feature_id ] ?? false );
+        }
+
         return [
             'schemaVersion'     => 1,
             'manifestVersion'   => function_exists( 'get_option' ) ? (string) get_option( 'cb_manifest_version', '2026.08.1' ) : '2026.08.1',
@@ -265,7 +291,7 @@ class RestInfrastructure {
             'minimumAppVersion' => function_exists( 'get_option' ) ? (string) get_option( 'cb_manifest_min_client', '1.0.0' ) : '1.0.0',
             'issuedAt'          => gmdate( 'c', $issued_at ),
             'expiresAt'         => gmdate( 'c', $issued_at + ( defined( 'DAY_IN_SECONDS' ) ? DAY_IN_SECONDS : 86400 ) ),
-            'features'          => $features,
+            'features'          => $client_features,
         ];
     }
 

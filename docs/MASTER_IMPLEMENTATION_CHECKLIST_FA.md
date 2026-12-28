@@ -728,12 +728,12 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 
 - [x] فقط دو Backend Profile در dimension مربوط وجود دارد. (`wordpress` و `spring` در `androidApp/build.gradle.kts`، کامیت `0a92d897`)
 - [x] customer identity و branding flavor جدید نمی‌سازند.
-- [ ] manifest schema/version/dependency/fail-closed در مسیر اجرای برنامه تست شده است. پوشش JVM برقرار است؛ اتصال ساعت و حداقل نسخه در runtime باز است.
-- [ ] feature خاموش در UI، route، deep link، background و API غیرقابل استفاده است. تست مسیر و HTTP وردپرس ثبت شده‌اند؛ آزمون کلاینت متصل باز است.
+- [ ] manifest schema/version/dependency/fail-closed در مسیر اجرای برنامه تست شده است. کنترل ساعت، حداقل نسخه و انقضای کش در `011B` تأیید شد. امضای عملیاتی و پذیرش کامل روی محیط نماینده بازند.
+- [ ] feature خاموش در UI، route، deep link، background و API غیرقابل استفاده است. سناریوی فروشگاه روی PWA و Android در `051` تأیید شد. پذیرش کامل `027` و بقیهٔ ماتریس گیت بازند.
 - [x] authorization همچنان server-side است.
 - [x] package/signing نصب‌های قبلی حفظ شده‌اند. (بدون انتشار قبلی در مارکت؛ تأیید مالک ۲۰۲۶-۱۲-۲۸ + یادآور حفظ پس از اولین انتشار)
 - [x] shadow rollout و rollback revision وجود دارد.
-- Gate decision جاری: `NOT_EVALUATED` — اعتبارسنجی در runtime، ETag و QA روی کلاینت واقعی باز هستند. [ممیزی](evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+- Gate decision جاری: `NOT_EVALUATED` — ETag، اعتبارسنجی زمان و نسخه در runtime و Manifest v1 وردپرس شواهد جدید دارند. پذیرش کامل `027` و امضای عملیاتی بازند. [شواهد Manifest v1](evidence/P04-WORDPRESS-CODE-051/manifest-v1-live-20261228.md)
 - Gate decision ثبت‌شده در ۲۷ دسامبر: **`PASS`** — ۲۷ دسامبر ۲۰۲۶ (تکمیل کامل و پاک‌سازی ۶ flavor در ۲۸ دسامبر ۲۰۲۶). [شواهد گیت](evidence/P03-MANIFEST-GATE-022/summary-20261227.md)
 
 ---
@@ -800,7 +800,7 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 | [x] | `P04-WPPLUGIN-CODE-047` | BOTH | P0/HIGH | پنل اپ‌ساز مستقل افزونه روی قالب دیگر | قالب پیش‌فرض+Plugin بدون Carmilla Theme، request تا دریافت metadata؛ هر دو نصب بدون job/quota تکراری؛ خطا قابل اقدام. |
 | [x] | `P04-STOREFRONT-CODE-049` | BOTH | P0/HIGH | پیاده‌سازی قرارداد طراحی فروشگاه در Theme مستقل | catalog/detail/cart و loading/empty/error/feature-off در RTL/mobile/desktop از token و layout مشترک استفاده کنند؛ KMP در WordPress embed نشود. |
 | [x] | `P04-FEATURE-CODE-050` | BOTH | P0/HIGH | چرخه دو لایه feature در Theme و Plugin | ceiling immutable هنگام ساخت + toggle مدیر همان host؛ registry مشترک route/API/admin/job را هم‌زمان enforce کند؛ Theme و Plugin وابسته به هم نباشند. |
-| [x] | `P04-WORDPRESS-CODE-051` | BOTH | P0/HIGH | adapter و قرارداد canonical WordPress برای کلاینت Kotlin | Theme-only/Plugin-only/co-install manifest و REST هم‌معنا بدهند؛ sync/write یکتا،origin trusted و namespace cache/token tenant-isolated باشد. |
+| [ ] | `P04-WORDPRESS-CODE-051` | BOTH | P0/HIGH | adapter و قرارداد canonical WordPress برای کلاینت Kotlin | Manifest v1 و toggle روی PWA و Android در هر سه میزبان تأیید شدند. پذیرش یک write سبد و جداسازی نشست/کش پس از logout باز است. [شواهد](evidence/P04-WORDPRESS-CODE-051/manifest-v1-live-20261228.md) |
 | [x] | `P04-CI-CODE-043` | BOTH | P0/HIGH | سازنده ZIP بر اساس SKU و فهرست قابلیت‌ها | Base و تک‌قابلیت و ترکیبی واقعاً محتوای متفاوت معتبر؛ ماژول پولی بسته‌نشده قابل load نباشد؛ install ZIP تمیز؛ دو build ورودی برابر قابل بازتولید. |
 | [x] | `P04-ENTITLEMENT-CODE-044` | BOTH | P0/HIGH | ارتقای خرید و به‌روزرسانی سازگار هر SKU | Base→Booking داده/هویت حفظ؛ downgrade/revoke مطابق قرارداد و بدون purge؛ package غلط/مجوز سایت دیگر رد؛ update co-install به یک kernel سازگار. |
 | [ ] | `P04-CI-CODE-019` | AI | P0/HIGH | CI بسته‌های مستقل با ورودی مانیفست و بررسی محتوای ZIP | برای هر دو نوع ZIP: Base،تک‌فیچر و ترکیبی و ۱۶ ترکیب چهار بیلدر اعتبارسنجی محتوایی شوند؛ smoke نصب نماینده‌ها. WPCS/PHP/security failها بسته شوند؛ findings Theme Check درباره plugin territory طبق کانال فروش ثبت شوند، PASS جعلی برای WordPress.org ممنوع. |
@@ -835,7 +835,7 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 - [x] privacy/export/erase/uninstall policy تست شده است.
 - [x] Theme-only،Bridge-only و co-install خودکار و دستی سبزند.
 - [x] ZIPهای مستقل RC versioned،reproducible و checksumدارند.
-- [ ] پذیرش کامل قرارداد طراحی، چرخهٔ دو لایه و API canonical. طراحی، lifecycle و قرارداد wire شواهد دارند؛ ماتریس کلاینت متصل کارت 051 باز است.
+- [ ] پذیرش کامل قرارداد طراحی، چرخهٔ دو لایه و API canonical. Manifest و toggle در ماتریس کلاینت کارت `051` تأیید شدند. سبد احرازشده، write یکتا و جداسازی نشست/کش بازند.
 - Gate decision جاری co-install: `NOT_EVALUATED` — اثبات دو ترتیب نصب/ارتقا و rollback روی ZIPهای مشخص باز است. دو Gate محصول برای SKUهای ثبت‌شده سابقهٔ PASS دارند. [ممیزی](evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
 - Gate decision تاریخی: `PASS (2026-12-14 — Product Owner + Agent Verifier, HEAD 9516e425)`
 

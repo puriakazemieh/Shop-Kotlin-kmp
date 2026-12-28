@@ -1,0 +1,408 @@
+{
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "woo": "8.9.3"
+  },
+  "pwa": {
+    "chrome": "153.0.8010.36",
+    "sha256": "b74031397a71eafffca645ea4dd4574376980b526caa5db10d1edce325436068"
+  },
+  "passed": 6,
+  "failed": 0,
+  "cases": [
+    {
+      "client": "pwa",
+      "mode": "theme",
+      "stage": "on",
+      "passed": true,
+      "manifestStatus": 200,
+      "hostMode": "theme",
+      "schemaVersion": 1,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "commerce": true,
+      "etag": "\"4b8e7619760eabcb3345b6e769ad7d38607fdfe04c6f010ea1c5a87270e6af18\"",
+      "productStatus": 200,
+      "guestCartStatus": 401,
+      "menuItems": 4,
+      "requests": [
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/products/qa051-product",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/reviews/product/10",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/products",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/questions/product/10",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/stories",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "client": "pwa",
+      "mode": "theme",
+      "stage": "off",
+      "passed": true,
+      "manifestStatus": 200,
+      "hostMode": "theme",
+      "schemaVersion": 1,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "commerce": false,
+      "etag": "\"61b353604fa12250ebde3e174b9ee7cbc9b6367db6892fa2fc5f3de56ff08e0f\"",
+      "productStatus": 403,
+      "menuItems": 3,
+      "requests": [
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "client": "pwa",
+      "mode": "plugin",
+      "stage": "on",
+      "passed": true,
+      "manifestStatus": 200,
+      "hostMode": "plugin",
+      "schemaVersion": 1,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "commerce": true,
+      "etag": "\"812b1748189ec12883a2beb5fd76020bca434c1d5164a096cccbe80372e2bb56\"",
+      "productStatus": 200,
+      "guestCartStatus": 401,
+      "menuItems": 4,
+      "requests": [
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/products/qa051-product",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/reviews/product/10",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/products",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "client": "pwa",
+      "mode": "plugin",
+      "stage": "off",
+      "passed": true,
+      "manifestStatus": 200,
+      "hostMode": "plugin",
+      "schemaVersion": 1,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "commerce": false,
+      "etag": "\"4d911976191b2de88ee0b7ce6db12674a0dcf856a1b26733de132065c2e77b33\"",
+      "productStatus": 403,
+      "menuItems": 3,
+      "requests": [
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/stories",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/blogs",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/recently-viewed",
+          "status": 401
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "client": "pwa",
+      "mode": "co-install",
+      "stage": "on",
+      "passed": true,
+      "manifestStatus": 200,
+      "hostMode": "co-install",
+      "schemaVersion": 1,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "commerce": true,
+      "etag": "\"1b23d5ceebf3a3844d995004127d218902b91319ef99e461d96eed282bf190b4\"",
+      "productStatus": 200,
+      "guestCartStatus": 401,
+      "menuItems": 4,
+      "requests": [
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/products/qa051-product",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/reviews/product/10",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/products",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/questions/product/10",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/cart",
+          "status": 401
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/banners",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/stories",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/categories",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/products",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/campaigns/active",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/blogs",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/categories",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/recently-viewed",
+          "status": 401
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "client": "pwa",
+      "mode": "co-install",
+      "stage": "off",
+      "passed": true,
+      "manifestStatus": 200,
+      "hostMode": "co-install",
+      "schemaVersion": 1,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "commerce": false,
+      "etag": "\"468ecdf65ad27c89d69f38dcefd63532a71d7fc74f45f3f9dfa4154df979cc17\"",
+      "productStatus": 403,
+      "menuItems": 3,
+      "requests": [
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/client-manifest",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/stories",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/recently-viewed",
+          "status": 401
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/blogs",
+          "status": 200
+        },
+        {
+          "endpoint": "/wp-json/carmilla/v1/api/auth/web/refresh",
+          "status": 404
+        }
+      ]
+    }
+  ]
+}

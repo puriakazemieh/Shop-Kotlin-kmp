@@ -1,0 +1,3 @@
+No syntax errors detected in wordpress/packages/carmilla-core/inc/Rest/RestInfrastructure.php
+No syntax errors detected in wordpress/packages/carmilla-core/tests/test-client-manifest-v1-wire.php
+PASS: v1 wire IDs, boolean values, fail-closed defaults, feature-off and internal alias isolation.

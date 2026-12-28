@@ -4,7 +4,7 @@
 
 # P04-WORDPRESS-CODE-051 — قرارداد canonical WordPress برای کلاینت Kotlin
 
-- Status: DONE
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P04 / WORDPRESS / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -31,6 +31,14 @@ Theme-only،Plugin-only و co-install همان REST/manifest canonical را مس
 - Manual QA: PWA و Android را جداگانه به Theme-only،Plugin-only و co-install با fixture یکسان وصل کنید. موفقیت: داده هم‌معنا،یک write،logout/cache isolation و state feature درست باشد. تا تأیید انسان `AWAITING_MANUAL_QA`.
 
 ## Completion record
+
+- ۲۸ دسامبر ۲۰۲۶، Codex: پس از بررسی `P04-FEATURE-CODE-050`، کارت `READY` شد. پاسخ عمومی WordPress به ۱۲ flag بولی v1 محدود شد و سیاست مؤثر resolver حفظ شد. آزمون PHP شکست پیش از اصلاح را بازتولید کرد و پس از اصلاح پاس شد.
+- پذیرش Manifest: PWA و APK واقعی Android، هر کدام ۶/۶ روی Theme-only، Plugin-only و co-install. تغییر ETag و HTTP `403 FEATURE_DISABLED` ثبت شد. دیپ‌لینک غیرفعال در PWA صفر درخواست محصول فرستاد. Android پس از restart در حالت خاموش منوی فروشگاه را جمع کرد و ترافیک فروشگاهی نداشت. ساخت APK و گزارش ۸۷ آزمون JVM بدون شکست بودند. [شواهد و بازتولید](../evidence/P04-WORDPRESS-CODE-051/manifest-v1-live-20261228.md)
+- وضعیت `AWAITING_MANUAL_QA` است. سناریوی سبد احرازشده با یک write و جداسازی نشست/کش پس از logout یا جابه‌جایی tenant، روی هر دو کلاینت و سه میزبان، برای پذیرش کامل باز است.
+
+### سابقهٔ تکمیل
+
+ممیزی ۲۸ دسامبر ۲۰۲۶ به‌دلیل نبود شواهد ماتریس کلاینت‌های متصل، کارت را به `TODO` برگرداند. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
 
 - Started at: 2026-11-28T20:10:22+03:30
 - Completed at: 2026-11-29T16:02:16+03:30

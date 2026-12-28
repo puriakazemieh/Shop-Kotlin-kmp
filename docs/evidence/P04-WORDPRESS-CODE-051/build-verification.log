@@ -1,0 +1,13 @@
+Gradle exit code: 0
+> Task :core:config:capabilities:jvmTestProcessResources NO-SOURCE
+> Task :core:config:capabilities:jvmTestClasses UP-TO-DATE
+> Task :core:config:capabilities:jvmTest UP-TO-DATE
+> Task :androidApp:assembleWordpressDebug
+> Task :composeApp:jvmTestProcessResources UP-TO-DATE
+> Task :composeApp:jvmTestClasses UP-TO-DATE
+> Task :composeApp:jvmTest UP-TO-DATE
+BUILD SUCCESSFUL in 10m 12s
+688 actionable tasks: 47 executed, 641 up-to-date
+core/config/capabilities: 62 tests, 0 failures, 0 errors, 0 skipped
+composeApp: 25 tests, 0 failures, 0 errors, 0 skipped
+APK SHA-256: 150a6dae3b013d1fd16c6473a7ef0e548c01b240b346e11e25ab3d32740ac17b
