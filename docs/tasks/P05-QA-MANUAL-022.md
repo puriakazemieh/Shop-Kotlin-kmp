@@ -48,7 +48,7 @@ P05-QA-MANUAL-022
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P05 / QA / MANUAL
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
@@ -132,6 +132,7 @@ P05-QA-MANUAL-022
 
 ## Completion record
 
+- بازبینی جاری: محیط HTTPS آزمایشی با callback قابل دسترس و مجاز برای اجرای طبیعی گردش sandbox در این نشست تأمین نشده است. شواهد محلی اجرای مستقیم callback را دارد. [شرایط رفع مانع و سناریوها](../evidence/P05-QA-MANUAL-022/sandbox-recheck-prerequisite.md)
 - وضعیت جاری در بازبینی ۲۸ دسامبر ۲۰۲۶: `TODO`. شاهد Theme-only شامل verify موفق با بازکردن مستقیم callback است. Plugin-only فقط لغو را ثبت کرده و co-install تا ایجاد session/نمایش تکی درگاه رسیده است. success/cancel/replay، بازگشت طبیعی مرورگر و کلاینت متصل در هر سه mode هنوز شواهد کامل ندارند. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
 
 ### سابقهٔ تکمیل
