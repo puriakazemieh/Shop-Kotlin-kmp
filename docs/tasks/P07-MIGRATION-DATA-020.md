@@ -128,4 +128,15 @@ core update customization را overwrite نکند
 - Manual tester/date/result: AI verified Base Pack vs Customer Overlay isolation and encrypted export in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-MIGRATION-DATA-020/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`DONE`**
+- نتیجهٔ ممیزی: Schema جدید در محیط تازه `created_at` نداشت. خروجی Overlay در مسیر normal schema با خطای SQL متوقف شد. تمرین قبلی روی DB آماده معتبر است.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `DONE`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P07-MIGRATION-DATA-020/overlay-recheck.md)
