@@ -18,4 +18,6 @@ node docs/evidence/P03-MIGRATION-CODE-028/verify-live.cjs .artifacts/P07-SEED-DA
 
 فرمان‌های Node با exit `0` تمام شدند. SHAها با گزارش 029G برابر بودند. این رأی scoped برای گیت ۰۳ است و تصمیم انتشار تجاری را در بر نمی‌گیرد.
 
+آزمون تکمیلی Android، نصب همین APK و دو راه‌اندازی سرد با توقف اجباری میان آن‌ها را روی API 31 تأیید کرد. [فرمان‌ها و نتیجه](android-restart-smoke.md)
+
 </div>
