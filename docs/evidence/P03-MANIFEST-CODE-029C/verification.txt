@@ -1,0 +1,37 @@
+2026-12-28 · Windows · Temurin 17.0.17 · feature · baseline d03e4480
+
+Baseline with only the new regression test and the unchanged client
+./gradlew.bat --offline --no-daemon --max-workers=2 --console=plain '-Pkotlin.compiler.execution.strategy=in-process' :core:config:capabilities:jvmTest --tests '*MandatoryManifestVerifierTest'
+Exit 1 (expected before the fix)
+MandatoryManifestVerifierTest[jvm] > integrity cannot be marked mandatory without a verifier[jvm] FAILED
+1 test completed, 1 failed
+
+Final run
+./gradlew.bat --offline --no-daemon --max-workers=2 --console=plain '-Pkotlin.compiler.execution.strategy=in-process' --init-script docs/evidence/P03-MANIFEST-CODE-029A/verify-fixture.init.gradle :core:config:capabilities:jvmTest :composeApp:jvmTest :composeApp:compileKotlinJvm :composeApp:compileKotlinJs
+Exit 0
+> Task :core:config:capabilities:jvmTest
+    PASS valid-wordpress: accepted
+    PASS valid-spring-contract: accepted
+    PASS missing-integrity: missing-integrity
+    PASS changed-feature: invalid-signature
+    PASS untrusted-key-for-profile: unknown-key
+    PASS wrong-tenant: tenant-mismatch
+    PASS wrong-profile: profile-mismatch
+    PASS canonical-encoding
+> Task :composeApp:compileKotlinJvm
+> Task :composeApp:jvmTest
+> Task :composeApp:compileKotlinJs
+BUILD SUCCESSFUL in 5m 30s
+299 actionable tasks: 47 executed, 252 up-to-date
+
+JUnit XML totals from build/test-results/jvmTest in each module
+core/config/capabilities: 19 suites, 65 tests, 0 failures, 0 errors, 0 skipped
+  MandatoryManifestVerifierTest: 1 passed
+  ManifestSigningFixtureTest: 2 passed
+composeApp: 7 suites, 30 tests, 0 failures, 0 errors, 0 skipped
+  ManifestSigningBootstrapTest: 5 passed
+    response validation failures evict a previously verified record
+    verified bootstrap accepts exact 304 and transient failure until signed expiry
+    unsigned cache and missing verifier do not activate remote features
+    production transport verifies signed HTTP and refuses redirects
+    changing namespace or signing trust cannot reuse old cache

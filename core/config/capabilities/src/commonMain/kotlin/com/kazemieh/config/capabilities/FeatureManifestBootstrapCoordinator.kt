@@ -1,5 +1,8 @@
 package com.kazemieh.config.capabilities
 
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+
 enum class ManifestBootstrapSource { LOCAL, REMOTE, LAST_KNOWN_GOOD }
 
 sealed interface ManifestBootstrapState {
@@ -36,24 +39,37 @@ class FeatureManifestBootstrapCoordinator(
     var state: ManifestBootstrapState = ManifestBootstrapState.Loading
         private set
 
+    private val fetchLock = Mutex()
+    private val fallbackFeatures =
+        if (remoteClient.requiresVerifiedManifest) localFeatures.manifestSafeFallback() else localFeatures
+
     suspend fun load(): ManifestBootstrapState = fetchRemote()
 
     /** retry فقط remote را دوباره می‌خواند؛ local و cache دوباره ساخته نمی‌شوند. */
     suspend fun retry(): ManifestBootstrapState = fetchRemote()
 
-    private suspend fun fetchRemote(): ManifestBootstrapState {
+    private suspend fun fetchRemote(): ManifestBootstrapState = fetchLock.withLock {
         state = ManifestBootstrapState.Loading
-        val cached = cache.read(namespace, nowEpochMillis())
+        val cached = cache.read(namespace, nowEpochMillis())?.let {
+            if (remoteClient.acceptsCachedSignature(it.verifiedSignature)) it else {
+                cache.invalidate(namespace)
+                null
+            }
+        }
         val result = remoteClient.fetch(cached?.etag)
         val now = nowEpochMillis()
-        val stillValid = cached?.takeIf { it.expiresAtEpochMillis > now }
+        val stillValid = cache.read(namespace, now)?.takeIf { it === cached }
         state = when (result) {
             is RemoteManifestFetchResult.Success -> {
                 val cacheExpiry = minOf(now + cacheTtlMillis, result.expiresAtEpochMillis ?: Long.MAX_VALUE)
-                if (cacheExpiry <= now) {
-                    ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, "Manifest has expired.")
+                if (!remoteClient.acceptsCachedSignature(result.verifiedSignature)) {
+                    cache.invalidate(namespace)
+                    localFailure("Manifest does not have a trusted signature.")
+                } else if (cacheExpiry <= now) {
+                    if (remoteClient.requiresVerifiedManifest) cache.invalidate(namespace)
+                    localFailure("Manifest has expired.")
                 } else {
-                    cache.write(namespace, result.manifest, result.etag, cacheExpiry, now)
+                    cache.write(namespace, result.manifest, result.etag, cacheExpiry, now, result.verifiedSignature)
                     val remoteFeatures = result.features.restrictedTo(localFeatures)
                     val effectiveFeatures = shadowMode?.observe(localFeatures, remoteFeatures, result.manifest.manifestVersion)
                         ?: remoteFeatures
@@ -63,21 +79,24 @@ class FeatureManifestBootstrapCoordinator(
             is RemoteManifestFetchResult.NotModified -> {
                 stillValid?.let {
                     ManifestBootstrapState.Ready(cache.resolve(it).restrictedTo(localFeatures), ManifestBootstrapSource.LAST_KNOWN_GOOD, it.etag)
-                } ?: ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, "Remote manifest not modified without valid cache.")
+                } ?: localFailure("Remote manifest not modified without valid cache.")
             }
             is RemoteManifestFetchResult.Failure -> {
-                if (result.requiresAppUpdate) {
+                if (result.requiresAppUpdate || (remoteClient.requiresVerifiedManifest && !result.isTransient)) {
                     cache.invalidate(namespace)
-                    ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, result.reason)
+                    localFailure(result.reason)
                 } else {
                     stillValid?.let {
                         ManifestBootstrapState.Error(cache.resolve(it).restrictedTo(localFeatures), ManifestBootstrapSource.LAST_KNOWN_GOOD, result.reason)
-                    } ?: ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, result.reason)
+                    } ?: localFailure(result.reason)
                 }
             }
         }
-        return state
+        state
     }
+
+    private fun localFailure(reason: String) =
+        ManifestBootstrapState.Error(fallbackFeatures, ManifestBootstrapSource.LOCAL, reason)
 
     companion object {
         const val DEFAULT_CACHE_TTL_MILLIS = 86_400_000L

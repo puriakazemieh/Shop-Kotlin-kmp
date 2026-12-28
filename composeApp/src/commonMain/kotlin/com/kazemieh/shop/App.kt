@@ -55,6 +55,9 @@ import com.kazemieh.config.capabilities.FeatureUseCaseGuard
 import com.kazemieh.config.capabilities.FeatureFlagShadowMode
 import com.kazemieh.config.capabilities.FeatureFlagShadowReporter
 import com.kazemieh.config.capabilities.InMemoryLastKnownGoodManifestCache
+import com.kazemieh.config.capabilities.ManifestSigningTrust
+import com.kazemieh.config.capabilities.ResolvedFeatures
+import com.kazemieh.config.capabilities.manifestSafeFallback
 import com.kazemieh.config.capabilities.KtorRemoteManifestTransport
 import com.kazemieh.config.capabilities.ManifestBootstrapState
 import com.kazemieh.config.capabilities.RemoteFeatureManifestClient
@@ -219,7 +222,6 @@ fun initKoin(
                 single<EndpointResolver> { ProfileEndpointResolver(get()) }
                 single<AssetUrlResolver> { ProfileAssetUrlResolver(get()) }
                 single { TelemetryTransport(get<HttpClient>(), get<EndpointResolver>()) }
-                single { InMemoryLastKnownGoodManifestCache(ceiling = get()) }
                 single<FeatureFlagShadowReporter> { FeatureFlagShadowReporter { } }
                 single { FeatureFlagShadowMode(get()) }
                 single {
@@ -230,19 +232,8 @@ fun initKoin(
                     val source = LocalFeatureManifestSource(localConfig, ceiling = get())
                     source.resolveFor(get<ProductBuildSpec>().backendProfile.kind)
                 }
-                single<EffectiveFeatureStore> { DefaultEffectiveFeatureStore(get(), get()) }
                 single { FeatureUseCaseGuard(get<EffectiveFeatureStore>()) }
                 single { FeatureRouteGuard(get<EffectiveFeatureStore>()) }
-                single {
-                    FeatureManifestBootstrapCoordinator(
-                        localFeatures = get(),
-                        remoteClient = get(),
-                        cache = get(),
-                        namespace = get(),
-                        nowEpochMillis = { Clock.System.now().toEpochMilliseconds() },
-                        shadowMode = get()
-                    )
-                }
             },
             remoteManifestModule(installedAppVersion ?: spec.buildIdentity.versionName),
             platformModule(),
@@ -284,7 +275,10 @@ fun initKoin(
     Telemetry.logEvent(com.kazemieh.common.AnalyticsEvent("app_activated"))
 }
 
-internal fun remoteManifestModule(appVersion: String) = org.koin.dsl.module {
+internal fun remoteManifestModule(
+    appVersion: String,
+    nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() },
+) = org.koin.dsl.module {
     single<RemoteManifestTransport> { KtorRemoteManifestTransport(get()) }
     single {
         RemoteFeatureManifestClient(
@@ -293,7 +287,25 @@ internal fun remoteManifestModule(appVersion: String) = org.koin.dsl.module {
             transport = get(),
             ceiling = get(),
             appVersion = appVersion,
-            nowMillisProvider = { Clock.System.now().toEpochMilliseconds() },
+            nowMillisProvider = nowMillis,
+            signingTrust = getOrNull(),
+            signatureVerifier = getOrNull(),
+        )
+    }
+    single { InMemoryLastKnownGoodManifestCache(ceiling = get()) }
+    single<EffectiveFeatureStore> {
+        val local = get<ResolvedFeatures>()
+        val initial = if (getOrNull<ManifestSigningTrust>() != null) local.manifestSafeFallback() else local
+        DefaultEffectiveFeatureStore(initial, get())
+    }
+    single {
+        FeatureManifestBootstrapCoordinator(
+            localFeatures = get(),
+            remoteClient = get(),
+            cache = get(),
+            namespace = get(),
+            nowEpochMillis = nowMillis,
+            shadowMode = getOrNull(),
         )
     }
 }

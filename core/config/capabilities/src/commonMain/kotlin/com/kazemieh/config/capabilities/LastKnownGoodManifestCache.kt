@@ -5,7 +5,8 @@ data class CachedRemoteManifest(
     val namespaceFingerprint: String,
     val manifest: FeatureManifest,
     val etag: String?,
-    val expiresAtEpochMillis: Long
+    val expiresAtEpochMillis: Long,
+    val verifiedSignature: VerifiedManifestSignature? = null,
 )
 
 /** LKG محدود و namespaced؛ storage واقعی هر platform می‌تواند این API را جایگزین کند. */
@@ -29,14 +30,16 @@ class InMemoryLastKnownGoodManifestCache(
         manifest: FeatureManifest,
         etag: String?,
         expiresAtEpochMillis: Long,
-        nowEpochMillis: Long
+        nowEpochMillis: Long,
+        verifiedSignature: VerifiedManifestSignature? = null,
     ): Boolean {
         if (expiresAtEpochMillis <= nowEpochMillis || !isValid(namespace, manifest)) return false
         entries[namespace.fingerprint] = CachedRemoteManifest(
             namespaceFingerprint = namespace.fingerprint,
             manifest = manifest,
             etag = etag,
-            expiresAtEpochMillis = expiresAtEpochMillis
+            expiresAtEpochMillis = expiresAtEpochMillis,
+            verifiedSignature = verifiedSignature,
         )
         return true
     }

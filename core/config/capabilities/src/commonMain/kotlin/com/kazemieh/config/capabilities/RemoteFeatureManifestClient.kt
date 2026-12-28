@@ -1,14 +1,19 @@
 package com.kazemieh.config.capabilities
 
 import io.ktor.client.HttpClient
+import io.ktor.client.plugins.expectSuccess
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.url
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
-import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.io.IOException
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.elementNames
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -37,12 +42,14 @@ data class RemoteManifestRequest(
     val url: String,
     val timeoutMillis: Long,
     val ifNoneMatch: String?,
+    val followRedirects: Boolean = true,
 )
 
 data class RemoteManifestResponse(
     val statusCode: Int,
     val body: String,
     val etag: String?,
+    val responseUrl: String? = null,
 )
 
 fun interface RemoteManifestTransport {
@@ -52,20 +59,37 @@ fun interface RemoteManifestTransport {
 /** transport واقعی Ktor؛ origin فقط از BackendProfile trusted ساخته می‌شود. */
 class KtorRemoteManifestTransport(private val client: HttpClient) : RemoteManifestTransport {
     override suspend fun execute(request: RemoteManifestRequest): RemoteManifestResponse {
-        val response =
-            withTimeout(request.timeoutMillis) {
-                client.get {
-                    url(request.url)
-                    request.ifNoneMatch?.let { header(HttpHeaders.IfNoneMatch, it) }
+        // A signed manifest is a public request to the pinned origin. Borrow the existing engine.
+        val requestClient = if (request.followRedirects) client else HttpClient(client.engine) { followRedirects = false }
+        return try {
+            withTimeoutOrNull(request.timeoutMillis) {
+                val response = try {
+                    requestClient.get {
+                        expectSuccess = false
+                        url(request.url)
+                        request.ifNoneMatch?.let { header(HttpHeaders.IfNoneMatch, it) }
+                    }
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Throwable) {
+                    if (error is Error) throw error
+                    // Platform engines may throw their own error type before returning HTTP.
+                    throw ManifestRequestUnavailable()
                 }
-            }
-        return RemoteManifestResponse(
-            statusCode = response.status.value,
-            body = if (response.status == HttpStatusCode.NotModified) "" else response.bodyAsText(),
-            etag = response.headers[HttpHeaders.ETag],
-        )
+                RemoteManifestResponse(
+                    statusCode = response.status.value,
+                    body = if (response.status == HttpStatusCode.OK) response.bodyAsText() else "",
+                    etag = response.headers[HttpHeaders.ETag],
+                    responseUrl = response.call.request.url.toString(),
+                )
+            } ?: throw ManifestRequestUnavailable()
+        } finally {
+            if (requestClient !== client) requestClient.close()
+        }
     }
 }
+
+private class ManifestRequestUnavailable : Exception()
 
 @Serializable
 private data class RemoteFeatureManifestPayload(
@@ -97,11 +121,16 @@ sealed interface RemoteManifestFetchResult {
         val features: ResolvedFeatures,
         val etag: String?,
         val expiresAtEpochMillis: Long?,
+        val verifiedSignature: VerifiedManifestSignature? = null,
     ) : RemoteManifestFetchResult
 
     data class NotModified(val etag: String?) : RemoteManifestFetchResult
 
-    data class Failure(val reason: String, val requiresAppUpdate: Boolean = false) : RemoteManifestFetchResult
+    data class Failure(
+        val reason: String,
+        val requiresAppUpdate: Boolean = false,
+        val isTransient: Boolean = false,
+    ) : RemoteManifestFetchResult
 }
 
 /** دریافت و اعتبارسنجی fail-closed manifest tenant. */
@@ -119,6 +148,8 @@ class RemoteFeatureManifestClient(
     private val maxClockSkewMillis: Long = DEFAULT_MAX_CLOCK_SKEW_MILLIS,
     private val integrityVerifier: ManifestIntegrityVerifier? = null,
     private val requireIntegrity: Boolean = false,
+    private val signingTrust: ManifestSigningTrust? = null,
+    private val signatureVerifier: ManifestSignatureVerifier? = null,
 ) {
     init {
         require(expectedTenantId.isNotBlank()) { "Tenant id must not be blank." }
@@ -126,48 +157,89 @@ class RemoteFeatureManifestClient(
         require(maxClockSkewMillis >= 0) { "Manifest max clock skew must be non-negative." }
     }
 
-    suspend fun fetch(ifNoneMatch: String? = null): RemoteManifestFetchResult =
-        runCatching {
-            val response =
-                transport.execute(
-                    RemoteManifestRequest(
-                        url = profile.resolveManifestUrl(),
-                        timeoutMillis = timeoutMillis,
-                        ifNoneMatch = ifNoneMatch,
-                    ),
-                )
-            when (response.statusCode) {
-                HttpStatusCode.NotModified.value ->
-                    RemoteManifestFetchResult.NotModified(response.etag ?: ifNoneMatch)
-                HttpStatusCode.OK.value -> decode(response.body, response.etag)
-                else -> RemoteManifestFetchResult.Failure("Manifest HTTP ${response.statusCode}.")
-            }
-        }.getOrElse { error ->
-            RemoteManifestFetchResult.Failure(error.message ?: "Manifest request failed.")
+    internal val requiresVerifiedManifest: Boolean
+        get() = signingTrust != null || requireIntegrity || integrityVerifier != null
+
+    internal fun acceptsCachedSignature(signature: VerifiedManifestSignature?): Boolean {
+        if (!requiresVerifiedManifest) return signature == null
+        val trust = signingTrust ?: return false
+        return signature != null && signatureVerifier != null && trust.matches(profile, expectedTenantId) &&
+            signature.binding == trust.binding && signature.keyId in trust.binding.publicKeys
+    }
+
+    suspend fun fetch(ifNoneMatch: String? = null): RemoteManifestFetchResult {
+        if (signingTrust != null && (!signingTrust.matches(profile, expectedTenantId) ||
+                signatureVerifier == null || nowMillisProvider == null || appVersion.isNullOrBlank())
+        ) {
+            return RemoteManifestFetchResult.Failure("Manifest signing trust is unavailable.")
         }
 
-    private fun decode(
+        val response = try {
+            transport.execute(
+                RemoteManifestRequest(profile.resolveManifestUrl(), timeoutMillis, ifNoneMatch, followRedirects = !requiresVerifiedManifest)
+            )
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            return RemoteManifestFetchResult.Failure(
+                "Manifest request failed.",
+                isTransient = error is ManifestRequestUnavailable || error is IOException,
+            )
+        }
+        if (requiresVerifiedManifest && response.responseUrl != null &&
+            manifestOrigin(response.responseUrl) != manifestOrigin(profile.apiRoot)
+        ) {
+            return RemoteManifestFetchResult.Failure("Manifest response origin mismatch.")
+        }
+        return when (response.statusCode) {
+            HttpStatusCode.NotModified.value -> {
+                if (requiresVerifiedManifest && (ifNoneMatch.isNullOrBlank() || response.etag != ifNoneMatch)) {
+                    RemoteManifestFetchResult.Failure("Manifest revalidation ETag mismatch.")
+                } else {
+                    RemoteManifestFetchResult.NotModified(response.etag ?: ifNoneMatch)
+                }
+            }
+            HttpStatusCode.OK.value -> try {
+                decode(response.body, response.etag)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: ManifestValidationException) {
+                RemoteManifestFetchResult.Failure(error.message ?: "Manifest is invalid.")
+            } catch (_: Exception) {
+                RemoteManifestFetchResult.Failure("Manifest payload is invalid.")
+            }
+            else -> RemoteManifestFetchResult.Failure(
+                "Manifest HTTP ${response.statusCode}.",
+                isTransient = response.statusCode in 500..599 || response.statusCode == 408 || response.statusCode == 429,
+            )
+        }
+    }
+
+    private suspend fun decode(
         body: String,
         etag: String?,
     ): RemoteManifestFetchResult {
         val rawElement = json.parseToJsonElement(body).jsonObject
-        val payload = json.decodeFromString<RemoteFeatureManifestPayload>(body)
-        require(payload.schemaVersion == 1) { "Unsupported manifest schema." }
-        require(payload.backendProfile == profile.kind.name) {
-            "Manifest backend mismatch: expected ${profile.kind.name}, got ${payload.backendProfile}."
+        if (!json.configuration.ignoreUnknownKeys) {
+            validate(PAYLOAD_KEYS.containsAll(rawElement.keys)) { "Encountered unknown key in manifest." }
         }
-        require(payload.tenantId == expectedTenantId) {
-            "Manifest tenant mismatch: expected $expectedTenantId, got ${payload.tenantId}."
+        val payload = json.decodeFromString<RemoteFeatureManifestPayload>(body)
+        validate(payload.schemaVersion == 1) { "Unsupported manifest schema." }
+        validate(payload.backendProfile == profile.kind.name) {
+            "Manifest backend mismatch: unexpected profile."
+        }
+        validate(payload.tenantId == expectedTenantId) {
+            "Manifest tenant mismatch: unexpected tenant."
         }
         if (profile.kind == BackendKind.SPRING) {
-            require(payload.hostMode == null) { "Spring manifest must not specify hostMode." }
+            validate(payload.hostMode == null) { "Spring manifest must not specify hostMode." }
         } else if (profile.wordPressHostMode != null && payload.hostMode != null) {
             val resolvedMode = WordPressHostMode.fromWire(payload.hostMode)
-            require(resolvedMode == profile.wordPressHostMode) {
-                "Manifest host mode mismatch: expected ${profile.wordPressHostMode.name}, got ${payload.hostMode}."
+            validate(resolvedMode == profile.wordPressHostMode) {
+                "Manifest host mode mismatch: unexpected mode."
             }
         }
-        validateIntegrity(rawElement, payload.integrity)
+        val verifiedSignature = validateIntegrity(rawElement, payload.integrity)
         val expiresAt = validateTemporalBounds(payload.issuedAt, payload.expiresAt)
         if (!meetsMinimumAppVersion(payload.minimumAppVersion)) {
             return RemoteManifestFetchResult.Failure(
@@ -177,37 +249,46 @@ class RemoteFeatureManifestClient(
         }
         val manifest = payload.toManifest()
         val resolved = ceiling.apply(catalog.resolve(manifest))
-        return RemoteManifestFetchResult.Success(manifest, resolved, etag, expiresAt)
+        return RemoteManifestFetchResult.Success(manifest, resolved, etag, expiresAt, verifiedSignature)
     }
 
-    private fun validateIntegrity(
+    private suspend fun validateIntegrity(
         rawObject: JsonObject,
         integrity: ManifestIntegrity?,
-    ) {
+    ): VerifiedManifestSignature? {
         if (integrity == null) {
-            require(!requireIntegrity && integrityVerifier == null) {
-                "Manifest integrity is required."
-            }
-            return
+            validate(!requiresVerifiedManifest) { "Manifest integrity is required." }
+            return null
         }
-        require(integrity.algorithm == SUPPORTED_INTEGRITY_ALGORITHM) {
+        validate(integrity.algorithm == SUPPORTED_INTEGRITY_ALGORITHM) {
             "Unsupported manifest integrity algorithm."
         }
-        require(KEY_ID_REGEX.matches(integrity.keyId)) {
+        validate(KEY_ID_REGEX.matches(integrity.keyId)) {
             "Invalid manifest integrity keyId."
         }
         val sigLen = integrity.signature.length
-        require(integrity.signature.isNotBlank() && sigLen in MIN_SIGNATURE_LENGTH..MAX_SIGNATURE_LENGTH) {
+        validate(integrity.signature.isNotBlank() && sigLen in MIN_SIGNATURE_LENGTH..MAX_SIGNATURE_LENGTH) {
             "Invalid manifest integrity signature format."
         }
-        val verifier = integrityVerifier ?: return
-        val canonicalWithoutIntegrity =
-            canonicalizeJson(
-                JsonObject(rawObject.filterKeys { it != "integrity" }),
-            )
-        require(verifier.verify(canonicalWithoutIntegrity, integrity)) {
+        if (!requiresVerifiedManifest) return null
+        val canonical = canonicalizeJson(JsonObject(rawObject - "integrity"))
+        val trust = signingTrust
+        if (trust != null) {
+            val verifier = signatureVerifier ?: throw ManifestValidationException("Manifest verifier is unavailable.")
+            val pin = trust.binding.publicKeys[integrity.keyId]?.let { decodeManifestSigningValue(it, 32) }
+                ?: throw ManifestValidationException("Manifest integrity key is not trusted.")
+            val detachedSignature = decodeManifestSigningValue(integrity.signature, 64)
+                ?: throw ManifestValidationException("Invalid manifest integrity signature format.")
+            validate(verifier.verify(canonical.encodeToByteArray(), detachedSignature, pin)) {
+                "Manifest integrity verification failed."
+            }
+            return VerifiedManifestSignature(integrity.keyId, trust.binding)
+        }
+        val verifier = integrityVerifier ?: throw ManifestValidationException("Manifest verifier is unavailable.")
+        validate(verifier.verify(canonical, integrity)) {
             "Manifest integrity verification failed."
         }
+        return null
     }
 
     private fun validateTemporalBounds(
@@ -216,21 +297,21 @@ class RemoteFeatureManifestClient(
     ): Long? {
         val nowMillis = nowMillisProvider?.invoke()
         if (nowMillis != null) {
-            require(issuedAtRaw.isNotBlank()) { "Manifest issuedAt is required." }
-            require(expiresAtRaw.isNotBlank()) { "Manifest expiresAt is required." }
+            validate(issuedAtRaw.isNotBlank()) { "Manifest issuedAt is required." }
+            validate(expiresAtRaw.isNotBlank()) { "Manifest expiresAt is required." }
         }
         val issuedAtMillis = if (issuedAtRaw.isNotBlank()) parseIso8601EpochMillis(issuedAtRaw) else null
         val expiresAtMillis = if (expiresAtRaw.isNotBlank()) parseIso8601EpochMillis(expiresAtRaw) else null
         if (issuedAtMillis != null && expiresAtMillis != null) {
-            require(expiresAtMillis >= issuedAtMillis) {
+            validate(expiresAtMillis >= issuedAtMillis) {
                 "Manifest expiresAt must not precede issuedAt."
             }
         }
         if (nowMillis != null && issuedAtMillis != null && expiresAtMillis != null) {
-            require(issuedAtMillis <= nowMillis + maxClockSkewMillis) {
+            validate(issuedAtMillis <= nowMillis + maxClockSkewMillis) {
                 "Manifest issuedAt is in the future."
             }
-            require(nowMillis < expiresAtMillis) {
+            validate(nowMillis < expiresAtMillis) {
                 "Manifest has expired."
             }
         }
@@ -246,6 +327,12 @@ class RemoteFeatureManifestClient(
         return compareSemVer(parseSemVer(normalizedVersion), minParts) >= 0
     }
 
+    private class ManifestValidationException(message: String) : Exception(message)
+
+    private inline fun validate(condition: Boolean, message: () -> String) {
+        if (!condition) throw ManifestValidationException(message())
+    }
+
     @Suppress("MagicNumber")
     companion object {
         const val DEFAULT_TIMEOUT_MILLIS = 5_000L
@@ -254,6 +341,8 @@ class RemoteFeatureManifestClient(
         private const val MIN_SIGNATURE_LENGTH = 64
         private const val MAX_SIGNATURE_LENGTH = 512
         private val KEY_ID_REGEX = Regex("^[A-Za-z0-9._-]{1,64}$")
+        @OptIn(ExperimentalSerializationApi::class)
+        private val PAYLOAD_KEYS = RemoteFeatureManifestPayload.serializer().descriptor.elementNames.toSet()
         private val SEMVER_REGEX = Regex("^([0-9]+)\\.([0-9]+)\\.([0-9]+)$")
         private val ISO_8601_REGEX =
             Regex(

@@ -725,6 +725,7 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x] | `P03-MIGRATION-CODE-028` | AI | P0/HIGH | اجرای خودکار مهاجرت Theme Mod در Bridge | فعال‌سازی و ارتقا با HTTP واقعی، ثبت marker و تنظیمات، حفظ canonical و تلاش مجدد پس از خطا. [شواهد](evidence/P03-MIGRATION-CODE-028/summary.md) |
 | [x] | `P03-MANIFEST-CODE-029A` | AI | P0/HIGH | قرارداد عملیاتی و fixture امضای Manifest v1 | PHP و KMP/JVM هفت سناریو و تطبیق بایت‌ها را تأیید کردند. [شواهد](evidence/P03-MANIFEST-CODE-029A/summary.md) |
 | [x] | `P03-MANIFEST-CODE-029B` | AI | P0/HIGH | انتشار Manifest امضاشده در WordPress | ۳۳/۳۳ HTTP در سه میزبان، شامل امضا، ETag، گردش کلید و پاسخ `503`. [شواهد](evidence/P03-MANIFEST-CODE-029B/summary.md) |
+| [x] | `P03-MANIFEST-CODE-029C` | AI | P0/HIGH | اعتبارسنجی مشترک امضای Manifest در bootstrap و کش کلاینت | آزمون DI و کش با verifier آزمایشی، HTTP محلی و کامپایل JVM و JS موفق بودند. [شواهد](evidence/P03-MANIFEST-CODE-029C/summary.md) |
 | [ ] | `P03-MANIFEST-CODE-029` | BOTH | P0/HIGH | امضای اجباری Manifest v1 | پذیرش پاسخ معتبر و رد پاسخ فاقد امضا یا نامعتبر روی بیلد و HTTP واقعی پس از تکمیل [زیرکارت‌های 029A تا 029G](tasks/P03-MANIFEST-CODE-029.md) |
 | [ ] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | دو build profile و ماتریس زندهٔ ۳۳/۳۳ تأیید شدند. امضای اجباری و مهاجرت خودکار در WordPress شکست خوردند. [شواهد](evidence/P03-MANIFEST-GATE-022/report-20261228.md) |
 
