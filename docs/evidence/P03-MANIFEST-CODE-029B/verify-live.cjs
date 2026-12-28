@@ -31,16 +31,18 @@ function php(code) {
   return docker(['exec', '-i', wp, 'php'], '<?php\nrequire "/var/www/html/wp-load.php";\n' + code);
 }
 
-async function provision() {
+async function provision({ loopbackDatabase = false } = {}) {
   docker(['run', '-d', '--pull', 'never', '--name', db, '--network', network, '--tmpfs', '/var/lib/mysql',
+    ...(loopbackDatabase ? ['-p', '127.0.0.1::80'] : []),
     '-e', `MARIADB_ROOT_PASSWORD=${password}`, '-e', 'MARIADB_DATABASE=qa', '-e', 'MARIADB_USER=qa',
     '-e', `MARIADB_PASSWORD=${password}`, 'mariadb:10.6']);
-  docker(['run', '-d', '--pull', 'never', '--name', wp, '--network', network, '--tmpfs', '/var/www/html',
-    '--tmpfs', lockbox, '-p', '127.0.0.1::80', '-e', `WORDPRESS_DB_HOST=${db}`, '-e', 'WORDPRESS_DB_NAME=qa',
+  docker(['run', '-d', '--pull', 'never', '--name', wp, '--network', loopbackDatabase ? `container:${db}` : network, '--tmpfs', '/var/www/html',
+    '--tmpfs', lockbox, ...(loopbackDatabase ? [] : ['-p', '127.0.0.1::80']),
+    '-e', `WORDPRESS_DB_HOST=${loopbackDatabase ? '127.0.0.1:3306' : db}`, '-e', 'WORDPRESS_DB_NAME=qa',
     '-e', 'WORDPRESS_DB_USER=qa', '-e', `WORDPRESS_DB_PASSWORD=${password}`,
     '-e', `WORDPRESS_CONFIG_EXTRA=define('WP_HTTP_BLOCK_EXTERNAL', true); define('DISABLE_WP_CRON', true); if (is_file('${lockbox}/config.php')) { require '${lockbox}/config.php'; }`,
     'wordpress:6.4.3-php8.1-apache']);
-  const address = docker(['port', wp, '80/tcp']);
+  const address = docker(['port', loopbackDatabase ? db : wp, '80/tcp']);
   assert.match(address, /^127\.0\.0\.1:\d+$/);
   origin = 'http://' + address;
   const installUrl = origin + '/wp-admin/install.php';
@@ -155,10 +157,10 @@ function checkSignature(mode, result, publicKey, keyId, commerce) {
   return { ...payload, integrity };
 }
 
-async function withWordPressFixture(test) {
+async function withWordPressFixture(test, options) {
   docker(['network', 'create', network]);
   try {
-    const versions = await provision();
+    const versions = await provision(options);
     return await test({ origin, versions, php, createKey, configure, setFeatures });
   } finally {
     docker(['rm', '-f', '-v', wp, db], undefined, true);
