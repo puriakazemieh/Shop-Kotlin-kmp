@@ -1,0 +1,7 @@
+PASS theme/pwa: 10 rollout scenarios
+PASS theme/android: 8 rollout scenarios
+PASS plugin/pwa: 10 rollout scenarios
+PASS plugin/android: 8 rollout scenarios
+PASS co-install/pwa: 10 rollout scenarios
+PASS co-install/android: 8 rollout scenarios
+PASS 33 WordPress HTTP checks and 54 rollout checks accounted for in the evidence
