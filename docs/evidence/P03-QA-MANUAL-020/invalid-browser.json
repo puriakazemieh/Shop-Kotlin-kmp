@@ -1,0 +1,20 @@
+{
+  "browser": "153.0.8010.36",
+  "manifestRequests": 2,
+  "events": [
+    "manifest-request-1",
+    "guest-session",
+    "invalid-manifest-response",
+    "catalog-request",
+    "catalog-request",
+    "catalog-request",
+    "manifest-request-2",
+    "valid-manifest-response"
+  ],
+  "navigationWhileManifestPending": false,
+  "navigationItemsWithLocal": 4,
+  "navigationItemsWithRemote": 3,
+  "invalidManifestUsedLocalFeatures": true,
+  "retryAppliedValidRemoteFeatures": true,
+  "pageErrors": []
+}

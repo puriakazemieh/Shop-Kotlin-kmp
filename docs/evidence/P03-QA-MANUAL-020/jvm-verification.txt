@@ -1,0 +1,21 @@
+Baseline commit: 8c575e30
+CWD: D:/Android/AndroidStudioProjects/kmp-shop
+Command: .\gradlew.bat --offline --no-daemon --max-workers=2 --console=plain -Pkotlin.compiler.execution.strategy=in-process :composeApp:compileKotlinJvm :composeApp:jvmTest --tests *ManifestIntegrationWiringTest --tests *ManifestBootstrapPrecedenceTest --tests *ManifestRuntimeValidationTest
+Exit code: 0
+
+> Task :composeApp:compileKotlinJvm UP-TO-DATE
+> Task :composeApp:jvmTest
+BUILD SUCCESSFUL in 1m 12s
+241 actionable tasks: 31 executed, 210 up-to-date
+
+com.kazemieh.shop.ManifestBootstrapPrecedenceTest tests=1 failures=0 errors=0 skipped=0
+  PASS valid remote restricts local and 304 or failure reuses only unexpired cache over HTTP[jvm]
+com.kazemieh.shop.ManifestIntegrationWiringTest tests=5 failures=0 errors=0 skipped=0
+  PASS tenant switch isolates private namespaces and refreshes manifest with verified request count[jvm]
+  PASS full pipeline wiring on and off across all five domains from bootstrap to menu to route guard to transport[jvm]
+  PASS stale manifest cache is rejected on network failure and falls back to safe local configuration[jvm]
+  PASS simulated purchase ceiling prevents unauthorized feature activation from remote manifest[jvm]
+  PASS matrix of two backend profiles and three wordpress host modes boots from simulated fixture[jvm]
+com.kazemieh.shop.ManifestRuntimeValidationTest tests=2 failures=0 errors=0 skipped=0
+  PASS manifest expired according to the system clock is rejected over HTTP[jvm]
+  PASS manifest rejects a minimum above a native two part app version over HTTP[jvm]

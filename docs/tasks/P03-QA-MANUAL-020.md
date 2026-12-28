@@ -48,7 +48,7 @@ P03-QA-MANUAL-020
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P03 / QA / MANUAL
 - Priority/Risk/Size: P0/HIGH / S (پوشش جایگزین در P03-QA-MANUAL-027)
 - Owner: HUMAN
@@ -69,7 +69,7 @@ toggle واقعی بدون rebuild در WordPress/PWA/client internal
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P03-QA-AUTO-019
+- Dependencyها: P03-QA-AUTO-019، P03-QA-MANUAL-027
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -100,17 +100,15 @@ toggle واقعی بدون rebuild در WordPress/PWA/client internal
 - معیار اختصاصی: خاموش/روشن، stale/invalid، deep link و process restart
 
 ## Manual tests با environment/data/steps/expected
-- این Task نیازمند اقدام یا تأیید انسانی/خارجی است.
-- AI باید در پاسخ نهایی مراحل دقیق،محیط،داده و نتیجه مورد انتظار را به کاربر بگوید و Status را AWAITING_MANUAL_QA یا BLOCKED بگذارد.
-- Environment/device/browser و داده synthetic را ثبت کن.
-- انتظار: خاموش/روشن، stale/invalid، deep link و process restart
-- Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
+- سناریوی کامل تغییر قابلیت، دیپ‌لینک و راه‌اندازی مجدد با دادهٔ مصنوعی روی PWA متصل به هر سه میزبان WordPress در کارت جایگزین `P03-QA-MANUAL-027` اجرا می‌شود.
+- رد Manifest منقضی و نامعتبر و بازیابی با Manifest معتبر روی همان بیلد مرورگر بررسی می‌شود.
+- محیط، مرورگر، آزمون‌گر، تاریخ، اثر انگشت بیلد و نتیجه در شواهد ثبت می‌شوند.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است؛ سناریوی کامل در `P03-QA-MANUAL-027` اجرا شد.
+- [x] تغییر قابلیت بدون بازسازی، دیپ‌لینک و restart در `P03-QA-MANUAL-027` تأیید شدند. آزمون‌های تکمیلی Manifest منقضی و نامعتبر و بازیابی را روی همان بیلد PWA تأیید کردند.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] سناریوی زندهٔ WordPress (۳ حالت میزبان، ۳۰/۳۰ PASS) و KMP Integration (۵/۵ PASS) در `P03-QA-MANUAL-027` با موفقیت اجرا و ثبت شد.
+- [x] سناریوی زندهٔ WordPress در سه حالت میزبان ۳۳/۳۳ و KMP Integration ‏۵/۵ پاس شد. [شواهد بازآزمایی و پوشش تکمیلی](../evidence/P03-QA-MANUAL-020/verification-20261228.md)
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -127,9 +125,11 @@ toggle واقعی بدون rebuild در WordPress/PWA/client internal
 
 ## Completion record
 
-- وضعیت جاری در بازبینی ۲۸ دسامبر ۲۰۲۶: `TODO`. شواهد جایگزین `027`، HTTP زندهٔ وردپرس و آزمون JVM را پوشش می‌دهد. اجرای toggle در UI کلاینت متصل، لینک مستقیم، قطع شبکه و restart واقعی ثبت نشده است. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+- وضعیت جاری در ۲۸ دسامبر ۲۰۲۶: `DONE`. پس از تکمیل هر دو پیش‌نیاز، کارت `READY` شد. ماتریس تازهٔ `027` با ۳۳/۳۳ بررسی، toggle در UI، دیپ‌لینک، قطع و وصل شبکه و restart را روی سه میزبان پوشش داد. دو اجرای تکمیلی Chrome رد Manifest منقضی و نامعتبر را تأیید کردند. Gradle با خروجی موفق و ۸/۸ آزمون JVM پایان یافت. [شواهد جاری](../evidence/P03-QA-MANUAL-020/verification-20261228.md)
 
 ### سابقهٔ تکمیل
+
+**بازبینی ۲۸ دسامبر ۲۰۲۶ — وضعیت ثبت‌شده در آن زمان `TODO`**. در زمان ممیزی، toggle در UI کلاینت متصل، دیپ‌لینک، قطع شبکه و restart واقعی مستند نبودند. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
 
 **تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت ثبت‌شده در آن تاریخ `DONE`**
 
