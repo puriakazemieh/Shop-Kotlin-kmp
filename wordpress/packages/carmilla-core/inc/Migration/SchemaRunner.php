@@ -23,7 +23,7 @@ class SchemaRunner {
     public const SCHEMA_VERSION_KEY = 'carmilla_schema_version';
     public const SCHEMA_LOCK_KEY = 'carmilla_schema_lock';
     public const CHECKPOINTS_KEY = 'carmilla_schema_checkpoints';
-    public const CURRENT_SCHEMA_VERSION = '1.0.4';
+    public const CURRENT_SCHEMA_VERSION = '1.0.5';
     public const LOCK_TIMEOUT_SECONDS = 60;
 
     /**
@@ -152,8 +152,8 @@ class SchemaRunner {
         if (version_compare($from_version, '1.0.3', '<') && version_compare($to_version, '1.0.3', '>=')) {
             self::migrate_to_1_0_3();
         }
-        if (version_compare($from_version, '1.0.4', '<') && version_compare($to_version, '1.0.4', '>=')) {
-            self::sync_seed_objects_schema('1.0.4_repair_seed_objects');
+        if (version_compare($from_version, '1.0.5', '<')) {
+            self::migrate_seed_registry($from_version, $to_version);
         }
     }
 
@@ -217,8 +217,8 @@ class SchemaRunner {
     /**
      * Version 1.0.2: Seed objects index upgrade.
      */
-    private static function sync_seed_objects_schema(string $step_key): void {
-        self::run_resumable_step($step_key, function() {
+    private static function sync_seed_objects_schema(string $step_key, bool $enforce_identity = false): void {
+        self::run_resumable_step($step_key, function() use ($enforce_identity) {
             global $wpdb;
             if (!$wpdb) {
                 return;
@@ -242,10 +242,10 @@ class SchemaRunner {
 
             if (defined('ABSPATH') && file_exists(ABSPATH . 'wp-admin/includes/upgrade.php')) {
                 require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
-                self::apply_seed_objects_schema($table, $sql);
+                self::apply_seed_objects_schema($table, $sql, $enforce_identity);
             } elseif (method_exists($wpdb, 'query')) {
                 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fallback CREATE TABLE DDL when dbDelta() is unavailable.
-                $wpdb->query($sql);
+                $wpdb->query($enforce_identity ? self::with_seed_identity($sql) : $sql);
             }
         });
     }
@@ -466,11 +466,11 @@ class SchemaRunner {
         self::$in_memory_checkpoints = [];
     }
 
-    private static function apply_seed_objects_schema(string $table, string $create_if_missing): void {
+    private static function apply_seed_objects_schema(string $table, string $create_if_missing, bool $enforce_identity): void {
         global $wpdb;
 
         // dbDelta reads the token after CREATE TABLE as the table name.
-        dbDelta(str_replace('CREATE TABLE IF NOT EXISTS ', 'CREATE TABLE ', $create_if_missing));
+        self::update_seed_objects_schema(str_replace('CREATE TABLE IF NOT EXISTS ', 'CREATE TABLE ', $create_if_missing), $enforce_identity);
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Verify the actual post-DDL column before recording a checkpoint.
         $created_at = $wpdb->get_var($wpdb->prepare('SHOW COLUMNS FROM %i WHERE Field = %s', $table, 'created_at'));
@@ -480,5 +480,48 @@ class SchemaRunner {
         if ($created_at !== 'created_at' || $indexed_column !== 'wp_entity_id') {
             throw new \RuntimeException('Seed registry schema upgrade did not complete.');
         }
+        if ($enforce_identity && !self::has_seed_identity_index($table)) {
+            throw new \RuntimeException('Seed identity constraint could not be installed. Check for conflicting registry rows before retrying.');
+        }
+    }
+
+    private static function migrate_seed_registry(string $from_version, string $to_version): void {
+        if (version_compare($from_version, '1.0.4', '<') && version_compare($to_version, '1.0.4', '>=')) {
+            self::sync_seed_objects_schema('1.0.4_repair_seed_objects');
+        }
+        if (version_compare($to_version, '1.0.5', '>=')) {
+            self::sync_seed_objects_schema('1.0.5_enforce_seed_identity', true);
+        }
+    }
+
+    private static function with_seed_identity(string $ddl): string {
+        $existing_key = 'KEY wp_entity_id (wp_entity_id)';
+        return str_replace($existing_key, $existing_key . ",\n                UNIQUE KEY seed_identity (pack_id, wp_entity_type, seed_entity_id)", $ddl);
+    }
+
+    private static function update_seed_objects_schema(string $ddl, bool $enforce_identity): void {
+        global $wpdb;
+        if (!$enforce_identity) {
+            dbDelta($ddl);
+            return;
+        }
+
+        // Adding the key is atomic: conflicting rows survive and block the migration.
+        // Suppress raw database errors because duplicate-key messages contain the key value.
+        $previous = $wpdb->suppress_errors(true);
+        try {
+            dbDelta(self::with_seed_identity($ddl));
+        } finally {
+            $wpdb->suppress_errors($previous);
+        }
+    }
+
+    private static function has_seed_identity_index(string $table): bool {
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Verify the actual index and its uniqueness before recording a checkpoint.
+        $index = $wpdb->get_results($wpdb->prepare('SHOW INDEX FROM %i WHERE Key_name = %s AND Non_unique = 0', $table, 'seed_identity'), ARRAY_A);
+        $columns = array_column((array) $index, 'Column_name', 'Seq_in_index');
+        ksort($columns);
+        return $columns === [1 => 'pack_id', 2 => 'wp_entity_type', 3 => 'seed_entity_id'];
     }
 }

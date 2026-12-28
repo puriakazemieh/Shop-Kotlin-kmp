@@ -1,0 +1,63 @@
+No syntax errors detected in wordpress/packages/carmilla-core/inc/Migration/SchemaRunner.php
+=================================================================
+ Running Acceptance Tests for P04-WPPLUGIN-CODE-003
+=================================================================
+
+-- Group 1: Clean Installation --
+PASS - Initial schema version is 0.0.0
+PASS - Clean migration run succeeds
+PASS - Clean run status is migrated
+PASS - Target schema version reached
+PASS - Current schema version recorded
+PASS - Synthetic test table was created
+PASS - Initial seed Alpha row inserted
+PASS - Initial seed Beta row inserted
+
+-- Group 2: Idempotent Re-execution (Already Up-to-Date) --
+PASS - Re-run on up-to-date schema returns success
+PASS - Status is noop
+PASS - Reason is already_up_to_date
+PASS - Total rows in synthetic table remains exactly 2
+
+-- Group 3: Co-Install Single Execution in Same Request --
+PASS - First host execution runs or checks status
+PASS - Second host call succeeds
+PASS - Second host call is skipped in same request
+PASS - Skip reason is already_run_in_request
+
+-- Group 4: Incompatible Downgrade Rejection --
+PASS - Downgrade attempt returns success=false
+PASS - Downgrade status is rejected
+PASS - Error code is incompatible_downgrade_rejected
+PASS - Schema version option untouched at 2.0.0 (fail closed, no writes)
+
+-- Group 5: Distributed Lock & Stale Lock Recovery --
+PASS - Migration locked by active lock is rejected
+PASS - Status is locked
+PASS - Error is migration_in_progress
+PASS - Stale lock is broken and migration succeeds
+PASS - Status is migrated after breaking stale lock
+PASS - Lock is cleanly released after completion
+
+-- Group 6: Resumable Migration & Zero Duplicate Data --
+PASS - Run 1 fails due to injected fault
+PASS - Run 1 status is failed
+PASS - Failure error caught properly
+PASS - Schema version remained at 1.0.2
+PASS - Step 1 checkpoint recorded
+PASS - Step 2 checkpoint recorded
+PASS - Step 3 checkpoint NOT recorded
+PASS - Only Alpha row exists in DB
+PASS - Beta row was NOT inserted
+PASS - Lock was cleanly released in finally block
+PASS - Run 2 (retry) succeeds
+PASS - Run 2 status is migrated
+PASS - Current target version reached
+PASS - Current schema version recorded after retry
+PASS - Alpha row count is exactly 1 (NOT duplicated)
+PASS - Beta row count is exactly 1
+PASS - Total row count in synthetic table is exactly 2
+
+=================================================================
+ALL P04-WPPLUGIN-CODE-003 ACCEPTANCE TESTS PASSED!
+=================================================================

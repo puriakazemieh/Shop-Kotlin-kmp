@@ -128,4 +128,15 @@ site/pack/entity unique؛ multisite decision
 - Manual tester/date/result: AI verified tables, columns, indexes, downgrade guard, and per-site multisite isolation in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-SEED-DATA-003/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`DONE`**
+- نتیجهٔ ممیزی: جدول تازهٔ `carmilla_seed_objects` یکپارچگی site/pack/entity را با کلید `UNIQUE` اعمال نمی‌کند و `created_at` مورد نیاز Overlay در نصب آزمایشی وجود نداشت.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `DONE`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P07-SEED-DATA-003/seed-identity-recheck.md)
