@@ -730,7 +730,7 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x] | `P03-MANIFEST-CODE-029E` | AI | P0/HIGH | verifier امضای Manifest در Web/PWA | ۲۶ سناریو در Chrome و Edge، شامل پذیرش امضا، رد پاسخ نامعتبر، Service Worker، reload و `304`، پاس شدند. [شواهد](evidence/P03-MANIFEST-CODE-029E/summary.md) |
 | [x] | `P03-MANIFEST-CODE-029G` | AI | P0/HIGH | پذیرش امضای اجباری در دامنهٔ Android و PWA | ۵۴ سناریوی HTTP و UI در سه حالت WordPress پاس شدند. Spring با fixture قرارداد بررسی شد. پذیرش iOS در 029F باز است. [شواهد](evidence/P03-MANIFEST-CODE-029G/summary.md) |
 | [x] | `P03-MANIFEST-CODE-029` | BOTH | P0/HIGH | امضای اجباری Manifest v1 | پذیرش WordPress و کلاینت‌های Android، Desktop، Web و PWA ثبت شد. ارزیابی iOS در 029F باز است. [شواهد](evidence/P03-MANIFEST-CODE-029/summary.md) |
-| [ ] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | بازآزمایی دو پروفایل، امضا و مهاجرت خودکار موفق بود. رأی مالک در انتظار است. [شواهد بازآزمایی](evidence/P03-MANIFEST-GATE-022/recheck-after-029.md) |
+| [x] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | `PASS` در دامنهٔ Android و Web/PWA پس از اعتبارسنجی بیلدها و بازآزمایی مهاجرت. [رأی و شواهد](evidence/P03-MANIFEST-GATE-022/delegated-decision.md) |
 
 ### Gate فاز ۳
 
@@ -742,7 +742,8 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 - [x] package/signing نصب‌های قبلی حفظ شده‌اند. (بدون انتشار قبلی در مارکت؛ تأیید مالک ۲۰۲۶-۱۲-۲۸ + یادآور حفظ پس از اولین انتشار)
 - [x] مهاجرت تنظیمات قدیمی در مسیر عادی Bridge اجرا می‌شود. فعال‌سازی در Plugin-only و ارتقا در co-install با HTTP واقعی تأیید شدند. [شواهد اصلاح](evidence/P03-MIGRATION-CODE-028/summary.md)
 - [x] shadow rollout و rollback revision وجود دارد.
-- Gate decision جاری در ۲۸ دسامبر ۲۰۲۶: **`FAIL`**. کارت گیت `BLOCKED` است. شکست امضای اجباری Manifest و مهاجرت خودکار WordPress در محیط نماینده ثبت شد. [گزارش گیت](evidence/P03-MANIFEST-GATE-022/report-20261228.md)
+- Gate decision جاری در ۲۸ دسامبر ۲۰۲۶: **`PASS`** برای Android و Web/PWA با رأی واگذارشدهٔ مالک. پذیرش Spring به fixture قرارداد فاز ۰۳ محدود است. [رأی و شواهد](evidence/P03-MANIFEST-GATE-022/delegated-decision.md)
+- `FAIL` ثبت‌شدهٔ اجرای قبلی ۲۸ دسامبر، پیش از تکمیل 028 و 029، در [گزارش تاریخی گیت](evidence/P03-MANIFEST-GATE-022/report-20261228.md) محفوظ است.
 - Gate decision ثبت‌شده در ۲۷ دسامبر: **`PASS`** — ۲۷ دسامبر ۲۰۲۶ (تکمیل کامل و پاک‌سازی ۶ flavor در ۲۸ دسامبر ۲۰۲۶). [شواهد گیت](evidence/P03-MANIFEST-GATE-022/summary-20261227.md)
 
 ---

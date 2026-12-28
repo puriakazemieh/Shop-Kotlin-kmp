@@ -1,0 +1,121 @@
+{
+  "baseline": "fb2da349",
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "woocommerce": "8.9.3",
+    "database": "10.6.28-MariaDB-ubu2204"
+  },
+  "hashes": {
+    "bridge": "25500ebe90fa3865275f6c2684ebc2dcf904160cd65a065a67bd7f9467f41f0e",
+    "theme": "3c862b83c8ca71a55a4aadf707ff5e3145976ea0bf059c4ae88761b3e893d0ad"
+  },
+  "beforeActivation": {
+    "legacyShop": false,
+    "legacyBlog": true,
+    "marker": 0,
+    "canonical": null,
+    "active": false,
+    "activatedAt": null
+  },
+  "afterWriteFailure": {
+    "legacyShop": false,
+    "legacyBlog": true,
+    "marker": 0,
+    "canonical": null,
+    "active": true,
+    "activatedAt": "1798478431"
+  },
+  "firstHttp": [
+    {
+      "status": 200,
+      "hostMode": "plugin",
+      "commerce": false,
+      "blog": true
+    },
+    {
+      "status": 200,
+      "hostMode": "plugin",
+      "commerce": false,
+      "blog": true
+    }
+  ],
+  "afterActivation": {
+    "legacyShop": false,
+    "legacyBlog": true,
+    "marker": 1,
+    "canonical": {
+      "commerce.core": false,
+      "content.blog": true
+    },
+    "active": true,
+    "activatedAt": "1798478431"
+  },
+  "beforePreservation": {
+    "legacyShop": false,
+    "legacyBlog": true,
+    "marker": 0,
+    "canonical": {
+      "content.blog": false,
+      "commerce.core": true,
+      "academy.core": false
+    },
+    "active": false,
+    "activatedAt": "1798478431"
+  },
+  "preservedHttp": {
+    "status": 200,
+    "hostMode": "plugin",
+    "commerce": true,
+    "blog": true
+  },
+  "afterPreservation": {
+    "legacyShop": false,
+    "legacyBlog": true,
+    "marker": 1,
+    "canonical": {
+      "content.blog": false,
+      "commerce.core": true,
+      "academy.core": false
+    },
+    "active": true,
+    "activatedAt": "1798478434"
+  },
+  "themeOnlyHttp": {
+    "status": 200,
+    "hostMode": "theme",
+    "commerce": true,
+    "blog": true
+  },
+  "beforeUpgrade": {
+    "legacyShop": true,
+    "legacyBlog": false,
+    "marker": 0,
+    "canonical": null,
+    "active": true,
+    "activatedAt": "1798478436"
+  },
+  "upgradedHttp": {
+    "status": 200,
+    "hostMode": "co-install",
+    "commerce": true,
+    "blog": true
+  },
+  "afterUpgrade": {
+    "legacyShop": true,
+    "legacyBlog": false,
+    "marker": 1,
+    "canonical": {
+      "commerce.core": true,
+      "content.blog": false
+    },
+    "active": true,
+    "activatedAt": "1798478436"
+  },
+  "passed": [
+    "write retry",
+    "activation",
+    "canonical preservation",
+    "co-install upgrade"
+  ]
+}
