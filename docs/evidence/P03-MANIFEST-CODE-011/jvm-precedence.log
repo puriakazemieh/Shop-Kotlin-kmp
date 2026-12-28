@@ -1,0 +1,2 @@
+com.kazemieh.shop.ManifestBootstrapPrecedenceTest: 1 test, 0 failures, 0 errors, 0 skipped
+PASS valid remote restricts local and 304 or failure reuses only unexpired cache over HTTP[jvm]

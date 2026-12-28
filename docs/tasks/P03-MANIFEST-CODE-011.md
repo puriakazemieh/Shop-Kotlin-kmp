@@ -69,7 +69,7 @@ bootstrap state و source precedence: فایل generated/local قابل ویرا
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P03-WPPLUGIN-CODE-010
+- Dependencyها: P03-WPPLUGIN-CODE-010 و P03-MANIFEST-CODE-011B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -106,10 +106,10 @@ bootstrap state و source precedence: فایل generated/local قابل ویرا
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [x] خروجی با هدف و validation این کارت منطبق است؛ پذیرش 011B تکمیل شد و QA محیطی در P03-QA-MANUAL-027 ردیابی می‌شود.
+- [x] خروجی با هدف و validation این کارت منطبق است. پذیرش 011B تکمیل شد و ترتیب منابع و اعتبار کش با آزمون JVM و HTTP تأیید شدند.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [x] برای بخش دستی، QA در کارت P03-QA-MANUAL-020 ثبت و تا فراهم‌شدن محیط deploy‌شده در وضعیت AWAITING_MANUAL_QA نگه داشته شده است.
+- [x] سناریوی مرورگری این کارت روی بیلد تازهٔ PWA و با کلیک واقعی آزموده شد. پذیرش محیط منتشرشده در کارت‌های P03-QA-MANUAL-020 و P03-QA-MANUAL-027 ردیابی می‌شود.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -126,7 +126,16 @@ bootstrap state و source precedence: فایل generated/local قابل ویرا
 
 ## Completion record
 
-**تکمیل مجدد در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
+- ۲۸ دسامبر ۲۰۲۶، Codex: پس از تأیید تکمیل `010` و `011B`، کارت از `TODO` به `READY` و پس از آزمون‌ها به `DONE` رفت.
+- تغییرها: آزمون JVM با HTTP روی loopback و ابزار بازتولید Chrome برای بررسی مسیر اجرایی موجود. ۶۲ آزمون capabilities و ۲۵ آزمون Compose پاس شدند. کامپایل JVM و JS و ساخت بیلد توسعهٔ PWA موفق شدند.
+- پذیرش روی Chrome و بیلد ثبت‌شده: پیش از دریافت Manifest ناوبری و کاتالوگ باز نشدند. Manifest نامعتبر تنظیمات محلی و پیام حالت امن را فعال کرد. «تلاش دوباره» Manifest معتبر را اعمال کرد. JVM استفاده از کش معتبر در `304` و `503` و fallback محلی در زمان انقضا را تأیید کرد. [فرمان‌ها، اثرانگشت بیلد، خروجی و تصاویر](../evidence/P03-MANIFEST-CODE-011/bootstrap-precedence-20261228.md)
+- QA روی محیط منتشرشده در `020` و `027` باقی است. برای بازگشت از تغییرهای این نوبت فقط آزمون جدید، فایل‌های شواهد جدید و تغییر وضعیت همین کارت را برگردانید. کد اجرایی، قرارداد و داده تغییری نکردند.
+
+### سابقهٔ تکمیل
+
+در ممیزی ۲۸ دسامبر ۲۰۲۶ ابتدا کارت به‌دلیل وابستگی به اعتبار زمانی و حداقل نسخه در `011B` بازگشایی شد. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+
+**تکمیل مجدد در ۲۷ دسامبر ۲۰۲۶ — وضعیت ثبت‌شده در آن تاریخ `DONE`**
 
 اعتبارسنجی پاسخ راه‌دور در `P03-MANIFEST-CODE-011B` تکمیل شد (`RemoteFeatureManifestClientTest`: **۷/۷ پاس**، کامپایل JVM/JS: `exit 0`). QA تعاملی روی محیط واقعی WordPress/PWA همچنان در `P03-QA-MANUAL-027` ردیابی می‌شود. [شواهد](../evidence/P03-MANIFEST-CODE-011/summary-20261227.md)
 

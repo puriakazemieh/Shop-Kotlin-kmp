@@ -1,0 +1,21 @@
+Gradle exit code: 0
+> Task :composeApp:compileKotlinJvm UP-TO-DATE
+> Task :core:config:capabilities:jvmTest UP-TO-DATE
+> Task :composeApp:jvmTest
+> Task :composeApp:compileKotlinJs UP-TO-DATE
+> Task :composeApp:compileDevelopmentExecutableKotlinJs
+> Task :composeApp:jsDevelopmentExecutableCompileSync
+Cannot rewrite paths in JavaScript source maps: Too many sources or format is not supported
+> Task :composeApp:jsBrowserDevelopmentWebpack
+Module not found: Error: Can't resolve 'os' in 'D:\Android\AndroidStudioProjects\kmp-shop\build\js\packages\kmp-shop-composeApp\kotlin'
+Module not found: Error: Can't resolve 'path' in 'D:\Android\AndroidStudioProjects\kmp-shop\build\js\packages\kmp-shop-composeApp\kotlin'
+webpack 5.101.3 compiled with 2 warnings in 61674 ms
+BUILD SUCCESSFUL in 6m
+511 actionable tasks: 35 executed, 476 up-to-date
+
+core/config/capabilities: 17 suites, 62 tests, 0 failures, 0 errors, 0 skipped
+composeApp: 6 suites, 25 tests, 0 failures, 0 errors, 0 skipped
+
+Bundle: composeApp.js, 58554874 bytes, 2026-12-28T13:17:00+03:30
+SHA-256: b74031397a71eafffca645ea4dd4574376980b526caa5db10d1edce325436068
+Playwright/Chrome exit code: 0
