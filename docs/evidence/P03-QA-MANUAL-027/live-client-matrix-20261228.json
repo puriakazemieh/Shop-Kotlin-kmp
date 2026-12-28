@@ -1,0 +1,1523 @@
+{
+  "date": "2026-12-28T10:09:38.851Z",
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "woo": "8.9.3"
+  },
+  "chrome": "153.0.8010.36",
+  "bundle": {
+    "sha256": "b74031397a71eafffca645ea4dd4574376980b526caa5db10d1edce325436068",
+    "bytes": 58554874
+  },
+  "passed": 13,
+  "failed": 20,
+  "cases": [
+    {
+      "mode": "theme",
+      "name": "turn on in wp-admin; real Manifest and Woo product available",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "hostMode": "theme",
+        "manifest": 200,
+        "product": 200
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "enabled menu",
+      "passed": false,
+      "error": "\u001b[31mTimed out 15000ms waiting for \u001b[39mexpect(locator).toBeVisible()\n\nLocator: getByRole('button', { name: 'آیکون نوار پایین', exact: true }).first().or(getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()).first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n  \u001b[2m- locator._expect with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'آیکون نوار پایین', exact: true }).first().or(getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()).first()\u001b[22m\n"
+    },
+    {
+      "mode": "theme",
+      "name": "enabled direct product link",
+      "passed": false,
+      "error": "\u001b[31mTimed out 5000ms waiting for \u001b[39mexpect(locator).toHaveCount(expected)\n\nLocator: getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()\nExpected: 0\nReceived: 1\nCall log:\n  \u001b[2m- locator._expect with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n"
+    },
+    {
+      "mode": "theme",
+      "name": "turn off in wp-admin; Manifest changes and API returns 403",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "etagChanged": true,
+        "product": 403,
+        "code": "FEATURE_DISABLED"
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "refresh the open product URL on the same build",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "theme",
+      "name": "disabled menu on home",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "theme",
+      "name": "close Chrome and restart to the disabled deep link",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "theme",
+      "name": "interrupt only Manifest HTTP and recover via Retry",
+      "passed": false,
+      "error": "\u001b[31mTimed out 5000ms waiting for \u001b[39mexpect(locator).toHaveCount(expected)\n\nLocator: getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()\nExpected: 0\nReceived: 1\nCall log:\n  \u001b[2m- locator._expect with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n"
+    },
+    {
+      "mode": "theme",
+      "name": "full browser network offline",
+      "passed": true,
+      "detail": {
+        "offline": true,
+        "fallbackVisible": true,
+        "requestsReachedWordPress": 0
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "online recovery to the disabled deep link",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "theme",
+      "name": "no JavaScript page errors",
+      "passed": true
+    },
+    {
+      "mode": "plugin",
+      "name": "turn on in wp-admin; real Manifest and Woo product available",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "hostMode": "plugin",
+        "manifest": 200,
+        "product": 200
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "enabled menu",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "plugin",
+      "name": "enabled direct product link",
+      "passed": true,
+      "detail": {
+        "deepLink": "#/product/qa-manifest-product",
+        "productStatus": 200
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "turn off in wp-admin; Manifest changes and API returns 403",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "etagChanged": true,
+        "product": 403,
+        "code": "FEATURE_DISABLED"
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "refresh the open product URL on the same build",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "plugin",
+      "name": "disabled menu on home",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "plugin",
+      "name": "close Chrome and restart to the disabled deep link",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "plugin",
+      "name": "interrupt only Manifest HTTP and recover via Retry",
+      "passed": false,
+      "error": "\u001b[31mTimed out 5000ms waiting for \u001b[39mexpect(locator).toHaveCount(expected)\n\nLocator: getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()\nExpected: 0\nReceived: 1\nCall log:\n  \u001b[2m- locator._expect with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n"
+    },
+    {
+      "mode": "plugin",
+      "name": "full browser network offline",
+      "passed": true,
+      "detail": {
+        "offline": true,
+        "fallbackVisible": true,
+        "requestsReachedWordPress": 0
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "online recovery to the disabled deep link",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "plugin",
+      "name": "no JavaScript page errors",
+      "passed": true
+    },
+    {
+      "mode": "co-install",
+      "name": "turn on in wp-admin; real Manifest and Woo product available",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "hostMode": "co-install",
+        "manifest": 200,
+        "product": 200
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "enabled menu",
+      "passed": false,
+      "error": "\u001b[31mTimed out 15000ms waiting for \u001b[39mexpect(locator).toBeVisible()\n\nLocator: getByRole('button', { name: 'آیکون نوار پایین', exact: true }).first().or(getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()).first()\nExpected: visible\nReceived: <element(s) not found>\nCall log:\n  \u001b[2m- locator._expect with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'آیکون نوار پایین', exact: true }).first().or(getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()).first()\u001b[22m\n"
+    },
+    {
+      "mode": "co-install",
+      "name": "enabled direct product link",
+      "passed": false,
+      "error": "\u001b[31mTimed out 5000ms waiting for \u001b[39mexpect(locator).toHaveCount(expected)\n\nLocator: getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()\nExpected: 0\nReceived: 1\nCall log:\n  \u001b[2m- locator._expect with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n"
+    },
+    {
+      "mode": "co-install",
+      "name": "turn off in wp-admin; Manifest changes and API returns 403",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "etagChanged": true,
+        "product": 403,
+        "code": "FEATURE_DISABLED"
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "refresh the open product URL on the same build",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "co-install",
+      "name": "disabled menu on home",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "co-install",
+      "name": "close Chrome and restart to the disabled deep link",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "co-install",
+      "name": "interrupt only Manifest HTTP and recover via Retry",
+      "passed": false,
+      "error": "\u001b[31mTimed out 5000ms waiting for \u001b[39mexpect(locator).toHaveCount(expected)\n\nLocator: getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()\nExpected: 0\nReceived: 1\nCall log:\n  \u001b[2m- locator._expect with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('پیکربندی راه‌دور در دسترس نیست؛ حالت امن فعال است.', { exact: true }).first()\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n\u001b[2m  -   locator resolved to 1 element\u001b[22m\n\u001b[2m  -   unexpected value \"1\"\u001b[22m\n"
+    },
+    {
+      "mode": "co-install",
+      "name": "full browser network offline",
+      "passed": true,
+      "detail": {
+        "offline": true,
+        "fallbackVisible": true,
+        "requestsReachedWordPress": 0
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "online recovery to the disabled deep link",
+      "passed": false,
+      "error": "The app rendered local fallback after the WordPress Manifest response\n\n1 !== 0\n"
+    },
+    {
+      "mode": "co-install",
+      "name": "no JavaScript page errors",
+      "passed": true
+    }
+  ],
+  "manifestObservations": [
+    {
+      "mode": "theme",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "theme",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T10:00:00+00:00",
+      "expiresAt": "2026-12-29T10:00:00+00:00",
+      "commerceEnabled": true,
+      "featureIds": [
+        "academy.certificate",
+        "academy.certificates",
+        "academy.core",
+        "academy.courses",
+        "academy.quiz",
+        "academy.quizzes",
+        "banners",
+        "blog",
+        "builder.android",
+        "builder.config",
+        "builder.core",
+        "builder.desktop",
+        "builder.ios",
+        "builder.pwa",
+        "builder.target.android",
+        "builder.target.desktop",
+        "builder.target.ios",
+        "builder.target.pwa",
+        "builder.target.web",
+        "builder.ui",
+        "builder.web",
+        "clinic",
+        "clinic.booking",
+        "clinic.consultation",
+        "clinic.messaging",
+        "clinic.private_records",
+        "clinic.psych",
+        "clinic.records",
+        "clinic.sessions",
+        "clinic.therapists",
+        "commerce.cart",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.payment",
+        "commerce.physical",
+        "commerce.wallet",
+        "consultation.core",
+        "content.banners",
+        "content.blog",
+        "content.core",
+        "content.stories",
+        "content.support",
+        "courses",
+        "plugin.base",
+        "psych.results",
+        "psych.tests",
+        "psychtests",
+        "shop",
+        "stories",
+        "theme.base",
+        "wallet"
+      ],
+      "etag": "\"d3c43c30b9487de136d104b5bc9a688523d76682b2ef7782ffa10427db083ced\""
+    },
+    {
+      "mode": "theme",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "theme",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T10:00:00+00:00",
+      "expiresAt": "2026-12-29T10:00:00+00:00",
+      "commerceEnabled": false,
+      "featureIds": [
+        "academy.certificate",
+        "academy.certificates",
+        "academy.core",
+        "academy.courses",
+        "academy.quiz",
+        "academy.quizzes",
+        "banners",
+        "blog",
+        "builder.android",
+        "builder.config",
+        "builder.core",
+        "builder.desktop",
+        "builder.ios",
+        "builder.pwa",
+        "builder.target.android",
+        "builder.target.desktop",
+        "builder.target.ios",
+        "builder.target.pwa",
+        "builder.target.web",
+        "builder.ui",
+        "builder.web",
+        "clinic",
+        "clinic.booking",
+        "clinic.consultation",
+        "clinic.messaging",
+        "clinic.private_records",
+        "clinic.psych",
+        "clinic.records",
+        "clinic.sessions",
+        "clinic.therapists",
+        "commerce.cart",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.payment",
+        "commerce.physical",
+        "commerce.wallet",
+        "consultation.core",
+        "content.banners",
+        "content.blog",
+        "content.core",
+        "content.stories",
+        "content.support",
+        "courses",
+        "plugin.base",
+        "psych.results",
+        "psych.tests",
+        "psychtests",
+        "shop",
+        "stories",
+        "theme.base",
+        "wallet"
+      ],
+      "etag": "\"833e5bc9a72d880a9342cca347acc3ba2481d87ac331a9012eb07be245a5acc3\""
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "plugin",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T10:00:00+00:00",
+      "expiresAt": "2026-12-29T10:00:00+00:00",
+      "commerceEnabled": true,
+      "featureIds": [
+        "academy.certificate",
+        "academy.certificates",
+        "academy.core",
+        "academy.courses",
+        "academy.quiz",
+        "academy.quizzes",
+        "banners",
+        "blog",
+        "builder.android",
+        "builder.config",
+        "builder.core",
+        "builder.desktop",
+        "builder.ios",
+        "builder.pwa",
+        "builder.target.android",
+        "builder.target.desktop",
+        "builder.target.ios",
+        "builder.target.pwa",
+        "builder.target.web",
+        "builder.ui",
+        "builder.web",
+        "clinic",
+        "clinic.booking",
+        "clinic.consultation",
+        "clinic.messaging",
+        "clinic.private_records",
+        "clinic.psych",
+        "clinic.records",
+        "clinic.sessions",
+        "clinic.therapists",
+        "commerce.cart",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.payment",
+        "commerce.physical",
+        "commerce.wallet",
+        "consultation.core",
+        "content.banners",
+        "content.blog",
+        "content.core",
+        "content.stories",
+        "content.support",
+        "courses",
+        "plugin.base",
+        "psych.results",
+        "psych.tests",
+        "psychtests",
+        "shop",
+        "stories",
+        "theme.base",
+        "wallet"
+      ],
+      "etag": "\"82b20699ba8125fde12c3d8544ed63ade528d432969288e25b71dd0292e3c7d5\""
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "plugin",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T10:00:00+00:00",
+      "expiresAt": "2026-12-29T10:00:00+00:00",
+      "commerceEnabled": false,
+      "featureIds": [
+        "academy.certificate",
+        "academy.certificates",
+        "academy.core",
+        "academy.courses",
+        "academy.quiz",
+        "academy.quizzes",
+        "banners",
+        "blog",
+        "builder.android",
+        "builder.config",
+        "builder.core",
+        "builder.desktop",
+        "builder.ios",
+        "builder.pwa",
+        "builder.target.android",
+        "builder.target.desktop",
+        "builder.target.ios",
+        "builder.target.pwa",
+        "builder.target.web",
+        "builder.ui",
+        "builder.web",
+        "clinic",
+        "clinic.booking",
+        "clinic.consultation",
+        "clinic.messaging",
+        "clinic.private_records",
+        "clinic.psych",
+        "clinic.records",
+        "clinic.sessions",
+        "clinic.therapists",
+        "commerce.cart",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.payment",
+        "commerce.physical",
+        "commerce.wallet",
+        "consultation.core",
+        "content.banners",
+        "content.blog",
+        "content.core",
+        "content.stories",
+        "content.support",
+        "courses",
+        "plugin.base",
+        "psych.results",
+        "psych.tests",
+        "psychtests",
+        "shop",
+        "stories",
+        "theme.base",
+        "wallet"
+      ],
+      "etag": "\"a805788f55bb9e66bd2e69208b188294a30ba8d4838d92078704138b1796a415\""
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "co-install",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T10:00:00+00:00",
+      "expiresAt": "2026-12-29T10:00:00+00:00",
+      "commerceEnabled": true,
+      "featureIds": [
+        "academy.certificate",
+        "academy.certificates",
+        "academy.core",
+        "academy.courses",
+        "academy.quiz",
+        "academy.quizzes",
+        "banners",
+        "blog",
+        "builder.android",
+        "builder.config",
+        "builder.core",
+        "builder.desktop",
+        "builder.ios",
+        "builder.pwa",
+        "builder.target.android",
+        "builder.target.desktop",
+        "builder.target.ios",
+        "builder.target.pwa",
+        "builder.target.web",
+        "builder.ui",
+        "builder.web",
+        "clinic",
+        "clinic.booking",
+        "clinic.consultation",
+        "clinic.messaging",
+        "clinic.private_records",
+        "clinic.psych",
+        "clinic.records",
+        "clinic.sessions",
+        "clinic.therapists",
+        "commerce.cart",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.payment",
+        "commerce.physical",
+        "commerce.wallet",
+        "consultation.core",
+        "content.banners",
+        "content.blog",
+        "content.core",
+        "content.stories",
+        "content.support",
+        "courses",
+        "plugin.base",
+        "psych.results",
+        "psych.tests",
+        "psychtests",
+        "shop",
+        "stories",
+        "theme.base",
+        "wallet"
+      ],
+      "etag": "\"e9f7717a4cdc840cb79140b8f701d990706810653199c19fb554ce0b7486d57a\""
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "co-install",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T10:00:00+00:00",
+      "expiresAt": "2026-12-29T10:00:00+00:00",
+      "commerceEnabled": false,
+      "featureIds": [
+        "academy.certificate",
+        "academy.certificates",
+        "academy.core",
+        "academy.courses",
+        "academy.quiz",
+        "academy.quizzes",
+        "banners",
+        "blog",
+        "builder.android",
+        "builder.config",
+        "builder.core",
+        "builder.desktop",
+        "builder.ios",
+        "builder.pwa",
+        "builder.target.android",
+        "builder.target.desktop",
+        "builder.target.ios",
+        "builder.target.pwa",
+        "builder.target.web",
+        "builder.ui",
+        "builder.web",
+        "clinic",
+        "clinic.booking",
+        "clinic.consultation",
+        "clinic.messaging",
+        "clinic.private_records",
+        "clinic.psych",
+        "clinic.records",
+        "clinic.sessions",
+        "clinic.therapists",
+        "commerce.cart",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.payment",
+        "commerce.physical",
+        "commerce.wallet",
+        "consultation.core",
+        "content.banners",
+        "content.blog",
+        "content.core",
+        "content.stories",
+        "content.support",
+        "courses",
+        "plugin.base",
+        "psych.results",
+        "psych.tests",
+        "psychtests",
+        "shop",
+        "stories",
+        "theme.base",
+        "wallet"
+      ],
+      "etag": "\"1a714939e4a05ffe9dd9cd878c83a2c7fe081a832f5bf986701b5c5f17836582\""
+    }
+  ],
+  "outageRequests": [
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    }
+  ],
+  "fullOutageRequests": [
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/client-manifest"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/auth/web/refresh"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/cart"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/products"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/stories"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/campaigns/active"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/banners"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/blogs"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/recently-viewed"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/client-manifest"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/auth/web/refresh"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/cart"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/products"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/stories"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/campaigns/active"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/banners"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/blogs"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/recently-viewed"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/client-manifest"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/auth/web/refresh"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/cart"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/products"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/stories"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/campaigns/active"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/banners"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/blogs"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/recently-viewed"
+    }
+  ],
+  "proxyTraffic": [
+    {
+      "mode": "theme",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 401,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "refresh the open product URL on the same build",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "refresh the open product URL on the same build",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "close Chrome and restart to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "close Chrome and restart to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "online recovery to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "online recovery to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 401,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "refresh the open product URL on the same build",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "refresh the open product URL on the same build",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "close Chrome and restart to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "close Chrome and restart to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "online recovery to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "online recovery to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "refresh the open product URL on the same build",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "refresh the open product URL on the same build",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "close Chrome and restart to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "close Chrome and restart to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "online recovery to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "online recovery to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    }
+  ],
+  "screenshotFailures": []
+}

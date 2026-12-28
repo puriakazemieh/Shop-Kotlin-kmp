@@ -7,12 +7,12 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P03 / QA / MANUAL
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: HUMAN
 - Completion authority: مطابق نوع خروجی؛ UI/network/migration با تأیید انسانی
-- Depends on: P03-QA-AUTO-026
+- Depends on: P03-QA-AUTO-026, P03-MANIFEST-CODE-011B, P03-MANIFEST-CODE-025A, P03-MIGRATION-DATA-018
 - Blocks: P03-MANIFEST-GATE-022
 - Requirement source: درخواست مالک محصول 2026-09-06، ADR-006 و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md`
 - Planned at: `6499f9b0`؛ قبل از اجرا drift و تغییرات کاربر را بررسی کن.
@@ -68,7 +68,8 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 - [x] هدف و معیار اختصاصی همین کارت با سناریو و آزمون خودکار پایه آماده‌سازی شد.
 - [x] scope و مرز محصول رعایت و کار خارج کارت انجام نشده است.
 - [x] خطا/مجوز نامعتبر/قابلیت خاموش طبق آزمون یکپارچگی 026 آزموده شده است.
-- [x] QA فنی و سناریوی پذیرش در محیط زندهٔ WordPress 6.4.3 / PHP 8.1 Apache (۳ حالت `THEME_ONLY`، `PLUGIN_ONLY`، `CO_INSTALL` — ۳۰/۳۰ PASS)، Docker PHP هرمتیک (۲۲/۲۲ PASS) و `ManifestIntegrationWiringTest` (۵/۵ PASS) با موفقیت ثبت شد.
+- [x] HTTP زندهٔ WordPress 6.4.3 / PHP 8.1 Apache در سه حالت (۳۰/۳۰)، Docker PHP هرمتیک (۲۲/۲۲) و `ManifestIntegrationWiringTest` (۵/۵) ثبت شدند.
+- [ ] سناریوی کامل روی کلاینت متصل، شامل toggle در UI، deep link، قطع شبکه و restart، با fingerprint همان build ثبت شود.
 
 ## Evidence و Rollback
 
@@ -78,7 +79,16 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 
 ## Completion record
 
-**تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت جاری `DONE`**
+- ۲۸ دسامبر ۲۰۲۶، Codex: پس از بررسی چهار پیش‌نیاز `DONE`، کارت به `READY` تغییر کرد. ماتریس PWA روی WordPress زنده با WooCommerce، در سه حالت Theme-only، Plugin-only و co-install اجرا شد. همان بیلد در همه مراحل با SHA-256 ثبت‌شده سرو شد.
+- ذخیره toggle از `wp-admin`، تغییر ETag، پاسخ `200` در حالت روشن و `403 FEATURE_DISABLED` در حالت خاموش تأیید شدند. قطع اتصال Manifest، قطع تمام ترافیک و بازکردن لینک پس از بستن و اجرای مجدد Chrome ثبت شدند.
+- وضعیت `BLOCKED`: در پاسخ‌های واقعی schema v1، ۴۰ شناسه از ۵۱ شناسه برای کاتالوگ کلاینت ناشناخته بودند. PWA مانیفست را نپذیرفت و پس از خاموشی، refresh و restart هنوز درخواست محصول را به API فرستاد. سرور آن را رد کرد. رفع ناسازگاری قرارداد و اجرای دوبارهٔ ماتریس برای پذیرش لازم است. [گزارش، فرمان‌ها، خروجی ماشینی و تصاویر](../evidence/P03-QA-MANUAL-027/live-client-qa-20261228.md)
+- تغییر این نوبت به ابزار و مستندات QA محدود بود. همه کانتینرها و شبکهٔ اختصاصی اجرا پاک شدند. برای بازگشت فقط تغییرات این نوبت در شواهد و وضعیت همین کارت را برگردانید.
+
+### سابقهٔ تکمیل
+
+در ممیزی همان روز، وضعیت از `DONE` به `TODO` برگشته بود تا مسیر واقعی کلاینت از پنل تا UI و شبکه روی یک بیلد سنجیده شود.
+
+**تکمیل در ۲۷ دسامبر ۲۰۲۶ — وضعیت ثبت‌شده در آن تاریخ `DONE`**
 
 - محیط زندهٔ ایزولهٔ `wordpress:6.4.3-php8.1-apache` + `mariadb:10.6` در هر ۳ حالت `THEME_ONLY`، `PLUGIN_ONLY` (`twentytwentyfour`) و `CO_INSTALL` با موفقیت اجرا شد: **۳۰/۳۰ `PASS`، ۰ شکست** (`client-manifest` `200`، `If-None-Match` `304`، `/api/courses` خاموش **`403 FEATURE_DISABLED`**، toggle پویا بدون rebuild/restart، و `/api/courses` روشن **`200`**).
 - آزمون‌های هرمتیک `smoke-manifest.php`، `smoke-manifest-security.php` (۵/۵)، `qa-manifest-staging-scenario.php` (۲۲/۲۲) و `ManifestIntegrationWiringTest` (۵/۵) روی کامیت `b7e3b13f` سبز شدند.
