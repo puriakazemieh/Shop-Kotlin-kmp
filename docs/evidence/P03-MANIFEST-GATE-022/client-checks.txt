@@ -1,0 +1,28 @@
+Baseline: f38d60a0; CWD: D:/Android/AndroidStudioProjects/kmp-shop
+Gradle client command and Android command: see report-20261228.md. Both exit 0.
+> Task :composeApp:compileKotlinJvm UP-TO-DATE
+> Task :composeApp:compileKotlinJs UP-TO-DATE
+> Task :composeApp:jvmTest FROM-CACHE
+> Task :core:config:capabilities:jvmTest UP-TO-DATE
+> Task :core:network:jvmTest
+> Task :core:navigation:jvmTest
+BUILD SUCCESSFUL in 1m 50s
+composeApp tests=25 failures=0 errors=0 skipped=0
+core/config/capabilities tests=62 failures=0 errors=0 skipped=0
+core/navigation tests=22 failures=0 errors=0 skipped=0
+core/network tests=19 failures=0 errors=0 skipped=0
+> Task :androidApp:assembleWordpressDebug
+> Task :androidApp:testWordpressDebugUnitTest UP-TO-DATE
+> Task :androidApp:testSpringDebugUnitTest UP-TO-DATE
+> Task :androidApp:assembleSpringDebug
+BUILD SUCCESSFUL in 3m 25s
+wordpressDebug appId=com.kazemieh.shop versionCode=1 file=androidApp-wordpress-debug.apk bytes=31797708 sha256=220b1bb84713869132e1d271e8f3155dbeff70eb6493d7b2966be5220eeeff06
+public static final String BACKEND_PROFILE = "WORDPRESS";
+wordpress unit tests=5 failures=0 errors=0 skipped=0
+springDebug appId=com.kazemieh.shop versionCode=1 file=androidApp-spring-debug.apk bytes=32303767 sha256=386a53fff4a7907baaf94fc30872e1e7de4c72836a4fd1a95a8493a6104a3717
+public static final String BACKEND_PROFILE = "SPRING";
+spring unit tests=5 failures=0 errors=0 skipped=0
+
+Focused wiring rerun with --rerun: exit 0
+BUILD SUCCESSFUL in 1m 3s
+com.kazemieh.shop.ManifestIntegrationWiringTest tests=5 failures=0 errors=0 skipped=0

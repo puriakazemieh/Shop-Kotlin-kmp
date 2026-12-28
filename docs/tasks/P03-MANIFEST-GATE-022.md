@@ -48,7 +48,7 @@ P03-MANIFEST-GATE-022
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P03 / MANIFEST / GATE
 - Priority/Risk/Size: P0/HIGH / S
 - Owner: HUMAN
@@ -112,7 +112,7 @@ Gate مشترک BuildSpec/دو profile/Manifest مؤثر را با شواهد ج
 - [ ] خروجی جاری با هدف و validation این کارت منطبق است.
 - [x] Scope خارج از Allowed files/directories گسترش نیافته است.
 - [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] آزمون زندهٔ ۳ حالت میزبان WordPress (۳۰/۳۰ PASS) و ماتریس یکپارچه‌سازی KMP (۵/۵ PASS) در `P03-QA-MANUAL-027` تأیید شد.
+- [x] آزمون زندهٔ سه حالت WordPress در کارت جایگزین `P03-QA-MANUAL-027` ۳۳/۳۳ و ماتریس یکپارچه‌سازی KMP ‏۵/۵ بود. اجرای جاری ماتریس WordPress نیز ۳۳/۳۳ پاس شد.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -129,7 +129,7 @@ Gate مشترک BuildSpec/دو profile/Manifest مؤثر را با شواهد ج
 
 ## Completion record
 
-- وضعیت جاری: `TODO`. پس از ممیزی ۲۸ دسامبر، ETag و اعتبارسنجی زمان و نسخه در کارت‌های `009` و `011B` تأیید شدند. کارت `051` اتصال Manifest v1 و toggle فروشگاه را در PWA و Android تأیید کرد. پذیرش کامل `027` و گیت هنوز بازند. نبود نسخهٔ منتشرشدهٔ Android همان تصمیم ثبت‌شدهٔ مالک است. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
+- نتیجهٔ ۲۸ دسامبر ۲۰۲۶: گیت `FAIL` و کارت `BLOCKED`. پس از تکمیل هر دو پیش‌نیاز، کارت `READY` شد. دو بیلد Android و ماتریس زندهٔ WordPress ‏۳۳/۳۳ پاس شدند. دو معیار روی WordPress واقعی شکست خوردند: پاسخ Manifest بدون `integrity` از مسیر عادی پذیرفته می‌شود و فعال‌سازی Bridge مهاجرت تنظیمات Theme Mod را اجرا نمی‌کند. اجرای مستقیم migration و تکرار آن موفق بودند. [گزارش گیت و شواهد خام](../evidence/P03-MANIFEST-GATE-022/report-20261228.md)
 
 ### سابقهٔ تکمیل
 

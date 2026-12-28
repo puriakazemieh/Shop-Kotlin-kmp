@@ -1,0 +1,11 @@
+Baseline: f38d60a0; CWD: D:/Android/AndroidStudioProjects/kmp-shop
+PHP fixture: php:8.1-cli (PHP 8.1.34), local image, read-only repository, network disabled
+php -l wordpress/carmilla-bridge/includes/class-cb-legacy-migration.php: exit 0
+php wordpress/carmilla-bridge/tests/smoke-legacy-migration.php: exit 0 (4/4)
+php wordpress/carmilla-bridge/tests/smoke-manifest-security.php: exit 0 (5/5)
+php wordpress/carmilla-bridge/tests/qa-manifest-staging-scenario.php: exit 1 (20/22)
+  [FAIL] Features payload reflects commerce enabled
+  [FAIL] Commerce routes reach callback when enabled
+Total Assertions: 22 | Failures: 2
+php -r 'define("WC_VERSION", "8.9.3-qa-stub"); require "wordpress/carmilla-bridge/tests/qa-manifest-staging-scenario.php";': exit 0 (22/22)
+Total Assertions: 22 | Failures: 0

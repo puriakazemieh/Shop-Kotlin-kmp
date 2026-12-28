@@ -722,18 +722,19 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x] | `P03-MANIFEST-CODE-025E` | BOTH | P0/HIGH | اعمال guard عملیاتی تست روان‌شناسی | با transport شمارنده واقعی در DI، feature خاموش صفر request ایجاد کند؛ روشن مجاز request درست؛ auth/ownership با toggle دور زده نشود. |
 | [x] | `P03-QA-AUTO-026` | BOTH | P0/HIGH | آزمون wiring واقعی Manifest و دو پروفایل | روشن/خاموش، tenant switch، manifest stale و سقف خرید شبیه‌سازی‌شده با شمار request بررسی؛ صرف lambda fake به‌عنوان تست DI پذیرفته نیست. |
 | [x] | `P03-QA-MANUAL-027` | HUMAN | P0/HIGH | QA انسانی جایگزین Manifest پس از اتصال runtime | پس از اصلاح v1، آزمون PWA واقعی در سه میزبان ۳۳/۳۳ پاس شد. toggle، دیپ‌لینک، قطع و وصل شبکه و restart با fingerprint همان build ثبت شدند. [شواهد بازآزمایی](evidence/P03-QA-MANUAL-027/retest-v1-20261228/summary.md) |
-| [ ] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | دو build profile، zero bypass و migration pass |
+| [ ] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | دو build profile و ماتریس زندهٔ ۳۳/۳۳ تأیید شدند. امضای اجباری و مهاجرت خودکار در WordPress شکست خوردند. [شواهد](evidence/P03-MANIFEST-GATE-022/report-20261228.md) |
 
 ### Gate فاز ۳
 
 - [x] فقط دو Backend Profile در dimension مربوط وجود دارد. (`wordpress` و `spring` در `androidApp/build.gradle.kts`، کامیت `0a92d897`)
 - [x] customer identity و branding flavor جدید نمی‌سازند.
-- [ ] manifest schema/version/dependency/fail-closed در مسیر اجرای برنامه تست شده است. کنترل ساعت، حداقل نسخه و انقضای کش در `011B` تأیید شد. امضای عملیاتی و پذیرش کامل روی محیط نماینده بازند.
-- [ ] feature خاموش در UI، route، deep link، background و API غیرقابل استفاده است. سناریوی فروشگاه روی PWA و Android در `051` تأیید شد. پذیرش کامل `027` و بقیهٔ ماتریس گیت بازند.
+- [ ] Manifest در مسیر اجرای برنامه همهٔ اعتبارسنجی‌های قرارداد را اعمال می‌کند. کنترل schema، زمان، نسخه و کش تأیید شد. پاسخ زندهٔ وردپرس فاقد `integrity` است و کلاینت در مسیر عادی امضا را الزامی نمی‌کند.
+- [ ] feature خاموش در UI، route، deep link، background و API غیرقابل استفاده است. ماتریس زندهٔ فروشگاه روی PWA در هر سه میزبان و آزمون‌های یکپارچهٔ مسیر و شبکه پاس شدند. پذیرش زندهٔ این اجرا محدود به سناریوی فروشگاه است.
 - [x] authorization همچنان server-side است.
 - [x] package/signing نصب‌های قبلی حفظ شده‌اند. (بدون انتشار قبلی در مارکت؛ تأیید مالک ۲۰۲۶-۱۲-۲۸ + یادآور حفظ پس از اولین انتشار)
+- [ ] مهاجرت تنظیمات قدیمی در مسیر عادی WordPress اجرا می‌شود. در آزمون واقعی، فعال‌سازی و HTTP گزینهٔ canonical و marker را ثبت نکردند. فراخوانی مستقیم migration و تکرار آن موفق بودند.
 - [x] shadow rollout و rollback revision وجود دارد.
-- Gate decision جاری: `NOT_EVALUATED` — ETag، اعتبارسنجی زمان و نسخه در runtime و Manifest v1 وردپرس شواهد جدید دارند. پذیرش کامل `027` و امضای عملیاتی بازند. [شواهد Manifest v1](evidence/P04-WORDPRESS-CODE-051/manifest-v1-live-20261228.md)
+- Gate decision جاری در ۲۸ دسامبر ۲۰۲۶: **`FAIL`**. کارت گیت `BLOCKED` است. شکست امضای اجباری Manifest و مهاجرت خودکار WordPress در محیط نماینده ثبت شد. [گزارش گیت](evidence/P03-MANIFEST-GATE-022/report-20261228.md)
 - Gate decision ثبت‌شده در ۲۷ دسامبر: **`PASS`** — ۲۷ دسامبر ۲۰۲۶ (تکمیل کامل و پاک‌سازی ۶ flavor در ۲۸ دسامبر ۲۰۲۶). [شواهد گیت](evidence/P03-MANIFEST-GATE-022/summary-20261227.md)
 
 ---

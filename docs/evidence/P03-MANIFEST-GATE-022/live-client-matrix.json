@@ -1,0 +1,1342 @@
+{
+  "date": "2026-12-28T12:03:47.149Z",
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "woo": "8.9.3"
+  },
+  "chrome": "153.0.8010.36",
+  "bundle": {
+    "sha256": "b74031397a71eafffca645ea4dd4574376980b526caa5db10d1edce325436068",
+    "bytes": 58554874
+  },
+  "passed": 33,
+  "failed": 0,
+  "cases": [
+    {
+      "mode": "theme",
+      "name": "turn on in wp-admin; real Manifest and Woo product available",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "hostMode": "theme",
+        "manifest": 200,
+        "product": 200
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "enabled menu",
+      "passed": true,
+      "detail": {
+        "menuItems": 4,
+        "serviceWorkerControlled": true
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "enabled direct product link",
+      "passed": true,
+      "detail": {
+        "deepLink": "#/product/qa-manifest-product",
+        "productStatus": 200
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "turn off in wp-admin; Manifest changes and API returns 403",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "etagChanged": true,
+        "product": 403,
+        "code": "FEATURE_DISABLED"
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "refresh the open product URL on the same build",
+      "passed": true,
+      "detail": {
+        "blockedWithoutManifestError": true,
+        "productRequests": 0
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "disabled menu on home",
+      "passed": true,
+      "detail": {
+        "menuItems": 3
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "close Chrome and restart to the disabled deep link",
+      "passed": true,
+      "detail": {
+        "sameBrowserProfile": true,
+        "newChromeProcess": true,
+        "productRequests": 0
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "interrupt only Manifest HTTP and recover via Retry",
+      "passed": true,
+      "detail": {
+        "transportInterrupted": true,
+        "fallbackVisible": true,
+        "menuItemsAfterRetry": 3
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "full browser network offline",
+      "passed": true,
+      "detail": {
+        "offline": true,
+        "fallbackVisible": true,
+        "requestsReachedWordPress": 0
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "online recovery to the disabled deep link",
+      "passed": true,
+      "detail": {
+        "recoveredToBlockedDeepLink": true,
+        "productRequests": 0
+      }
+    },
+    {
+      "mode": "theme",
+      "name": "no JavaScript page errors",
+      "passed": true
+    },
+    {
+      "mode": "plugin",
+      "name": "turn on in wp-admin; real Manifest and Woo product available",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "hostMode": "plugin",
+        "manifest": 200,
+        "product": 200
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "enabled menu",
+      "passed": true,
+      "detail": {
+        "menuItems": 4,
+        "serviceWorkerControlled": true
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "enabled direct product link",
+      "passed": true,
+      "detail": {
+        "deepLink": "#/product/qa-manifest-product",
+        "productStatus": 200
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "turn off in wp-admin; Manifest changes and API returns 403",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "etagChanged": true,
+        "product": 403,
+        "code": "FEATURE_DISABLED"
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "refresh the open product URL on the same build",
+      "passed": true,
+      "detail": {
+        "blockedWithoutManifestError": true,
+        "productRequests": 0
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "disabled menu on home",
+      "passed": true,
+      "detail": {
+        "menuItems": 3
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "close Chrome and restart to the disabled deep link",
+      "passed": true,
+      "detail": {
+        "sameBrowserProfile": true,
+        "newChromeProcess": true,
+        "productRequests": 0
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "interrupt only Manifest HTTP and recover via Retry",
+      "passed": true,
+      "detail": {
+        "transportInterrupted": true,
+        "fallbackVisible": true,
+        "menuItemsAfterRetry": 3
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "full browser network offline",
+      "passed": true,
+      "detail": {
+        "offline": true,
+        "fallbackVisible": true,
+        "requestsReachedWordPress": 0
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "online recovery to the disabled deep link",
+      "passed": true,
+      "detail": {
+        "recoveredToBlockedDeepLink": true,
+        "productRequests": 0
+      }
+    },
+    {
+      "mode": "plugin",
+      "name": "no JavaScript page errors",
+      "passed": true
+    },
+    {
+      "mode": "co-install",
+      "name": "turn on in wp-admin; real Manifest and Woo product available",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "hostMode": "co-install",
+        "manifest": 200,
+        "product": 200
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "enabled menu",
+      "passed": true,
+      "detail": {
+        "menuItems": 4,
+        "serviceWorkerControlled": true
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "enabled direct product link",
+      "passed": true,
+      "detail": {
+        "deepLink": "#/product/qa-manifest-product",
+        "productStatus": 200
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "turn off in wp-admin; Manifest changes and API returns 403",
+      "passed": true,
+      "detail": {
+        "adminPost": 302,
+        "etagChanged": true,
+        "product": 403,
+        "code": "FEATURE_DISABLED"
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "refresh the open product URL on the same build",
+      "passed": true,
+      "detail": {
+        "blockedWithoutManifestError": true,
+        "productRequests": 0
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "disabled menu on home",
+      "passed": true,
+      "detail": {
+        "menuItems": 3
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "close Chrome and restart to the disabled deep link",
+      "passed": true,
+      "detail": {
+        "sameBrowserProfile": true,
+        "newChromeProcess": true,
+        "productRequests": 0
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "interrupt only Manifest HTTP and recover via Retry",
+      "passed": true,
+      "detail": {
+        "transportInterrupted": true,
+        "fallbackVisible": true,
+        "menuItemsAfterRetry": 3
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "full browser network offline",
+      "passed": true,
+      "detail": {
+        "offline": true,
+        "fallbackVisible": true,
+        "requestsReachedWordPress": 0
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "online recovery to the disabled deep link",
+      "passed": true,
+      "detail": {
+        "recoveredToBlockedDeepLink": true,
+        "productRequests": 0
+      }
+    },
+    {
+      "mode": "co-install",
+      "name": "no JavaScript page errors",
+      "passed": true
+    }
+  ],
+  "manifestObservations": [
+    {
+      "mode": "theme",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "theme",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T12:00:00+00:00",
+      "expiresAt": "2026-12-29T12:00:00+00:00",
+      "commerceEnabled": true,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "etag": "\"660c12c88ed126955d25ca9d56d761923c2f4009bd2bf005d091e7426634f8cc\""
+    },
+    {
+      "mode": "theme",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "theme",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T12:00:00+00:00",
+      "expiresAt": "2026-12-29T12:00:00+00:00",
+      "commerceEnabled": false,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "etag": "\"736acf35b242cd109d4638f1dba895ba4167dec37237afce34cf32b5ece44ac9\""
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "plugin",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T12:00:00+00:00",
+      "expiresAt": "2026-12-29T12:00:00+00:00",
+      "commerceEnabled": true,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "etag": "\"27175a45a0029277669bfefe1f8fedbedc45af8a5122011d7143e52de3b2420b\""
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "plugin",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T12:00:00+00:00",
+      "expiresAt": "2026-12-29T12:00:00+00:00",
+      "commerceEnabled": false,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "etag": "\"4ae2994782e766ac83fdb61e3aae7bb0020a182c5940aedfdb702226a240f720\""
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "co-install",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T12:00:00+00:00",
+      "expiresAt": "2026-12-29T12:00:00+00:00",
+      "commerceEnabled": true,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "etag": "\"dd67c0caa0878763251868ae3ff8dd42be3706bf827cd3904eed711f70f87a36\""
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "schema": 1,
+      "tenant": "local-default",
+      "hostMode": "co-install",
+      "minimumAppVersion": "1.0.0",
+      "issuedAt": "2026-12-28T12:00:00+00:00",
+      "expiresAt": "2026-12-29T12:00:00+00:00",
+      "commerceEnabled": false,
+      "featureIds": [
+        "academy.certificate",
+        "academy.core",
+        "academy.quiz",
+        "admin.mobile",
+        "clinic.booking",
+        "clinic.messaging",
+        "commerce.core",
+        "commerce.digital",
+        "commerce.physical",
+        "content.blog",
+        "psych.tests",
+        "wallet"
+      ],
+      "etag": "\"2d9b7593f18e0d670da366a3815f9802e409497377637318d8d56d5e599b5adc\""
+    }
+  ],
+  "outageRequests": [
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry"
+    }
+  ],
+  "fullOutageRequests": [
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/auth/web/refresh"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/client-manifest"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/cart"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/products"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/stories"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/campaigns/active"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/banners"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/blogs"
+    },
+    {
+      "mode": "theme",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/recently-viewed"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/pwa/sw-wp.js"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/client-manifest"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/auth/web/refresh"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/cart"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/products"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/stories"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/recently-viewed"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/campaigns/active"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/banners"
+    },
+    {
+      "mode": "plugin",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/blogs"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/favicon.ico"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/client-manifest"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/client-manifest"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/client-manifest"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/client-manifest"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/auth/web/refresh"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/cart"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/products"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/stories"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/campaigns/active"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/banners"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/categories"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/blogs"
+    },
+    {
+      "mode": "co-install",
+      "stage": "full browser network offline",
+      "path": "/wp-json/carmilla/v1/api/recently-viewed"
+    }
+  ],
+  "proxyTraffic": [
+    {
+      "mode": "theme",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 401,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 401,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "refresh the open product URL on the same build",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "close Chrome and restart to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "theme",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "theme",
+      "stage": "online recovery to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 401,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 401,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "refresh the open product URL on the same build",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "close Chrome and restart to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "plugin",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "plugin",
+      "stage": "online recovery to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn on in wp-admin; real Manifest and Woo product available",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 401,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 401,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled menu",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "enabled direct product link",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "turn off in wp-admin; Manifest changes and API returns 403",
+      "path": "/wp-json/carmilla/v1/api/products/qa-manifest-product",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "refresh the open product URL on the same build",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "disabled menu on home",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "close Chrome and restart to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/cart",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/products",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/api/categories",
+      "status": 403,
+      "conditional": false
+    },
+    {
+      "mode": "co-install",
+      "stage": "interrupt only Manifest HTTP and recover via Retry",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    },
+    {
+      "mode": "co-install",
+      "stage": "online recovery to the disabled deep link",
+      "path": "/wp-json/carmilla/v1/client-manifest",
+      "status": 304,
+      "conditional": true
+    }
+  ],
+  "screenshotFailures": []
+}
