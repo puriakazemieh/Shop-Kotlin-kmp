@@ -48,7 +48,7 @@ P09-QA-AUTO-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P09 / QA / AUTO
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: AI
@@ -132,4 +132,15 @@ CI report و trend؛ flaky test owner
 - Manual tester/date/result: AI / 2026-09-06 / PASS
 - Evidence paths: docs/evidence/P09-QA-AUTO-002/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: رکورد اصلی اجرای compile JS/JVM است. suite قابل ردیابی و CI report برای مسیر کامل shop/auth/payment/toggle/import/PWA روی candidate لازم‌اند. Playwright جاری نیز ۱۰ شکست fixture دارد.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P09-QA-AUTO-002/candidate-recheck.md)

@@ -1,6 +1,6 @@
 # P08-PWA-GATE-019 — Gate مستقل Web/PWA با محدوده backend تأییدشده
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P08 / PWA / GATE
 - Priority/Risk/Size: P0/HIGH / UNASSESSED
 - Owner: HUMAN
@@ -19,4 +19,15 @@ RC وب/PWA را برای artifact و backend مشخص ارزیابی کن؛ Wor
 - Evidence package: `docs/evidence/P08-PWA-GATE-019/summary.md`.
 - Owner explicitly approved `P08-PWA-GATE-019` as **PASS** on `2026-12-20` (Spring production remains open until Gate P15; `DEF-017-01` tracked as open follow-up).
 - Unlocks `P08-PWA-SEC-020` (`READY`).
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: تأیید مالک در ۲۰ دسامبر برای بیلد و محدودهٔ ثبت‌شده معتبر است. برای نامزد فعلی، جداسازی cache، انتخاب BuildSpec، lifecycle، کارایی و نتیجهٔ Playwright بازند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P08-PWA-GATE-019/recheck-current.md)

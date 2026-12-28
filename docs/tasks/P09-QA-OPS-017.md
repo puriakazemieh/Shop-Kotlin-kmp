@@ -48,7 +48,7 @@ P09-QA-OPS-017
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P09 / QA / OPS
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -132,4 +132,15 @@ owner/time/evidence؛ support bundle redacted
 - Manual tester/date/result: AI / 2026-09-06 / PASS
 - Evidence paths: docs/evidence/P09-QA-OPS-017/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: سابقهٔ بازیابی Bridge در P02 مفید است. پروندهٔ P09 به ZIP/هش نامزد، رسید backup/restore، اجرای incident drill و خروجی support bundle همان نامزد پیوند ندارد.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P09-QA-OPS-017/drill-prerequisite.md)

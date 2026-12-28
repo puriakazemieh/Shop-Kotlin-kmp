@@ -50,7 +50,7 @@ P09-QA-GATE-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P09 / QA / GATE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
@@ -136,4 +136,15 @@ P09-QA-GATE-018
 - Manual tester/date/result: Owner approved PASS (Option 1 — 3 follow-ups registered in P10) / 2026-12-20 / DONE
 - Evidence paths: docs/evidence/P09-QA-GATE-018/summary.md
 - Remaining risks/blockers: Tracked explicitly in `P10-PWA-A11Y-022`, `P10-PWA-BUILD-023`, `P10-PWA-SEC-024`, `P05-PAYMENT-MANUAL-015`, and Gate `P15`.
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: تصمیم مالک ۲۰ دسامبر و استثنای پایلوت خارجی محفوظ است. پیش‌نیازهای گیت و شواهد رگرسیون، امنیت و drill برای candidate فعلی دوباره بازند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P09-QA-GATE-018/recheck-current.md)

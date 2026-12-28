@@ -48,7 +48,7 @@ P10-BUSINESS-GATE-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: BLOCKED
 - Phase/Area/Type: P10 / BUSINESS / GATE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
@@ -130,3 +130,8 @@ P10-BUSINESS-GATE-018
 - Evidence paths: docs/evidence/P10-BUSINESS-GATE-018/summary.md
 - Remaining risks/blockers: Awaiting final Gate sign-off
 - Final status: AWAITING_MANUAL_QA
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P10-BUSINESS-GATE-018/recheck-current.md)
