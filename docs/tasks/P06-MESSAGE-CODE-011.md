@@ -53,7 +53,7 @@ P06-MESSAGE-CODE-011
 - Priority/Risk/Size: P1/HIGH / S (ارزیابی‌شده: hardening خطاهای non-retryable و تست Action Scheduler dedupe)
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P06-MESSAGE-CODE-010
+- Depends on: [P06-MESSAGE-CODE-011B](P06-MESSAGE-CODE-011B.md)
 - Blocks: P06-MESSAGE-CODE-012
 - Requirement source: Master checklist row P06-MESSAGE-CODE-011 و Source audit بخش MESSAGE
 
@@ -69,7 +69,7 @@ non-retryable retry نشود؛ duplicate کنترل
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P06-MESSAGE-CODE-010
+- Dependencyها: P06-MESSAGE-CODE-011B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -139,5 +139,5 @@ non-retryable retry نشود؛ duplicate کنترل
 ### بازآزمایی روی ZIP فعلی
 
 - وضعیت نهایی این بازآزمایی: `BLOCKED`
-- مانع: صف مشترک، مهاجرت payloadهای قدیمی و retry پایدار لازم است؛ تصمیم نگهداری jobهای قدیمی هنوز باز است.
+- مانع: صف مشترک، مهاجرت payloadهای قدیمی و retry پایدار لازم‌اند. تصمیم تفویضی حفظ و تبدیل jobهای در انتظار با همان هویت dedupe در [کارت مهاجرت](P06-MESSAGE-CODE-011A.md) ثبت شد. [کارت زمان‌بندی و retry](P06-MESSAGE-CODE-011B.md) به نتیجهٔ مهاجرت وابسته است.
 - [مدرک بازآزمایی](../evidence/P06-MESSAGE-CODE-011/queue-recheck.md)
