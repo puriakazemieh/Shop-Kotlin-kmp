@@ -293,11 +293,21 @@ async function verifyMode(origin, admin) {
       return { adminPost: saved, hostMode: payload.hostMode, manifest: 200, product: api.status };
     });
     await check('enabled menu', async () => {
+      await page.bringToFront();
       await openApp(page, origin);
-      await waitForManifestDecision(page, navigation(page).first());
-      await expect(navigation(page)).toHaveCount(4, { timeout: 15_000 });
+      try {
+        await expect.poll(
+          () => page.evaluate(() => Boolean(navigator.serviceWorker.controller)).catch(() => false),
+          { timeout: 35_000 },
+        ).toBe(true);
+        await expect(navigation(page)).toHaveCount(4, { timeout: 45_000 });
+        await expect(stateText(page, fallbackText)).toHaveCount(0);
+      } catch (error) {
+        await snapshot(page, 'enabled-home-failure');
+        throw error;
+      }
       await snapshot(page, 'enabled-home');
-      return { menuItems: 4 };
+      return { menuItems: 4, serviceWorkerControlled: true };
     });
     await check('enabled direct product link', async () => {
       await openApp(page, origin, true);
@@ -373,7 +383,10 @@ async function verifyMode(origin, admin) {
     });
     cutManifest = false;
     await check('full browser network offline', async () => {
-      await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+      await expect.poll(
+        () => page.evaluate(() => Boolean(navigator.serviceWorker.controller)).catch(() => false),
+        { timeout: 15_000 },
+      ).toBe(true);
       cutAll = true;
       await app.setOffline(true);
       try {
@@ -393,7 +406,9 @@ async function verifyMode(origin, admin) {
       await waitForManifestDecision(page, stateText(page, guardText));
       await expect(stateText(page, guardText)).toBeVisible({ timeout: 15_000 });
       await expect(stateText(page, fallbackText)).toHaveCount(0);
-      return { recoveredToBlockedDeepLink: true };
+      assert.equal(proxyTraffic.filter(item => item.mode === mode && item.stage === stage &&
+        item.path.startsWith(productPath)).length, 0);
+      return { recoveredToBlockedDeepLink: true, productRequests: 0 };
     });
     await check('no JavaScript page errors', () => {
       assert.deepEqual(pageErrors, []);

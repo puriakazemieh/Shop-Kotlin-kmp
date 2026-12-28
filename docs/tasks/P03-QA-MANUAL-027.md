@@ -7,7 +7,7 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: BLOCKED
+- Status: DONE
 - Phase/Area/Type: P03 / QA / MANUAL
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: HUMAN
@@ -69,7 +69,7 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 - [x] scope و مرز محصول رعایت و کار خارج کارت انجام نشده است.
 - [x] خطا/مجوز نامعتبر/قابلیت خاموش طبق آزمون یکپارچگی 026 آزموده شده است.
 - [x] HTTP زندهٔ WordPress 6.4.3 / PHP 8.1 Apache در سه حالت (۳۰/۳۰)، Docker PHP هرمتیک (۲۲/۲۲) و `ManifestIntegrationWiringTest` (۵/۵) ثبت شدند.
-- [ ] سناریوی کامل روی کلاینت متصل، شامل toggle در UI، deep link، قطع شبکه و restart، با fingerprint همان build ثبت شود.
+- [x] سناریوی کامل toggle در UI، deep link، قطع و وصل شبکه و restart روی همان بیلد واقعی PWA در سه میزبان پس از اصلاح Manifest v1 پاس شد.
 
 ## Evidence و Rollback
 
@@ -78,6 +78,12 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 - نگه‌داری: تغییر بعدی SKU/feature/host/target باید fixture و ماتریس همین قرارداد را به‌روز کند.
 
 ## Completion record
+
+- ۲۸ دسامبر ۲۰۲۶، بازآزمایی پس از `1d98c3f8`، Codex: همان بیلد ثبت‌شدهٔ PWA با Service Worker فعال روی WordPress واقعی ایزوله در Theme-only، Plugin-only و co-install آزموده شد. ماتریس نهایی ۳۳/۳۳ و آزمون JVM ‏۵/۵ پاس شدند.
+- روشن/خاموش کردن از `wp-admin` بدون rebuild منو، دیپ‌لینک و API را به‌روز کرد. پس از refresh، restart فرایند مرورگر و وصل مجدد، دیپ‌لینک خاموش با صفر درخواست محصول در کلاینت بسته شد. قطع Manifest، بازیابی با Retry و قطع کامل شبکه ثبت شدند.
+- وضعیت نهایی: `DONE` برای پذیرش فنی این کارت روی PWA. تغییر فقط در آزمون و شواهد کارت بود. برای بازگشت، تغییرات ابزار آزمون، پروندهٔ شواهد و وضعیت همین کارت قابل بازگردانی‌اند. [شواهد، فرمان‌ها و اثرانگشت بیلد](../evidence/P03-QA-MANUAL-027/retest-v1-20261228/summary.md)
+
+### اجرای پیش از اصلاح Manifest v1
 
 - ۲۸ دسامبر ۲۰۲۶، Codex: پس از بررسی چهار پیش‌نیاز `DONE`، کارت به `READY` تغییر کرد. ماتریس PWA روی WordPress زنده با WooCommerce، در سه حالت Theme-only، Plugin-only و co-install اجرا شد. همان بیلد در همه مراحل با SHA-256 ثبت‌شده سرو شد.
 - ذخیره toggle از `wp-admin`، تغییر ETag، پاسخ `200` در حالت روشن و `403 FEATURE_DISABLED` در حالت خاموش تأیید شدند. قطع اتصال Manifest، قطع تمام ترافیک و بازکردن لینک پس از بستن و اجرای مجدد Chrome ثبت شدند.

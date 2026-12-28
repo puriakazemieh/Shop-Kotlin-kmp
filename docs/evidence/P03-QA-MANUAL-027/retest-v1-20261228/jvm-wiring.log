@@ -1,0 +1,5 @@
+Gradle exit code: 0
+> Task :composeApp:jvmTest
+BUILD SUCCESSFUL in 20s
+241 actionable tasks: 31 executed, 210 up-to-date
+com.kazemieh.shop.ManifestIntegrationWiringTest: 5 tests, 0 failures, 0 errors, 0 skipped, timestamp 2026-12-28T11:14:05.971Z
