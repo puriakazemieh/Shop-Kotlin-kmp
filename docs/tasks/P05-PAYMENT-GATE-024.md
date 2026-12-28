@@ -48,7 +48,7 @@ P05-PAYMENT-GATE-024
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P05 / PAYMENT / GATE
 - Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده هنگام READY: مرور گیت شواهد دو میزبان و co-install در docs/evidence)
 - Owner: HUMAN
@@ -131,6 +131,7 @@ PASS فقط با مبلغ، verify، reconciliation، refund و rollback سبز�
 
 ## Completion record
 
+- بازبینی جاری نامزد: `NOT_EVALUATED`. مسیر sandbox کامل سه میزبان در `P05-QA-MANUAL-022` باز است و شواهد تطبیق گزارش sandbox، refund کامل/جزئی و rollback روی نامزد جاری تکمیل نشده‌اند. [بازبینی شواهد](../evidence/P05-PAYMENT-GATE-024/recheck-current.md)
 - وضعیت جاری در بازبینی ۲۸ دسامبر ۲۰۲۶: `TODO`. verify، replay، reconciliation و refund workflow شواهد فنی دارند. PASS جاری به QA کامل هر سه mode، reconciliation با گزارش sandbox، refund کامل/جزئی و آزمون rollback روی snapshot پرداخت نیاز دارد. محدودیت redirect به localhost همچنان در Evidence قبلی ثبت است. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
 
 ### سابقهٔ تکمیل
