@@ -136,7 +136,7 @@ class MessageSettings {
         $out['sms_api_key_configured'] = !empty($raw['sms_api_key']);
         $out['smtp_pass_configured']   = !empty($raw['smtp_pass']);
 
-        return $out;
+        return array_replace($out, self::sms_mapping($raw));
     }
 
     private static function is_encrypted_payload(string $value): bool {
@@ -202,7 +202,7 @@ class MessageSettings {
         }
 
         // Pass through other settings
-        foreach (['sms_method', 'sms_success_code', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_secure', 'email_from', 'email_from_name'] as $field) {
+        foreach (['sms_success_code', 'smtp_host', 'smtp_port', 'smtp_user', 'smtp_secure', 'email_from', 'email_from_name'] as $field) {
             if (isset($input[$field])) {
                 $sanitized[$field] = sanitize_text_field($input[$field]);
             }
@@ -213,6 +213,71 @@ class MessageSettings {
             }
         }
 
+        $mapping = array_intersect_key($input, self::sms_mapping([]));
+        if ($mapping) {
+            $sanitized = array_replace($sanitized, self::sms_mapping(array_replace($sanitized, $mapping)));
+        }
+
         return $sanitized;
+    }
+
+    /** Flat JSON and credential-header mapping, with defaults for existing sites. */
+    public static function sms_mapping(array $settings): array {
+        $defaults = [
+            'sms_method' => 'POST',
+            'sms_auth_header' => 'Authorization',
+            'sms_auth_scheme' => 'Bearer',
+            'sms_recipient_field' => 'recipient',
+            'sms_text_field' => 'text',
+            'sms_message_id_field' => 'message_id',
+        ];
+        $mapping = $defaults;
+        foreach ($defaults as $name => $fallback) {
+            if (isset($settings[$name]) && is_string($settings[$name])) {
+                $mapping[$name] = trim($settings[$name]);
+            }
+        }
+
+        $method = strtoupper($mapping['sms_method']);
+        $mapping['sms_method'] = in_array($method, ['POST', 'PUT', 'GET'], true) ? $method : $defaults['sms_method'];
+        if (!preg_match('/\A(?:Authorization|(?:X-)?[a-zA-Z0-9-]{1,48}(?:Key|Token))\z/i', $mapping['sms_auth_header']) ||
+            preg_match('/\A(?:X-Forwarded-|X-Original-|X-Proxy-|Proxy-)/i', $mapping['sms_auth_header'])) {
+            $mapping['sms_auth_header'] = $defaults['sms_auth_header'];
+        }
+        if (!preg_match('/\A(?:[a-zA-Z][a-zA-Z0-9_-]{0,23})?\z/', $mapping['sms_auth_scheme'])) {
+            $mapping['sms_auth_scheme'] = $defaults['sms_auth_scheme'];
+        }
+        foreach (['sms_recipient_field', 'sms_text_field', 'sms_message_id_field'] as $name) {
+            if (!preg_match('/\A[a-zA-Z_][a-zA-Z0-9_.-]{0,63}\z/', $mapping[$name])) {
+                $mapping[$name] = $defaults[$name];
+            }
+        }
+        if ($mapping['sms_recipient_field'] === $mapping['sms_text_field']) {
+            $mapping['sms_recipient_field'] = $defaults['sms_recipient_field'];
+            $mapping['sms_text_field'] = $defaults['sms_text_field'];
+        }
+        return $mapping;
+    }
+
+    /** Shared field names keep the Theme and Bridge settings forms in sync. */
+    public static function render_sms_mapping_fields(array $settings): void {
+        $labels = [
+            'sms_method' => 'HTTP method',
+            'sms_auth_header' => 'Credential header',
+            'sms_auth_scheme' => 'Credential scheme (leave empty for a raw key)',
+            'sms_recipient_field' => 'Recipient JSON field',
+            'sms_text_field' => 'Message JSON field',
+            'sms_message_id_field' => 'Response message ID field',
+        ];
+        foreach (self::sms_mapping($settings) as $field => $value) {
+            ?>
+            <tr>
+                <th><label for="<?php echo esc_attr($field); ?>"><?php echo esc_html($labels[$field]); ?></label></th>
+                <td><input type="text" class="regular-text" id="<?php echo esc_attr($field); ?>"
+                    name="carmilla_message_settings[<?php echo esc_attr($field); ?>]"
+                    value="<?php echo esc_attr($value); ?>"></td>
+            </tr>
+            <?php
+        }
     }
 }

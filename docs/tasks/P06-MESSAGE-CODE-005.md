@@ -128,4 +128,14 @@ API key masked؛ success code/message ID configurable
 - Manual tester/date/result: Verified in real WordPress Docker container via pre_http_request stub (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-CODE-005/summary.md
 - Remaining risks/blockers: None within scope
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت در زمان ممیزی: **`TODO`**
+- نتیجهٔ ممیزی: هر دو مسیر SMS از method و success code استفاده می‌کنند، اما header و کلیدهای بدنه ثابت‌اند. تنظیم mapping کنترل‌شده و برابری قرارداد Theme و Bridge باز است.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### پذیرش نگاشت مشترک SMS
+
+- نگاشت credential، کلیدهای بدنه، روش HTTP و فیلد شناسه به تنظیمات مشترک پیوستند. Bridge و Theme از همان مسیر ارسال استفاده کردند. در هر سه حالت WordPress، ارسال به endpoint HTTPS آزمایشی و کنترل خطا موفق بود. اسکن Plugin Check بسته و آزمون‌های سازگاری پاس شدند. [شواهد اصلاح و بازآزمایی](../evidence/P06-MESSAGE-CODE-005/shared-sms-mapping.md)

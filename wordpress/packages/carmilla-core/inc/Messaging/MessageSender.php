@@ -49,24 +49,27 @@ class MessageSender {
      *
      * @return array|\WP_Error
      */
-    public static function send_sms( $to, $message ) {
+    public static function send_sms( $to, $message, bool $include_masked_key = false ) {
         $settings = get_option( MessageSettings::OPTION_NAME, [] );
-        $url = $settings['sms_api_url'] ?? '';
-        if ( empty( $url ) || strpos( $url, 'https://' ) !== 0 ) {
+        $settings = is_array( $settings ) ? $settings : [];
+        $url = trim( (string) ( $settings['sms_api_url'] ?? '' ) );
+        if ( stripos( $url, 'https://' ) !== 0 ) {
             return new \WP_Error( 'invalid_config', 'SMS provider URL must be configured and use HTTPS.' );
         }
 
         $key = MessageSettings::decrypt_secret( $settings['sms_api_key'] ?? '' );
-        if ( '' === $key ) {
+        if ( '' === $key || preg_match( '/[\r\n\x00]/', $key ) ) {
             return new \WP_Error( 'invalid_config', 'SMS provider key is unavailable; configure a site-specific secret key and re-enter the credential.' );
         }
+        $mapping = MessageSettings::sms_mapping( $settings );
+        $credential = $mapping['sms_auth_scheme'] === '' ? $key : $mapping['sms_auth_scheme'] . ' ' . $key;
         $response = wp_safe_remote_request( $url, [
-            'method'      => $settings['sms_method'] ?? 'POST',
+            'method'      => $mapping['sms_method'],
             'headers'     => [
                 'Content-Type'  => 'application/json',
-                'Authorization' => 'Bearer ' . $key,
+                $mapping['sms_auth_header'] => $credential,
             ],
-            'body'        => wp_json_encode( [ 'recipient' => $to, 'text' => $message ] ),
+            'body'        => wp_json_encode( [ $mapping['sms_recipient_field'] => $to, $mapping['sms_text_field'] => $message ] ),
             'timeout'     => 15,
             'redirection' => 0,
         ] );
@@ -81,9 +84,14 @@ class MessageSender {
         }
 
         $body = json_decode( wp_remote_retrieve_body( $response ), true );
-        return [
+        $id = is_array( $body ) ? ( $body[$mapping['sms_message_id_field']] ?? $body['message_id'] ?? null ) : null;
+        $result = [
             'success'    => true,
-            'message_id' => $body['message_id'] ?? 'unknown',
+            'message_id' => is_string( $id ) || is_int( $id ) ? (string) $id : 'unknown',
         ];
+        if ( $include_masked_key ) {
+            $result['masked_key_used'] = strlen( $key ) > 6 ? substr( $key, 0, 4 ) . '***' : '***';
+        }
+        return $result;
     }
 }

@@ -61,6 +61,7 @@ function wp_remote_retrieve_body($response) { return $response['body']; }
 
 // Load classes
 require_once __DIR__ . '/../../packages/carmilla-core/inc/Settings/MessageSettings.php';
+require_once __DIR__ . '/../../packages/carmilla-core/inc/Messaging/MessageSender.php';
 require_once __DIR__ . '/../includes/class-cb-sms-http-adapter.php';
 require_once __DIR__ . '/../includes/class-cb-template-engine.php';
 require_once __DIR__ . '/../includes/class-cb-message-queue.php';
