@@ -39,14 +39,14 @@ const migApproved29GroupCounts = {
   'G10-SEED-IMPORTER': 11,
 };
 const wpCompatApproved12Id = 'P02-T05-FOLLOWUP-WP-COMPAT-I18N-APPROVED-12-20261227';
-const wpCompatApproved12Sha256 = 'a9df12f1b3862e4330c8730f18cb874b5f27dc3644dbf3180dd58dcb9256b56f';
+const wpCompatApproved12Sha256 = '338b1e2ac44b55367d56ccd4d2ab8cfe8323d1e95482a9e05c30e43352a567c6';
 const wpCompatApproved12GroupCounts = {
   'G11-OTHER-DIRECTQUERY': 8,
   'OTHER-I18N': 2,
   'OTHER-CONST': 2,
 };
 const slowQueryApproved35Id = 'P02-T05-FOLLOWUP-SLOW-QUERIES-APPROVED-35-20261227';
-const slowQueryApproved35Sha256 = '95b51f3d402fc47d0c578ebd70ce28eb4726c60d613be45db143b39a3987af8b';
+const slowQueryApproved35Sha256 = '49a138ef59786f628fd055cdd64d7cbc938e0211b44ccff7a56f060e182fca9e';
 const slowQueryApproved35GroupCounts = {
   'SLOW-QUERY-PAYMENT': 6,
   'SLOW-QUERY-CLINIC': 8,
