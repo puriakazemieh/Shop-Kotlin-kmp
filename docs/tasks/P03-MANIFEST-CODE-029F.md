@@ -1,6 +1,6 @@
 # P03-MANIFEST-CODE-029F — verifier در iOS
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P03 / MANIFEST / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: AI
@@ -14,3 +14,7 @@ verifier مصوب 029A را با کتابخانهٔ تثبیت‌شده در boo
 
 - [ ] بیلد واقعی iOS روی شبیه‌ساز، پاسخ fixture معتبر را بپذیرد و پاسخ فاقد امضا یا نامعتبر را رد کند.
 - [ ] نسخهٔ runner و شبیه‌ساز، فرمان‌ها، اثر انگشت بیلد و شواهد اجرا در `docs/evidence/P03-MANIFEST-CODE-029F/` ثبت شوند.
+
+## Completion record
+
+در ۲۸ دسامبر ۲۰۲۶، تکمیل پیش‌نیاز `029C` تأیید شد و کارت برای اجرا انتخاب شد. بررسی آمادگی محیط نشان داد runner در دسترس برای ساخت و اجرای iOS روی شبیه‌ساز وجود ندارد. کارت پیش از تغییر کد به `BLOCKED` رسید. [شواهد بررسی و شرایط رفع مانع](../evidence/P03-MANIFEST-CODE-029F/summary.md)
