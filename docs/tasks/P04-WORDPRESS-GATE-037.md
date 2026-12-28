@@ -15,7 +15,7 @@ AGENTS.md،سه dependency Gate/UAT،artifact checksums و Evidence را review 
 پاسخ نهایی: Outcome،Evidence reviewed،Acceptance،Decision،Checklist،Risks،Rollback.
 ```
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P04 / WORDPRESS / GATE
 - Priority/Risk/Size: P0 / CRITICAL / S
 - Owner: HUMAN
@@ -92,6 +92,7 @@ AGENTS.md،سه dependency Gate/UAT،artifact checksums و Evidence را review 
 
 ## Completion record
 
+- بازبینی جاری: `NOT_EVALUATED` برای نامزد جدید. UAT قبلی ترتیب Theme سپس Bridge و جابه‌جایی میزبان را ثبت می‌کند. هر دو ترتیب نصب، ارتقا/rollback برای هر ترتیب و تأیید نسخه‌های SKU فعلی کامل نیست. [تطبیق شواهد نامزد](../evidence/P04-WORDPRESS-GATE-037/recheck-current.md)
 - وضعیت جاری در بازبینی ۲۸ دسامبر ۲۰۲۶: `TODO`. استقلال دو ZIP، نصب هم‌زمان، تغییر میزبان و حفظ داده شواهد دارند. برای شرط صریح Gate، شواهد نصب در دو ترتیب مستقل و تمرین ارتقا/rollback هر دو ترتیب روی ZIP و checksum مشخص ناقص‌اند. پذیرش 051 در مسیر کلاینت نیز باز است. [شواهد ممیزی](../evidence/P00-P05-STATUS-AUDIT-20261228/summary.md)
 
 ### سابقهٔ تکمیل
