@@ -1,0 +1,102 @@
+{
+  "browser": "153.0.8010.36",
+  "artifacts": [
+    {
+      "tenant": "wordpress-a-003c",
+      "backend": "WORDPRESS",
+      "bundleSha256": "6c37fd17c7f9b676d3e82807cbb86b8b5f4b065302c4ede094fe4d24d8b524b1",
+      "configSha256": "84bc06db4589bd432c2f6b01d4a0a4615eed99a4d9a223a7703f15678e35fd26"
+    },
+    {
+      "tenant": "wordpress-b-003c",
+      "backend": "WORDPRESS",
+      "bundleSha256": "72efe01f7595d4d06d5cbccfbe2a1ec70eccb9567a825772576e6170429d1944",
+      "configSha256": "e965fd9715578cece565e97a3d1c5cd5c27036b389db8b10cad7921ebb290339"
+    },
+    {
+      "tenant": "spring-fixture-003c",
+      "backend": "SPRING",
+      "bundleSha256": "1558225c294796a4aeb0dee1a60dfd4c5522dbe9c0a64346154ac22b481f2269",
+      "configSha256": "7d56ab57605104d044df35e0382be29b069875eebd188313b542e6a2c6f16349"
+    }
+  ],
+  "rows": [
+    {
+      "tenant": "wordpress-a-003c",
+      "backend": "WORDPRESS",
+      "host": "theme",
+      "route": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "signed": true,
+      "commerceVisible": true,
+      "workerActive": true
+    },
+    {
+      "tenant": "wordpress-a-003c",
+      "backend": "WORDPRESS",
+      "host": "plugin",
+      "route": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "signed": true,
+      "commerceVisible": true,
+      "workerActive": true
+    },
+    {
+      "tenant": "wordpress-a-003c",
+      "backend": "WORDPRESS",
+      "host": "co-install",
+      "route": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "signed": true,
+      "commerceVisible": true,
+      "workerActive": true
+    },
+    {
+      "tenant": "wordpress-b-003c",
+      "backend": "WORDPRESS",
+      "host": "theme",
+      "route": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "signed": true,
+      "commerceVisible": true,
+      "workerActive": true
+    },
+    {
+      "tenant": "wordpress-b-003c",
+      "backend": "WORDPRESS",
+      "host": "plugin",
+      "route": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "signed": true,
+      "commerceVisible": true,
+      "workerActive": true
+    },
+    {
+      "tenant": "wordpress-b-003c",
+      "backend": "WORDPRESS",
+      "host": "co-install",
+      "route": "/wp-json/carmilla/v1/client-manifest",
+      "status": 200,
+      "signed": true,
+      "commerceVisible": true,
+      "workerActive": true
+    },
+    {
+      "tenant": "spring-fixture-003c",
+      "backend": "SPRING",
+      "host": null,
+      "route": "/api/v1/manifest",
+      "status": 200,
+      "signed": true,
+      "commerceVisible": true,
+      "workerActive": true
+    }
+  ],
+  "wordpress": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "sodium": "1.0.18",
+    "woocommerce": "8.9.3",
+    "database": "10.6.28-MariaDB-ubu2204"
+  }
+}

@@ -16,8 +16,11 @@ import org.w3c.dom.url.URLSearchParams
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
@@ -35,32 +38,26 @@ fun main() {
     }
 }
 
-@Serializable
-private data class WebBuildConfig(
-    val schemaVersion: Int,
-    val environment: String,
-    val platform: ClientPlatform,
-    val sku: String,
-    val tenantId: String,
-    val branding: BrandingConfig,
-    val backend: BackendProfile,
-    val features: Set<String>,
-    val compiledFeatureIds: Set<String>,
-)
-
 private fun readBundledWebSpec(config: String, loopback: Boolean): ProductBuildSpec {
-    val web = Json.decodeFromString<WebBuildConfig>(config)
-    require(web.schemaVersion == 1 && web.platform in setOf(ClientPlatform.WEB, ClientPlatform.PWA))
-    require(web.environment == "release" || (web.environment == "fixture" && loopback))
-    val catalog = GeneratedProductSpecs.specs[web.sku] ?: error("Unknown Web BuildSpec SKU.")
-    require(web.branding == catalog.branding && web.compiledFeatureIds == catalog.compiledFeatureIds)
-    require(web.compiledFeatureIds.containsAll(web.features))
+    val web = Json.parseToJsonElement(config).jsonObject
+    val platform = ClientPlatform.valueOf(web.getValue("platform").jsonPrimitive.content)
+    require(web.getValue("schemaVersion").jsonPrimitive.int == 1 && platform in setOf(ClientPlatform.WEB, ClientPlatform.PWA))
+    val environment = web.getValue("environment").jsonPrimitive.content
+    require(environment == "release" || (environment == "fixture" && loopback))
+    val sku = web.getValue("sku").jsonPrimitive.content
+    val catalog = GeneratedProductSpecs.specs[sku] ?: error("Unknown Web BuildSpec SKU.")
+    val branding = Json.decodeFromJsonElement(BrandingConfig.serializer(), web.getValue("branding"))
+    val backend = Json.decodeFromJsonElement(BackendProfile.serializer(), web.getValue("backend"))
+    val ceiling = web.getValue("compiledFeatureIds").jsonArray.map { it.jsonPrimitive.content }.toSet()
+    val features = web.getValue("features").jsonArray.map { it.jsonPrimitive.content }.toSet()
+    require(branding == catalog.branding && ceiling == catalog.compiledFeatureIds)
+    require(ceiling.containsAll(features))
     return catalog.copy(
-        platform = web.platform,
-        tenant = TenantConfig(web.tenantId),
-        backendProfile = web.backend,
-        compiledFeatureIds = web.features,
-    ).also { if (web.environment == "release") it.validateForRelease() }
+        platform = platform,
+        tenant = TenantConfig(web.getValue("tenantId").jsonPrimitive.content),
+        backendProfile = backend,
+        compiledFeatureIds = features,
+    ).also { if (environment == "release") it.validateForRelease() }
 }
 
 private fun handleWebLogoutPurge() {
