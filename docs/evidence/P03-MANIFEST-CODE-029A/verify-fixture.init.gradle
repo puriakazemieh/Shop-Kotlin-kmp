@@ -1,0 +1,15 @@
+gradle.beforeProject { project ->
+    if (project.path == ':core:config:capabilities') {
+        project.pluginManager.withPlugin('org.jetbrains.kotlin.multiplatform') {
+            def evidence = project.rootProject.file('docs/evidence/P03-MANIFEST-CODE-029A')
+            project.extensions.getByName('kotlin').sourceSets.matching { it.name == 'jvmTest' }.configureEach { sourceSet ->
+                sourceSet.kotlin.srcDir(new File(evidence, 'jvm-test'))
+            }
+            project.tasks.withType(Test).matching { it.name == 'jvmTest' }.configureEach {
+                systemProperty 'manifest.signing.fixture', new File(evidence, 'manifest-signing-v1.json').absolutePath
+                inputs.file(new File(evidence, 'manifest-signing-v1.json'))
+                testLogging.showStandardStreams = true
+            }
+        }
+    }
+}

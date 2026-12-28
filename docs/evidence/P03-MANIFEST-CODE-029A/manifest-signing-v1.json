@@ -1,0 +1,331 @@
+{
+    "fixtureVersion": 1,
+    "nowEpochMillis": 1787745600000,
+    "appVersion": "2.4.0",
+    "trustedProfiles": {
+        "WORDPRESS": {
+            "tenantId": "fixture-wp",
+            "origin": "https://wp.fixture.test",
+            "keys": {
+                "fixture-wp-v1": "vFfgMlVcG3-6PHWStjvcMNMbQhyQ9hiqRUKQsotMdXM"
+            }
+        },
+        "SPRING": {
+            "tenantId": "fixture-spring",
+            "origin": "https://spring.fixture.test",
+            "keys": {
+                "fixture-spring-v1": "GvjghTHZXM_lJYV8uKYNhuI4qKE1NFRcrlhqxVTkWto"
+            }
+        }
+    },
+    "encodingProbe": {
+        "value": {
+            "": {},
+            "🧭": [
+                "مسیر /\r\n ",
+                null,
+                {
+                    "z": true,
+                    "a": false
+                }
+            ],
+            "emptyArray": []
+        },
+        "canonicalUtf8": "{\"emptyArray\":[],\"🧭\":[\"مسیر /\\r\\n \",null,{\"a\":false,\"z\":true}],\"\":{}}"
+    },
+    "cases": [
+        {
+            "id": "valid-wordpress",
+            "profile": "WORDPRESS",
+            "expected": "accepted",
+            "canonicalUtf8": "{\"backendProfile\":\"WORDPRESS\",\"expiresAt\":\"2026-08-27T00:00:00Z\",\"features\":{\"academy.certificate\":false,\"academy.core\":false,\"academy.quiz\":false,\"admin.mobile\":false,\"clinic.booking\":false,\"clinic.messaging\":false,\"commerce.core\":true,\"commerce.digital\":false,\"commerce.physical\":true,\"content.blog\":true,\"psych.tests\":false,\"wallet\":false},\"hostMode\":\"plugin\",\"issuedAt\":\"2026-08-26T00:00:00Z\",\"manifestVersion\":\"2026.08.1\",\"minimumAppVersion\":\"1.0.0\",\"providerMetadata\":{\"activeTheme\":\"پوسته / \\\"آزمایشی\\\" 🧭\",\"backendProfile\":\"WORDPRESS\",\"kernelVersion\":\"1.0.0\",\"mode\":\"plugin\",\"pluginVersion\":\"1.0.0\",\"themeVersion\":null,\"wooCommerceActive\":true},\"schemaVersion\":1,\"tenantId\":\"fixture-wp\"}",
+            "payload": {
+                "tenantId": "fixture-wp",
+                "features": {
+                    "commerce.physical": true,
+                    "commerce.core": true,
+                    "content.blog": true,
+                    "commerce.digital": false,
+                    "academy.core": false,
+                    "academy.quiz": false,
+                    "academy.certificate": false,
+                    "clinic.booking": false,
+                    "clinic.messaging": false,
+                    "psych.tests": false,
+                    "wallet": false,
+                    "admin.mobile": false
+                },
+                "schemaVersion": 1,
+                "expiresAt": "2026-08-27T00:00:00Z",
+                "minimumAppVersion": "1.0.0",
+                "issuedAt": "2026-08-26T00:00:00Z",
+                "manifestVersion": "2026.08.1",
+                "backendProfile": "WORDPRESS",
+                "hostMode": "plugin",
+                "providerMetadata": {
+                    "mode": "plugin",
+                    "backendProfile": "WORDPRESS",
+                    "kernelVersion": "1.0.0",
+                    "themeVersion": null,
+                    "pluginVersion": "1.0.0",
+                    "wooCommerceActive": true,
+                    "activeTheme": "پوسته / \"آزمایشی\" 🧭"
+                },
+                "integrity": {
+                    "algorithm": "Ed25519",
+                    "keyId": "fixture-wp-v1",
+                    "signature": "d-JJhEHupNurVU2ofRXIWrFAhsrGrDRq5pPz3t_n7cqpdZHcZBEKLcjl68RR4jyBfTRXv8M80hhu7qLV3bUnAw"
+                }
+            }
+        },
+        {
+            "id": "valid-spring-contract",
+            "profile": "SPRING",
+            "expected": "accepted",
+            "canonicalUtf8": "{\"backendProfile\":\"SPRING\",\"expiresAt\":\"2026-08-27T00:00:00Z\",\"features\":{\"academy.certificate\":false,\"academy.core\":false,\"academy.quiz\":false,\"admin.mobile\":false,\"clinic.booking\":false,\"clinic.messaging\":false,\"commerce.core\":true,\"commerce.digital\":false,\"commerce.physical\":true,\"content.blog\":true,\"psych.tests\":false,\"wallet\":false},\"issuedAt\":\"2026-08-26T00:00:00Z\",\"manifestVersion\":\"2026.08.1\",\"minimumAppVersion\":\"1.0.0\",\"schemaVersion\":1,\"tenantId\":\"fixture-spring\"}",
+            "payload": {
+                "tenantId": "fixture-spring",
+                "features": {
+                    "commerce.physical": true,
+                    "commerce.core": true,
+                    "content.blog": true,
+                    "commerce.digital": false,
+                    "academy.core": false,
+                    "academy.quiz": false,
+                    "academy.certificate": false,
+                    "clinic.booking": false,
+                    "clinic.messaging": false,
+                    "psych.tests": false,
+                    "wallet": false,
+                    "admin.mobile": false
+                },
+                "schemaVersion": 1,
+                "expiresAt": "2026-08-27T00:00:00Z",
+                "minimumAppVersion": "1.0.0",
+                "issuedAt": "2026-08-26T00:00:00Z",
+                "manifestVersion": "2026.08.1",
+                "backendProfile": "SPRING",
+                "integrity": {
+                    "algorithm": "Ed25519",
+                    "keyId": "fixture-spring-v1",
+                    "signature": "i_yWlRzoDHGjYcDu7jrG1onojWsNMGzxFtAhr9DfdcD7NVu6GHunGsEXwvmpS-2v_hrUEIhYL6mep9F-d1TFBQ"
+                }
+            }
+        },
+        {
+            "id": "missing-integrity",
+            "profile": "WORDPRESS",
+            "expected": "missing-integrity",
+            "canonicalUtf8": "{\"backendProfile\":\"WORDPRESS\",\"expiresAt\":\"2026-08-27T00:00:00Z\",\"features\":{\"academy.certificate\":false,\"academy.core\":false,\"academy.quiz\":false,\"admin.mobile\":false,\"clinic.booking\":false,\"clinic.messaging\":false,\"commerce.core\":true,\"commerce.digital\":false,\"commerce.physical\":true,\"content.blog\":true,\"psych.tests\":false,\"wallet\":false},\"hostMode\":\"plugin\",\"issuedAt\":\"2026-08-26T00:00:00Z\",\"manifestVersion\":\"2026.08.1\",\"minimumAppVersion\":\"1.0.0\",\"providerMetadata\":{\"activeTheme\":\"پوسته / \\\"آزمایشی\\\" 🧭\",\"backendProfile\":\"WORDPRESS\",\"kernelVersion\":\"1.0.0\",\"mode\":\"plugin\",\"pluginVersion\":\"1.0.0\",\"themeVersion\":null,\"wooCommerceActive\":true},\"schemaVersion\":1,\"tenantId\":\"fixture-wp\"}",
+            "payload": {
+                "tenantId": "fixture-wp",
+                "features": {
+                    "commerce.physical": true,
+                    "commerce.core": true,
+                    "content.blog": true,
+                    "commerce.digital": false,
+                    "academy.core": false,
+                    "academy.quiz": false,
+                    "academy.certificate": false,
+                    "clinic.booking": false,
+                    "clinic.messaging": false,
+                    "psych.tests": false,
+                    "wallet": false,
+                    "admin.mobile": false
+                },
+                "schemaVersion": 1,
+                "expiresAt": "2026-08-27T00:00:00Z",
+                "minimumAppVersion": "1.0.0",
+                "issuedAt": "2026-08-26T00:00:00Z",
+                "manifestVersion": "2026.08.1",
+                "backendProfile": "WORDPRESS",
+                "hostMode": "plugin",
+                "providerMetadata": {
+                    "mode": "plugin",
+                    "backendProfile": "WORDPRESS",
+                    "kernelVersion": "1.0.0",
+                    "themeVersion": null,
+                    "pluginVersion": "1.0.0",
+                    "wooCommerceActive": true,
+                    "activeTheme": "پوسته / \"آزمایشی\" 🧭"
+                }
+            }
+        },
+        {
+            "id": "changed-feature",
+            "profile": "WORDPRESS",
+            "expected": "invalid-signature",
+            "canonicalUtf8": "{\"backendProfile\":\"WORDPRESS\",\"expiresAt\":\"2026-08-27T00:00:00Z\",\"features\":{\"academy.certificate\":false,\"academy.core\":false,\"academy.quiz\":false,\"admin.mobile\":false,\"clinic.booking\":false,\"clinic.messaging\":false,\"commerce.core\":true,\"commerce.digital\":false,\"commerce.physical\":false,\"content.blog\":true,\"psych.tests\":false,\"wallet\":false},\"hostMode\":\"plugin\",\"issuedAt\":\"2026-08-26T00:00:00Z\",\"manifestVersion\":\"2026.08.1\",\"minimumAppVersion\":\"1.0.0\",\"providerMetadata\":{\"activeTheme\":\"پوسته / \\\"آزمایشی\\\" 🧭\",\"backendProfile\":\"WORDPRESS\",\"kernelVersion\":\"1.0.0\",\"mode\":\"plugin\",\"pluginVersion\":\"1.0.0\",\"themeVersion\":null,\"wooCommerceActive\":true},\"schemaVersion\":1,\"tenantId\":\"fixture-wp\"}",
+            "payload": {
+                "tenantId": "fixture-wp",
+                "features": {
+                    "commerce.physical": false,
+                    "commerce.core": true,
+                    "content.blog": true,
+                    "commerce.digital": false,
+                    "academy.core": false,
+                    "academy.quiz": false,
+                    "academy.certificate": false,
+                    "clinic.booking": false,
+                    "clinic.messaging": false,
+                    "psych.tests": false,
+                    "wallet": false,
+                    "admin.mobile": false
+                },
+                "schemaVersion": 1,
+                "expiresAt": "2026-08-27T00:00:00Z",
+                "minimumAppVersion": "1.0.0",
+                "issuedAt": "2026-08-26T00:00:00Z",
+                "manifestVersion": "2026.08.1",
+                "backendProfile": "WORDPRESS",
+                "hostMode": "plugin",
+                "providerMetadata": {
+                    "mode": "plugin",
+                    "backendProfile": "WORDPRESS",
+                    "kernelVersion": "1.0.0",
+                    "themeVersion": null,
+                    "pluginVersion": "1.0.0",
+                    "wooCommerceActive": true,
+                    "activeTheme": "پوسته / \"آزمایشی\" 🧭"
+                },
+                "integrity": {
+                    "algorithm": "Ed25519",
+                    "keyId": "fixture-wp-v1",
+                    "signature": "d-JJhEHupNurVU2ofRXIWrFAhsrGrDRq5pPz3t_n7cqpdZHcZBEKLcjl68RR4jyBfTRXv8M80hhu7qLV3bUnAw"
+                }
+            }
+        },
+        {
+            "id": "untrusted-key-for-profile",
+            "profile": "WORDPRESS",
+            "expected": "unknown-key",
+            "canonicalUtf8": "{\"backendProfile\":\"WORDPRESS\",\"expiresAt\":\"2026-08-27T00:00:00Z\",\"features\":{\"academy.certificate\":false,\"academy.core\":false,\"academy.quiz\":false,\"admin.mobile\":false,\"clinic.booking\":false,\"clinic.messaging\":false,\"commerce.core\":true,\"commerce.digital\":false,\"commerce.physical\":true,\"content.blog\":true,\"psych.tests\":false,\"wallet\":false},\"hostMode\":\"plugin\",\"issuedAt\":\"2026-08-26T00:00:00Z\",\"manifestVersion\":\"2026.08.1\",\"minimumAppVersion\":\"1.0.0\",\"providerMetadata\":{\"activeTheme\":\"پوسته / \\\"آزمایشی\\\" 🧭\",\"backendProfile\":\"WORDPRESS\",\"kernelVersion\":\"1.0.0\",\"mode\":\"plugin\",\"pluginVersion\":\"1.0.0\",\"themeVersion\":null,\"wooCommerceActive\":true},\"schemaVersion\":1,\"tenantId\":\"fixture-wp\"}",
+            "payload": {
+                "tenantId": "fixture-wp",
+                "features": {
+                    "commerce.physical": true,
+                    "commerce.core": true,
+                    "content.blog": true,
+                    "commerce.digital": false,
+                    "academy.core": false,
+                    "academy.quiz": false,
+                    "academy.certificate": false,
+                    "clinic.booking": false,
+                    "clinic.messaging": false,
+                    "psych.tests": false,
+                    "wallet": false,
+                    "admin.mobile": false
+                },
+                "schemaVersion": 1,
+                "expiresAt": "2026-08-27T00:00:00Z",
+                "minimumAppVersion": "1.0.0",
+                "issuedAt": "2026-08-26T00:00:00Z",
+                "manifestVersion": "2026.08.1",
+                "backendProfile": "WORDPRESS",
+                "hostMode": "plugin",
+                "providerMetadata": {
+                    "mode": "plugin",
+                    "backendProfile": "WORDPRESS",
+                    "kernelVersion": "1.0.0",
+                    "themeVersion": null,
+                    "pluginVersion": "1.0.0",
+                    "wooCommerceActive": true,
+                    "activeTheme": "پوسته / \"آزمایشی\" 🧭"
+                },
+                "integrity": {
+                    "algorithm": "Ed25519",
+                    "keyId": "fixture-spring-v1",
+                    "signature": "d-JJhEHupNurVU2ofRXIWrFAhsrGrDRq5pPz3t_n7cqpdZHcZBEKLcjl68RR4jyBfTRXv8M80hhu7qLV3bUnAw"
+                }
+            }
+        },
+        {
+            "id": "wrong-tenant",
+            "profile": "WORDPRESS",
+            "expected": "tenant-mismatch",
+            "canonicalUtf8": "{\"backendProfile\":\"WORDPRESS\",\"expiresAt\":\"2026-08-27T00:00:00Z\",\"features\":{\"academy.certificate\":false,\"academy.core\":false,\"academy.quiz\":false,\"admin.mobile\":false,\"clinic.booking\":false,\"clinic.messaging\":false,\"commerce.core\":true,\"commerce.digital\":false,\"commerce.physical\":true,\"content.blog\":true,\"psych.tests\":false,\"wallet\":false},\"hostMode\":\"plugin\",\"issuedAt\":\"2026-08-26T00:00:00Z\",\"manifestVersion\":\"2026.08.1\",\"minimumAppVersion\":\"1.0.0\",\"providerMetadata\":{\"activeTheme\":\"پوسته / \\\"آزمایشی\\\" 🧭\",\"backendProfile\":\"WORDPRESS\",\"kernelVersion\":\"1.0.0\",\"mode\":\"plugin\",\"pluginVersion\":\"1.0.0\",\"themeVersion\":null,\"wooCommerceActive\":true},\"schemaVersion\":1,\"tenantId\":\"another-fixture-tenant\"}",
+            "payload": {
+                "tenantId": "another-fixture-tenant",
+                "features": {
+                    "commerce.physical": true,
+                    "commerce.core": true,
+                    "content.blog": true,
+                    "commerce.digital": false,
+                    "academy.core": false,
+                    "academy.quiz": false,
+                    "academy.certificate": false,
+                    "clinic.booking": false,
+                    "clinic.messaging": false,
+                    "psych.tests": false,
+                    "wallet": false,
+                    "admin.mobile": false
+                },
+                "schemaVersion": 1,
+                "expiresAt": "2026-08-27T00:00:00Z",
+                "minimumAppVersion": "1.0.0",
+                "issuedAt": "2026-08-26T00:00:00Z",
+                "manifestVersion": "2026.08.1",
+                "backendProfile": "WORDPRESS",
+                "hostMode": "plugin",
+                "providerMetadata": {
+                    "mode": "plugin",
+                    "backendProfile": "WORDPRESS",
+                    "kernelVersion": "1.0.0",
+                    "themeVersion": null,
+                    "pluginVersion": "1.0.0",
+                    "wooCommerceActive": true,
+                    "activeTheme": "پوسته / \"آزمایشی\" 🧭"
+                },
+                "integrity": {
+                    "algorithm": "Ed25519",
+                    "keyId": "fixture-wp-v1",
+                    "signature": "d-JJhEHupNurVU2ofRXIWrFAhsrGrDRq5pPz3t_n7cqpdZHcZBEKLcjl68RR4jyBfTRXv8M80hhu7qLV3bUnAw"
+                }
+            }
+        },
+        {
+            "id": "wrong-profile",
+            "profile": "SPRING",
+            "expected": "profile-mismatch",
+            "canonicalUtf8": "{\"backendProfile\":\"WORDPRESS\",\"expiresAt\":\"2026-08-27T00:00:00Z\",\"features\":{\"academy.certificate\":false,\"academy.core\":false,\"academy.quiz\":false,\"admin.mobile\":false,\"clinic.booking\":false,\"clinic.messaging\":false,\"commerce.core\":true,\"commerce.digital\":false,\"commerce.physical\":true,\"content.blog\":true,\"psych.tests\":false,\"wallet\":false},\"hostMode\":\"plugin\",\"issuedAt\":\"2026-08-26T00:00:00Z\",\"manifestVersion\":\"2026.08.1\",\"minimumAppVersion\":\"1.0.0\",\"providerMetadata\":{\"activeTheme\":\"پوسته / \\\"آزمایشی\\\" 🧭\",\"backendProfile\":\"WORDPRESS\",\"kernelVersion\":\"1.0.0\",\"mode\":\"plugin\",\"pluginVersion\":\"1.0.0\",\"themeVersion\":null,\"wooCommerceActive\":true},\"schemaVersion\":1,\"tenantId\":\"fixture-wp\"}",
+            "payload": {
+                "tenantId": "fixture-wp",
+                "features": {
+                    "commerce.physical": true,
+                    "commerce.core": true,
+                    "content.blog": true,
+                    "commerce.digital": false,
+                    "academy.core": false,
+                    "academy.quiz": false,
+                    "academy.certificate": false,
+                    "clinic.booking": false,
+                    "clinic.messaging": false,
+                    "psych.tests": false,
+                    "wallet": false,
+                    "admin.mobile": false
+                },
+                "schemaVersion": 1,
+                "expiresAt": "2026-08-27T00:00:00Z",
+                "minimumAppVersion": "1.0.0",
+                "issuedAt": "2026-08-26T00:00:00Z",
+                "manifestVersion": "2026.08.1",
+                "backendProfile": "WORDPRESS",
+                "hostMode": "plugin",
+                "providerMetadata": {
+                    "mode": "plugin",
+                    "backendProfile": "WORDPRESS",
+                    "kernelVersion": "1.0.0",
+                    "themeVersion": null,
+                    "pluginVersion": "1.0.0",
+                    "wooCommerceActive": true,
+                    "activeTheme": "پوسته / \"آزمایشی\" 🧭"
+                },
+                "integrity": {
+                    "algorithm": "Ed25519",
+                    "keyId": "fixture-wp-v1",
+                    "signature": "d-JJhEHupNurVU2ofRXIWrFAhsrGrDRq5pPz3t_n7cqpdZHcZBEKLcjl68RR4jyBfTRXv8M80hhu7qLV3bUnAw"
+                }
+            }
+        }
+    ]
+}
