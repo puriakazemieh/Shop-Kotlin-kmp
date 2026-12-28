@@ -194,12 +194,13 @@ fun initKoin(
     apiBaseUrlOverride: String? = null,
     telemetryClient: String = "web",
     installedAppVersion: String? = null,
+    webBuildSpec: ProductBuildSpec? = null,
     config: KoinAppDeclaration? = null
 ) {
-    val spec = GeneratedProductSpecs.specs[sku] ?: throw IllegalStateException("Unknown SKU: $sku")
+    val spec = webBuildSpec ?: GeneratedProductSpecs.specs[sku] ?: throw IllegalStateException("Unknown SKU: $sku")
     
     val brand = com.kazemieh.designsystem.brand.BrandRegistry.byId(spec.branding.id)
-    val validatedOverride = apiBaseUrlOverride?.let {
+    val validatedOverride = if (webBuildSpec != null) null else apiBaseUrlOverride?.let {
         com.kazemieh.network.common.ApiOriginValidator.validateOriginOverride(
             candidateUrl = it,
             allowedHosts = spec.backendProfile.allowedAuthHosts,
@@ -229,7 +230,11 @@ fun initKoin(
                     CompiledFeatureCeiling(get<ProductBuildSpec>().compiledFeatureIds)
                 }
                 single {
-                    val localConfig = GeneratedProductSpecs.localConfigs[sku] ?: throw IllegalStateException("Unknown SKU local config: $sku")
+                    val defaults = GeneratedProductSpecs.localConfigs[spec.sku] ?: throw IllegalStateException("Unknown SKU local config: ${spec.sku}")
+                    val localConfig = if (webBuildSpec == null) defaults else defaults.copy(
+                        backendKind = backendProfile.kind,
+                        tenantId = tenantConfig.id,
+                    )
                     val source = LocalFeatureManifestSource(localConfig, ceiling = get())
                     source.resolveFor(get<ProductBuildSpec>().backendProfile.kind)
                 }

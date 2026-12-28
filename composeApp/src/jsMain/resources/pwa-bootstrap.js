@@ -26,16 +26,9 @@
   }
 
   const parameters = new URLSearchParams(window.location.search);
-  const isSpring = parameters.has('api') && !parameters.get('api')?.startsWith('http');
   const explicitApi = parameters.get('api');
   const explicitWordpressApi = parameters.get('wpApi');
   const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-  // The isolated local QA fixture serves the PWA from the same WordPress
-  // origin. Keep that connection after hash-route navigation drops a query
-  // string; shipped non-local bundles still use their generated API root.
-  const isLocalWordpressFixture = !isSpring
-    && isLocalhost
-    && /^\/pwa(?:\/|$)/.test(window.location.pathname);
 
   function isPrivateOrLocalHost(hostname) {
     if (!hostname) return true;
@@ -58,63 +51,23 @@
     return false;
   }
 
-  function validateUrlOverride(candidate, isRelease, allowedHosts) {
+  function validateUrlOverride(candidate, allowedHosts) {
     if (!candidate || typeof candidate !== 'string') return null;
     try {
       const url = new URL(candidate, window.location.origin);
-      if (isRelease) {
-        // In release: HTTPS only, no localhost/loopback, no private IP, and host must match origin or allowedAuthHosts
-        if (url.protocol !== 'https:') return null;
-        if (isPrivateOrLocalHost(url.hostname)) return null;
-        const isSameOrigin = url.origin === window.location.origin;
-        const isAllowed = Array.isArray(allowedHosts) && allowedHosts.some(h => h.toLowerCase() === url.hostname.toLowerCase());
-        if (!isSameOrigin && !isAllowed) return null;
-      } else {
-        // In local development
-        const isLocal = isPrivateOrLocalHost(url.hostname);
-        const isSameOrigin = url.origin === window.location.origin;
-        const isAllowed = Array.isArray(allowedHosts) && allowedHosts.some(h => h.toLowerCase() === url.hostname.toLowerCase());
-        if (!isLocal && !isSameOrigin && !isAllowed) return null;
-      }
+      if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
+      const isLocal = isPrivateOrLocalHost(url.hostname);
+      const isSameOrigin = url.origin === window.location.origin;
+      const isAllowed = Array.isArray(allowedHosts) && allowedHosts.some(h => h.toLowerCase() === url.hostname.toLowerCase());
+      if (!isLocal && !isSameOrigin && !isAllowed) return null;
       return url.href;
     } catch (e) {
       return null;
     }
   }
 
-  // Keep each generated PWA self-contained when it is hosted in a subdirectory.
-  const configUrl = isSpring ? './app-config-spring.json' : './app-config-wp.json';
-  // Service-worker scripts are checked through their own URL. Version the
-  // local bundle so a freshly deployed QA build can replace a worker that
-  // otherwise keeps serving its previously cached HTML shell.
-  const workerUrl = isSpring ? './sw-spring.js?v=15' : './sw-wp.js?v=15';
-
-  document.getElementById('pwa-manifest').href = isSpring ? './manifest-spring.json' : './manifest-wp.json';
-
-  fetch(configUrl)
-    .then(response => {
-      if (!response.ok) throw new Error('Unable to load app configuration.');
-      return response.json();
-    })
-    .then(config => {
-      const isRelease = !isLocalhost;
-      const allowedHosts = config.backend?.allowedAuthHosts || [];
-      const candidateOverride = explicitWordpressApi || (explicitApi && (explicitApi.startsWith('http://') || explicitApi.startsWith('https://')) ? explicitApi : null);
-      const validatedOverride = validateUrlOverride(candidateOverride, isRelease, allowedHosts);
-      const effectiveWpOverride = validatedOverride || (isLocalWordpressFixture ? `${window.location.origin}/wp-json/carmilla/v1/` : null);
-
-      if (!isSpring && effectiveWpOverride) {
-        config.backend.apiRoot = effectiveWpOverride;
-      }
-      window.appConfig = config;
-      const script = document.createElement('script');
-      // Keep a deployed bundle from being confused with an older service-worker cache.
-      script.src = './composeApp.js?v=15';
-      document.body.appendChild(script);
-    })
-    .catch(error => console.error('Failed to load app config', error));
-
-  if ('serviceWorker' in navigator) {
+  function registerWorker(workerUrl) {
+    if (!('serviceWorker' in navigator)) return;
     let reloadingForWorker = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!reloadingForWorker) {
@@ -122,10 +75,50 @@
         window.location.reload();
       }
     });
-    window.addEventListener('load', () => {
+    const register = () => {
       navigator.serviceWorker.register(workerUrl).then(registration => registration.update()).catch(error => {
         console.error('Service worker registration failed', error);
       });
-    });
+    };
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
   }
+
+  async function start() {
+    const { default: bundledConfig } = await import('./web-build-profile.js');
+    const trusted = bundledConfig === null ? null : JSON.parse(bundledConfig);
+    if ((!trusted || trusted.environment === 'fixture') && !isLocalhost) {
+      throw new Error('A release Web BuildSpec is required.');
+    }
+    const isSpring = trusted ? trusted.backend.kind === 'SPRING' : parameters.has('api') && !explicitApi?.startsWith('http');
+    const profile = isSpring ? 'spring' : 'wp';
+    const response = await fetch(trusted ? './app-config.json' : `./app-config-${profile}.json`, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Unable to load app configuration.');
+    let config = trusted;
+    if (trusted) {
+      if ((await response.text()).trimEnd() !== bundledConfig) throw new Error('Web configuration does not match the build.');
+    } else {
+      config = await response.json();
+      const apiIsUrl = explicitApi?.startsWith('http://') || explicitApi?.startsWith('https://');
+      const candidate = explicitWordpressApi || (apiIsUrl ? explicitApi : null);
+      const localWordPress = /^\/pwa(?:\/|$)/.test(window.location.pathname);
+      const override = validateUrlOverride(candidate, config.backend?.allowedAuthHosts)
+        || (localWordPress ? `${window.location.origin}/wp-json/carmilla/v1/` : null);
+      if (!isSpring && override) config.backend.apiRoot = override;
+    }
+    document.getElementById('pwa-manifest').href = `./manifest-${profile}.json`;
+    window.appConfig = config;
+    const script = document.createElement('script');
+    script.src = './composeApp.js?v=16';
+    document.body.appendChild(script);
+    registerWorker(`./sw-${profile}.js?v=16`);
+  }
+
+  start().catch(error => {
+    console.error('Failed to load app config', error.message);
+    const message = document.createElement('p');
+    message.setAttribute('role', 'alert');
+    message.textContent = 'تنظیمات این نسخهٔ وب معتبر نیست. نسخهٔ صحیح را از پشتیبانی دریافت کنید.';
+    document.body.replaceChildren(message);
+  });
 })();

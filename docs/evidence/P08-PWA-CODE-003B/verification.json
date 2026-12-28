@@ -1,0 +1,45 @@
+{
+  "browser": "153.0.8010.36",
+  "rows": [
+    {
+      "case": "wordpress-normal",
+      "backend": "WORDPRESS",
+      "tenant": "tenant-wp",
+      "manifest": "./manifest-wp.json",
+      "explicitCsp": true,
+      "workerTenant": true
+    },
+    {
+      "case": "wordpress-ignores-backend-query",
+      "backend": "WORDPRESS",
+      "tenant": "tenant-wp",
+      "manifest": "./manifest-wp.json",
+      "explicitCsp": true,
+      "workerTenant": true
+    },
+    {
+      "case": "spring-ignores-api-query",
+      "backend": "SPRING",
+      "tenant": "tenant-spring",
+      "manifest": "./manifest-spring.json",
+      "explicitCsp": true,
+      "workerTenant": true
+    },
+    {
+      "case": "unspecified-release-profile",
+      "appBlocked": true
+    },
+    {
+      "case": "modified-api-root",
+      "appBlocked": true
+    },
+    {
+      "case": "modified-auth-hosts",
+      "appBlocked": true
+    },
+    {
+      "case": "feature-outside-build",
+      "appBlocked": true
+    }
+  ]
+}

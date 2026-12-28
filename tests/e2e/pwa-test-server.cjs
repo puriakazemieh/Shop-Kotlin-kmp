@@ -62,6 +62,11 @@ function startPwaTestServer() {
       response.end(fs.readFileSync(path.join(resourceDir, 'pwa-bootstrap.js'), 'utf8'));
       return;
     }
+    if (pathname === '/web-build-profile.js') {
+      response.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
+      response.end('export default null;');
+      return;
+    }
     if (pathname === '/catalog/products' || pathname === '/content/articles') {
       response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       response.end('{"public":true}');

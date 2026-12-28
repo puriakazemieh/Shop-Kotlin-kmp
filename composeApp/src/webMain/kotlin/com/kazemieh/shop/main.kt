@@ -6,16 +6,26 @@ import com.kazemieh.common.PaymentEventBus
 import com.kazemieh.common.PaymentRedirectLinkParser
 import com.kazemieh.common.TokenExpiredEventBus
 import com.kazemieh.common.AuthState
+import com.kazemieh.config.capabilities.BackendProfile
+import com.kazemieh.config.capabilities.BrandingConfig
+import com.kazemieh.config.capabilities.ClientPlatform
+import com.kazemieh.config.capabilities.ProductBuildSpec
+import com.kazemieh.config.capabilities.TenantConfig
 import kotlinx.browser.window
 import org.w3c.dom.url.URLSearchParams
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
-    val (sku, apiOverride) = resolveSkuAndApi()
-    initKoin(sku = sku, apiBaseUrlOverride = apiOverride, telemetryClient = "pwa") {
+    val loopback = window.location.hostname in setOf("localhost", "127.0.0.1")
+    val webBuildSpec = bundledWebBuildConfigJson?.let { readBundledWebSpec(it, loopback) }
+    require(webBuildSpec != null || loopback) { "A release Web BuildSpec is required." }
+    val (sku, apiOverride) = webBuildSpec?.let { it.sku to null } ?: resolveSkuAndApi()
+    initKoin(sku = sku, apiBaseUrlOverride = apiOverride, telemetryClient = "pwa", webBuildSpec = webBuildSpec) {
         modules(webManifestSigningModule())
     }
     handleWebDeepLink()
@@ -23,6 +33,34 @@ fun main() {
     ComposeViewport {
         App()
     }
+}
+
+@Serializable
+private data class WebBuildConfig(
+    val schemaVersion: Int,
+    val environment: String,
+    val platform: ClientPlatform,
+    val sku: String,
+    val tenantId: String,
+    val branding: BrandingConfig,
+    val backend: BackendProfile,
+    val features: Set<String>,
+    val compiledFeatureIds: Set<String>,
+)
+
+private fun readBundledWebSpec(config: String, loopback: Boolean): ProductBuildSpec {
+    val web = Json.decodeFromString<WebBuildConfig>(config)
+    require(web.schemaVersion == 1 && web.platform in setOf(ClientPlatform.WEB, ClientPlatform.PWA))
+    require(web.environment == "release" || (web.environment == "fixture" && loopback))
+    val catalog = GeneratedProductSpecs.specs[web.sku] ?: error("Unknown Web BuildSpec SKU.")
+    require(web.branding == catalog.branding && web.compiledFeatureIds == catalog.compiledFeatureIds)
+    require(web.compiledFeatureIds.containsAll(web.features))
+    return catalog.copy(
+        platform = web.platform,
+        tenant = TenantConfig(web.tenantId),
+        backendProfile = web.backend,
+        compiledFeatureIds = web.features,
+    ).also { if (web.environment == "release") it.validateForRelease() }
 }
 
 private fun handleWebLogoutPurge() {

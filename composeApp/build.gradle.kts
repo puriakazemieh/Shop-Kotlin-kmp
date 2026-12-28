@@ -274,12 +274,15 @@ val generatePwaFiles by tasks.registering {
         
         val jsonText = inputFile.readText()
         val parsedJson = groovy.json.JsonSlurper().parseText(jsonText) as Map<*, *>
+        val explicitWebConfig = layout.buildDirectory.file("generated/webBuildConfig/resources/app-config.json").get().asFile
+        val explicitWebTenant = explicitWebConfig.takeIf { it.isFile }
+            ?.let { (JsonSlurper().parse(it) as Map<*, *>)["tenantId"] as String }
         
         // Generate for WP profile (using carmila)
         val carmilaSpec = parsedJson["carmila"] as Map<*, *>
         val wpBackend = carmilaSpec["backendProfile"] as Map<*, *>
         val wpTenant = carmilaSpec["tenant"] as Map<*, *>
-        val wpTenantId = wpTenant["id"] as String
+        val wpTenantId = explicitWebTenant ?: wpTenant["id"] as String
         val rawWpApiRoot = (wpBackend["apiRoot"] as String).trimEnd('/')
         // Rewrite Android emulator loopback alias to localhost for web/PWA builds so it matches browser CSP.
         val webWpApiRoot = rawWpApiRoot
@@ -493,7 +496,7 @@ self.addEventListener('activate', function(event) {
         // Generate for Spring profile (using atris)
         val springSpec = parsedJson["atris"] as Map<*, *>
         val springTenant = springSpec["tenant"] as Map<*, *>
-        val springTenantId = springTenant["id"] as String
+        val springTenantId = explicitWebTenant ?: springTenant["id"] as String
         val springManifest = File(outDir, "manifest-spring.json")
         springManifest.writeText("""{
   "id": "com.kazemieh.shop.spring",
@@ -709,12 +712,6 @@ self.addEventListener('fetch', event => event.respondWith(fetch(event.request)))
     }
 }
 
-kotlin.sourceSets.configureEach {
-    if (name == "webMain") {
-        kotlin.srcDir(generateBundledManifestTrust.map { it.outputs.files.singleFile })
-    }
-}
-
 val webBuildSpecFile = providers.gradleProperty("carmillaWebBuildSpecFile").map { rootProject.file(it) }
 val webBuildConfigSource = layout.buildDirectory.dir("generated/webBuildConfig/kotlin")
 val webBuildConfigResources = layout.buildDirectory.dir("generated/webBuildConfig/resources")
@@ -742,6 +739,7 @@ val generateWebBuildConfig by tasks.registering {
             require(spec["platform"] in setOf("WEB", "PWA")) { "Invalid Web BuildSpec platform." }
             val tenant = spec["tenantId"]
             require(tenant is String && tenant.matches(Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,127}"))) { "Invalid Web tenant ID." }
+            require(environment != "release" || tenant !in setOf("local-default", "test")) { "Release requires a tenant identity." }
             val catalog = JsonSlurper().parse(catalogFile) as Map<*, *>
             val product = catalog[spec["sku"]] as? Map<*, *> ?: error("Unknown Web BuildSpec SKU.")
             require(product["productKind"] == "APP") { "Web BuildSpec requires an app SKU." }
@@ -759,7 +757,7 @@ val generateWebBuildConfig by tasks.registering {
             val fixture = environment == "fixture"
             val dnsName = Regex("(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?")
             fun validHost(host: String): Boolean = if (fixture) {
-                host in setOf("localhost", "127.0.0.1", "[::1]")
+                host in setOf("localhost", "127.0.0.1")
             } else {
                 dnsName.matches(host) && host.substringAfterLast('.') !in setOf("localhost", "local", "lan", "internal")
             }
@@ -809,11 +807,40 @@ val generateWebBuildConfig by tasks.registering {
         val target = webBuildConfigSource.get().file("com/kazemieh/shop/BundledWebBuildConfig.kt").asFile
         target.parentFile.mkdirs()
         target.writeText("package com.kazemieh.shop\n\ninternal val bundledWebBuildConfigJson: String? = $code\n")
+        val profile = config?.let(JsonOutput::toJson) ?: "null"
+        webBuildConfigResources.get().file("web-build-profile.js").asFile.writeText("export default $profile;\n")
     }
 }
 
 kotlin.sourceSets.getByName("jsMain") {
     resources.srcDir(generatePwaFiles.map { it.outputs.files.singleFile })
     resources.srcDir(generateWebBuildConfig.map { webBuildConfigResources.get() })
-    kotlin.srcDir(generateWebBuildConfig.map { webBuildConfigSource.get() })
+}
+
+generatePwaFiles.configure {
+    inputs.dir(generateWebBuildConfig.map { webBuildConfigResources.get() })
+}
+
+kotlin.sourceSets.configureEach {
+    if (name == "webMain") {
+        kotlin.srcDir(generateBundledManifestTrust.map { it.outputs.files.singleFile })
+        kotlin.srcDir(generateWebBuildConfig.map { webBuildConfigSource.get() })
+    }
+}
+
+tasks.named<Copy>("jsProcessResources") {
+    filesMatching("index.html") {
+        filter { line: String ->
+            val file = webBuildConfigResources.get().file("app-config.json").asFile
+            if (!file.isFile || "Content-Security-Policy" !in line) line else {
+                val config = JsonSlurper().parse(file) as Map<*, *>
+                val backend = config["backend"] as Map<*, *>
+                fun origin(field: String): String = URI(backend[field] as String).let { "${it.scheme}://${it.rawAuthority}" }
+                val assetOrigin = origin("assetRoot")
+                val connectOrigins = setOf(origin("apiRoot"), assetOrigin).joinToString(" ")
+                line.replace("connect-src 'self' http://localhost:* http://127.0.0.1:*;", "connect-src 'self' $connectOrigins;")
+                    .replace("img-src 'self' data: blob:;", "img-src 'self' data: blob: $assetOrigin;")
+            }
+        }
+    }
 }
