@@ -48,7 +48,7 @@ P06-QA-AUTO-013
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P06 / QA / AUTO
 - Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده: اجرای کامل ۱۵ بررسی خودکار فاز ۰۶ + baseline JVM)
 - Owner: AI
@@ -138,4 +138,16 @@ P06-QA-AUTO-013
 - Manual tester/date/result: Full automated Phase 06 matrix executed in real WordPress Docker container (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-QA-AUTO-013/summary.md
 - Remaining risks/blockers: None within scope
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: پوشش قبلی منو، تنظیمات و خطاها معتبر است. آزمون جدید ذخیرهٔ دادهٔ کامل job را نشان داد و در Theme-only کلاس صف بارگذاری نشد. سناریوی queue در هر سه mode و خاموشی قابلیت باید روی ZIP فعلی اجرا شوند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی ZIP فعلی
+
+- وضعیت نهایی این بازآزمایی: `BLOCKED`
+- مانع: ماتریس صف روی ZIP فعلی به ایرادهای P06-MESSAGE-CODE-011 برخورد کرد.
+- [مدرک بازآزمایی](../evidence/P06-QA-AUTO-013/queue-recheck-blocker.md)

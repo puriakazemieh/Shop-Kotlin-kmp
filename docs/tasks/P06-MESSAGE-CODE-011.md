@@ -48,7 +48,7 @@ P06-MESSAGE-CODE-011
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P06 / MESSAGE / CODE
 - Priority/Risk/Size: P1/HIGH / S (ارزیابی‌شده: hardening خطاهای non-retryable و تست Action Scheduler dedupe)
 - Owner: BOTH
@@ -128,4 +128,16 @@ non-retryable retry نشود؛ duplicate کنترل
 - Manual tester/date/result: Verified in real WordPress + WooCommerce Action Scheduler Docker container (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-MESSAGE-CODE-011/summary.md
 - Remaining risks/blockers: None within scope
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: در WooCommerce/Action Scheduler، گیرنده و بدنهٔ پیام مصنوعی در ستون `args` ذخیره شدند. Queue به Bridge وابسته است و آزمون throw، اجرای مجدد واقعی یا dedupe پایدار را ثابت نمی‌کند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی ZIP فعلی
+
+- وضعیت نهایی این بازآزمایی: `BLOCKED`
+- مانع: صف مشترک، مهاجرت payloadهای قدیمی و retry پایدار لازم است؛ تصمیم نگهداری jobهای قدیمی هنوز باز است.
+- [مدرک بازآزمایی](../evidence/P06-MESSAGE-CODE-011/queue-recheck.md)
