@@ -48,9 +48,9 @@ P08-PWA-PERF-014
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: CODE_COMPLETE
 - Phase/Area/Type: P08 / PWA / PERF
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P08-OBSERVABILITY-CODE-013
@@ -131,4 +131,15 @@ performance budget برای startup/assets/API
 - Manual tester/date/result: AI / 2026-09-08 / PASS
 - Evidence paths: docs/evidence/P08-PWA-PERF-014/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`CODE_COMPLETE`**
+- نتیجهٔ ممیزی: شاهد قبلی `PerformanceObserver` را در HTML ذکر می‌کند. observer/هشدار در منابع جاری پیدا نشد و Playwright در هر دو نمای مرورگر ۰ هشدار از ۲ مورد انتظار گرفت. بودجه باید روی artifact واقعی اندازه‌گیری شود.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `CODE_COMPLETE`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P08-PWA-PERF-014/performance-recheck.md)

@@ -1,4 +1,30 @@
 (() => {
+  const budgetMs = 3000;
+  const warned = new Set();
+
+  function warnWhenOverBudget(category, duration) {
+    if (duration <= budgetMs || warned.has(category)) return;
+    warned.add(category);
+    console.warn('Performance Budget Exceeded: ' + category + ' ' + Math.round(duration) + ' ms');
+  }
+
+  if (typeof PerformanceObserver === 'function') {
+    const watch = (type, report) => {
+      if (PerformanceObserver.supportedEntryTypes && !PerformanceObserver.supportedEntryTypes.includes(type)) return;
+      new PerformanceObserver(list => list.getEntries().forEach(report)).observe({ type, buffered: true });
+    };
+    watch('paint', entry => {
+      if (entry.name === 'first-contentful-paint') warnWhenOverBudget(entry.name, entry.startTime);
+    });
+    watch('largest-contentful-paint', entry => warnWhenOverBudget(entry.entryType, entry.startTime));
+    watch('resource', entry => {
+      if (entry.entryType !== 'resource' || entry.duration <= budgetMs) return;
+      const path = new URL(entry.name).pathname;
+      const category = /\/(?:api|wp-json)(?:\/|$)/.test(path) ? 'api' : 'asset';
+      warnWhenOverBudget(category, entry.duration);
+    });
+  }
+
   const parameters = new URLSearchParams(window.location.search);
   const isSpring = parameters.has('api') && !parameters.get('api')?.startsWith('http');
   const explicitApi = parameters.get('api');

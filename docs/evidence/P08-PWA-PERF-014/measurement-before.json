@@ -1,0 +1,52 @@
+{
+  "browser": "153.0.8010.36",
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "sodium": "1.0.18",
+    "woocommerce": "8.9.3",
+    "database": "10.6.28-MariaDB-ubu2204"
+  },
+  "limitMs": 3000,
+  "webpackSha256": "797d631082cf8c09c65f1a10bb55e72a3a31d621b0ec710d6c0e4e2a34821ff8",
+  "runs": [
+    {
+      "scenario": "desktop",
+      "appCanvasMs": 2607,
+      "fcpMs": 480,
+      "lcpMs": null,
+      "apiMs": 831,
+      "apiStatus": 200,
+      "hostMode": "plugin",
+      "assets": 7,
+      "assetBytes": 19820740,
+      "slowestAssetMs": 941,
+      "warnings": [],
+      "overBudget": {
+        "fcpMs": false,
+        "lcpMs": null,
+        "apiMs": false,
+        "slowestAssetMs": false
+      }
+    },
+    {
+      "scenario": "mobile-throttled",
+      "appCanvasMs": 106915,
+      "fcpMs": 436,
+      "lcpMs": null,
+      "apiMs": 166,
+      "apiStatus": 200,
+      "hostMode": "plugin",
+      "assets": 7,
+      "assetBytes": 19820740,
+      "slowestAssetMs": 57206,
+      "warnings": [],
+      "overBudget": {
+        "fcpMs": false,
+        "lcpMs": null,
+        "apiMs": false,
+        "slowestAssetMs": true
+      }
+    }
+  ]
+}
