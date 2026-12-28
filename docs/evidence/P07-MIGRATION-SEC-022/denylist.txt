@@ -1,0 +1,11 @@
+test-migration-denylist-022.php
+PASS: All sensitive CPTs denied by default
+PASS: Safe content types (page, post) allowed
+PASS: Sensitive billing/shipping/payment/secret/token meta keys denied
+PASS: Safe custom meta key allowed
+PASS: shop_order excluded from export
+PASS: cb_health_record excluded from export
+PASS: Denied meta values stripped from exported page
+PASS: Safe page and safe meta key exported
+
+SUMMARY: 8 passed, 0 failed

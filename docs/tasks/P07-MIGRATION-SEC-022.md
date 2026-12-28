@@ -128,4 +128,15 @@ export inspection و privacy test
 - Manual tester/date/result: AI verified CPT/meta denylists and end-to-end encrypted export inspection in Docker WordPress (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P07-MIGRATION-SEC-022/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`DONE`**
+- نتیجهٔ ممیزی: آزمون واقعی denylist در مرحلهٔ خروجی Overlay به نبود `created_at` خورد. کنترل‌های اولیه و سوابق فیلتر داده حفظ شدند. اعتبارسنجی خروجی بسته باید روی نصب تازه تکرار شود.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `DONE`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P07-MIGRATION-SEC-022/denylist-recheck.md)
