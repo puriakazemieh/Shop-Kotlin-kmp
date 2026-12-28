@@ -1,0 +1,34 @@
+{
+  "browser": "153.0.8010.36",
+  "catalogSource": "other-software",
+  "result": {
+    "neighborPreserved": false,
+    "independentAppPreserved": true,
+    "catalogReadFromNetwork": false,
+    "wordpressScopesIsolated": false,
+    "springActivationPreservedWordPress": false,
+    "updateRemovedOnlyOldA": false
+  },
+  "snapshots": {
+    "initial": [
+      "carmilla-cache-neighbor-fixture-v1",
+      "other-software"
+    ],
+    "afterA": [
+      "other-software",
+      "carmilla-cache-local-default-v12"
+    ],
+    "afterB": [
+      "other-software",
+      "carmilla-cache-local-default-v12"
+    ],
+    "afterC": [
+      "other-software",
+      "carmilla-cache-local-default-v8"
+    ],
+    "afterUpdate": [
+      "other-software",
+      "carmilla-cache-local-default-v13"
+    ]
+  }
+}

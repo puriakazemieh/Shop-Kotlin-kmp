@@ -1,0 +1,13 @@
+(Use `node --trace-warnings ...` to show where the warning was created)
+No hook to trigger SW update prompt. Test acts as a specification placeholder.
+No hook to trigger SW update prompt. Test acts as a specification placeholder.
+  ok 8 [fake-mobile] › tenant-cache.spec.cjs:19:3 › PWA public-cache policy › caches only app shell and allowlisted public catalog/content (2.3s)
+  ok 7 [fake-mobile] › tenant-cache.spec.cjs:48:3 › PWA public-cache policy › returns a safe 503 for offline sensitive writes without queueing them (2.3s)
+  ok 2 [fake-desktop] › sw-lifecycle.spec.cjs:46:3 › Offline Fallback & Service Worker Update Lifecycle › handles updatefound and SKIP_WAITING flow (4.2s)
+  ok 3 [fake-desktop] › sw-lifecycle.spec.cjs:19:3 › Offline Fallback & Service Worker Update Lifecycle › serves cached fallback when offline (4.3s)
+  ok 4 [fake-desktop] › tenant-cache.spec.cjs:19:3 › PWA public-cache policy › caches only app shell and allowlisted public catalog/content (4.3s)
+  ok 1 [fake-mobile] › sw-lifecycle.spec.cjs:19:3 › Offline Fallback & Service Worker Update Lifecycle › serves cached fallback when offline (4.3s)
+  ok 6 [fake-mobile] › sw-lifecycle.spec.cjs:46:3 › Offline Fallback & Service Worker Update Lifecycle › handles updatefound and SKIP_WAITING flow (4.1s)
+  ok 5 [fake-desktop] › tenant-cache.spec.cjs:48:3 › PWA public-cache policy › returns a safe 503 for offline sensitive writes without queueing them (4.3s)
+
+  8 passed (6.0s)

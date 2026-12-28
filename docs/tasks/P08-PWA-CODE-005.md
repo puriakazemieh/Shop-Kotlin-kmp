@@ -50,7 +50,7 @@ P08-PWA-CODE-005
 
 - Status: DONE
 - Phase/Area/Type: P08 / PWA / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P08-PWA-CODE-004
@@ -131,4 +131,15 @@ service worker با cache namespace tenant+revision
 - Manual tester/date/result: AI / 2026-09-08 / PASS
 - Evidence paths: docs/evidence/P08-PWA-CODE-005/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`DONE`**
+- نتیجهٔ ممیزی: Service Worker هنگام activate cacheهای دیگر محصول را روی همان origin پاک می‌کند و خواندن به cache همان tenant محدود نشده است. جداسازی دو tenant و تغییر revision باید اثبات شود.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `DONE`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P08-PWA-CODE-005/cache-isolation.md)

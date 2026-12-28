@@ -323,7 +323,9 @@ val generatePwaFiles by tasks.registering {
 
         val wpSw = File(outDir, "sw-wp.js")
         wpSw.writeText("""
-const CACHE_NAME = 'carmilla-cache-${wpTenantId}-v12';
+const CACHE_PREFIX = 'carmilla-cache:' + encodeURIComponent(${groovy.json.JsonOutput.toJson(wpTenantId)})
+  + ':wordpress:' + encodeURIComponent(self.registration.scope) + ':';
+const CACHE_NAME = CACHE_PREFIX + 'v13';
 const SENSITIVE_PATHS = ['/auth', '/account', '/profile', '/address', '/favorite', '/support', '/order', '/payment', '/message', '/health', '/clinic', '/psych', '/wp-json/cb/v1/auth'];
 const APP_SHELL_URLS = ['./', './index.html', './composeApp.js', './styles.css', './icon-192.png', './icon-512.png', './offline.html']
   .map(path => new URL(path, self.registration.scope).toString());
@@ -334,6 +336,10 @@ const OFFLINE_PATH = new URL(OFFLINE_URL).pathname;
 const ROOT_PATH = new URL('./', self.registration.scope).pathname;
 const INDEX_PATH = new URL(INDEX_URL).pathname;
 const PUBLIC_CONTENT_PATHS = ['/catalog', '/content', '/wp-json/cb/v1/catalog', '/wp-json/cb/v1/content'];
+
+function matchInCurrentCache(request) {
+  return caches.match(request, { cacheName: CACHE_NAME });
+}
 
 function isSensitiveRequest(request, url) {
   const path = url.pathname.toLowerCase();
@@ -385,7 +391,7 @@ self.addEventListener('fetch', function(event) {
     if (event.request.mode === 'navigate' && !isSensitive && requestUrl.origin === self.location.origin) {
       event.respondWith(
         fetch(event.request).catch(function() {
-          return caches.match(OFFLINE_URL);
+          return matchInCurrentCache(OFFLINE_URL);
         })
       );
       return;
@@ -397,7 +403,7 @@ self.addEventListener('fetch', function(event) {
   if (event.request.mode === 'navigate') {
     if (requestUrl.pathname === OFFLINE_PATH) {
       event.respondWith(
-        caches.match(OFFLINE_URL).then(function(response) {
+        matchInCurrentCache(OFFLINE_URL).then(function(response) {
           return response || fetch(event.request);
         })
       );
@@ -405,27 +411,27 @@ self.addEventListener('fetch', function(event) {
     }
     if (requestUrl.pathname === ROOT_PATH || requestUrl.pathname === INDEX_PATH) {
       event.respondWith(
-        caches.match(INDEX_URL).then(function(response) {
+        matchInCurrentCache(INDEX_URL).then(function(response) {
           return response || fetch(event.request);
         }).catch(function() {
-          return caches.match(OFFLINE_URL);
+          return matchInCurrentCache(OFFLINE_URL);
         })
       );
       return;
     }
     // Serve static shell assets (e.g. icons) directly instead of rewriting to index.html.
     event.respondWith(
-      caches.match(event.request).then(function(response) {
+      matchInCurrentCache(event.request).then(function(response) {
         return response || fetch(event.request);
       }).catch(function() {
-        return caches.match(OFFLINE_URL);
+        return matchInCurrentCache(OFFLINE_URL);
       })
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then(function(response) {
+    matchInCurrentCache(event.request).then(function(response) {
       if (response) {
         return response;
       }
@@ -472,7 +478,7 @@ self.addEventListener('activate', function(event) {
     caches.keys().then(function(cacheNames) {
       return Promise.all(
         cacheNames.map(function(cacheName) {
-          if (cacheName.startsWith('carmilla-cache-') && cacheName !== CACHE_NAME) {
+          if (cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
         })
@@ -525,7 +531,9 @@ self.addEventListener('activate', function(event) {
 
         val springSw = File(outDir, "sw-spring.js")
         springSw.writeText("""
-const CACHE_NAME = 'carmilla-cache-${springTenantId}-v8';
+const CACHE_PREFIX = 'carmilla-cache:' + encodeURIComponent(${groovy.json.JsonOutput.toJson(springTenantId)})
+  + ':spring:' + encodeURIComponent(self.registration.scope) + ':';
+const CACHE_NAME = CACHE_PREFIX + 'v9';
 const SENSITIVE_PATHS = ['/auth', '/account', '/profile', '/address', '/favorite', '/support', '/order', '/payment', '/message', '/health', '/clinic', '/psych'];
 const APP_SHELL_URLS = ['./', './index.html', './composeApp.js', './styles.css', './icon-192.png', './icon-512.png', './offline.html']
   .map(path => new URL(path, self.registration.scope).toString());
@@ -536,6 +544,10 @@ const OFFLINE_PATH = new URL(OFFLINE_URL).pathname;
 const ROOT_PATH = new URL('./', self.registration.scope).pathname;
 const INDEX_PATH = new URL(INDEX_URL).pathname;
 const PUBLIC_CONTENT_PATHS = ['/catalog', '/content'];
+
+function matchInCurrentCache(request) {
+  return caches.match(request, { cacheName: CACHE_NAME });
+}
 
 function isSensitiveRequest(request, url) {
   const path = url.pathname.toLowerCase();
@@ -587,7 +599,7 @@ self.addEventListener('fetch', function(event) {
     if (event.request.mode === 'navigate' && !isSensitive && requestUrl.origin === self.location.origin) {
       event.respondWith(
         fetch(event.request).catch(function() {
-          return caches.match(OFFLINE_URL);
+          return matchInCurrentCache(OFFLINE_URL);
         })
       );
       return;
@@ -599,7 +611,7 @@ self.addEventListener('fetch', function(event) {
   if (event.request.mode === 'navigate') {
     if (requestUrl.pathname === OFFLINE_PATH) {
       event.respondWith(
-        caches.match(OFFLINE_URL).then(function(response) {
+        matchInCurrentCache(OFFLINE_URL).then(function(response) {
           return response || fetch(event.request);
         })
       );
@@ -607,27 +619,27 @@ self.addEventListener('fetch', function(event) {
     }
     if (requestUrl.pathname === ROOT_PATH || requestUrl.pathname === INDEX_PATH) {
       event.respondWith(
-        caches.match(INDEX_URL).then(function(response) {
+        matchInCurrentCache(INDEX_URL).then(function(response) {
           return response || fetch(event.request);
         }).catch(function() {
-          return caches.match(OFFLINE_URL);
+          return matchInCurrentCache(OFFLINE_URL);
         })
       );
       return;
     }
     // Serve static shell assets (e.g. icons) directly instead of rewriting to index.html.
     event.respondWith(
-      caches.match(event.request).then(function(response) {
+      matchInCurrentCache(event.request).then(function(response) {
         return response || fetch(event.request);
       }).catch(function() {
-        return caches.match(OFFLINE_URL);
+        return matchInCurrentCache(OFFLINE_URL);
       })
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then(function(response) {
+    matchInCurrentCache(event.request).then(function(response) {
       if (response) {
         return response;
       }
@@ -674,7 +686,7 @@ self.addEventListener('activate', function(event) {
     caches.keys().then(function(cacheNames) {
       return Promise.all(
         cacheNames.map(function(cacheName) {
-          if (cacheName.startsWith('carmilla-cache-') && cacheName !== CACHE_NAME) {
+          if (cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
         })

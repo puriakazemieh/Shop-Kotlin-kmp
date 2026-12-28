@@ -1,0 +1,43 @@
+{
+  "browser": "153.0.8010.36",
+  "catalogSource": "network",
+  "result": {
+    "neighborPreserved": true,
+    "independentAppPreserved": true,
+    "catalogReadFromNetwork": true,
+    "wordpressScopesIsolated": true,
+    "springActivationPreservedWordPress": true,
+    "updateRemovedOnlyOldA": true
+  },
+  "snapshots": {
+    "initial": [
+      "carmilla-cache-neighbor-fixture-v1",
+      "other-software"
+    ],
+    "afterA": [
+      "carmilla-cache-neighbor-fixture-v1",
+      "other-software",
+      "carmilla-cache:local-default:wordpress:http%3A%2F%2F127.0.0.1%3A59254%2Ftenant-a%2F:v13"
+    ],
+    "afterB": [
+      "carmilla-cache-neighbor-fixture-v1",
+      "other-software",
+      "carmilla-cache:local-default:wordpress:http%3A%2F%2F127.0.0.1%3A59254%2Ftenant-a%2F:v13",
+      "carmilla-cache:local-default:wordpress:http%3A%2F%2F127.0.0.1%3A59254%2Ftenant-b%2F:v13"
+    ],
+    "afterC": [
+      "carmilla-cache-neighbor-fixture-v1",
+      "other-software",
+      "carmilla-cache:local-default:wordpress:http%3A%2F%2F127.0.0.1%3A59254%2Ftenant-a%2F:v13",
+      "carmilla-cache:local-default:wordpress:http%3A%2F%2F127.0.0.1%3A59254%2Ftenant-b%2F:v13",
+      "carmilla-cache:local-default:spring:http%3A%2F%2F127.0.0.1%3A59254%2Fspring-site%2F:v9"
+    ],
+    "afterUpdate": [
+      "carmilla-cache-neighbor-fixture-v1",
+      "other-software",
+      "carmilla-cache:local-default:wordpress:http%3A%2F%2F127.0.0.1%3A59254%2Ftenant-b%2F:v13",
+      "carmilla-cache:local-default:spring:http%3A%2F%2F127.0.0.1%3A59254%2Fspring-site%2F:v9",
+      "carmilla-cache:local-default:wordpress:http%3A%2F%2F127.0.0.1%3A59254%2Ftenant-a%2F:v14"
+    ]
+  }
+}
