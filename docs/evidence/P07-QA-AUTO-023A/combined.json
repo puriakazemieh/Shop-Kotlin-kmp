@@ -1,0 +1,112 @@
+{
+  "sku": "combined",
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "sodium": "1.0.18",
+    "woocommerce": "8.9.3",
+    "database": "10.6.28-MariaDB-ubu2204"
+  },
+  "artifactSha256": {
+    "theme": "58f578c76d78fec7e566d4e2fa2ac9f905d32fd4f2356cfb442490831c0ac934",
+    "bridge": "054cf8d6ec49fc05ef1c83944977eb9f63c7359e90def1bfb93a4e31dd4a5a8e"
+  },
+  "rows": [
+    {
+      "host": "theme",
+      "expected": [
+        "commerce.core",
+        "commerce.physical"
+      ],
+      "result": {
+        "before": [],
+        "dry": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterDry": [],
+        "first": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterFirst": [],
+        "again": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterAgain": []
+      },
+      "matches": false
+    },
+    {
+      "host": "plugin",
+      "expected": [
+        "commerce.core",
+        "commerce.physical"
+      ],
+      "result": {
+        "before": [],
+        "dry": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterDry": [],
+        "first": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterFirst": [],
+        "again": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterAgain": []
+      },
+      "matches": false
+    },
+    {
+      "host": "co-install",
+      "expected": [
+        "commerce.core",
+        "commerce.physical"
+      ],
+      "result": {
+        "before": [],
+        "dry": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterDry": [],
+        "first": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterFirst": [],
+        "again": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterAgain": []
+      },
+      "matches": false
+    }
+  ]
+}

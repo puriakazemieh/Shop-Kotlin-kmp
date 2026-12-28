@@ -53,7 +53,7 @@ P08-PWA-CODE-003
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P08-PWA-CODE-002
+- Depends on: [P08-PWA-CODE-003C](P08-PWA-CODE-003C.md)
 - Blocks: P08-PWA-CODE-004
 - Requirement source: Master checklist row P08-PWA-CODE-003 و Source audit بخش PWA
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -70,7 +70,7 @@ app-config.json از BuildSpec دارای backend، originهای مجاز، tena
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P08-PWA-CODE-002
+- Dependencyها: P08-PWA-CODE-003C
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

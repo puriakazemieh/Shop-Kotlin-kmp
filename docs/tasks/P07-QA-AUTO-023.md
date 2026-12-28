@@ -53,7 +53,7 @@ P07-QA-AUTO-023
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P07-MIGRATION-SEC-022
+- Depends on: [P07-QA-AUTO-023A](P07-QA-AUTO-023A.md), [P07-QA-AUTO-023B](P07-QA-AUTO-023B.md)
 - Blocks: P07-QA-MANUAL-024
 - Requirement source: Master checklist row P07-QA-AUTO-023 و Source audit بخش QA
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -70,7 +70,7 @@ dry-run/upsert/resume/rollback و data counts/hash؛ عدم ورود قابلی�
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P07-MIGRATION-SEC-022
+- Dependencyها: P07-QA-AUTO-023A, P07-QA-AUTO-023B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

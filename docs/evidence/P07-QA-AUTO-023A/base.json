@@ -1,0 +1,103 @@
+{
+  "sku": "base",
+  "versions": {
+    "wordpress": "6.4.3",
+    "php": "8.1.27",
+    "sodium": "1.0.18",
+    "woocommerce": "8.9.3",
+    "database": "10.6.28-MariaDB-ubu2204"
+  },
+  "artifactSha256": {
+    "theme": "594f6dd1e5b173a9901d398a984a5bc3378c2fd6ccfc3f9b7684c27d668530ed",
+    "bridge": "b91499a467fd327cf6d0a3e37bb0c8c0dec210a3a4e0140353a5cf561b7989b3"
+  },
+  "rows": [
+    {
+      "host": "theme",
+      "expected": [],
+      "result": {
+        "before": [],
+        "dry": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterDry": [],
+        "first": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterFirst": [],
+        "again": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterAgain": []
+      },
+      "matches": true
+    },
+    {
+      "host": "plugin",
+      "expected": [],
+      "result": {
+        "before": [],
+        "dry": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterDry": [],
+        "first": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterFirst": [],
+        "again": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterAgain": []
+      },
+      "matches": true
+    },
+    {
+      "host": "co-install",
+      "expected": [],
+      "result": {
+        "before": [],
+        "dry": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterDry": [],
+        "first": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterFirst": [],
+        "again": {
+          "create": 0,
+          "update": 0,
+          "skip": 3,
+          "conflict": 0
+        },
+        "afterAgain": []
+      },
+      "matches": true
+    }
+  ]
+}
