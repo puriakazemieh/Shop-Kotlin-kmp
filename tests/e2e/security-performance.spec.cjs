@@ -1,6 +1,9 @@
 const { expect, test } = require('@playwright/test');
 const { startPwaTestServer } = require('./pwa-test-server.cjs');
 
+// Measure one cold navigation without a worker-triggered reload.
+test.use({ serviceWorkers: 'block' });
+
 let server;
 
 test.beforeAll(async () => {
@@ -29,7 +32,7 @@ test('reports FCP and LCP entries above the 3000ms budget on a throttled connect
 
   const warnings = [];
   page.on('console', (message) => {
-    if (message.type() === 'warning' && message.text().startsWith('Performance Budget Exceeded:')) {
+    if (message.type() === 'warning' && /^Performance Budget Exceeded: (first-contentful-paint|largest-contentful-paint) /.test(message.text())) {
       warnings.push(message.text());
     }
   });
