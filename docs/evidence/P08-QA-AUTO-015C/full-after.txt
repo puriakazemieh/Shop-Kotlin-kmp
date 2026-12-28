@@ -1,0 +1,26 @@
+  ok 5 [fake-desktop] › manifest-push.spec.cjs:46:3 › parses the standalone Spring manifest (2.5s)
+  x  3 [fake-desktop] › manifest-push.spec.cjs:66:1 › resolves a granted push permission without crashing (2.1s)
+  x  7 [fake-desktop] › manifest-push.spec.cjs:83:1 › rejects a denied push permission without crashing (2.0s)
+No hook to trigger SW update prompt. Test acts as a specification placeholder.
+  ok 4 [fake-desktop] › manifest-push.spec.cjs:46:3 › parses the standalone WordPress manifest (3.8s)
+  ok 17 [fake-mobile] › manifest-push.spec.cjs:46:3 › parses the standalone Spring manifest (1.4s)
+  ok 16 [fake-mobile] › manifest-push.spec.cjs:46:3 › parses the standalone WordPress manifest (2.6s)
+No hook to trigger SW update prompt. Test acts as a specification placeholder.
+  x  19 [fake-mobile] › manifest-push.spec.cjs:83:1 › rejects a denied push permission without crashing (1.7s)
+  x  23 [fake-mobile] › manifest-push.spec.cjs:66:1 › resolves a granted push permission without crashing (2.2s)
+  1) [fake-desktop] › manifest-push.spec.cjs:66:1 › resolves a granted push permission without crashing
+    [31m+   "error": "TypeError: window.requestPushPermission is not a function",[39m
+      83 | test('rejects a denied push permission without crashing', async ({ page }, testInfo) => {
+  2) [fake-desktop] › manifest-push.spec.cjs:83:1 › rejects a denied push permission without crashing
+    Received: [31m"TypeError: window.requestPushPermission is not a function"[39m
+  3) [fake-mobile] › manifest-push.spec.cjs:66:1 › resolves a granted push permission without crashing
+    [31m+   "error": "TypeError: window.requestPushPermission is not a function",[39m
+      83 | test('rejects a denied push permission without crashing', async ({ page }, testInfo) => {
+  4) [fake-mobile] › manifest-push.spec.cjs:83:1 › rejects a denied push permission without crashing
+    Received: [31m"TypeError: window.requestPushPermission is not a function"[39m
+  4 failed
+    [fake-desktop] › manifest-push.spec.cjs:66:1 › resolves a granted push permission without crashing
+    [fake-desktop] › manifest-push.spec.cjs:83:1 › rejects a denied push permission without crashing
+    [fake-mobile] › manifest-push.spec.cjs:66:1 › resolves a granted push permission without crashing
+    [fake-mobile] › manifest-push.spec.cjs:83:1 › rejects a denied push permission without crashing
+  24 passed (23.9s)

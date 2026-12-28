@@ -1,8 +1,8 @@
 ﻿# P08-QA-AUTO-015C — PWA Manifest & Push Notification Prompt Tests
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P08 / QA / AUTO
-- Priority/Risk/Size: P0/MEDIUM / UNASSESSED
+- Priority/Risk/Size: P0/MEDIUM / S
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P08-QA-AUTO-015B
@@ -22,4 +22,15 @@ Playwright suite verifying Web Push prompt handling without crashing and valid m
 - Manual tester/date/result: N/A — fixture-only automated coverage; no external push, customer data, credential, or production endpoint was used.
 - Evidence paths: `docs/evidence/P08-QA-AUTO-015C/summary.md`
 - Remaining risks/blockers: Grant/deny flows use a local synthetic service worker and subscription; real browser permission UI, an actual VAPID configuration, and real endpoint behavior require the later manual QA environment. Fixture passes cannot be production evidence.
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`BLOCKED`**
+- نتیجهٔ ممیزی: هشت تست desktop/mobile شکست خوردند. چهار تست manifest برای href نسبی URL نامعتبر ساختند و چهار تست push رابط حذف‌شده را فراخواندند. باید قرارداد هر دو پروفایل و grant/deny دوباره اجرا شود.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
+
+### بازآزمایی روی نسخهٔ فعلی
+
+- نتیجهٔ این بازآزمایی: `BLOCKED`
+- [فرمان‌ها، نتایج و شواهد](../evidence/P08-QA-AUTO-015C/manifest-push-recheck.md)

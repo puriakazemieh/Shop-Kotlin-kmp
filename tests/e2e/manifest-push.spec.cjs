@@ -41,21 +41,21 @@ async function stubPushDependencies(page, permission) {
 
 for (const [name, suffix, expectedId] of [
   ['WordPress', '', 'com.kazemieh.shop.wp'],
-  ['Spring', '?api=http://127.0.0.1:8081', 'com.kazemieh.shop.spring'],
+  ['Spring', '?api=spring', 'com.kazemieh.shop.spring'],
 ]) {
   test(`parses the standalone ${name} manifest`, async ({ page }, testInfo) => {
     fixtureOnly(testInfo);
 
     await page.goto(`${server.url}${suffix}`, { waitUntil: 'networkidle' });
-    const manifestHref = await page.locator('#pwa-manifest').getAttribute('href');
-    const response = await page.request.get(`${server.url}${manifestHref}`);
-    const manifest = await response.json();
-
+    const manifestUrl = await page.locator('#pwa-manifest').evaluate(link => link.href);
+    expect(new URL(manifestUrl).origin).toBe(server.url);
+    const response = await page.request.get(manifestUrl);
     expect(response.ok()).toBe(true);
+    const manifest = await response.json();
     expect(manifest.id).toBe(expectedId);
     expect(manifest.display).toBe('standalone');
-    expect(manifest.start_url).toBe('/');
-    expect(manifest.scope).toBe('/');
+    expect(new URL(manifest.start_url, manifestUrl).href).toBe(`${server.url}/`);
+    expect(new URL(manifest.scope, manifestUrl).href).toBe(`${server.url}/`);
     expect(manifest.icons).toEqual(expect.arrayContaining([
       expect.objectContaining({ sizes: '192x192', type: 'image/png' }),
       expect.objectContaining({ sizes: '512x512', type: 'image/png' }),
