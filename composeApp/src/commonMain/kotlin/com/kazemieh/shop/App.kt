@@ -62,6 +62,7 @@ import com.kazemieh.config.capabilities.KtorRemoteManifestTransport
 import com.kazemieh.config.capabilities.ManifestBootstrapState
 import com.kazemieh.config.capabilities.RemoteFeatureManifestClient
 import com.kazemieh.config.capabilities.RemoteManifestTransport
+import com.kazemieh.config.capabilities.SignedManifestRequestOptions
 import com.kazemieh.config.capabilities.TenantConfig
 import com.kazemieh.navigation.FeatureRouteGuard
 import com.kazemieh.config.capabilities.ProfileAssetUrlResolver
@@ -279,7 +280,7 @@ internal fun remoteManifestModule(
     appVersion: String,
     nowMillis: () -> Long = { Clock.System.now().toEpochMilliseconds() },
 ) = org.koin.dsl.module {
-    single<RemoteManifestTransport> { KtorRemoteManifestTransport(get()) }
+    single<RemoteManifestTransport> { KtorRemoteManifestTransport(get(), getOrNull<SignedManifestRequestOptions>()) }
     single {
         RemoteFeatureManifestClient(
             profile = get(),

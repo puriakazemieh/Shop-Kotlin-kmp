@@ -1,0 +1,436 @@
+{
+  "bundle": {
+    "index.html": {
+      "bytes": 1287,
+      "sha256": "0f9c05366e179a826c0850711ab23d78dda6d89e4e2040093d6ef0a771116892"
+    },
+    "pwa-bootstrap.js": {
+      "bytes": 4997,
+      "sha256": "5cef88f2c85fe20cdf350ccda9892f3e5f9d785ac415113eb9c3054b620b242d"
+    },
+    "composeApp.js": {
+      "bytes": 58608138,
+      "sha256": "f42fbc77f83b62e8d092121907c2688c2ad6a33b4025cc4d8d5c674e7900229b"
+    },
+    "sw-wp.js": {
+      "bytes": 5724,
+      "sha256": "f540e42a645a43e2face679e02e926db622764d540f2774a9b394dfa0db292c8"
+    },
+    "sw-spring.js": {
+      "bytes": 5648,
+      "sha256": "97c5afd347cd8b1725e323761e0c0aac1e08c97f00fe647ceef47658ae27cdfd"
+    }
+  },
+  "browsers": {
+    "chrome": "153.0.8010.36",
+    "msedge": "159.0.4402.78"
+  },
+  "requests": [
+    {
+      "channel": "chrome",
+      "scenario": "Web accepts a valid signed response",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "Web rejects unsigned",
+      "mode": "unsigned",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "Web rejects tampered",
+      "mode": "tampered",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "Web fails closed if SubtleCrypto is unavailable",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA validates the response while controlled by its Service Worker",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA validates the response while controlled by its Service Worker",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA accepts a matching 304 only from its live verified cache",
+      "mode": "valid",
+      "status": 304,
+      "conditional": true,
+      "matching": true
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA keeps a verified manifest during a transient 503 in the same document",
+      "mode": "unavailable",
+      "status": 503,
+      "conditional": true,
+      "matching": true
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA rejects a 304 with the wrong ETag",
+      "mode": "wrong-etag",
+      "status": 304,
+      "conditional": true,
+      "matching": true
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA rejects a 304 with the wrong ETag",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA does not reuse an expired record or send its ETag",
+      "mode": "unsolicited",
+      "status": 304,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA reload rejects an unsolicited 304",
+      "mode": "unsolicited",
+      "status": 304,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA reload bypasses a stale Service Worker entry and rejects unsigned HTTP 200",
+      "mode": "unsigned",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA reload bypasses a stale Service Worker entry and rejects unsigned HTTP 200",
+      "mode": "unsigned",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA reload uses safe mode on 503 with no verified record in the new document",
+      "mode": "unavailable",
+      "status": 503,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA recovers by verifying a fresh 200 after reload",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "Web accepts a valid signed response",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "Web rejects unsigned",
+      "mode": "unsigned",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "Web rejects tampered",
+      "mode": "tampered",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "Web fails closed if SubtleCrypto is unavailable",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA validates the response while controlled by its Service Worker",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA accepts a matching 304 only from its live verified cache",
+      "mode": "valid",
+      "status": 304,
+      "conditional": true,
+      "matching": true
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA keeps a verified manifest during a transient 503 in the same document",
+      "mode": "unavailable",
+      "status": 503,
+      "conditional": true,
+      "matching": true
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA rejects a 304 with the wrong ETag",
+      "mode": "wrong-etag",
+      "status": 304,
+      "conditional": true,
+      "matching": true
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA rejects a 304 with the wrong ETag",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA does not reuse an expired record or send its ETag",
+      "mode": "unsolicited",
+      "status": 304,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA reload rejects an unsolicited 304",
+      "mode": "unsolicited",
+      "status": 304,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA reload bypasses a stale Service Worker entry and rejects unsigned HTTP 200",
+      "mode": "unsigned",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA reload bypasses a stale Service Worker entry and rejects unsigned HTTP 200",
+      "mode": "unsigned",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA reload uses safe mode on 503 with no verified record in the new document",
+      "mode": "unavailable",
+      "status": 503,
+      "conditional": false,
+      "matching": false
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA recovers by verifying a fresh 200 after reload",
+      "mode": "valid",
+      "status": 200,
+      "conditional": false,
+      "matching": false
+    }
+  ],
+  "cases": [
+    {
+      "channel": "chrome",
+      "scenario": "Web accepts a valid signed response",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "chrome",
+      "scenario": "Web rejects unsigned",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "chrome",
+      "scenario": "Web rejects tampered",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "chrome",
+      "scenario": "Web fails closed if SubtleCrypto is unavailable",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA validates the response while controlled by its Service Worker",
+      "result": "PASS",
+      "httpRequests": 2
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA accepts a matching 304 only from its live verified cache",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA keeps a verified manifest during a transient 503 in the same document",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA rejects a 304 with the wrong ETag",
+      "result": "PASS",
+      "httpRequests": 2
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA does not reuse an expired record or send its ETag",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA reload rejects an unsolicited 304",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA reload bypasses a stale Service Worker entry and rejects unsigned HTTP 200",
+      "result": "PASS",
+      "httpRequests": 2
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA reload uses safe mode on 503 with no verified record in the new document",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "chrome",
+      "scenario": "PWA recovers by verifying a fresh 200 after reload",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "Web accepts a valid signed response",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "Web rejects unsigned",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "Web rejects tampered",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "Web fails closed if SubtleCrypto is unavailable",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA validates the response while controlled by its Service Worker",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA accepts a matching 304 only from its live verified cache",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA keeps a verified manifest during a transient 503 in the same document",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA rejects a 304 with the wrong ETag",
+      "result": "PASS",
+      "httpRequests": 2
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA does not reuse an expired record or send its ETag",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA reload rejects an unsolicited 304",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA reload bypasses a stale Service Worker entry and rejects unsigned HTTP 200",
+      "result": "PASS",
+      "httpRequests": 2
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA reload uses safe mode on 503 with no verified record in the new document",
+      "result": "PASS",
+      "httpRequests": 1
+    },
+    {
+      "channel": "msedge",
+      "scenario": "PWA recovers by verifying a fresh 200 after reload",
+      "result": "PASS",
+      "httpRequests": 1
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # P03-MANIFEST-CODE-029E — verifier در Web/PWA
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P03 / MANIFEST / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: AI
@@ -12,5 +12,9 @@
 
 verifier مصوب 029A را با API یا کتابخانهٔ تثبیت‌شده در bootstrap خروجی JS وصل کن. دامنه شامل Web و PWA، آزمون مرورگری و مستندات همان مسیر است.
 
-- [ ] همان بیلد واقعی مرورگر روی origin مورد اعتماد، fixture معتبر را بپذیرد و در پاسخ فاقد امضا یا نامعتبر به وضعیت امن برود. در PWA رفتار reload، Service Worker و `304` با سیاست cache 029A سازگار باشد.
-- [ ] فرمان‌ها، نسخهٔ مرورگر، اثر انگشت بیلد، نتیجهٔ UI و رویدادهای HTTP بدون دادهٔ حساس در `docs/evidence/P03-MANIFEST-CODE-029E/` ثبت شوند.
+- [x] همان بیلد در Chrome و Edge روی origin مورد اعتماد پاسخ معتبر را پذیرفت و برای پاسخ فاقد امضا یا دست‌کاری‌شده به حالت امن رفت. reload، Service Worker و `304` روی کش تأییدشده و بدون آن بررسی شدند.
+- [x] فرمان‌ها، نسخه‌های مرورگر، اثر انگشت بیلد، تصاویر UI و رویدادهای HTTP در [شواهد 029E](../evidence/P03-MANIFEST-CODE-029E/summary.md) ثبت شدند.
+
+## Completion record
+
+در ۲۸ دسامبر ۲۰۲۶، پس از تأیید پیش‌نیاز `029C`، کارت از `READY` به `DONE` رسید. هر ۲۶ سناریوی مرورگر و هر ۶۳ آزمون JVM ماژول قابلیت‌ها پاس شدند. کامپایل پیش‌فرض JS هم موفق بود و بیلد نهایی با pin همان اثر انگشت خروجی آزموده‌شده را داشت. [گزارش آزمون](../evidence/P03-MANIFEST-CODE-029E/summary.md)

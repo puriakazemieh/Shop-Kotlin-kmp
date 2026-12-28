@@ -1,0 +1,11 @@
+gradle.beforeProject { project ->
+    if (project.path == ':composeApp') {
+        project.plugins.withId('org.jetbrains.kotlin.multiplatform') {
+            project.extensions.getByName('kotlin').sourceSets.configureEach { sourceSet ->
+                if (sourceSet.name == 'jsMain') {
+                    sourceSet.kotlin.srcDir(project.rootProject.file('docs/evidence/P03-MANIFEST-CODE-029E/browser-fixture'))
+                }
+            }
+        }
+    }
+}

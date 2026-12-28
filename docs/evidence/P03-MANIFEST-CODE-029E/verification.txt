@@ -1,0 +1,39 @@
+2026-12-28 · Windows · Temurin 17.0.17 · feature · baseline 0a100a65
+
+Opt-in browser build
+> Task :composeApp:generateBundledManifestTrust
+> Task :composeApp:compileKotlinJs
+> Task :composeApp:compileDevelopmentExecutableKotlinJs
+> Task :composeApp:jsBrowserDevelopmentWebpack
+BUILD SUCCESSFUL in 4m 18s
+Assembled resources from processedResources/js/main and freshly linked assets from kotlin-webpack/js/developmentExecutable.
+Webpack reported unresolved optional os/path imports from the Okio JavaScript dependency and returned exit 0.
+
+HTTP and UI matrix on the assembled bundle
+node docs/evidence/P03-MANIFEST-CODE-029E/verify-browser.cjs --verify .artifacts/P03-MANIFEST-CODE-029E .artifacts/P03-MANIFEST-CODE-029E/pwa-bundle chrome msedge
+26 browser scenarios passed
+Chrome 153.0.8010.36: 13 passed
+Microsoft Edge 159.0.4402.78: 13 passed
+31 real Manifest HTTP responses: 19 HTTP 200, 8 HTTP 304, 4 HTTP 503
+The machine-readable results contain the tested file hashes and request observations.
+
+Shared JVM regression check
+./gradlew.bat --offline --no-daemon --max-workers=2 --console=plain '-Pkotlin.compiler.execution.strategy=in-process' :core:config:capabilities:jvmTest
+> Task :core:config:capabilities:jvmTest
+BUILD SUCCESSFUL in 1m 37s
+18 suites, 63 tests, 0 failures, 0 errors, 0 skipped
+
+Default JS compile, without the public pin file and without the QA init script
+./gradlew.bat --offline --no-daemon --max-workers=2 --console=plain '-Pkotlin.compiler.execution.strategy=in-process' :composeApp:compileKotlinJs
+Initial attempt: Gradle rejected the absent file provider as a missing input.
+After supplying an empty input file collection for unconfigured builds:
+> Task :composeApp:compileKotlinJs
+BUILD SUCCESSFUL in 1m 18s
+The generated trust binding for this invocation was null.
+
+Final rebuild with the same public pin and the QA init script after the optional-input fix:
+> Task :composeApp:jsBrowserDevelopmentWebpack UP-TO-DATE
+BUILD SUCCESSFUL in 58s
+All five tested bundle fingerprints match.
+
+Syntax checks: node --check passed for both generated Service Workers, pwa-bootstrap.js, and verify-browser.cjs.

@@ -2,6 +2,7 @@ package com.kazemieh.config.capabilities
 
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.expectSuccess
+import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.url
@@ -56,8 +57,15 @@ fun interface RemoteManifestTransport {
     suspend fun execute(request: RemoteManifestRequest): RemoteManifestResponse
 }
 
+fun interface SignedManifestRequestOptions {
+    fun configure(request: HttpRequestBuilder)
+}
+
 /** transport واقعی Ktor؛ origin فقط از BackendProfile trusted ساخته می‌شود. */
-class KtorRemoteManifestTransport(private val client: HttpClient) : RemoteManifestTransport {
+class KtorRemoteManifestTransport(
+    private val client: HttpClient,
+    private val signedRequestOptions: SignedManifestRequestOptions? = null,
+) : RemoteManifestTransport {
     override suspend fun execute(request: RemoteManifestRequest): RemoteManifestResponse {
         // A signed manifest is a public request to the pinned origin. Borrow the existing engine.
         val requestClient = if (request.followRedirects) client else HttpClient(client.engine) { followRedirects = false }
@@ -68,6 +76,7 @@ class KtorRemoteManifestTransport(private val client: HttpClient) : RemoteManife
                         expectSuccess = false
                         url(request.url)
                         request.ifNoneMatch?.let { header(HttpHeaders.IfNoneMatch, it) }
+                        if (!request.followRedirects) signedRequestOptions?.configure(this)
                     }
                 } catch (error: CancellationException) {
                     throw error
