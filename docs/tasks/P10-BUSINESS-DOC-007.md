@@ -126,3 +126,6 @@ secret/domain واقعی دیده نشود
 - Evidence paths: docs/evidence/P10-BUSINESS-DOC-007/summary.md
 - Remaining risks/blockers: Awaiting video review
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-BUSINESS-DOC-007/summary.md)
+- Final status: AWAITING_MANUAL_QA
