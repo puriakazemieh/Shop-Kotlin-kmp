@@ -7,7 +7,7 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
@@ -29,7 +29,6 @@ P04-WPPLUGIN-CODE-010
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -40,7 +39,6 @@ P04-WPPLUGIN-CODE-010
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر

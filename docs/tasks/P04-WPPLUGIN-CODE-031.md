@@ -5,13 +5,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 Repository: D:\Android\AndroidStudioProjects\kmp-shop
 Master checklist: D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
 Source audit: D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
 Task ID: P04-WPPLUGIN-CODE-031
 AGENTS.md،dependency/scope/acceptance،git status و baseline را قبل از تغییر بررسی کن؛Size>M یعنی توقف و تقسیم.
-فقط همین Task/Allowed scope/کمترین diff؛بدون Theme-specific hack،upgrade/API جانبی،secret،production یا deploy.
+محدودهٔ مجاز کارت/کمترین diff؛بدون Theme-specific hack،upgrade/API جانبی،secret،production یا deploy.
 ابتدا characterization؛verification واقعی؛Network/UI بدون Manual QA برابر AWAITING_MANUAL_QA؛بدون Evidence DONE نکن و جلو نرو.
 پاسخ نهایی: Outcome،Changed files،Tests،Manual QA،Acceptance،Evidence،Checklist،Risks،Rollback.
 ```

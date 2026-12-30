@@ -286,11 +286,11 @@ Task Card و Size ندارد، به‌صورت پیش‌فرض `L / NOT_READY` �
 
 ---
 
-## ۵. پروتکل واگذاری یک Task به AI
+## ۵. پروتکل واگذاری Task به AI
 
 ### ۵.۱ قبل از اجرا
 
-- [ ] فقط یک Task ID انتخاب شده است.
+- [ ] شناسهٔ هر Task طبق ترتیب صف انتخاب شده است.
 - [ ] dependencyهای آن `DONE` هستند.
 - [ ] Task Card کامل شده است.
 - [ ] allowed scope و forbidden actions نوشته شده‌اند.
@@ -301,7 +301,7 @@ Task Card و Size ندارد، به‌صورت پیش‌فرض `L / NOT_READY` �
 ### ۵.۲ Prompt استاندارد
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
@@ -323,7 +323,6 @@ Task ID:
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade، refactor جانبی یا تغییر API contract انجام نده.
@@ -334,7 +333,6 @@ Task ID:
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر

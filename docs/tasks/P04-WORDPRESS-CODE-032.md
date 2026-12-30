@@ -3,13 +3,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 Repository: D:\Android\AndroidStudioProjects\kmp-shop
 Master checklist: D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
 Source audit: D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
 Task ID: P04-WORDPRESS-CODE-032
 قبل از تغییر AGENTS.md،ADR،dependency/scope/acceptance،git status و baseline را بررسی کن؛Size>M یعنی توقف.
-فقط همین Task/Allowed scope/کمترین diff؛بدون upgrade جانبی،contract جدید،production یا migration destructive.
+محدودهٔ مجاز کارت/کمترین diff؛بدون upgrade جانبی،contract جدید،production یا migration destructive.
 ابتدا تست collision/mismatch شکست‌خورده؛verification واقعی؛بدون Evidence DONE نکن و جلو نرو.
 پاسخ نهایی: Outcome،Changed files،Tests،Manual QA،Acceptance،Evidence،Checklist،Risks،Rollback.
 ```

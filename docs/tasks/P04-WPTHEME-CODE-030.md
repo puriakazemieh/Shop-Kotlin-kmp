@@ -5,14 +5,14 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 Repository: D:\Android\AndroidStudioProjects\kmp-shop
 Master checklist: D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
 Source audit: D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
 Task ID: P04-WPTHEME-CODE-030
 قبل از تغییر AGENTS.md،dependencyها،scope،acceptance،git status و baseline را بررسی کن؛اگر Size>M شد توقف و child Task پیشنهاد بده.
-فقط همین Task/Allowed scope/کمترین diff؛بدون upgrade،contract جانبی،secret،داده واقعی،deploy یا production.
-ابتدا characterization؛verification واقعی؛UI بدون Manual QA برابر AWAITING_MANUAL_QA؛بدون Evidence DONE نکن و به Task بعدی نرو.
+محدودهٔ مجاز کارت/کمترین diff؛بدون upgrade،contract جانبی،secret،داده واقعی،deploy یا production.
+ابتدا characterization؛verification واقعی؛UI بدون Manual QA برابر AWAITING_MANUAL_QA؛بدون Evidence DONE نکن.
 پاسخ نهایی: Outcome،Changed files،Tests،Manual QA،Acceptance،Evidence،Checklist،Risks،Rollback.
 ```
 
