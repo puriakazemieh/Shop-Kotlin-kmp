@@ -103,8 +103,14 @@ class CourseEnrollmentRestController {
 
 	public static function lesson_progress( \WP_REST_Request $request ) {
 		$body      = (array) $request->get_json_params();
-		$completed = isset( $body['completed'] ) ? (bool) $body['completed'] : null;
-		$res       = CourseEnrollmentService::update_lesson_progress( (int) $request['lid'], get_current_user_id(), $completed );
+		$completed = $body['completed'] ?? null;
+		$position = $body['lastPositionSeconds'] ?? null;
+		if ( ( null !== $completed && ! is_bool( $completed ) )
+			|| ( null !== $position && ! is_int( $position ) )
+			|| ( null === $completed && null === $position ) ) {
+			return new \WP_Error( 'INVALID_PROGRESS', 'مقدار پیشرفت معتبر نیست.', [ 'status' => 400 ] );
+		}
+		$res = CourseEnrollmentService::update_lesson_progress( (int) $request['lid'], get_current_user_id(), $completed, $position );
 		return self::to_response( $res, 200, (string) $request->get_route() );
 	}
 

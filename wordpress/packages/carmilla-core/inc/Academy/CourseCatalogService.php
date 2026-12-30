@@ -454,7 +454,8 @@ class CourseCatalogService {
 				'freePreview'         => $l['free'],
 				'videoUrl'            => $video ?: null,
 				'completed'           => in_array( $idx, $done, true ),
-				'lastPositionSeconds' => 0,
+				'lastPositionSeconds' => $access && ! in_array( $idx, $done, true )
+					? (int) get_user_meta( $user_id, "cb_lesson_position_{$lid}", true ) : 0,
 				'resourceFiles'       => $resources,
 				'hasQuiz'             => is_array( $quiz ) && ! empty( $quiz['questions'] ),
 			];

@@ -1,44 +1,89 @@
-/* Course player: click a lesson → play; on ended → mark complete via theme REST. */
+/* Persist the furthest position. Completion follows the media ended event. */
 ( function () {
 	'use strict';
 	var cfg = window.CarmillaData || {};
 	var wrap = document.getElementById( 'cl' );
-	if ( ! wrap ) { return; }
 	var video = document.getElementById( 'cl-video' );
-	var percentEl = document.getElementById( 'cl-percent' );
-	var courseId = wrap.getAttribute( 'data-id' );
+	if ( ! wrap || ! video ) { return; }
+	var percent = document.getElementById( 'cl-percent' );
+	var status = document.createElement( 'span' );
+	status.setAttribute( 'role', 'status' );
+	wrap.before( status );
+	var pending = new Map();
 	var current = null;
-	var faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-	function fa( n ) { return String( n ).replace( /[0-9]/g, function ( d ) { return faDigits[ d ]; } ); }
+	var saving = false;
 
-	wrap.addEventListener( 'click', function ( e ) {
-		var row = e.target.closest( '.cl-lesson' );
-		if ( ! row || row.getAttribute( 'data-playable' ) !== '1' ) { return; }
-		var url = row.getAttribute( 'data-url' );
-		if ( ! url || ! video ) { return; }
-		current = parseInt( row.getAttribute( 'data-index' ), 10 );
-		video.src = url;
-		video.play().catch( function () {} );
-		video.scrollIntoView( { behavior: 'smooth', block: 'center' } );
-	} );
-
-	if ( video ) {
-		video.addEventListener( 'ended', function () {
-			if ( current === null || ! cfg.loggedIn ) { return; }
-			fetch( cfg.restUrl + 'courses/' + courseId + '/lessons/' + current + '/complete', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce },
-				credentials: 'same-origin'
-			} ).then( function ( r ) { return r.json(); } ).then( function ( res ) {
-				if ( ! res ) { return; }
-				if ( percentEl && typeof res.percent !== 'undefined' ) { percentEl.textContent = fa( res.percent ); }
-				var row = wrap.querySelector( '.cl-lesson[data-index="' + current + '"]' );
-				if ( row ) {
-					row.classList.add( 'cl-done' );
-					var b = row.querySelector( '.badge' );
-					if ( b ) { b.classList.remove( 'badge--new' ); b.classList.add( 'badge--stock' ); b.textContent = '✓'; }
+	async function flush() {
+		if ( saving || ! pending.size ) { return; }
+		saving = true;
+		try {
+			while ( pending.size ) {
+				var [ row, body ] = pending.entries().next().value;
+				var response = await fetch( cfg.restUrl + 'api/academy/lessons/' + row.dataset.lesson + '/progress', {
+					method: 'POST', credentials: 'same-origin', keepalive: true,
+					headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce },
+					body: JSON.stringify( body )
+				} );
+				if ( ! response.ok ) {
+					if ( [ 400, 401, 403, 404 ].includes( response.status ) ) {
+						pending.delete( row );
+					}
+					throw new Error();
 				}
-			} );
+				var state = await response.json();
+				if ( typeof state.progressPercent !== 'number' ) { throw new Error(); }
+				if ( pending.get( row ) === body ) { pending.delete( row ); }
+				if ( percent ) { percent.textContent = state.progressPercent.toLocaleString( 'fa-IR' ); }
+				if ( body.completed ) {
+					row.classList.add( 'cl-done' );
+					row.dataset.resume = '0';
+					status.textContent = 'درس تکمیل شد.';
+				} else {
+					status.textContent = '';
+				}
+			}
+		} catch ( error ) {
+			status.textContent = 'پیشرفت ذخیره نشد. اتصال و دسترسی خود را بررسی کنید.';
+		} finally {
+			saving = false;
+		}
+	}
+
+	function save( ended ) {
+		var row = current;
+		if ( ! row || ! cfg.loggedIn || row.dataset.track !== '1' || row.classList.contains( 'cl-done' ) ) { return; }
+		var position = Math.floor( video.currentTime );
+		if ( ! Number.isFinite( position ) || pending.get( row )?.completed ) { return; }
+		if ( ! ended && position <= Number( row.dataset.resume ) ) { return; }
+		row.dataset.resume = String( position );
+		pending.set( row, ended ? { completed: true } : { lastPositionSeconds: position } );
+		flush();
+	}
+
+	function select( event ) {
+		var row = event.target.closest( '.cl-lesson' );
+		if ( ! row || row.dataset.playable !== '1' || ! row.dataset.url ) { return; }
+		save( false );
+		current = row;
+		video.src = row.dataset.url;
+		video.play().catch( function () {
+			if ( current === row ) { status.textContent = 'پخش شروع نشد. صفحه را تازه کنید.'; }
 		} );
 	}
+	wrap.addEventListener( 'click', select );
+	wrap.addEventListener( 'keydown', function ( event ) {
+		if ( event.key === 'Enter' || event.key === ' ' ) { event.preventDefault(); select( event ); }
+	} );
+	video.addEventListener( 'loadedmetadata', function () {
+		if ( ! current ) { return; }
+		var start = Number( current.dataset.resume );
+		if ( start > 0 && start < video.duration ) { video.currentTime = start; }
+	} );
+	video.addEventListener( 'pause', function () { if ( ! video.ended ) { save( false ); } } );
+	video.addEventListener( 'timeupdate', function () {
+		if ( current && video.currentTime >= Number( current.dataset.resume ) + 10 ) { save( false ); }
+	} );
+	video.addEventListener( 'ended', function () { save( true ); } );
+	window.addEventListener( 'online', flush );
+	window.addEventListener( 'pagehide', function () { save( false ); } );
 } )();

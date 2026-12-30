@@ -1,10 +1,11 @@
 # P13-LMS-PERF-CODE-029 — Add bounded WordPress lesson-question pages
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / LMS / PERF-CODE
 - Priority/Risk/Size: P2 / MEDIUM / M
 - Owner: AI
-- Depends on: P13-LMS-CODE-009
+- Depends on: P13-LMS-SEC-005
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. پرسش‌های درس به پخش وابسته نیستند. 009 و 029 در گیت 027 محفوظ‌اند.
 - Blocks: P13-LMS-GATE-027
 
 ## Scope and acceptance

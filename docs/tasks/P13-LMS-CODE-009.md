@@ -46,14 +46,14 @@ P13-LMS-CODE-009
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P13 / LMS / CODE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P13-LMS-SEC-005
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. پیشرفت درس با فایل محلی قابل آزمون است. 008 در 027 محفوظ است.
-- Blocks: P13-LMS-CODE-028
+- Blocks: P13-LMS-GATE-027
 - Requirement source: Master checklist row P13-LMS-CODE-009 و Source audit بخش LMS
 
 ## هدف قابل اندازه‌گیری
@@ -125,11 +125,6 @@ refresh، دو دستگاه و network interruption تست شود
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P13-LMS-CODE-009/summary.md)
+- Final status: AWAITING_MANUAL_QA

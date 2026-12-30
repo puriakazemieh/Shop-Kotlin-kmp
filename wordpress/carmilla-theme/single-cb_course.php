@@ -86,7 +86,7 @@ while ( have_posts() ) :
 			?>
 			<h2 style="font-size:clamp(17px,2.5vw,21px);font-weight:800;margin:24px 0 12px;letter-spacing:-.5px;">درس‌ها</h2>
 
-			<?php if ( $accessible ) : ?>
+			<?php if ( $accessible || array_filter( array_column( $lessons, 'freePreview' ) ) ) : ?>
 				<div style="border-radius:16px;overflow:hidden;margin-bottom:10px;">
 					<video id="cl-video" controls playsinline style="width:100%;display:block;background:#000;aspect-ratio:16/9;"></video>
 				</div>
@@ -95,10 +95,10 @@ while ( have_posts() ) :
 
 			<div id="cl" data-id="<?php echo esc_attr( $id ); ?>" style="display:flex;flex-direction:column;gap:8px;">
 				<?php foreach ( $lessons as $i => $lesson ) :
-					$playable = $accessible || $lesson['freePreview'];
+					$playable = ! empty( $lesson['videoUrl'] );
 					$is_done  = $lesson['completed'];
 					?>
-					<div class="cl-lesson<?php echo $is_done ? ' cl-done' : ''; ?>" data-index="<?php echo esc_attr( $i ); ?>" data-url="<?php echo esc_url( $lesson['videoUrl'] ?? '' ); ?>" data-playable="<?php echo $playable ? '1' : '0'; ?>" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:<?php echo $playable ? 'pointer' : 'default'; ?>;">
+					<div class="cl-lesson<?php echo $is_done ? ' cl-done' : ''; ?>" role="button" tabindex="<?php echo $playable ? '0' : '-1'; ?>" data-lesson="<?php echo esc_attr( $lesson['id'] ); ?>" data-resume="<?php echo esc_attr( $lesson['lastPositionSeconds'] ); ?>" data-track="<?php echo $accessible ? '1' : '0'; ?>" data-index="<?php echo esc_attr( $i ); ?>" data-url="<?php echo esc_url( $lesson['videoUrl'] ?? '' ); ?>" data-playable="<?php echo $playable ? '1' : '0'; ?>" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:<?php echo $playable ? 'pointer' : 'default'; ?>;">
 						<div style="display:flex;align-items:center;gap:12px;min-width:0;">
 							<span style="width:28px;height:28px;border-radius:9px;flex-shrink:0;font-size:12px;font-weight:800;display:grid;place-items:center;<?php echo $is_done ? 'background:rgba(31,157,107,.14);color:var(--ok);' : 'background:var(--accent-soft);color:var(--accent);'; ?>"><?php echo $is_done ? '✓' : esc_html( carmilla_to_persian_digits( $i + 1 ) ); ?></span>
 							<span style="font-size:13.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><?php echo esc_html( $lesson['title'] ); ?></span>

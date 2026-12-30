@@ -80,7 +80,7 @@ class CourseEnrollmentService {
 	 *
 	 * @return array<string, mixed>|\WP_Error
 	 */
-	public static function update_lesson_progress( int $lesson_id, int $user_id, ?bool $completed ) {
+	public static function update_lesson_progress( int $lesson_id, int $user_id, ?bool $completed, ?int $position = null ) {
 		if ( $user_id <= 0 ) {
 			return new \WP_Error( 'UNAUTHORIZED', 'لطفاً وارد حساب کاربری خود شوید.', [ 'status' => 401 ] );
 		}
@@ -100,16 +100,35 @@ class CourseEnrollmentService {
 			return new \WP_Error( 'ENROLLMENT_REQUIRED', 'دسترسی به پیشرفت این درس نیازمند ثبت‌نام در دوره است.', [ 'status' => 403 ] );
 		}
 
-		$done = get_user_meta( $user_id, "cb_course_prog_{$course_id}", true );
-		$done = is_array( $done ) ? array_map( 'intval', $done ) : [];
-
-		if ( true === $completed && ! in_array( $index, $done, true ) ) {
-			$done[] = $index;
-		} elseif ( false === $completed ) {
-			$done = array_values( array_diff( $done, [ $index ] ) );
+		if ( null !== $position && ( $position < 0 || $position > 604800 ) ) {
+			return new \WP_Error( 'INVALID_POSITION', 'زمان درس معتبر نیست.', [ 'status' => 400 ] );
 		}
-
-		update_user_meta( $user_id, "cb_course_prog_{$course_id}", array_values( $done ) );
+		$key = "cb_course_prog_{$course_id}";
+		$position_key = "cb_lesson_position_{$lesson_id}";
+		// A late heartbeat must not clear completion or rewind another device.
+		$done = get_user_meta( $user_id, $key, true );
+		$done = is_array( $done ) ? array_map( 'intval', $done ) : [];
+		if ( null !== $completed ) {
+			if ( $completed && ! in_array( $index, $done, true ) ) {
+				$done[] = $index;
+			} elseif ( ! $completed ) {
+				$done = array_values( array_diff( $done, [ $index ] ) );
+			}
+			update_user_meta( $user_id, $key, array_values( $done ) );
+			if ( array_values( $done ) !== get_user_meta( $user_id, $key, true ) ) {
+				return new \WP_Error( 'PROGRESS_CONFLICT', 'وضعیت درس تغییر کرد.', [ 'status' => 409 ] );
+			}
+		}
+		if ( in_array( $index, $done, true ) ) {
+			delete_user_meta( $user_id, $position_key );
+		} elseif ( null !== $position ) {
+			$before = get_user_meta( $user_id, $position_key, true );
+			if ( $position > (int) $before && ! update_user_meta( $user_id, $position_key, $position, $before ) ) {
+				if ( $position > (int) get_user_meta( $user_id, $position_key, true ) ) {
+					return new \WP_Error( 'POSITION_CONFLICT', 'ذخیره زمان را دوباره امتحان کنید.', [ 'status' => 409 ] );
+				}
+			}
+		}
 
 		$total = count( $lessons );
 		return [
