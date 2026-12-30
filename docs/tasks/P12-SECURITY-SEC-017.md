@@ -46,12 +46,13 @@ P12-SECURITY-SEC-017
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P12 / SECURITY / SEC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P12-CLIENT-HOST-ADAPTER-025
+- Depends on: P12-BUILDER-OPS-015
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. بررسی کنترل‌های محلی مستقل است. پذیرش کلاینت در 019 محفوظ است.
 - Blocks: P12-BUILDER-BIZ-018
 - Requirement source: Master checklist row P12-SECURITY-SEC-017 و Source audit بخش SECURITY
 
@@ -67,7 +68,7 @@ RCE/supply-chain/tenant escape/secrets
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P12-CLIENT-HOST-ADAPTER-025
+- Dependencyها: P12-BUILDER-OPS-015
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

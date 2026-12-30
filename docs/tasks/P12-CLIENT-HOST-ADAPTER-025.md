@@ -1,13 +1,13 @@
 # P12-CLIENT-HOST-ADAPTER-025 — پذیرش کلاینت build‌شده روی میزبان‌های WordPress یا Spring
 
-- Status: READY
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P12 / CLIENT-CONTRACT / CODE
 - Priority/Risk/Size: P0/HIGH / HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P04-WORDPRESS-CODE-051
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. قرارداد میزبان در بستهٔ محلی قابل بررسی است. 024 در گیت و 012 در 022 الزامی است.
-- Blocks: P12-SECURITY-SEC-017
+- Blocks: P12-BUILDER-GATE-019
 - Requirement source: درخواست مالک محصول 2026-10-13؛ تکمیل P03 BackendProfile،P12 compatibility matrix و P15 Spring Gate.
 
 ## هدف قابل اندازه‌گیری
@@ -32,4 +32,7 @@
 - UAT انسانی: PWA و Android از هر WordPress mode؛ پس از P15 همان flow روی Spring. Success: داده هم‌معنا، write یکتا، logout/cache isolation و UI feature-state درست.
 - Evidence: `docs/evidence/P12-CLIENT-HOST-ADAPTER-025/`; تا Manual QA، `AWAITING_MANUAL_QA`.
 
-- Final status: TODO
+## Completion record
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P12-CLIENT-HOST-ADAPTER-025/summary.md)
+- Final status: AWAITING_MANUAL_QA
