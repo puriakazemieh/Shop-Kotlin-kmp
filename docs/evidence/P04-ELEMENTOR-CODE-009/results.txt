@@ -1,0 +1,50 @@
+plugin
+front 1
+error Cannot read properties of undefined (reading 'hasClass')
+error e.O is not a function
+editor [
+  'carmilla_identity',
+  'carmilla_link',
+  'carmilla_search',
+  'carmilla_navigation',
+  'carmilla_course_list',
+  'carmilla_course_detail',
+  'carmilla_course_lessons'
+]
+both
+front 1
+error Cannot read properties of undefined (reading 'hasClass')
+error e.O is not a function
+editor [
+  'carmilla_identity',
+  'carmilla_link',
+  'carmilla_search',
+  'carmilla_navigation',
+  'carmilla_course_list',
+  'carmilla_course_detail',
+  'carmilla_course_lessons',
+  'carmilla_hero',
+  'carmilla_button',
+  'carmilla_courses',
+  'carmilla_therapists',
+  'carmilla_posts',
+  'carmilla_stories'
+]
+theme
+front 1
+error e.O is not a function
+editor [
+  'carmilla_identity',
+  'carmilla_link',
+  'carmilla_search',
+  'carmilla_navigation',
+  'carmilla_course_list',
+  'carmilla_course_detail',
+  'carmilla_course_lessons',
+  'carmilla_hero',
+  'carmilla_button',
+  'carmilla_courses',
+  'carmilla_therapists',
+  'carmilla_posts',
+  'carmilla_stories'
+]

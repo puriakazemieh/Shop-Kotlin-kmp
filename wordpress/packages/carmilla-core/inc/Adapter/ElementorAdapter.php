@@ -34,6 +34,12 @@ final class ElementorAdapter {
                 $types[] = ShopProductWidget::class;
                 $types[] = ShopCartWidget::class;
             }
+            if ( is_file( __DIR__ . '/../Academy/Elementor.php' ) ) {
+                require_once __DIR__ . '/../Academy/Elementor.php';
+                $types[] = CourseListWidget::class;
+                $types[] = CourseDetailWidget::class;
+                $types[] = CourseLessonsWidget::class;
+            }
             foreach ( $types as $type ) {
                 if ( $type::enabled() ) {
                     $manager->register( new $type() );

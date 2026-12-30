@@ -1,6 +1,6 @@
 # P04-ELEMENTOR-CODE-010 — ویجت‌های رزرو
 
-- Status: TODO
+- Status: READY
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
 - Depends on: P04-ELEMENTOR-CODE-003
