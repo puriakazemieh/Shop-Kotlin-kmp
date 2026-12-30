@@ -81,3 +81,5 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 
 - ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P12-BUILDER-CODE-020/summary.md)
 - Final status: AWAITING_MANUAL_QA
+
+</div>

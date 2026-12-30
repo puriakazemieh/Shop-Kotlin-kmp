@@ -46,12 +46,13 @@ P12-BUILDER-OPS-009
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P12 / BUILDER / OPS
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P12-BUILDER-CODE-021
+- Depends on: P12-BUILDER-CODE-005
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. کار و رسید محلی آماده‌اند و آزمون نگهداری پیش از تأیید تحویل در 022 قابل اجراست.
 - Blocks: P12-BUILDER-CODE-010
 - Requirement source: Master checklist row P12-BUILDER-OPS-009 و Source audit بخش BUILDER
 
@@ -67,7 +68,7 @@ tamper/expired/unauthorized download رد
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P12-BUILDER-CODE-021
+- Dependencyها: P12-BUILDER-CODE-005
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

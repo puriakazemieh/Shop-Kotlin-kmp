@@ -1,0 +1,16 @@
+1 9c0175525941a777eb72ffa7dfb7c98c9fa6fac7e9208350c3b1c621c55fcd83
+jar verified.
+dabe0fd5c1fb142076a051656334c3bae8620074af62c9849bc99d64670be610
+a8d2606ff9fc11ffd611997cdaff031f61c9f5d1a65fb9476c05b3146b141602
+Success
+    versionCode=1 minSdk=24 targetSdk=36
+Status: ok
+foreground OK
+2 9c0175525941a777eb72ffa7dfb7c98c9fa6fac7e9208350c3b1c621c55fcd83
+jar verified.
+c79b5a560c5c69e0a08e4ccf1e07d3b1b924198b82bae3ec0973fa48976112b4
+7a01d8149e8365e656849771408f33bd967afef052ba91c7db07f35f7dc08a95
+Success
+    versionCode=2 minSdk=24 targetSdk=36
+Status: ok
+foreground OK

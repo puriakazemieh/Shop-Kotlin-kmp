@@ -11,7 +11,7 @@ import tempfile
 
 
 def build(target, raw, template, workspace):
-    if target not in ("WEB", "PWA") or len(raw) > 65536:
+    if target not in ("WEB", "PWA", "ANDROID") or len(raw) > 65536:
         raise ValueError("target")
     job = json.loads(raw)
     digest = hashlib.sha256(raw).hexdigest()
@@ -25,7 +25,8 @@ def build(target, raw, template, workspace):
         request = work / "request.json"
         request.write_bytes(raw)
         archive = work / "result.zip"
-        subprocess.run([sys.executable, "-B", str(source / "tools/app-builder/web.py"),
+        adapter = "android.py" if target == "ANDROID" else "web.py"
+        subprocess.run([sys.executable, "-B", str(source / "tools/app-builder" / adapter),
                         str(request), str(archive), "--digest", digest],
                        cwd=source, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         receipt = archive.with_suffix(".zip.sha256").read_text().split()[0]

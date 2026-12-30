@@ -15,7 +15,7 @@ def require(condition, error):
         raise SystemExit(error)
 
 
-def inspect_apk(apk, sku, expected_cert, fixture):
+def inspect_apk(apk, sku, expected_cert, fixture, brand=None):
     def run(*args):
         return subprocess.check_output(args, text=True, stderr=subprocess.DEVNULL)
 
@@ -25,9 +25,10 @@ def inspect_apk(apk, sku, expected_cert, fixture):
     require(certs == [expected_cert], "Unexpected signer")
     ids = json.loads((ROOT / "build-logic/android-identities.json").read_text())
     products = (ROOT / "tools/build-config/products.json").read_bytes()
-    spec = json.loads(products).get(sku)
-    require(spec and sku in ids and spec["sku"] == sku, "Unknown SKU")
-    identity = ids[sku]
+    key = sku if brand is None else brand
+    spec = json.loads(products).get(key)
+    require(spec and key in ids and spec["sku"] == sku and spec["branding"]["id"] == key, "Unknown SKU or brand")
+    identity = ids[key]
     badging = run("aapt", "dump", "badging", str(apk))
     package = re.match(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'", badging)
     require(package and package.groups() == (identity["applicationId"], str(identity["versionCode"]),
@@ -70,6 +71,7 @@ if __name__ == "__main__":
     parser.add_argument("apk", type=Path)
     parser.add_argument("sku")
     parser.add_argument("--certificate-sha256", required=True)
+    parser.add_argument("--brand", help="Explicit build flavor when distinct from the product SKU")
     parser.add_argument("--fixture", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(inspect_apk(args.apk, args.sku, args.certificate_sha256, args.fixture), sort_keys=True))
+    print(json.dumps(inspect_apk(args.apk, args.sku, args.certificate_sha256, args.fixture, args.brand), sort_keys=True))
