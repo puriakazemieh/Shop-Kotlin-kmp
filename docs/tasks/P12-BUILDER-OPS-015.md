@@ -46,12 +46,13 @@ P12-BUILDER-OPS-015
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P12 / BUILDER / OPS
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P12-BUILDER-BIZ-014
+- Depends on: P12-BUILDER-OPS-013
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. عملیات آزمایشی بدون قیمت فروش قابل سنجش است. تأیید شرایط تجاری در گیت 019 حفظ شد.
 - Blocks: P12-QA-AUTO-016
 - Requirement source: Master checklist row P12-BUILDER-OPS-015 و Source audit بخش BUILDER
 
@@ -67,7 +68,7 @@ synthetic failed job alert
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P12-BUILDER-BIZ-014
+- Dependencyها: P12-BUILDER-OPS-013
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
