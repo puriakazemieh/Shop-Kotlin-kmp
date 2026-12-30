@@ -24,6 +24,8 @@ class SchemaRunner {
     public const SCHEMA_LOCK_KEY = 'carmilla_schema_lock';
     public const CHECKPOINTS_KEY = 'carmilla_schema_checkpoints';
     public const CURRENT_SCHEMA_VERSION = '1.0.3';
+    // The original 1.0.2 checkpoint could be recorded without upgrading the table.
+    private const SEED_SCHEMA_CHECK = '1.0.2_verify_seed_registry';
     public const LOCK_TIMEOUT_SECONDS = 60;
 
     /**
@@ -74,7 +76,8 @@ class SchemaRunner {
         }
 
         // 3. Schema is already current (noop)
-        if (version_compare($current_version, $target_version, '=')) {
+        if (version_compare($current_version, $target_version, '=')
+            && (version_compare($target_version, '1.0.2', '<') || self::is_step_completed(self::SEED_SCHEMA_CHECK))) {
             return [
                 'success' => true,
                 'status'  => 'noop',
@@ -149,7 +152,7 @@ class SchemaRunner {
         if (version_compare($from_version, '1.0.1', '<') && version_compare($to_version, '1.0.1', '>=')) {
             self::migrate_to_1_0_1();
         }
-        if (version_compare($from_version, '1.0.2', '<') && version_compare($to_version, '1.0.2', '>=')) {
+        if (version_compare($to_version, '1.0.2', '>=')) {
             self::migrate_to_1_0_2();
         }
         if (version_compare($from_version, '1.0.3', '<') && version_compare($to_version, '1.0.3', '>=')) {
@@ -218,10 +221,10 @@ class SchemaRunner {
      * Version 1.0.2: Seed objects index upgrade.
      */
     private static function migrate_to_1_0_2(): void {
-        self::run_resumable_step('1.0.2_upgrade_seed_indexes', function() {
+        self::run_resumable_step(self::SEED_SCHEMA_CHECK, function() {
             global $wpdb;
             if (!$wpdb) {
-                return;
+                throw new \RuntimeException("Seed database unavailable.");
             }
             $charset_collate = method_exists($wpdb, 'get_charset_collate') ? $wpdb->get_charset_collate() : '';
             $table = $wpdb->prefix . 'carmilla_seed_objects';
@@ -240,12 +243,37 @@ class SchemaRunner {
                 KEY wp_entity_id (wp_entity_id)
             ) $charset_collate;";
 
-            if (function_exists('dbDelta')) {
-                require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
-                dbDelta($sql);
-            } elseif (method_exists($wpdb, 'query')) {
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fallback CREATE TABLE DDL when dbDelta() is unavailable.
-                $wpdb->query($sql);
+            // CREATE IF NOT EXISTS handles missing tables but cannot upgrade existing ones.
+            if (false === $wpdb->query($sql)) {
+                throw new \RuntimeException('Seed registry creation failed.');
+            }
+
+            $column_sql = $wpdb->prepare("SHOW COLUMNS FROM %i WHERE Field = 'created_at'", $table);
+            $index_sql  = $wpdb->prepare("SHOW INDEX FROM %i WHERE Key_name = 'wp_entity_id'", $table);
+            $column = $wpdb->get_row($column_sql);
+            if ($wpdb->last_error) {
+                throw new \RuntimeException('Seed registry inspection failed.');
+            }
+            if (!$column) {
+                // Do not date historical seeds at upgrade time: that would hide customer edits.
+                $add = $wpdb->prepare("ALTER TABLE %i ADD COLUMN created_at datetime NOT NULL DEFAULT '1970-01-01 00:00:00'", $table);
+                if (false === $wpdb->query($add)) {
+                    throw new \RuntimeException('Seed registry timestamp creation failed.');
+                }
+            }
+            if (!$column || $column->Default === '1970-01-01 00:00:00') {
+                $modify = $wpdb->prepare('ALTER TABLE %i MODIFY COLUMN created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP', $table);
+                if (false === $wpdb->query($modify)) {
+                    throw new \RuntimeException('Seed registry timestamp default failed.');
+                }
+            }
+            if (!$wpdb->get_col($index_sql)) {
+                if ($wpdb->last_error || false === $wpdb->query($wpdb->prepare('ALTER TABLE %i ADD KEY wp_entity_id (wp_entity_id)', $table))) {
+                    throw new \RuntimeException('Seed registry index creation failed.');
+                }
+            }
+            if (!$wpdb->get_row($column_sql) || $wpdb->get_col($index_sql, 4) !== ['wp_entity_id']) {
+                throw new \RuntimeException('Seed registry verification failed.');
             }
         });
     }

@@ -21,6 +21,19 @@ class Carmilla_Mock_WPDB {
     public $tables = [];
     public $rows = [];
     public $queries = [];
+    public $last_error = '';
+
+    public function prepare($sql, $table) {
+        return str_replace('%i', $table, $sql);
+    }
+
+    public function get_row($sql) {
+        return strpos($sql, 'SHOW COLUMNS') === 0 ? (object) ['Default' => 'CURRENT_TIMESTAMP'] : null;
+    }
+
+    public function get_col($sql, $index = 0) {
+        return strpos($sql, 'SHOW INDEX') === 0 ? ['wp_entity_id'] : [];
+    }
 
     public function get_charset_collate(): string {
         return 'DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci';

@@ -60,15 +60,15 @@ seed003_assert(
 // Verify required columns on carmilla_seed_objects.
 $obj_cols = $wpdb->get_col( "DESCRIBE {$objects_table}", 0 );
 seed003_assert(
-	in_array( 'pack_id', $obj_cols, true ) && in_array( 'feature', $obj_cols, true ) && in_array( 'wp_entity_type', $obj_cols, true ) && in_array( 'wp_entity_id', $obj_cols, true ) && in_array( 'seed_entity_id', $obj_cols, true ),
-	'carmilla_seed_objects has pack_id, feature, wp_entity_type, wp_entity_id, seed_entity_id columns'
+	in_array( 'pack_id', $obj_cols, true ) && in_array( 'feature', $obj_cols, true ) && in_array( 'wp_entity_type', $obj_cols, true ) && in_array( 'wp_entity_id', $obj_cols, true ) && in_array( 'seed_entity_id', $obj_cols, true ) && in_array( 'created_at', $obj_cols, true ),
+	'carmilla_seed_objects has pack_id, feature, wp_entity_type, wp_entity_id, seed_entity_id and created_at columns'
 );
 
 // Verify indexes on carmilla_seed_objects.
 $obj_indexes = $wpdb->get_col( "SHOW INDEX FROM {$objects_table}", 2 );
 seed003_assert(
-	in_array( 'pack_feature', $obj_indexes, true ) && in_array( 'seed_entity', $obj_indexes, true ),
-	'carmilla_seed_objects has pack_feature and seed_entity indexes'
+	in_array( 'pack_feature', $obj_indexes, true ) && in_array( 'seed_entity', $obj_indexes, true ) && in_array( 'wp_entity_id', $obj_indexes, true ),
+	'carmilla_seed_objects has pack_feature, seed_entity and wp_entity_id indexes'
 );
 
 // Verify downgrade rejection (fail-closed).

@@ -1,6 +1,6 @@
 # AUDIT-P07-EXPORT — جلوگیری از اعلام موفقیت کاذب خروجی
 
-- Status: TODO
+- Status: READY
 - Size: M
 - Depends on: AUDIT-P07-SCHEMA
 - Scope / Acceptance: در Export_Overlay_Command و تست مرتبط شکست کوئری اصلی، خواندن متادیتا و نوشتن فایل را با پیام امن متوقف کن. خروجی قبلی حفظ و فایل موقت پاک شود. تست مثبت و خطای کنترل‌شده اجرا شود.
