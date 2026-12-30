@@ -1,6 +1,6 @@
 ﻿# P08-QA-AUTO-015F — SPA Deep-link Routing & Feature Guards Tests
 
-- Status: READY
+- Status: BLOCKED
 - Phase/Area/Type: P08 / QA / AUTO
 - Priority/Risk/Size: P0/MEDIUM / UNASSESSED
 - Owner: AI
@@ -20,3 +20,6 @@ Playwright verifying direct URLs render correctly via SPA fallback and unauthent
 
 ## Completion record — 2026-12-30
 - [بازگشایی و علت](../evidence/AUDIT-P08/summary.md) · TODO
+
+- [نتیجه و مانع اجرای کامل](../evidence/P08-QA-AUTO-015F/summary.md)
+- Final status: BLOCKED
