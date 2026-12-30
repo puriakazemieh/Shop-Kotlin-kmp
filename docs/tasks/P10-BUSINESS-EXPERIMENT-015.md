@@ -126,3 +126,6 @@ P10-BUSINESS-EXPERIMENT-015
 - Evidence paths: docs/evidence/P10-BUSINESS-EXPERIMENT-015/summary.md
 - Remaining risks/blockers: Awaiting experiment execution
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-BUSINESS-EXPERIMENT-015/summary.md)
+- Final status: AWAITING_MANUAL_QA
