@@ -98,7 +98,7 @@
 | DONE | AUDIT-P10-INVENTORY | AI | P04-CI-CODE-043 | [AUDIT-P10-INVENTORY](tasks/AUDIT-P10-INVENTORY.md) |
 | DONE | AUDIT-00-10-FINAL | AI | AUDIT-P10-INVENTORY | [AUDIT-00-10-FINAL](tasks/AUDIT-00-10-FINAL.md) |
 | DONE | AUDIT-WEB-ANDROIDX | AI | P10-PWA-BUILD-023 | [AUDIT-WEB-ANDROIDX](tasks/AUDIT-WEB-ANDROIDX.md) |
-| READY | AUDIT-WEB-DIST | AI | AUDIT-WEB-ANDROIDX | [AUDIT-WEB-DIST](tasks/AUDIT-WEB-DIST.md) |
+| DONE | AUDIT-WEB-DIST | AI | AUDIT-WEB-ANDROIDX | [AUDIT-WEB-DIST](tasks/AUDIT-WEB-DIST.md) |
 
 ## Taskهای فازی
 
@@ -707,11 +707,11 @@
 
 ### یکپارچگی تکمیلی Elementor — پس از فاز ۱۰
 
-کارت‌های درخواست مالک پس از انتشار اولیه فاز ۱۰ قرار دارند؛ وضعیت قبلی و Gate تاریخی تغییری نکرده است. پیش‌نیاز سرویس‌های دامنه باید جداگانه احراز شود. [طرح و منابع](ELEMENTOR_INTEGRATION_PLAN_FA.md).
+به درخواست مالک در ۳۰ دسامبر، کشف و توسعهٔ محلی پس از بیلد وب مقدم است. انتشار همچنان وابسته به P10-BUSINESS-GATE-018، P10-PROGRAM-OPS-019 و P10-RELEASE-SEC-021 است. پیش‌نیاز سرویس‌های دامنه باید جداگانه احراز شود. [طرح و منابع](ELEMENTOR_INTEGRATION_PLAN_FA.md).
 
 | Status | Task ID | Owner | Depends on | کارت |
 |---|---|---|---|---|
-| TODO | P04-ELEMENTOR-DISC-001 | AI | P04-WPTHEME-CODE-025, P10-BUSINESS-GATE-018, P10-PROGRAM-OPS-019, P10-RELEASE-SEC-021 | [P04-ELEMENTOR-DISC-001](tasks/P04-ELEMENTOR-DISC-001.md) |
+| READY | P04-ELEMENTOR-DISC-001 | AI | P04-WPTHEME-CODE-025, AUDIT-WEB-DIST | [P04-ELEMENTOR-DISC-001](tasks/P04-ELEMENTOR-DISC-001.md) |
 | TODO | P04-ELEMENTOR-ADR-002 | AI | P04-ELEMENTOR-DISC-001 | [P04-ELEMENTOR-ADR-002](tasks/P04-ELEMENTOR-ADR-002.md) |
 | TODO | P04-ELEMENTOR-CODE-003 | AI | P04-ELEMENTOR-ADR-002 | [P04-ELEMENTOR-CODE-003](tasks/P04-ELEMENTOR-CODE-003.md) |
 | TODO | P04-ELEMENTOR-CODE-004 | AI | P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025 | [P04-ELEMENTOR-CODE-004](tasks/P04-ELEMENTOR-CODE-004.md) |

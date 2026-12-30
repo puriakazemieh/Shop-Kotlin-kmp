@@ -1,6 +1,6 @@
 # AUDIT-WEB-DIST
 
-- Status: READY
+- Status: DONE
 - Size: M
 - Depends on: AUDIT-WEB-ANDROIDX
 - Scope: بسته‌بندی webpack خروجی JS و اجرای آن در مرورگر
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-WEB-DIST/summary.md
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/AUDIT-WEB-DIST/summary.md)
+- Final status: DONE

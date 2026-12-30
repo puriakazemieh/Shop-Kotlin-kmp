@@ -1,9 +1,9 @@
 # P04-ELEMENTOR-DISC-001 — کشف و ماتریس پوشش
 
-- Status: TODO
+- Status: READY
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
-- Depends on: P04-WPTHEME-CODE-025, P10-BUSINESS-GATE-018, P10-PROGRAM-OPS-019, P10-RELEASE-SEC-021
+- Depends on: P04-WPTHEME-CODE-025, AUDIT-WEB-DIST
 - منبع: [برنامه Elementor](../ELEMENTOR_INTEGRATION_PLAN_FA.md) و قرارداد فعال محصولات مستقل.
 
 ## محدوده و خروجی
