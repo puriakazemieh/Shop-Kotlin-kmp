@@ -1,0 +1,9 @@
+plugin elementor_canvas 0 0 1
+plugin elementor_header_footer 0 0 1
+plugin default 0 0 1
+both elementor_canvas 0 0 1
+both elementor_header_footer 1 1 1
+both default 1 1 1
+theme elementor_canvas 0 0 1
+theme elementor_header_footer 1 1 1
+theme default 1 1 1

@@ -1,6 +1,6 @@
 # P04-ELEMENTOR-CODE-004 — مکان‌های هدر و فوتر
 
-- Status: READY
+- Status: BLOCKED
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
 - Depends on: P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025
@@ -21,6 +21,5 @@
 
 ## Completion record
 
-- Started / completed: — / —
-- Changed files / commands / results: —
-- Evidence / limitations / final status: — / — / TODO
+- [نتیجه و مانع اجرای کامل](../evidence/P04-ELEMENTOR-CODE-004/summary.md)
+- Final status: BLOCKED

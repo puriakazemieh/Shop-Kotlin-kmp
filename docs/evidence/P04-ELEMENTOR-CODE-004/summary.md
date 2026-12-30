@@ -1,0 +1,5 @@
+# مکان‌های پوسته
+
+۳۰ دسامبر، build 35a3ad2e، همان محیط و Heading کارت ۰۰۳. در Chrome 159 برای هر سه ترکیب میزبان با Elementor Free 3.25.11، مقدار _wp_page_template برگهٔ آزمایشی به ترتیب elementor_canvas و elementor_header_footer و default تعیین شد. پس از هر بار باز کردن لینک مهمان، [تعداد](results.txt) .dc-header و .bottom-nav و .elementor-widget-heading خوانده شد. هر ۹ ردیف مطابق انتظار بود. Canvas بدون اجزای پوسته، Full Width و پیش‌فرض با یک هدر و یک ناوبری پایین و یک عنوان، و افزونه روی Twenty Twenty-Four در هر سه مورد بدون اجزای پوسته کارمیلا بود. قالب صفحه به default بازگردانده شد. آزمون editor پایه در کارت ۰۰۳ موجود است.
+
+کد inc/elementor.php مکان‌ها را با register_all_core_location ثبت می‌کند و header.php و footer.php از elementor_theme_do_location استفاده می‌کنند. روی Pro دارای مجوز در Theme Builder یک header و footer فقط برای همین صفحه منتشر کنید. هرکدام باید فقط یک بار ظاهر شوند، در Canvas نباشند و پس از حذف شرط، fallback بازگردد. اجرای شرایط واقعی نیاز به Pro دارد. تا آن زمان BLOCKED.
