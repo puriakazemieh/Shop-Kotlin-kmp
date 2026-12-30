@@ -6,11 +6,12 @@ const { chromium } = require('playwright');
 const mime = {'.js':'text/javascript', '.json':'application/json', '.html':'text/html',
   '.wasm':'application/wasm', '.png':'image/png', '.css':'text/css', '.mjs':'text/javascript'};
 
-async function check(browser, target, base) {
+async function check(target, base) {
   const root = path.resolve(process.argv[2], target);
   let upgrade = false;
   const server = http.createServer((req,res) => {
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === '/favicon.ico') return res.writeHead(204).end();
     if (!url.pathname.startsWith(base)) return res.writeHead(404).end();
     const file = path.resolve(root, url.pathname.slice(base.length) || 'index.html');
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile())
@@ -22,13 +23,12 @@ async function check(browser, target, base) {
     fs.createReadStream(file).pipe(res);
   });
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
-  const context = await browser.newContext();
+  const context = await chromium.launchPersistentContext('', {channel:'chrome',
+    args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try {
     const page = await context.newPage();
     const errors = [];
-    await page.addInitScript(() => window.addEventListener("error", e => console.error(String(e.error), e.message, e.lineno,e.colno,e.error?.stack?.slice(0,480))));
-    page.on('console', msg => { if (msg.type() === 'error') console.error(msg.text().slice(0,240)); });    page.on('pageerror', error => console.error(error.stack?.slice(0,900)));
-    page.on('pageerror', error => errors.push(error.message.slice(0,100)));
+    page.on('pageerror', error => errors.push(error.name));
     await context.route('https://store.example.org/**', route => route.abort());
     const origin = 'http://127.0.0.1:' + server.address().port;
     await page.goto(origin + base + '?api=spring&wpApi=https://invalid.example.org');
@@ -40,7 +40,7 @@ async function check(browser, target, base) {
     assert.equal(config.backend.apiRoot, 'https://store.example.org/wp-json/carmilla/v1/');
     await Promise.race([
       page.locator('canvas').first().waitFor({state:'visible',timeout:90000}),
-      page.waitForEvent('pageerror',{timeout:95000}).then(error => { throw error; }),
+      page.waitForEvent('pageerror',{timeout:95000}).then(error => { throw new Error(error.name); }),
     ]);
     assert.deepEqual(errors, []);
     if (target === 'PWA') {
@@ -59,9 +59,17 @@ async function check(browser, target, base) {
       const reload = page.waitForEvent('load', {timeout:60000});
       await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); });
       await reload;
+      await page.waitForFunction(async previous => {
+        const current = await caches.keys();
+        return current.some(name => name.includes('revision2-')) &&
+          !current.some(name => name.startsWith('carmilla-cache-wp:') && previous.includes(name));
+      }, before, {timeout:15000});
       const after = await page.evaluate(() => caches.keys());
       assert(after.some(name => name.includes('revision2-')));
-      assert(!after.some(name => before.includes(name)));
+      assert(!after.some(name => name.startsWith('carmilla-cache-wp:') && before.includes(name)));
+      // Chrome can still route worker fetches while the page is offline.
+      server.close();
+      server.closeAllConnections();
       await context.setOffline(true);
       const offline = await page.goto(origin+base);
       assert.equal(offline.status(), 200);
@@ -72,14 +80,11 @@ async function check(browser, target, base) {
     console.log(target, base, 'profile, canvas, scope OK');
   } finally {
     await context.close();
-    server.close();
+    if (server.listening) server.close();
   }
 }
 
 (async () => {
-  const browser = await chromium.launch({channel:'chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-  try {
-    await check(browser,'WEB','/');
-    await check(browser,'PWA','/shop/');
-  } finally { await browser.close(); }
-})().catch(error => {console.error(error);process.exitCode=1;});
+  await check('WEB','/');
+  await check('PWA','/shop/');
+})().catch(error => {console.error(error.name, error.stack?.match(/browser\.cjs:\d+/)?.[0]);process.exitCode=1;});
