@@ -164,6 +164,17 @@ class Carmilla_Bridge_Plugin {
 			( new CB_Psychtest_Controller() )->register_routes();
 			( new CB_Course_Request_Controller() )->register_routes();
 			( new CB_Admin_Clinic_Controller() )->register_routes();
+		} elseif ( has_filter( 'carmilla_bridge_enable_health_lms' ) ) {
+			// An explicit opt-out must also cover admin routes registered by the shared kernel.
+			add_filter( 'rest_endpoints', static function ( $routes ) {
+				$prefix = '/' . CB_REST_NAMESPACE . '/api/admin/';
+				foreach ( array_keys( $routes ) as $route ) {
+					if ( 0 === strpos( $route, $prefix ) && preg_match( '~^(academy|courses|clinic|therapists|psych-tests)(/|$)~', substr( $route, strlen( $prefix ) ) ) ) {
+						unset( $routes[ $route ] );
+					}
+				}
+				return $routes;
+			} );
 		}
 		( new CB_Extras_Controller() )->register_routes();
 		( new CB_Support_Controller() )->register_routes();

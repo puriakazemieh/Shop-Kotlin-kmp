@@ -1,6 +1,6 @@
 # P01-QA-REDACT-01 — اصلاح اجرای آزمون مستقل حذف اطلاعات حساس روی PHP 7.4
 
-- Status: TODO
+- Status: READY
 - Size: XS
 - Depends on: AUDIT-P01
 - Parent: AUDIT-P01
