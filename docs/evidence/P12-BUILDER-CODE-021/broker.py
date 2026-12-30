@@ -17,6 +17,9 @@ with db:
     db.execute("INSERT INTO tenant VALUES('demo-store')")
     db.execute("INSERT INTO project VALUES('demo','demo-store','theme','site','demo-sku','WORDPRESS','carmila')")
     db.execute("INSERT INTO template VALUES('apk','ANDROID',?,'[\"content.blog\"]')", (spec["revision"],))
+    db.execute("INSERT INTO pairing VALUES('demo','demo-store','theme','site','https://store.example.org','theme',4102444800)")
+    db.execute("""INSERT INTO compatibility SELECT 'demo',id,revision,'demo-sku','WORDPRESS','theme','1.0.0',
+                  1,1,target,features FROM template""")
     for kind, value in (("build","builder"),("target","ANDROID"),("feature","content.blog")):
         db.execute("INSERT INTO entitlement VALUES('demo','demo-store','theme','site','demo-sku',?,?,4102444800,0)",
                    (kind, value))

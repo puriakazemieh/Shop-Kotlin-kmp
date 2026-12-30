@@ -18,6 +18,12 @@ class StoreTest(unittest.TestCase):
                 backend = "WORDPRESS" if site else "SPRING"
                 db.execute("INSERT INTO project VALUES(?,'t',?,?,?,?,'blue')",
                            (source, source, site, source + "-sku", backend))
+                if site:
+                    db.execute("INSERT INTO pairing VALUES(?,'t',?,'site','https://store.example.org',?,4102444800)",
+                               (source, source, source))
+                db.execute("INSERT INTO compatibility VALUES(?,'web1','r1',?,?,?,?,1,1,'WEB',?)",
+                           (source, source + "-sku", backend, source, "1.0.0" if site else None,
+                            json.dumps(["course","shop","content.blog"])))
                 for kind, value in (("build", "builder"), ("target", "WEB"), ("feature", "course")):
                     db.execute("INSERT INTO entitlement VALUES(?,'t',?,?,?,?,?,4102444800,0)",
                                (source, source, site, source + "-sku", kind, value))

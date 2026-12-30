@@ -76,3 +76,10 @@ CREATE TABLE IF NOT EXISTS download_ticket(
  digest TEXT PRIMARY KEY NOT NULL, artifact TEXT NOT NULL REFERENCES artifact,
  owner TEXT NOT NULL, expires INTEGER NOT NULL, redeemed INTEGER
 );
+CREATE TABLE IF NOT EXISTS compatibility(
+ project TEXT NOT NULL REFERENCES project, template TEXT NOT NULL REFERENCES template,
+ revision TEXT NOT NULL, sku TEXT NOT NULL, backend TEXT NOT NULL, mode TEXT NOT NULL,
+ kernel TEXT, api INTEGER NOT NULL, schema_version INTEGER NOT NULL,
+ runner_target TEXT NOT NULL, ceiling TEXT NOT NULL,
+ PRIMARY KEY(project,template)
+);

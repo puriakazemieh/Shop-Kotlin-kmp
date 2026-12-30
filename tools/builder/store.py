@@ -36,13 +36,34 @@ def resolve_spec(db, tenant, project, source, site, request, now):
     if (not template or request["brandId"] != row["brand"] or request["channel"] not in channels
             or not set(features).issubset(json.loads(template["features"]))):
         raise PermissionError("template")
+    profile = db.execute("SELECT * FROM compatibility WHERE project=? AND template=?",
+                         (project, template["id"])).fetchone()
+    if (not profile or profile["revision"] != template["revision"] or profile["sku"] != row["sku"]
+            or profile["backend"] != row["backend"] or profile["runner_target"] != target
+            or profile["api"] != 1 or profile["schema_version"] != request["specVersion"]):
+        raise PermissionError("incompatible release")
+    ceiling = json.loads(profile["ceiling"])
+    if not isinstance(ceiling, list) or not set(features) <= set(ceiling):
+        raise PermissionError("client ceiling")
+    if profile["backend"] == "SPRING":
+        if source != "independent" or profile["mode"] != "independent" or profile["kernel"] is not None:
+            raise PermissionError("Spring binding")
+    else:
+        allowed = ("theme", "plugin", "co-install") if source == "independent" else (source, "co-install")
+        if profile["mode"] not in allowed or profile["kernel"] != "1.0.0":
+            raise PermissionError("WordPress host")
+        if source != "independent" and not db.execute(
+                "SELECT 1 FROM pairing WHERE project=? AND tenant=? AND source=? AND site=? AND mode=? AND expires>?",
+                (project, tenant, source, site, profile["mode"], now)).fetchone():
+            raise PermissionError("unpaired host")
     grants = {tuple(g) for g in db.execute(
         "SELECT kind,value FROM entitlement WHERE project=? AND revoked=0 AND expires>?", (project, now))}
     required = {("build", "builder"), ("target", target)} | {("feature", f) for f in features}
     if not required <= grants:
         raise PermissionError("entitlement")
     return dict(request, features=sorted(features), project=project, tenant=tenant, source=source,
-                site=site, sku=row["sku"], backend=row["backend"], revision=template["revision"])
+                site=site, sku=row["sku"], backend=row["backend"], revision=template["revision"],
+                apiVersion=profile["api"], kernel=profile["kernel"], hostMode=profile["mode"])
 
 
 def enqueue(db, tenant, project, source, site, request, key):

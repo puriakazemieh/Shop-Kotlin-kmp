@@ -19,6 +19,8 @@ class SigningTest(unittest.TestCase):
         self.db = db = fixture.db
         with db:
             db.execute("INSERT INTO template VALUES('apk','ANDROID','r1','[]')")
+            db.execute("""INSERT INTO compatibility VALUES('independent','apk','r1','independent-sku',
+                          'SPRING','independent',NULL,1,1,'ANDROID','[]')""")
             db.execute("""INSERT INTO entitlement SELECT id,tenant,source,site,sku,'target','ANDROID',4102444800,0
                           FROM project WHERE id='independent'""")
         spec = dict(fixture.request, target="ANDROID", templateId="apk", channel="direct", features=[])
