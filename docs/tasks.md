@@ -62,6 +62,25 @@
 - زنجیره `P00-PWA-AUTH-WP-021`، یکپارچه‌سازی نشست وب `P00-PWA-AUTH-WEB-022` و QA انسانی انتهابه‌انتها `P00-PWA-AUTH-QA-023` تکمیل نشده‌اند. مانع فعلی حذف وردپرس در `P00-PWA-AUTH-WP-021C04B03C02` است؛ آزمایش ساختگی جای اصلاح و QA واقعی را نمی‌گیرد.
 - مسیر Evidence تاریخی Gate که در Master آمده در این بازبینی موجود نبود؛ ثبت PASS قبلی حفظ می‌شود ولی جزئیات آن مستقلاً قابل بازیابی نبود. گزارش تطبیق، مغایرت نسخه‌ها و مسیر مدارک را در [گزارش همگام‌سازی](evidence/P00-STATUS-SYNC-20261018/summary.md) ببینید. وردپرس‌ها و پایگاه‌داده‌های نگهداری‌شده نباید برای این بازبینی حذف یا بازنشانی شوند.
 
+## ممیزی مستقل فازهای ۰۰ تا ۱۰ — ۳۰ دسامبر ۲۰۲۶
+
+این زیرکارها برای بازبینی مستقل‌اند و در آمار کارت‌های محصول شمرده نمی‌شوند. اتمام بازبینی به معنی عبور از گیت محصول نیست.
+
+| Status | Task | Owner | Depends on | Card |
+|---|---|---|---|---|
+| DONE | AUDIT-00-10-INDEX | AI | — | [AUDIT-00-10-INDEX](tasks/AUDIT-00-10-INDEX.md) |
+| READY | AUDIT-P00 | AI | AUDIT-00-10-INDEX | [AUDIT-P00](tasks/AUDIT-P00.md) |
+| TODO | AUDIT-P01 | AI | AUDIT-00-10-INDEX | [AUDIT-P01](tasks/AUDIT-P01.md) |
+| TODO | AUDIT-P02 | AI | AUDIT-00-10-INDEX | [AUDIT-P02](tasks/AUDIT-P02.md) |
+| TODO | AUDIT-P03 | AI | AUDIT-00-10-INDEX | [AUDIT-P03](tasks/AUDIT-P03.md) |
+| TODO | AUDIT-P04 | AI | AUDIT-00-10-INDEX | [AUDIT-P04](tasks/AUDIT-P04.md) |
+| TODO | AUDIT-P05 | AI | AUDIT-00-10-INDEX | [AUDIT-P05](tasks/AUDIT-P05.md) |
+| TODO | AUDIT-P06 | AI | AUDIT-00-10-INDEX | [AUDIT-P06](tasks/AUDIT-P06.md) |
+| TODO | AUDIT-P07 | AI | AUDIT-00-10-INDEX | [AUDIT-P07](tasks/AUDIT-P07.md) |
+| TODO | AUDIT-P08 | AI | AUDIT-00-10-INDEX | [AUDIT-P08](tasks/AUDIT-P08.md) |
+| TODO | AUDIT-P09 | AI | AUDIT-00-10-INDEX | [AUDIT-P09](tasks/AUDIT-P09.md) |
+| TODO | AUDIT-P10 | AI | AUDIT-00-10-INDEX | [AUDIT-P10](tasks/AUDIT-P10.md) |
+
 ## Taskهای فازی
 
 ### P00 — کنترل پروژه، Baseline، QA و Business Foundation
