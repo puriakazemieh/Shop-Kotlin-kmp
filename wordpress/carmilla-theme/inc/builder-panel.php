@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use Carmilla\Core\Builder\BuilderJobService;
+use Carmilla\Core\Builder\BuilderPreview;
 use Carmilla\Core\Builder\BuilderPairingService;
 
 add_action( 'admin_menu', function () {
@@ -76,10 +77,15 @@ function carmilla_theme_builder_handle_action( array $input ): array {
 			$res = BuilderPairingService::revoke_pairing();
 			return carmilla_theme_builder_map_result( $res, 'REVOKED', 'اتصال اپ‌ساز لغو شد.' );
 
+		case 'preview':
+			return BuilderPreview::preview( $input );
+
 		case 'submit_job':
 			$res = BuilderJobService::submit_job( [
 				'target'         => (string) ( $input['target'] ?? '' ),
 				'idempotencyKey' => (string) ( $input['idempotencyKey'] ?? '' ),
+				'features'       => array_key_exists( 'features', $input ) ? $input['features'] : [],
+				'channel'        => $input['channel'] ?? null,
 				'sourcePanel'    => 'theme-panel',
 			] );
 			return carmilla_theme_builder_map_result( $res, 'JOB_SUBMITTED', 'درخواست ساخت آزمایشی ثبت شد.' );
@@ -178,6 +184,10 @@ function carmilla_render_theme_builder_panel(): void {
 	echo '<div style="background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:16px;margin:12px 0">';
 	echo '<h2>' . esc_html__( 'هدف‌های ساخت (مطابق مجوز خرید و مانیفست)', 'carmilla' ) . '</h2>';
 	echo '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">';
+	echo '<p>این درخواست فقط آزمایشی است. تحویل iOS و Desktop غیرفعال است. وب مستقل به مجوز جداگانهٔ پروژه نیاز دارد.</p>';
+	if ( 'PREVIEW' === ( $notice['code'] ?? '' ) ) {
+		echo '<pre dir="ltr">' . esc_html( wp_json_encode( $notice['data'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) . '</pre>';
+	}
 	foreach ( [ 'android', 'ios', 'pwa', 'desktop' ] as $target ) {
 		$allowed = BuilderPairingService::is_builder_target_allowed( $target );
 		echo '<div style="border:1px solid #dcdcde;border-radius:6px;padding:12px">';
@@ -186,6 +196,7 @@ function carmilla_render_theme_builder_panel(): void {
 		echo '<form method="post" style="margin-top:8px">';
 		wp_nonce_field( 'carmilla_theme_builder_action', 'carmilla_theme_builder_nonce' );
 		echo '<input type="hidden" name="target" value="' . esc_attr( $target ) . '" />';
+		BuilderPreview::fields( $target, $allowed );
 		echo '<button type="submit" name="builder_op" value="submit_job" class="button button-primary" ' . disabled( ! $allowed, true, false ) . '>' . esc_html__( 'درخواست ساخت آزمایشی', 'carmilla' ) . '</button>';
 		echo '</form></div>';
 	}

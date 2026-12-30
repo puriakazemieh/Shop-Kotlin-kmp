@@ -46,12 +46,13 @@ P12-BUILDER-CODE-005
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P12 / BUILDER / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P12-BUILDER-CODE-004
+- Depends on: P04-WORDPRESS-GATE-037
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. مدل و پیش‌نمایش محلی برای آزمون صف در دسترس‌اند. تحویل کامل در 022 سنجیده می‌شود.
 - Blocks: P12-BUILDER-OPS-006
 - Requirement source: Master checklist row P12-BUILDER-CODE-005 و Source audit بخش BUILDER
 
@@ -67,7 +68,7 @@ duplicate build idempotent؛ stuck recovery
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P12-BUILDER-CODE-004
+- Dependencyها: P04-WORDPRESS-GATE-037
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
