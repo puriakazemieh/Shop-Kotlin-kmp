@@ -69,8 +69,8 @@
 | Status | Task | Owner | Depends on | Card |
 |---|---|---|---|---|
 | DONE | AUDIT-00-10-INDEX | AI | — | [AUDIT-00-10-INDEX](tasks/AUDIT-00-10-INDEX.md) |
-| READY | AUDIT-P00 | AI | AUDIT-00-10-INDEX | [AUDIT-P00](tasks/AUDIT-P00.md) |
-| TODO | AUDIT-P01 | AI | AUDIT-00-10-INDEX | [AUDIT-P01](tasks/AUDIT-P01.md) |
+| DONE | AUDIT-P00 | AI | AUDIT-00-10-INDEX | [AUDIT-P00](tasks/AUDIT-P00.md) |
+| READY | AUDIT-P01 | AI | AUDIT-00-10-INDEX | [AUDIT-P01](tasks/AUDIT-P01.md) |
 | TODO | AUDIT-P02 | AI | AUDIT-00-10-INDEX | [AUDIT-P02](tasks/AUDIT-P02.md) |
 | TODO | AUDIT-P03 | AI | AUDIT-00-10-INDEX | [AUDIT-P03](tasks/AUDIT-P03.md) |
 | TODO | AUDIT-P04 | AI | AUDIT-00-10-INDEX | [AUDIT-P04](tasks/AUDIT-P04.md) |
