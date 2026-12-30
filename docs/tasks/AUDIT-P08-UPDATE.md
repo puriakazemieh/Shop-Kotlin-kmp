@@ -1,6 +1,6 @@
 # AUDIT-P08-UPDATE
 
-- Status: READY
+- Status: DONE
 - Size: S
 - Depends on: AUDIT-PWA-MANIFEST
 - Scope: تمرین به‌روزرسانی و برگشت Service Worker و بررسی کش مسیرهای حساس روی هر دو نمایه
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-P08-UPDATE/summary.md
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/AUDIT-P08-UPDATE/summary.md)
+- Final status: DONE
