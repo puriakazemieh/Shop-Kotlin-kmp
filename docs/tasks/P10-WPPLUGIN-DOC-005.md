@@ -46,7 +46,7 @@ P10-WPPLUGIN-DOC-005
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P10 / WPPLUGIN / DOC
 - Priority/Risk/Size: P0/LOW / M
 - Owner: AI
@@ -118,7 +118,7 @@ clean-room tester طبق doc موفق
 - روش بازگشت کم‌خطر یا forward-fix پیش از تغییر ثبت شود.
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
-## Completion record
+## Completion record (historical)
 - Started at: 2026-09-06
 - Completed at: 2026-09-06
 - Changed files: docs/evidence/P10-WPPLUGIN-DOC-005/summary.md
@@ -127,3 +127,6 @@ clean-room tester طبق doc موفق
 - Evidence paths: docs/evidence/P10-WPPLUGIN-DOC-005/summary.md
 - Remaining risks/blockers: None
 - Final status: DONE
+
+## Completion record — 2026-12-30
+- [علت بازگشایی](../evidence/AUDIT-P10/summary.md) · TODO
