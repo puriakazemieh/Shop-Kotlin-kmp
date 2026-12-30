@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( __NAMESPACE__ . '\CourseEnrollmentRestController', false ) ) {
 
+require_once __DIR__ . '/CourseProject.php';
+
 /**
  * Canonical Shared REST Controller for Academy Enrollment & Progress.
  *
@@ -33,6 +35,7 @@ class CourseEnrollmentRestController {
 		}
 
 		self::$registered = true;
+		CourseProject::register();
 		$login            = [ self::class, 'require_login' ];
 
 		RestInfrastructure::register_route( '/api/admin/courses/(?P<id>\d+)/access/(?P<student>\d+)', [

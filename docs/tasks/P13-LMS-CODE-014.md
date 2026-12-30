@@ -46,12 +46,13 @@ P13-LMS-CODE-014
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / LMS / CODE
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P13-LMS-CODE-013
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. پیش‌نیاز تکمیل شده است. صدور گواهی در هستهٔ مشترک است.
 - Blocks: P13-LMS-CODE-015
 - Requirement source: Master checklist row P13-LMS-CODE-014 و Source audit بخش LMS
 
@@ -71,6 +72,7 @@ P13-LMS-CODE-014
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/** طبق قرارداد محصولات مستقل
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**

@@ -66,12 +66,6 @@ class Carmilla_Bridge_Academy_Controller {
 			register_rest_route( $ns, '/api/academy/courses/(?P<id>\d+)/quiz/submit', array( 'methods' => 'POST', 'callback' => array( $this, 'submit_quiz' ), 'permission_callback' => $login ) );
 		}
 		register_rest_route( $ns, '/api/academy/courses/(?P<id>\d+)/mark-update-seen', array( 'methods' => 'POST', 'callback' => array( $this, 'mark_update_seen' ), 'permission_callback' => $login ) );
-		register_rest_route( $ns, '/api/academy/courses/(?P<id>\d+)/project', array(
-			array( 'methods' => 'GET', 'callback' => array( $this, 'my_project' ), 'permission_callback' => $login ),
-			array( 'methods' => 'POST', 'callback' => array( $this, 'submit_project_file' ), 'permission_callback' => $login ),
-		) );
-		register_rest_route( $ns, '/api/academy/courses/(?P<id>\d+)/project/link', array( 'methods' => 'POST', 'callback' => array( $this, 'submit_project_link' ), 'permission_callback' => $login ) );
-		register_rest_route( $ns, '/api/academy/courses/(?P<id>\d+)/project/peers', array( 'methods' => 'GET', 'callback' => array( $this, 'peer_submissions' ), 'permission_callback' => $login ) );
 		register_rest_route( $ns, '/api/academy/courses/(?P<id>\d+)/refund-request', array( 'methods' => 'POST', 'callback' => array( $this, 'refund_request' ), 'permission_callback' => $login ) );
 		register_rest_route( $ns, '/api/academy/refund-requests/mine', array( 'methods' => 'GET', 'callback' => array( $this, 'refund_mine' ), 'permission_callback' => $login ) );
 
@@ -87,9 +81,13 @@ class Carmilla_Bridge_Academy_Controller {
 			array( 'methods' => 'POST', 'callback' => array( $this, 'create_lesson_question' ), 'permission_callback' => $login ),
 		) );
 
+		$can_comment = static function ( $request ) {
+			return class_exists( '\Carmilla\Core\Academy\CourseProject' )
+				&& \Carmilla\Core\Academy\CourseProject::may_comment( (int) $request->get_url_params()['sid'] );
+		};
 		register_rest_route( $ns, '/api/academy/project/(?P<sid>\d+)/comments', array(
-			array( 'methods' => 'GET', 'callback' => array( $this, 'peer_comments' ), 'permission_callback' => $login ),
-			array( 'methods' => 'POST', 'callback' => array( $this, 'add_peer_comment' ), 'permission_callback' => $login ),
+			array( 'methods' => 'GET', 'callback' => array( $this, 'peer_comments' ), 'permission_callback' => $can_comment ),
+			array( 'methods' => 'POST', 'callback' => array( $this, 'add_peer_comment' ), 'permission_callback' => $can_comment ),
 		) );
 
 		if ( ! class_exists( '\Carmilla\Core\Academy\CourseQuizRestController' ) ) {
@@ -604,115 +602,16 @@ class Carmilla_Bridge_Academy_Controller {
 		return carmilla_bridge_response( self::placement_level( $total ) );
 	}
 
-	// ---- project assessment (option-backed submissions) ---------------------
-
-	private function submissions(): array {
-		$s = get_option( 'cb_submissions', array() );
-		return is_array( $s ) ? $s : array();
-	}
-
-	private function submission_dto( array $s ): array {
-		return array(
-			'id'             => (int) $s['id'],
-			'courseId'       => (int) $s['courseId'],
-			'userId'         => (int) $s['userId'],
-			'fileUrl'        => (string) $s['fileUrl'],
-			'note'           => $s['note'] ?? null,
-			'status'         => (string) ( $s['status'] ?? 'PENDING' ),
-			'mentorFeedback' => $s['mentorFeedback'] ?? null,
-			'submittedAt'    => (string) ( $s['submittedAt'] ?? gmdate( 'c' ) ),
-			'reviewedAt'     => $s['reviewedAt'] ?? null,
-			'userName'       => $s['userName'] ?? null,
-		);
-	}
-
-	private function store_submission( int $course_id, int $uid, string $file_url, $note ) {
-		$all = $this->submissions();
-		// One submission per user per course (upsert).
-		foreach ( $all as &$s ) {
-			if ( (int) $s['courseId'] === $course_id && (int) $s['userId'] === $uid ) {
-				$s['fileUrl']     = $file_url;
-				$s['note']        = $note;
-				$s['status']      = 'PENDING';
-				$s['submittedAt'] = gmdate( 'c' );
-				update_option( 'cb_submissions', $all, false );
-				return $s;
-			}
-		}
-		unset( $s );
-		$seq   = (int) get_option( 'cb_submission_seq', 0 ) + 1;
-		update_option( 'cb_submission_seq', $seq, false );
-		$entry = array(
-			'id' => $seq, 'courseId' => $course_id, 'userId' => $uid, 'fileUrl' => $file_url,
-			'note' => $note, 'status' => 'PENDING', 'mentorFeedback' => null,
-			'submittedAt' => gmdate( 'c' ), 'reviewedAt' => null, 'userName' => wp_get_current_user()->display_name,
-		);
-		$all[] = $entry;
-		update_option( 'cb_submissions', $all, false );
-		return $entry;
-	}
-
-	public function submit_project_link( WP_REST_Request $request ): WP_REST_Response {
-		$id  = (int) $request['id'];
-		$body = $request->get_json_params();
-		$url  = esc_url_raw( (string) ( $body['fileUrl'] ?? '' ) );
-		if ( ! $url ) {
-			return carmilla_bridge_error( 'لینکِ فایل نامعتبر است', 400, 'INVALID_URL', 'api/academy' );
-		}
-		return carmilla_bridge_response( $this->submission_dto( $this->store_submission( $id, get_current_user_id(), $url, isset( $body['note'] ) ? sanitize_text_field( (string) $body['note'] ) : null ) ), 201 );
-	}
-
-	public function submit_project_file( WP_REST_Request $request ): WP_REST_Response {
-		$id = (int) $request['id'];
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- REST endpoint authenticated via permission_callback.
-		if ( empty( $_FILES['file'] ) ) {
-			return carmilla_bridge_error( 'فایل ارسال نشد', 400, 'NO_FILE', 'api/academy' );
-		}
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/media.php';
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-		$attachment_id = media_handle_upload( 'file', 0 );
-		if ( is_wp_error( $attachment_id ) ) {
-			return carmilla_bridge_error( 'آپلود ناموفق بود', 400, 'UPLOAD_FAILED', 'api/academy' );
-		}
-		$url  = wp_get_attachment_url( $attachment_id );
-		$note = $request->get_param( 'note' );
-		return carmilla_bridge_response( $this->submission_dto( $this->store_submission( $id, get_current_user_id(), (string) $url, $note ? sanitize_text_field( (string) $note ) : null ) ), 201 );
-	}
-
-	public function my_project( WP_REST_Request $request ): WP_REST_Response {
-		$id  = (int) $request['id'];
-		$uid = get_current_user_id();
-		foreach ( $this->submissions() as $s ) {
-			if ( (int) $s['courseId'] === $id && (int) $s['userId'] === $uid ) {
-				return carmilla_bridge_response( array( 'found' => true, 'submission' => $this->submission_dto( $s ) ) );
-			}
-		}
-		return carmilla_bridge_response( array( 'found' => false, 'submission' => null ) );
-	}
-
-	public function peer_submissions( WP_REST_Request $request ): WP_REST_Response {
-		$id  = (int) $request['id'];
-		$uid = get_current_user_id();
-		$out = array();
-		foreach ( $this->submissions() as $s ) {
-			if ( (int) $s['courseId'] === $id && (int) $s['userId'] !== $uid && ( $s['status'] ?? '' ) === 'APPROVED' ) {
-				$out[] = $this->submission_dto( $s );
-			}
-		}
-		return carmilla_bridge_response( $out );
-	}
-
 	// ---- peer comments (option-backed by submission id) ---------------------
 
 	public function peer_comments( WP_REST_Request $request ): WP_REST_Response {
-		$sid  = (int) $request['sid'];
+		$sid  = (int) $request->get_url_params()['sid'];
 		$list = (array) get_option( "cb_peer_comments_$sid", array() );
 		return carmilla_bridge_response( array_values( $list ) );
 	}
 
 	public function add_peer_comment( WP_REST_Request $request ): WP_REST_Response {
-		$sid     = (int) $request['sid'];
+		$sid     = (int) $request->get_url_params()['sid'];
 		$comment = sanitize_text_field( (string) ( $request->get_json_params()['comment'] ?? '' ) );
 		if ( $comment === '' ) {
 			return carmilla_bridge_error( 'متنِ نقد خالی است', 400, 'EMPTY', 'api/academy/project' );
