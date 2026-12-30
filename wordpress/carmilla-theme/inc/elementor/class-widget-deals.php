@@ -88,7 +88,7 @@ class Carmilla_El_Deals extends Carmilla_El_Widget {
 					if ( ! $p ) {
 						continue;
 					}
-					$reg  = (float) $p->get_regular_price();
+					$reg  = (float) wc_get_price_to_display( $p, array( 'price' => (float) $p->get_regular_price() ) );
 					$sale = (float) wc_get_price_to_display( $p );
 					$off  = ( $reg > 0 && $sale < $reg ) ? round( ( ( $reg - $sale ) / $reg ) * 100 ) : 0;
 					$pimg = get_the_post_thumbnail_url( $pid, 'woocommerce_thumbnail' );
@@ -100,10 +100,8 @@ class Carmilla_El_Deals extends Carmilla_El_Widget {
 						<div style="font-size:12px;font-weight:500;color:var(--ink);height:34px;overflow:hidden;line-height:1.5;"><?php echo esc_html( $p->get_name() ); ?></div>
 						<div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
 							<div>
-								<div style="font-size:11px;color:var(--ink-soft);text-decoration:line-through;"><?php echo esc_html( carmilla_dc_num( $reg ) ); ?></div>
-								<div style="font-size:13px;font-weight:800;color:var(--ink);"><?php echo esc_html( carmilla_dc_num( $sale ) ); ?></div>
+								<div style="font-size:13px;font-weight:800;color:var(--ink);"><?php echo wp_kses_post( $p->get_price_html() ); ?></div>
 							</div>
-							<div style="font-size:9px;color:var(--ink-soft);">تومان</div>
 						</div>
 					</a>
 				<?php endforeach; ?>

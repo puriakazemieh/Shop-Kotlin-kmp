@@ -97,7 +97,6 @@ function carmilla_dc_product_card( $product ) {
 
 	$reg  = (float) $product->get_regular_price();
 	$sale = (float) $product->get_sale_price();
-	$price = (float) wc_get_price_to_display( $product );
 	$has_off = $product->is_on_sale() && $reg > 0 && $sale > 0 && $sale < $reg;
 	$off_pct = $has_off ? round( ( ( $reg - $sale ) / $reg ) * 100 ) : 0;
 
@@ -143,8 +142,7 @@ function carmilla_dc_product_card( $product ) {
 			<?php else : ?><div style="height:9px"></div><?php endif; ?>
 			<div style="display:flex;align-items:flex-end;justify-content:space-between;">
 				<div>
-					<?php if ( $has_off ) : ?><div style="font-size:11px;color:var(--ink-soft);text-decoration:line-through;"><?php echo esc_html( carmilla_dc_num( $reg ) ); ?></div><?php endif; ?>
-					<div style="font-size:15px;font-weight:800;color:var(--ink);"><?php echo esc_html( carmilla_dc_num( $price ) ); ?> <span style="font-size:10px;font-weight:500;color:var(--ink-soft);">تومان</span></div>
+					<div style="font-size:15px;font-weight:800;color:var(--ink);"><?php echo wp_kses_post( $product->get_price_html() ); ?></div>
 				</div>
 				<?php if ( $in_stock ) : ?>
 				<a href="<?php echo $add_url; // phpcs:ignore ?>" aria-label="<?php echo esc_attr( sprintf( __( 'افزودن %s به سبد خرید', 'carmilla' ), $name ) ); ?>" style="position:relative;z-index:3;width:34px;height:34px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent);flex-shrink:0;">

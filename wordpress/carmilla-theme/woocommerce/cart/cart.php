@@ -16,18 +16,8 @@ do_action( 'woocommerce_before_cart' );
 
 $cart     = WC()->cart;
 $items    = $cart->get_cart();
-$totals   = $cart->get_totals();
 $cart_url = wc_get_cart_url();
 
-/* estimated savings: sum of (regular - active) * qty across the cart */
-$saved = 0.0;
-foreach ( $items as $ci ) {
-	$p = $ci['data'];
-	if ( $p && $p->is_on_sale() ) {
-		$saved += ( (float) wc_get_price_to_display( $p, array( 'price' => $p->get_regular_price() ) ) - (float) wc_get_price_to_display( $p ) ) * $ci['quantity'];
-	}
-}
-$ship_total = (float) $totals['shipping_total'];
 ?>
 <div style="animation:fadeUp .35s both;padding-top:20px;">
 	<h1 style="font-size:clamp(20px,3vw,26px);font-weight:800;margin:0 0 20px;letter-spacing:-.5px;">سبد خرید</h1>
@@ -50,7 +40,6 @@ $ship_total = (float) $totals['shipping_total'];
 						if ( ! $product || ! $product->exists() || $ci['quantity'] <= 0 ) { continue; }
 						$permalink = $product->is_visible() ? $product->get_permalink( $ci ) : '';
 						$img       = $product->get_image_id() ? wp_get_attachment_image_url( $product->get_image_id(), 'woocommerce_thumbnail' ) : '';
-						$line      = (float) $ci['line_total'] + (float) $ci['line_tax'];
 						$meta      = wc_get_formatted_cart_item_data( $ci, true );
 						?>
 						<div style="display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:13px;">
@@ -70,7 +59,7 @@ $ship_total = (float) $totals['shipping_total'];
 											<input type="number" name="cart[<?php echo esc_attr( $key ); ?>][qty]" value="<?php echo esc_attr( $ci['quantity'] ); ?>" min="0" inputmode="numeric" style="width:56px;height:34px;text-align:center;font-weight:700;font-size:14px;border:none;background:transparent;color:var(--ink);font-family:inherit;">
 										<?php endif; ?>
 									</div>
-									<div style="font-size:15px;font-weight:800;"><?php echo esc_html( carmilla_dc_num( $line ) ); ?> <span style="font-size:10px;font-weight:500;color:var(--ink-soft);">تومان</span></div>
+									<div style="font-size:15px;font-weight:800;"><?php echo wp_kses_post( $cart->get_product_subtotal( $product, $ci['quantity'] ) ); ?></div>
 								</div>
 							</div>
 						</div>
@@ -83,11 +72,12 @@ $ship_total = (float) $totals['shipping_total'];
 
 				<div class="sticky-col" style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;position:sticky;top:120px;">
 					<div style="font-size:16px;font-weight:800;margin-bottom:16px;">خلاصه سفارش</div>
-					<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-bottom:11px;"><span>قیمت کالاها</span><span style="color:var(--ink);font-weight:600;"><?php echo esc_html( carmilla_dc_num( $totals['subtotal'] ) ); ?> تومان</span></div>
-					<?php if ( $saved > 0 ) : ?><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-bottom:11px;"><span>سود شما از خرید</span><span style="color:var(--sale);font-weight:700;">−<?php echo esc_html( carmilla_dc_num( $saved ) ); ?> تومان</span></div><?php endif; ?>
-					<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-bottom:11px;"><span>هزینه ارسال</span><span style="color:var(--ok);font-weight:700;"><?php echo $ship_total > 0 ? esc_html( carmilla_dc_num( $ship_total ) . ' تومان' ) : 'رایگان'; ?></span></div>
+					<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-bottom:11px;"><span>قیمت کالاها</span><span style="color:var(--ink);font-weight:600;"><?php echo wp_kses_post( $cart->get_cart_subtotal() ); ?></span></div>
+					<?php if ( $cart->needs_shipping() ) : ?>
+					<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-bottom:11px;"><span>هزینه ارسال</span><span style="color:var(--ok);font-weight:700;"><?php echo $cart->show_shipping() && $cart->get_shipping_total() > 0 ? wp_kses_post( $cart->get_cart_shipping_total() ) : 'بررسی در تسویه حساب'; ?></span></div>
+					<?php endif; ?>
 					<?php foreach ( $cart->get_applied_coupons() as $code ) : ?>
-						<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--accent);margin-bottom:11px;"><span>تخفیف کد (<?php echo esc_html( $code ); ?>)</span><span style="font-weight:700;">−<?php echo esc_html( carmilla_dc_num( $cart->get_coupon_discount_amount( $code ) ) ); ?> تومان</span></div>
+						<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--accent);margin-bottom:11px;"><span>تخفیف کد (<?php echo esc_html( $code ); ?>)</span><span style="font-weight:700;">−<?php echo wp_kses_post( wc_price( $cart->get_coupon_discount_amount( $code, ! $cart->display_prices_including_tax() ) ) ); ?></span></div>
 					<?php endforeach; ?>
 
 					<?php if ( wc_coupons_enabled() ) : ?>
@@ -98,9 +88,8 @@ $ship_total = (float) $totals['shipping_total'];
 					<?php endif; ?>
 
 					<div style="height:1px;background:var(--line);margin:15px 0;"></div>
-					<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><span style="font-size:14px;font-weight:700;">مبلغ قابل پرداخت</span><span style="font-size:18px;font-weight:800;"><?php echo esc_html( carmilla_dc_num( $totals['total'] ) ); ?> <span style="font-size:11px;font-weight:500;color:var(--ink-soft);">تومان</span></span></div>
+					<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><span style="font-size:14px;font-weight:700;">جمع فعلی سبد</span><span style="font-size:18px;font-weight:800;"><?php echo wp_kses_post( $cart->get_total() ); ?></span></div>
 					<a href="<?php echo esc_url( wc_get_checkout_url() ); ?>" style="display:block;background:var(--accent);color:#fff;font-weight:700;font-size:15px;padding:15px;border-radius:14px;text-align:center;">ادامه فرایند خرید</a>
-					<div style="display:flex;align-items:center;gap:7px;justify-content:center;margin-top:14px;font-size:11px;color:var(--ink-soft);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11V7a7 7 0 0114 0v4 M4 11h16v10H4z"/></svg> پرداخت امن و رمزنگاری‌شده</div>
 				</div>
 			</div>
 		</form>

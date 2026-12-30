@@ -29,17 +29,17 @@ class Carmilla_El_Hero extends Carmilla_El_Widget {
 		$this->add_control( 'badge', array(
 			'label'   => __( 'نشان بالا', 'carmilla' ),
 			'type'    => \Elementor\Controls_Manager::TEXT,
-			'default' => 'کالکشن جدید رسید ✦',
+			'default' => 'فروشگاه',
 		) );
 		$this->add_control( 'title', array(
 			'label'   => __( 'عنوان', 'carmilla' ),
 			'type'    => \Elementor\Controls_Manager::TEXTAREA,
-			'default' => "جدیدترین‌ها\nبا تخفیف ویژه",
+			'default' => "جدیدترین‌های فروشگاه",
 		) );
 		$this->add_control( 'subtitle', array(
 			'label'   => __( 'زیرعنوان', 'carmilla' ),
 			'type'    => \Elementor\Controls_Manager::TEXTAREA,
-			'default' => 'برترین محصولات فصل را با ارسال رایگان سفارش دهید.',
+			'default' => 'مشخصات و قیمت محصولات را پیش از خرید بررسی کنید.',
 		) );
 		$this->add_control( 'btn1_text', array(
 			'label'   => __( 'دکمه اصلی', 'carmilla' ),

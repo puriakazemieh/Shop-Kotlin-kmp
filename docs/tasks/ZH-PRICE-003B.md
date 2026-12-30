@@ -1,6 +1,6 @@
 # ZH-PRICE-003B
 
-- Status: READY
+- Status: DONE
 - Parent: ZH-QA-003
 - Size: M
 - Owner: AI
@@ -9,3 +9,8 @@
 - Acceptance: تست قیمت روی محصول و سبد با واحد فروشگاه، بررسی نبود وعده ثابت و صحت ZIP
 - Evidence: docs/evidence/ZH-PRICE-003B/summary.md
 - محیط محلی و داده ساختگی، بدون تغییر گیت، استثنا یا انتشار.
+
+## Completion record
+
+- 2026-12-30 · [آزمون و محدودیت‌ها](../evidence/ZH-PRICE-003B/summary.md)
+- Final status: DONE
