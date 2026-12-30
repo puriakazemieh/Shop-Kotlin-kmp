@@ -2,6 +2,7 @@
 namespace Carmilla\Core\Commerce;
 
 use Carmilla\Core\Adapter\WooCommerceAdapter;
+use Carmilla\Core\Payment\PaymentPolicyRouter;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -548,6 +549,35 @@ class CartOrderService {
 		return [ $p, $owner, $product_id ];
 	}
 
+	/** Resolve only product metadata. A cart line is not proof of Play eligibility. */
+	private static function checkout_kind( $variant, $owner ): string {
+		if ( ! $owner || ! class_exists( PaymentPolicyRouter::class ) ) {
+			return 'unknown';
+		}
+		$kind = 'physical';
+		foreach ( $variant === $owner ? [ $variant ] : [ $variant, $owner ] as $product ) {
+			if ( $product->is_downloadable() ) {
+				return 'digital';
+			}
+			$raw = strtolower( trim( (string) $product->get_meta( '_carmilla_item_kind', true ) ) );
+			$type = PaymentPolicyRouter::normalize_item_kind( $raw );
+			if ( 'digital' === $type ) {
+				return 'digital';
+			}
+			if ( 'live' === $type ) {
+				$eligible = 'yes' === $product->get_meta( '_carmilla_live_1to1_no_replay', true );
+				if ( 'unknown' !== $kind && 'live' !== $kind ) {
+					$kind = $eligible ? 'live_1to1_no_replay' : 'live';
+				}
+			} elseif ( '' !== $raw && 'physical' !== $raw ) {
+				$kind = 'unknown';
+			} elseif ( $product->is_virtual() ) {
+				return 'digital';
+			}
+		}
+		return $kind;
+	}
+
 	/**
 	 * @param array<string, mixed> $line
 	 * @return array<string, mixed>|null
@@ -597,6 +627,7 @@ class CartOrderService {
 			'availableQty'   => $avail,
 			'savedForLater'  => (bool) ( $line['saved'] ?? false ),
 			'active'         => ( $owner ? 'publish' === $owner->get_status() : true ) && $variant->is_in_stock(),
+			'itemKind'       => self::checkout_kind( $variant, $owner ),
 			'lineTotal'      => $price * $qty,
 		];
 	}
