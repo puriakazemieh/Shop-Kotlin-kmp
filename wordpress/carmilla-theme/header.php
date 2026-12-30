@@ -93,7 +93,22 @@ if ( function_exists( 'get_terms' ) && function_exists( 'wc_get_page_permalink' 
 			</div>
 		</div>
 
-		<?php if ( $navcats ) : ?>
+		<?php if ( has_nav_menu( 'primary' ) ) : ?>
+		<nav class="dc-primary" aria-label="<?php esc_attr_e( 'منوی اصلی', 'carmilla' ); ?>">
+			<details>
+				<summary><?php esc_html_e( 'منوی اصلی', 'carmilla' ); ?></summary>
+				<?php
+				wp_nav_menu( array(
+					'theme_location' => 'primary',
+					'container'      => false,
+					'fallback_cb'    => false,
+					'menu_class'     => 'dc-primary-list',
+					'depth'          => 0,
+				) );
+				?>
+			</details>
+		</nav>
+		<?php elseif ( $navcats ) : ?>
 		<nav aria-label="<?php esc_attr_e( 'دسته‌بندی محصولات', 'carmilla' ); ?>" class="noscroll" style="max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:0 clamp(14px,4vw,28px) 10px;overflow-x:auto;">
 			<?php foreach ( $navcats as $c ) : ?>
 				<a href="<?php echo esc_url( $c['url'] ); ?>" style="font-size:13px;font-weight:600;color:var(--ink-soft);white-space:nowrap;padding:3px 0;"><?php echo esc_html( $c['name'] ); ?></a>

@@ -43,3 +43,22 @@ body.admin-bar .dc-header { top: 32px; }
 
 /* Links inherit the design ink colour (templates use <a> around card markup). */
 .dc-root a { color: inherit; text-decoration: none; }
+
+/* Keep the entire assigned tree reachable without hover or client scripts. */
+.dc-primary { max-width: 1240px; margin-inline: auto; padding-inline: 1rem; }
+.dc-primary summary, .dc-primary a {
+  cursor: pointer;
+  padding-block: .75rem;
+  overflow-wrap: anywhere;
+}
+.dc-primary :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.dc-primary .dc-primary-list {
+  max-height: 45vh;
+  overflow: auto;
+  padding: .25rem;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.dc-primary ul { list-style: none; padding-inline-start: 1rem; }
+.dc-primary a { display: block; }
