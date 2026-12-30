@@ -1301,7 +1301,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [ ] | `P12-BUILDER-CODE-012` | BOTH | P0/HIGH | ماتریس سازگاری template، kernel، backend و target | ناسازگاری قبل از enqueue fail شود؛ ماتریس Theme-only/Plugin-only/both و SPRING جدا؛ client release ceiling رعایت شود. |
 | [x] | [`P12-BUILDER-OPS-013`](evidence/P12-BUILDER-OPS-013/summary.md) | BOTH | P0/HIGH | template update/canary/rollback و rebuild policy | previous template reproducible |
 | [ ] | `P12-BUILDER-BIZ-014` | HUMAN | P1/MEDIUM | حقوق استفاده، اعتبار build و تمدید هر محصول | پایان اعتبار ساخت اپ تحویل‌شده یا داده سایت را خودکار حذف نکند؛ upgrade/transfer/refund و اثر هر حالت قابل پیش‌بینی باشد. |
-| [ ] | `P12-BUILDER-OPS-015` | BOTH | P0/HIGH | metrics/alert/cost/queue SLO و incident runbook | synthetic failed job alert |
+| [x] | [`P12-BUILDER-OPS-015`](evidence/P12-BUILDER-OPS-015/summary.md) | BOTH | P0/HIGH | metrics/alert/cost/queue SLO و incident runbook | synthetic failed job alert |
 | [ ] | `P12-QA-AUTO-016` | AI | P0/HIGH | آزمون قرارداد و build واقعی Android/Web/PWA | fake success جای APK/AAB یا distribution واقعی ننشیند؛ درخواست از هر دو host مستقل همان قرارداد را پاس کند؛ log redacted. |
 | [ ] | `P12-QA-MANUAL-022` | HUMAN | P0/HIGH | تحویل واقعی اپ‌ساز از هر دو محصول مستقل | کجا: پنل App Builder هر میزبان و دستگاه Android/مرورگر. چگونه: خرید مجاز→branding→build→download→install، سپس هدف غیرمجاز/retry. موفقیت: artifact صحیح سایت و برند، منع هدف نخریده، یک job؛ شواهد و تأیید انسانی. |
 | [ ] | `P12-STOREFRONT-DESIGN-023` | BOTH | P0/HIGH | پذیرش artifact واقعی برای برابری طراحی فروشگاه | پیاده‌سازی P04 را در Theme/PWA/Android build‌شده با golden screenshot و داده مشترک Woo/REST می‌پذیرد؛ contract جدید در P12 ساخته نمی‌شود. |
