@@ -1,0 +1,88 @@
+BUILD SUCCESSFUL in 17m
+395 actionable tasks: 64 executed, 331 up-to-date
+No errors detected in compressed data of .artifacts/web/Carmilla-web-98061540.zip.
+5761ed2726f699f043fb000aa10f7d57c37cb4e5f2666abdac59b1996a2eebf7  .artifacts/web/Carmilla-web-98061540.zip
+216c0bb78d708425c6259f2224efd741f28f25f2fa4a649b402d83b5ee38f107  composeApp/build/dist/js/productionExecutable/composeApp.js
+90ad5dafa1eee948464a2fce5b3a13f31662ee3cae9d7f722326d7a8d05f8cb8  composeApp/build/dist/js/productionExecutable/pwa-bootstrap.js
+95223cc1e2d632263cfdc7ea14023f57ed637ddd4f12c8ea6344b3f5af534c8d  composeApp/build/dist/js/productionExecutable/sw-spring.js
+ZIP 63/63 files byte-identical
+216c0bb78d708425c6259f2224efd741f28f25f2fa4a649b402d83b5ee38f107  composeApp/build/dist/js/productionExecutable/composeApp.js
+wp 192 PASS
+wp 512 PASS
+spring 192 PASS
+spring 512 PASS
+wp []
+spring []
+/offline.html 200
+/icon-192.png 200
+/app-config-wp.json 200
+/sw-wp.js 200
+PASS 159.0.8154.113 http://127.0.0.1:18771/?utm_source=smoke
+1080 admin/orders PASS 159.0.8154.113
+1080 checkout PASS 159.0.8154.113
+390 admin/orders PASS 159.0.8154.113
+390 checkout PASS 159.0.8154.113
+PASS
+AUDIT-P10-NAV-A11Y/key-test.cjs
+1200 [ 'خانه', 'جستجو', 'پروفایل' ]
+1200 Tab 1 null
+1200 Tab 2 خانه
+1200 Tab 3 جستجو
+1200 Tab 4 پروفایل
+focus [ 'BODY', 'INPUT' ]
+390 [ 'خانه', 'جستجو', 'پروفایل' ]
+390 Tab 1 null
+390 Tab 2 خانه
+390 Tab 3 جستجو
+390 Tab 4 پروفایل
+focus [ 'BODY', 'INPUT' ]
+AUDIT-P08-SPRING-BOOT/profiles.cjs
+spring academy /api/v1/manifest login and reload PASS
+wp carmila /wp-json/carmilla/v1/client-manifest login and reload PASS
+AUDIT-P08-OFFLINE-ROOT/root-offline.cjs
+wp 7 activated
+wp root, index, public fallback, POST 503, online return PASS
+spring 7 activated
+spring root, index, public fallback, POST 503, online return PASS
+AUDIT-P08-UPDATE/update-check.cjs
+wp v13 PASS prompts 0 reloads 0
+wp v13-qa PASS prompts 1 reloads 1
+wp v13 PASS prompts 2 reloads 2
+spring v9 PASS prompts 0 reloads 0
+spring v9-qa PASS prompts 1 reloads 1
+spring v9 PASS prompts 2 reloads 2
+P08-PWA-CODE-011/push-cdp.cjs
+wp both browser notifications verified
+wp denied, local push, safe targets, empty unsubscribe PASS
+spring both browser notifications verified
+spring denied, local push, safe targets, empty unsubscribe PASS
+✔ wp notification uses generic copy and opens only a known app route (2.416791ms)
+✔ spring notification uses generic copy and opens only a known app route (1.341208ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43.808583
+Syntax OK
+HTTP/1.1 200 OK
+Content-Security-Policy: frame-ancestors 'none';
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+159.0.8154.113 PASS direct, unprotected iframe allowed, HTTPS proxy iframe denied by CSP
+wp no enrollment on load or denial
+wp registered once, HTTP 201
+wp generic notification, browser and tenant removal, HTTP 410
+wp contact route after reload PASS
+spring no enrollment on load or denial
+spring registered once, HTTP 201
+spring generic notification, browser and tenant removal, HTTP 410
+spring contact route after reload PASS
+## PWA fixture regression
+Owner for retry failures: PWA maintainers (P09-QA-AUTO-002)
+endbrowser1.json {'expected': 32, 'unexpected': 0, 'flaky': 0, 'skipped': 4}
+endbrowser2.json {'expected': 32, 'unexpected': 0, 'flaky': 0, 'skipped': 4}
+Change in unexpected outcomes: 0

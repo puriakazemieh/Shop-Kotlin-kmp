@@ -1,6 +1,6 @@
 # AUDIT-00-10-DIST
 
-- Status: READY
+- Status: DONE
 - Size: S
 - Depends on: AUDIT-P04-EDITOR, P10-PWA-A11Y-022, P08-PWA-CODE-011
 - Scope: بازآزمایی توزیع کامل پس از اصلاح مسیر اعلان و فوکوس، تطبیق گزارش‌های فازهای ۰۰ تا ۱۰
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-00-10-DIST/summary.md
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/AUDIT-00-10-DIST/summary.md)
+- Final status: DONE

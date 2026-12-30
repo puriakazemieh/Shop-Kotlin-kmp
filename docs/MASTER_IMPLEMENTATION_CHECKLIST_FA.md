@@ -1,6 +1,6 @@
 # چک‌لیست اجرایی مادر Carmilla
 
-> بازآزمایی ۳۰ دسامبر فازهای ۰۰ تا ۱۰ شامل ۵۱۴ کارت بسته و [۲۹ کارت باز](evidence/P10-PWA-A11Y-022/open.md) است. [گیت فعلی Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) رد شده است. گیت‌های تاریخی برای عرضهٔ فعلی کافی نیستند. [ماتریس سازگاری](PRODUCT_COMPATIBILITY_FA.md)
+> [بازآزمایی ۳۰ دسامبر فازهای ۰۰ تا ۱۰](evidence/AUDIT-00-10-DIST/summary.md) شامل ۵۱۴ کارت بسته و [۲۹ کارت باز](evidence/P10-PWA-A11Y-022/open.md) است. [گیت فعلی Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) رد شده است. گیت‌های تاریخی برای عرضهٔ فعلی کافی نیستند. [ماتریس سازگاری](PRODUCT_COMPATIBILITY_FA.md)
 
 > بازنگری فعال: ۶ سپتامبر ۲۰۲۶ — [تعریف محصولات مستقل](INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md) مرجع کارهای باقی‌مانده‌اند. جدول‌های این سند با صف همگام شده‌اند؛ checkboxهای تاریخی بدون مدرک جدید تیک نخورده‌اند. فصل «صف شروع دقیق» در انتهای نسخه قدیمی تاریخی است؛ اولین READY فقط از docs/tasks.md خوانده شود.
 >
