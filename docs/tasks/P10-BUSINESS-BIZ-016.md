@@ -126,3 +126,6 @@ RACI/contract draft/test kit
 - Evidence paths: docs/evidence/P10-BUSINESS-BIZ-016/summary.md
 - Remaining risks/blockers: Awaiting partner pilot sign-off
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-BUSINESS-BIZ-016/summary.md)
+- Final status: AWAITING_MANUAL_QA
