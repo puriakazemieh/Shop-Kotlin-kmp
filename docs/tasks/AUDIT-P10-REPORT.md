@@ -1,6 +1,6 @@
 # AUDIT-P10-REPORT
 
-- Status: READY
+- Status: DONE
 - Size: XS
 - Depends on: AUDIT-P10-COMMERCE
 - Scope: اصلاح شمارش شکست در تست وردپرس 043 و کنترل پیش‌نیاز تست
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-P10-REPORT/summary.md
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/AUDIT-P10-REPORT/summary.md)
+- Final status: DONE
