@@ -46,12 +46,13 @@ P13-QA-MANUAL-022
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / QA / MANUAL
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P13-QA-AUTO-021
+- Depends on: P13-QA-AUTO-021A, P13-LMS-CODE-015
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آزمون نصب مستقل سایت نیازی به تکمیل تطبیق HTTP سرور دیگر ندارد. 021 در گیت باقی است.
 - Blocks: P13-QA-MANUAL-023
 - Requirement source: Master checklist row P13-QA-MANUAL-022 و Source audit بخش QA
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +69,7 @@ P13-QA-MANUAL-022
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P13-QA-AUTO-021
+- Dependencyها: P13-QA-AUTO-021A, P13-LMS-CODE-015
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
