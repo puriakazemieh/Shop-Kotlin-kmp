@@ -1,0 +1,8 @@
+wp no enrollment on load or denial
+wp registered once, HTTP 201
+wp generic notification, browser and tenant removal, HTTP 410
+wp contact route after reload PASS
+spring no enrollment on load or denial
+spring registered once, HTTP 201
+spring generic notification, browser and tenant removal, HTTP 410
+spring contact route after reload PASS
