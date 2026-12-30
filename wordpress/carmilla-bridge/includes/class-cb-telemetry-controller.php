@@ -14,14 +14,37 @@ class Carmilla_Bridge_Telemetry_Controller {
 	}
 	public function capture( WP_REST_Request $request ) {
 		$body = $request->get_json_params();
-		if ( ! is_array( $body ) || empty( $body['consent'] ) || ! in_array( $body['name'] ?? '', self::EVENTS, true ) ) {
+		if ( ! is_array( $body ) || true !== ( $body['consent'] ?? null ) || ! in_array( $body['name'] ?? '', self::EVENTS, true ) ) {
 			return new WP_Error( 'cb_telemetry_rejected', 'Telemetry event rejected.', array( 'status' => 400 ) );
 		}
-		$client = sanitize_key( (string) ( $body['client'] ?? '' ) );
-		$tenant = sanitize_key( (string) ( $body['tenantId'] ?? '' ) );
-		if ( ! in_array( $client, array( 'pwa', 'android', 'web' ), true ) || $tenant === '' ) {
+		$client = $body['client'] ?? null;
+		$tenant = $body['tenantId'] ?? null;
+		$configured = sanitize_key( (string) get_option( 'cb_manifest_tenant_id', 'local-default' ) );
+		if ( ! in_array( $client, array( 'pwa', 'android', 'web' ), true ) || '' === $configured || $configured !== $tenant ) {
 			return new WP_Error( 'cb_telemetry_rejected', 'Telemetry context rejected.', array( 'status' => 400 ) );
 		}
+
+		// Browser CORS response headers alone do not prevent writes.
+		$origin = $request->get_header( 'origin' );
+		if ( 'android' !== $client || null !== $origin ) {
+			$site = wp_parse_url( home_url() );
+			$site_origin = $site['scheme'] . '://' . $site['host'] . ( isset( $site['port'] ) ? ':' . $site['port'] : '' );
+			$allowed = (array) apply_filters( 'carmilla_bridge_allowed_origins', array( $site_origin ) );
+			if ( defined( 'CB_ALLOWED_ORIGINS' ) ) {
+				$allowed = array_merge( $allowed, array_map( 'trim', explode( ',', CB_ALLOWED_ORIGINS ) ) );
+			}
+			if ( ! $origin || ! in_array( $origin, $allowed, true ) ) {
+				return new WP_Error( 'cb_telemetry_origin', 'Telemetry origin rejected.', array( 'status' => 403 ) );
+			}
+		}
+
+		// Best-effort per-client-type minute cap, without retaining visitor identifiers.
+		$bucket = 'cb_telemetry_minute_' . $client . '_' . gmdate( 'YmdHi' );
+		$count = (int) get_transient( $bucket );
+		if ( $count >= 120 ) {
+			return new WP_Error( 'cb_telemetry_limited', 'Telemetry limit reached.', array( 'status' => 429 ) );
+		}
+		set_transient( $bucket, $count + 1, MINUTE_IN_SECONDS );
 		$aggregate = $this->prune_expired_buckets( get_option( self::OPTION, array() ) ); $key = gmdate( 'Y-m-d' ) . '|' . $tenant . '|' . $client . '|' . $body['name'];
 		$aggregate[ $key ] = isset( $aggregate[ $key ] ) ? (int) $aggregate[ $key ] + 1 : 1;
 		update_option( self::OPTION, $aggregate, false );
