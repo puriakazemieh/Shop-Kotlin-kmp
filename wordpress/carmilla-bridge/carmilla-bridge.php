@@ -40,7 +40,9 @@ if ( class_exists( '\Carmilla\Core\Lifecycle\LifecycleManager' ) ) {
 }
 
 // 3. Initialize Plugin-specific functionality
-require_once plugin_dir_path( __FILE__ ) . 'includes/class-cb-builder-panel.php';
+if ( is_file( plugin_dir_path( __FILE__ ) . 'includes/class-cb-builder-panel.php' ) ) {
+    require_once plugin_dir_path( __FILE__ ) . 'includes/class-cb-builder-panel.php';
+}
 
 add_action('plugins_loaded', 'carmilla_bridge_init');
 function carmilla_bridge_init() {

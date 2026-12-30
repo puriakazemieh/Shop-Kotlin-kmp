@@ -70,6 +70,16 @@ try {
   for (const [host, entries] of [['theme', baseList], ['plugin', plugList]]) {
     check(!/inc\/(Payment|Commerce)\/|Catalog\/CatalogService|class-cb-(payment|cart|order)-controller/.test(entries),
       host + ' excludes commerce and payment implementations from base');
+    check(!entries.includes('BuilderJob') && !entries.includes('builder-panel.php') && entries.includes('BuilderPairingService.php'),
+      host + ' excludes jobs but keeps pairing without builder targets');
+    for (const target of ['android', 'ios', 'pwa', 'desktop']) {
+      const zip = path.join(tmpDir, host + '-' + target + '.zip');
+      assembleZip({ host, skus: ['sku_' + host + '_base', 'sku_builder_' + target], outZip: zip });
+      const selected = listEntries(zip);
+      const flags = readCeiling(zip, host === 'theme' ? 'carmilla-theme' : 'carmilla-bridge').builders;
+      check(selected.includes('BuilderJobService.php') && selected.includes('builder-panel.php') &&
+        flags[target] && Object.values(flags).filter(Boolean).length === 1, host + ' selects only ' + target);
+    }
     const shop = path.join(tmpDir, host + '-shop.zip');
     assembleZip({ host, skus: ['sku_' + host + '_base', 'sku_commerce'], outZip: shop });
     const files = listEntries(shop);

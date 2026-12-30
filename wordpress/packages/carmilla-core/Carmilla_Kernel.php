@@ -30,6 +30,8 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
         require_once __DIR__ . '/inc/Commerce/load.php';
     }
     $carmilla_optional_modules = [
+        '/inc/Builder/BuilderJobService.php',
+        '/inc/Builder/BuilderJobRestController.php',
         '/inc/Academy/CourseCatalogService.php',
         '/inc/Academy/CourseCatalogRestController.php',
         '/inc/Academy/CourseEnrollmentService.php',
@@ -55,8 +57,6 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Interactions/InteractionRestController.php';
     require_once __DIR__ . '/inc/Builder/BuilderPairingService.php';
     require_once __DIR__ . '/inc/Builder/BuilderPairingRestController.php';
-    require_once __DIR__ . '/inc/Builder/BuilderJobService.php';
-    require_once __DIR__ . '/inc/Builder/BuilderJobRestController.php';
     require_once __DIR__ . '/inc/Storefront/StorefrontDesignContract.php';
     require_once __DIR__ . '/inc/Entitlement/FeatureLifecycleService.php';
     require_once __DIR__ . '/inc/Entitlement/SkuUpgradeAndUpdaterService.php';
@@ -71,6 +71,8 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
 class Carmilla_Kernel {
     private const OPTIONAL_MODULE_FILES = [
         '/inc/Commerce/load.php',
+        '/inc/Builder/BuilderJobService.php',
+        '/inc/Builder/BuilderJobRestController.php',
         '/inc/Academy/CourseCatalogService.php',
         '/inc/Academy/CourseCatalogRestController.php',
         '/inc/Academy/CourseEnrollmentService.php',

@@ -27,6 +27,10 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
     _BUILDERS_JSON='{}'
   fi
   printf '{"contractVersion":1,"host":"theme","features":[%s],"builders":%s}\n' "$_JSON_LIST" "$_BUILDERS_JSON" > "$stage/carmilla-theme/packages/carmilla-core/packaging-ceiling.json"
+  if ! printf '%s' "$_BUILDERS_JSON" | grep -Eq '"(android|ios|pwa|desktop)"[[:space:]]*:[[:space:]]*true([[:space:]]*[,}])'; then
+    rm -f "$stage/carmilla-theme/"packages/carmilla-core/inc/Builder/{BuilderJobService,BuilderJobRestController}.php
+    rm -f "$stage/carmilla-theme/"inc/builder-panel.php
+  fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",commerce.core,"* ]]; then
     rm -rf "$stage/carmilla-theme/"packages/carmilla-core/inc/{Commerce,Payment}
     rm -f "$stage/carmilla-theme/"packages/carmilla-core/inc/Catalog/{CatalogService,CatalogRestController}.php
