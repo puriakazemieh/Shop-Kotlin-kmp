@@ -48,3 +48,15 @@ CREATE TABLE IF NOT EXISTS attempt(
  PRIMARY KEY(job, number)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_active_attempt ON attempt(job) WHERE outcome IS NULL;
+CREATE TABLE IF NOT EXISTS signing_policy(
+ project TEXT NOT NULL REFERENCES project, channel TEXT NOT NULL CHECK(channel IN ('direct','play')),
+ application TEXT NOT NULL, version INTEGER NOT NULL CHECK(version>0),
+ certificate TEXT NOT NULL, active INTEGER NOT NULL CHECK(active IN (0,1)),
+ PRIMARY KEY(project,channel)
+);
+CREATE TABLE IF NOT EXISTS signing_event(
+ id INTEGER PRIMARY KEY, created INTEGER NOT NULL, project TEXT REFERENCES project,
+ channel TEXT, version INTEGER, job TEXT REFERENCES job, attempt INTEGER,
+ digest TEXT, event TEXT NOT NULL CHECK(event IN ('rotate','disable','deny','authorize','signed','failed'))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS one_signature ON signing_event(job,attempt) WHERE event='authorize';
