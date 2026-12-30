@@ -1299,7 +1299,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P12-BUILDER-CODE-010`](evidence/P12-BUILDER-CODE-010/summary.md) | AI | P0/MEDIUM | redacted live logs و standardized error categories | source/secret/PII در log صفر |
 | [x] | [`P12-BUILDER-CODE-011`](evidence/P12-BUILDER-CODE-011/summary.md) | BOTH | P0/HIGH | secure customer delivery portal/one-time link | customer binding/expiry/audit |
 | [ ] | `P12-BUILDER-CODE-012` | BOTH | P0/HIGH | ماتریس سازگاری template، kernel، backend و target | ناسازگاری قبل از enqueue fail شود؛ ماتریس Theme-only/Plugin-only/both و SPRING جدا؛ client release ceiling رعایت شود. |
-| [ ] | `P12-BUILDER-OPS-013` | BOTH | P0/HIGH | template update/canary/rollback و rebuild policy | previous template reproducible |
+| [x] | [`P12-BUILDER-OPS-013`](evidence/P12-BUILDER-OPS-013/summary.md) | BOTH | P0/HIGH | template update/canary/rollback و rebuild policy | previous template reproducible |
 | [ ] | `P12-BUILDER-BIZ-014` | HUMAN | P1/MEDIUM | حقوق استفاده، اعتبار build و تمدید هر محصول | پایان اعتبار ساخت اپ تحویل‌شده یا داده سایت را خودکار حذف نکند؛ upgrade/transfer/refund و اثر هر حالت قابل پیش‌بینی باشد. |
 | [ ] | `P12-BUILDER-OPS-015` | BOTH | P0/HIGH | metrics/alert/cost/queue SLO و incident runbook | synthetic failed job alert |
 | [ ] | `P12-QA-AUTO-016` | AI | P0/HIGH | آزمون قرارداد و build واقعی Android/Web/PWA | fake success جای APK/AAB یا distribution واقعی ننشیند؛ درخواست از هر دو host مستقل همان قرارداد را پاس کند؛ log redacted. |

@@ -66,7 +66,7 @@ def resolve_spec(db, tenant, project, source, site, request, now):
                 apiVersion=profile["api"], kernel=profile["kernel"], hostMode=profile["mode"])
 
 
-def enqueue(db, tenant, project, source, site, request, key):
+def enqueue(db, tenant, project, source, site, request, key, *, expected_digest=None):
     """Internal operation after quote validation. Owns its transaction."""
     if not isinstance(key, str) or not key.strip() or len(key) > 128:
         raise ValueError("request key")
@@ -76,6 +76,8 @@ def enqueue(db, tenant, project, source, site, request, key):
         spec = resolve_spec(db, tenant, project, source, site, request, now)
         snapshot = json.dumps(spec, sort_keys=True, separators=(",", ":"))
         digest = hashlib.sha256(snapshot.encode()).hexdigest()
+        if expected_digest is not None and digest != expected_digest:
+            raise PermissionError("snapshot drift")
         old = db.execute("SELECT id,digest FROM job WHERE project=? AND request_key=?", (project, key)).fetchone()
         if old and old["digest"] != digest:
             raise ValueError("conflict")
