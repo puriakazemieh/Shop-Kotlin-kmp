@@ -126,3 +126,6 @@ margin و break-even برای base، تک‌قابلیت و bundle؛ خرید Bu
 - Evidence paths: docs/evidence/P10-BUSINESS-BIZ-003/summary.md
 - Remaining risks/blockers: Awaiting final pricing sign-off
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-BUSINESS-BIZ-003/summary.md)
+- Final status: AWAITING_MANUAL_QA
