@@ -25,6 +25,14 @@ final class ElementorAdapter {
                 'icon'  => 'fa fa-star',
             ] );
         } );
+        add_action( 'elementor/widgets/register', static function ( $manager ) {
+            require_once __DIR__ . '/ElementorWidgets.php';
+            foreach ( [ IdentityWidget::class, SiteLinkWidget::class, SearchWidget::class, NavigationWidget::class ] as $type ) {
+                if ( $type::enabled() ) {
+                    $manager->register( new $type() );
+                }
+            }
+        } );
         do_action( 'carmilla/elementor/ready' );
     }
 }

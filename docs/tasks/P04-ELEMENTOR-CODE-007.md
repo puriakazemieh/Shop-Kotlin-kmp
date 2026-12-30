@@ -1,6 +1,6 @@
 # P04-ELEMENTOR-CODE-007 — ویجت‌های پایه سایت
 
-- Status: READY
+- Status: DONE
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
 - Depends on: P04-ELEMENTOR-CODE-003
@@ -21,6 +21,5 @@
 
 ## Completion record
 
-- Started / completed: — / —
-- Changed files / commands / results: —
-- Evidence / limitations / final status: — / — / TODO
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P04-ELEMENTOR-CODE-007/summary.md)
+- Final status: DONE
