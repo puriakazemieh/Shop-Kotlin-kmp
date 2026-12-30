@@ -46,12 +46,13 @@ P11-ANDROID-OPS-013
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P11 / ANDROID / OPS
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P11-ANDROID-DOC-012
+- Depends on: P11-ANDROID-CODE-011
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آماده‌سازی خروجی مستقل از بررسی فرم ناشر است. تأیید فرم در گیت 021 حفظ شد.
 - Blocks: P11-QA-AUTO-014
 - Requirement source: Master checklist row P11-ANDROID-OPS-013 و Source audit بخش ANDROID
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +69,7 @@ artifact با applicationId/version/tenant/backend/SKU/template/checksum و sign
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-ANDROID-DOC-012
+- Dependencyها: P11-ANDROID-CODE-011
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
