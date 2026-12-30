@@ -1,6 +1,6 @@
 # AUDIT-P07-PREPARE
 
-- Status: READY
+- Status: DONE
 - Size: S
 - Depends on: AUDIT-P07-SCHEMA
 - Scope: اعمال مستقیم prepare برای مهاجرت جدول داده اولیه و بازآزمایی سازگاری
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-P07-PREPARE/summary.md
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/AUDIT-P07-PREPARE/summary.md)
+- Final status: DONE

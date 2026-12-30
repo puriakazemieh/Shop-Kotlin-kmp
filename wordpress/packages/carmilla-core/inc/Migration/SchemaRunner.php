@@ -229,7 +229,11 @@ class SchemaRunner {
             $charset_collate = method_exists($wpdb, 'get_charset_collate') ? $wpdb->get_charset_collate() : '';
             $table = $wpdb->prefix . 'carmilla_seed_objects';
 
-            $sql = "CREATE TABLE IF NOT EXISTS {$table} (
+            // Upgrades from 1.0.1 may skip the step that normally loads this helper.
+            if (!function_exists('maybe_create_table')) {
+                require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+            }
+            $ddl = $wpdb->prepare("CREATE TABLE IF NOT EXISTS %i (
                 id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 pack_id varchar(100) NOT NULL,
                 feature varchar(100) NOT NULL,
@@ -241,38 +245,33 @@ class SchemaRunner {
                 KEY pack_feature (pack_id, feature),
                 KEY seed_entity (seed_entity_id),
                 KEY wp_entity_id (wp_entity_id)
-            ) $charset_collate;";
-
-            // CREATE IF NOT EXISTS handles missing tables but cannot upgrade existing ones.
-            if (false === $wpdb->query($sql)) {
+            )", $table);
+            if (!maybe_create_table($table, $ddl . ' ' . $charset_collate . ';')) {
                 throw new \RuntimeException('Seed registry creation failed.');
             }
 
-            $column_sql = $wpdb->prepare("SHOW COLUMNS FROM %i WHERE Field = 'created_at'", $table);
-            $index_sql  = $wpdb->prepare("SHOW INDEX FROM %i WHERE Key_name = 'wp_entity_id'", $table);
-            $column = $wpdb->get_row($column_sql);
+            $column = $wpdb->get_row($wpdb->prepare("SHOW COLUMNS FROM %i WHERE Field = 'created_at'", $table));
             if ($wpdb->last_error) {
                 throw new \RuntimeException('Seed registry inspection failed.');
             }
             if (!$column) {
                 // Do not date historical seeds at upgrade time: that would hide customer edits.
-                $add = $wpdb->prepare("ALTER TABLE %i ADD COLUMN created_at datetime NOT NULL DEFAULT '1970-01-01 00:00:00'", $table);
-                if (false === $wpdb->query($add)) {
+                if (false === $wpdb->query($wpdb->prepare("ALTER TABLE %i ADD COLUMN created_at datetime NOT NULL DEFAULT '1970-01-01 00:00:00'", $table))) {
                     throw new \RuntimeException('Seed registry timestamp creation failed.');
                 }
             }
             if (!$column || $column->Default === '1970-01-01 00:00:00') {
-                $modify = $wpdb->prepare('ALTER TABLE %i MODIFY COLUMN created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP', $table);
-                if (false === $wpdb->query($modify)) {
+                if (false === $wpdb->query($wpdb->prepare('ALTER TABLE %i MODIFY COLUMN created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP', $table))) {
                     throw new \RuntimeException('Seed registry timestamp default failed.');
                 }
             }
-            if (!$wpdb->get_col($index_sql)) {
+            if (!$wpdb->get_col($wpdb->prepare("SHOW INDEX FROM %i WHERE Key_name = 'wp_entity_id'", $table))) {
                 if ($wpdb->last_error || false === $wpdb->query($wpdb->prepare('ALTER TABLE %i ADD KEY wp_entity_id (wp_entity_id)', $table))) {
                     throw new \RuntimeException('Seed registry index creation failed.');
                 }
             }
-            if (!$wpdb->get_row($column_sql) || $wpdb->get_col($index_sql, 4) !== ['wp_entity_id']) {
+            if (!$wpdb->get_row($wpdb->prepare("SHOW COLUMNS FROM %i WHERE Field = 'created_at'", $table))
+                || $wpdb->get_col($wpdb->prepare("SHOW INDEX FROM %i WHERE Key_name = 'wp_entity_id'", $table), 4) !== ['wp_entity_id']) {
                 throw new \RuntimeException('Seed registry verification failed.');
             }
         });

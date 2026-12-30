@@ -15,6 +15,11 @@ if (!defined('ABSPATH')) {
     define('ABSPATH', __DIR__ . '/');
 }
 
+function maybe_create_table($table, $ddl) {
+    global $wpdb;
+    return isset($wpdb->tables[$table]) || $wpdb->query($ddl);
+}
+
 // In-memory options, transients, and DB store for mock testing
 class Carmilla_Mock_WPDB {
     public $prefix = 'wp_';
