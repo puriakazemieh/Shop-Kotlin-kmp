@@ -1,6 +1,6 @@
 # AUDIT-P03-ETAG — پایداری مانیفست بین درخواست‌های متوالی
 
-- Status: READY
+- Status: DONE
 - Size: S
 - Depends on: AUDIT-P03
 - Scope: تولید زمان صدور و انقضا در RestInfrastructure و Bridge، آزمون HTTP و مستندات. قرارداد فیلدها و هش کامل پاسخ حفظ شود.
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-P03-ETAG/summary.md شامل فرمان، محیط، خروجی و محدودیت. بازگشت با بازگرداندن زمان‌دهی قبلی.
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/AUDIT-P03-ETAG/summary.md)
+- Final status: DONE

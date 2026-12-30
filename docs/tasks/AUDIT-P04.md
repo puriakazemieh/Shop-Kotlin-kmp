@@ -1,6 +1,6 @@
 # AUDIT-P04 — بسته‌بندی مستقل و چرخهٔ هستهٔ مشترک
 
-- Status: TODO
+- Status: READY
 - Size: M
 - Depends on: AUDIT-00-10-INDEX
 - Scope: بسته‌بندی مستقل و چرخهٔ هستهٔ مشترک در فاز P04، کد، تست‌ها و شواهد همان دامنه

@@ -203,6 +203,8 @@ class Carmilla_Bridge_Manifest_Controller {
 	}
 
 	public function get_manifest( WP_REST_Request $request ): WP_REST_Response {
+		// Keep the full response hash stable for five minutes without caching feature decisions.
+		$issued_at = intdiv( time(), 300 ) * 300;
 		$provider_meta = class_exists( '\Carmilla\Core\Rest\RestInfrastructure' )
 			? \Carmilla\Core\Rest\RestInfrastructure::get_provider_metadata()
 			: array( 'mode' => 'plugin', 'backendProfile' => 'WORDPRESS' );
@@ -215,8 +217,8 @@ class Carmilla_Bridge_Manifest_Controller {
 			'providerMetadata'  => $provider_meta,
 			'tenantId'          => sanitize_key( (string) get_option( 'cb_manifest_tenant_id', get_current_blog_id() ) ),
 			'minimumAppVersion' => (string) get_option( 'cb_manifest_min_client', '1.0.0' ),
-			'issuedAt'          => gmdate( 'c' ),
-			'expiresAt'         => gmdate( 'c', time() + DAY_IN_SECONDS ),
+			'issuedAt'          => gmdate( 'c', $issued_at ),
+			'expiresAt'         => gmdate( 'c', $issued_at + DAY_IN_SECONDS ),
 			'features'          => self::resolve_features( get_option( self::FEATURES_OPTION, array() ) ),
 		);
 		$etag = '"' . hash( 'sha256', wp_json_encode( $payload ) ) . '"';

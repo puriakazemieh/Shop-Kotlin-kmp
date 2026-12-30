@@ -238,6 +238,8 @@ class RestInfrastructure {
      * @return array
      */
     public static function get_manifest_payload(): array {
+        // Keep the full response hash stable for five minutes without caching feature decisions.
+        $issued_at = intdiv( time(), 300 ) * 300;
         $provider_meta = self::get_provider_metadata();
         
         $features = [];
@@ -258,8 +260,8 @@ class RestInfrastructure {
             'providerMetadata'  => $provider_meta,
             'tenantId'          => function_exists( 'get_current_blog_id' ) ? sanitize_key( (string) get_option( 'cb_manifest_tenant_id', get_current_blog_id() ) ) : '1',
             'minimumAppVersion' => function_exists( 'get_option' ) ? (string) get_option( 'cb_manifest_min_client', '1.0.0' ) : '1.0.0',
-            'issuedAt'          => gmdate( 'c' ),
-            'expiresAt'         => gmdate( 'c', time() + ( defined( 'DAY_IN_SECONDS' ) ? DAY_IN_SECONDS : 86400 ) ),
+            'issuedAt'          => gmdate( 'c', $issued_at ),
+            'expiresAt'         => gmdate( 'c', $issued_at + ( defined( 'DAY_IN_SECONDS' ) ? DAY_IN_SECONDS : 86400 ) ),
             'features'          => $features,
         ];
     }
