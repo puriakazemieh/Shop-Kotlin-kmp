@@ -15,7 +15,15 @@ function is_wp_error( $value ) { return $value instanceof WP_Error; }
 function wp_remote_retrieve_response_code( $value ) { return $value['response']['code']; }
 function wp_remote_retrieve_body( $value ) { return $value['body']; }
 function wp_json_encode( $value ) { return json_encode( $value ); }
-class WP_Error { public function __construct( public $code, public $message ) {} }
+class WP_Error {
+    public $code;
+    public $message;
+
+    public function __construct( $code, $message ) {
+        $this->code = $code;
+        $this->message = $message;
+    }
+}
 class SyntheticMailer { public $configured = false; public function isSMTP() { $this->configured = true; } }
 require_once __DIR__ . '/../inc/Settings/MessageSettings.php';
 require_once __DIR__ . '/../inc/Messaging/MessageSender.php';

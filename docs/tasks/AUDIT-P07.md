@@ -1,6 +1,6 @@
 # AUDIT-P07 — ورود و مهاجرت دادهٔ مصنوعی
 
-- Status: TODO
+- Status: READY
 - Size: M
 - Depends on: AUDIT-00-10-INDEX
 - Scope: ورود و مهاجرت دادهٔ مصنوعی در فاز P07، کد، تست‌ها و شواهد همان دامنه
