@@ -130,3 +130,6 @@ P10-OBSERVABILITY-BIZ-014
 - Evidence paths: docs/evidence/P10-OBSERVABILITY-BIZ-014/summary.md
 - Remaining risks/blockers: Awaiting 4-week review
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-OBSERVABILITY-BIZ-014/summary.md)
+- Final status: AWAITING_MANUAL_QA
