@@ -78,6 +78,7 @@ class CourseEnrollmentRestController {
 			return new \WP_Error( 'INVALID_ACCESS', 'درخواست دسترسی معتبر نیست.', [ 'status' => 400 ] );
 		}
 		$key = "cb_course_policy_{$course}";
+		$before = get_user_meta( $student, $key, true );
 		$value = [ 'action' => $action, 'until' => 'grant' === $action ? $until : 0, 'actor' => get_current_user_id() ];
 		if ( 'reset' === $action ) {
 			delete_user_meta( $student, $key );
@@ -87,6 +88,9 @@ class CourseEnrollmentRestController {
 		}
 		if ( $value !== get_user_meta( $student, $key, true ) ) {
 			return new \WP_Error( 'ACCESS_WRITE_FAILED', 'دسترسی ذخیره نشد.', [ 'status' => 503 ] );
+		}
+		if ( 'grant' === $action && $before !== $value ) {
+			AcademyNotices::registered( $student, $course, $until );
 		}
 		return new \WP_REST_Response( [ 'action' => $action ], 200 );
 	}

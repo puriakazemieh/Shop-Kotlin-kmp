@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( __NAMESPACE__ . '\CourseEnrollmentService', false ) ) {
 
+require_once __DIR__ . '/AcademyNotices.php';
+
 /**
  * Canonical Shared Course Enrollment & Progress Service.
  *
@@ -70,6 +72,7 @@ class CourseEnrollmentService {
 			if ( ! update_user_meta( $user_id, "cb_course_prog_{$course_id}", [] ) ) {
 				return new \WP_Error( 'ENROLLMENT_FAILED', 'ثبت‌نام ذخیره نشد.', [ 'status' => 503 ] );
 			}
+			AcademyNotices::registered( $user_id, $course_id );
 		}
 
 		return CourseCatalogService::detail_dto( $course, $user_id );
@@ -133,6 +136,9 @@ class CourseEnrollmentService {
 			update_user_meta( $user_id, $key, array_values( $done ) );
 			if ( array_values( $done ) !== get_user_meta( $user_id, $key, true ) ) {
 				return new \WP_Error( 'PROGRESS_CONFLICT', 'وضعیت درس تغییر کرد.', [ 'status' => 409 ] );
+			}
+			if ( count( $done ) === $total ) {
+				AcademyNotices::queue( $user_id, $course_id, 'completed' );
 			}
 		}
 		if ( in_array( $index, $done, true ) ) {
