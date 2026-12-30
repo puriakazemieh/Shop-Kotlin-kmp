@@ -46,12 +46,13 @@ P13-LMS-CODE-018
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / LMS / CODE
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P13-LMS-DATA-017
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. پیش‌نیاز تکمیل شد. سیاست رسانهٔ وردپرس در هستهٔ مشترک قرار دارد.
 - Blocks: P13-OBSERVABILITY-CODE-019
 - Requirement source: Master checklist row P13-LMS-CODE-018 و Source audit بخش LMS
 
@@ -71,6 +72,7 @@ content پولی بدون مجوز دائمی cache نشود
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/** طبق قرارداد محصولات مستقل
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**

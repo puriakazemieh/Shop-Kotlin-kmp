@@ -29,6 +29,7 @@
         },
         {
           "seed_id": "course-paid-1",
+          "assignment": "یک نمونه رابط ساده طراحی و به صورت تصویر تحویل دهید.",
           "title": "توسعه اپلیکیشن Android پیشرفته",
           "description": "دوره پولی برنامه‌نویسی اندروید حرفه‌ای",
           "price": "5000000",
@@ -241,7 +242,8 @@
           "description": "ارزیابی درک مفاهیم پایه برنامه‌نویسی",
           "passing_score": 70,
           "time_limit_minutes": 20,
-          "questions_count": 10
+          "questions_count": 1,
+          "questions": "کدام ساختار برای تکرار است؟|حلقه*|متغیر"
         },
         {
           "seed_id": "quiz-1-3",
@@ -250,7 +252,8 @@
           "description": "ارزیابی جامع دوره مقدماتی",
           "passing_score": 75,
           "time_limit_minutes": 30,
-          "questions_count": 15
+          "questions_count": 1,
+          "questions": "برای نگهداری مقدار از چه استفاده می‌کنیم؟|متغیر*|شرط"
         },
         {
           "seed_id": "quiz-2-2",
@@ -259,7 +262,8 @@
           "description": "ارزیابی مهارت‌های طراحی رابط کاربری",
           "passing_score": 70,
           "time_limit_minutes": 25,
-          "questions_count": 12
+          "questions_count": 1,
+          "questions": "برای خوانایی متن کدام مهم است؟|کنتراست مناسب*|رنگ یکسان متن و زمینه"
         },
         {
           "seed_id": "quiz-3-3",
@@ -268,7 +272,8 @@
           "description": "ارزیابی درک معماری MVVM",
           "passing_score": 80,
           "time_limit_minutes": 40,
-          "questions_count": 20,
+          "questions_count": 1,
+          "questions": "در معماری MVVM کدام بخش وضعیت نمایش را مدیریت می‌کند؟|ViewModel*|رنگ پس‌زمینه",
           "requires_enrollment": true
         },
         {
@@ -278,7 +283,8 @@
           "description": "ارزیابی نهایی معماری نرم‌افزار",
           "passing_score": 85,
           "time_limit_minutes": 45,
-          "questions_count": 25,
+          "questions_count": 1,
+          "questions": "کدام اصل به یک دلیل برای تغییر اشاره می‌کند؟|مسئولیت واحد*|افزایش وابستگی",
           "requires_enrollment": true
         }
       ]
