@@ -390,8 +390,21 @@ class Carmilla_Bridge_Standalone_Boot {
 			);
 		}
 
+		// A previously public course URL must not fall back to the front page.
+		if ( ! self::is_carmilla_theme_active() ) {
+			add_action( 'parse_request', static function ( $wp ) {
+				if ( ! post_type_exists( 'cb_course' ) && ! empty( $wp->matched_query ) ) {
+					parse_str( $wp->matched_query, $matched );
+					if ( isset( $matched['cb_course'] ) || 'cb_course' === ( $matched['post_type'] ?? '' ) ) {
+						$wp->query_vars = array( 'error' => '404' );
+					}
+				}
+			} );
+		}
+
 		// 2. cb_course
-		if ( ! post_type_exists( 'cb_course' ) ) {
+		if ( ! post_type_exists( 'cb_course' ) && class_exists( '\Carmilla\Core\Academy\CourseCatalogService' )
+			&& \Carmilla\Core\Academy\CourseCatalogService::is_enabled() ) {
 			register_post_type(
 				'cb_course',
 				array(
@@ -402,7 +415,7 @@ class Carmilla_Bridge_Standalone_Boot {
 					'public'       => true,
 					'show_ui'      => true,
 					'show_in_menu' => true,
-					'show_in_rest' => true,
+					'show_in_rest' => false,
 					'menu_icon'    => 'dashicons-welcome-learn-more',
 					'supports'     => array( 'title', 'editor', 'thumbnail', 'custom-fields' ),
 					'has_archive'  => true,

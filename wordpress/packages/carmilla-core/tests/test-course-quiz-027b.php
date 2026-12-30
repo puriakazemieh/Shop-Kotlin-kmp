@@ -34,6 +34,7 @@ $orig_features = get_option( 'cb_manifest_features', null );
 update_option( 'cb_manifest_features', array(
 	'theme.base'   => true,
 	'academy.core' => true,
+	'academy.courses' => true,
 ) );
 Carmilla_Kernel::resolve_features();
 

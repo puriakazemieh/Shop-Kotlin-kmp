@@ -15,10 +15,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'init', 'carmilla_register_post_types' );
 
+// A cached course rewrite can survive deactivation and otherwise render the homepage.
+add_action( 'parse_request', 'carmilla_retire_course_routes' );
+function carmilla_retire_course_routes( $wp ) {
+	if ( post_type_exists( 'cb_course' ) || empty( $wp->matched_query ) ) {
+		return;
+	}
+	parse_str( $wp->matched_query, $matched );
+	if ( isset( $matched['cb_course'] ) || 'cb_course' === ( $matched['post_type'] ?? '' ) ) {
+		$wp->query_vars = array( 'error' => '404' );
+	}
+}
+
 function carmilla_register_post_types() {
 
 	// ---- Courses (academy) ----
-	if ( carmilla_feature_enabled( 'courses' ) && ! post_type_exists( 'cb_course' ) ) {
+	if ( class_exists( '\Carmilla\Core\Academy\CourseCatalogService' )
+		&& \Carmilla\Core\Academy\CourseCatalogService::is_enabled() && ! post_type_exists( 'cb_course' ) ) {
 		register_post_type( 'cb_course', carmilla_cpt_args( 'دوره', 'دوره‌ها', 'dashicons-welcome-learn', 'courses', array( 'title', 'editor', 'thumbnail', 'excerpt' ) ) );
 		if ( ! taxonomy_exists( 'cb_course_cat' ) ) {
 			register_taxonomy( 'cb_course_cat', 'cb_course', array(

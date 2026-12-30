@@ -616,6 +616,11 @@ class RestInfrastructure {
             $active = \Carmilla\Core\Catalog\CapabilityResolver::is_feature_active( $feature );
         }
 
+        if ( $active && 'academy.core' === $feature ) {
+            $active = class_exists( '\Carmilla\Core\Academy\CourseCatalogService' )
+                && \Carmilla\Core\Academy\CourseCatalogService::is_enabled();
+        }
+
         if ( $active ) {
             return $result;
         }

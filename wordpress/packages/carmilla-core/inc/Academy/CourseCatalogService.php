@@ -24,8 +24,16 @@ class CourseCatalogService {
 	public const LESSON_BASE = 100000;
 
 	public static function is_enabled(): bool {
-		if ( class_exists( '\Carmilla_Kernel' ) && \Carmilla_Kernel::is_booted() ) {
-			return \Carmilla_Kernel::is_feature_active( 'academy.core' );
+		$claims = get_option( 'carmilla_license_claims' );
+		if ( ! is_array( $claims ) || empty( $claims ) || ! class_exists( '\Carmilla_Kernel' )
+			|| ! \Carmilla_Kernel::is_booted() || ! class_exists( '\Carmilla\Core\Entitlement\FeatureLifecycleService' ) ) {
+			return false;
+		}
+		foreach ( [ 'academy.core', 'academy.courses' ] as $feature ) {
+			if ( ! \Carmilla_Kernel::is_feature_active( $feature )
+				|| ! \Carmilla\Core\Entitlement\FeatureLifecycleService::evaluate_gate( $feature )['allowed'] ) {
+				return false;
+			}
 		}
 		return true;
 	}
