@@ -261,7 +261,8 @@ val generatePwaFiles by tasks.registering {
 
         val wpSw = File(outDir, "sw-wp.js")
         wpSw.writeText("""
-const CACHE_NAME = 'carmilla-cache-${wpTenantId}-v11';
+const CACHE_PREFIX = 'carmilla-cache-wp:' + encodeURIComponent('${wpTenantId}') + ':' + encodeURIComponent(self.registration.scope) + ':';
+const CACHE_NAME = CACHE_PREFIX + 'v12';
 const SENSITIVE_PATHS = ['/auth', '/account', '/profile', '/address', '/favorite', '/support', '/order', '/payment', '/message', '/health', '/clinic', '/psych', '/wp-json/cb/v1/auth'];
 const APP_SHELL_URLS = ['./', './index.html', './composeApp.js', './styles.css', './icon-192.png', './icon-512.png', './offline.html']
   .map(path => new URL(path, self.registration.scope).toString());
@@ -284,7 +285,7 @@ function isSensitiveRequest(request, url) {
 function isCacheablePublicRequest(request, url) {
   if (request.method !== 'GET' || url.origin !== self.location.origin || isSensitiveRequest(request, url)) return false;
   return APP_SHELL_PATHS.has(url.pathname)
-    || PUBLIC_CONTENT_PATHS.some(prefix => url.pathname.startsWith(prefix));
+    || PUBLIC_CONTENT_PATHS.some(prefix => url.pathname === prefix || url.pathname.startsWith(prefix + '/'));
 }
 
 function offlineResponse() {
@@ -294,6 +295,10 @@ function offlineResponse() {
 }
 
 self.addEventListener('message', function(event) {
+  if (event.data && event.data.type === 'CARMILLA_LOGOUT') {
+    event.waitUntil(caches.delete(CACHE_NAME));
+    return;
+  }
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
@@ -322,7 +327,7 @@ self.addEventListener('fetch', function(event) {
     if (event.request.mode === 'navigate' && !isSensitive && requestUrl.origin === self.location.origin) {
       event.respondWith(
         fetch(event.request).catch(function() {
-          return caches.match(OFFLINE_URL);
+          return caches.match(OFFLINE_URL, { cacheName: CACHE_NAME });
         })
       );
       return;
@@ -334,7 +339,7 @@ self.addEventListener('fetch', function(event) {
   if (event.request.mode === 'navigate') {
     if (requestUrl.pathname === OFFLINE_PATH) {
       event.respondWith(
-        caches.match(OFFLINE_URL).then(function(response) {
+        caches.match(OFFLINE_URL, { cacheName: CACHE_NAME }).then(function(response) {
           return response || fetch(event.request);
         })
       );
@@ -342,36 +347,37 @@ self.addEventListener('fetch', function(event) {
     }
     if (requestUrl.pathname === ROOT_PATH || requestUrl.pathname === INDEX_PATH) {
       event.respondWith(
-        caches.match(INDEX_URL).then(function(response) {
+        caches.match(INDEX_URL, { cacheName: CACHE_NAME }).then(function(response) {
           return response || fetch(event.request);
         }).catch(function() {
-          return caches.match(OFFLINE_URL);
+          return caches.match(OFFLINE_URL, { cacheName: CACHE_NAME });
         })
       );
       return;
     }
     // Serve static shell assets (e.g. icons) directly instead of rewriting to index.html.
     event.respondWith(
-      caches.match(event.request).then(function(response) {
+      caches.match(event.request, { cacheName: CACHE_NAME }).then(function(response) {
         return response || fetch(event.request);
       }).catch(function() {
-        return caches.match(OFFLINE_URL);
+        return caches.match(OFFLINE_URL, { cacheName: CACHE_NAME });
       })
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then(function(response) {
+    caches.match(event.request, { cacheName: CACHE_NAME }).then(function(response) {
       if (response) {
         return response;
       }
       return fetch(event.request).then(function(networkResponse) {
-        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic'
+            && !networkResponse.redirected && !/private|no-store/i.test(networkResponse.headers.get('Cache-Control') || '')) {
           const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then(function(cache) {
-            cache.put(event.request, responseToCache);
-          });
+          return caches.open(CACHE_NAME)
+            .then(cache => cache.put(event.request, responseToCache))
+            .then(() => networkResponse, () => networkResponse);
         }
         return networkResponse;
       });
@@ -409,7 +415,7 @@ self.addEventListener('activate', function(event) {
     caches.keys().then(function(cacheNames) {
       return Promise.all(
         cacheNames.map(function(cacheName) {
-          if (cacheName.startsWith('carmilla-cache-') && cacheName !== CACHE_NAME) {
+          if (cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
         })
@@ -462,7 +468,8 @@ self.addEventListener('activate', function(event) {
 
         val springSw = File(outDir, "sw-spring.js")
         springSw.writeText("""
-const CACHE_NAME = 'carmilla-cache-${springTenantId}-v7';
+const CACHE_PREFIX = 'carmilla-cache-spring:' + encodeURIComponent('${springTenantId}') + ':' + encodeURIComponent(self.registration.scope) + ':';
+const CACHE_NAME = CACHE_PREFIX + 'v8';
 const SENSITIVE_PATHS = ['/auth', '/account', '/profile', '/address', '/favorite', '/support', '/order', '/payment', '/message', '/health', '/clinic', '/psych'];
 const APP_SHELL_URLS = ['./', './index.html', './composeApp.js', './styles.css', './icon-192.png', './icon-512.png', './offline.html']
   .map(path => new URL(path, self.registration.scope).toString());
@@ -485,7 +492,7 @@ function isSensitiveRequest(request, url) {
 function isCacheablePublicRequest(request, url) {
   if (request.method !== 'GET' || url.origin !== self.location.origin || isSensitiveRequest(request, url)) return false;
   return APP_SHELL_PATHS.has(url.pathname)
-    || PUBLIC_CONTENT_PATHS.some(prefix => url.pathname.startsWith(prefix));
+    || PUBLIC_CONTENT_PATHS.some(prefix => url.pathname === prefix || url.pathname.startsWith(prefix + '/'));
 }
 
 function offlineResponse() {
@@ -495,6 +502,10 @@ function offlineResponse() {
 }
 
 self.addEventListener('message', function(event) {
+  if (event.data && event.data.type === 'CARMILLA_LOGOUT') {
+    event.waitUntil(caches.delete(CACHE_NAME));
+    return;
+  }
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }
@@ -523,7 +534,7 @@ self.addEventListener('fetch', function(event) {
     if (event.request.mode === 'navigate' && !isSensitive && requestUrl.origin === self.location.origin) {
       event.respondWith(
         fetch(event.request).catch(function() {
-          return caches.match(OFFLINE_URL);
+          return caches.match(OFFLINE_URL, { cacheName: CACHE_NAME });
         })
       );
       return;
@@ -535,7 +546,7 @@ self.addEventListener('fetch', function(event) {
   if (event.request.mode === 'navigate') {
     if (requestUrl.pathname === OFFLINE_PATH) {
       event.respondWith(
-        caches.match(OFFLINE_URL).then(function(response) {
+        caches.match(OFFLINE_URL, { cacheName: CACHE_NAME }).then(function(response) {
           return response || fetch(event.request);
         })
       );
@@ -543,36 +554,37 @@ self.addEventListener('fetch', function(event) {
     }
     if (requestUrl.pathname === ROOT_PATH || requestUrl.pathname === INDEX_PATH) {
       event.respondWith(
-        caches.match(INDEX_URL).then(function(response) {
+        caches.match(INDEX_URL, { cacheName: CACHE_NAME }).then(function(response) {
           return response || fetch(event.request);
         }).catch(function() {
-          return caches.match(OFFLINE_URL);
+          return caches.match(OFFLINE_URL, { cacheName: CACHE_NAME });
         })
       );
       return;
     }
     // Serve static shell assets (e.g. icons) directly instead of rewriting to index.html.
     event.respondWith(
-      caches.match(event.request).then(function(response) {
+      caches.match(event.request, { cacheName: CACHE_NAME }).then(function(response) {
         return response || fetch(event.request);
       }).catch(function() {
-        return caches.match(OFFLINE_URL);
+        return caches.match(OFFLINE_URL, { cacheName: CACHE_NAME });
       })
     );
     return;
   }
 
   event.respondWith(
-    caches.match(event.request).then(function(response) {
+    caches.match(event.request, { cacheName: CACHE_NAME }).then(function(response) {
       if (response) {
         return response;
       }
       return fetch(event.request).then(function(networkResponse) {
-        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic'
+            && !networkResponse.redirected && !/private|no-store/i.test(networkResponse.headers.get('Cache-Control') || '')) {
           const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then(function(cache) {
-            cache.put(event.request, responseToCache);
-          });
+          return caches.open(CACHE_NAME)
+            .then(cache => cache.put(event.request, responseToCache))
+            .then(() => networkResponse, () => networkResponse);
         }
         return networkResponse;
       });
@@ -610,7 +622,7 @@ self.addEventListener('activate', function(event) {
     caches.keys().then(function(cacheNames) {
       return Promise.all(
         cacheNames.map(function(cacheName) {
-          if (cacheName.startsWith('carmilla-cache-') && cacheName !== CACHE_NAME) {
+          if (cacheName.startsWith(CACHE_PREFIX) && cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }
         })

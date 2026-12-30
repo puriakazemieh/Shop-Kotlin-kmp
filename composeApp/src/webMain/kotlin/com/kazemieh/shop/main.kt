@@ -28,14 +28,8 @@ private fun handleWebLogoutPurge() {
         TokenExpiredEventBus.events.collectLatest { state ->
             if (state == AuthState.Unauthenticated) {
                 try {
-                    val caches = window.asDynamic().caches
-                    if (caches != null) {
-                        caches.keys().then { keys: Array<String> ->
-                            keys.forEach { key ->
-                                caches.delete(key)
-                            }
-                        }
-                    }
+                    val worker = window.navigator.asDynamic().serviceWorker?.controller
+                    worker?.postMessage(js("({type: 'CARMILLA_LOGOUT'})"))
                 } catch (e: Exception) {
                     console.log("Failed to clear SW caches on logout: " + e.message)
                 }
