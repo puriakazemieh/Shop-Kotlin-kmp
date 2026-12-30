@@ -296,7 +296,11 @@ function offlineResponse() {
 
 self.addEventListener('message', function(event) {
   if (event.data && event.data.type === 'CARMILLA_LOGOUT') {
-    event.waitUntil(caches.delete(CACHE_NAME));
+    // Retain only the exact, preinstalled public files for offline recovery.
+    event.waitUntil(caches.open(CACHE_NAME).then(async cache => {
+      const entries = await cache.keys();
+      await Promise.all(entries.filter(req => !APP_SHELL_URLS.includes(req.url)).map(req => cache.delete(req)));
+    }));
     return;
   }
   if (event.data && event.data.type === 'SKIP_WAITING') {
@@ -308,7 +312,7 @@ self.addEventListener('install', function(event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
       return cache.addAll(APP_SHELL_URLS).then(function() {
-        return self.skipWaiting();
+        if (!self.registration.active) return self.skipWaiting();
       });
     })
   );
@@ -503,7 +507,11 @@ function offlineResponse() {
 
 self.addEventListener('message', function(event) {
   if (event.data && event.data.type === 'CARMILLA_LOGOUT') {
-    event.waitUntil(caches.delete(CACHE_NAME));
+    // Retain only the exact, preinstalled public files for offline recovery.
+    event.waitUntil(caches.open(CACHE_NAME).then(async cache => {
+      const entries = await cache.keys();
+      await Promise.all(entries.filter(req => !APP_SHELL_URLS.includes(req.url)).map(req => cache.delete(req)));
+    }));
     return;
   }
   if (event.data && event.data.type === 'SKIP_WAITING') {
@@ -515,7 +523,7 @@ self.addEventListener('install', function(event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
       return cache.addAll(APP_SHELL_URLS).then(function() {
-        return self.skipWaiting();
+        if (!self.registration.active) return self.skipWaiting();
       });
     })
   );

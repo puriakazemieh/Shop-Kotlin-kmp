@@ -1,6 +1,6 @@
 ﻿# P08-QA-AUTO-015E — Offline Fallback & Service Worker Update Lifecycle Tests
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P08 / QA / AUTO
 - Priority/Risk/Size: P0/MEDIUM / UNASSESSED
 - Owner: AI
@@ -20,3 +20,6 @@ Playwright emulating offline network and verifying SW serves cached fallback and
 
 ## Completion record — 2026-12-30
 - [بازگشایی و علت](../evidence/AUDIT-P08/summary.md) · TODO
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P08-QA-AUTO-015E/summary.md)
+- Final status: DONE

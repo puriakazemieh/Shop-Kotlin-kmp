@@ -136,7 +136,24 @@
       }
     });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register(workerUrl).then(registration => registration.update?.()).catch(error => {
+      navigator.serviceWorker.register(workerUrl).then(registration => {
+        const seen = new WeakSet();
+        function watch(worker) {
+          if (!worker || seen.has(worker)) return;
+          seen.add(worker);
+          function offerUpdate() {
+            if (worker.state !== 'installed' || !navigator.serviceWorker.controller) return;
+            if (window.confirm('نسخهٔ جدید آماده است. صفحه اکنون بازخوانی شود؟')) {
+              worker.postMessage({ type: 'SKIP_WAITING' });
+            }
+          }
+          worker.addEventListener('statechange', offerUpdate);
+          offerUpdate();
+        }
+        registration.addEventListener('updatefound', () => watch(registration.installing));
+        watch(registration.waiting);
+        watch(registration.installing);
+      }).catch(error => {
         console.error('Service worker registration failed', error);
       });
     });

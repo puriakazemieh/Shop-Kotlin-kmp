@@ -81,7 +81,11 @@ for (const suffix of ['', '?api=spring']) {
     }, foreign);
     expect(await page.evaluate(async () => (await fetch('/catalog/products')).text())).toBe('{"public":true}');
     await page.evaluate(() => navigator.serviceWorker.controller.postMessage({ type: 'CARMILLA_LOGOUT' }));
-    await expect.poll(() => page.evaluate(() => caches.keys())).toEqual([foreign]);
+    await expect.poll(() => page.evaluate(async () => {
+      const names = await caches.keys();
+      const entries = await Promise.all(names.map(async name => (await caches.open(name)).keys()));
+      return entries.flat().filter(req => new URL(req.url).pathname === '/catalog/products').length;
+    })).toBe(1);
     await page.reload({ waitUntil: 'networkidle' });
     expect(await page.evaluate(() => caches.has('carmilla-cache-other-tenant-v1'))).toBe(true);
   });

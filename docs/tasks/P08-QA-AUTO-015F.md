@@ -1,6 +1,6 @@
 ﻿# P08-QA-AUTO-015F — SPA Deep-link Routing & Feature Guards Tests
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P08 / QA / AUTO
 - Priority/Risk/Size: P0/MEDIUM / UNASSESSED
 - Owner: AI
