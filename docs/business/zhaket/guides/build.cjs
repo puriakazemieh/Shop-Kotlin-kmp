@@ -9,7 +9,7 @@ const source = path.resolve(process.argv[2]);
 const template = fs.readFileSync(path.join(__dirname, 'help.html'), 'utf8');
 const configs = [
   {slug:'theme', title:'پوسته فروشگاهی', version:'0.8.0', folder:'2- Themes', docs:'5- Documentation',
-   sha:'0346762f8e1c856e23f886d9fa071b1fc7b6189b2e3ad4c16c5008324d9faea7',
+   sha:'dcfb6d202e31789880a5d43211293cff0b5542c2c5759f938a97b20d2635edf4',
    type:'پوسته', menu:'نمایش ← پوسته‌ها', path:'wp-content/themes/carmilla-theme/style.css',
    independent:'نیازی به افزونه کارمیلا بریج ندارید.', rollback:'پوسته پیشین را فعال و نسخه سالم را برگردانید.',
    usage:`<h1>آزمایش خرید بدون پرداخت</h1>
