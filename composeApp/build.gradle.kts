@@ -389,29 +389,29 @@ self.addEventListener('fetch', function(event) {
   );
 });
 
+function notificationTarget(value) {
+  const home = self.registration.scope;
+  const contact = new URL('#/contact', home).href;
+  return value === '#/contact' || value === contact ? contact : home;
+}
+
 self.addEventListener('push', function(event) {
-  let data = { title: 'پیام جدید', body: 'شما یک پیام جدید دارید', url: './' };
-  if (event.data) {
-    try {
-      const payload = event.data.json();
-      data.title = payload.title || data.title;
-      data.body = payload.body || data.body;
-      data.url = payload.url || data.url;
-    } catch(e) {}
+  let target;
+  try {
+    target = event.data?.json()?.url;
+  } catch (error) {
+    // Invalid payloads use the same generic notice.
   }
-  const options = {
-    body: data.body,
-    icon: new URL('./icon-192.png', self.registration.scope).toString(),
-    data: { url: data.url }
-  };
-  event.waitUntil(self.registration.showNotification(data.title, options));
+  event.waitUntil(self.registration.showNotification('پیام جدید', {
+    body: 'شما یک پیام جدید دارید',
+    icon: new URL('./icon-192.png', self.registration.scope).href,
+    data: { url: notificationTarget(target) }
+  }));
 });
 
 self.addEventListener('notificationclick', function(event) {
   event.notification.close();
-  if (event.notification.data && event.notification.data.url) {
-    event.waitUntil(clients.openWindow(event.notification.data.url));
-  }
+  event.waitUntil(clients.openWindow(notificationTarget(event.notification.data?.url)));
 });
 
 self.addEventListener('activate', function(event) {
@@ -600,29 +600,29 @@ self.addEventListener('fetch', function(event) {
   );
 });
 
+function notificationTarget(value) {
+  const home = self.registration.scope;
+  const contact = new URL('#/contact', home).href;
+  return value === '#/contact' || value === contact ? contact : home;
+}
+
 self.addEventListener('push', function(event) {
-  let data = { title: 'پیام جدید', body: 'شما یک پیام جدید دارید', url: './' };
-  if (event.data) {
-    try {
-      const payload = event.data.json();
-      data.title = payload.title || data.title;
-      data.body = payload.body || data.body;
-      data.url = payload.url || data.url;
-    } catch(e) {}
+  let target;
+  try {
+    target = event.data?.json()?.url;
+  } catch (error) {
+    // Invalid payloads use the same generic notice.
   }
-  const options = {
-    body: data.body,
-    icon: new URL('./icon-192.png', self.registration.scope).toString(),
-    data: { url: data.url }
-  };
-  event.waitUntil(self.registration.showNotification(data.title, options));
+  event.waitUntil(self.registration.showNotification('پیام جدید', {
+    body: 'شما یک پیام جدید دارید',
+    icon: new URL('./icon-192.png', self.registration.scope).href,
+    data: { url: notificationTarget(target) }
+  }));
 });
 
 self.addEventListener('notificationclick', function(event) {
   event.notification.close();
-  if (event.notification.data && event.notification.data.url) {
-    event.waitUntil(clients.openWindow(event.notification.data.url));
-  }
+  event.waitUntil(clients.openWindow(notificationTarget(event.notification.data?.url)));
 });
 
 self.addEventListener('activate', function(event) {
