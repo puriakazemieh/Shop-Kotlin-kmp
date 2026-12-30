@@ -226,19 +226,32 @@ val generatePwaFiles by tasks.registering {
         val jsonText = inputFile.readText()
         val parsedJson = groovy.json.JsonSlurper().parseText(jsonText) as Map<*, *>
         
-        // Generate for WP profile (using carmila)
-        val carmilaSpec = parsedJson["carmila"] as Map<*, *>
-        val wpBackend = carmilaSpec["backendProfile"] as Map<*, *>
-        val wpTenant = carmilaSpec["tenant"] as Map<*, *>
-        val wpTenantId = wpTenant["id"] as String
-        val rawWpApiRoot = (wpBackend["apiRoot"] as String).trimEnd('/')
-        // Rewrite Android emulator loopback alias to localhost for web/PWA builds so it matches browser CSP.
-        val webWpApiRoot = rawWpApiRoot
-            .replace("http://10.0.2.2", "http://localhost")
-            .replace("https://10.0.2.2", "https://localhost")
-        val wpApiRoot = "$webWpApiRoot/wp-json/carmilla/v1/"
-        val wpManifest = File(outDir, "manifest-wp.json")
-        wpManifest.writeText("""{
+        // A provisioned worker has only its own product. Development keeps both profiles.
+        val sole = parsedJson.values.singleOrNull() as? Map<*, *>
+        val profile = (sole?.get("backendProfile") as? Map<*, *>)?.get("kind")
+        require(sole == null || profile in setOf("SPRING", "WORDPRESS"))
+        val key = parsedJson.keys.singleOrNull() as? String
+        if (sole != null) {
+            require(key != null && key.matches(Regex("[a-z][a-z0-9]{0,31}")))
+            val unused = if (profile == "SPRING") "wp" else "spring"
+            listOf("app-config-$unused.json", "manifest-$unused.json", "sw-$unused.js").forEach {
+                val stale = File(outDir, it)
+                check(!stale.exists() || stale.delete())
+            }
+        }
+        if (profile != "SPRING") {
+            val carmilaSpec = sole ?: parsedJson["carmila"] as Map<*, *>
+            val wpBackend = carmilaSpec["backendProfile"] as Map<*, *>
+            val wpTenant = carmilaSpec["tenant"] as Map<*, *>
+            val wpTenantId = wpTenant["id"] as String
+            val rawWpApiRoot = (wpBackend["apiRoot"] as String).trimEnd('/')
+            // Rewrite Android emulator loopback alias to localhost for web/PWA builds so it matches browser CSP.
+            val webWpApiRoot = rawWpApiRoot
+                .replace("http://10.0.2.2", "http://localhost")
+                .replace("https://10.0.2.2", "https://localhost")
+            val wpApiRoot = "$webWpApiRoot/wp-json/carmilla/v1/"
+            val wpManifest = File(outDir, "manifest-wp.json")
+            wpManifest.writeText("""{
   "id": "com.kazemieh.shop.wp",
   "name": "Carmilla WordPress App",
   "short_name": "CarmillaWP",
@@ -261,19 +274,20 @@ val generatePwaFiles by tasks.registering {
   ]
 }""")
 
-        val wpConfig = File(outDir, "app-config-wp.json")
-        wpConfig.writeText("""{
-  "sku": "carmila",
+            val wpConfig = File(outDir, "app-config-wp.json")
+            wpConfig.writeText("""{
+  "sku": "${key ?: "carmila"}",
+  "tenantId": "$wpTenantId",
   "backend": {
     "kind": "WORDPRESS",
     "apiRoot": "$wpApiRoot",
-    "allowedAuthHosts": ["localhost", "127.0.0.1"]
+    "allowedAuthHosts": ${groovy.json.JsonOutput.toJson(if (sole == null) listOf("localhost", "127.0.0.1") else wpBackend["allowedAuthHosts"])}
   },
-  "features": ["content.blog", "commerce.core", "commerce.physical", "commerce.digital", "wallet"]
+  "features": ${groovy.json.JsonOutput.toJson(carmilaSpec["compiledFeatureIds"])}
 }""")
 
-        val wpSw = File(outDir, "sw-wp.js")
-        wpSw.writeText("""
+            val wpSw = File(outDir, "sw-wp.js")
+            wpSw.writeText("""
 const CACHE_PREFIX = 'carmilla-cache-wp:' + encodeURIComponent('${wpTenantId}') + ':' + encodeURIComponent(self.registration.scope) + ':';
 const CACHE_NAME = CACHE_PREFIX + 'v13';
 const SENSITIVE_PATHS = ['/auth', '/account', '/profile', '/address', '/favorite', '/support', '/order', '/payment', '/message', '/health', '/clinic', '/psych', '/wp-json/cb/v1/auth'];
@@ -443,14 +457,17 @@ self.addEventListener('activate', function(event) {
 });
 """)
 
-        // Use a compiled Spring SKU. Atris is a WordPress product.
-        val springSpec = parsedJson["academy"] as Map<*, *>
-        check((springSpec["backendProfile"] as Map<*, *>)["kind"] == "SPRING")
-        val springFeatures = groovy.json.JsonOutput.toJson(springSpec["compiledFeatureIds"])
-        val springTenant = springSpec["tenant"] as Map<*, *>
-        val springTenantId = springTenant["id"] as String
-        val springManifest = File(outDir, "manifest-spring.json")
-        springManifest.writeText("""{
+        }
+        if (profile != "WORDPRESS") {
+            // Use a compiled Spring SKU. Atris is a WordPress product.
+            val springSpec = sole ?: parsedJson["academy"] as Map<*, *>
+            check((springSpec["backendProfile"] as Map<*, *>)["kind"] == "SPRING")
+            val springBackend = springSpec["backendProfile"] as Map<*, *>
+            val springFeatures = groovy.json.JsonOutput.toJson(springSpec["compiledFeatureIds"])
+            val springTenant = springSpec["tenant"] as Map<*, *>
+            val springTenantId = springTenant["id"] as String
+            val springManifest = File(outDir, "manifest-spring.json")
+            springManifest.writeText("""{
   "id": "com.kazemieh.shop.spring",
   "name": "Carmilla Spring App",
   "short_name": "CarmillaSpring",
@@ -473,19 +490,20 @@ self.addEventListener('activate', function(event) {
   ]
 }""")
 
-        val springConfig = File(outDir, "app-config-spring.json")
-        springConfig.writeText("""{
-  "sku": "${springSpec["sku"]}",
+            val springConfig = File(outDir, "app-config-spring.json")
+            springConfig.writeText("""{
+  "sku": "${key ?: springSpec["sku"]}",
+  "tenantId": "$springTenantId",
   "backend": {
     "kind": "SPRING",
-    "apiRoot": "http://localhost:8081",
-    "allowedAuthHosts": ["localhost", "127.0.0.1"]
+    "apiRoot": "${if (sole == null) "http://localhost:8081" else springBackend["apiRoot"]}",
+    "allowedAuthHosts": ${groovy.json.JsonOutput.toJson(if (sole == null) listOf("localhost", "127.0.0.1") else springBackend["allowedAuthHosts"])}
   },
   "features": $springFeatures
 }""")
 
-        val springSw = File(outDir, "sw-spring.js")
-        springSw.writeText("""
+            val springSw = File(outDir, "sw-spring.js")
+            springSw.writeText("""
 const CACHE_PREFIX = 'carmilla-cache-spring:' + encodeURIComponent('${springTenantId}') + ':' + encodeURIComponent(self.registration.scope) + ':';
 const CACHE_NAME = CACHE_PREFIX + 'v9';
 const SENSITIVE_PATHS = ['/auth', '/account', '/profile', '/address', '/favorite', '/support', '/order', '/payment', '/message', '/health', '/clinic', '/psych'];
@@ -655,6 +673,7 @@ self.addEventListener('activate', function(event) {
 });
 """)
 
+        }
         File(outDir, "sw.js").writeText("""
 // Legacy entrypoint retained only so generated distributions never contain an
 // unrestricted cache-all worker. The active PWA profiles register sw-wp.js or

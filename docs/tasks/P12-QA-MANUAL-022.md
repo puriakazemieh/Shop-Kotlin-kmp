@@ -12,7 +12,7 @@
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: HUMAN
 - Completion authority: مطابق نوع خروجی؛ UI/network/migration با تأیید انسانی
-- Depends on: P12-QA-AUTO-016, P12-BUILDER-CODE-021, P12-BUILDER-DATA-002, P12-BUILDER-CODE-003, P12-BUILDER-CODE-004, P12-BUILDER-OPS-006, P12-BUILDER-CODE-008
+- Depends on: P12-QA-AUTO-016, P12-BUILDER-CODE-021, P12-BUILDER-DATA-002, P12-BUILDER-CODE-003, P12-BUILDER-CODE-004, P12-BUILDER-OPS-006, P12-BUILDER-CODE-008, P12-BUILDER-CODE-020, P11-ANDROID-GATE-021
 - Blocks: P12-STOREFRONT-DESIGN-023
 - Requirement source: درخواست مالک محصول 2026-09-06، ADR-006 و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md`
 - Planned at: `6499f9b0`؛ قبل از اجرا drift و تغییرات کاربر را بررسی کن.

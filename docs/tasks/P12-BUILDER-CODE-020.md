@@ -7,14 +7,14 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: READY
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P12 / BUILDER / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
 - Completion authority: مطابق نوع خروجی؛ UI/network/migration با تأیید انسانی
 - Depends on: P12-BUILDER-SEC-007, P08-PWA-GATE-019
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. بستهٔ ورودی 008 کامپایل شد. تأیید تحویل نهایی به خود runner وب نیاز دارد و در 022 محفوظ است.
-- Blocks: P12-BUILDER-CODE-021
+- Blocks: P12-QA-MANUAL-022
 - Requirement source: درخواست مالک محصول 2026-09-06، ADR-006 و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md`
 - Planned at: `6499f9b0`؛ قبل از اجرا drift و تغییرات کاربر را بررسی کن.
 
@@ -79,13 +79,5 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 
 ## Completion record
 
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/build/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO
-
-</div>
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P12-BUILDER-CODE-020/summary.md)
+- Final status: AWAITING_MANUAL_QA

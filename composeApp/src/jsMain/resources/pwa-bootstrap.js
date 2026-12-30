@@ -1,9 +1,11 @@
 (() => {
   const parameters = new URLSearchParams(window.location.search);
-  const isSpring = parameters.get('api') === 'spring';
+  const release = document.currentScript?.dataset?.backend;
+  const installable = document.currentScript?.dataset?.target !== 'WEB';
+  const isSpring = release ? release === 'SPRING' : parameters.get('api') === 'spring';
   const explicitApi = parameters.get('api');
   const explicitWordpressApi = parameters.get('wpApi');
-  const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const isLocalhost = !release && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
   // The isolated local QA fixture serves the PWA from the same WordPress
   // origin. Keep that connection after hash-route navigation drops a query
   // string; shipped non-local bundles still use their generated API root.
@@ -63,7 +65,7 @@
   // otherwise keeps serving its previously cached HTML shell.
   const workerUrl = isSpring ? './sw-spring.js?v=14' : './sw-wp.js?v=14';
 
-  document.getElementById('pwa-manifest').href = isSpring ? './manifest-spring.json' : './manifest-wp.json';
+  if (installable) document.getElementById('pwa-manifest').href = isSpring ? './manifest-spring.json' : './manifest-wp.json';
 
   fetch(configUrl)
     .then(response => {
@@ -71,6 +73,10 @@
       return response.json();
     })
     .then(config => {
+      if (release && (config.backend?.kind !== release || !config.tenantId ||
+          !validateUrlOverride(config.backend.apiRoot, true, config.backend.allowedAuthHosts))) {
+        throw new Error('Invalid release profile.');
+      }
       const isRelease = !isLocalhost;
       const allowedHosts = config.backend?.allowedAuthHosts || [];
       const candidate = explicitWordpressApi || explicitApi;
@@ -182,7 +188,7 @@
     }
   }
 
-  if ('serviceWorker' in navigator) {
+  if (installable && 'serviceWorker' in navigator) {
     let reloadingForWorker = false;
     let previousWorker = navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
