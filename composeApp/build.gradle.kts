@@ -12,6 +12,8 @@ val generateProductSpecs by tasks.registering {
     val outputDir = layout.buildDirectory.dir("generated/source/buildConfig/commonMain/kotlin")
     val distribution = providers.gradleProperty("androidDistribution").orElse("direct")
     inputs.property("androidDistribution", distribution)
+    val identitiesFile = rootProject.file("build-logic/android-identities.json")
+    inputs.file(identitiesFile)
     inputs.file(inputFile)
     outputs.dir(outputDir)
 
@@ -20,6 +22,7 @@ val generateProductSpecs by tasks.registering {
         val outFile = File(outDir, "com/kazemieh/shop/GeneratedProductSpecs.kt")
         outFile.parentFile.mkdirs()
         
+        val identities = JsonSlurper().parseText(identitiesFile.readText()) as Map<*, *>
         val jsonText = inputFile.readText()
         val parsedJson = JsonSlurper().parseText(jsonText) as Map<*, *>
 
@@ -68,6 +71,12 @@ val generateProductSpecs by tasks.registering {
             val sku = skuObj as String
             val spec = specObj as Map<*, *>
             require(sku.isNotBlank() && !sku.contains(' ')) { "Invalid SKU: '$sku' in products.json" }
+            val identity = requireNotNull(identities[sku] as? Map<*, *>) { "Missing build identity for $sku" }
+            val appId = identity["applicationId"] as String
+            val version = identity["versionName"] as String
+            val code = identity["versionCode"] as Int
+            require(appId.matches(Regex("[A-Za-z][A-Za-z0-9_]*(?:[.][A-Za-z][A-Za-z0-9_]*)+")))
+            require(version.matches(Regex("[A-Za-z0-9._-]+")) && code in 1..2100000000)
             val tenant = spec["tenant"] as Map<*, *>
             val branding = spec["branding"] as Map<*, *>
             val backend = spec["backendProfile"] as Map<*, *>
@@ -81,7 +90,7 @@ val generateProductSpecs by tasks.registering {
             sb.appendLine("            platform = ClientPlatform.${spec["platform"]},")
             sb.appendLine("            tenant = TenantConfig(\"${tenant["id"]}\"),")
             sb.appendLine("            branding = BrandingConfig(\"${branding["id"]}\", \"${branding["displayName"]}\", \"${branding["currency"]}\"),")
-            sb.appendLine("            buildIdentity = BuildIdentity(\"com.kazemieh.shop\", \"1.0\", 1),")
+            sb.appendLine("            buildIdentity = BuildIdentity(\"$appId\", \"$version\", $code),")
             sb.appendLine("            backendProfile = BackendProfile(BackendKind.${backend["kind"]}, \"${backend["apiRoot"]}\", \"${backend["assetRoot"]}\", setOf(${authHosts}), ${backend["contractVersion"]}, \"${backend["manifestPath"]}\"),")
             sb.appendLine("            compiledFeatureIds = setOf(${featuresString})")
             sb.appendLine("        ),")

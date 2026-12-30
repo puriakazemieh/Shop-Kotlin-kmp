@@ -12,6 +12,7 @@
         android:name="com.kazemieh.shop.ShopApplication"
         android:usesCleartextTraffic="false"
         android:theme="@style/BrandTheme">
+        <meta-data android:name="com.kazemieh.shop.BUILD_RECEIPT" android:value="${buildReceipt}" />
         <activity
             android:exported="true"
             android:name="com.kazemieh.shop.MainActivity"

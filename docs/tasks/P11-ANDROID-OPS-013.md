@@ -46,14 +46,14 @@ P11-ANDROID-OPS-013
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P11 / ANDROID / OPS
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P11-ANDROID-CODE-011
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آماده‌سازی خروجی مستقل از بررسی فرم ناشر است. تأیید فرم در گیت 021 حفظ شد.
-- Blocks: P11-QA-AUTO-014
+- Blocks: P11-ANDROID-GATE-021
 - Requirement source: Master checklist row P11-ANDROID-OPS-013 و Source audit بخش ANDROID
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
 
@@ -126,11 +126,6 @@ artifact با applicationId/version/tenant/backend/SKU/template/checksum و sign
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P11-ANDROID-OPS-013/summary.md)
+- Final status: AWAITING_MANUAL_QA

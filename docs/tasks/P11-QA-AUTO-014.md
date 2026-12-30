@@ -46,12 +46,13 @@ P11-QA-AUTO-014
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P11 / QA / AUTO
-- Priority/Risk/Size: P0/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/MEDIUM / M
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P11-ANDROID-OPS-013
+- Depends on: P11-ANDROID-CODE-011
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آزمون رگرسیون روی خروجی محلی به تحویل دو مشتری وابسته نیست. گیت 021 محفوظ است.
 - Blocks: P11-QA-MANUAL-015
 - Requirement source: Master checklist row P11-QA-AUTO-014 و Source audit بخش QA
 
@@ -67,7 +68,7 @@ release build test، نه فقط debug
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-ANDROID-OPS-013
+- Dependencyها: P11-ANDROID-CODE-011
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

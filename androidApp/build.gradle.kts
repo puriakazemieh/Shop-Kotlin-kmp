@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     id("com.android.application")
     kotlin("android")
@@ -14,19 +16,20 @@ data class AndroidBuildIdentity(
     val brand: String,
     val label: String,
     val primary: String,
-    val applicationId: String = if (brand == "carmila") "com.kazemieh.shop" else "com.kazemieh.shop.$brand",
-    val versionCode: Int = 1,
-    val versionName: String = if (brand == "carmila") "1.0" else "1.0-$brand",
+    val applicationId: String,
+    val versionCode: Int,
+    val versionName: String,
 )
 
-val identities = listOf(
-    AndroidBuildIdentity("carmila", "Carmila Shop", "#7B1E3A", versionCode = 1, versionName = "1.0"),
-    AndroidBuildIdentity("atris", "Atris", "#006A60"),
-    AndroidBuildIdentity("chronos", "Chronos", "#314B88"),
-    AndroidBuildIdentity("academy", "Academy", "#5B4094"),
-    AndroidBuildIdentity("psych", "Psych", "#206442"),
-    AndroidBuildIdentity("wp", "WordPress Theme", "#12648A"),
-)
+val identityFile = rootProject.layout.projectDirectory.file("build-logic/android-identities.json")
+val identityMap = groovy.json.JsonSlurper().parseText(providers.fileContents(identityFile).asText.get()) as Map<*, *>
+val identities = identityMap.map { (brand, raw) ->
+    val row = raw as Map<*, *>
+    AndroidBuildIdentity(
+        brand as String, row["label"] as String, row["primary"] as String,
+        row["applicationId"] as String, row["versionCode"] as Int, row["versionName"] as String
+    )
+}
 require(identities.distinctBy { it.applicationId }.size == identities.size) { "Android application ID collision" }
 require(identities.distinctBy { it.label }.size == identities.size) { "Android label collision" }
 require(identities.distinctBy { it.primary }.size == identities.size) { "Android launcher color collision" }
@@ -34,6 +37,14 @@ identities.forEach {
     require(it.primary.matches(Regex("#[0-9A-F]{6}")) && it.label.isNotBlank())
     require(it.versionCode in 1..2100000000 && it.versionName.isNotBlank())
 }
+
+// Bind the signed manifest to the exact operator inputs without embedding the config or a key.
+val productsFile = rootProject.layout.projectDirectory.file("tools/build-config/products.json")
+val productsHash = MessageDigest.getInstance("SHA-256")
+    .digest(providers.fileContents(productsFile).asBytes.get())
+    .joinToString("") { "%02x".format(it) }
+val templateRevision = providers.gradleProperty("androidTemplateRevision").orElse("local").get()
+require(templateRevision == "local" || templateRevision.matches(Regex("[0-9a-f]{40}")))
 
 android {
     namespace = "com.kazemieh.shop.app"
@@ -59,6 +70,11 @@ android {
         }
         buildConfigField("String", "BACKEND_PROFILE", "\"$backendProfileProp\"")
         val carmillaApiBase = (project.findProperty("carmillaApiBase") as String?)?.trim().orEmpty()
+        val channel = providers.gradleProperty("androidDistribution").orElse("direct").get()
+        val overrideKind = if (carmillaApiBase.isEmpty()) "spec" else "override"
+        manifestPlaceholders["buildReceipt"] = listOf(
+            "v1", templateRevision, productsHash, backendProfileProp.ifEmpty { "default" }, channel, overrideKind
+        ).joinToString(":")
         buildConfigField("String", "API_BASE_OVERRIDE", "\"$carmillaApiBase\"")
     }
     buildFeatures {
