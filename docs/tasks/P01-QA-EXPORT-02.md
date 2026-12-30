@@ -1,6 +1,6 @@
 # P01-QA-EXPORT-02 — بازسازی رفتار حذف فایل وردپرس در آزمون مستقل خروجی مهاجرت
 
-- Status: READY
+- Status: DONE
 - Size: S
 - Depends on: AUDIT-P01
 - Parent: AUDIT-P01
@@ -8,3 +8,6 @@
 - شواهد: docs/evidence/P01-QA-EXPORT-02/summary.md شامل محیط آزمایشی، شکست اولیه، فرمان، نتیجه و محدودیت. فقط دادهٔ ساختگی. بازگشت با بازگرداندن تغییر همین کارت در محیط جدا.
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P01-QA-EXPORT-02/summary.md)
+- Final status: DONE

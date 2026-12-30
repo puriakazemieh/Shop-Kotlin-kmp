@@ -1,6 +1,6 @@
 # AUDIT-P02 — قواعد معماری و کیفیت و کنترل انتشار
 
-- Status: TODO
+- Status: READY
 - Size: M
 - Depends on: AUDIT-00-10-INDEX
 - Scope: قواعد معماری و کیفیت و کنترل انتشار در فاز P02، کد، تست‌ها و شواهد همان دامنه
