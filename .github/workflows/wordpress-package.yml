@@ -14,7 +14,7 @@ on:
         default: both
         options: [both, theme, plugin]
       skus:
-        description: 'Comma-separated SKUs (optional)'
+        description: 'Additional SKUs shared by selected hosts, comma-separated. Empty builds base only.'
         type: string
         default: ''
   push:
@@ -23,6 +23,7 @@ on:
       - 'wordpress/carmilla-theme/**'
       - 'wordpress/carmilla-bridge/**'
       - 'wordpress/packages/carmilla-core/**'
+      - 'tools/wordpress-packaging/**'
       - 'wordpress/build-theme-zip.sh'
       - 'wordpress/build-bridge-zip.sh'
       - '.github/workflows/wordpress-package.yml'
@@ -45,11 +46,16 @@ jobs:
         run: |
           node tools/wordpress-packaging/assemble-sku-zip.cjs --verify-matrix
 
+      - name: Verify packaged modules
+        run: node tools/wordpress-packaging/test-sku-packager.cjs
+
       - name: Build zips
         id: build
+        env:
+          TARGET: ${{ github.event.inputs.target || 'both' }}
+          SKUS: ${{ github.event.inputs.skus || '' }}
         run: |
           set -e
-          TARGET="${{ github.event.inputs.target || 'both' }}"
           mkdir -p dist
 
           theme_ver=$(grep -m1 -oiP 'Version:\s*\K[0-9.]+' wordpress/carmilla-theme/style.css || echo 0)
@@ -59,10 +65,10 @@ jobs:
 
           # Both CI and local builds use the same staging and exclusions.
           if [ "$TARGET" = "both" ] || [ "$TARGET" = "theme" ]; then
-            bash wordpress/build-theme-zip.sh "$GITHUB_WORKSPACE/dist/carmilla-theme-v${theme_ver}.zip"
+            node tools/wordpress-packaging/assemble-sku-zip.cjs --host theme --skus "sku_theme_base,${SKUS}" --out "$GITHUB_WORKSPACE/dist/carmilla-theme-v${theme_ver}.zip"
           fi
           if [ "$TARGET" = "both" ] || [ "$TARGET" = "plugin" ]; then
-            bash wordpress/build-bridge-zip.sh "$GITHUB_WORKSPACE/dist/carmilla-bridge-v${plug_ver}.zip"
+            node tools/wordpress-packaging/assemble-sku-zip.cjs --host plugin --skus "sku_plugin_base,${SKUS}" --out "$GITHUB_WORKSPACE/dist/carmilla-bridge-v${plug_ver}.zip"
           fi
           echo "== built ==" && ls -la dist
 
@@ -82,5 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: wordpress-package
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/*.zip.inventory.json
           if-no-files-found: error

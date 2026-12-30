@@ -7,7 +7,7 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P04 / CI / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
@@ -96,3 +96,6 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 
 ## Completion record — 2026-12-30
 - [علت بازگشایی](../evidence/AUDIT-P10/summary.md) · TODO
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P04-CI-CODE-043/summary.md)
+- Final status: DONE
