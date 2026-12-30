@@ -137,3 +137,6 @@ CI report و trend؛ flaky test owner
 
 - [نتیجه و مانع اجرای کامل](../evidence/P09-QA-AUTO-002/summary.md)
 - Final status: BLOCKED
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P09-QA-AUTO-002/summary.md)
+- Final status: BLOCKED

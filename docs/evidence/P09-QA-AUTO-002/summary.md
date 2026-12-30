@@ -25,3 +25,16 @@
 اجرای میزبانی‌شده و روند بین دو اجرای واقعی CI هنوز اثبات نشده‌اند. برای بررسی، در Actions دو اجرای PWA regression روی همان شاخه را با گزارش‌های WordPress Integration و PR Gate تطبیق دهید، فایل‌های browser.json را به ترتیب قدیم و جدید به دستور زیر بدهید و هر retry را ثبت کنید. نبود شکست، پوشش رگرسیون واردسازی و فروشگاه و تعیین مسئول برای هر flaky لازم است. کامپایل قبلی به تنهایی این معیار را ثابت نمی‌کند.
 
     python3 docs/evidence/P09-QA-AUTO-002/report.py old/browser.json new/browser.json
+
+## بررسی ۲۰۲۶-۱۲-۳۰ · P09-QA-AUTO-002 · BLOCKED
+
+مرجع مخزن هنگام ثبت `d6789faf` روی macOS. بررسی محلی توسط Codex.
+
+در macOS با Chrome 159 و Node 26.5.1 پس از ساخت کامل وب، دستورات زیر را از ریشه اجرا کردیم. در هر دو اجرا ۳۲ پاس، ۴ آزمون مخصوص staging خارج از اجرا، صفر flaky و صفر شکست ثبت شد. کد خروجی اسکریپت گزارش صفر و اختلاف شکست‌ها صفر بود. تست مستقل دو worker نیز پاس شد. مسئول بررسی retry نگهدارندگان PWA هستند.
+
+    for n in 1 2; do
+      CI=true E2E_BROWSER_CHANNEL=chrome PLAYWRIGHT_JSON_OUTPUT_NAME=/tmp/browser-qa$n.json node_modules/.bin/playwright test --config=playwright.config.cjs --project=fake-desktop --project=fake-mobile --workers=2 --reporter=list,json
+    done
+    python3 docs/evidence/P09-QA-AUTO-002/report.py /tmp/browser-qa1.json /tmp/browser-qa2.json
+
+این دو اجرا محلی بودند. در کنار آن‌ها، [تست برنامهٔ واقعی](../P08-QA-AUTO-015F/summary.md) جداگانه با پاسخ مصنوعی HTTP انجام شد. ابزار gh در این نشست نصب نیست و دو گزارش اجرای میزبانی‌شده در دسترس نبود. معیار گزارش Actions و روند آن باز است.
