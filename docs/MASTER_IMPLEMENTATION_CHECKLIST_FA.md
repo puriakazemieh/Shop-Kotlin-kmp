@@ -1,5 +1,7 @@
 # چک‌لیست اجرایی مادر Carmilla
 
+> [ممیزی ۳۰ دسامبر فازهای ۰۰ تا ۱۰](evidence/AUDIT-00-10-FINAL/summary.md) شامل ۵۰۴ کارت بسته و ۳۹ کارت باز است. تأیید گیت نسخه‌های قبلی برای کد تازه تکرار نشده است. وضعیت عرضه را با [ماتریس سازگاری](PRODUCT_COMPATIBILITY_FA.md) و ردیف‌های باز تطبیق دهید.
+
 > بازنگری فعال: ۶ سپتامبر ۲۰۲۶ — [تعریف محصولات مستقل](INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md) مرجع کارهای باقی‌مانده‌اند. جدول‌های این سند با صف همگام شده‌اند؛ checkboxهای تاریخی بدون مدرک جدید تیک نخورده‌اند. فصل «صف شروع دقیق» در انتهای نسخه قدیمی تاریخی است؛ اولین READY فقط از docs/tasks.md خوانده شود.
 >
 > قرارداد سراسری پذیرش: Theme-only،Plugin-only با UI روی قالب ثالث و co-install؛ SKU موجود/خریداری‌شده/روشن؛ App Builder مستقل هر میزبان؛ کلاینت مستقل با WORDPRESS یا SPRING. WooCommerce مجاز است. Fake runner فاز چهار و fixture Spring گواهی تحویل تجاری نیستند. انتقال قابلیت موجود در P04 جای تکمیل و Gate تخصصی P13/P14 را نمی‌گیرد.

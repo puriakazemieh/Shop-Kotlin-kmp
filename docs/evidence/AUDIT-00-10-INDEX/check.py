@@ -8,7 +8,7 @@ docs = Path("docs")
 queue = docs / "tasks.md"
 master = docs / "MASTER_IMPLEMENTATION_CHECKLIST_FA.md"
 guide = docs / "راهنمای جامع تست دستی فازهای ۰۰ تا ۱۰.md"
-rows = re.findall(r"^\| (\w+) +\| (P(?:0\d|10)-[\w-]+) \| [^|]+ \| ([^|]*) \|", queue.read_text(), re.M)
+rows = re.findall(r"^\| (\w+) +\| (P(?:0\d|10)-[\w-]+) \| [^|]+ \| ([^|]*) \|", queue.read_text().split("## Taskهای فازی", 1)[1], re.M)
 states = {task: state for state, task, _ in rows}
 assert rows and len(states) == len(rows), "Empty queue or duplicate IDs"
 print(len(states), dict(Counter(states.values())))
@@ -36,7 +36,11 @@ for path in (queue, master, guide):
         for link in re.findall(r"\]\(([^)#]+)", line):
             if link.startswith(("tasks/", "evidence/")) and not (docs / unquote(link)).exists():
                 print("Missing link", n, link)
-        match = re.match(r"^\| \[([ xX])\] \| `(P(?:0\d|10)-[\w-]+)` \|", line)
+        match = re.match(r"^\|\s*\[([ xX])\]\s*\|\s*`?(P(?:0\d|10)-[\w-]+)`?\s*\|", line)
+        if match and match[2] == "P08-QA-AUTO-015":
+            children = [states[match[2] + suffix] for suffix in "ABCDEF"]
+            assert (match[1] != " ") == all(state == "DONE" for state in children)
+            continue
         if match and (match[2] not in states or (match[1] != " ") != (states[match[2]] == "DONE")):
             print("Check row", n, match[2], match[1], states.get(match[2]))
         phase = re.match(r"^\| (P(?:0\d|10)) \| ([۰-۹]+) `DONE`", line)

@@ -7,8 +7,8 @@
 - سه خانواده محصول: Theme مستقل، Plugin مستقل با UI عمومی روی قالب دیگر، کلاینت‌های Android/iOS/Desktop/Web/PWA مستقل. WooCommerce طبق پاسخ مالک محصول مجاز است.
 - حق خرید، محتوای بسته و toggle جدا هستند؛ App Builder از هر دو میزبان مستقل عرضه و هدف‌های آن جداگانه مجاز می‌شوند.
 - DONEهای قبلی تاریخچه‌اند؛ انطباق جدید باید در کارت‌های جبرانی ثابت شود. به‌ویژه QA020 و ADR001 فاز چهار، شواهد ناقص/متناقض دارند و مجوز Gate جدید نیستند.
-- **وضعیت فعلی صف — ۳۰ دسامبر ۲۰۲۶:** گیت‌های P00، P02، P03، P04، P06، P07 A/B، P08 و P09 طبق شواهد ثبت‌شده `PASS` هستند. P01 در سطح baseline/routing بسته شده است. در P05، گیت Core/زرین‌پال `PASS` است و گیت‌های مستقل دیجی‌پی، اسنپ‌پی و SEP بازند. پذیرش P08 به RC وردپرس محدود است و Spring عملیاتی در P15 بررسی می‌شود. [تصمیم‌ها و محدودهٔ گیت‌ها](MASTER_IMPLEMENTATION_CHECKLIST_FA.md) · [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
-- **صف و انتشار:** در گزارش تاریخی پیش از بازگشایی P08، ۵۰۹ کارت فازی `DONE`، ۲۱۳ `TODO`، ۱۴ `AWAITING_MANUAL_QA` و ۱ `BLOCKED`. وضعیت فعلی در ردیف‌های صف است. گیت تجاری `P10-BUSINESS-GATE-018` منتظر تأیید است. انتشار محدود `012` و انتشار پایدار `019` در `TODO` هستند. [شواهد تطبیق انتشار](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
+- **سابقهٔ گیت‌ها تا ۳۰ دسامبر ۲۰۲۶:** گیت‌های P00، P02، P03، P04، P06، P07 A/B، P08 و P09 برای نسخه‌های بررسی‌شده `PASS` ثبت شده‌اند. وضعیت بازآزمایی فعلی P08 و P09 در ردیف‌های صف است. P01 در سطح baseline/routing بسته شده است. در P05، گیت Core/زرین‌پال `PASS` است و گیت‌های مستقل دیجی‌پی، اسنپ‌پی و SEP بازند. پذیرش P08 به RC وردپرس محدود است و Spring عملیاتی در P15 بررسی می‌شود. [تصمیم‌ها و محدودهٔ گیت‌ها](MASTER_IMPLEMENTATION_CHECKLIST_FA.md) · [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
+- **صف و انتشار:** فازهای ۰۰ تا ۱۰، شامل ۱۲ کارت Elementor مؤخر، در [ممیزی نهایی](evidence/AUDIT-00-10-FINAL/summary.md) از ۵۴۳ کارت محصول، ۵۰۴ `DONE`، ۲۰ `TODO`، ۱۴ `AWAITING_MANUAL_QA` و ۵ `BLOCKED` دارند. زیرکارهای ممیزی در این آمار نیستند. گیت تجاری `P10-BUSINESS-GATE-018` منتظر تأیید است. انتشار محدود `012` و انتشار پایدار `019` در `TODO` هستند. [شواهد تطبیق انتشار](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
 - **نامزد شروع بعدی:** سه گیت پیش‌نیاز `P11-ANDROID-DISC-001` پاس شده‌اند. تعیین اندازهٔ کارت و مشخص شدن مسئول بررسی موجودی package/signing/store در حساب انتشار، شرط ارتقای آن به `READY` است. این کارت همچنان `TODO` است.
 - ترتیب فازها اولویت اجراست؛ dependencyهای شروع iOS/Desktop/LMS/Clinic به محصول نامرتبط وابسته نیستند. فروش هر ترکیب محصول/فیچر/backend/پلتفرم فقط پس از Gate همان ترکیب؛ fixture یا mock خروجی قابل فروش نیست.
 - P04 فقط kernel/میزبان/SKU و قرارداد آزمایشی Builder را آماده می‌کند. build واقعی Android/Web/PWA در P12 و تکمیل iOS/Desktop در P16/P17 است. Gate پایه P04 به آینده وابسته نمی‌شود.
@@ -87,7 +87,6 @@
 | DONE | AUDIT-P08 | AI | AUDIT-00-10-INDEX | [AUDIT-P08](tasks/AUDIT-P08.md) |
 | DONE | AUDIT-P09 | AI | AUDIT-00-10-INDEX | [AUDIT-P09](tasks/AUDIT-P09.md) |
 | DONE | AUDIT-P10 | AI | AUDIT-00-10-INDEX | [AUDIT-P10](tasks/AUDIT-P10.md) |
-
 | DONE | AUDIT-P10-ZIP | AI | AUDIT-P10 | [AUDIT-P10-ZIP](tasks/AUDIT-P10-ZIP.md) |
 | DONE | AUDIT-P10-THEME | AI | AUDIT-P10-ZIP | [AUDIT-P10-THEME](tasks/AUDIT-P10-THEME.md) |
 | DONE | AUDIT-P10-COMMERCE | AI | AUDIT-P10-THEME | [AUDIT-P10-COMMERCE](tasks/AUDIT-P10-COMMERCE.md) |
@@ -97,7 +96,7 @@
 | DONE | AUDIT-P04-BUILDER-RIGHTS | AI | AUDIT-P10-BUILDER | [AUDIT-P04-BUILDER-RIGHTS](tasks/AUDIT-P04-BUILDER-RIGHTS.md) |
 | DONE | AUDIT-P10-WOO | AI | AUDIT-P04-BUILDER-RIGHTS | [AUDIT-P10-WOO](tasks/AUDIT-P10-WOO.md) |
 | DONE | AUDIT-P10-INVENTORY | AI | P04-CI-CODE-043 | [AUDIT-P10-INVENTORY](tasks/AUDIT-P10-INVENTORY.md) |
-| READY | AUDIT-00-10-FINAL | AI | AUDIT-P10-INVENTORY | [AUDIT-00-10-FINAL](tasks/AUDIT-00-10-FINAL.md) |
+| DONE | AUDIT-00-10-FINAL | AI | AUDIT-P10-INVENTORY | [AUDIT-00-10-FINAL](tasks/AUDIT-00-10-FINAL.md) |
 
 ## Taskهای فازی
 
