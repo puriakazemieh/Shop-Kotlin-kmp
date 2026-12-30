@@ -46,12 +46,13 @@ P13-QA-AUTO-021
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / QA / AUTO
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P13-LMS-LEGAL-020
+- Depends on: P13-OBSERVABILITY-CODE-019
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آزمون فنی مستقل از تأیید قرارداد واقعی مدرس است. 020 در گیت 027 حفظ شد.
 - Blocks: P13-QA-MANUAL-022
 - Requirement source: Master checklist row P13-QA-AUTO-021 و Source audit بخش QA
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +69,7 @@ enrollment/refund/progress/score و آزمون‌های منفی مجوز را �
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P13-LMS-LEGAL-020
+- Dependencyها: P13-OBSERVABILITY-CODE-019
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
