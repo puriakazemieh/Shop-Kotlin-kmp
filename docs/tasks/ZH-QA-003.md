@@ -1,9 +1,9 @@
 # ZH-QA-003
 
-- Status: READY
+- Status: TODO
 - Size: M
 - Owner: AI
-- Depends on: ZH-PACK-002
+- Depends on: ZH-PRICE-003B
 - Scope: آزمون نصب مستقل فایل‌های نامزد و تهیه متن صفحه و راهنمای خریدار در docs و شواهد
 - Acceptance: نصب در دو وردپرس تمیز، ثبت نتیجه واقعی HTTP و محدودیت‌ها، متن مجزا با وابستگی‌ها و شرایط تیکت، بدون ادعای پذیرش بازار
 - Evidence: docs/evidence/ZH-QA-003/summary.md

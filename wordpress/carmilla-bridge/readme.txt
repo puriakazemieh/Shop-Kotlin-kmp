@@ -8,23 +8,18 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-افزونه مستقل کارمیلا برای دسترسی به محتوای وردپرس از طریق REST. قابلیت‌های فروشگاهی به بسته فروشگاهی و ووکامرس نیاز دارند.
+Connect WordPress content to REST clients. Store features require WooCommerce and a commerce-enabled package.
 
 == Description ==
 
-کارمیلا بریج رابط REST محتوای وردپرس را فراهم می‌کند و برای نصب به پوسته کارمیلا نیاز ندارد. برای امکانات فروشگاهی باید بسته دارای این امکانات را تهیه و ووکامرس را نصب و فعال کنید.
+Carmilla Bridge runs independently of the Carmilla theme. It provides REST access to WordPress content. Store features require WooCommerce and a commerce-enabled package. No client application or app build service is included. See guide-fa.txt for the Persian installation guide.
 
 == Installation ==
 
-۱. پیش از تغییر از سایت و پایگاه داده نسخه پشتیبان بگیرید. ابتدا در محیط آزمایشی نصب کنید.
-۲. در بخش افزونه‌ها، افزودن و بارگذاری افزونه، فایل carmilla-bridge.zip را انتخاب، نصب و فعال کنید.
-۳. برای ورود مبتنی بر توکن، مدیر سرور باید مقدار تصادفی محرمانه و یکتای CB_JWT_SECRET را در wp-config.php تعریف کند. کلید را در تیکت یا فایل عمومی درج نکنید. برای ارتباط کلاینت از HTTPS استفاده کنید.
-۴. برای بازگشت، افزونه را غیرفعال و وضعیت صفحات سایت را کنترل کنید. غیرفعال‌سازی اتصال کلاینت‌های وابسته را قطع می‌کند.
-
-== Frequently Asked Questions ==
-
-= آیا خرید افزونه شامل اپلیکیشن است؟ =
-خیر. این فایل افزونه وردپرس است. ساخت اپلیکیشن و خدمات انتشار در این بسته نیست.
+1. Back up the site and test on a staging copy first.
+2. Upload carmilla-bridge.zip through Plugins, Add New, Upload Plugin and activate it.
+3. For token authentication, configure a unique private CB_JWT_SECRET in wp-config.php. Use HTTPS.
+4. To disconnect dependent clients, deactivate the plugin.
 
 == Copyright ==
 

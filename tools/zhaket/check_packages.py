@@ -35,7 +35,10 @@ def verify(folder, host, product, header):
         intro = read(header).split('*/', 1)[0]
         if re.search(r'Version:\s*([^\s]+)', intro)[1] != inventory['version']:
             raise ValueError('Unexpected version')
-        for text in (intro, read('readme.txt')):
+        readme = read('readme.txt')
+        if host == 'plugin' and ('guide-fa.txt' not in readme or 'WooCommerce' not in readme):
+            raise ValueError('Missing guide reference or prerequisite')
+        for text in (intro, read('guide-fa.txt') if host == 'plugin' else readme):
             if 'ووکامرس' not in text or re.search(r'clinic|academy|آکادمی|مشاوره|کلینیک', text, re.I):
                 raise ValueError('Inaccurate storefront metadata: ' + product)
         print(product, inventory['version'], len(names), sha)
