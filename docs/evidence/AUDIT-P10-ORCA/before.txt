@@ -1,0 +1,10 @@
+13:21:15.462321 - SPEECH OUTPUT: 'شما آفلاین هستید.'{'established': False}
+13:21:32.565820 - SPEECH OUTPUT: 'شما آفلاین هستید heading level 1.'{'established': False}
+13:22:42.720254 - SPEECH OUTPUT: 'جستجو'{'established': False}
+13:22:42.821737 - SPEECH OUTPUT: 'خانه'{'established': False}
+13:22:43.026993 - SPEECH OUTPUT: 'پروفایل'{'established': False}
+13:22:51.345658 - SPEECH OUTPUT: 'tab ' {'established': False}
+13:22:52.538717 - SPEECH OUTPUT: 'tab ' {'established': False}
+13:22:53.774489 - SPEECH OUTPUT: 'tab ' {'established': False}
+13:23:09.405774 - SPEECH OUTPUT: 'return ' {'established': False}
+13:23:10.427029 - SPEECH OUTPUT: 'کفش'{'established': False}
