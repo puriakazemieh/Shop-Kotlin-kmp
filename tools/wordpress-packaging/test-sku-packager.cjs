@@ -63,6 +63,14 @@ try {
   const combList = listEntries(combZip);
   const plugList = listEntries(plugZip);
 
+  const pluginAcademy = path.join(tmpDir, 'plugin-academy.zip');
+  assembleZip({ host: 'plugin', skus: ['sku_plugin_base', 'sku_academy'], outZip: pluginAcademy });
+  const pluginAcademyList = listEntries(pluginAcademy);
+  check(!/class-cb-(academy|course-request|clinic|admin-clinic|psychtest)-controller/.test(plugList), 'Base has no optional controllers');
+  check(!/seeds\/(academy|clinic|psych|all)-/.test(plugList), 'Base has no optional seed packs');
+  check(pluginAcademyList.includes('class-cb-academy-controller.php') && pluginAcademyList.includes('seeds/academy-fa-v1.json')
+    && !pluginAcademyList.includes('class-cb-clinic-controller.php'), 'Plugin academy includes only selected vertical');
+
   const combCeiling = readCeiling(combZip, 'carmilla-theme');
   check(combCeiling.builders && combCeiling.builders.android === true && combCeiling.builders.ios === false, 'Combined ZIP packaging-ceiling.json is valid JSON with expected builders');
   const plugCeiling = readCeiling(plugZip, 'carmilla-bridge');

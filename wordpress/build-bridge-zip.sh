@@ -44,12 +44,20 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
   printf '{"contractVersion":1,"host":"plugin","features":[%s],"builders":%s}\n' "$_JSON_LIST" "$_BUILDERS_JSON" > "$stage/carmilla-bridge/packages/carmilla-core/packaging-ceiling.json"
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",psych.tests,"* ]]; then
     rm -rf "$stage/carmilla-bridge/packages/carmilla-core/inc/Psych"
+    rm -f "$stage/carmilla-bridge/includes/class-cb-psychtest-controller.php"
+    rm -f "$stage/carmilla-bridge/seeds/psych-synthetic-fa-v1.json" "$stage/carmilla-bridge/seeds/all-fa-v1.json"
   fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",academy.core,"* ]]; then
     rm -rf "$stage/carmilla-bridge/packages/carmilla-core/inc/Academy"
+    rm -f "$stage/carmilla-bridge/includes/class-cb-academy-controller.php"
+    rm -f "$stage/carmilla-bridge/includes/class-cb-course-request-controller.php"
+    rm -f "$stage/carmilla-bridge/seeds/academy-fa-v1.json" "$stage/carmilla-bridge/seeds/all-fa-v1.json"
   fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* ]]; then
     rm -rf "$stage/carmilla-bridge/packages/carmilla-core/inc/Clinic"
+    rm -f "$stage/carmilla-bridge/includes/class-cb-clinic-controller.php"
+    rm -f "$stage/carmilla-bridge/includes/class-cb-admin-clinic-controller.php"
+    rm -f "$stage/carmilla-bridge/seeds/clinic-public-fa-v1.json" "$stage/carmilla-bridge/seeds/all-fa-v1.json"
   fi
 fi
 

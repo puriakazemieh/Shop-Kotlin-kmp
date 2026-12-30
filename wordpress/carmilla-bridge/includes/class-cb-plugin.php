@@ -159,11 +159,12 @@ class Carmilla_Bridge_Plugin {
 		( new CB_Interaction_Controller() )->register_routes();
 		// Phase 3 & 4: LMS, Clinic, Psych tests (Disabled by default until Phase 13/14).
 		if ( apply_filters( 'carmilla_bridge_enable_health_lms', false ) ) {
-			( new CB_Academy_Controller() )->register_routes();
-			( new CB_Clinic_Controller() )->register_routes();
-			( new CB_Psychtest_Controller() )->register_routes();
-			( new CB_Course_Request_Controller() )->register_routes();
-			( new CB_Admin_Clinic_Controller() )->register_routes();
+			$optional = array( 'CB_Academy_Controller', 'CB_Clinic_Controller', 'CB_Psychtest_Controller', 'CB_Course_Request_Controller', 'CB_Admin_Clinic_Controller' );
+			foreach ( $optional as $controller ) {
+				if ( class_exists( $controller, false ) ) {
+					( new $controller() )->register_routes();
+				}
+			}
 		} elseif ( has_filter( 'carmilla_bridge_enable_health_lms' ) ) {
 			// An explicit opt-out must also cover admin routes registered by the shared kernel.
 			add_filter( 'rest_endpoints', static function ( $routes ) {
