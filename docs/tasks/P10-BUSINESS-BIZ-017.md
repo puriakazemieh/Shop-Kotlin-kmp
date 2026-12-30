@@ -126,3 +126,6 @@ marketplace دوم فقط بعد از شرط‌های ورود
 - Evidence paths: docs/evidence/P10-BUSINESS-BIZ-017/summary.md
 - Remaining risks/blockers: Awaiting entry conditions review
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-BUSINESS-BIZ-017/summary.md)
+- Final status: AWAITING_MANUAL_QA
