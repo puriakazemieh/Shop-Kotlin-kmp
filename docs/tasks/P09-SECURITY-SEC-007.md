@@ -48,7 +48,7 @@ P09-SECURITY-SEC-007
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P09 / SECURITY / SEC
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -132,4 +132,10 @@ auth/IDOR/XSS/CSRF/SSRF/payment/cache
 - Manual tester/date/result: AI / 2026-09-06 / PASS
 - Evidence paths: docs/evidence/P09-SECURITY-SEC-007/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: گزارش قدیمی فقط فهرست ادعاهاست. محدودهٔ candidate، روش، نتیجه‌های کنترل‌های دفاعی، یافته‌ها و بازآزمایی قابل‌ردیابی کامل نیستند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

@@ -48,7 +48,7 @@ P10-CI-OPS-009
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P10 / CI / OPS
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -133,4 +133,10 @@ RC ZIPهای مستقل و Web/PWA از BuildSpec و فهرست ماژول SKU �
 - Manual tester/date/result: AI / 2026-09-06 / PASS
 - Evidence paths: docs/evidence/P10-CI-OPS-009/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: Workflow و ابزار ساخت، SHA256 و SBOM موجودند. رکورد این کارت تنها compile JVM دارد. دو ساخت قابل‌بازتولید SKU و RC مستقل Web/PWA با manifest و شواهد انتشار ثبت نشده‌اند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

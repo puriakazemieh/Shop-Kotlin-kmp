@@ -48,7 +48,7 @@ P09-QA-MANUAL-004
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P09 / QA / MANUAL
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
@@ -135,4 +135,10 @@ Functional suite کامل shop-only
 - Manual tester/date/result: Owner-approved automated/live QA + prior human login PASS / 2026-12-20 / DONE
 - Evidence paths: docs/evidence/P09-QA-MANUAL-004/summary.md
 - Remaining risks/blockers: پرداخت واقعی بانکی خارج از scope کارت است.
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: ورود مهمان، کاتالوگ زنده و کنترل وضعیت پرداخت در تست هدفمند ثبت‌اند. پذیرش اجباری auth/home/product/cart/payment-return روی یک Release Candidate ثابت و checkout کامل synthetic در شاهد موجود کامل نیست.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

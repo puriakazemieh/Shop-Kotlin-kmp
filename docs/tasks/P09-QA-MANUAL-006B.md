@@ -17,7 +17,7 @@ P09-QA-MANUAL-006B
 - این تسک برای تست دستی در فاز قبل از نسخه نهایی ایجاد شده است تا عملیات روشن/خاموش شدن فیچرها در بیلد نهایی بررسی شود.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P09 / QA / MANUAL
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: HUMAN
@@ -48,6 +48,12 @@ P09-QA-MANUAL-006B
 - Manual tester/date/result: Live manifest + FeatureRouteGuardTest verified / 2026-12-20 / DONE
 - Evidence paths: docs/evidence/P09-QA-MANUAL-006B/summary.md
 - Remaining risks/blockers: Physical staging wp-admin UI toggle + device process restart not re-run in headless pass.
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: ماتریس زندهٔ P03 برای Manifest فروشگاه در محیط محلی شاهد معتبر است. اجرای toggle و restart روی نامزد P09 و پوشش stale/invalid همان نامزد در گزارش این کارت ثبت نشده است.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
 
 </div>

@@ -48,7 +48,7 @@ P08-PWA-CODE-009
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P08 / PWA / CODE
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: BOTH
@@ -131,4 +131,10 @@ old/new contract mismatch loop صفر
 - Manual tester/date/result: AI / 2026-09-08 / PASS
 - Evidence paths: docs/evidence/P08-PWA-CODE-009/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: ثبت worker و `controllerchange` وجود دارند. مسیر فعلی UI برای `updatefound` و انتخاب کاربر پیدا نشد و آزمون update در نبود hook به‌عنوان placeholder سبز می‌شود. اجرای ارتقا و rollback واقعی باقی است.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

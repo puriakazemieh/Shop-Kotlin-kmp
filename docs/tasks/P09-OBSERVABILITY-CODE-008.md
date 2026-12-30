@@ -48,7 +48,7 @@ P09-OBSERVABILITY-CODE-008
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P09 / OBSERVABILITY / CODE
 - Priority/Risk/Size: P0/MEDIUM / M
 - Owner: BOTH
@@ -132,4 +132,10 @@ denominator و event definitions روشن
 - Manual tester/date/result: AI / 2026-09-06 / PASS
 - Evidence paths: docs/evidence/P09-OBSERVABILITY-CODE-008/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: Dashboard شمارندهٔ Bridge و رضایت/تجمیع مشاهده شد. Theme-only برای route telemetry پاسخ 404 داد و رویدادهای import و denominatorهای dashboard مورد انتظار در قرارداد فعلی کامل نیستند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

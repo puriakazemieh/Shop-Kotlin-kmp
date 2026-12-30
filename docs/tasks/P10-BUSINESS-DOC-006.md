@@ -48,7 +48,7 @@ P10-BUSINESS-DOC-006
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P10 / BUSINESS / DOC
 - Priority/Risk/Size: P0/MEDIUM / M
 - Owner: BOTH
@@ -127,4 +127,10 @@ known limitations و supported versions را به تفکیک Theme-only، Plugin
 - Manual tester/date/result: AI / 2026-09-06 / PASS
 - Evidence paths: docs/evidence/P10-BUSINESS-DOC-006/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: شاهد کارت App Builder اندروید/PWA را Production Ready معرفی می‌کند. P04 فقط control plane آزمایشی دارد و پذیرش واقعی باید با P12 تطبیق داده شود. ماتریس عمومی باید وضعیت واقعی هر SKU و target را نشان دهد.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

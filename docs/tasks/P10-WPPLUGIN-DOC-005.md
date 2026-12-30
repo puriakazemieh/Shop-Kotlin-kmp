@@ -48,7 +48,7 @@ P10-WPPLUGIN-DOC-005
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P10 / WPPLUGIN / DOC
 - Priority/Risk/Size: P0/LOW / M
 - Owner: AI
@@ -128,4 +128,10 @@ clean-room tester طبق doc موفق
 - Manual tester/date/result: AI / 2026-09-06 / PASS
 - Evidence paths: docs/evidence/P10-WPPLUGIN-DOC-005/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: راهنمای Bridge وجود دارد. شاهد کارت فقط وجود فایل‌ها را بیان می‌کند. رسید clean-room بر اساس همین راهنما در یک محیط تازه و مستقل ثبت نشده است.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

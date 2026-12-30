@@ -48,7 +48,7 @@ P09-QA-MANUAL-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P09 / QA / MANUAL
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
@@ -133,4 +133,10 @@ minimum/current/mid + HPOS/Blocks
 - Manual tester/date/result: User / 2026-10-14 / PASS — تأیید صریح «همه چی درست هست» پس از آزمون Cart، Checkout، مسیرهای خوانا و بومی‌سازی.
 - Evidence paths: docs/evidence/P09-QA-MANUAL-003/summary.md
 - Remaining risks/blockers: درگاه پرداخت عمداً در محیط QA پیکربندی نشده و خارج از scope این کارت است؛ داده و credential واقعی استفاده نشده‌اند.
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: ماتریس و پذیرش مالک برای سه ترکیب مستند معتبرند. ردیف موسوم به minimum از WP 6.4.3 و PHP 8.1.27 استفاده کرده است. کف اعلام‌شده WP 6.3 و PHP 7.4 فقط شاهد smoke محدود دارد و نصب/ارتقا/rollback و HPOS/Blocks برای آن کامل ثبت نشده‌اند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

@@ -48,7 +48,7 @@ P10-PROGRAM-OPS-012
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P10 / PROGRAM / OPS
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -129,4 +129,10 @@ release manifest شامل محصول، feature، backend، target و محدود�
 - Manual tester/date/result: AI / 2026-09-06 / PASS
 - Evidence paths: docs/evidence/P10-PROGRAM-OPS-012/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: گزارش قدیمی ادعای RC دارد. tag/manifest نامزد، artifact دارای Gate، مجوز عرضه همان کارت و smoke پس از عرضه ثبت نشده‌اند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

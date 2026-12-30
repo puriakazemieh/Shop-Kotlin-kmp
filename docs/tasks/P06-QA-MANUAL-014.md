@@ -48,7 +48,7 @@ P06-QA-MANUAL-014
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P06 / QA / MANUAL
 - Priority/Risk/Size: P0/HIGH / S (ارزیابی‌شده: QA زندهٔ فرم Integrations در Docker با ۶ سناریو + شواهد ۳ میزبان)
 - Owner: HUMAN
@@ -138,4 +138,10 @@ P06-QA-MANUAL-014
 - Manual tester/date/result: Agent QA in live Docker WordPress with synthetic accounts and intercepted mail/SMS (2026-12-20, PASS)
 - Evidence paths: docs/evidence/P06-QA-MANUAL-014/summary.md
 - Remaining risks/blockers: Live external SMS/SMTP provider delivery not triggered (intentionally intercepted)
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: فرم وردپرس و رد دسترسی با ارسال رهگیری‌شده ثبت شده‌اند. تحویل یک‌باره به sandbox واقعی، دریافت شناسهٔ ارائه‌دهنده و اجرای سناریو برای هر ZIP مستقل ثبت نشده است.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

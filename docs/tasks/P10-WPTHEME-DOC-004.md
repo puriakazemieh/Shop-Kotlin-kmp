@@ -48,7 +48,7 @@ P10-WPTHEME-DOC-004
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P10 / WPTHEME / DOC
 - Priority/Risk/Size: P0/LOW / M
 - Owner: AI
@@ -128,4 +128,10 @@ version و behavior یکسان
 - Manual tester/date/result: AI / 2026-09-06 / PASS
 - Evidence paths: docs/evidence/P10-WPTHEME-DOC-004/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: README، changelog، سربرگ GPL و تصویر وجود دارند. ZIP واقعی پنج فایل Vazirmatn را تحویل می‌دهد اما متن مجوز/انتساب فونت در محتوای بسته و readmeهای آن یافت نشد. پذیرش این کارت شامل attribution خود بسته است.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).

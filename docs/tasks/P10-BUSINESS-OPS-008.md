@@ -48,7 +48,7 @@ P10-BUSINESS-OPS-008
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P10 / BUSINESS / OPS
 - Priority/Risk/Size: P0/MEDIUM / M
 - Owner: BOTH
@@ -128,4 +128,10 @@ restore/reset و uptime owner
 - Manual tester/date/result: AI / 2026-09-06 / PASS
 - Evidence paths: docs/evidence/P10-BUSINESS-OPS-008/summary.md
 - Remaining risks/blockers: None
-- Final status: DONE
+- Historical final status: DONE
+
+### بازبینی وضعیت در ۲۸ دسامبر ۲۰۲۶
+
+- وضعیت فعلی: **`TODO`**
+- نتیجهٔ ممیزی: شاهد محلی ادعای نشانی demo و cron دارد. رسید اجرای reset/restore، مسئول uptime و فایل قابل دانلود پاک‌سازی‌شده با fingerprint قابل بازبینی ثبت نشده‌اند.
+- شواهد و شرایط بازآزمایی: [گزارش ممیزی فازهای ۰۰ تا ۱۰](../evidence/P00-P10-STATUS-AUDIT-20261228/summary.md).
