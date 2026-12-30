@@ -128,3 +128,6 @@ support drill با ticketهای نمونه
 - Evidence paths: docs/evidence/P10-BUSINESS-OPS-010/summary.md
 - Remaining risks/blockers: Awaiting support runbook review
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-BUSINESS-OPS-010/summary.md)
+- Final status: AWAITING_MANUAL_QA
