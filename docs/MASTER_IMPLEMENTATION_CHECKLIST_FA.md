@@ -1358,7 +1358,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P13-LMS-PERF-CODE-029`](evidence/P13-LMS-PERF-CODE-029/summary.md) | AI | P2/MEDIUM | صفحه‌بندی اختیاری پرسش درس در افزونه | ۳۰ هزار دیدگاه، بدون حذف یا تکرار، ۱۰۰ مورد زیر ۲۰ میلی‌ثانیه SQL محلی |
 | [ ] | `P13-LMS-CODE-028` | BOTH | P0/HIGH | پخش واقعی درس در Web/PWA | پخش/توقف/seek/resume واقعی مرورگر؛ lesson غیرمجاز/منقضی باز نشود؛ raw private media در cache عمومی نباشد. |
 | [x] | [`P13-LMS-DATA-010`](evidence/P13-LMS-DATA-010/summary.md) | BOTH | P0/HIGH | conflict policy برای progress چنددستگاهی | duplicate/out-of-order update داده را عقب نبرد |
-| [ ] | `P13-LMS-CODE-011` | AI | P0/HIGH | quiz engine: time،attempt limit،shuffle،score | boundary و deterministic scoring تست شود |
+| [x] | [`P13-LMS-CODE-011`](evidence/P13-LMS-CODE-011/summary.md) | AI | P0/HIGH | quiz engine: time،attempt limit،shuffle،score | boundary و deterministic scoring تست شود |
 | [ ] | `P13-LMS-SEC-012` | BOTH | P0/HIGH | پاسخ صحیح و score server-authoritative | پاسخ/کلید در payload عمومی یا source client نباشد |
 | [ ] | `P13-LMS-CODE-013` | AI | P1/MEDIUM | assignment/project و upload در صورت تأیید Scope | MIME/size/permission/virus policy تست شود |
 | [ ] | `P13-LMS-CODE-014` | BOTH | P1/MEDIUM | صدور certificate و صفحه verify عمومی حداقلی | شناسه غیرقابل حدس؛ revoke و privacy تست شود |
