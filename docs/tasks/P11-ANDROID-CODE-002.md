@@ -46,9 +46,10 @@ P11-ANDROID-CODE-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P11 / ANDROID / CODE
-- Priority/Risk/Size: P0/HIGH / L
+- Priority/Risk/Size: P0/HIGH / S
+- اندازهٔ اولیه L بود. پس از 002A، 002B، 002C1 و 002C فقط تطبیق یکپارچهٔ شواهد باقی است.
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P11-ANDROID-CODE-002C
