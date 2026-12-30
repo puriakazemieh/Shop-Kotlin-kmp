@@ -51,7 +51,7 @@ P13-LMS-GATE-027
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P13-LMS-DOC-026, P13-LMS-DISC-001
+- Depends on: P13-LMS-DOC-026, P13-LMS-DISC-001, P13-LMS-ADR-002
 - Blocks: P18-QA-AUTO-001
 - Requirement source: Master checklist row P13-LMS-GATE-027 و Source audit بخش LMS
 
@@ -67,7 +67,7 @@ Gate عرضه Add-on آموزشی
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P13-LMS-DOC-026, P13-LMS-DISC-001
+- Dependencyها: P13-LMS-DOC-026, P13-LMS-DISC-001, P13-LMS-ADR-002
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
