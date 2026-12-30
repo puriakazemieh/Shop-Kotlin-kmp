@@ -1,0 +1,8 @@
+package: name='com.kazemieh.shop.academy' versionCode='3' versionName='1.0.3-academy'
+f1cc7e1fa243b349dd023ca5ee0922959300ffb7b847b75acdfa2b2e308e11c2  u17-academy.apk
+package: name='com.kazemieh.shop' versionCode='3' versionName='1.0.3-carmila'
+ec88dc7c79c4325bd5dd470f4f556f662b869d5c3b7dc88861ab5a005eaa3d06  u17-carmila.apk
+package: name='com.kazemieh.shop.academy' versionCode='4' versionName='1.0.4-academy'
+4f73c38761de54bb5a851b8cd600001be79c26d96aafa24dc39f9ca6df6cf025  u18-academy.apk
+package: name='com.kazemieh.shop' versionCode='4' versionName='1.0.4-carmila'
+32c6448a605e85b0dee0aa117adaf3b82556de6cc9623e0e3ca28a87bda81e9c  u18-carmila.apk
