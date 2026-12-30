@@ -1,6 +1,6 @@
 # AUDIT-P02 — قواعد معماری و کیفیت و کنترل انتشار
 
-- Status: READY
+- Status: DONE
 - Size: M
 - Depends on: AUDIT-00-10-INDEX
 - Scope: قواعد معماری و کیفیت و کنترل انتشار در فاز P02، کد، تست‌ها و شواهد همان دامنه
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-P02/summary.md شامل مبنا، فرمان، نتیجه و محدودیت. دادهٔ آزمایشی فقط ساختگی و محیط جدا باشد. عملیات انتشار و دادهٔ واقعی خارج از محدوده است.
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/AUDIT-P02/summary.md)
+- Final status: DONE

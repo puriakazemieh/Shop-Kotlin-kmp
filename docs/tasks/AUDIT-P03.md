@@ -1,6 +1,6 @@
 # AUDIT-P03 — مانیفست و کنترل قابلیت‌های هر میزبان
 
-- Status: TODO
+- Status: READY
 - Size: M
 - Depends on: AUDIT-00-10-INDEX
 - Scope: مانیفست و کنترل قابلیت‌های هر میزبان در فاز P03، کد، تست‌ها و شواهد همان دامنه
