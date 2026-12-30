@@ -8,7 +8,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -60,6 +63,7 @@ fun SettingsScreen(
     navigateBack: () -> Unit
 ) {
     val state by viewModel.state.collectAsState()
+    val persian = state.language == AppLanguage.PERSIAN
     val telemetryEnabled by Telemetry.isOptedIn.collectAsState()
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
@@ -115,7 +119,7 @@ fun SettingsScreen(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 shape = RoundedCornerShape(Radius.md)
             ) {
-                Column {
+                Column(Modifier.selectableGroup()) {
                     AppLanguage.entries.forEachIndexed { index, language ->
                         SettingsItem(
                             label = language.label,
@@ -135,7 +139,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             Text(
-                text = "آمار ناشناس",
+                text = if (persian) "آمار اختیاری" else "Optional analytics",
                 style = MaterialTheme.typography.titleMedium,
                 fontFamily = AppFont(),
                 color = MaterialTheme.colorScheme.onSurface
@@ -148,18 +152,21 @@ fun SettingsScreen(
                 shape = RoundedCornerShape(Radius.md)
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    modifier = Modifier.fillMaxWidth()
+                        .toggleable(telemetryEnabled, role = Role.Switch, onValueChange = Telemetry::setOptIn)
+                        .padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "ارسال آمار ناشناس و تجمیعی",
+                        text = if (persian) "ارسال آمار استفاده و خرابی برنامه بدون اطلاعات حساب"
+                            else "Share app usage and crash counts without account details",
                         modifier = Modifier.weight(1f),
                         fontFamily = AppFont(),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     Switch(
                         checked = telemetryEnabled,
-                        onCheckedChange = Telemetry::setOptIn
+                        onCheckedChange = null
                     )
                 }
             }
@@ -171,10 +178,17 @@ fun SettingsScreen(
                     onClick = { failed = runCatching { browser.openUri(accountRightsUrl) }.isFailure },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("درخواست حذف حساب یا دریافت داده‌ها در وب", fontFamily = AppFont())
+                    Text(
+                        if (persian) "درخواست حذف حساب یا دریافت داده‌ها در وب"
+                        else "Request account deletion or a copy of your data online",
+                        fontFamily = AppFont(),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
                 }
                 if (failed) {
-                    Text("مرورگر باز نشد. این نشانی را در مرورگر وارد کنید\n$accountRightsUrl", fontFamily = AppFont())
+                    val message = if (persian) "مرورگر باز نشد. این نشانی را در مرورگر وارد کنید"
+                        else "Could not open the browser. Enter this address in your browser"
+                    Text("$message\n$accountRightsUrl", fontFamily = AppFont())
                 }
             }
 
@@ -194,7 +208,7 @@ fun SettingsScreen(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 shape = RoundedCornerShape(Radius.md)
             ) {
-                Column {
+                Column(Modifier.selectableGroup()) {
                     AppThemeMode.entries.forEachIndexed { index, mode ->
                         SettingsItem(
                             label = stringResource(mode.toResource()),
@@ -231,19 +245,19 @@ fun SettingsItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onSelect)
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onSelect)
             .padding(vertical = 14.dp, horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         RadioButton(
             selected = isSelected,
-            onClick = onSelect
+            onClick = null
         )
         Text(
             text = label,
             modifier = Modifier.padding(start = 12.dp),
             fontFamily = AppFont(),
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }

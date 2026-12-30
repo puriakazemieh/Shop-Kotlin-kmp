@@ -46,12 +46,13 @@ P11-ANDROID-OPS-017
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P11 / ANDROID / OPS
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P11-QA-MANUAL-016
+- Depends on: P11-QA-AUTO-014
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آزمون اتصال و هویت مستقل از تکمیل گفتار است و گیت 021 برقرار می‌ماند.
 - Blocks: P11-ANDROID-BIZ-018
 - Requirement source: Master checklist row P11-ANDROID-OPS-017 و Source audit بخش ANDROID
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +69,7 @@ signing/update/app links/payment و feature-off pass؛ اعتبار آزمایش
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-QA-MANUAL-016
+- Dependencyها: P11-QA-AUTO-014
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
