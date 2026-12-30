@@ -17,16 +17,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kazemieh.designsystem.AppTheme
 import com.kazemieh.designsystem.Radius
-import com.kazemieh.designsystem.Resources
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -75,6 +78,7 @@ private fun BottomBarItem(
     onClick: () -> Unit,
 ) {
     val colors = AppTheme.colors
+    var focused by remember { mutableStateOf(false) }
     val animatedTint by animateColorAsState(
         targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
     )
@@ -83,6 +87,8 @@ private fun BottomBarItem(
             Modifier
                 .clip(RoundedCornerShape(Radius.button))
                 .background(if (isSelected) colors.accentSoft else Color.Transparent)
+                .then(if (focused) Modifier.border(2.dp, colors.primary, RoundedCornerShape(Radius.button)) else Modifier)
+                .onFocusChanged { focused = it.isFocused }
                 .clickable(onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -92,7 +98,7 @@ private fun BottomBarItem(
             val icon: @Composable () -> Unit = {
                 Icon(
                     painter = painterResource(destination.icon),
-                    contentDescription = stringResource(Resources.String.BottomBarDesc),
+                    contentDescription = if (isSelected) null else stringResource(destination.title),
                     tint = animatedTint,
                     modifier = Modifier.size(22.dp),
                 )
