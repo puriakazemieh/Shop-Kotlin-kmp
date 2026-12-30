@@ -51,7 +51,7 @@ P16-IOS-BIZ-001
 - Priority/Risk/Size: P0/HIGH / S
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018
+- Depends on: P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P16-IOS-CODE-001A
 - Blocks: P16-IOS-DISC-002
 - Requirement source: Master checklist row P16-IOS-BIZ-001 و Source audit بخش IOS
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
