@@ -16,8 +16,20 @@ class TokenManager(
 ) : TokenProvider {
 
     companion object {
+        private const val KEY_ACTIVE_NAMESPACE = "private.active_session_namespace"
         private const val KEY_ACCESS_TOKEN = "access_token"
         private const val KEY_REFRESH_TOKEN = "refresh_token"
+    }
+
+    init {
+        // Android may reopen the same encrypted preferences after installing a different profile.
+        val previous = settings.getStringOrNull(KEY_ACTIVE_NAMESPACE)
+        if (previous != null && previous != namespace.fingerprint) {
+            settings.remove("private.$previous.$KEY_ACCESS_TOKEN")
+            settings.remove("private.$previous.$KEY_REFRESH_TOKEN")
+            clearTokens()
+        }
+        if (previous != namespace.fingerprint) settings[KEY_ACTIVE_NAMESPACE] = namespace.fingerprint
     }
 
     private var onTokenExpiredListener: (() -> Unit)? = null
@@ -60,6 +72,8 @@ class TokenManager(
         if (previous.fingerprint == next.fingerprint) return false
         clearTokens()
         namespace = next
+        clearTokens()
+        settings[KEY_ACTIVE_NAMESPACE] = next.fingerprint
         onNamespaceChanged?.invoke(previous, next)
         notifyTokenExpired()
         return true

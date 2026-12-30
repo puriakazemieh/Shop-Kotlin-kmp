@@ -1,6 +1,6 @@
 # P11-ANDROID-CODE-002C
 
-- Status: TODO
+- Status: READY
 - Size: M
 - Parent: P11-ANDROID-CODE-002
 - Depends on: P11-ANDROID-CODE-002B

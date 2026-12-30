@@ -1,6 +1,6 @@
 # P11-ANDROID-CODE-002B
 
-- Status: READY
+- Status: DONE
 - Size: M
 - Parent: P11-ANDROID-CODE-002
 - Depends on: P11-ANDROID-CODE-002A
@@ -10,3 +10,6 @@
 - محدودهٔ فایل و الزامات امنیتی مطابق کارت والد. اجرای محلی با دادهٔ ساختگی.
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P11-ANDROID-CODE-002B/summary.md)
+- Final status: DONE
