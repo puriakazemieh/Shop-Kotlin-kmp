@@ -83,6 +83,11 @@ try {
     const shop = path.join(tmpDir, host + '-shop.zip');
     assembleZip({ host, skus: ['sku_' + host + '_base', 'sku_commerce'], outZip: shop });
     const files = listEntries(shop);
+    if (host === 'theme') {
+      for (const entry of ['woocommerce/archive-product.php', 'inc/product.php', 'assets/css/woocommerce.css', 'assets/js/compare.js']) {
+        check(!entries.includes(entry) && files.includes(entry), 'Shop-only theme resource: ' + entry);
+      }
+    }
     check(files.includes('inc/Commerce/CartOrderService.php') && files.includes('inc/Payment/PaymentCoreService.php'),
       host + ' includes cart and payment for commerce');
   }

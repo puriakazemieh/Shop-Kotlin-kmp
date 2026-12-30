@@ -34,6 +34,10 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",commerce.core,"* ]]; then
     rm -rf "$stage/carmilla-theme/"packages/carmilla-core/inc/{Commerce,Payment}
     rm -f "$stage/carmilla-theme/"packages/carmilla-core/inc/Catalog/{CatalogService,CatalogRestController}.php
+    rm -rf "$stage/carmilla-theme/woocommerce"
+    rm -f "$stage/carmilla-theme/"inc/{woocommerce,product,compare,bundle,assistant}.php
+    rm -f "$stage/carmilla-theme/assets/css/woocommerce.css"
+    rm -f "$stage/carmilla-theme/assets/js/"{compare,assistant,wishlist,woocommerce-rtl,orders-extra,product-qna}.js
     rm -f "$stage/carmilla-theme/"carmilla/{cart-summary,catalog-list,catalog-product,orders-list,product-reviews}.php
   fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",psych.tests,"* ]]; then
