@@ -103,17 +103,33 @@ class CourseEnrollmentService {
 		if ( null !== $position && ( $position < 0 || $position > 604800 ) ) {
 			return new \WP_Error( 'INVALID_POSITION', 'زمان درس معتبر نیست.', [ 'status' => 400 ] );
 		}
+		// Completions share one array across lessons. Serialize the entire course
+		// and discard the request-local snapshot read during authorization.
+		global $wpdb;
+		$lock = 'cb_progress_' . md5( $wpdb->usermeta . ':' . $user_id . ':' . $course_id );
+		if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 2)', $lock ) ) ) {
+			return new \WP_Error( 'PROGRESS_CONFLICT', 'ذخیره پیشرفت را دوباره امتحان کنید.', [ 'status' => 409 ] );
+		}
+		try {
+			wp_cache_delete( $user_id, 'user_meta' );
+			if ( ! self::is_enrolled( $course_id, $user_id ) ) {
+				return new \WP_Error( 'ENROLLMENT_REQUIRED', 'ثبت‌نام معتبر نیست.', [ 'status' => 403 ] );
+			}
+			return self::merge_progress( $course_id, $lesson_id, $user_id, $index, count( $lessons ), $completed, $position );
+		} finally {
+			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
+		}
+	}
+
+	private static function merge_progress( int $course_id, int $lesson_id, int $user_id, int $index, int $total, ?bool $completed, ?int $position ) {
 		$key = "cb_course_prog_{$course_id}";
 		$position_key = "cb_lesson_position_{$lesson_id}";
 		// A late heartbeat must not clear completion or rewind another device.
 		$done = get_user_meta( $user_id, $key, true );
 		$done = is_array( $done ) ? array_map( 'intval', $done ) : [];
-		if ( null !== $completed ) {
-			if ( $completed && ! in_array( $index, $done, true ) ) {
-				$done[] = $index;
-			} elseif ( ! $completed ) {
-				$done = array_values( array_diff( $done, [ $index ] ) );
-			}
+		// Unversioned false is an observation, never an explicit reset.
+		if ( true === $completed && ! in_array( $index, $done, true ) ) {
+			$done[] = $index;
 			update_user_meta( $user_id, $key, array_values( $done ) );
 			if ( array_values( $done ) !== get_user_meta( $user_id, $key, true ) ) {
 				return new \WP_Error( 'PROGRESS_CONFLICT', 'وضعیت درس تغییر کرد.', [ 'status' => 409 ] );
@@ -130,7 +146,6 @@ class CourseEnrollmentService {
 			}
 		}
 
-		$total = count( $lessons );
 		return [
 			'courseId'         => $course_id,
 			'totalLessons'     => $total,
