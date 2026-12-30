@@ -30,11 +30,46 @@ class CourseCatalogService {
 		return true;
 	}
 
-	public static function can_manage_courses(): bool {
-		return current_user_can( 'manage_options' )
-			|| current_user_can( 'carmilla_manage_courses' )
-			|| current_user_can( 'carmilla_edit_courses' )
-			|| current_user_can( 'edit_others_posts' );
+	public static function can_manage_courses( ?\WP_REST_Request $request = null ): bool {
+		if ( ! is_user_logged_in() ) {
+			return false;
+		}
+		if ( current_user_can( 'manage_options' ) ) {
+			return true;
+		}
+		if ( $request && 'DELETE' === $request->get_method() ) {
+			return current_user_can( 'carmilla_manage_courses' ) && current_user_can( 'carmilla_delete_courses' );
+		}
+		if ( current_user_can( 'carmilla_manage_courses' ) ) {
+			return true;
+		}
+		if ( ! $request || ! current_user_can( 'carmilla_edit_courses' ) ) {
+			return false;
+		}
+
+		// An instructor edits assigned content only. Bind the effective ID to the route.
+		$id = (int) ( $request->get_url_params()['id'] ?? 0 );
+		if ( $id < 1 || ! is_scalar( $request['id'] ) || (string) $id !== (string) $request['id'] ) {
+			return false;
+		}
+		$course = get_post( $id );
+		if ( ! $course || 'cb_course' !== $course->post_type || (int) $course->post_author !== get_current_user_id() ) {
+			return false;
+		}
+		$path = '/carmilla/v1/api/admin/courses/' . $id;
+		$route = rtrim( $request->get_route(), '/' );
+		$method = $request->get_method();
+		if ( $route === $path . '/quiz' ) {
+			return in_array( $method, [ 'POST', 'PUT' ], true );
+		}
+		if ( $route === $path . '/lessons' ) {
+			return 'POST' === $method;
+		}
+		if ( $route !== $path || ! in_array( $method, [ 'GET', 'PUT' ], true ) ) {
+			return false;
+		}
+		$fields = [ 'id', 'title', 'description', 'level', 'format', 'duration', 'syllabus', '_wpnonce', '_locale' ];
+		return 'GET' === $method || ! array_diff( array_keys( $request->get_params() ), $fields );
 	}
 
 	public static function lesson_id( int $course_id, int $index ): int {
@@ -106,7 +141,7 @@ class CourseCatalogService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function list_courses( int $user_id = 0, array $params = [] ): array {
-		$statuses = ! empty( $params['include_drafts'] ) ? [ 'publish', 'draft', 'pending', 'private' ] : [ 'publish' ];
+		$statuses = ! empty( $params['include_drafts'] ) && self::can_manage_courses() ? [ 'publish', 'draft', 'pending', 'private' ] : [ 'publish' ];
 		$posts    = get_posts( [
 			'post_type'   => 'cb_course',
 			'post_status' => $statuses,
