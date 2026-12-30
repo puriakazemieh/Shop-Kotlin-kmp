@@ -1,6 +1,6 @@
 # P04-ELEMENTOR-QA-012 — گیت آزمون Elementor
 
-- Status: TODO
+- Status: BLOCKED
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
 - Depends on: P04-ELEMENTOR-DISC-001, P04-ELEMENTOR-CODE-004, P04-ELEMENTOR-CODE-005, P04-ELEMENTOR-CODE-006, P04-ELEMENTOR-CODE-007, P04-ELEMENTOR-CODE-008, P04-ELEMENTOR-CODE-009, P04-ELEMENTOR-CODE-010, P04-ELEMENTOR-CODE-011
@@ -21,6 +21,5 @@
 
 ## Completion record
 
-- Started / completed: — / —
-- Changed files / commands / results: —
-- Evidence / limitations / final status: — / — / TODO
+- ۲۰۲۶-۱۲-۳۰ [آزمون ارتقا و برگشت و موانع](../evidence/P04-ELEMENTOR-QA-012/summary.md)
+- Final status: BLOCKED
