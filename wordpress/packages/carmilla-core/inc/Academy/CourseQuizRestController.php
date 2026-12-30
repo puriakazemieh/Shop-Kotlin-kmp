@@ -33,6 +33,16 @@ class CourseQuizRestController {
 		}
 
 		self::$registered = true;
+		RestInfrastructure::register_route( '/api/admin/courses/certificates/(?P<num>[A-Za-z0-9-]{1,80})/revoke', [
+			'methods' => 'POST',
+			'permission_callback' => static function () {
+				return current_user_can( 'manage_options' );
+			},
+			'callback' => static function ( $request ) {
+				$ok = CourseQuizService::revoke( (string) $request->get_url_params()['num'] );
+				return new \WP_REST_Response( [ 'revoked' => $ok ], $ok ? 200 : 404 );
+			},
+		] );
 		$login            = [ self::class, 'require_login' ];
 		$admin            = [ CourseCatalogService::class, 'can_manage_courses' ];
 
@@ -114,7 +124,10 @@ class CourseQuizRestController {
 	}
 
 	public static function verify_certificate( \WP_REST_Request $request ): \WP_REST_Response {
-		return new \WP_REST_Response( CourseQuizService::verify_certificate( (string) $request['num'] ), 200 );
+		return new \WP_REST_Response(
+			CourseQuizService::verify_certificate( (string) $request->get_url_params()['num'] ),
+			200, [ 'Cache-Control' => 'no-store' ]
+		);
 	}
 
 	public static function admin_upsert_quiz( \WP_REST_Request $request ) {
@@ -142,4 +155,49 @@ class CourseQuizRestController {
 	}
 }
 
+$verify_page = static function () {
+	nocache_headers();
+	header( 'Content-Type: text/html; charset=UTF-8' );
+	header( 'Cache-Control: no-store' );
+	header( 'Referrer-Policy: no-referrer' );
+	header( 'X-Robots-Tag: noindex, nofollow' );
+	$number = filter_input( INPUT_POST, 'number' );
+	?>
+	<!doctype html>
+	<html lang="fa" dir="rtl"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>استعلام گواهی دوره</title>
+	<style>
+	body{background:#f5f7fa;color:#182a43;font:1rem/1.9 Tahoma,sans-serif;padding:1rem}
+	main{margin:8vh auto;max-width:28rem;padding:1.5rem;background:white;border:1px solid #d5dce6;border-radius:1rem}
+	h1{font-size:1.4rem;margin-top:0}
+	input,button{box-sizing:border-box;width:100%;padding:.65rem;font:inherit;border:1px solid #7688a0;border-radius:.5rem;margin:.4rem 0}
+	button{background:#145e54;color:white;cursor:pointer}
+	</style></head>
+	<body><main>
+	<h1>استعلام گواهی دوره</h1>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php?action=carmilla_verify' ) ); ?>">
+	<label for="number">شماره گواهی</label>
+	<input id="number" name="number" dir="ltr" required maxlength="80" autocomplete="off">
+	<button type="submit">بررسی اعتبار</button>
+	</form>
+	<?php if ( is_string( $number ) ) : ?>
+		<?php $result = CourseQuizService::verify_certificate( trim( $number ) ); ?>
+		<p role="status">
+		<?php if ( $result['valid'] ) : ?>
+			گواهی معتبر است. <?php echo esc_html( $result['courseTitle'] ); ?>
+			<br>تاریخ صدور <bdi><?php echo esc_html( substr( (string) $result['issuedAt'], 0, 10 ) ); ?></bdi>
+		<?php else : ?>
+			اعتبار گواهی تأیید نشد.
+		<?php endif; ?>
+		</p>
+	<?php endif; ?>
+	</main></body></html>
+	<?php
+	exit;
+};
+add_action( 'admin_post_carmilla_verify', $verify_page );
+add_action( 'admin_post_nopriv_carmilla_verify', $verify_page );
+unset( $verify_page );
 }

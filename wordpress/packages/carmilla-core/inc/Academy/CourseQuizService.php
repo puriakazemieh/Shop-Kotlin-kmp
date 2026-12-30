@@ -65,7 +65,12 @@ class CourseQuizService {
 	}
 
 	public static function cert_number( int $course_id, int $user_id ): string {
-		return 'CB-' . strtoupper( substr( md5( $course_id . '-' . $user_id . '-' . wp_salt( 'auth' ) ), 0, 10 ) );
+		foreach ( (array) get_user_meta( $user_id, 'cb_certs', true ) as $entry ) {
+			if ( (int) ( $entry['courseId'] ?? 0 ) === $course_id && ! empty( $entry['certNumber'] ) ) {
+				return $entry['certNumber'];
+			}
+		}
+		return 'CB-' . strtoupper( bin2hex( random_bytes( 16 ) ) );
 	}
 
 	/**
@@ -133,6 +138,9 @@ class CourseQuizService {
 		if ( null !== $answers && $passed ) {
 			if ( empty( $state['result']['passed'] ) ) {
 				return new \WP_Error( 'ALREADY_PASSED', 'این آزمون قبلاً قبول شده است.', [ 'status' => 409 ] );
+			}
+			if ( ! $lesson ) {
+				$state['result']['certificateNumber'] = self::issue_certificate( $course, $user ) ?: null;
 			}
 			return [ 'duplicateAttempt' => true ] + $state['result'];
 		}
@@ -205,7 +213,7 @@ class CourseQuizService {
 		$passed = $score >= $pass;
 		$result = $base + [ 'score' => $score, 'passed' => $passed, 'duplicateAttempt' => false ];
 		if ( ! $lesson ) {
-			$result['certificateNumber'] = $passed ? self::cert_number( $course, $user ) : null;
+			$result['certificateNumber'] = null;
 		}
 		$state['active'] = false;
 		$state['result'] = $result;
@@ -215,7 +223,7 @@ class CourseQuizService {
 		if ( $passed ) {
 			update_user_meta( $user, $flag, 1 );
 			if ( ! $lesson ) {
-				self::issue_certificate( $course, $user );
+				$result['certificateNumber'] = self::issue_certificate( $course, $user ) ?: null;
 			}
 		}
 		return $result;
@@ -255,39 +263,48 @@ class CourseQuizService {
 		return [ 'ok' => true, 'courseId' => $course_id ];
 	}
 
-	/**
-	 * Issues a certificate once per (course, user) and registers it in cb_cert_index.
-	 */
+	/** Issue only after the server records the pass. Existing serials are never replaced. */
 	public static function issue_certificate( int $course_id, int $user_id ): string {
-		$number = self::cert_number( $course_id, $user_id );
-		$certs  = get_user_meta( $user_id, 'cb_certs', true );
-		$certs  = is_array( $certs ) ? $certs : [];
-		foreach ( $certs as $c ) {
-			if ( ( $c['certNumber'] ?? '' ) === $number ) {
-				return $number;
+		if ( ! CourseCatalogService::is_course_accessible( $course_id, $user_id )
+			|| ! get_user_meta( $user_id, "cb_quiz_passed_{$course_id}", true ) ) {
+			return '';
+		}
+		$certs = get_user_meta( $user_id, 'cb_certs', true );
+		$certs = is_array( $certs ) ? $certs : [];
+		foreach ( $certs as $item ) {
+			if ( $course_id === (int) ( $item['courseId'] ?? 0 ) ) {
+				$number = (string) ( $item['certNumber'] ?? '' );
+				return self::verify_certificate( $number )['valid'] ? $number : '';
 			}
 		}
-
-		$user  = get_userdata( $user_id );
-		$entry = [
-			'id'          => count( $certs ) + 1,
-			'courseId'    => $course_id,
-			'courseTitle' => get_the_title( $course_id ),
-			'certNumber'  => $number,
-			'issuedAt'    => gmdate( 'c' ),
-			'userName'    => $user ? $user->display_name : '',
+		if ( get_post_meta( $course_id, 'cb_requires_project', true ) ) {
+			$approved = false;
+			foreach ( (array) get_option( 'cb_submissions', [] ) as $submission ) {
+				if ( (int) $submission['courseId'] === $course_id && (int) $submission['userId'] === $user_id
+					&& 'APPROVED' === $submission['status'] ) {
+					$approved = true;
+					break;
+				}
+			}
+			if ( ! $approved ) {
+				return '';
+			}
+		}
+		$number = self::cert_number( $course_id, $user_id );
+		$public = [ 'courseTitle' => get_the_title( $course_id ), 'issuedAt' => gmdate( 'c' ) ];
+		$key = 'carmilla_cert_' . hash( 'sha256', $number );
+		if ( ! add_option( $key, $public, '', false ) ) {
+			return '';
+		}
+		$user = get_userdata( $user_id );
+		$certs[] = $public + [
+			'id' => count( $certs ) + 1, 'courseId' => $course_id, 'certNumber' => $number,
+			'userName' => $user ? $user->display_name : '',
 		];
-		$certs[] = $entry;
-		update_user_meta( $user_id, 'cb_certs', $certs );
-
-		$index            = get_option( 'cb_cert_index', [] );
-		$index            = is_array( $index ) ? $index : [];
-		$index[ $number ] = [
-			'courseTitle' => $entry['courseTitle'],
-			'issuedAt'    => $entry['issuedAt'],
-		];
-		update_option( 'cb_cert_index', $index, false );
-
+		if ( ! update_user_meta( $user_id, 'cb_certs', $certs ) ) {
+			delete_option( $key );
+			return '';
+		}
 		return $number;
 	}
 
@@ -302,6 +319,9 @@ class CourseQuizService {
 		$certs = is_array( $certs ) ? $certs : [];
 		$out   = [];
 		foreach ( $certs as $c ) {
+			if ( get_option( 'carmilla_revoked_' . hash( 'sha256', (string) ( $c['certNumber'] ?? '' ) ) ) ) {
+				continue;
+			}
 			$out[] = [
 				'id'          => (int) ( $c['id'] ?? 0 ),
 				'courseId'    => (int) ( $c['courseId'] ?? 0 ),
@@ -318,21 +338,34 @@ class CourseQuizService {
 	 * @return array<string, mixed>
 	 */
 	public static function verify_certificate( string $number ): array {
-		$index = get_option( 'cb_cert_index', [] );
-		if ( is_array( $index ) && isset( $index[ $number ] ) ) {
-			return [
-				'valid'       => true,
-				'courseTitle' => $index[ $number ]['courseTitle'] ?? null,
-				'certNumber'  => $number,
-				'issuedAt'    => $index[ $number ]['issuedAt'] ?? null,
-			];
+		$invalid = [ 'valid' => false, 'courseTitle' => null, 'certNumber' => $number, 'issuedAt' => null ];
+		if ( ! preg_match( '/^[a-zA-Z0-9-]{1,80}$/D', $number ) || ! CourseCatalogService::is_enabled() ) {
+			return $invalid;
+		}
+		$key = hash( 'sha256', $number );
+		if ( get_option( 'carmilla_revoked_' . $key, false ) ) {
+			return $invalid;
+		}
+		$record = get_option( 'carmilla_cert_' . $key, null );
+		if ( ! is_array( $record ) ) {
+			// Legacy read-only index. Never expose any extra stored fields.
+			$record = get_option( 'cb_cert_index', [] )[ $number ] ?? null;
+		}
+		if ( ! is_array( $record ) ) {
+			return $invalid;
 		}
 		return [
-			'valid'       => false,
-			'courseTitle' => null,
-			'certNumber'  => $number,
-			'issuedAt'    => null,
+			'valid' => true, 'courseTitle' => $record['courseTitle'] ?? null,
+			'certNumber' => $number, 'issuedAt' => $record['issuedAt'] ?? null,
 		];
+	}
+
+	public static function revoke( string $number ): bool {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return false;
+		}
+		$key = 'carmilla_revoked_' . hash( 'sha256', $number );
+		return (bool) get_option( $key ) || ( self::verify_certificate( $number )['valid'] && add_option( $key, time(), '', false ) );
 	}
 }
 
