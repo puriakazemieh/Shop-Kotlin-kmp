@@ -1,0 +1,35 @@
+Wed Dec 30 13:28:57 UTC 2026
+document web kmp-shop
+document web kmp-shop
+section
+push button خانه
+section
+push button جستجو
+section
+push button پروفایل
+section
+push button جستجو
+13:28:59.624638 - SPEECH OUTPUT: 'خانه'{'established': False}
+13:29:00.975021 - SPEECH OUTPUT: 'جستجو'{'established': False}
+13:29:02.681944 - SPEECH OUTPUT: 'پروفایل'{'established': False}
+13:29:03.802857 - SPEECH OUTPUT: 'left shift ' {'established': False}
+13:29:04.432428 - SPEECH OUTPUT: 'جستجو'{'established': False}
+13:29:05.378022 - SPEECH OUTPUT: 'return ' {'established': False}
+Wed Dec 30 13:29:15 UTC 2026
+document web kmp-shop
+document web kmp-shop
+section
+push button خانه
+section
+push button جستجو
+section
+push button پروفایل
+section
+push button جستجو
+13:29:11.892874 - SPEECH OUTPUT: 'خانه'{'established': False}
+13:29:17.928129 - SPEECH OUTPUT: 'خانه'{'established': False}
+13:29:19.478210 - SPEECH OUTPUT: 'جستجو'{'established': False}
+13:29:21.027382 - SPEECH OUTPUT: 'پروفایل'{'established': False}
+13:29:22.123848 - SPEECH OUTPUT: 'left shift ' {'established': False}
+13:29:22.885230 - SPEECH OUTPUT: 'جستجو'{'established': False}
+13:29:23.674581 - SPEECH OUTPUT: 'return ' {'established': False}

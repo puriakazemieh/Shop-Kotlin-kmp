@@ -93,6 +93,8 @@ private fun SideNavRailItem(
 ) {
     val colors = AppTheme.colors
     var focused by remember { mutableStateOf(false) }
+    val title = stringResource(destination.title)
+    ReportNavigationFocus(title, focused)
     val animatedTint by animateColorAsState(
         targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
     )
@@ -111,7 +113,7 @@ private fun SideNavRailItem(
         ) {
             RailIcon(destination, cartItemCount, animatedTint)
             Text(
-                text = stringResource(destination.title),
+                text = title,
                 color = if (isSelected) colors.primary else colors.onSurface,
                 fontSize = 14.sp,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
@@ -132,7 +134,7 @@ private fun SideNavRailItem(
         ) {
             RailIcon(destination, cartItemCount, animatedTint)
             Text(
-                text = stringResource(destination.title),
+                text = title,
                 color = if (isSelected) colors.primary else colors.onSurfaceVariant,
                 fontSize = 10.sp,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,

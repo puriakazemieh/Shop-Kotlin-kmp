@@ -1,11 +1,13 @@
 package com.kazemieh.shop
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeViewport
 import com.kazemieh.common.PaymentEventBus
 import com.kazemieh.common.PaymentRedirectLinkParser
 import com.kazemieh.common.TokenExpiredEventBus
 import com.kazemieh.common.AuthState
+import com.kazemieh.main.component.LocalNavigationFocus
 import kotlinx.browser.window
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -17,8 +19,14 @@ fun main() {
     initKoin(sku = sku, apiBaseUrlOverride = apiOverride, telemetryClient = "pwa")
     handleWebDeepLink()
     handleWebLogoutPurge()
+    val reportFocus: (String, Boolean) -> Unit = { title, focused ->
+        val bridge = window.asDynamic().carmillaNavigationFocus
+        if (bridge != null) bridge(title, focused)
+    }
     ComposeViewport {
-        App()
+        CompositionLocalProvider(LocalNavigationFocus provides reportFocus) {
+            App()
+        }
     }
 }
 

@@ -79,6 +79,8 @@ private fun BottomBarItem(
 ) {
     val colors = AppTheme.colors
     var focused by remember { mutableStateOf(false) }
+    val title = stringResource(destination.title)
+    ReportNavigationFocus(title, focused)
     val animatedTint by animateColorAsState(
         targetValue = if (isSelected) colors.primary else colors.onSurfaceVariant,
     )
@@ -98,7 +100,7 @@ private fun BottomBarItem(
             val icon: @Composable () -> Unit = {
                 Icon(
                     painter = painterResource(destination.icon),
-                    contentDescription = if (isSelected) null else stringResource(destination.title),
+                    contentDescription = if (isSelected) null else title,
                     tint = animatedTint,
                     modifier = Modifier.size(22.dp),
                 )
@@ -118,7 +120,7 @@ private fun BottomBarItem(
         }
         if (isSelected) {
             Text(
-                text = stringResource(destination.title),
+                text = title,
                 color = colors.primary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,

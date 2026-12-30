@@ -89,6 +89,63 @@
     })
     .catch(error => console.error('Failed to load app config', error));
 
+  // Compose draws the focus ring, but keeps DOM keyboard input on its canvas.
+  // Announce the matching semantics button without moving focus away from Compose.
+  let activeNavigation = null;
+  let nextButtonId = 0;
+  const announcement = document.createElement('div');
+  announcement.setAttribute('role', 'status');
+  announcement.setAttribute('aria-live', 'polite');
+  announcement.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)';
+
+  window.carmillaNavigationFocus = (title, focused) => {
+    if (!focused && activeNavigation?.title !== title) return;
+    activeNavigation?.dispose();
+    if (!focused) return;
+    const root = document.body.shadowRoot;
+    const canvas = root?.activeElement;
+    if (canvas?.tagName !== 'CANVAS') return;
+    // Some screen readers expose the active descendant but do not speak its name.
+    if (announcement.parentNode !== root) root.appendChild(announcement);
+    const originalRole = canvas.getAttribute('role');
+    let frame;
+    function sync() {
+      const button = Array.from(root.querySelectorAll('[role="button"]')).find(element =>
+        element.textContent.trim() === title || element.getAttribute('aria-label') === title);
+      if (!button) {
+        canvas.removeAttribute('aria-activedescendant');
+        canvas.removeAttribute('aria-owns');
+        return;
+      }
+      if (!button.id) button.id = 'carmilla-nav-' + (++nextButtonId);
+      if (canvas.getAttribute('aria-activedescendant') === button.id) return;
+      canvas.setAttribute('role', 'group');
+      canvas.setAttribute('aria-owns', button.id);
+      canvas.setAttribute('aria-activedescendant', button.id);
+      if (announcement.textContent !== title) announcement.textContent = title;
+    }
+    // The semantics layer can replace its DOM nodes after recomposition.
+    const observer = new MutationObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(sync);
+    });
+    function dispose() {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      canvas.removeEventListener('blur', dispose);
+      canvas.removeAttribute('aria-activedescendant');
+      canvas.removeAttribute('aria-owns');
+      if (originalRole === null) canvas.removeAttribute('role');
+      else canvas.setAttribute('role', originalRole);
+      announcement.textContent = '';
+      activeNavigation = null;
+    }
+    activeNavigation = { title, dispose };
+    canvas.addEventListener('blur', dispose);
+    observer.observe(root, { childList: true, subtree: true, characterData: true });
+    frame = requestAnimationFrame(sync);
+  };
+
   // Call only from an explicit user gesture. Deployment supplies the tenant public key.
   window.requestPushPermission = async () => {
     const key = window.appConfig?.push?.vapidPublicKey;
