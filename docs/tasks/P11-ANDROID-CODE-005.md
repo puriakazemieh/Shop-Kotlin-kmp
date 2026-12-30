@@ -46,12 +46,13 @@ P11-ANDROID-CODE-005
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P11 / ANDROID / CODE
-- Priority/Risk/Size: P0/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/MEDIUM / M
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P11-ANDROID-SEC-004
+- Depends on: P11-ANDROID-CODE-003
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. ممیزی خزانه P11-ANDROID-SEC-004 به گیت عرضه منتقل شد. آزمون محلی فقط با کلید موقت است.
 - Blocks: P11-ANDROID-CODE-006
 - Requirement source: Master checklist row P11-ANDROID-CODE-005 و Source audit بخش ANDROID
 
@@ -67,10 +68,11 @@ signed AAB/APK install؛ crash symbol available
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-ANDROID-SEC-004
+- Dependencyها: P11-ANDROID-CODE-003
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- androidApp/** برای بهینه‌سازی ماژول برنامه
 - composeApp/**
 - core/**
 - feature/**

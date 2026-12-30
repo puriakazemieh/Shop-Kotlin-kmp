@@ -46,13 +46,13 @@ P11-ANDROID-SEC-004
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P11 / ANDROID / SEC
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P11-ANDROID-CODE-003
-- Blocks: P11-ANDROID-CODE-005
+- Blocks: P11-ANDROID-GATE-021
 - Requirement source: Master checklist row P11-ANDROID-SEC-004 و Source audit بخش ANDROID
 
 ## هدف قابل اندازه‌گیری
@@ -122,11 +122,6 @@ key در repo/log/WordPress صفر
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۰ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P11-ANDROID-SEC-004/summary.md)
+- Final status: AWAITING_MANUAL_QA
