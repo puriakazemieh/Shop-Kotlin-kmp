@@ -27,7 +27,14 @@ final class ElementorAdapter {
         } );
         add_action( 'elementor/widgets/register', static function ( $manager ) {
             require_once __DIR__ . '/ElementorWidgets.php';
-            foreach ( [ IdentityWidget::class, SiteLinkWidget::class, SearchWidget::class, NavigationWidget::class ] as $type ) {
+            $types = [ IdentityWidget::class, SiteLinkWidget::class, SearchWidget::class, NavigationWidget::class ];
+            if ( is_file( __DIR__ . '/../Commerce/Elementor.php' ) && WooCommerceAdapter::is_available() ) {
+                require_once __DIR__ . '/../Commerce/Elementor.php';
+                $types[] = ShopListWidget::class;
+                $types[] = ShopProductWidget::class;
+                $types[] = ShopCartWidget::class;
+            }
+            foreach ( $types as $type ) {
                 if ( $type::enabled() ) {
                     $manager->register( new $type() );
                 }
