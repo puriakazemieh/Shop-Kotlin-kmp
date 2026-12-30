@@ -39,6 +39,7 @@ import com.kazemieh.comparison.comparisonModule
 import com.kazemieh.auth.authModule
 import com.kazemieh.blog.blogModule
 import com.kazemieh.cart.cartModule
+import com.kazemieh.domain.payment.DistributionChannel
 import com.kazemieh.catalog.catalogModule
 import com.kazemieh.common.AppLanguage
 import com.kazemieh.common.AppThemeMode
@@ -222,6 +223,13 @@ fun initKoin(
         modules(
             org.koin.dsl.module {
                 single<ProductBuildSpec> { spec }
+                single {
+                    when {
+                        android == null -> DistributionChannel.WEB
+                        GeneratedProductSpecs.isPlayDistribution -> DistributionChannel.ANDROID_PLAY
+                        else -> DistributionChannel.ANDROID_DIRECT
+                    }
+                }
                 single { brand }
                 single { backendProfile }
                 single { tenantConfig }

@@ -10,6 +10,8 @@ plugins {
 val generateProductSpecs by tasks.registering {
     val inputFile = rootProject.file("tools/build-config/products.json")
     val outputDir = layout.buildDirectory.dir("generated/source/buildConfig/commonMain/kotlin")
+    val distribution = providers.gradleProperty("androidDistribution").orElse("direct")
+    inputs.property("androidDistribution", distribution)
     inputs.file(inputFile)
     outputs.dir(outputDir)
 
@@ -57,7 +59,9 @@ val generateProductSpecs by tasks.registering {
         sb.appendLine("import kotlin.collections.setOf")
         sb.appendLine("import kotlin.collections.mapOf")
         sb.appendLine()
+        require(distribution.get() in setOf("direct", "play")) { "androidDistribution must be direct or play" }
         sb.appendLine("object GeneratedProductSpecs {")
+        sb.appendLine("    const val isPlayDistribution = ${distribution.get() == "play"}")
         sb.appendLine("    val specs = mapOf<String, ProductBuildSpec>(")
         
         for ((skuObj, specObj) in sortedEntries) {

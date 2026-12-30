@@ -14,7 +14,10 @@ import com.kazemieh.domain.address.AddAddressUseCase
 import com.kazemieh.domain.address.GetAddressesUseCase
 import com.kazemieh.domain.cart.GetCartUseCase
 import com.kazemieh.domain.order.CreateOrderUseCase
+import com.kazemieh.domain.payment.DistributionChannel
+import com.kazemieh.domain.payment.PaymentProviderKind
 import com.kazemieh.domain.payment.RequestPaymentUseCase
+import com.kazemieh.domain.payment.androidCheckoutDenial
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -73,6 +76,7 @@ sealed interface CheckoutEffect {
 }
 
 class CheckoutViewModel(
+    private val distributionChannel: DistributionChannel,
     private val createOrderUseCase: CreateOrderUseCase,
     private val getProfileUseCase: GetProfileUseCase,
     private val getCartUseCase: GetCartUseCase,
@@ -252,7 +256,12 @@ class CheckoutViewModel(
 
     private fun payWithZarinpal() {
         viewModelScope.launch {
-            val items = cart?.items?.map { it.variantId to it.qty } ?: emptyList()
+            val lines = cart?.items.orEmpty()
+            androidCheckoutDenial(lines.map { it.itemKind }, distributionChannel, PaymentProviderKind.ZARINPAL)?.let {
+                _effect.send(CheckoutEffect.ShowError(it))
+                return@launch
+            }
+            val items = lines.map { it.variantId to it.qty }
             if (items.isEmpty()) {
                 _effect.send(CheckoutEffect.ShowError(Resources.String.CartIsEmptyError))
                 return@launch
@@ -306,7 +315,12 @@ class CheckoutViewModel(
 
     private fun payOnDelivery() {
         viewModelScope.launch {
-            val items = cart?.items?.map { it.variantId to it.qty } ?: emptyList()
+            val lines = cart?.items.orEmpty()
+            androidCheckoutDenial(lines.map { it.itemKind }, distributionChannel, PaymentProviderKind.COD)?.let {
+                _effect.send(CheckoutEffect.ShowError(it))
+                return@launch
+            }
+            val items = lines.map { it.variantId to it.qty }
             if (items.isEmpty()) {
                 _effect.send(CheckoutEffect.ShowError(Resources.String.CartIsEmptyError))
                 return@launch

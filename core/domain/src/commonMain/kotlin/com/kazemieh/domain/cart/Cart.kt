@@ -25,5 +25,6 @@ data class CartItem(
     val availableQty: Int,
     val savedForLater: Boolean = false,
     val isActive: Boolean,
-    val lineTotal: Double
+    val lineTotal: Double,
+    val itemKind: String? = null,
 )

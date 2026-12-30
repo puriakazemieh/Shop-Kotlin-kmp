@@ -34,5 +34,6 @@ fun CartItemResponse.toDomain(assetUrlResolver: AssetUrlResolver): CartItem = Ca
     availableQty = availableQty,
     savedForLater = savedForLater,
     isActive = isActive,
-    lineTotal = lineTotal
+    lineTotal = lineTotal,
+    itemKind = itemKind,
 )

@@ -51,7 +51,7 @@ P11-OBSERVABILITY-CODE-010
 - Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P11-ANDROID-CODE-009
+- Depends on: P11-ANDROID-CODE-009B
 - Blocks: P11-ANDROID-CODE-011
 - Requirement source: Master checklist row P11-OBSERVABILITY-CODE-010 و Source audit بخش OBSERVABILITY
 
@@ -67,7 +67,7 @@ provider اختیاری؛ consent/Data Safety/redaction و event validation
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-ANDROID-CODE-009
+- Dependencyها: P11-ANDROID-CODE-009B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

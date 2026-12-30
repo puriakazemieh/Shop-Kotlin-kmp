@@ -19,5 +19,6 @@ data class CartItemResponse(
     val savedForLater: Boolean = false,
     @SerialName("active")
     val isActive: Boolean = true,
-    val lineTotal: Double = 0.0
+    val lineTotal: Double = 0.0,
+    val itemKind: String? = null,
 )

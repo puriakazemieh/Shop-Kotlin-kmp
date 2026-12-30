@@ -58,7 +58,8 @@ val cartModule = module {
             addAddressUseCase = get(),
             getAddressesUseCase = get(),
             requestPaymentUseCase = get(),
-            getWalletBalanceUseCase = get()
+            getWalletBalanceUseCase = get(),
+            distributionChannel = get(),
         )
     }
 
