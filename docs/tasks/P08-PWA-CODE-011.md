@@ -46,7 +46,7 @@ P08-PWA-CODE-011
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: BLOCKED
 - Phase/Area/Type: P08 / PWA / CODE
 - Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
 - Owner: BOTH
@@ -121,7 +121,7 @@ deny/revoke/deep link؛ payload حساس صفر
 - روش بازگشت کم‌خطر یا forward-fix پیش از تغییر ثبت شود.
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
-## Completion record
+## Completion record (historical)
 - Started at: 2026-09-08T11:50:23
 - Completed at: 2026-09-08T11:51:38
 - Changed files: composeApp/build.gradle.kts, composeApp/src/webMain/resources/index.html
@@ -130,3 +130,6 @@ deny/revoke/deep link؛ payload حساس صفر
 - Evidence paths: docs/evidence/P08-PWA-CODE-011/summary.md
 - Remaining risks/blockers: None
 - Final status: DONE
+
+## Completion record — 2026-12-30
+- [بازگشایی و علت](../evidence/AUDIT-P08/summary.md) · BLOCKED

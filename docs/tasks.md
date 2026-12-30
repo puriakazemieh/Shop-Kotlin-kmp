@@ -8,7 +8,7 @@
 - حق خرید، محتوای بسته و toggle جدا هستند؛ App Builder از هر دو میزبان مستقل عرضه و هدف‌های آن جداگانه مجاز می‌شوند.
 - DONEهای قبلی تاریخچه‌اند؛ انطباق جدید باید در کارت‌های جبرانی ثابت شود. به‌ویژه QA020 و ADR001 فاز چهار، شواهد ناقص/متناقض دارند و مجوز Gate جدید نیستند.
 - **وضعیت فعلی صف — ۳۰ دسامبر ۲۰۲۶:** گیت‌های P00، P02، P03، P04، P06، P07 A/B، P08 و P09 طبق شواهد ثبت‌شده `PASS` هستند. P01 در سطح baseline/routing بسته شده است. در P05، گیت Core/زرین‌پال `PASS` است و گیت‌های مستقل دیجی‌پی، اسنپ‌پی و SEP بازند. پذیرش P08 به RC وردپرس محدود است و Spring عملیاتی در P15 بررسی می‌شود. [تصمیم‌ها و محدودهٔ گیت‌ها](MASTER_IMPLEMENTATION_CHECKLIST_FA.md) · [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
-- **صف و انتشار:** ۵۰۹ کارت فازی `DONE`، ۲۱۳ `TODO`، ۱۴ `AWAITING_MANUAL_QA` و ۱ `BLOCKED`. هیچ ردیف `READY` وجود ندارد. گیت تجاری `P10-BUSINESS-GATE-018` منتظر تأیید است. انتشار محدود `012` و انتشار پایدار `019` در `TODO` هستند. [شواهد تطبیق انتشار](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
+- **صف و انتشار:** در گزارش تاریخی پیش از بازگشایی P08، ۵۰۹ کارت فازی `DONE`، ۲۱۳ `TODO`، ۱۴ `AWAITING_MANUAL_QA` و ۱ `BLOCKED`. وضعیت فعلی در ردیف‌های صف است. گیت تجاری `P10-BUSINESS-GATE-018` منتظر تأیید است. انتشار محدود `012` و انتشار پایدار `019` در `TODO` هستند. [شواهد تطبیق انتشار](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
 - **نامزد شروع بعدی:** سه گیت پیش‌نیاز `P11-ANDROID-DISC-001` پاس شده‌اند. تعیین اندازهٔ کارت و مشخص شدن مسئول بررسی موجودی package/signing/store در حساب انتشار، شرط ارتقای آن به `READY` است. این کارت همچنان `TODO` است.
 - ترتیب فازها اولویت اجراست؛ dependencyهای شروع iOS/Desktop/LMS/Clinic به محصول نامرتبط وابسته نیستند. فروش هر ترکیب محصول/فیچر/backend/پلتفرم فقط پس از Gate همان ترکیب؛ fixture یا mock خروجی قابل فروش نیست.
 - P04 فقط kernel/میزبان/SKU و قرارداد آزمایشی Builder را آماده می‌کند. build واقعی Android/Web/PWA در P12 و تکمیل iOS/Desktop در P16/P17 است. Gate پایه P04 به آینده وابسته نمی‌شود.
@@ -84,7 +84,7 @@
 | DONE | AUDIT-P07 | AI | AUDIT-00-10-INDEX | [AUDIT-P07](tasks/AUDIT-P07.md) |
 | DONE | AUDIT-P07-SCHEMA | AI | AUDIT-P07 | [AUDIT-P07-SCHEMA](tasks/AUDIT-P07-SCHEMA.md) |
 | DONE | AUDIT-P07-EXPORT | AI | AUDIT-P07-SCHEMA | [AUDIT-P07-EXPORT](tasks/AUDIT-P07-EXPORT.md) |
-| READY | AUDIT-P08 | AI | AUDIT-00-10-INDEX | [AUDIT-P08](tasks/AUDIT-P08.md) |
+| DONE | AUDIT-P08 | AI | AUDIT-00-10-INDEX | [AUDIT-P08](tasks/AUDIT-P08.md) |
 | TODO | AUDIT-P09 | AI | AUDIT-00-10-INDEX | [AUDIT-P09](tasks/AUDIT-P09.md) |
 | TODO | AUDIT-P10 | AI | AUDIT-00-10-INDEX | [AUDIT-P10](tasks/AUDIT-P10.md) |
 
@@ -613,16 +613,16 @@
 | DONE | P08-PWA-CODE-008 | BOTH | P08-PWA-CODE-007 | [P08-PWA-CODE-008](tasks/P08-PWA-CODE-008.md) |
 | DONE | P08-PWA-CODE-009 | BOTH | P08-PWA-CODE-008 | [P08-PWA-CODE-009](tasks/P08-PWA-CODE-009.md) |
 | DONE | P08-PWA-SEC-010 | BOTH | P08-PWA-CODE-009 | [P08-PWA-SEC-010](tasks/P08-PWA-SEC-010.md) |
-| DONE | P08-PWA-CODE-011 | BOTH | P08-PWA-SEC-010 | [P08-PWA-CODE-011](tasks/P08-PWA-CODE-011.md) |
+| BLOCKED | P08-PWA-CODE-011 | BOTH | P08-PWA-SEC-010 | [P08-PWA-CODE-011](tasks/P08-PWA-CODE-011.md) |
 | DONE | P08-PWA-CODE-012 | AI | P08-PWA-CODE-011 | [P08-PWA-CODE-012](tasks/P08-PWA-CODE-012.md) |
 | DONE | P08-OBSERVABILITY-CODE-013 | BOTH | P08-PWA-CODE-012 | [P08-OBSERVABILITY-CODE-013](tasks/P08-OBSERVABILITY-CODE-013.md) |
 | DONE | P08-PWA-PERF-014 | BOTH | P08-OBSERVABILITY-CODE-013 | [P08-PWA-PERF-014](tasks/P08-PWA-PERF-014.md) |
 | DONE | P08-QA-AUTO-015A | AI | P08-PWA-PERF-014 | [P08-QA-AUTO-015A](tasks/P08-QA-AUTO-015A.md) |
-| DONE | P08-QA-AUTO-015B | AI | P08-QA-AUTO-015A | [P08-QA-AUTO-015B](tasks/P08-QA-AUTO-015B.md) |
-| DONE | P08-QA-AUTO-015C | AI | P08-QA-AUTO-015B | [P08-QA-AUTO-015C](tasks/P08-QA-AUTO-015C.md) |
-| DONE | P08-QA-AUTO-015D | AI | P08-QA-AUTO-015C | [P08-QA-AUTO-015D](tasks/P08-QA-AUTO-015D.md) |
-| DONE | P08-QA-AUTO-015E | AI | P08-QA-AUTO-015D | [P08-QA-AUTO-015E](tasks/P08-QA-AUTO-015E.md) |
-| DONE | P08-QA-AUTO-015F | AI | P08-QA-AUTO-015E | [P08-QA-AUTO-015F](tasks/P08-QA-AUTO-015F.md) |
+| READY | P08-QA-AUTO-015B | AI | P08-QA-AUTO-015A | [P08-QA-AUTO-015B](tasks/P08-QA-AUTO-015B.md) |
+| TODO | P08-QA-AUTO-015C | AI | P08-QA-AUTO-015B | [P08-QA-AUTO-015C](tasks/P08-QA-AUTO-015C.md) |
+| TODO | P08-QA-AUTO-015D | AI | P08-QA-AUTO-015C | [P08-QA-AUTO-015D](tasks/P08-QA-AUTO-015D.md) |
+| TODO | P08-QA-AUTO-015E | AI | P08-QA-AUTO-015D | [P08-QA-AUTO-015E](tasks/P08-QA-AUTO-015E.md) |
+| TODO | P08-QA-AUTO-015F | AI | P08-QA-AUTO-015E | [P08-QA-AUTO-015F](tasks/P08-QA-AUTO-015F.md) |
 | DONE | P08-QA-MANUAL-016 | HUMAN | P08-QA-AUTO-015F | [P08-QA-MANUAL-016](tasks/P08-QA-MANUAL-016.md) |
 | DONE | P08-QA-MANUAL-017 | HUMAN | P08-QA-MANUAL-016 | [P08-QA-MANUAL-017](tasks/P08-QA-MANUAL-017.md) |
 | DONE | P08-PWA-OPS-018 | BOTH | P08-QA-MANUAL-017 | [P08-PWA-OPS-018](tasks/P08-PWA-OPS-018.md) |

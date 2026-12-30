@@ -1,6 +1,6 @@
 ﻿# P08-QA-AUTO-015C — PWA Manifest & Push Notification Prompt Tests
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P08 / QA / AUTO
 - Priority/Risk/Size: P0/MEDIUM / UNASSESSED
 - Owner: AI
@@ -14,7 +14,7 @@ Write E2E tests to validate manifest parser (standalone) and Push permission gra
 ## خروجی مورد انتظار
 Playwright suite verifying Web Push prompt handling without crashing and valid manifest.json.
 
-## Completion record
+## Completion record (historical)
 - Started at: 2026-09-08T12:58:00+03:30
 - Completed at: 2026-09-08T13:13:25+03:30
 - Changed files: `composeApp/src/webMain/resources/index.html`, `package.json`, `tests/e2e/prepare-pwa.cjs`, `tests/e2e/pwa-test-server.cjs`, `tests/e2e/manifest-push.spec.cjs`
@@ -23,3 +23,6 @@ Playwright suite verifying Web Push prompt handling without crashing and valid m
 - Evidence paths: `docs/evidence/P08-QA-AUTO-015C/summary.md`
 - Remaining risks/blockers: Grant/deny flows use a local synthetic service worker and subscription; real browser permission UI, an actual VAPID configuration, and real endpoint behavior require the later manual QA environment. Fixture passes cannot be production evidence.
 - Final status: DONE
+
+## Completion record — 2026-12-30
+- [بازگشایی و علت](../evidence/AUDIT-P08/summary.md) · TODO
