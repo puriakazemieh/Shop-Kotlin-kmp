@@ -88,16 +88,33 @@
     })
     .catch(error => console.error('Failed to load app config', error));
 
+  if ('PerformanceObserver' in window) {
+    for (const type of ['paint', 'largest-contentful-paint']) {
+      if (PerformanceObserver.supportedEntryTypes && !PerformanceObserver.supportedEntryTypes.includes(type)) continue;
+      const observer = new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) {
+          const metric = type === 'paint' ? entry.name : type;
+          if (metric === 'first-paint' || entry.startTime <= 3000) continue;
+          console.warn('Performance Budget Exceeded:', metric, Math.round(entry.startTime));
+        }
+      });
+      observer.observe({ type, buffered: true });
+    }
+  }
+
   if ('serviceWorker' in navigator) {
     let reloadingForWorker = false;
+    let previousWorker = navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!reloadingForWorker) {
+      const replaced = previousWorker;
+      previousWorker = navigator.serviceWorker.controller;
+      if (replaced && previousWorker && !reloadingForWorker) {
         reloadingForWorker = true;
         window.location.reload();
       }
     });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register(workerUrl).then(registration => registration.update()).catch(error => {
+      navigator.serviceWorker.register(workerUrl).then(registration => registration.update?.()).catch(error => {
         console.error('Service worker registration failed', error);
       });
     });

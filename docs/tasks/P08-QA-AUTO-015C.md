@@ -1,6 +1,6 @@
 ﻿# P08-QA-AUTO-015C — PWA Manifest & Push Notification Prompt Tests
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P08 / QA / AUTO
 - Priority/Risk/Size: P0/MEDIUM / UNASSESSED
 - Owner: AI

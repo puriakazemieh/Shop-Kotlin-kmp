@@ -1,6 +1,6 @@
 ﻿# P08-QA-AUTO-015B — Security Headers & Performance Budget Automated Tests
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P08 / QA / AUTO
 - Priority/Risk/Size: P0/MEDIUM / UNASSESSED
 - Owner: AI
@@ -26,3 +26,6 @@ Playwright suite fails if security headers are missing or if FCP/LCP exceeds bud
 
 ## Completion record — 2026-12-30
 - [بازگشایی و علت](../evidence/AUDIT-P08/summary.md) · TODO
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P08-QA-AUTO-015B/summary.md)
+- Final status: DONE
