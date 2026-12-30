@@ -7,12 +7,13 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / LMS / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
 - Completion authority: مطابق نوع خروجی؛ UI/network/migration با تأیید انسانی
-- Depends on: P13-LMS-CODE-009
+- Depends on: P13-LMS-SEC-005
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. موتور وب مستقل از دستگاه دوم قابل ساخت است. 009 در گیت 027 باقی است.
 - Blocks: P13-LMS-DATA-010
 - Requirement source: درخواست مالک محصول 2026-09-06، ADR-006 و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md`
 - Planned at: `6499f9b0`؛ قبل از اجرا drift و تغییرات کاربر را بررسی کن.

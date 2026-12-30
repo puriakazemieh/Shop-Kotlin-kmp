@@ -1,6 +1,6 @@
 # P13-LMS-PERF-CODE-029 — Add bounded WordPress lesson-question pages
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P13 / LMS / PERF-CODE
 - Priority/Risk/Size: P2 / MEDIUM / M
 - Owner: AI
@@ -14,4 +14,5 @@ Implement only the opt-in versioned WordPress lesson-question page route from `d
 
 ## Completion record
 
-- Final status: TODO
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P13-LMS-PERF-CODE-029/summary.md)
+- Final status: DONE

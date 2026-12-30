@@ -804,6 +804,80 @@ class Carmilla_Bridge_Academy_Controller {
 		return carmilla_bridge_response( $entry, 201 );
 	}
 
+	/** Opt-in v2 envelope. The old route retains the complete bare array. */
+	public function lesson_question_page( WP_REST_Request $request ): WP_REST_Response {
+		global $wpdb;
+		$lid = (int) $request->get_url_params()['lid'];
+		list( $course, $index ) = self::decode_lesson( $lid );
+		if ( $course < 1 || 'cb_course' !== get_post_type( $course ) || 'publish' !== get_post_status( $course )
+			|| ! isset( $this->lessons( $course )[ $index ] ) ) {
+			return carmilla_bridge_error( 'درس پیدا نشد.', 404, 'NOT_FOUND', $request->get_route() );
+		}
+		$args = $request->get_query_params();
+		$size = $args['size'] ?? '50';
+		if ( ! is_scalar( $size ) || ! preg_match( '/^(?:[1-9][0-9]?|100)$/D', (string) $size ) ) {
+			return carmilla_bridge_error( 'اندازهٔ صفحه معتبر نیست.', 400, 'INVALID_SIZE', $request->get_route() );
+		}
+		$size = (int) $size;
+		$key = 'questions-v2|' . get_current_blog_id() . '|' . $lid . '|';
+		$after = '0000-00-00 00:00:00';
+		$last = 0;
+		if ( array_key_exists( 'cursor', $args ) ) {
+			$token = $args['cursor'];
+			if ( ! is_string( $token ) || strlen( $token ) > 150 || ! preg_match( '/^[A-Za-z0-9_-]+$/D', $token ) ) {
+				return carmilla_bridge_error( 'نشانگر معتبر نیست.', 400, 'INVALID_CURSOR', $request->get_route() );
+			}
+			$decoded = base64_decode( strtr( $token, '-_', '+/' ), true );
+			$parts = explode( '|', (string) $decoded );
+			if ( 3 !== count( $parts ) || ! ctype_digit( $parts[1] )
+				|| ! hash_equals( rtrim( strtr( base64_encode( $decoded ), '+/', '-_' ), '=' ), $token )
+				|| ! hash_equals( hash_hmac( 'sha256', $key . $parts[0] . '|' . $parts[1], wp_salt( 'auth' ) ), $parts[2] ) ) {
+				return carmilla_bridge_error( 'نشانگر معتبر نیست.', 400, 'INVALID_CURSOR', $request->get_route() );
+			}
+			$after = $parts[0];
+			$last = (int) $parts[1];
+		}
+
+		// The optional covering index is provisioned by the site operator, never during a request.
+		$hint = $wpdb->get_var( "SHOW INDEX FROM {$wpdb->comments} WHERE Key_name='cb_lesson_page'" )
+			? 'FORCE INDEX (cb_lesson_page)' : '';
+		// A correlated point lookup avoids a global commentmeta scan and duplicate keys.
+		$rows = $wpdb->get_results( $wpdb->prepare(
+			"SELECT c.comment_ID,c.user_id,c.comment_author,c.comment_content,c.comment_parent,c.comment_date_gmt
+			FROM {$wpdb->comments} c $hint
+			WHERE c.comment_post_ID=%d AND c.comment_type='cb_lesson_q' AND c.comment_approved='1'
+			AND (c.comment_date_gmt>%s OR (c.comment_date_gmt=%s AND c.comment_ID>%d))
+			AND (SELECT 1 FROM {$wpdb->commentmeta} m FORCE INDEX (comment_id)
+				WHERE m.comment_id=c.comment_ID AND m.meta_key='lesson_index' AND m.meta_value=%s LIMIT 1)=1
+			ORDER BY c.comment_date_gmt ASC,c.comment_ID ASC LIMIT %d",
+			$course, $after, $after, $last, (string) $index, $size + 1
+		) );
+		if ( $wpdb->last_error ) {
+			return carmilla_bridge_error( 'دریافت پرسش‌ها ناموفق بود.', 503, 'READ_FAILED', $request->get_route() );
+		}
+		$more = count( $rows ) > $size;
+		if ( $more ) {
+			array_pop( $rows );
+		}
+		$items = array();
+		foreach ( $rows as $row ) {
+			$items[] = array(
+				'id' => (int) $row->comment_ID, 'userId' => (int) $row->user_id,
+				'userName' => $row->comment_author ?: null, 'content' => $row->comment_content,
+				'parentId' => $row->comment_parent ? (int) $row->comment_parent : null,
+				'createdAt' => carmilla_bridge_iso( $row->comment_date_gmt ),
+			);
+		}
+		$next = null;
+		if ( $more ) {
+			$tail = end( $rows );
+			$data = $tail->comment_date_gmt . '|' . $tail->comment_ID;
+			$mac = hash_hmac( 'sha256', $key . $data, wp_salt( 'auth' ) );
+			$next = rtrim( strtr( base64_encode( $data . '|' . $mac ), '+/', '-_' ), '=' );
+		}
+		return carmilla_bridge_response( [ 'items' => $items, 'nextCursor' => $next ] );
+	}
+
 	public function refund_mine(): WP_REST_Response {
 		$list = get_user_meta( get_current_user_id(), 'cb_course_refunds', true );
 		return carmilla_bridge_response( is_array( $list ) ? array_values( $list ) : array() );
@@ -811,3 +885,15 @@ class Carmilla_Bridge_Academy_Controller {
 }
 
 if ( ! class_exists( 'CB_Academy_Controller', false ) ) { class_alias( 'Carmilla_Bridge_Academy_Controller', 'CB_Academy_Controller' ); }
+
+// Register independently of the old controller bundle in a co-install.
+add_action( 'rest_api_init', static function () {
+	if ( has_filter( 'carmilla_bridge_enable_health_lms' ) && ! apply_filters( 'carmilla_bridge_enable_health_lms', false ) ) {
+		return;
+	}
+	register_rest_route( CB_REST_NAMESPACE, '/api/academy/lessons/(?P<lid>\d+)/questions/v2', array(
+		'methods' => 'GET',
+		'callback' => array( new Carmilla_Bridge_Academy_Controller(), 'lesson_question_page' ),
+		'permission_callback' => '__return_true',
+	) );
+} );
