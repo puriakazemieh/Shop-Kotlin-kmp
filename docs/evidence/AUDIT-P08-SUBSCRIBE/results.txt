@@ -1,0 +1,6 @@
+wp denial PASS
+wp active
+wp active subscription, matching key, revocation and repeat PASS
+spring denial PASS
+spring active
+spring active subscription, matching key, revocation and repeat PASS
