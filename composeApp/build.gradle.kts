@@ -430,8 +430,10 @@ self.addEventListener('activate', function(event) {
 });
 """)
 
-        // Generate for Spring profile (using atris)
-        val springSpec = parsedJson["atris"] as Map<*, *>
+        // Use a compiled Spring SKU. Atris is a WordPress product.
+        val springSpec = parsedJson["academy"] as Map<*, *>
+        check((springSpec["backendProfile"] as Map<*, *>)["kind"] == "SPRING")
+        val springFeatures = groovy.json.JsonOutput.toJson(springSpec["compiledFeatureIds"])
         val springTenant = springSpec["tenant"] as Map<*, *>
         val springTenantId = springTenant["id"] as String
         val springManifest = File(outDir, "manifest-spring.json")
@@ -439,7 +441,7 @@ self.addEventListener('activate', function(event) {
   "id": "com.kazemieh.shop.spring",
   "name": "Carmilla Spring App",
   "short_name": "CarmillaSpring",
-  "start_url": "./",
+  "start_url": "./?api=spring",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -460,13 +462,13 @@ self.addEventListener('activate', function(event) {
 
         val springConfig = File(outDir, "app-config-spring.json")
         springConfig.writeText("""{
-  "sku": "atris",
+  "sku": "${springSpec["sku"]}",
   "backend": {
     "kind": "SPRING",
     "apiRoot": "http://localhost:8081",
     "allowedAuthHosts": ["localhost", "127.0.0.1"]
   },
-  "features": ["content.blog", "commerce.core", "commerce.physical", "commerce.digital", "wallet"]
+  "features": $springFeatures
 }""")
 
         val springSw = File(outDir, "sw-spring.js")

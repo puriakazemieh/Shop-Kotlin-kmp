@@ -1,6 +1,6 @@
 (() => {
   const parameters = new URLSearchParams(window.location.search);
-  const isSpring = parameters.has('api') && !parameters.get('api')?.startsWith('http');
+  const isSpring = parameters.get('api') === 'spring';
   const explicitApi = parameters.get('api');
   const explicitWordpressApi = parameters.get('wpApi');
   const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
@@ -73,8 +73,9 @@
     .then(config => {
       const isRelease = !isLocalhost;
       const allowedHosts = config.backend?.allowedAuthHosts || [];
-      const candidateOverride = explicitWordpressApi || (explicitApi && (explicitApi.startsWith('http://') || explicitApi.startsWith('https://')) ? explicitApi : null);
-      const validatedOverride = validateUrlOverride(candidateOverride, isRelease, allowedHosts);
+      const candidate = explicitWordpressApi || explicitApi;
+      const candidateOverride = candidate && /^https?:\/\//i.test(candidate) ? candidate : null;
+      const validatedOverride = isLocalhost ? validateUrlOverride(candidateOverride, isRelease, allowedHosts) : null;
       const effectiveWpOverride = validatedOverride || (isLocalWordpressFixture ? `${window.location.origin}/wp-json/carmilla/v1/` : null);
 
       if (!isSpring && effectiveWpOverride) {

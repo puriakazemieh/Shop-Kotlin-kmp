@@ -7,7 +7,6 @@ import com.kazemieh.common.PaymentRedirectLinkParser
 import com.kazemieh.common.TokenExpiredEventBus
 import com.kazemieh.common.AuthState
 import kotlinx.browser.window
-import org.w3c.dom.url.URLSearchParams
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
@@ -39,11 +38,7 @@ private fun handleWebLogoutPurge() {
 }
 
 private fun resolveSkuAndApi(): Pair<String, String?> {
-    val params = URLSearchParams(window.location.search)
-    val queryApi = params.get("api")?.takeIf { it.isNotBlank() }
-        ?: params.get("wpApi")?.takeIf { it.isNotBlank() }
-
-    // In production, app-config.json sets window.appConfig
+    // The bootstrap validates URL overrides. A profile selector is never an API URL.
     val appConfig = window.asDynamic().appConfig
     
     val sku = if (appConfig != null) {
@@ -58,16 +53,7 @@ private fun resolveSkuAndApi(): Pair<String, String?> {
         null
     }
 
-    val isLocalhost = window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
-    
-    // In release, untrusted query parameter origin overrides (?api= / ?wpApi=) are completely ignored.
-    val api = if (isLocalhost) {
-        queryApi ?: configApi
-    } else {
-        configApi
-    }
-    
-    return Pair(sku, api)
+    return Pair(sku, configApi)
 }
 
 private fun handleWebDeepLink() {

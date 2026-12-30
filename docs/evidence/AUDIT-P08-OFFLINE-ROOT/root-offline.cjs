@@ -45,7 +45,7 @@ const root=path.resolve(process.env.DIST || 'composeApp/build/dist/js/production
  assert.equal(recovered.status(),200);
  assert.equal(await page.locator('script[src*="pwa-bootstrap"]').count(),1);
  assert.equal(await page.locator('h1').count(),0);
- if(mode==='wp')await page.locator('canvas').first().waitFor({state:'visible'});
+ await page.locator('canvas').first().waitFor({state:'visible'});
  await page.waitForTimeout(900);
  assert.equal(writes,0);
  console.log(mode,'root, index, public fallback, POST 503, online return PASS');
