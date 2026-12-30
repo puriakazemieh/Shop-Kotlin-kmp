@@ -46,12 +46,13 @@ P12-BUILDER-SEC-007
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P12 / BUILDER / SEC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P12-BUILDER-OPS-006
+- Depends on: P12-BUILDER-CODE-005
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. سیاست دسترسی و ممیزی امضا بر مدل کار قابل اجراست و به خروجی نهایی ابزار ساخت نیاز ندارد.
 - Blocks: P12-BUILDER-CODE-008, P12-BUILDER-CODE-021
 - Requirement source: Master checklist row P12-BUILDER-SEC-007 و Source audit بخش BUILDER
 
@@ -67,7 +68,7 @@ plaintext DB/log صفر؛ rotation/access audit
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P12-BUILDER-OPS-006
+- Dependencyها: P12-BUILDER-CODE-005
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
