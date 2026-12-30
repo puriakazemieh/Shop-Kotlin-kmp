@@ -126,3 +126,6 @@ quota مشتری/هفته و stop switch
 - Evidence paths: docs/evidence/P10-BUSINESS-BIZ-013/summary.md
 - Remaining risks/blockers: Awaiting launch quota review
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-BUSINESS-BIZ-013/summary.md)
+- Final status: AWAITING_MANUAL_QA
