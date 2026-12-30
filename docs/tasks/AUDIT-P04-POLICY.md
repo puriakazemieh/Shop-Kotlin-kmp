@@ -1,6 +1,6 @@
 # AUDIT-P04-POLICY
 
-- Status: READY
+- Status: BLOCKED
 - Size: S
 - Depends on: AUDIT-P07-PREPARE
 - Scope: تطبیق تک تک یافته‌های ZIP با فهرست مصوب و تعیین وضعیت گیت فعلی
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-P04-POLICY/summary.md
 
 ## Completion record
+
+- ۲۰۲۶-۱۲-۳۰ · [۲۹ یافتهٔ رد شده](../evidence/AUDIT-P04-POLICY/summary.md)
+- Final status: BLOCKED
