@@ -50,6 +50,10 @@ class PrivacyManager {
 
 		self::$booted = true;
 
+		require_once __DIR__ . '/AccountRights.php';
+		add_action( 'template_redirect', [ AccountRights::class, 'render' ], 0 );
+		add_filter( 'manage_erase-personal-data_columns', [ AccountRights::class, 'columns' ] );
+		add_action( 'manage_erase-personal-data_custom_column', [ AccountRights::class, 'account_step' ], 10, 2 );
 		self::register_exporters();
 		self::register_erasers();
 

@@ -51,7 +51,7 @@ P11-ANDROID-CODE-011
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P11-OBSERVABILITY-CODE-010
+- Depends on: P11-OBSERVABILITY-CODE-010, P11-ANDROID-CODE-011A
 - Blocks: P11-ANDROID-DOC-012
 - Requirement source: Master checklist row P11-ANDROID-CODE-011 و Source audit بخش ANDROID
 
@@ -67,7 +67,7 @@ delete/export/retention workflow
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-OBSERVABILITY-CODE-010
+- Dependencyها: P11-OBSERVABILITY-CODE-010, P11-ANDROID-CODE-011A
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
