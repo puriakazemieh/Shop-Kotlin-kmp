@@ -255,13 +255,26 @@ try {
             $tok_payload = $call['body'];
         }
     }
+    // WordPress encodes the REST route in the query when pretty permalinks are off.
+    $actual_url   = wp_parse_url( (string) ( $tok_payload['RedirectUrl'] ?? '' ) );
+    $expected_url = wp_parse_url( rest_url( \Carmilla\Core\Rest\RestInfrastructure::NAMESPACE . '/api/payments/callback/direct_psp' ) );
+    parse_str( $actual_url['query'] ?? '', $callback_args );
+    parse_str( $expected_url['query'] ?? '', $route_args );
+    unset( $actual_url['query'], $expected_url['query'] );
+    $remaining_args = $callback_args;
+    unset( $remaining_args['sessionToken'], $remaining_args['nonce'], $remaining_args['exp'], $remaining_args['sig'] );
     carmilla_test_assert_019(
         is_array( $tok_payload )
         && 'token' === ( $tok_payload['action'] ?? '' )
         && '88990011' === (string) ( $tok_payload['TerminalId'] ?? '' )
         && 450000 === (int) ( $tok_payload['Amount'] ?? 0 )
         && (string) $sess1['intentId'] === (string) ( $tok_payload['ResNum'] ?? '' )
-        && false !== strpos( (string) ( $tok_payload['RedirectUrl'] ?? '' ), '/api/payments/callback/direct_psp' ),
+        && $actual_url === $expected_url
+        && $remaining_args === $route_args
+        && ( $callback_args['sessionToken'] ?? '' ) === $sess1['sessionToken']
+        && preg_match( '/^[a-f0-9]{32}$/D', $callback_args['nonce'] ?? '' )
+        && (int) ( $callback_args['exp'] ?? 0 ) > time()
+        && preg_match( '/^[a-f0-9]{64}$/D', $callback_args['sig'] ?? '' ),
         'SEP /onlinepg/onlinepg token request sends action=token, TerminalId, exact IRR Amount (450000), ResNum=intent_id, signed RedirectUrl'
     );
 
