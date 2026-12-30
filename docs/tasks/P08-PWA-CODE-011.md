@@ -133,3 +133,6 @@ deny/revoke/deep link؛ payload حساس صفر
 
 ## Completion record — 2026-12-30
 - [بازگشایی و علت](../evidence/AUDIT-P08/summary.md) · BLOCKED
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P08-PWA-CODE-011/summary.md)
+- Final status: BLOCKED
