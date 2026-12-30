@@ -30,6 +30,12 @@ private val allowedTelemetryEvents = setOf(
     "checkout_started",
     "checkout_result",
     "app_error",
+    "academy_view",
+    "academy_enroll",
+    "academy_start",
+    "academy_complete",
+    "academy_quiz",
+    "academy_certificate",
     "support_opened"
 )
 

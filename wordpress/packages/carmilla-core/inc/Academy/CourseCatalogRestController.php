@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( __NAMESPACE__ . '\CourseCatalogRestController', false ) ) {
 
+require_once __DIR__ . '/AcademyMetrics.php';
+
 /**
  * Canonical Shared REST Controller for Course Catalog & Lesson Content.
  *

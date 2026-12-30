@@ -59,8 +59,16 @@ class TelemetryPrivacyTest {
             Telemetry.logEvent(AnalyticsEvent("app_error", mapOf("msg" to "sensitive_value"), isError = true))
             assertEquals("""null|null|{"consent":true,"name":"app_error","client":"android","tenantId":"demo"}""",
                 requests.poll(5, TimeUnit.SECONDS))
+            for (stage in listOf("view", "enroll", "start", "complete", "quiz", "certificate")) {
+                val name = "academy_$stage"
+                Telemetry.logEvent(AnalyticsEvent(name, mapOf("answer" to "private", "lesson" to 5)))
+                assertEquals("""null|null|{"consent":true,"name":"$name","client":"android","tenantId":"demo"}""",
+                    requests.poll(5, TimeUnit.SECONDS))
+            }
+            Telemetry.logEvent(AnalyticsEvent("academy_private"))
             Telemetry.setOptIn(false)
             Telemetry.logEvent(AnalyticsEvent("app_activated"))
+            Telemetry.logEvent(AnalyticsEvent("academy_view"))
             assertNull(requests.poll(250, TimeUnit.MILLISECONDS))
             assertEquals(listOf(true, false), saved)
         } finally {

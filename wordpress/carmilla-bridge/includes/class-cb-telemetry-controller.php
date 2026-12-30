@@ -14,6 +14,10 @@ class Carmilla_Bridge_Telemetry_Controller {
 	}
 	public function capture( WP_REST_Request $request ) {
 		$body = $request->get_json_params();
+		if ( is_string( $body['name'] ?? null ) && 0 === strpos( $body['name'], 'academy_' )
+			&& class_exists( '\Carmilla\Core\Academy\AcademyMetrics' ) ) {
+			return \Carmilla\Core\Academy\AcademyMetrics::capture( $request );
+		}
 		if ( ! is_array( $body ) || true !== ( $body['consent'] ?? null ) || ! in_array( $body['name'] ?? '', self::EVENTS, true ) ) {
 			return new WP_Error( 'cb_telemetry_rejected', 'Telemetry event rejected.', array( 'status' => 400 ) );
 		}

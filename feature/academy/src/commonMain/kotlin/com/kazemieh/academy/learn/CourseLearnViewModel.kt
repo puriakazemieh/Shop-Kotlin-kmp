@@ -2,6 +2,8 @@ package com.kazemieh.academy.learn
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.kazemieh.common.AnalyticsEvent
+import com.kazemieh.common.Telemetry
 import com.kazemieh.common.AppResult
 import com.kazemieh.domain.academy.CourseDetail
 import com.kazemieh.domain.academy.CreateLessonQuestionUseCase
@@ -47,6 +49,9 @@ class CourseLearnViewModel(
             when (val result = getCourseDetailUseCase(slug)) {
                 is AppResult.Success -> {
                     val course = result.data
+                    if (_state.value.course?.id != course.id && course.enrolled && course.sections.any { it.lessons.isNotEmpty() }) {
+                        Telemetry.logEvent(AnalyticsEvent("academy_start"))
+                    }
                     val current = _state.value.selectedLessonId
                     // اولین درسِ قابلِ تماشا را انتخاب کن اگر چیزی انتخاب نشده
                     val firstPlayable = course.sections.flatMap { it.lessons }
@@ -84,8 +89,13 @@ class CourseLearnViewModel(
     fun markComplete(lessonId: Long) {
         val slug = _state.value.course?.slug ?: return
         viewModelScope.launch {
-            when (updateLessonProgressUseCase(lessonId, completed = true)) {
-                is AppResult.Success -> load(slug) // رفرش برای به‌روزرسانیِ تیک‌ها و درصد
+            when (val result = updateLessonProgressUseCase(lessonId, completed = true)) {
+                is AppResult.Success -> {
+                    if (result.data.progressPercent == 100 && (_state.value.course?.progressPercent ?: 100) < 100) {
+                        Telemetry.logEvent(AnalyticsEvent("academy_complete"))
+                    }
+                    load(slug)
+                }
                 else -> {}
             }
         }

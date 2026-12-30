@@ -2,6 +2,8 @@ package com.kazemieh.academy.detail
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.kazemieh.common.AnalyticsEvent
+import com.kazemieh.common.Telemetry
 import com.kazemieh.common.AppResult
 import com.kazemieh.domain.academy.CourseDetail
 import com.kazemieh.domain.academy.EnrollCourseUseCase
@@ -48,7 +50,10 @@ class CourseDetailViewModel(
         _state.update { it.copy(isLoading = true) }
         viewModelScope.launch {
             when (val result = getCourseDetailUseCase(slug)) {
-                is AppResult.Success -> _state.update { it.copy(isLoading = false, course = result.data, error = null) }
+                is AppResult.Success -> {
+                    Telemetry.logEvent(AnalyticsEvent("academy_view"))
+                    _state.update { it.copy(isLoading = false, course = result.data, error = null) }
+                }
                 is AppResult.Error -> {
                     _state.update { it.copy(isLoading = false, error = result.message) }
                     _effect.send(CourseDetailEffect.ShowError(result.message))
@@ -63,7 +68,10 @@ class CourseDetailViewModel(
         _state.update { it.copy(isEnrolling = true) }
         viewModelScope.launch {
             when (val result = enrollCourseUseCase(course.id)) {
-                is AppResult.Success -> _state.update { it.copy(isEnrolling = false, course = result.data) }
+                is AppResult.Success -> {
+                    Telemetry.logEvent(AnalyticsEvent("academy_enroll"))
+                    _state.update { it.copy(isEnrolling = false, course = result.data) }
+                }
                 is AppResult.Error -> {
                     _state.update { it.copy(isEnrolling = false) }
                     _effect.send(CourseDetailEffect.ShowError(result.message))

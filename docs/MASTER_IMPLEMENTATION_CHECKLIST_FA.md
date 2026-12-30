@@ -1366,7 +1366,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P13-LMS-CODE-016`](evidence/P13-LMS-CODE-016/summary.md) | BOTH | P1/MEDIUM | notification رویدادهای ثبت‌نام/موعد/تکمیل | opt-out،retry و عدم افشای محتوای خصوصی |
 | [x] | [`P13-LMS-DATA-017`](evidence/P13-LMS-DATA-017/summary.md) | AI | P0/MEDIUM | Seed Pack آموزشی فاز ۷ با schema نهایی همگام شود | dry-run/upsert/resume/rollback دو بار پاس شود |
 | [x] | [`P13-LMS-CODE-018`](evidence/P13-LMS-CODE-018/summary.md) | BOTH | P1/MEDIUM | policy آفلاین برای metadata و محتوای محافظت‌شده | content پولی بدون مجوز دائمی cache نشود |
-| [ ] | `P13-OBSERVABILITY-CODE-019` | BOTH | P1/MEDIUM | eventهای view/enroll/start/complete/quiz/certificate | consent،redaction و funnel validation |
+| [x] | [`P13-OBSERVABILITY-CODE-019`](evidence/P13-OBSERVABILITY-CODE-019/summary.md) | BOTH | P1/MEDIUM | eventهای view/enroll/start/complete/quiz/certificate | consent،redaction و funnel validation |
 | [ ] | `P13-LMS-LEGAL-020` | HUMAN/EXTERNAL | P0/HIGH | copyright،شرایط مدرس،refund و certificate disclaimer | متن حقوقی/محصولی مکتوب و versioned باشد |
 | [ ] | `P13-QA-AUTO-021` | AI | P0/HIGH | suite آموزش با SKU و parity میزبان‌ها | مجوز دامنه و ثبت‌نام دانشجو مستقل enforce؛ route/write/job خاموش رد؛ score فقط سرور و stateها در backendها هم‌معنا باشند. |
 | [ ] | `P13-QA-MANUAL-022` | HUMAN | P0/HIGH | UAT دانشجو و مدرس در دو ZIP و کلاینت‌های آماده | بدون نصب محصول دیگر و بدون اجبار اپ، مسیر سایت کامل باشد؛ backend/target بدون Gate به‌عنوان آماده فروش ثبت نشود؛ screenshots و defect ID. |
