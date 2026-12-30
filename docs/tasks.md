@@ -8,7 +8,7 @@
 - حق خرید، محتوای بسته و toggle جدا هستند؛ App Builder از هر دو میزبان مستقل عرضه و هدف‌های آن جداگانه مجاز می‌شوند.
 - DONEهای قبلی تاریخچه‌اند؛ انطباق جدید باید در کارت‌های جبرانی ثابت شود. به‌ویژه QA020 و ADR001 فاز چهار، شواهد ناقص/متناقض دارند و مجوز Gate جدید نیستند.
 - **سابقهٔ گیت‌ها تا ۳۰ دسامبر ۲۰۲۶:** گیت‌های P00، P02، P03، P04، P06، P07 A/B، P08 و P09 برای نسخه‌های بررسی‌شده `PASS` ثبت شده‌اند. وضعیت بازآزمایی فعلی P08 و P09 در ردیف‌های صف است. P01 در سطح baseline/routing بسته شده است. در P05، گیت Core/زرین‌پال `PASS` است و گیت‌های مستقل دیجی‌پی، اسنپ‌پی و SEP بازند. پذیرش P08 به RC وردپرس محدود است و Spring عملیاتی در P15 بررسی می‌شود. [تصمیم‌ها و محدودهٔ گیت‌ها](MASTER_IMPLEMENTATION_CHECKLIST_FA.md) · [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
-- **صف و انتشار** در [بازآزمایی فازهای ۰۰ تا ۱۰](evidence/AUDIT-00-10-FOLLOWUP/summary.md) از ۵۴۳ کارت محصول، ۵۱۲ مورد `DONE`، ۱۷ مورد `BLOCKED` و ۱۴ مورد `AWAITING_MANUAL_QA` هستند. [۳۱ مورد باز](evidence/AUDIT-00-10-FOLLOWUP/open.md) شامل پنج کارت Elementor و هر دو انتشار محدود و پایدار است. کارهای ممیزی جدا هستند. [گیت Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) روی نسخهٔ فعلی رد شد.
+- **صف و انتشار** پس از بازآزمایی فازهای ۰۰ تا ۱۰ از ۵۴۳ کارت محصول، ۵۱۳ مورد `DONE`، ۱۶ مورد `BLOCKED` و ۱۴ مورد `AWAITING_MANUAL_QA` هستند. [۳۰ مورد باز](evidence/P08-PWA-CODE-011/open.md) شامل پنج کارت Elementor و هر دو انتشار محدود و پایدار است. کارهای ممیزی جدا هستند. [گیت Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) روی نسخهٔ فعلی رد شد.
 - **نامزد شروع بعدی:** سه گیت پیش‌نیاز `P11-ANDROID-DISC-001` پاس شده‌اند. تعیین اندازهٔ کارت و مشخص شدن مسئول بررسی موجودی package/signing/store در حساب انتشار، شرط ارتقای آن به `READY` است. این کارت همچنان `TODO` است.
 - ترتیب فازها اولویت اجراست؛ dependencyهای شروع iOS/Desktop/LMS/Clinic به محصول نامرتبط وابسته نیستند. فروش هر ترکیب محصول/فیچر/backend/پلتفرم فقط پس از Gate همان ترکیب؛ fixture یا mock خروجی قابل فروش نیست.
 - P04 فقط kernel/میزبان/SKU و قرارداد آزمایشی Builder را آماده می‌کند. build واقعی Android/Web/PWA در P12 و تکمیل iOS/Desktop در P16/P17 است. Gate پایه P04 به آینده وابسته نمی‌شود.
@@ -645,7 +645,7 @@
 | DONE | P08-PWA-CODE-008 | BOTH | P08-PWA-CODE-007 | [P08-PWA-CODE-008](tasks/P08-PWA-CODE-008.md) |
 | DONE | P08-PWA-CODE-009 | BOTH | P08-PWA-CODE-008 | [P08-PWA-CODE-009](tasks/P08-PWA-CODE-009.md) |
 | DONE | P08-PWA-SEC-010 | BOTH | P08-PWA-CODE-009 | [P08-PWA-SEC-010](tasks/P08-PWA-SEC-010.md) |
-| READY | P08-PWA-CODE-011 | BOTH | P08-PWA-SEC-010 | [P08-PWA-CODE-011](tasks/P08-PWA-CODE-011.md) |
+| DONE | P08-PWA-CODE-011 | BOTH | P08-PWA-SEC-010 | [P08-PWA-CODE-011](tasks/P08-PWA-CODE-011.md) |
 | DONE | P08-PWA-CODE-012 | AI | P08-PWA-CODE-011 | [P08-PWA-CODE-012](tasks/P08-PWA-CODE-012.md) |
 | DONE | P08-OBSERVABILITY-CODE-013 | BOTH | P08-PWA-CODE-012 | [P08-OBSERVABILITY-CODE-013](tasks/P08-OBSERVABILITY-CODE-013.md) |
 | DONE | P08-PWA-PERF-014 | BOTH | P08-OBSERVABILITY-CODE-013 | [P08-PWA-PERF-014](tasks/P08-PWA-PERF-014.md) |
@@ -721,7 +721,7 @@
 | BLOCKED | P10-RELEASE-SEC-020 | BOTH | P10-BUSINESS-GATE-018 | [P10-RELEASE-SEC-020](tasks/P10-RELEASE-SEC-020.md) |
 | BLOCKED | P10-RELEASE-SEC-021 | BOTH | P10-RELEASE-SEC-020 | [P10-RELEASE-SEC-021](tasks/P10-RELEASE-SEC-021.md) |
 | BLOCKED | P10-PROGRAM-OPS-019 | BOTH | P10-BUSINESS-GATE-018 | [P10-PROGRAM-OPS-019](tasks/P10-PROGRAM-OPS-019.md) |
-| AWAITING_MANUAL_QA | P10-PWA-A11Y-022 | BOTH | P09-QA-GATE-018 | [P10-PWA-A11Y-022](tasks/P10-PWA-A11Y-022.md) |
+| READY | P10-PWA-A11Y-022 | BOTH | P09-QA-GATE-018 | [P10-PWA-A11Y-022](tasks/P10-PWA-A11Y-022.md) |
 | DONE | P10-PWA-BUILD-023 | AI | P09-QA-GATE-018 | [P10-PWA-BUILD-023](tasks/P10-PWA-BUILD-023.md) |
 | AWAITING_MANUAL_QA | P10-PWA-SEC-024 | BOTH | P09-QA-GATE-018 | [P10-PWA-SEC-024](tasks/P10-PWA-SEC-024.md) |
 

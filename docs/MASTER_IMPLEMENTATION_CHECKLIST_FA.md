@@ -1,6 +1,6 @@
 # چک‌لیست اجرایی مادر Carmilla
 
-> [بازآزمایی ۳۰ دسامبر فازهای ۰۰ تا ۱۰](evidence/AUDIT-00-10-FOLLOWUP/summary.md) شامل ۵۱۲ کارت بسته و [۳۱ کارت باز](evidence/AUDIT-00-10-FOLLOWUP/open.md) است. [گیت فعلی Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) رد شده است. گیت‌های تاریخی برای عرضهٔ فعلی کافی نیستند. [ماتریس سازگاری](PRODUCT_COMPATIBILITY_FA.md)
+> بازآزمایی ۳۰ دسامبر فازهای ۰۰ تا ۱۰ شامل ۵۱۳ کارت بسته و [۳۰ کارت باز](evidence/P08-PWA-CODE-011/open.md) است. [گیت فعلی Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) رد شده است. گیت‌های تاریخی برای عرضهٔ فعلی کافی نیستند. [ماتریس سازگاری](PRODUCT_COMPATIBILITY_FA.md)
 
 > بازنگری فعال: ۶ سپتامبر ۲۰۲۶ — [تعریف محصولات مستقل](INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md) مرجع کارهای باقی‌مانده‌اند. جدول‌های این سند با صف همگام شده‌اند؛ checkboxهای تاریخی بدون مدرک جدید تیک نخورده‌اند. فصل «صف شروع دقیق» در انتهای نسخه قدیمی تاریخی است؛ اولین READY فقط از docs/tasks.md خوانده شود.
 >
@@ -1064,7 +1064,7 @@ Compose Web به PWA نصب‌پذیر و production-ready تبدیل شود؛ W
 | [x] | `P08-PWA-CODE-008` | BOTH | P0/HIGH | logout/private cache purge و session expiry | logout سپس offline داده خصوصی نشان ندهد |
 | [x] | `P08-PWA-CODE-009` | BOTH | P0/HIGH | update lifecycle، prompt، skip-waiting policy و rollback | old/new contract mismatch loop صفر |
 | [x] | `P08-PWA-SEC-010` | BOTH | P0/HIGH | CSP/HSTS/Referrer/Permissions Policy و origin binding | header scan؛ inline/eval policy روشن |
-| [ ] | `P08-PWA-CODE-011` | BOTH | P1/MEDIUM | Web Push/VAPID tenant-owned با consent | deny/revoke/deep link؛ payload حساس صفر |
+| [x] | `P08-PWA-CODE-011` | BOTH | P1/MEDIUM | Web Push/VAPID tenant-owned با consent | deny/revoke/deep link؛ payload حساس صفر |
 | [x] | `P08-PWA-CODE-012` | AI | P1/MEDIUM | deep link/history/back/refresh/share target در scope | route داخلی refresh 404 نشود |
 | [x] | `P08-OBSERVABILITY-CODE-013` | BOTH | P0/MEDIUM | event taxonomy مصوب و error/performance telemetry opt-in | staging event validation؛ PII redaction |
 | [x] | `P08-PWA-PERF-014` | BOTH | P1/MEDIUM | performance budget برای startup/assets/API | شبکه کند و دستگاه ضعیف؛ regression threshold |

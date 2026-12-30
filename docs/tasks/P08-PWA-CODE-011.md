@@ -46,7 +46,7 @@ P08-PWA-CODE-011
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P08 / PWA / CODE
 - Priority/Risk/Size: P1/MEDIUM / M
 - Owner: BOTH
@@ -136,3 +136,6 @@ deny/revoke/deep link؛ payload حساس صفر
 
 - ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P08-PWA-CODE-011/summary.md)
 - Final status: BLOCKED
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P08-PWA-CODE-011/summary.md)
+- Final status: DONE
