@@ -46,7 +46,7 @@ P10-BUSINESS-DOC-006
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P10 / BUSINESS / DOC
 - Priority/Risk/Size: P0/MEDIUM / M
 - Owner: BOTH
