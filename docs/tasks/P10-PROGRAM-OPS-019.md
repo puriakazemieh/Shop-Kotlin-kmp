@@ -46,7 +46,7 @@ P10-PROGRAM-OPS-019
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P10 / PROGRAM / OPS
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -138,3 +138,6 @@ stable tag/artifact/checksum/changelog/rollback و post-release smoke
 - Evidence: [بررسی محلی و origin](../evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
 - Remaining blocker: گیت تجاری (`P10-BUSINESS-GATE-018`) منتظر تأیید است. tag منطبق در مخزن محلی یا origin پیدا نشد. پذیرش نیاز به tag، release record، آرتیفکت‌های نسخهٔ نهایی، checksum/SBOM و smoke همان نسخه دارد.
 - Final status: TODO
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-PROGRAM-OPS-019/summary.md)
+- Final status: BLOCKED
