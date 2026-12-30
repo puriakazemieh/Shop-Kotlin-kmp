@@ -40,11 +40,24 @@ final class ElementorAdapter {
                 $types[] = CourseDetailWidget::class;
                 $types[] = CourseLessonsWidget::class;
             }
+            if ( is_file( __DIR__ . '/../Clinic/Elementor.php' ) ) {
+                require_once __DIR__ . '/../Clinic/Elementor.php';
+                $types[] = ProviderWidget::class;
+                $types[] = BookingWidget::class;
+            }
             foreach ( $types as $type ) {
                 if ( $type::enabled() ) {
                     $manager->register( new $type() );
                 }
             }
+        } );
+        add_action( 'admin_post_carmilla_widget_booking', static function () {
+            if ( ! is_file( __DIR__ . '/../Clinic/Elementor.php' ) ) {
+                wp_die( 'رزرو فعال نیست.', '', [ 'response' => 403 ] );
+            }
+            require_once __DIR__ . '/ElementorWidgets.php';
+            require_once __DIR__ . '/../Clinic/Elementor.php';
+            BookingWidget::submit();
         } );
         do_action( 'carmilla/elementor/ready' );
     }
