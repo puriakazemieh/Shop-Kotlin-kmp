@@ -1,0 +1,4 @@
+ab6f7aafc31e8caece4381fa1da63affd4fdab079eb3f146d5a1f312058734f1  spring/androidApp-academy-release-unsigned.apk
+4e4be34bcc052a9baaa2d13afba150dcb737a08007143e3e2e969c897b64eeb4  spring/androidApp-carmila-release-unsigned.apk
+a1312d83fbb3b3095d15592eaa983cef2c9afe5ab254792fc86810cfe0b49985  wordpress/androidApp-academy-release-unsigned.apk
+1964b3ac78879eea620a4dc7f143cb1a198a63fdf883cb589047760951632ecd  wordpress/androidApp-carmila-release-unsigned.apk

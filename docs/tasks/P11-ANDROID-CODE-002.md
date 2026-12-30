@@ -68,7 +68,7 @@ backend از BuildSpec trusted انتخاب شود و از brand جدا بمان
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-ANDROID-DISC-001
+- Dependencyها: P11-ANDROID-CODE-002C
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

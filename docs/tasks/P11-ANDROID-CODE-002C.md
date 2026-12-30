@@ -1,6 +1,6 @@
 # P11-ANDROID-CODE-002C
 
-- Status: READY
+- Status: BLOCKED
 - Size: M
 - Parent: P11-ANDROID-CODE-002
 - Depends on: P11-ANDROID-CODE-002C1
@@ -10,3 +10,6 @@
 - محدودهٔ فایل و الزامات امنیتی مطابق کارت والد. اجرای محلی با دادهٔ ساختگی.
 
 ## Completion record
+
+- 2026-12-30 · [شواهد، مانع و شرایط ادامه](../evidence/P11-ANDROID-CODE-002C/summary.md)
+- Final status: BLOCKED
