@@ -1,6 +1,6 @@
 # P01-QA-EXPORT-02 — بازسازی رفتار حذف فایل وردپرس در آزمون مستقل خروجی مهاجرت
 
-- Status: TODO
+- Status: READY
 - Size: S
 - Depends on: AUDIT-P01
 - Parent: AUDIT-P01
