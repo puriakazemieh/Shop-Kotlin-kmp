@@ -1,0 +1,37 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS tenant(id TEXT PRIMARY KEY NOT NULL);
+CREATE TABLE IF NOT EXISTS project(
+ id TEXT PRIMARY KEY NOT NULL, tenant TEXT NOT NULL REFERENCES tenant,
+ source TEXT NOT NULL CHECK(source IN ('theme','plugin','independent')),
+ site TEXT NOT NULL, sku TEXT NOT NULL, backend TEXT NOT NULL CHECK(backend IN ('WORDPRESS','SPRING')),
+ brand TEXT NOT NULL,
+ CHECK((source='independent' AND site='') OR (source!='independent' AND length(site)>0 AND backend='WORDPRESS')),
+ UNIQUE(id,tenant,source,site,sku)
+);
+CREATE TABLE IF NOT EXISTS entitlement(
+ project TEXT NOT NULL, tenant TEXT NOT NULL, source TEXT NOT NULL, site TEXT NOT NULL, sku TEXT NOT NULL,
+ kind TEXT NOT NULL CHECK(kind IN ('build','target','feature')), value TEXT NOT NULL,
+ expires INTEGER NOT NULL CHECK(typeof(expires)='integer'), revoked INTEGER NOT NULL DEFAULT 0 CHECK(revoked IN (0,1)),
+ PRIMARY KEY(project,kind,value),
+ FOREIGN KEY(project,tenant,source,site,sku) REFERENCES project(id,tenant,source,site,sku)
+);
+CREATE TABLE IF NOT EXISTS template(
+ id TEXT PRIMARY KEY NOT NULL, target TEXT NOT NULL CHECK(target IN ('ANDROID','WEB','PWA')),
+ revision TEXT NOT NULL, features TEXT NOT NULL, UNIQUE(id,target)
+);
+CREATE TABLE IF NOT EXISTS job(
+ id TEXT PRIMARY KEY NOT NULL, project TEXT NOT NULL REFERENCES project, request_key TEXT NOT NULL,
+ template TEXT NOT NULL, target TEXT NOT NULL, spec_version INTEGER NOT NULL CHECK(spec_version=1),
+ snapshot TEXT NOT NULL, digest TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'QUEUED'
+ CHECK(state IN ('QUEUED','RUNNING','SUCCEEDED','FAILED','TIMED_OUT','CANCELLED')),
+ FOREIGN KEY(template,target) REFERENCES template(id,target), UNIQUE(project,request_key)
+);
+CREATE TRIGGER IF NOT EXISTS frozen_job BEFORE UPDATE OF id,project,request_key,template,target,spec_version,snapshot,digest ON job
+BEGIN SELECT RAISE(ABORT,'immutable job'); END;
+CREATE TABLE IF NOT EXISTS artifact(
+ id TEXT PRIMARY KEY NOT NULL, job TEXT NOT NULL REFERENCES job, sha256 TEXT NOT NULL
+ CHECK(length(sha256)=64 AND sha256 NOT GLOB '*[^0-9a-f]*'), bytes INTEGER NOT NULL CHECK(bytes>0), expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS audit(
+ seq INTEGER PRIMARY KEY, job TEXT NOT NULL REFERENCES job, event TEXT NOT NULL, created INTEGER NOT NULL
+);
