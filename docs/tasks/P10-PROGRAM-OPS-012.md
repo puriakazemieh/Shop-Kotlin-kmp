@@ -46,7 +46,7 @@ P10-PROGRAM-OPS-012
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P10 / PROGRAM / OPS
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -139,3 +139,6 @@ release manifest شامل محصول، feature، backend، target و محدود�
 - Evidence: [بررسی محلی و origin](../evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
 - Remaining blocker: submission کانال اول (`P10-BUSINESS-BIZ-011`) منتظر تأیید است. پذیرش نیاز به release manifest قابل تطبیق با build/SKU و مدرک تحویل RC به کانال دارد.
 - Final status: TODO
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-PROGRAM-OPS-012/summary.md)
+- Final status: BLOCKED
