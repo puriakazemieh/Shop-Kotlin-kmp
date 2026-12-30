@@ -16,6 +16,20 @@ class ProfileSessionIsolationTest {
     )
 
     @Test
+    fun expiryRemovesCredentialsBeforeNotifyingTheObserver() {
+        val manager = TokenManager(createTokenSettings(createSettings()), wp)
+        manager.saveTokens("sample", "refresh")
+        var notified = false
+        manager.setOnTokenExpiredListener {
+            assertNull(manager.getAccessToken())
+            assertNull(manager.getRefreshToken())
+            notified = true
+        }
+        manager.notifyTokenExpired()
+        assertTrue(notified)
+    }
+
+    @Test
     fun restartKeepsOnlyTheSameSessionUntilTheProfileChanges() {
         for (next in changes) {
             val store = createTokenSettings(createSettings())

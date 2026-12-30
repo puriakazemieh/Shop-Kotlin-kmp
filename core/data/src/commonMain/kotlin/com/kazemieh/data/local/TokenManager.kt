@@ -57,6 +57,7 @@ class TokenManager(
     }
 
     override fun notifyTokenExpired() {
+        clearTokens()
         onTokenExpiredListener?.invoke()
     }
 
@@ -75,7 +76,7 @@ class TokenManager(
         clearTokens()
         settings[KEY_ACTIVE_NAMESPACE] = next.fingerprint
         onNamespaceChanged?.invoke(previous, next)
-        notifyTokenExpired()
+        onTokenExpiredListener?.invoke()
         return true
     }
 }

@@ -42,6 +42,9 @@ android {
     defaultConfig {
         minSdk = 24
         targetSdk = 36
+        if (providers.gradleProperty("sessionProbe").orNull == "true") {
+            testInstrumentationRunner = "com.kazemieh.shop.SessionProbe"
+        }
 
         buildConfigField("String", "BRAND", "\"carmila\"")
         val backendProfileProp =
@@ -114,4 +117,10 @@ dependencies {
     implementation(libs.koin.android)
     debugImplementation(libs.compose.uiTooling)
     testImplementation(libs.junit)
+    androidTestImplementation(project(":core:data"))
+    androidTestImplementation(project(":core:domain"))
+    androidTestImplementation(project(":core:network"))
+    androidTestImplementation(project(":core:config:capabilities"))
+    androidTestImplementation(libs.multiplatform.settings)
+    androidTestImplementation(libs.kotlinx.coroutines.core)
 }

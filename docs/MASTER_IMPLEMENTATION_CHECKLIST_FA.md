@@ -1237,7 +1237,7 @@ Android برای WordPress با هویت و signing مشتری، پرداخت ا
 | [ ] | `P11-ANDROID-SEC-004` | BOTH | P0/HIGH | keystore/upload key policy، vault و access audit | key در repo/log/WordPress صفر |
 | [ ] | `P11-ANDROID-CODE-005` | AI | P0/MEDIUM | release build type، R8/shrink، baseline profile و mapping retention | signed AAB/APK install؛ crash symbol available |
 | [ ] | `P11-ANDROID-CODE-006` | BOTH | P0/HIGH | verified App Links و opaque payment result | cold/warm/killed؛ server polling |
-| [ ] | `P11-ANDROID-SEC-007` | BOTH | P0/HIGH | secure token storage، backup policy و tenant switch purge | token migration/expiry/logout tests |
+| [x] | [`P11-ANDROID-SEC-007`](evidence/P11-ANDROID-SEC-007/summary.md) | BOTH | P0/HIGH | secure token storage، backup policy و tenant switch purge | token migration/expiry/logout tests |
 | [ ] | `P11-ANDROID-CODE-008` | BOTH | P0/HIGH | hosted checkout integration با provider capability | direct card/merchant key/WebView صفر |
 | [ ] | `P11-ANDROID-CODE-009` | BOTH | P0/HIGH | Product/Play policy routing و mixed basket | physical/live/digital test matrix |
 | [ ] | `P11-OBSERVABILITY-CODE-010` | BOTH | P1/MEDIUM | crash/performance/product telemetry adapter؛ Firebase Analytics/Crashlytics/Performance فقط در صورت انتخاب | provider اختیاری؛ consent/Data Safety/redaction و event validation |
