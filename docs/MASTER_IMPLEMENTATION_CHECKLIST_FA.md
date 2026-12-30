@@ -1,6 +1,6 @@
 # چک‌لیست اجرایی مادر Carmilla
 
-> [ممیزی ۳۰ دسامبر فازهای ۰۰ تا ۱۰](evidence/AUDIT-00-10-FINAL/summary.md) شامل ۵۰۴ کارت بسته و ۳۹ کارت باز است. تأیید گیت نسخه‌های قبلی برای کد تازه تکرار نشده است. وضعیت عرضه را با [ماتریس سازگاری](PRODUCT_COMPATIBILITY_FA.md) و ردیف‌های باز تطبیق دهید.
+> [بازآزمایی ۳۰ دسامبر فازهای ۰۰ تا ۱۰](evidence/AUDIT-00-10-FOLLOWUP/summary.md) شامل ۵۱۲ کارت بسته و [۳۱ کارت باز](evidence/AUDIT-00-10-FOLLOWUP/open.md) است. [گیت فعلی Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) رد شده است. گیت‌های تاریخی برای عرضهٔ فعلی کافی نیستند. [ماتریس سازگاری](PRODUCT_COMPATIBILITY_FA.md)
 
 > بازنگری فعال: ۶ سپتامبر ۲۰۲۶ — [تعریف محصولات مستقل](INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md) مرجع کارهای باقی‌مانده‌اند. جدول‌های این سند با صف همگام شده‌اند؛ checkboxهای تاریخی بدون مدرک جدید تیک نخورده‌اند. فصل «صف شروع دقیق» در انتهای نسخه قدیمی تاریخی است؛ اولین READY فقط از docs/tasks.md خوانده شود.
 >
@@ -821,6 +821,25 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 - کاتالوگ039، resolver040، تنظیمات041، migration042، بسته043 و update044 باید entitlement و داده را همسو کنند.
 - اپ‌ساز هر دو میزبان در این فاز با fake runner و برچسب آزمایشی؛ فروش ساخت واقعی تا Gate P12/P16/P17 مجاز نیست.
 
+### پوشش Elementor در فاز ۴
+
+این کارت‌ها در صف پس از فاز ۱۰ آمده‌اند. [آزمون ویجت‌ها](evidence/AUDIT-P04-WIDGETS/summary.md) با نسخهٔ Free انجام شد. گیت کامل به Pro و بازآزمایی خطای ویرایشگر نیاز دارد.
+
+| بررسی | کارت | موضوع | وضعیت و شواهد |
+|---|---|---|---|
+| [ ] | `P04-ELEMENTOR-DISC-001` | کشف و ماتریس پوشش | [BLOCKED](evidence/P04-ELEMENTOR-DISC-001/summary.md) |
+| [x] | `P04-ELEMENTOR-ADR-002` | قرارداد معماری و همگام‌سازی | [DONE](evidence/P04-ELEMENTOR-ADR-002/summary.md) |
+| [x] | `P04-ELEMENTOR-CODE-003` | adapter مستقل | [DONE](evidence/P04-ELEMENTOR-CODE-003/summary.md) |
+| [ ] | `P04-ELEMENTOR-CODE-004` | مکان‌های هدر و فوتر | [BLOCKED](evidence/P04-ELEMENTOR-CODE-004/summary.md) |
+| [ ] | `P04-ELEMENTOR-CODE-005` | منوهای وردپرس | [BLOCKED](evidence/P04-ELEMENTOR-CODE-005/summary.md) |
+| [ ] | `P04-ELEMENTOR-CODE-006` | مگامنو | [BLOCKED](evidence/P04-ELEMENTOR-CODE-006/summary.md) |
+| [x] | `P04-ELEMENTOR-CODE-007` | ویجت‌های پایه سایت | [DONE](evidence/P04-ELEMENTOR-CODE-007/summary.md) |
+| [x] | `P04-ELEMENTOR-CODE-008` | ویجت‌های فروشگاه | [DONE](evidence/P04-ELEMENTOR-CODE-008/summary.md) |
+| [x] | `P04-ELEMENTOR-CODE-009` | ویجت‌های آموزش | [DONE](evidence/P04-ELEMENTOR-CODE-009/summary.md) |
+| [x] | `P04-ELEMENTOR-CODE-010` | ویجت‌های رزرو | [DONE](evidence/P04-ELEMENTOR-CODE-010/summary.md) |
+| [x] | `P04-ELEMENTOR-CODE-011` | انتشار و مصرف همگام‌سازی | [DONE](evidence/P04-ELEMENTOR-CODE-011/summary.md) |
+| [ ] | `P04-ELEMENTOR-QA-012` | گیت آزمون Elementor | [BLOCKED](evidence/P04-ELEMENTOR-QA-012/summary.md) |
+
 ### Gate فاز ۴
 
 - [x] Theme بدون Bridge و Bridge بدون Carmilla Theme کامل و قابل نصب‌اند.
@@ -1169,7 +1188,7 @@ Internal Alpha
 | [x] | `P10-PWA-BUILD-023` | AI | P2/MEDIUM | ساخت تازهٔ RC وب و smoke Playwright | [شواهد](evidence/P10-PWA-BUILD-023/summary.md) |
 | [ ] | `P10-PWA-SEC-024` | BOTH | P2/MEDIUM | بررسی هدر CSP روی reverse proxy واقعی | [کارت QA](tasks/P10-PWA-SEC-024.md) |
 
-> مستندات پوسته (`004`) و آماده‌سازی دمو (`008`) انجام شده‌اند. تأیید قیمت (`003`) و ویدئو (`007`) همچنان بازند. شواهد تاریخی `012` و `019` برای تأیید عرضه به مشتری کافی نیستند. [مدرک تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
+> مستندات پوسته (`004`) تکمیل شده‌اند. [بازیابی محلی دمو](evidence/P10-BUSINESS-OPS-008/summary.md) موفق بود و بازنشانی زمان‌بندی‌شدهٔ محیط دمو باز است. تأیید قیمت (`003`) و ویدئو (`007`) همچنان بازند. شواهد تاریخی `012` و `019` برای تأیید عرضه به مشتری کافی نیستند. [مدرک تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
 
 ### شرط ورود به Marketplace دوم
 
@@ -1192,7 +1211,7 @@ Internal Alpha
 - [ ] چهار هفته observation ثبت شده است.
 - [ ] partner pilot فقط پس از `CB-PARTNER-BIZ-011` تا `CB-PARTNER-QA-016` و بدون اشتراک داده مشتری شروع شده است.
 - [ ] نتیجه این Gate قبل از اجرای `P10-PROGRAM-OPS-019` ثبت می‌شود.
-- Gate decision: `NOT_EVALUATED` — کارت `P10-BUSINESS-GATE-018` در `AWAITING_MANUAL_QA` و `P10-PROGRAM-OPS-019` در `TODO` است. پس از تأیید گیت فروش و کنترل‌های امنیتی قابل‌اعمال، tag، آرتیفکت‌ها، checksum/SBOM و smoke همان نسخه باید قابل تطبیق باشند. [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
+- Gate decision: `NOT_EVALUATED` — کارت `P10-BUSINESS-GATE-018` در `AWAITING_MANUAL_QA` و `P10-PROGRAM-OPS-019` در `BLOCKED` است. پس از تأیید گیت فروش و کنترل‌های امنیتی قابل‌اعمال، tag، آرتیفکت‌ها، checksum/SBOM و smoke همان نسخه باید قابل تطبیق باشند. [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
 
 ---
 

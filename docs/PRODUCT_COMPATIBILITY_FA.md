@@ -7,12 +7,13 @@
 | پوستهٔ 0.8.0 | وردپرس از 6.3 و PHP از 7.4 طبق هدر. [آزمون پایه](evidence/P10-WPTHEME-DOC-004/summary.md) روی WP 6.4.3 و PHP 8.1 بدون Bridge | پایه برای ظاهر و محتواست. فروشگاه به بستهٔ دارای فروشگاه و WooCommerce نیاز دارد. |
 | افزونهٔ 1.0.0 | همان حداقل‌ها، [نصب مستقل](evidence/P10-WPPLUGIN-DOC-005/summary.md) با Twenty Twenty-Four | نیازمند پوستهٔ کارمیلا نیست. API و نمایش عمومی تابع بسته و مجوزند. |
 | هر دو میزبان | هستهٔ سازگار، دو ZIP با inventory جدا. [آزمون‌های وردپرس](evidence/AUDIT-P04/summary.md) با WooCommerce 8.5.2 | خرید یک میزبان به دیگری حق خرید نمی‌دهد. سازگاری و مسیر به‌روزرسانی هر ترکیب باید جدا بررسی شوند. |
-| وب و PWA | [آزمون مرورگر](evidence/P08-QA-AUTO-015F/summary.md) روی پوستهٔ عمومی با worker واقعی و برنامهٔ شبیه‌سازی‌شده | احراز نقش، ارسال Push، صفحه‌خوان، CSP محیط واقعی و ساخت تازه بازند. Spring در سطح آزمایش قرارداد است. |
+| Elementor | [ویجت‌های Free 3.25.11](evidence/AUDIT-P04-WIDGETS/summary.md) در سه حالت نصب | تأیید Pro، منوهای Pro، Theme Builder و رفع خطای ویرایشگر باقی است. |
+| وب و PWA | [بیلد وب](evidence/AUDIT-00-10-FOLLOWUP/summary.md)، [وردپرس واقعی محلی](evidence/AUDIT-P08-WP-MANIFEST/summary.md) و [ورود مهمان](evidence/P08-QA-AUTO-015F/summary.md) | ارسال واقعی Push، صفحه‌خوان و CSP محیط استقرار بازند. Spring در سطح آزمایش قرارداد است. |
 | Android، iOS و Desktop | هدف‌های جداگانهٔ ساخت | وجود گزینهٔ ساخت به معنی تحویل باینری نیست. ساخت، امضا و تست هر هدف به تأیید جدا نیاز دارد. |
 
 ## تشخیص وضعیت یک قابلیت
 
-۱. از فروشنده inventory و SHA-256 همان ZIP را بگیرید. فهرست features و builders و فایل packaging-ceiling.json را با بسته تطبیق دهید. در [ممیزی بسته](evidence/AUDIT-P10/summary.md) مغایرت دیده شد. تا بسته شدن 043 و 009 از تحویل بستهٔ پایه به‌عنوان نسخهٔ نهایی خودداری کنید.
+۱. از فروشنده inventory و SHA-256 همان ZIP را بگیرید. فهرست features و builders و فایل packaging-ceiling.json را با بسته تطبیق دهید. [تولید دوباره بسته‌های محلی](evidence/P10-CI-OPS-009/summary.md) موفق شد. پیش از تحویل، [Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) و تأیید نامزد انتشار همچنان لازم‌اند.
 
 ۲. مجوز سایت باید همان محصول، قابلیت و هدف ساخت را پوشش دهد. فعال کردن تنظیمات، کد یا مجوز تازه ایجاد نمی‌کند.
 

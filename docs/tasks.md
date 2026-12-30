@@ -8,7 +8,7 @@
 - حق خرید، محتوای بسته و toggle جدا هستند؛ App Builder از هر دو میزبان مستقل عرضه و هدف‌های آن جداگانه مجاز می‌شوند.
 - DONEهای قبلی تاریخچه‌اند؛ انطباق جدید باید در کارت‌های جبرانی ثابت شود. به‌ویژه QA020 و ADR001 فاز چهار، شواهد ناقص/متناقض دارند و مجوز Gate جدید نیستند.
 - **سابقهٔ گیت‌ها تا ۳۰ دسامبر ۲۰۲۶:** گیت‌های P00، P02، P03، P04، P06، P07 A/B، P08 و P09 برای نسخه‌های بررسی‌شده `PASS` ثبت شده‌اند. وضعیت بازآزمایی فعلی P08 و P09 در ردیف‌های صف است. P01 در سطح baseline/routing بسته شده است. در P05، گیت Core/زرین‌پال `PASS` است و گیت‌های مستقل دیجی‌پی، اسنپ‌پی و SEP بازند. پذیرش P08 به RC وردپرس محدود است و Spring عملیاتی در P15 بررسی می‌شود. [تصمیم‌ها و محدودهٔ گیت‌ها](MASTER_IMPLEMENTATION_CHECKLIST_FA.md) · [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
-- **صف و انتشار:** فازهای ۰۰ تا ۱۰، شامل ۱۲ کارت Elementor مؤخر، در [ممیزی نهایی](evidence/AUDIT-00-10-FINAL/summary.md) از ۵۴۳ کارت محصول، ۵۰۴ `DONE`، ۲۰ `TODO`، ۱۴ `AWAITING_MANUAL_QA` و ۵ `BLOCKED` دارند. زیرکارهای ممیزی در این آمار نیستند. گیت تجاری `P10-BUSINESS-GATE-018` منتظر تأیید است. انتشار محدود `012` و انتشار پایدار `019` در `TODO` هستند. [شواهد تطبیق انتشار](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
+- **صف و انتشار** در [بازآزمایی فازهای ۰۰ تا ۱۰](evidence/AUDIT-00-10-FOLLOWUP/summary.md) از ۵۴۳ کارت محصول، ۵۱۲ مورد `DONE`، ۱۷ مورد `BLOCKED` و ۱۴ مورد `AWAITING_MANUAL_QA` هستند. [۳۱ مورد باز](evidence/AUDIT-00-10-FOLLOWUP/open.md) شامل پنج کارت Elementor و هر دو انتشار محدود و پایدار است. کارهای ممیزی جدا هستند. [گیت Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) روی نسخهٔ فعلی رد شد.
 - **نامزد شروع بعدی:** سه گیت پیش‌نیاز `P11-ANDROID-DISC-001` پاس شده‌اند. تعیین اندازهٔ کارت و مشخص شدن مسئول بررسی موجودی package/signing/store در حساب انتشار، شرط ارتقای آن به `READY` است. این کارت همچنان `TODO` است.
 - ترتیب فازها اولویت اجراست؛ dependencyهای شروع iOS/Desktop/LMS/Clinic به محصول نامرتبط وابسته نیستند. فروش هر ترکیب محصول/فیچر/backend/پلتفرم فقط پس از Gate همان ترکیب؛ fixture یا mock خروجی قابل فروش نیست.
 - P04 فقط kernel/میزبان/SKU و قرارداد آزمایشی Builder را آماده می‌کند. build واقعی Android/Web/PWA در P12 و تکمیل iOS/Desktop در P16/P17 است. Gate پایه P04 به آینده وابسته نمی‌شود.
@@ -110,7 +110,8 @@
 | DONE | AUDIT-P07-PREPARE | AI | AUDIT-P07-SCHEMA | [AUDIT-P07-PREPARE](tasks/AUDIT-P07-PREPARE.md) |
 | BLOCKED | AUDIT-P04-POLICY | AI | AUDIT-P07-PREPARE | [AUDIT-P04-POLICY](tasks/AUDIT-P04-POLICY.md) |
 | DONE | AUDIT-P08-UPDATE | AI | AUDIT-PWA-MANIFEST | [AUDIT-P08-UPDATE](tasks/AUDIT-P08-UPDATE.md) |
-| READY | AUDIT-00-10-FOLLOWUP | AI | AUDIT-P08-UPDATE | [AUDIT-00-10-FOLLOWUP](tasks/AUDIT-00-10-FOLLOWUP.md) |
+| DONE | AUDIT-00-10-FOLLOWUP | AI | AUDIT-P08-UPDATE | [AUDIT-00-10-FOLLOWUP](tasks/AUDIT-00-10-FOLLOWUP.md) |
+| READY | AUDIT-P08-CDP | AI | AUDIT-00-10-FOLLOWUP | [AUDIT-P08-CDP](tasks/AUDIT-P08-CDP.md) |
 
 ## Taskهای فازی
 
