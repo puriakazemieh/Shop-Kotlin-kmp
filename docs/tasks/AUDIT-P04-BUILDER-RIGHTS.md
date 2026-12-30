@@ -1,6 +1,6 @@
 # AUDIT-P04-BUILDER-RIGHTS
 
-- Status: READY
+- Status: DONE
 - Size: S
 - Depends on: AUDIT-P10-BUILDER
 - Scope: رد حق ساخت بدون خرید صریح هر هدف در FeatureToggleService
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-P04-BUILDER-RIGHTS/summary.md
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/AUDIT-P04-BUILDER-RIGHTS/summary.md)
+- Final status: DONE

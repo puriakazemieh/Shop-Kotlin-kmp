@@ -1,0 +1,10 @@
+# AUDIT-P10-WOO
+
+- Status: READY
+- Size: M
+- Depends on: AUDIT-P04-BUILDER-RIGHTS
+- Scope: جداسازی قالب‌ها، کد و فایل‌های مخصوص فروشگاه از پوسته پایه
+- Acceptance: ZIP فاقد Woo overrides در پوستهٔ پایه، وجود فایل‌ها با sku_commerce، فعال‌سازی روی WP با Woo و HTTP صفحهٔ اصلی
+- Evidence: docs/evidence/AUDIT-P10-WOO/summary.md
+
+## Completion record

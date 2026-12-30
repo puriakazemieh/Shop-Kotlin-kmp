@@ -71,7 +71,7 @@ class FeatureLifecycleService {
 			}
 			if ( isset( $c['builders'] ) && is_array( $c['builders'] ) ) {
 				foreach ( $c['builders'] as $target => $enabled ) {
-					$merged_builders[ (string) $target ] = ! empty( $merged_builders[ (string) $target ] ) || ! empty( $enabled );
+					$merged_builders[ (string) $target ] = ! empty( $merged_builders[ (string) $target ] ) || true === $enabled;
 				}
 			}
 		}

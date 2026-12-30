@@ -59,6 +59,13 @@ try {
 	$res_sub = $server->dispatch( new WP_REST_Request( 'GET', '/carmilla/v1/api/builder/identity' ) );
 	assert_033( 403 === $res_sub->get_status(), 'Subscriber blocked from /api/builder/identity (403)' );
 
+	delete_option( 'carmilla_license_claims' );
+	assert_033( ! BuilderPairingService::is_builder_target_allowed( 'pwa' ), 'Absent claims do not grant builder access' );
+	update_option( 'carmilla_license_claims', array( 'builders' => array( 'pwa' => 'false' ) ) );
+	assert_033( ! BuilderPairingService::is_builder_target_allowed( 'pwa' ), 'String false does not grant builder access' );
+	update_option( 'carmilla_license_claims', array( 'status' => 'active', 'site_url' => get_site_url() ) );
+	assert_033( ! BuilderPairingService::is_builder_target_allowed( 'pwa' ), 'Active site without builder purchase is denied' );
+
 	// 2. Builder target entitlement isolation (android entitled, ios NOT entitled)
 	wp_set_current_user( $admin_id );
 	update_option( 'carmilla_license_claims', array(

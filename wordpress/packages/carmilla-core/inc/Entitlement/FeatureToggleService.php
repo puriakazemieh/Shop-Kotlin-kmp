@@ -113,7 +113,6 @@ class FeatureToggleService {
         $ceiling = class_exists(FeatureLifecycleService::class)
             ? FeatureLifecycleService::get_packaging_ceiling()
             : null;
-        $has_builder_ceiling = is_array($ceiling) && isset($ceiling['builders']) && is_array($ceiling['builders']);
         $claims = $matrix_args['entitlements'] ?? (function_exists('get_option') ? get_option('carmilla_license_claims', null) : null);
         $license_valid = true;
         if (is_array($claims) && class_exists(EntitlementResolver::class)) {
@@ -128,11 +127,10 @@ class FeatureToggleService {
 
         $result = [];
         foreach (self::BUILDER_TARGETS as $target) {
-            $packaged = $has_builder_ceiling ? !empty($ceiling['builders'][$target]) : true;
-            $entitled = $packaged && $license_valid;
-            if ($entitled && is_array($claims) && isset($claims['builders']) && is_array($claims['builders'])) {
-                $entitled = !empty($claims['builders'][$target]);
-            }
+            // Unpackaged development installs have no ceiling. A package or
+            // an enabled switch alone never grants a target purchase.
+            $packaged = null === $ceiling || true === ($ceiling['builders'][$target] ?? false);
+            $entitled = $packaged && $license_valid && true === ($claims['builders'][$target] ?? false);
             $enabled = array_key_exists($target, $saved_builders) ? (bool) $saved_builders[$target] : $entitled;
             $result[$target] = [
                 'target'       => $target,
