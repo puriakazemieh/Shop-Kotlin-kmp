@@ -7,3 +7,5 @@
     CHROME_CHANNEL=chrome node docs/evidence/P08-PWA-CODE-004/install.cjs
 
 این آزمون رفتار بارگذاری اولیه را می‌سنجد. دستگاه واقعی و عرضه در فروشگاه بررسی نشده‌اند.
+
+بیلد کامل jsBrowserDistribution با ۳۹۵ اقدام در ۱۵ دقیقه و ۲۰ ثانیه موفق شد. SHA-256 فایل composeApp.js در این اجرا برابر 15b61d8c7e1b72d5827bbfe1288f72d9565b66d9c2376d9739835759cba2eaee بود. روی همین توزیع در پورت 18771 سه اجرای متوالی install.cjs هر بار wp [] و spring [] دادند. آزمون تصاویر، smoke و چهار حالت real-guards.cjs نیز گذشت. سازگاری API میزبان‌ها جداگانه بررسی می‌شود.
