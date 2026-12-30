@@ -63,6 +63,10 @@ try {
   const combList = listEntries(combZip);
   const plugList = listEntries(plugZip);
 
+  check(!/(cb_(course|psychtest|therapist)|academy\.js|clinic\.js|booking-form|appointments|psych-test|course-detail|certificates\.php)/.test(baseList), 'Base theme has no optional templates or scripts');
+  check(acadList.includes('assets/js/academy.js') && acadList.includes('single-cb_course.php')
+    && !acadList.includes('assets/js/psychtest.js'), 'Academy theme keeps its own files');
+  check(combList.includes('assets/js/psychtest.js') && !combList.includes('assets/js/clinic.js'), 'Combined theme includes only selected verticals');
   const pluginAcademy = path.join(tmpDir, 'plugin-academy.zip');
   assembleZip({ host: 'plugin', skus: ['sku_plugin_base', 'sku_academy'], outZip: pluginAcademy });
   const pluginAcademyList = listEntries(pluginAcademy);

@@ -29,12 +29,15 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
   printf '{"contractVersion":1,"host":"theme","features":[%s],"builders":%s}\n' "$_JSON_LIST" "$_BUILDERS_JSON" > "$stage/carmilla-theme/packages/carmilla-core/packaging-ceiling.json"
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",psych.tests,"* ]]; then
     rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Psych"
+    rm -f "$stage/carmilla-theme/"{archive-cb_psychtest.php,single-cb_psychtest.php,assets/js/psychtest.js,carmilla/my-psych-results.php,carmilla/psych-test-detail.php,carmilla/psych-tests-list.php}
   fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",academy.core,"* ]]; then
     rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Academy"
+    rm -f "$stage/carmilla-theme/"{archive-cb_course.php,archive-cb_course_request.php,single-cb_course.php,assets/js/academy.js,assets/js/course-learn.js,assets/js/course-requests.js,carmilla/certificates.php,carmilla/course-detail.php,carmilla/courses-list.php,carmilla/my-courses.php}
   fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* ]]; then
     rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Clinic"
+    rm -f "$stage/carmilla-theme/"{archive-cb_therapist.php,single-cb_therapist.php,assets/js/appointments.js,assets/js/booking.js,assets/js/clinic.js,assets/js/therapist-match.js,carmilla/booking-form.php,carmilla/my-appointments.php,carmilla/therapist-detail.php,carmilla/therapists-list.php}
   fi
 fi
 

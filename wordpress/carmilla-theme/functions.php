@@ -197,7 +197,7 @@ function carmilla_enqueue_assets() {
 			$needs_academy = true;
 		}
 	}
-	if ( $needs_academy ) {
+	if ( is_file( get_template_directory() . '/assets/js/academy.js' ) && $needs_academy ) {
 		wp_enqueue_script( 'carmilla-academy', $dir . '/assets/js/academy.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-academy', 'CarmillaData', $carmilla_common );
 	}
@@ -225,7 +225,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Course player (theme REST + JS).
-	if ( is_singular( 'cb_course' ) ) {
+	if ( is_file( get_template_directory() . '/assets/js/course-learn.js' ) && is_singular( 'cb_course' ) ) {
 		wp_enqueue_script( 'carmilla-course-learn', $dir . '/assets/js/course-learn.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-course-learn', 'CarmillaData', array(
 			'restUrl'  => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
@@ -235,7 +235,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Therapist match on the therapist archive.
-	if ( is_post_type_archive( 'cb_therapist' ) ) {
+	if ( is_file( get_template_directory() . '/assets/js/therapist-match.js' ) && is_post_type_archive( 'cb_therapist' ) ) {
 		wp_enqueue_script( 'carmilla-therapist-match', $dir . '/assets/js/therapist-match.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-therapist-match', 'CarmillaData', array(
 			'restUrl' => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
@@ -246,7 +246,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Clinic file + appointments tabs on the account page.
-	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+	if ( is_file( get_template_directory() . '/assets/js/clinic.js' ) && function_exists( 'is_account_page' ) && is_account_page() ) {
 		wp_enqueue_script( 'carmilla-clinic', $dir . '/assets/js/clinic.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-clinic', 'CarmillaData', $carmilla_common );
 		wp_enqueue_script( 'carmilla-appointments', $dir . '/assets/js/appointments.js', array(), $ver, true );
@@ -254,7 +254,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Appointment booking (theme REST + JS).
-	if ( is_singular( 'cb_therapist' ) ) {
+	if ( is_file( get_template_directory() . '/assets/js/booking.js' ) && is_singular( 'cb_therapist' ) ) {
 		wp_enqueue_script( 'carmilla-booking', $dir . '/assets/js/booking.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-booking', 'CarmillaData', array(
 			'restUrl'  => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
@@ -265,7 +265,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Take-test screen (theme REST + JS).
-	if ( is_singular( 'cb_psychtest' ) ) {
+	if ( is_file( get_template_directory() . '/assets/js/psychtest.js' ) && is_singular( 'cb_psychtest' ) ) {
 		wp_enqueue_script( 'carmilla-psychtest', $dir . '/assets/js/psychtest.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-psychtest', 'CarmillaData', array(
 			'restUrl' => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
@@ -274,7 +274,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Interactive course-requests screen (theme REST + JS).
-	if ( is_post_type_archive( 'cb_course_request' ) ) {
+	if ( is_file( get_template_directory() . '/assets/js/course-requests.js' ) && is_post_type_archive( 'cb_course_request' ) ) {
 		wp_enqueue_script( 'carmilla-course-requests', $dir . '/assets/js/course-requests.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-course-requests', 'CarmillaData', array(
 			'restUrl'  => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
