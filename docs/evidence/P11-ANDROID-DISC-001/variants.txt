@@ -1,0 +1,13 @@
+carmilaDebug com.kazemieh.shop 1 1.0
+atrisDebug com.kazemieh.shop.atris 1 1.0-atris
+chronosDebug com.kazemieh.shop.chronos 1 1.0-chronos
+academyDebug com.kazemieh.shop.academy 1 1.0-academy
+psychDebug com.kazemieh.shop.psych 1 1.0-psych
+wpDebug com.kazemieh.shop.wp 1 1.0-wp
+carmilaRelease com.kazemieh.shop 1 1.0
+atrisRelease com.kazemieh.shop.atris 1 1.0-atris
+chronosRelease com.kazemieh.shop.chronos 1 1.0-chronos
+academyRelease com.kazemieh.shop.academy 1 1.0-academy
+psychRelease com.kazemieh.shop.psych 1 1.0-psych
+wpRelease com.kazemieh.shop.wp 1 1.0-wp
+release signing configured = false

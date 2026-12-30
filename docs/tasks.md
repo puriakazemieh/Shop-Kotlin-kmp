@@ -9,7 +9,7 @@
 - DONEهای قبلی تاریخچه‌اند؛ انطباق جدید باید در کارت‌های جبرانی ثابت شود. به‌ویژه QA020 و ADR001 فاز چهار، شواهد ناقص/متناقض دارند و مجوز Gate جدید نیستند.
 - **سابقهٔ گیت‌ها تا ۳۰ دسامبر ۲۰۲۶:** گیت‌های P00، P02، P03، P04، P06، P07 A/B، P08 و P09 برای نسخه‌های بررسی‌شده `PASS` ثبت شده‌اند. وضعیت بازآزمایی فعلی P08 و P09 در ردیف‌های صف است. P01 در سطح baseline/routing بسته شده است. در P05، گیت Core/زرین‌پال `PASS` است و گیت‌های مستقل دیجی‌پی، اسنپ‌پی و SEP بازند. پذیرش P08 به RC وردپرس محدود است و Spring عملیاتی در P15 بررسی می‌شود. [تصمیم‌ها و محدودهٔ گیت‌ها](MASTER_IMPLEMENTATION_CHECKLIST_FA.md) · [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
 - **صف و انتشار** پس از [بازآزمایی فازهای ۰۰ تا ۱۰](evidence/AUDIT-00-10-DIST/summary.md) از ۵۴۳ کارت محصول، ۵۱۴ مورد `DONE`، ۱۶ مورد `BLOCKED` و ۱۳ مورد `AWAITING_MANUAL_QA` هستند. [۲۹ مورد باز](evidence/P10-PWA-A11Y-022/open.md) شامل پنج کارت Elementor و هر دو انتشار محدود و پایدار است. کارهای ممیزی جدا هستند. [گیت Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) روی نسخهٔ فعلی رد شد.
-- **نامزد شروع بعدی:** سه گیت پیش‌نیاز `P11-ANDROID-DISC-001` پاس شده‌اند. تعیین اندازهٔ کارت و مشخص شدن مسئول بررسی موجودی package/signing/store در حساب انتشار، شرط ارتقای آن به `READY` است. این کارت همچنان `TODO` است.
+- [موجودی Android](evidence/P11-ANDROID-DISC-001/review.md) با تأیید پیشین مالک تطبیق یافت. وضعیت اجرای کارت‌های بعدی در جدول هر فاز ثبت می‌شود.
 - ترتیب فازها اولویت اجراست؛ dependencyهای شروع iOS/Desktop/LMS/Clinic به محصول نامرتبط وابسته نیستند. فروش هر ترکیب محصول/فیچر/backend/پلتفرم فقط پس از Gate همان ترکیب؛ fixture یا mock خروجی قابل فروش نیست.
 - P04 فقط kernel/میزبان/SKU و قرارداد آزمایشی Builder را آماده می‌کند. build واقعی Android/Web/PWA در P12 و تکمیل iOS/Desktop در P16/P17 است. Gate پایه P04 به آینده وابسته نمی‌شود.
 
@@ -750,8 +750,8 @@
 
 | Status | Task ID | Owner | Depends on | کارت |
 |---|---|---|---|---|
-| TODO | P11-ANDROID-DISC-001 | HUMAN | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P08-PWA-GATE-019 | [P11-ANDROID-DISC-001](tasks/P11-ANDROID-DISC-001.md) |
-| TODO | P11-ANDROID-CODE-002 | AI | P11-ANDROID-DISC-001 | [P11-ANDROID-CODE-002](tasks/P11-ANDROID-CODE-002.md) |
+| DONE | P11-ANDROID-DISC-001 | HUMAN | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P08-PWA-GATE-019 | [P11-ANDROID-DISC-001](tasks/P11-ANDROID-DISC-001.md) |
+| READY | P11-ANDROID-CODE-002 | AI | P11-ANDROID-DISC-001 | [P11-ANDROID-CODE-002](tasks/P11-ANDROID-CODE-002.md) |
 | TODO | P11-ANDROID-CODE-003 | BOTH | P11-ANDROID-CODE-002 | [P11-ANDROID-CODE-003](tasks/P11-ANDROID-CODE-003.md) |
 | TODO | P11-ANDROID-SEC-004 | BOTH | P11-ANDROID-CODE-003 | [P11-ANDROID-SEC-004](tasks/P11-ANDROID-SEC-004.md) |
 | TODO | P11-ANDROID-CODE-005 | AI | P11-ANDROID-SEC-004 | [P11-ANDROID-CODE-005](tasks/P11-ANDROID-CODE-005.md) |
