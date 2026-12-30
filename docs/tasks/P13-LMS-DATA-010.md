@@ -46,12 +46,13 @@ P13-LMS-DATA-010
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / LMS / DATA
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P13-LMS-CODE-028
+- Depends on: P13-LMS-SEC-005
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. ترتیب پیام پیشرفت از پذیرش مرورگر مستقل است. 028 در 027 محفوظ است.
 - Blocks: P13-LMS-CODE-011
 - Requirement source: Master checklist row P13-LMS-DATA-010 و Source audit بخش LMS
 
@@ -67,10 +68,11 @@ duplicate/out-of-order update داده را عقب نبرد
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P13-LMS-CODE-028
+- Dependencyها: P13-LMS-SEC-005
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/** طبق قرارداد محصولات مستقل
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**

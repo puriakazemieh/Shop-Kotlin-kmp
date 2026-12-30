@@ -1,0 +1,14 @@
+package com.kazemieh.academy.learn
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+
+@Composable
+internal expect fun LessonPlayer(
+    url: String,
+    modifier: Modifier,
+    resume: Int,
+    save: (Int) -> Unit,
+    ended: () -> Unit,
+    refresh: () -> Unit
+)

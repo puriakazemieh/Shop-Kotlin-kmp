@@ -49,7 +49,6 @@ import com.kazemieh.designsystem.AppTheme
 import com.kazemieh.designsystem.responsiveMaxWidth
 import com.kazemieh.designsystem.FontSize
 import com.kazemieh.designsystem.Radius
-import com.kazemieh.details.VideoPlayer
 import com.kazemieh.domain.academy.Lesson
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -113,19 +112,31 @@ fun CourseLearnScreen(
                     val lesson = state.selectedLesson
                     // کیفیتِ انتخاب‌شده per درس (ریست با تغییرِ درس)
                     var selectedQuality by remember(lesson?.id) { mutableStateOf<String?>(null) }
-                    val activeUrl = remember(lesson?.id, selectedQuality) {
-                        val variants = lesson?.videoVariants.orEmpty()
+                    val activeUrl = remember(lesson, course.enrolled, selectedQuality) {
+                        if (lesson == null || (!course.enrolled && !lesson.isFreePreview)) return@remember null
+                        val variants = lesson.videoVariants.orEmpty()
                         when {
-                            selectedQuality != null -> variants.firstOrNull { it.quality == selectedQuality }?.url ?: lesson?.videoUrl
-                            else -> lesson?.videoUrl ?: variants.firstOrNull()?.url
+                            selectedQuality != null -> variants.firstOrNull { it.quality == selectedQuality }?.url ?: lesson.videoUrl
+                            else -> lesson.videoUrl ?: variants.firstOrNull()?.url
                         }
                     }
                     Box(
                         modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(androidx.compose.ui.graphics.Color.Black),
                         contentAlignment = Alignment.Center
                     ) {
-                        if (activeUrl != null) {
-                            VideoPlayer(url = activeUrl, modifier = Modifier.fillMaxSize())
+                        if (activeUrl != null && lesson != null) {
+                            androidx.compose.runtime.key(lesson.id, state.isLoading) {
+                                if (!state.isLoading) {
+                                    LessonPlayer(
+                                        url = activeUrl,
+                                        modifier = Modifier.fillMaxSize(),
+                                        resume = lesson.lastPositionSeconds,
+                                        save = { if (course.enrolled && !lesson.completed) viewModel.savePosition(lesson.id, it) },
+                                        ended = { if (course.enrolled && !lesson.completed) viewModel.markComplete(lesson.id) },
+                                        refresh = { viewModel.load(slug) }
+                                    )
+                                }
+                            }
                         } else {
                             Text(
                                 "این درس برای مشاهده نیازمندِ ثبت‌نام است",
@@ -162,7 +173,7 @@ fun CourseLearnScreen(
                         }
                     }
                     // ---- ذخیره برای پخشِ آفلاین ----
-                    if (activeUrl != null) {
+                    if (activeUrl != null && lesson?.isFreePreview == true) {
                         val offlineUri = LocalUriHandler.current
                         Text(
                             "↓  ذخیره برای پخشِ آفلاین",

@@ -64,7 +64,7 @@ class CourseLearnViewModel(
                         viewModelScope.launch { markCourseUpdateSeenUseCase(course.id) }
                     }
                 }
-                is AppResult.Error -> _state.update { it.copy(isLoading = false, error = result.message) }
+                is AppResult.Error -> _state.update { it.copy(isLoading = false, course = null, error = result.message) }
                 else -> {}
             }
         }
@@ -72,6 +72,13 @@ class CourseLearnViewModel(
 
     fun selectLesson(lessonId: Long) {
         _state.update { it.copy(selectedLessonId = lessonId) }
+    }
+
+    fun savePosition(lessonId: Long, seconds: Int) {
+        if (seconds <= 0) return
+        viewModelScope.launch {
+            updateLessonProgressUseCase(lessonId, lastPositionSeconds = seconds)
+        }
     }
 
     fun markComplete(lessonId: Long) {
