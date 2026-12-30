@@ -1,6 +1,6 @@
 # AUDIT-P05 — پرداخت، قفل و وضعیت ارائه‌دهندگان
 
-- Status: TODO
+- Status: READY
 - Size: M
 - Depends on: AUDIT-00-10-INDEX
 - Scope: پرداخت، قفل و وضعیت ارائه‌دهندگان در فاز P05، کد، تست‌ها و شواهد همان دامنه

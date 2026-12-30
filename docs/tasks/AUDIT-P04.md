@@ -1,6 +1,6 @@
 # AUDIT-P04 — بسته‌بندی مستقل و چرخهٔ هستهٔ مشترک
 
-- Status: READY
+- Status: DONE
 - Size: M
 - Depends on: AUDIT-00-10-INDEX
 - Scope: بسته‌بندی مستقل و چرخهٔ هستهٔ مشترک در فاز P04، کد، تست‌ها و شواهد همان دامنه
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-P04/summary.md شامل مبنا، فرمان، نتیجه و محدودیت. دادهٔ آزمایشی فقط ساختگی و محیط جدا باشد. عملیات انتشار و دادهٔ واقعی خارج از محدوده است.
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/AUDIT-P04/summary.md)
+- Final status: DONE
