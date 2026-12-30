@@ -1,11 +1,12 @@
 # P12-FEATURE-LIFECYCLE-024 — پذیرش build واقعی چرخه قابلیت مستقل
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P12 / FEATURE / CODE
 - Priority/Risk/Size: P0/HIGH / HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P12-STOREFRONT-DESIGN-023, P04-FEATURE-CODE-050, P04-WORDPRESS-GATE-037
+- Depends on: P04-FEATURE-CODE-050, P04-WORDPRESS-GATE-037
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آزمون چرخهٔ قابلیت از ظاهر مستقل است. پذیرش 023 در 019 محفوظ است.
 - Blocks: P12-CLIENT-HOST-ADAPTER-025
 - Requirement source: درخواست مالک محصول 2026-10-13؛ تکمیل صریح P04 entitlement و Gateهای دامنه P13/P14.
 

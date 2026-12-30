@@ -1,13 +1,13 @@
 # P12-STOREFRONT-DESIGN-023 — پذیرش artifact واقعی برابری طراحی فروشگاه
 
-- Status: READY
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P12 / STOREFRONT / DESIGN
 - Priority/Risk/Size: P0/HIGH / HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P04-STOREFRONT-CODE-049, P04-WORDPRESS-GATE-037
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. پذیرش طراحی می‌تواند با خروجی محلی آغاز شود. تحویل از پنل در گیت 019 محفوظ است.
-- Blocks: P12-FEATURE-LIFECYCLE-024
+- Blocks: P12-BUILDER-GATE-019
 - Requirement source: درخواست مالک محصول 2026-10-13؛ تکمیل صریح P04-WPTHEME-CODE-030، P08 و P12-BUILDER-CODE-012.
 
 ## هدف قابل اندازه‌گیری
@@ -36,4 +36,8 @@
 
 - مسیر: `docs/evidence/P12-STOREFRONT-DESIGN-023/`
 - تا ثبت tester/date/build/fingerprint و تأیید انسانی، Status باید `AWAITING_MANUAL_QA` بماند.
-- Final status: TODO
+
+## Completion record
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P12-STOREFRONT-DESIGN-023/summary.md)
+- Final status: AWAITING_MANUAL_QA
