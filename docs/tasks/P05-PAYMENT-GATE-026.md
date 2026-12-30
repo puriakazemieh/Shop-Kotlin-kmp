@@ -46,7 +46,7 @@ P05-PAYMENT-GATE-026
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P05 / PAYMENT / GATE
 - Priority/Risk/Size: P1/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN/EXTERNAL
@@ -132,3 +132,6 @@ merchant docs+sandbox+callback/deliver/refund/settlement/kill-switch
 - Evidence paths:
 - Remaining risks/blockers:
 - Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P05-PAYMENT-GATE-026/summary.md)
+- Final status: BLOCKED
