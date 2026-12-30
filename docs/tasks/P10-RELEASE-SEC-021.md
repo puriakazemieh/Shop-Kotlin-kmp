@@ -2,7 +2,7 @@
 
 > پیگیری چک‌باکس‌های فازهای قبل: پس از تکمیل کنترل‌های مرتبط این کارت و ثبت Evidence و تأیید لازم، طبق نگاشت `docs/evidence/P01-PLATFORM-SCOPE-TRANSFER-20261028/summary.md` نتیجه را به چک‌باکس متناظر راهنمای تست دستی و Gate در Master بازگردانید. چک‌باکس مشترک فقط با تکمیل تمام بخش‌های مربوط به همهٔ مقصدها تیک می‌خورد؛ Evidence جزئی را ثبت کنید.
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P10 / RELEASE / SECURITY
 - Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
@@ -28,3 +28,6 @@
 
 - `P01-SECURITY-CODE-005C` در ۲۰۲۶-۱۰-۲۸ با تأیید مالک پروژه به این کارت منتقل شد، زیرا فقط HTTPS واقعی می‌تواند ویژگی `Secure` cookie و چرخهٔ refresh/logout را اعتبارسنجی کند.
 - این کارت باید هم TLS/host binding و هم قرارداد session-cookie وب را در یک build release/staging واقعی بپوشاند؛ تأیید P01 جای Evidence این کارت نیست.
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-RELEASE-SEC-021/summary.md)
+- Final status: BLOCKED
