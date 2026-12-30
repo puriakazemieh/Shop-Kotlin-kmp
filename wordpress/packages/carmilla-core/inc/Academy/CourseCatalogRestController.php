@@ -146,4 +146,35 @@ class CourseCatalogRestController {
 	}
 }
 
+
+// Course DTOs may contain session-bound progress or expiring media URLs.
+// Apply the same policy to error responses, including requests after revocation.
+add_filter( 'rest_post_dispatch', static function ( $response, $server, $request ) {
+	$route = $request->get_route();
+	$prefix = '/' . RestInfrastructure::NAMESPACE . '/api/';
+	if ( 0 === strpos( $route, $prefix )
+		&& preg_match( '~^(?:admin/)?(?:academy|courses|my-courses|course-requests)(?:/|$)~i', substr( $route, strlen( $prefix ) ) ) ) {
+		$response->header( 'Cache-Control', 'private, no-store, max-age=0' );
+		$response->header( 'Referrer-Policy', 'no-referrer' );
+	}
+	return $response;
+}, 100, 3 );
+
+add_action( 'template_redirect', static function () {
+	$post = get_queried_object();
+	$course = is_singular( 'cb_course' ) || is_post_type_archive( 'cb_course' );
+	if ( ! $course && $post instanceof \WP_Post ) {
+		foreach ( [ 'carmilla_course', 'carmilla_courses', 'carmilla_my_courses', 'carmilla_certificates' ] as $tag ) {
+			if ( false !== strpos( $post->post_content, '[' . $tag ) ) {
+				$course = true;
+				break;
+			}
+		}
+	}
+	if ( $course && ! headers_sent() ) {
+		nocache_headers();
+		header( 'Cache-Control: private, no-store, max-age=0' );
+		header( 'Referrer-Policy: no-referrer' );
+	}
+}, 1 );
 }
