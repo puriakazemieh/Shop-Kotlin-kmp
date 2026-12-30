@@ -94,7 +94,7 @@ import org.koin.core.context.startKoin
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.core.KoinApplication
 import com.russhwolf.settings.Settings
-import io.ktor.client.HttpClient
+import com.kazemieh.config.capabilities.PrivateSessionNamespace
 import kotlinx.coroutines.launch
 import kotlin.time.Clock
 
@@ -202,6 +202,7 @@ fun initKoin(
     androidBackend: String? = null,
     config: KoinAppDeclaration? = null
 ) {
+    val startup = kotlin.time.TimeSource.Monotonic.markNow()
     val android = androidBackend?.let { androidProductConfig(sku, it) }
     val spec = android?.spec ?: GeneratedProductSpecs.specs[sku] ?: throw IllegalStateException("Unknown SKU: $sku")
     
@@ -236,7 +237,7 @@ fun initKoin(
                 single { get<BackendProfile>().privateSessionNamespace(get<TenantConfig>().id) }
                 single<EndpointResolver> { ProfileEndpointResolver(get()) }
                 single<AssetUrlResolver> { ProfileAssetUrlResolver(get()) }
-                single { TelemetryTransport(get<HttpClient>(), get<EndpointResolver>()) }
+                single { TelemetryTransport(get<EndpointResolver>()) }
                 single<RemoteManifestTransport> { KtorRemoteManifestTransport(get()) }
                 single { InMemoryLastKnownGoodManifestCache(ceiling = get()) }
                 single {
@@ -300,14 +301,34 @@ fun initKoin(
     }
 
     val settings = application.koin.get<Settings>()
+    val namespace = application.koin.get<PrivateSessionNamespace>()
+    val consent = namespace.key("telemetry_consent_v2")
+    val checkpoint = namespace.key("diagnostics_since")
+    val duration = namespace.key("startup_100ms")
+    val enabled = settings.getBoolean(consent, false)
     Telemetry.configure(
-        optedIn = settings.getBoolean(TELEMETRY_CONSENT_KEY, false),
+        optedIn = enabled,
         client = telemetryClient,
         tenantId = tenantConfig.id,
-        persistConsent = { settings.putBoolean(TELEMETRY_CONSENT_KEY, it) },
+        persistConsent = {
+            settings.putBoolean(consent, it)
+            if (it) {
+                settings.putLong(checkpoint, Clock.System.now().toEpochMilliseconds())
+            } else {
+                settings.remove(checkpoint)
+                settings.remove(duration)
+            }
+        },
         dispatch = { application.koin.get<TelemetryTransport>().send(it) }
     )
+    if (enabled && telemetryClient == "android") {
+        // Keep the boot duration bucket on device. The wire contract only allows aggregate events.
+        settings.putLong(duration, startup.elapsedNow().inWholeMilliseconds / 100)
+        val since = settings.getLong(checkpoint, Long.MAX_VALUE)
+        settings.putLong(checkpoint, Clock.System.now().toEpochMilliseconds())
+        if (runCatching { hadRecentCrash(application.koin, since) }.getOrDefault(false)) {
+            Telemetry.logEvent(com.kazemieh.common.AnalyticsEvent("app_error", isError = true))
+        }
+    }
     Telemetry.logEvent(com.kazemieh.common.AnalyticsEvent("app_activated"))
 }
-
-private const val TELEMETRY_CONSENT_KEY = "telemetry_consent_v1"

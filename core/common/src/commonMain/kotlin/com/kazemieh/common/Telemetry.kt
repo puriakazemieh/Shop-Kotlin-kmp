@@ -1,6 +1,6 @@
 ﻿package com.kazemieh.common
 
-import co.touchlab.kermit.Logger
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -41,7 +41,7 @@ object Telemetry {
     private var dispatch: (suspend (TelemetryDispatch) -> Unit)? = null
     private var client = "web"
     private var tenantId = ""
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private var scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     /** Configures the shared client after the trusted backend profile and local storage are ready. */
     fun configure(
@@ -53,41 +53,33 @@ object Telemetry {
     ) {
         require(client in setOf("pwa", "android", "web")) { "Unsupported telemetry client." }
         require(tenantId.isNotBlank()) { "Telemetry tenant must not be blank." }
-        _isOptedIn.value = optedIn
+        _isOptedIn.value = false
+        scope.cancel()
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         this.client = client
         this.tenantId = tenantId
         this.persistConsent = persistConsent
         this.dispatch = dispatch
+        _isOptedIn.value = optedIn
     }
 
     fun setOptIn(enabled: Boolean) {
-        _isOptedIn.value = enabled
+        if (!enabled) {
+            _isOptedIn.value = false
+            scope.cancel()
+            scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        }
         persistConsent(enabled)
-        AppLogger.i { "Telemetry opt-in set to: $enabled" }
+        _isOptedIn.value = enabled
     }
 
     fun logEvent(event: AnalyticsEvent) {
-        if (!_isOptedIn.value) return
-        if (event.name !in allowedTelemetryEvents) {
-            AppLogger.w { "Telemetry event rejected by client allowlist: ${event.name}" }
-            return
-        }
-        
-        val redactedParams = event.params.mapValues { (_, value) ->
-            if (value is String) value.redactedForLog() else value
-        }
-        
-        val eventType = when {
-            event.isError -> "ERROR_EVENT"
-            event.isPerformance -> "PERF_EVENT"
-            else -> "ANALYTICS_EVENT"
-        }
-        
-        AppLogger.i { "Telemetry [$eventType]: ${event.name} | Params: $redactedParams" }
+        if (!_isOptedIn.value || event.name !in allowedTelemetryEvents) return
+        val send = dispatch ?: return
         val payload = TelemetryDispatch(event.name, client, tenantId)
+        // Never print arbitrary event names, params, payloads or server exceptions.
         scope.launch {
-            runCatching { dispatch?.invoke(payload) }
-                .onFailure { error -> AppLogger.w { "Telemetry dispatch failed: ${error.message}" } }
+            if (_isOptedIn.value) runCatching { send(payload) }
         }
     }
 }

@@ -1241,7 +1241,7 @@ Android برای WordPress با هویت و signing مشتری، پرداخت ا
 | [x] | [`P11-ANDROID-CODE-008`](evidence/P11-ANDROID-CODE-008/summary.md) | BOTH | P0/HIGH | hosted checkout integration با provider capability | direct card/merchant key/WebView صفر |
 | [x] | [`P11-ANDROID-CODE-009`](evidence/P11-ANDROID-CODE-009/summary.md) | BOTH | P0/HIGH | Product/Play policy routing و mixed basket | physical/live/digital test matrix |
 | [x] | [`P11-ANDROID-CODE-009B`](evidence/P11-ANDROID-CODE-009B/summary.md) | AI | P0/HIGH | نوع سطر سبد ووکامرس | HTTP و ماتریس کالا |
-| [ ] | `P11-OBSERVABILITY-CODE-010` | BOTH | P1/MEDIUM | crash/performance/product telemetry adapter؛ Firebase Analytics/Crashlytics/Performance فقط در صورت انتخاب | provider اختیاری؛ consent/Data Safety/redaction و event validation |
+| [x] | [`P11-OBSERVABILITY-CODE-010`](evidence/P11-OBSERVABILITY-CODE-010/summary.md) | BOTH | P1/MEDIUM | crash/performance/product telemetry adapter؛ Firebase Analytics/Crashlytics/Performance فقط در صورت انتخاب | provider اختیاری؛ consent/Data Safety/redaction و event validation |
 | [ ] | `P11-ANDROID-CODE-011` | BOTH | P0/HIGH | account deletion داخل app و web URL | delete/export/retention workflow |
 | [ ] | `P11-ANDROID-DOC-012` | HUMAN | P0/HIGH | Data Safety، privacy، support و store declarations | behavior واقعی با فرم‌ها برابر |
 | [ ] | `P11-ANDROID-OPS-013` | BOTH | P0/HIGH | runbook ساخت مستقل Android و هویت artifact مشتری | artifact با applicationId/version/tenant/backend/SKU/template/checksum و signing reference؛ secret داخل WordPress، سورس یا log صفر. |
