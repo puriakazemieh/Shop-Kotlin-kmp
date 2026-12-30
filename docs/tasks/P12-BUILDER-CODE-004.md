@@ -46,12 +46,13 @@ P12-BUILDER-CODE-004
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P12 / BUILDER / CODE
-- Priority/Risk/Size: P0/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/MEDIUM / M
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P12-BUILDER-CODE-003
+- Depends on: P04-WORDPRESS-GATE-037
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. قرارداد امضای پروژه روی هر دو میزبان آزموده شد. پیش‌نمایش به آزمون نهایی تحویل 022 وابسته نیست.
 - Blocks: P12-BUILDER-CODE-005
 - Requirement source: Master checklist row P12-BUILDER-CODE-004 و Source audit بخش BUILDER
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +69,7 @@ preview BuildSpec و هزینه/اعتبار؛ وضعیت آزمایشی یا آ
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P12-BUILDER-CODE-003
+- Dependencyها: P04-WORDPRESS-GATE-037
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
