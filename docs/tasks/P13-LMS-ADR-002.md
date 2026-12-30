@@ -46,12 +46,13 @@ P13-LMS-ADR-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / LMS / ADR
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P13-LMS-DISC-001
+- Depends on: P04-WORDPRESS-GATE-037, P05-PAYMENT-GATE-024, P07-SEED-GATE-026
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. معماری روی دامنهٔ پیشنهادی 001 قابل بررسی است. تأیید تجاری در 027 محفوظ است.
 - Blocks: P13-LMS-DATA-003
 - Requirement source: Master checklist row P13-LMS-ADR-002 و Source audit بخش LMS
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +69,7 @@ Course/Section/Lesson/Enrollment/Progress/Quiz/Certificate در Shared Core هر
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P13-LMS-DISC-001
+- Dependencyها: P04-WORDPRESS-GATE-037, P05-PAYMENT-GATE-024, P07-SEED-GATE-026
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

@@ -52,7 +52,7 @@ P13-LMS-DISC-001
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P04-WORDPRESS-GATE-037, P05-PAYMENT-GATE-024, P07-SEED-GATE-026
-- Blocks: P13-LMS-ADR-002
+- Blocks: P13-LMS-GATE-027
 - Requirement source: Master checklist row P13-LMS-DISC-001 و Source audit بخش LMS
 
 ## هدف قابل اندازه‌گیری
