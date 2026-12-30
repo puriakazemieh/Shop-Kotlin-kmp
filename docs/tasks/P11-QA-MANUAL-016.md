@@ -46,12 +46,13 @@ P11-QA-MANUAL-016
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P11 / QA / MANUAL
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P11-QA-MANUAL-015
+- Depends on: P11-QA-AUTO-014
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. دسترسی‌پذیری روی دستگاه موجود قابل بررسی است. ماتریس API در گیت 021 حفظ شد.
 - Blocks: P11-ANDROID-OPS-017
 - Requirement source: Master checklist row P11-QA-MANUAL-016 و Source audit بخش QA
 
@@ -67,7 +68,7 @@ golden flows evidence
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-QA-MANUAL-015
+- Dependencyها: P11-QA-AUTO-014
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
