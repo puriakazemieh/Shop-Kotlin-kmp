@@ -7,12 +7,13 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P12 / BUILDER / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
 - Completion authority: مطابق نوع خروجی؛ UI/network/migration با تأیید انسانی
-- Depends on: P12-BUILDER-CODE-008, P08-PWA-GATE-019
+- Depends on: P12-BUILDER-SEC-007, P08-PWA-GATE-019
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. بستهٔ ورودی 008 کامپایل شد. تأیید تحویل نهایی به خود runner وب نیاز دارد و در 022 محفوظ است.
 - Blocks: P12-BUILDER-CODE-021
 - Requirement source: درخواست مالک محصول 2026-09-06، ADR-006 و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md`
 - Planned at: `6499f9b0`؛ قبل از اجرا drift و تغییرات کاربر را بررسی کن.
