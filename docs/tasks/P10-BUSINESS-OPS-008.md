@@ -130,3 +130,6 @@ restore/reset و uptime owner
 
 ## Completion record — 2026-12-30
 - [علت بازگشایی](../evidence/AUDIT-P10/summary.md) · BLOCKED
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-BUSINESS-OPS-008/summary.md)
+- Final status: BLOCKED
