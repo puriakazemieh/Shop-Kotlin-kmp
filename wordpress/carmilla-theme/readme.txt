@@ -7,22 +7,23 @@ Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A modern token-based Persian/RTL commercial theme for WordPress and WooCommerce, mirroring the Compose Multiplatform client design system.
+پوسته فارسی و راست‌به‌چپ کارمیلا برای محتوای وردپرس. امکانات فروشگاهی به بسته فروشگاهی و ووکامرس نیاز دارند.
 
 == Description ==
 
-Carmilla is an independent commercial WordPress theme providing dedicated verticals for e-commerce, blog, academy, and clinic booking. Designed with a custom token architecture inspired by Jetpack Compose Multiplatform.
+پوسته کارمیلا برای نمایش محتوای وردپرس با چیدمان راست‌به‌چپ طراحی شده است. پوسته بدون افزونه کارمیلا بریج نصب می‌شود. برای استفاده از بخش فروشگاه به بسته دارای امکانات فروشگاهی و نصب و فعال‌سازی ووکامرس نیاز دارید.
 
 == Installation ==
 
-1. In wp-admin, navigate to Appearance → Themes → Add New → Upload Theme.
-2. Select carmilla-theme.zip and click Install Now.
-3. Activate Carmilla.
+۱. از فایل‌ها و پایگاه داده نسخه پشتیبان بگیرید. ابتدا در محیط آزمایشی نصب کنید.
+۲. از بخش نمایش، پوسته‌ها، افزودن و بارگذاری پوسته، فایل carmilla-theme.zip را نصب و فعال کنید.
+۳. برای فروشگاه، راه‌اندازی ووکامرس، واحد پول، ارسال و درگاه مجاز خود را تکمیل کنید. یک محصول آزمایشی منتشر کنید و نمایش آن را در موبایل و دسکتاپ بررسی کنید.
+۴. در صورت مشکل به پوسته قبلی برگردید. بازگردانی نسخه پشتیبان را فقط پس از بررسی سفارش‌های جدید انجام دهید.
 
 == Frequently Asked Questions ==
 
-= Does this theme work independently of Carmilla Bridge? =
-Yes. Carmilla Theme bundles carmilla-core and operates as a standalone product.
+= آیا فایل اپلیکیشن هم تحویل می‌گیرم؟ =
+خیر. خرید این پوسته به‌تنهایی شامل ساخت یا تحویل اپلیکیشن نیست.
 
 == Copyright ==
 

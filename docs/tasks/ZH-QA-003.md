@@ -1,6 +1,6 @@
 # ZH-QA-003
 
-- Status: TODO
+- Status: READY
 - Size: M
 - Owner: AI
 - Depends on: ZH-PACK-002
