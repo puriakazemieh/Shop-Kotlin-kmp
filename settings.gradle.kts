@@ -5,6 +5,7 @@ pluginManagement {
     includeBuild("build-logic")
     repositories {
 //        maven {url = uri("https://maven.myket.ir") }
+//        maven { url = uri("https://srepo.tosantechno.net/repository/maven-group/") }
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -21,6 +22,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
     repositories {
 //        maven {url = uri("https://maven.myket.ir") }
+//        maven { url = uri("https://srepo.tosantechno.net/repository/maven-group/") }
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -41,9 +43,9 @@ dependencyResolutionManagement {
     }
 }
 
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
+//plugins {
+//    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+//}
 
 include(":composeApp")
 include(":core:designSystem")
