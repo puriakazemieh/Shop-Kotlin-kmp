@@ -46,7 +46,7 @@ P10-CI-OPS-009
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P10 / CI / OPS
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -135,3 +135,6 @@ RC ZIPهای مستقل و Web/PWA از BuildSpec و فهرست ماژول SKU �
 
 ## Completion record — 2026-12-30
 - [علت بازگشایی](../evidence/AUDIT-P10/summary.md) · TODO
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-CI-OPS-009/summary.md)
+- Final status: BLOCKED
