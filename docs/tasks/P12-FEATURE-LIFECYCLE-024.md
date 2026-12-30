@@ -1,13 +1,13 @@
 # P12-FEATURE-LIFECYCLE-024 — پذیرش build واقعی چرخه قابلیت مستقل
 
-- Status: READY
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P12 / FEATURE / CODE
 - Priority/Risk/Size: P0/HIGH / HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P04-FEATURE-CODE-050, P04-WORDPRESS-GATE-037
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آزمون چرخهٔ قابلیت از ظاهر مستقل است. پذیرش 023 در 019 محفوظ است.
-- Blocks: P12-CLIENT-HOST-ADAPTER-025
+- Blocks: P12-BUILDER-GATE-019
 - Requirement source: درخواست مالک محصول 2026-10-13؛ تکمیل صریح P04 entitlement و Gateهای دامنه P13/P14.
 
 ## هدف قابل اندازه‌گیری
@@ -33,4 +33,7 @@
 - UAT انسانی با داده synthetic: Theme-only،Plugin-only روی Storefront/third-party theme و co-install.
 - Evidence: `docs/evidence/P12-FEATURE-LIFECYCLE-024/`; بدون Manual QA، DONE ممنوع است.
 
-- Final status: TODO
+## Completion record
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P12-FEATURE-LIFECYCLE-024/summary.md)
+- Final status: AWAITING_MANUAL_QA

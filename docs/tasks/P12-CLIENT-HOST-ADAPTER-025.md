@@ -1,11 +1,12 @@
 # P12-CLIENT-HOST-ADAPTER-025 — پذیرش کلاینت build‌شده روی میزبان‌های WordPress یا Spring
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P12 / CLIENT-CONTRACT / CODE
 - Priority/Risk/Size: P0/HIGH / HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P12-FEATURE-LIFECYCLE-024, P04-WORDPRESS-CODE-051, P12-BUILDER-CODE-012
+- Depends on: P04-WORDPRESS-CODE-051
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. قرارداد میزبان در بستهٔ محلی قابل بررسی است. 024 در گیت و 012 در 022 الزامی است.
 - Blocks: P12-SECURITY-SEC-017
 - Requirement source: درخواست مالک محصول 2026-10-13؛ تکمیل P03 BackendProfile،P12 compatibility matrix و P15 Spring Gate.
 
