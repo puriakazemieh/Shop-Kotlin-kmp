@@ -2,7 +2,7 @@
 /**
  * «پیشنهاد شگفت‌انگیز» — the front-page amazing-offers strip as a widget:
  * gradient band, live countdown (Persian digits) and a horizontal scroller of
- * on-sale products. Countdown targets an editable end time; ids are unique per
+ * on-sale products. Countdown targets an editable end time; timers are independent per
  * widget instance so several strips can coexist on a page.
  *
  * @package Carmilla
@@ -36,7 +36,7 @@ class Carmilla_El_Deals extends Carmilla_El_Widget {
 		$this->add_control( 'end_time', array(
 			'label'       => __( 'پایان شمارش معکوس', 'carmilla' ),
 			'type'        => \Elementor\Controls_Manager::DATE_TIME,
-			'description' => __( 'خالی = تا پایان امروز', 'carmilla' ),
+			'description' => __( 'زمان محلی سایت. در صورت خالی بودن فقط پایان مشترک تخفیف‌ها نمایش داده می‌شود.', 'carmilla' ),
 		) );
 		$this->add_control( 'count', array(
 			'label'   => __( 'تعداد محصول', 'carmilla' ),
@@ -63,22 +63,15 @@ class Carmilla_El_Deals extends Carmilla_El_Widget {
 			echo '<p style="color:var(--ink-soft)">' . esc_html__( 'محصول تخفیف‌داری موجود نیست.', 'carmilla' ) . '</p>';
 			return;
 		}
-		$uid  = 'cbdl' . esc_attr( $this->get_id() );
-		$end  = ! empty( $s['end_time'] ) ? strtotime( $s['end_time'] ) : strtotime( 'tomorrow midnight' );
 		$more = ! empty( $s['more_link']['url'] )
 			? $s['more_link']['url']
 			: add_query_arg( 'on_sale', '1', get_permalink( wc_get_page_id( 'shop' ) ) );
-		$box  = 'background:rgba(255,255,255,.18);min-width:32px;text-align:center;padding:5px 7px;border-radius:9px;font-weight:700;font-size:14px;';
 		?>
 		<div style="background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:24px;padding:20px clamp(14px,3vw,24px);overflow:hidden;">
 			<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;color:#fff;">
 				<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
 					<div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:clamp(16px,2.5vw,20px);"><span style="font-size:22px;">⚡</span> <?php echo esc_html( $s['title'] ); ?></div>
-					<div style="display:flex;align-items:center;gap:5px;direction:ltr;">
-						<span id="<?php echo esc_attr( $uid ); ?>-h" style="<?php echo esc_attr( $box ); ?>">۰۰</span><span style="font-weight:800;">:</span>
-						<span id="<?php echo esc_attr( $uid ); ?>-m" style="<?php echo esc_attr( $box ); ?>">۰۰</span><span style="font-weight:800;">:</span>
-						<span id="<?php echo esc_attr( $uid ); ?>-s" style="<?php echo esc_attr( $box ); ?>">۰۰</span>
-					</div>
+					<?php carmilla_offer_timer( carmilla_offer_deadline( $deal_ids, $s['end_time'] ?? '' ) ); ?>
 				</div>
 				<a href="<?php echo esc_url( $more ); ?>" style="font-size:12.5px;font-weight:600;opacity:.92;color:#fff;">مشاهده همه ‹</a>
 			</div>
@@ -107,22 +100,6 @@ class Carmilla_El_Deals extends Carmilla_El_Widget {
 				<?php endforeach; ?>
 			</div>
 		</div>
-		<script>
-		(function () {
-			var end = <?php echo (int) $end; ?> * 1000;
-			var fa = function (n) { n = String(n).padStart(2, '0'); return n.replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
-			function tick() {
-				var left = Math.max(0, Math.floor((end - Date.now()) / 1000));
-				var h = document.getElementById('<?php echo esc_js( $uid ); ?>-h');
-				if (!h) { return; }
-				h.textContent = fa(Math.floor(left / 3600));
-				document.getElementById('<?php echo esc_js( $uid ); ?>-m').textContent = fa(Math.floor((left % 3600) / 60));
-				document.getElementById('<?php echo esc_js( $uid ); ?>-s').textContent = fa(left % 60);
-				if (left > 0) { setTimeout(tick, 1000); }
-			}
-			tick();
-		})();
-		</script>
 		<?php
 	}
 }

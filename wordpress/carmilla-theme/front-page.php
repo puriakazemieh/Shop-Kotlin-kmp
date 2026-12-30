@@ -96,11 +96,7 @@ $rings = array( 'linear-gradient(45deg,#B08D57,#E7A93B)', 'linear-gradient(45deg
 			<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;color:#fff;">
 				<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
 					<div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:clamp(16px,2.5vw,20px);"><span style="font-size:22px;">⚡</span> پیشنهاد شگفت‌انگیز</div>
-					<div style="display:flex;align-items:center;gap:5px;direction:ltr;">
-						<span id="cb-h" style="background:rgba(255,255,255,.18);min-width:32px;text-align:center;padding:5px 7px;border-radius:9px;font-weight:700;font-size:14px;">۰۰</span><span style="font-weight:800;">:</span>
-						<span id="cb-m" style="background:rgba(255,255,255,.18);min-width:32px;text-align:center;padding:5px 7px;border-radius:9px;font-weight:700;font-size:14px;">۰۰</span><span style="font-weight:800;">:</span>
-						<span id="cb-s" style="background:rgba(255,255,255,.18);min-width:32px;text-align:center;padding:5px 7px;border-radius:9px;font-weight:700;font-size:14px;">۰۰</span>
-					</div>
+					<?php carmilla_offer_timer( carmilla_offer_deadline( $deal_ids ) ); ?>
 				</div>
 				<a href="<?php echo esc_url( add_query_arg( 'on_sale', '1', $shop_url ) ); ?>" style="font-size:12.5px;font-weight:600;opacity:.92;color:#fff;">مشاهده همه ‹</a>
 			</div>
@@ -126,7 +122,6 @@ $rings = array( 'linear-gradient(45deg,#B08D57,#E7A93B)', 'linear-gradient(45deg
 				<?php endforeach; ?>
 			</div>
 		</div>
-		<script>(function(){var end=new Date();end.setHours(23,59,59,999);function fa(n){return String(n).padStart(2,'0').replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];});}function tick(){var d=Math.max(0,(end-new Date())/1000);var h=Math.floor(d/3600),m=Math.floor(d%3600/60),s=Math.floor(d%60);var H=document.getElementById('cb-h');if(H){H.textContent=fa(h);document.getElementById('cb-m').textContent=fa(m);document.getElementById('cb-s').textContent=fa(s);}}tick();setInterval(tick,1000);})();</script>
 		<?php endif; ?>
 
 		<!-- new arrivals -->

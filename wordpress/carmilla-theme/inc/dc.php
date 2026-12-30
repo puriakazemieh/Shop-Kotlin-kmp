@@ -11,6 +11,53 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Only show a shared timer when the displayed offers have one real deadline. */
+function carmilla_offer_deadline( $ids, $configured = '' ) {
+	if ( '' !== $configured ) {
+		$date = date_create_immutable_from_format( '!Y-m-d H:i', $configured, wp_timezone() );
+		if ( ! $date || $date->format( 'Y-m-d H:i' ) !== $configured ) {
+			return 0;
+		}
+		return $date->getTimestamp() > time() ? $date->getTimestamp() : 0;
+	}
+
+	$end = 0;
+	foreach ( $ids as $id ) {
+		$product = wc_get_product( $id );
+		$date    = $product && $product->is_on_sale() ? $product->get_date_on_sale_to() : null;
+		if ( ! $date || $date->getTimestamp() <= time() || ( $end && $end !== $date->getTimestamp() ) ) {
+			return 0;
+		}
+		$end = $date->getTimestamp();
+	}
+	return $end;
+}
+
+/** One countdown per strip, independent of browser timezone and widget IDs. */
+function carmilla_offer_timer( $end ) {
+	if ( ! $end ) {
+		return;
+	}
+	?>
+	<span dir="ltr" style="font-variant-numeric:tabular-nums;font-weight:700" hidden></span>
+	<script>
+	(function (node, end) {
+		function tick() {
+			if (!node.isConnected) return;
+			var left = Math.ceil((end - Date.now()) / 1000);
+			node.hidden = left <= 0;
+			if (node.hidden) return;
+			node.textContent = [Math.floor(left / 3600), Math.floor(left / 60) % 60, left % 60]
+				.map(function (v) { return String(v).padStart(2, '0'); })
+				.join(':').replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+			setTimeout(tick, 1000);
+		}
+		tick();
+	})(document.currentScript.previousElementSibling, <?php echo (int) $end; ?> * 1000);
+	</script>
+	<?php
+}
+
 // "Only discounted" filter for the shop/category archive (?on_sale=1).
 add_action( 'woocommerce_product_query', function ( $q ) {
 	if ( is_admin() || ! isset( $_GET['on_sale'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
