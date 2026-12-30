@@ -1,6 +1,6 @@
 # AUDIT-P08 — آزمون مرورگری وب و جداسازی داده‌ها
 
-- Status: TODO
+- Status: READY
 - Size: M
 - Depends on: AUDIT-00-10-INDEX
 - Scope: آزمون مرورگری وب و جداسازی داده‌ها در فاز P08، کد، تست‌ها و شواهد همان دامنه
