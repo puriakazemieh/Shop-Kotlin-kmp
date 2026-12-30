@@ -48,12 +48,13 @@ P11-ANDROID-CODE-006
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P11 / ANDROID / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P11-ANDROID-CODE-005
+- Depends on: P11-ANDROID-CODE-003
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. اعتبارسنجی بازگشت پرداخت بدون بهینه‌سازی ممکن است. P11-ANDROID-CODE-005 در گیت باقی می‌ماند.
 - Blocks: P11-ANDROID-SEC-007
 - Requirement source: Master checklist row P11-ANDROID-CODE-006 و Source audit بخش ANDROID
 
@@ -74,10 +75,11 @@ cold/warm/killed؛ server polling
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-ANDROID-CODE-005
+- Dependencyها: P11-ANDROID-CODE-003
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- androidApp/** برای ورودی لینک، مانیفست، پیکربندی و تست
 - composeApp/**
 - core/**
 - feature/**

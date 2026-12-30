@@ -86,7 +86,12 @@ android {
     }
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            // Opt in for QA until the toolchain supports Kotlin 2.3 metadata.
+            val optimize = providers.gradleProperty("androidOptimizeRelease")
+                .map { it.toBooleanStrict() }.orElse(false).get()
+            isMinifyEnabled = optimize
+            isShrinkResources = optimize
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }

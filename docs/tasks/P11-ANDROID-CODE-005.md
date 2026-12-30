@@ -46,14 +46,14 @@ P11-ANDROID-CODE-005
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: BLOCKED
 - Phase/Area/Type: P11 / ANDROID / CODE
 - Priority/Risk/Size: P0/MEDIUM / M
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P11-ANDROID-CODE-003
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. ممیزی خزانه P11-ANDROID-SEC-004 به گیت عرضه منتقل شد. آزمون محلی فقط با کلید موقت است.
-- Blocks: P11-ANDROID-CODE-006
+- Blocks: P11-ANDROID-GATE-021
 - Requirement source: Master checklist row P11-ANDROID-CODE-005 و Source audit بخش ANDROID
 
 ## هدف قابل اندازه‌گیری
@@ -124,11 +124,6 @@ signed AAB/APK install؛ crash symbol available
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۰ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P11-ANDROID-CODE-005/summary.md)
+- Final status: BLOCKED

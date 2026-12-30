@@ -51,7 +51,7 @@ P11-ANDROID-GATE-021
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P11-OBSERVABILITY-BIZ-020, P11-ANDROID-CODE-002, P11-ANDROID-SEC-004
+- Depends on: P11-OBSERVABILITY-BIZ-020, P11-ANDROID-CODE-002, P11-ANDROID-SEC-004, P11-ANDROID-CODE-005
 - Blocks: P12-BUILDER-ADR-001, P12-BUILDER-CODE-021, P18-QA-AUTO-001
 - Requirement source: Master checklist row P11-ANDROID-GATE-021 و Source audit بخش ANDROID
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +68,7 @@ P11-ANDROID-GATE-021
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-OBSERVABILITY-BIZ-020, P11-ANDROID-CODE-002, P11-ANDROID-SEC-004
+- Dependencyها: P11-OBSERVABILITY-BIZ-020, P11-ANDROID-CODE-002, P11-ANDROID-SEC-004, P11-ANDROID-CODE-005
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
