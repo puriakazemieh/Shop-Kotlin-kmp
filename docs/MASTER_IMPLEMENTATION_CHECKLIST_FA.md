@@ -1289,7 +1289,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [ ] | `P12-BUILDER-DATA-002` | BOTH | P0/HIGH | مدل پروژه، BuildJob و entitlement با منشأ محصول | site/project binding و provenance؛ idempotency/audit؛ نصب هم‌زمان یا ارسال JSON feature مجوز تازه ایجاد نکند. |
 | [ ] | `P12-BUILDER-CODE-003` | BOTH | P0/HIGH | pairing مستقل هر WordPress host و احراز پروژه | SSRF/tenant binding/replay/expiry tests؛ نبود Bridge مانع Theme و نبود Carmilla Theme مانع Plugin نشود. |
 | [ ] | `P12-BUILDER-CODE-004` | AI | P0/MEDIUM | wizard ساخت با target و قابلیت‌های واقعاً خریداری‌شده | preview BuildSpec و هزینه/اعتبار؛ وضعیت آزمایشی یا آماده ساخت صادقانه؛ iOS/Desktop تا runner و Gate مربوط آماده تحویل نشان داده نشوند. |
-| [ ] | `P12-BUILDER-CODE-005` | BOTH | P0/HIGH | queue/job state/retry/cancel/timeout | duplicate build idempotent؛ stuck recovery |
+| [x] | [`P12-BUILDER-CODE-005`](evidence/P12-BUILDER-CODE-005/summary.md) | BOTH | P0/HIGH | queue/job state/retry/cancel/timeout | duplicate build idempotent؛ stuck recovery |
 | [ ] | `P12-BUILDER-OPS-006` | BOTH | P0/HIGH | runner ایزوله با قرارداد target و toolchain ثابت | job A به secret/artifact B دسترسی ندارد؛ pinned toolchain و timeout؛ worker capability با target درخواست‌شده تطبیق داده شود. |
 | [ ] | `P12-BUILDER-SEC-007` | BOTH | P0/HIGH | vault/HSM policy برای signing و credential | plaintext DB/log صفر؛ rotation/access audit |
 | [ ] | `P12-BUILDER-CODE-008` | AI | P0/HIGH | تولید config و منابع مشتری از BuildSpec بدون fork | BuildSpec یکسان artifact/config یکسان؛ درخواست feature خارج از بسته رد؛ برند backend را تغییر ندهد. |
