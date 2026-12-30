@@ -126,3 +126,6 @@ marketplace اول با scoring قرارداد انتخاب شود
 - Evidence paths: docs/evidence/P10-BUSINESS-BIZ-001/summary.md
 - Remaining risks/blockers: Awaiting marketplace contract sign-off
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-BUSINESS-BIZ-001/summary.md)
+- Final status: AWAITING_MANUAL_QA
