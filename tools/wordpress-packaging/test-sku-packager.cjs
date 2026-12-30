@@ -62,6 +62,15 @@ try {
   const acadList = listEntries(acadZip);
   const combList = listEntries(combZip);
   const plugList = listEntries(plugZip);
+  const readPluginCore = (file) => execFileSync('bash', ['-c',
+    `unzip -p "${toBash(plugZip)}" "carmilla-bridge/packages/carmilla-core/inc/${file}.php"`], { encoding: 'utf8' });
+  for (const file of ['Adapter/WooCompat', 'Lifecycle/LifecycleManager', 'Rest/RestInfrastructure']) {
+    const source = readPluginCore(file);
+    check(source.includes(", 'carmilla' )") && !/strpos.*'carmilla-bridge'/.test(source),
+      `${file} keeps the Carmilla theme prefix`);
+  }
+  check(readPluginCore('Privacy/PrivacyManager').includes("__( 'Carmilla Personal Data Anonymizer', 'carmilla-bridge' )"),
+    'Plugin ZIP uses its own text domain for shared translations');
 
   check(!/(cb_(course|psychtest|therapist)|academy\.js|clinic\.js|booking-form|appointments|psych-test|course-detail|certificates\.php)/.test(baseList), 'Base theme has no optional templates or scripts');
   check(acadList.includes('assets/js/academy.js') && acadList.includes('single-cb_course.php')

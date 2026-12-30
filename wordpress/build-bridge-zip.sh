@@ -15,7 +15,7 @@ cp -R packages/carmilla-core "$stage/carmilla-bridge/packages/carmilla-core"
 
 # Align bundled shared-core text domain to 'carmilla-bridge' in the standalone plugin package.
 find "$stage/carmilla-bridge/packages/carmilla-core" -maxdepth 4 -type f -name '*.php' ! -path '*/tests/*' -print0 \
-  | xargs -0 perl -0777 -i -pe "s/,\s*'carmilla'\s*\)/, 'carmilla-bridge' )/g"
+  | xargs -0 perl -0777 -i -pe 's{\b(?:__|_e|esc_html__|esc_attr__|esc_html_e|esc_attr_e)\s*\(\s*\x27(?:\\.|[^\\\x27])*\x27\s*,\s*\x27\Kcarmilla(?=\x27\s*\))}{carmilla-bridge}g'
 if [ -d "$stage/carmilla-bridge/packages/carmilla-core/languages" ]; then
   for _lang_f in "$stage/carmilla-bridge/packages/carmilla-core/languages"/carmilla-core-* "$stage/carmilla-bridge/packages/carmilla-core/languages"/carmilla-*; do
     [ -e "$_lang_f" ] || continue

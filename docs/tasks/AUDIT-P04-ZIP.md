@@ -1,6 +1,6 @@
 # AUDIT-P04-ZIP
 
-- Status: READY
+- Status: DONE
 - Size: S
 - Depends on: P04-CI-CODE-043
 - Scope: حفظ تشخیص قالب در بسته افزونه و تغییر صحیح دامنه ترجمه
@@ -8,3 +8,6 @@
 - Evidence: docs/evidence/AUDIT-P04-ZIP/summary.md
 
 ## Completion record
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/AUDIT-P04-ZIP/summary.md)
+- Final status: DONE
