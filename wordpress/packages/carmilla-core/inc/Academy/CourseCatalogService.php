@@ -8,6 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! class_exists( __NAMESPACE__ . '\CourseCatalogService', false ) ) {
 
 require_once __DIR__ . '/LessonMedia.php';
+require_once __DIR__ . '/AcademyPanel.php';
 
 /**
  * Canonical Shared Course Catalog & Lesson Content Service.
@@ -256,7 +257,7 @@ class CourseCatalogService {
 			'post_type'    => 'cb_course',
 			'post_title'   => sanitize_text_field( $title ),
 			'post_content' => wp_kses_post( (string) ( $data['description'] ?? '' ) ),
-			'post_status'  => 'publish',
+			'post_status'  => 'draft' === ( $data['status'] ?? '' ) ? 'draft' : 'publish',
 		];
 		if ( ! empty( $data['slug'] ) ) {
 			$insert['post_name'] = sanitize_title( (string) $data['slug'] );

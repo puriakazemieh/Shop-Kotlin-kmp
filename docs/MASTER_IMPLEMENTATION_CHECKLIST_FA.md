@@ -1362,7 +1362,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P13-LMS-SEC-012`](evidence/P13-LMS-SEC-012/summary.md) | BOTH | P0/HIGH | پاسخ صحیح و score server-authoritative | پاسخ/کلید در payload عمومی یا source client نباشد |
 | [x] | [`P13-LMS-CODE-013`](evidence/P13-LMS-CODE-013/summary.md) | AI | P1/MEDIUM | assignment/project و upload در صورت تأیید Scope | MIME/size/permission/virus policy تست شود |
 | [x] | [`P13-LMS-CODE-014`](evidence/P13-LMS-CODE-014/summary.md) | BOTH | P1/MEDIUM | صدور certificate و صفحه verify عمومی حداقلی | شناسه غیرقابل حدس؛ revoke و privacy تست شود |
-| [ ] | `P13-LMS-CODE-015` | AI | P0/MEDIUM | مدیریت آموزش در هر دو میزبان و UI مستقل افزونه | نقش مدیر/مدرس مجاز CRUD کند؛ دو host یک داده و وضعیت ببینند؛ upgrade یا خاموشی قابلیت داده آموزشی را حذف نکند. |
+| [x] | [`P13-LMS-CODE-015`](evidence/P13-LMS-CODE-015/summary.md) | AI | P0/MEDIUM | مدیریت آموزش در هر دو میزبان و UI مستقل افزونه | نقش مدیر/مدرس مجاز CRUD کند؛ دو host یک داده و وضعیت ببینند؛ upgrade یا خاموشی قابلیت داده آموزشی را حذف نکند. |
 | [ ] | `P13-LMS-CODE-016` | BOTH | P1/MEDIUM | notification رویدادهای ثبت‌نام/موعد/تکمیل | opt-out،retry و عدم افشای محتوای خصوصی |
 | [ ] | `P13-LMS-DATA-017` | AI | P0/MEDIUM | Seed Pack آموزشی فاز ۷ با schema نهایی همگام شود | dry-run/upsert/resume/rollback دو بار پاس شود |
 | [ ] | `P13-LMS-CODE-018` | BOTH | P1/MEDIUM | policy آفلاین برای metadata و محتوای محافظت‌شده | content پولی بدون مجوز دائمی cache نشود |
