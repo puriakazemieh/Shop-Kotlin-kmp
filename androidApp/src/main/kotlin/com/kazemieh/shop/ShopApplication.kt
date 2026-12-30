@@ -13,7 +13,8 @@ class ShopApplication : Application() {
         initKoin(
             sku = BuildConfig.BRAND,
             apiBaseUrlOverride = BuildConfig.API_BASE_OVERRIDE.takeIf { it.isNotBlank() },
-            telemetryClient = "android"
+            telemetryClient = "android",
+            androidBackend = BuildConfig.BACKEND_PROFILE
         ) {
             androidContext(this@ShopApplication)
         }

@@ -1,0 +1,5 @@
+beforeProject { p ->
+ if (p.path == ':composeApp') p.configurations.configureEach {
+  if(name=='jvmTestRuntimeClasspath') exclude group:'org.jetbrains.skiko',module:'skiko-awt-runtime-macos-arm64'
+ }
+}

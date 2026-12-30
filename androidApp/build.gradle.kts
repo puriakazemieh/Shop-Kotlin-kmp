@@ -25,9 +25,8 @@ android {
             (project.findProperty("backendProfile") as String?)
                 ?.trim()
                 ?.uppercase()
-                ?.ifEmpty { null }
-                ?: "WORDPRESS"
-        if (backendProfileProp !in setOf("WORDPRESS", "SPRING")) {
+                .orEmpty()
+        if (backendProfileProp.isNotEmpty() && backendProfileProp !in setOf("WORDPRESS", "SPRING")) {
             throw GradleException(
                 "Unsupported backendProfile '$backendProfileProp'. Only WORDPRESS and SPRING are allowed.",
             )
