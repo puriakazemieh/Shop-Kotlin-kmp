@@ -54,7 +54,7 @@ async function test(host) {
       }
       return null;
     });
-    assert.deepEqual(received,['پیام جدید','شما یک پیام جدید دارید',{url:origin+'/#/contact'}]);
+    assert.deepEqual(received,['پیام جدید','شما یک پیام جدید دارید',{url:origin+(host==='spring'?'/?api=spring':'/')+'#/contact'}]);
     console.log(host,'browser receipt and internal destination PASS');
     assert.equal(await page.evaluate(()=>window.revokePushPermission()),true);
     active=false;

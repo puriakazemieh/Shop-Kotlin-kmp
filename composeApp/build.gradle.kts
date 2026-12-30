@@ -601,7 +601,7 @@ self.addEventListener('fetch', function(event) {
 });
 
 function notificationTarget(value) {
-  const home = self.registration.scope;
+  const home = new URL('?api=spring', self.registration.scope).href;
   const contact = new URL('#/contact', home).href;
   return value === '#/contact' || value === contact ? contact : home;
 }

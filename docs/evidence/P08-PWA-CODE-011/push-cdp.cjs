@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 (async()=>{
 const origin='http://127.0.0.1:18771';
 for(const host of ['wp','spring']){
+ const home=origin+(host==='spring'?'/?api=spring':'/');
  const ctx=await chromium.launchPersistentContext('',{channel:'chrome',args:['--no-proxy-server']});
  try{
  const page=await ctx.newPage(),cdp=await ctx.newCDPSession(page);
@@ -12,7 +13,7 @@ for(const host of ['wp','spring']){
  });
  await cdp.send('ServiceWorker.enable');
  await page.route('**/composeApp.js*',route=>route.abort());
- await page.goto(origin+(host==='spring'?'/?api=spring':'/'));
+ await page.goto(home);
  // Bootstrap appends the bundle only after it has loaded the host configuration.
  await page.locator('script[src*="composeApp.js"]').waitFor({state:'attached',timeout:15000});
  assert.equal(await page.evaluate(()=>window.appConfig?.sku),host==='spring'?'academy':'carmila');
@@ -57,7 +58,7 @@ for(const host of ['wp','spring']){
    }
    throw Error('Browser did not acknowledge showNotification');
  },sent++);
- assert.deepEqual(actual,['پیام جدید','شما یک پیام جدید دارید',{url:origin+'/'+(url==='#/contact'?url:'')}]);
+ assert.deepEqual(actual,['پیام جدید','شما یک پیام جدید دارید',{url:home+(url==='#/contact'?url:'')}]);
  }
  assert.equal(await worker.evaluate(()=>self.qaPushResults.length),2);
  const visible=await page.evaluate(async()=>{
@@ -68,7 +69,7 @@ for(const host of ['wp','spring']){
    return notices;
  });
  assert.deepEqual(visible.sort((a,b)=>a[2].url.length-b[2].url.length),['','#/contact'].map(
-   suffix=>['پیام جدید','شما یک پیام جدید دارید',{url:origin+'/'+suffix}]));
+   suffix=>['پیام جدید','شما یک پیام جدید دارید',{url:home+suffix}]));
  console.log(host,'both browser notifications verified');
  assert.equal(await page.evaluate(()=>window.revokePushPermission()),true);
  console.log(host,'denied, local push, safe targets, empty unsubscribe PASS');
