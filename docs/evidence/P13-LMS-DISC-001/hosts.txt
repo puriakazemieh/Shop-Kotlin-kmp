@@ -1,0 +1,12 @@
+theme
+Course Catalog 027 QA: 16 passed, 0 failed.
+Course Enrollment 027A QA: 10 passed, 0 failed.
+Course Quiz 027B QA: 11 passed, 0 failed.
+plugin
+Course Catalog 027 QA: 16 passed, 0 failed.
+Course Enrollment 027A QA: 10 passed, 0 failed.
+Course Quiz 027B QA: 11 passed, 0 failed.
+both
+Course Catalog 027 QA: 16 passed, 0 failed.
+Course Enrollment 027A QA: 10 passed, 0 failed.
+Course Quiz 027B QA: 11 passed, 0 failed.
