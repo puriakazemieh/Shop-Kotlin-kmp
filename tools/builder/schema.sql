@@ -72,3 +72,7 @@ WHEN NOT EXISTS (
  AND s.expires=NEW.expires AND a.outcome IS NULL
 )
 BEGIN SELECT RAISE(ABORT,'unverified artifact'); END;
+CREATE TABLE IF NOT EXISTS download_ticket(
+ digest TEXT PRIMARY KEY NOT NULL, artifact TEXT NOT NULL REFERENCES artifact,
+ owner TEXT NOT NULL, expires INTEGER NOT NULL, redeemed INTEGER
+);
