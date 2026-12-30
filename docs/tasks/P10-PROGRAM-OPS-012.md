@@ -48,7 +48,7 @@ P10-PROGRAM-OPS-012
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: DONE
+- Status: TODO
 - Phase/Area/Type: P10 / PROGRAM / OPS
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -121,7 +121,10 @@ release manifest شامل محصول، feature، backend، target و محدود�
 - روش بازگشت کم‌خطر یا forward-fix پیش از تغییر ثبت شود.
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
-## Completion record
+## سابقهٔ ثبت اولیه — ۶ سپتامبر ۲۰۲۶
+
+این ثبت برای تاریخچه حفظ شده است. وضعیت جاری در Completion record پایین آمده است.
+
 - Started at: 2026-09-06
 - Completed at: 2026-09-06
 - Changed files: docs/evidence/P10-PROGRAM-OPS-012/summary.md
@@ -130,3 +133,11 @@ release manifest شامل محصول، feature، backend، target و محدود�
 - Evidence paths: docs/evidence/P10-PROGRAM-OPS-012/summary.md
 - Remaining risks/blockers: None
 - Final status: DONE
+
+## Completion record
+
+- Status reviewed at: 2026-12-30
+- Scope: تطبیق مستندات و شواهد انتشار موجود.
+- Evidence: [بررسی محلی و origin](../evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
+- Remaining blocker: submission کانال اول (`P10-BUSINESS-BIZ-011`) منتظر تأیید است. پذیرش نیاز به release manifest قابل تطبیق با build/SKU و مدرک تحویل RC به کانال دارد.
+- Final status: TODO

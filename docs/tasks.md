@@ -7,7 +7,9 @@
 - سه خانواده محصول: Theme مستقل، Plugin مستقل با UI عمومی روی قالب دیگر، کلاینت‌های Android/iOS/Desktop/Web/PWA مستقل. WooCommerce طبق پاسخ مالک محصول مجاز است.
 - حق خرید، محتوای بسته و toggle جدا هستند؛ App Builder از هر دو میزبان مستقل عرضه و هدف‌های آن جداگانه مجاز می‌شوند.
 - DONEهای قبلی تاریخچه‌اند؛ انطباق جدید باید در کارت‌های جبرانی ثابت شود. به‌ویژه QA020 و ADR001 فاز چهار، شواهد ناقص/متناقض دارند و مجوز Gate جدید نیستند.
-- **وضعیت فعلی صف:** زنجیرهٔ P00 در ۲۷ اکتبر ۲۰۲۶ با گواهی خروج P00 بسته شد. وضعیت مانع حذف و محدودیت آزمایش‌های ساختگی در بخش تاریخی ۱۸ اکتبر ثبت شده است. `P03-QA-REVIEW-023` با Evidence تکمیل شده است. در بازبینی ۲۶ دسامبر ۲۰۲۶، ده کارت فاز ۰۳ از جمله `P03-QA-MANUAL-027` و `P03-MANIFEST-GATE-022` به `TODO` برگشتند. اعتبارسنجی Manifest، QA واقعی و شواهد ارتقای Android برای ارزیابی دوبارهٔ گیت باز هستند. [شواهد](evidence/P02-P03-STATUS-AUDIT-20261226/summary.md). `P11-ANDROID-DISC-001` تا PASS شدن Gateهای P03، P05 و P08 در `TODO` می‌ماند.
+- **وضعیت فعلی صف — ۳۰ دسامبر ۲۰۲۶:** گیت‌های P00، P02، P03، P04، P06، P07 A/B، P08 و P09 طبق شواهد ثبت‌شده `PASS` هستند. P01 در سطح baseline/routing بسته شده است. در P05، گیت Core/زرین‌پال `PASS` است و گیت‌های مستقل دیجی‌پی، اسنپ‌پی و SEP بازند. پذیرش P08 به RC وردپرس محدود است و Spring عملیاتی در P15 بررسی می‌شود. [تصمیم‌ها و محدودهٔ گیت‌ها](MASTER_IMPLEMENTATION_CHECKLIST_FA.md) · [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
+- **صف و انتشار:** ۵۰۹ کارت فازی `DONE`، ۲۱۳ `TODO`، ۱۴ `AWAITING_MANUAL_QA` و ۱ `BLOCKED`. هیچ ردیف `READY` وجود ندارد. گیت تجاری `P10-BUSINESS-GATE-018` منتظر تأیید است. انتشار محدود `012` و انتشار پایدار `019` در `TODO` هستند. [شواهد تطبیق انتشار](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
+- **نامزد شروع بعدی:** سه گیت پیش‌نیاز `P11-ANDROID-DISC-001` پاس شده‌اند. تعیین اندازهٔ کارت و مشخص شدن مسئول بررسی موجودی package/signing/store در حساب انتشار، شرط ارتقای آن به `READY` است. این کارت همچنان `TODO` است.
 - ترتیب فازها اولویت اجراست؛ dependencyهای شروع iOS/Desktop/LMS/Clinic به محصول نامرتبط وابسته نیستند. فروش هر ترکیب محصول/فیچر/backend/پلتفرم فقط پس از Gate همان ترکیب؛ fixture یا mock خروجی قابل فروش نیست.
 - P04 فقط kernel/میزبان/SKU و قرارداد آزمایشی Builder را آماده می‌کند. build واقعی Android/Web/PWA در P12 و تکمیل iOS/Desktop در P16/P17 است. Gate پایه P04 به آینده وابسته نمی‌شود.
 
@@ -483,6 +485,8 @@
 
 ### P05 — Payment Platform، زرین‌پال، BNPL و بانک مستقیم
 
+گیت `024` برای هسته و زرین‌پال پاس شده است. برای `025`، مدرک رسمی قرارداد دیجی‌پی در `P05-PAYMENT-MANUAL-015` نیز لازم است. گیت‌های مستقل `025` تا `027` تا رفع پیش‌نیازهای بیرونی باز می‌مانند. [شواهد](evidence/P05-PAYMENT-GATE-024/summary.md)
+
 | Status | Task ID | Owner | Depends on | کارت |
 |---|---|---|---|---|
 | DONE | P05-PAYMENT-ADR-001 | BOTH | P04-WORDPRESS-GATE-037 | [P05-PAYMENT-ADR-001](tasks/P05-PAYMENT-ADR-001.md) |
@@ -629,6 +633,8 @@
 
 ### P10 — انتشار محدود WordPress/PWA، Marketplace و Partner Pilot
 
+ثبت DONE برای مستندات پوسته (`004`) و آماده‌سازی دمو (`008`) به خروجی همان کارت محدود است. تصمیم قیمت‌گذاری (`003`) و ویدئو (`007`) بازند. کارت‌های انتشار `012` و `019` به ترتیب منتظر تأیید submission (`011`) و گیت فروش (`018`) و شواهد اجرای انتشار هستند. [مدرک تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
+
 > [!IMPORTANT]
 > **شرط لازم پیش از شروع (Business Traceability):**
 > تمامی مستندات موجود در پوشه `docs/business/` (شامل قیمت‌گذاری، لیست پارتنرها و قوانین مارکت‌پلیس) باید توسط مالک محصول بازبینی شده و از حالت Baseline/R&D به حالت **عملیاتی (Operational)** تغییر یابند.
@@ -647,7 +653,7 @@
 | DONE | P10-CI-OPS-009 | BOTH | P10-BUSINESS-OPS-008 | [P10-CI-OPS-009](tasks/P10-CI-OPS-009.md) |
 | AWAITING_MANUAL_QA | P10-BUSINESS-OPS-010 | HUMAN | P10-CI-OPS-009 | [P10-BUSINESS-OPS-010](tasks/P10-BUSINESS-OPS-010.md) |
 | AWAITING_MANUAL_QA | P10-BUSINESS-BIZ-011 | HUMAN/EXTERNAL | P10-BUSINESS-OPS-010 | [P10-BUSINESS-BIZ-011](tasks/P10-BUSINESS-BIZ-011.md) |
-| DONE | P10-PROGRAM-OPS-012 | BOTH | P10-BUSINESS-BIZ-011 | [P10-PROGRAM-OPS-012](tasks/P10-PROGRAM-OPS-012.md) |
+| TODO | P10-PROGRAM-OPS-012 | BOTH | P10-BUSINESS-BIZ-011 | [P10-PROGRAM-OPS-012](tasks/P10-PROGRAM-OPS-012.md) |
 | AWAITING_MANUAL_QA | P10-BUSINESS-BIZ-013 | HUMAN | P10-PROGRAM-OPS-012 | [P10-BUSINESS-BIZ-013](tasks/P10-BUSINESS-BIZ-013.md) |
 | AWAITING_MANUAL_QA | P10-OBSERVABILITY-BIZ-014 | HUMAN | P10-BUSINESS-BIZ-013 | [P10-OBSERVABILITY-BIZ-014](tasks/P10-OBSERVABILITY-BIZ-014.md) |
 | AWAITING_MANUAL_QA | P10-BUSINESS-EXPERIMENT-015 | HUMAN | P10-OBSERVABILITY-BIZ-014 | [P10-BUSINESS-EXPERIMENT-015](tasks/P10-BUSINESS-EXPERIMENT-015.md) |
@@ -656,7 +662,7 @@
 | AWAITING_MANUAL_QA | P10-BUSINESS-GATE-018 | HUMAN | P10-BUSINESS-BIZ-017 | [P10-BUSINESS-GATE-018](tasks/P10-BUSINESS-GATE-018.md) |
 | TODO | P10-RELEASE-SEC-020 | BOTH | P10-BUSINESS-GATE-018 | [P10-RELEASE-SEC-020](tasks/P10-RELEASE-SEC-020.md) |
 | TODO | P10-RELEASE-SEC-021 | BOTH | P10-RELEASE-SEC-020 | [P10-RELEASE-SEC-021](tasks/P10-RELEASE-SEC-021.md) |
-| DONE | P10-PROGRAM-OPS-019 | BOTH | P10-BUSINESS-GATE-018 | [P10-PROGRAM-OPS-019](tasks/P10-PROGRAM-OPS-019.md) |
+| TODO | P10-PROGRAM-OPS-019 | BOTH | P10-BUSINESS-GATE-018 | [P10-PROGRAM-OPS-019](tasks/P10-PROGRAM-OPS-019.md) |
 | AWAITING_MANUAL_QA | P10-PWA-A11Y-022 | BOTH | P09-QA-GATE-018 | [P10-PWA-A11Y-022](tasks/P10-PWA-A11Y-022.md) |
 | DONE | P10-PWA-BUILD-023 | AI | P09-QA-GATE-018 | [P10-PWA-BUILD-023](tasks/P10-PWA-BUILD-023.md) |
 | AWAITING_MANUAL_QA | P10-PWA-SEC-024 | BOTH | P09-QA-GATE-018 | [P10-PWA-SEC-024](tasks/P10-PWA-SEC-024.md) |

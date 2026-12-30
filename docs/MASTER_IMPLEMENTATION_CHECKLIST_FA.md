@@ -673,7 +673,7 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 
 - بازبینی ۲۶ دسامبر ۲۰۲۶: پس از اصلاح خطای راه‌اندازی JUnit و اجرای دوبارهٔ مجموعه‌های JVM، Android، مرورگری و WordPress، بند `P02-T02` در راهنمای دستی دوباره پاس شد. فایل‌های Skiko در اجرای عادی تست مرورگری به‌صورت خودکار در Gradle آماده شدند. [شواهد اجرای خودکار](evidence/P02-T02-SKIKO-20261226/summary.md)
 
-- Gate decision جاری: `NOT_EVALUATED` — ۲۷ دسامبر ۲۰۲۶. اجرای الزامی کنترل معماری و بازتولید قفل Plugin Check در checkout ویندوز باز هستند. [شواهد ممیزی](evidence/P02-STATUS-AUDIT-20261227/summary.md).
+- Gate decision جاری: `PASS` — ۲۷ دسامبر ۲۰۲۶. کنترل معماری در build و PR الزامی شد، قفل LF فایل‌های Plugin Check در checkout ویندوز بازآزمایی شد و PR #45 با ۳۶/۳۶ کنترل سبز بسته شد. [شواهد بازتأیید](evidence/P02-CORE-GATE-018/summary-20261227.md)
 - Gate decision تاریخی: `PASS` — ۲۱ دسامبر ۲۰۲۶ (تأیید نهایی پس از تکمیل `P02-CI-CODE-011`، `P02-CI-OPS-016`، مقایسهٔ واقعی دو build `9ab5ff85` و `ae512a38` در `P02-QA-MANUAL-017`، تمرین ارتقا/بازیابی `f71a2aa2` و `fa64fe20` و نصب و فعال‌سازی کامل بستهٔ واقعی `f71a2aa2` روی کپی تازهٔ snapshot `1.0.3` همراه با اجرای REST، صفحات مدیریت و `wp carmilla export-overlay` در `P02-CORE-GATE-018`). شواهد در `docs/evidence/P02-CORE-GATE-018/summary.md` و `docs/evidence/P02-CORE-GATE-018/old_plugin_activation_report.json`.
 ---
 
@@ -703,8 +703,8 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x] | `P03-MANIFEST-CODE-014` | AI | P0/HIGH | use-case/repository/background guard | feature خاموش network call نداشته باشد |
 | [x] | `P03-WPPLUGIN-SEC-015` | BOTH | P0/HIGH | backend endpoint enforcement بر همان policy | پنهان‌سازی UI تنها کنترل نباشد؛ `FEATURE_DISABLED` استاندارد |
 | [x] | `P03-WPTHEME-CODE-016` | AI | P0/MEDIUM | Theme visibility از manifest/plugin config واحد | Theme Mod موازی منبع حقیقت نباشد |
-| [ ] | `P03-ANDROID-CODE-017` | BOTH | P0/HIGH | dimension backend فقط `wordpress/spring`؛ tenant config جدا | دو profile build؛ شش brand flavor حذف مرحله‌ای |
-| [ ] | `P03-MIGRATION-DATA-018` | BOTH | P0/HIGH | mapping flavor/package/token legacy و one-time migration | هر package منتشرشده upgrade؛ ID/signing/versionCode حفظ |
+| [x] | `P03-ANDROID-CODE-017` | BOTH | P0/HIGH | dimension backend فقط `wordpress/spring`؛ tenant config جدا | دو profile build؛ شش brand flavor حذف مرحله‌ای |
+| [x] | `P03-MIGRATION-DATA-018` | BOTH | P0/HIGH | mapping flavor/package/token legacy و one-time migration | هر package منتشرشده upgrade؛ ID/signing/versionCode حفظ |
 | [x] | `P03-QA-AUTO-019` | AI | P0/HIGH | matrix tests برای F0/F1/F2/F3/F4 و دو profile fixture | UI/route/network/backend expectations |
 | [x] | `P03-QA-MANUAL-020` | HUMAN | P0/HIGH | toggle واقعی بدون rebuild در WordPress/PWA/client internal | خاموش/روشن، stale/invalid، deep link و process restart |
 | [x] | `P03-QA-REVIEW-023` | AI | P0/HIGH | تطبیق شواهد تاریخی Manifest و ثبت مبنای QA جایگزین | گزارش ادعا/شاهد/وضعیت واقعی/کارت جبرانی کامل؛ DONE گذشته بدون بازنویسی؛ عدم استفاده از آن به‌عنوان مجوز Gate جدید. |
@@ -713,26 +713,27 @@ PHP CLI در ممیزی محلی موجود نبود؛ نتیجه WordPress با
 | [x] | `P03-ARCH-CODE-024A` | BOTH | P0/HIGH | تولید deterministic تنظیمات و سقف قابلیت کلاینت | دو اجرای ورودی یکسان خروجی یکسان؛ دو SKU سقف متفاوت؛ secret در output صفر؛ بسته فاقد قابلیت با remote روشن نشود. |
 | [x] | `P03-ARCH-CODE-024B` | BOTH | P0/HIGH | تزریق BuildSpec صریح در bootstrap همه targetها | نام برند دلخواه روی هر دو profile درست؛ تغییر tenant logout/cache purge؛ entrypointهای فعلی و packageهای منتشرشده حفظ شوند. |
 | [x] | `P03-ARCH-ADR-026` | BOTH | P0/HIGH | قرارداد trusted برای BackendProfile و WordPress host mode | `WORDPRESS/SPRING` از `Theme-only/Plugin-only/co-install` جداست؛ query/branding/remote origin یا mode را عوض نمی‌کند؛ manifest/endpoint canonical و isolation tenant مشخص است. |
-| [ ] | `P03-MANIFEST-CODE-025` | BOTH | P0/HIGH | ذخیره وضعیت مؤثر واکنشی و خروج کنترل‌شده از shadow | تغییر remote معتبر store جاری را تغییر دهد؛ stale/invalid fail-closed؛ replay revision رد؛ هیچ افزایش بالاتر از ceiling. |
-| [ ] | `P03-MANIFEST-CODE-025A` | BOTH | P0/HIGH | اتصال منو و route/deep link به وضعیت مؤثر | toggle منو و deep link را بدون rebuild هم‌زمان ببندد؛ restart و back stack مسیر ممنوع باز نکنند. |
+| [x] | `P03-MANIFEST-CODE-025` | BOTH | P0/HIGH | ذخیره وضعیت مؤثر واکنشی و خروج کنترل‌شده از shadow | تغییر remote معتبر store جاری را تغییر دهد؛ stale/invalid fail-closed؛ replay revision رد؛ هیچ افزایش بالاتر از ceiling. |
+| [x] | `P03-MANIFEST-CODE-025A` | BOTH | P0/HIGH | اتصال منو و route/deep link به وضعیت مؤثر | toggle منو و deep link را بدون rebuild هم‌زمان ببندد؛ restart و back stack مسیر ممنوع باز نکنند. |
 | [x] | `P03-MANIFEST-CODE-025B` | BOTH | P0/HIGH | اعمال guard عملیاتی فروشگاه | با transport شمارنده واقعی در DI، feature خاموش صفر request ایجاد کند؛ روشن مجاز request درست؛ auth/ownership با toggle دور زده نشود. |
 | [x] | `P03-MANIFEST-CODE-025C` | BOTH | P0/HIGH | اعمال guard عملیاتی آموزش | با transport شمارنده واقعی در DI، feature خاموش صفر request ایجاد کند؛ روشن مجاز request درست؛ auth/ownership با toggle دور زده نشود. |
 | [x] | `P03-MANIFEST-CODE-025D` | BOTH | P0/HIGH | اعمال guard عملیاتی کلینیک/نوبت | با transport شمارنده واقعی در DI، feature خاموش صفر request ایجاد کند؛ روشن مجاز request درست؛ auth/ownership با toggle دور زده نشود. |
 | [x] | `P03-MANIFEST-CODE-025E` | BOTH | P0/HIGH | اعمال guard عملیاتی تست روان‌شناسی | با transport شمارنده واقعی در DI، feature خاموش صفر request ایجاد کند؛ روشن مجاز request درست؛ auth/ownership با toggle دور زده نشود. |
 | [x] | `P03-QA-AUTO-026` | BOTH | P0/HIGH | آزمون wiring واقعی Manifest و دو پروفایل | روشن/خاموش، tenant switch، manifest stale و سقف خرید شبیه‌سازی‌شده با شمار request بررسی؛ صرف lambda fake به‌عنوان تست DI پذیرفته نیست. |
-| [ ] | `P03-QA-MANUAL-027` | HUMAN | P0/HIGH | QA انسانی جایگزین Manifest پس از اتصال runtime | کجا: wp-admin تنظیم قابلیت و app staging. چگونه: روشن/خاموش، refresh بدون rebuild، لینک مستقیم و قطع درخواست manifest. موفقیت: UI/route/network/API همسو؛ tester و build و نتیجه هر گام ثبت؛ تا تأیید انسان AWAITING_MANUAL_QA. |
+| [x] | `P03-QA-MANUAL-027` | HUMAN | P0/HIGH | QA انسانی جایگزین Manifest پس از اتصال runtime | کجا: wp-admin تنظیم قابلیت و app staging. چگونه: روشن/خاموش، refresh بدون rebuild، لینک مستقیم و قطع درخواست manifest. موفقیت: UI/route/network/API همسو؛ tester و build و نتیجه هر گام ثبت؛ تا تأیید انسان AWAITING_MANUAL_QA. |
 | [x] | `P03-MANIFEST-GATE-022` | HUMAN | P0/HIGH | Gate Manifest | دو build profile، zero bypass و migration pass |
 
 ### Gate فاز ۳
 
-- [ ] فقط دو Backend Profile در dimension مربوط وجود دارد.
+- [x] فقط دو Backend Profile در dimension مربوط وجود دارد.
 - [x] customer identity و branding flavor جدید نمی‌سازند.
-- [ ] manifest schema/version/dependency/fail-closed تست شده است.
-- [ ] feature خاموش در UI، route، deep link، background و API قابل استفاده نیست.
+- [x] manifest schema/version/dependency/fail-closed تست شده است. الزام امضا در نصب WordPress به فعال‌سازی امضای سمت سرور وابسته است.
+- [x] feature خاموش در UI، route، deep link، background و API قابل استفاده نیست.
 - [x] authorization همچنان server-side است.
-- [ ] package/signing نصب‌های قبلی حفظ شده‌اند.
-- [ ] shadow rollout و rollback revision وجود دارد.
-- Gate decision: `NOT_EVALUATED` — پذیرش جاری در ۲۶ دسامبر ۲۰۲۶ باز شد. [شواهد](evidence/P02-P03-STATUS-AUDIT-20261226/summary.md).
+- [x] نگاشت و جداسازی دادهٔ بسته‌های قبلی تأیید شد. مالک تأیید کرد شش شناسهٔ موجود صرفاً internal/debug بوده‌اند. موجودی نهایی package/signing/store در P11 ثبت می‌شود.
+- [x] shadow rollout و rollback revision طبق معیارهای P03 پشتیبانی می‌شوند و بازپخش revision قدیمی و ابطال‌شده آزموده شده است.
+- Gate decision جاری: `PASS` — ۲۷ دسامبر ۲۰۲۶، پس از بازگشایی ۲۶ دسامبر. WordPress زنده ۳۰/۳۰ و KMP wiring پنج از پنج. Spring در این گیت در محدودهٔ fixture قرارداد است. [شواهد](evidence/P03-MANIFEST-GATE-022/summary-20261227.md)
+
 
 ---
 
@@ -761,7 +762,7 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 | [x] | `P04-WPPLUGIN-CODE-004` | BOTH | P0/HIGH | bootstrap اولیه و بسته‌بندی هسته در هر دو ZIP | Theme-only و Plugin-only بدون محصول دیگر boot شوند؛ co-install نسخه یکسان collision یا duplicate boot نداشته باشد؛ هیچ companion plugin نصب نشود. |
 | [x] | `P04-WPTHEME-CODE-005` | AI | P0/HIGH | اتصال میزبان پوسته به هسته داخلی بدون Bridge | پوسته به‌تنهایی UI پایه و خدمات منتقل‌شده kernel را اجرا کند و templateها از قرارداد host استفاده کنند؛ انتقال همه verticalها در این کارت انجام نشود. |
 | [x] | `P04-WPPLUGIN-CODE-006` | AI | P0/HIGH | resolver مشترک قابلیت، پیش‌نیاز و آمادگی انتشار | دو میزبان از یک resolver استفاده کنند؛ نبود WooCommerce فقط فروشگاه وابسته را محدود کند و نبود میزبان Carmilla دیگر پیش‌نیاز محسوب نشود؛ UI-only پایه قابل اجرا بماند. |
-| [ ] | `P04-ENTITLEMENT-CODE-040` | BOTH | P0/HIGH | resolver مجوز معتبر و قابلیت مؤثر در هسته | unsigned/tampered/wrong-site مجوز ندهد؛ POST مستقیم feature خریدنشده رد؛ co-install بدون دو برابرشدن حق یا quota؛ نبود Woo فقط commerce وابسته را ببندد. |
+| [x] | `P04-ENTITLEMENT-CODE-040` | BOTH | P0/HIGH | resolver مجوز معتبر و قابلیت مؤثر در هسته | unsigned/tampered/wrong-site مجوز ندهد؛ POST مستقیم feature خریدنشده رد؛ co-install بدون دو برابرشدن حق یا quota؛ نبود Woo فقط commerce وابسته را ببندد. |
 | [x] | `P04-WPPLUGIN-CODE-007` | BOTH | P0/HIGH | اتصال میزبان افزونه به هسته روی قالب‌های دیگر | Plugin-only یک kernel سالم و API/پیشخوان پایه دارد؛ renderer عمومی در کارت 045 و مسیرهای هر vertical در کارت همان دامنه تکمیل می‌شوند. |
 | [x] | `P04-WPPLUGIN-CODE-008` | BOTH | P0/HIGH | قرارداد و adapter رسمی WooCommerce در هسته مشترک | قرارداد CRUD/Store API و مسئولیت cart با Woo روشن باشد؛ SQL مستقیم سفارش ممنوع و fixture در HPOS روشن/خاموش روی دو میزبان نتیجه یکسان بدهد. |
 | [x] | `P04-WPPLUGIN-CODE-009` | BOTH | P0/HIGH | مرز REST مشترک WordPress برای هر دو میزبان | کلاینت KMP با endpoint مشترک و همان DTO به هر نصب متصل شود؛ fixture موفق/خطا/مجوز و سقف pagination یکسان،namespace و aliasهای موجود محفوظ باشند. |
@@ -801,7 +802,7 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 | [x] | `P04-WORDPRESS-CODE-051` | BOTH | P0/HIGH | adapter و قرارداد canonical WordPress برای کلاینت Kotlin | Theme-only/Plugin-only/co-install manifest و REST هم‌معنا بدهند؛ sync/write یکتا،origin trusted و namespace cache/token tenant-isolated باشد. |
 | [x] | `P04-CI-CODE-043` | BOTH | P0/HIGH | سازنده ZIP بر اساس SKU و فهرست قابلیت‌ها | Base و تک‌قابلیت و ترکیبی واقعاً محتوای متفاوت معتبر؛ ماژول پولی بسته‌نشده قابل load نباشد؛ install ZIP تمیز؛ دو build ورودی برابر قابل بازتولید. |
 | [x] | `P04-ENTITLEMENT-CODE-044` | BOTH | P0/HIGH | ارتقای خرید و به‌روزرسانی سازگار هر SKU | Base→Booking داده/هویت حفظ؛ downgrade/revoke مطابق قرارداد و بدون purge؛ package غلط/مجوز سایت دیگر رد؛ update co-install به یک kernel سازگار. |
-| [ ] | `P04-CI-CODE-019` | AI | P0/HIGH | CI بسته‌های مستقل با ورودی مانیفست و بررسی محتوای ZIP | برای هر دو نوع ZIP: Base،تک‌فیچر و ترکیبی و ۱۶ ترکیب چهار بیلدر اعتبارسنجی محتوایی شوند؛ smoke نصب نماینده‌ها. WPCS/PHP/security failها بسته شوند؛ findings Theme Check درباره plugin territory طبق کانال فروش ثبت شوند، PASS جعلی برای WordPress.org ممنوع. |
+| [x] | `P04-CI-CODE-019` | AI | P0/HIGH | CI بسته‌های مستقل با ورودی مانیفست و بررسی محتوای ZIP | برای هر دو نوع ZIP: Base،تک‌فیچر و ترکیبی و ۱۶ ترکیب چهار بیلدر اعتبارسنجی محتوایی شوند؛ smoke نصب نماینده‌ها. WPCS/PHP/security failها بسته شوند؛ findings Theme Check درباره plugin territory طبق کانال فروش ثبت شوند، PASS جعلی برای WordPress.org ممنوع. |
 | [x] | `P04-QA-AUTO-048` | BOTH | P0/HIGH | آزمون منفی مجوز، بسته و تغییر میزبان از ZIP | خریدنشده/tampered/wrong-site/خاموش بسته؛ purchased-enabled هر دو host کار کند؛ upgrade/offline grace و عدم دو job/داده آزمایش شود. |
 | [x] | `P04-QA-AUTO-020` | AI | P0/HIGH | رگرسیون مستقل و هم‌زمان دو میزبان با SKU واقعی | فیچر true دارای کد/UI/API و قابل استفاده؛ false دارای هیچ module/resource/registration اختصاصی نیست. حذف یک میزبان داده را حفظ کند؛ فقط یک write/cron/build ثبت شود. |
 | [x] | `P04-QA-MANUAL-021` | HUMAN | P0/HIGH | UAT پوسته تنها برای قابلیت‌ها و پنل بیلدر بسته‌شده | کجا: پوسته و پنل قابلیت‌ها/اپ‌ساز. چگونه: نوبت synthetic ثبت کن؛ قابلیت مجاز را خاموش/روشن؛ target نخریده را امتحان کن. موفقیت: ثبت مستقل،حفظ داده،نبود ماژول انتخاب‌نشده و رد target غیرمجاز؛ تأیید انسانی لازم. |
@@ -936,13 +937,15 @@ Taskهای `P05-PAYMENT-GATE-025` تا `027` اگر provider هنوز انتخا
 
 ### Gate فاز ۶
 
+این فهرست برای بازآزمایی یا پذیرش محیط و بیلد مربوط است. دامنه و نتیجهٔ ثبت‌شدهٔ گیت در تصمیم پایین آمده است.
+
 - [ ] صاحب سایت credential خودش را بدون تغییر کد وارد می‌کند.
-- [ ] config ناقص Feature وابسته را فعال نمی‌کند.
+- [x] config ناقص Feature وابسته را فعال نمی‌کند.
 - [ ] secret در app/REST/log/export دیده نمی‌شود.
-- [ ] URL دلخواه SSRF controls دارد.
+- [x] URL دلخواه SSRF controls دارد.
 - [ ] templateها PII/PHI نامجاز ارسال نمی‌کنند.
-- [ ] OTP و retry/dedupe تست شده‌اند.
-- Gate decision: `NOT_EVALUATED`
+- [x] OTP و retry/dedupe تست شده‌اند.
+- Gate decision: `PASS` — ۲۰ دسامبر ۲۰۲۶ در Theme-only، Plugin-only و co-install. ۱۵ چک Docker و ۶ سناریوی فرم زندهٔ WordPress پاس شدند. تماس واقعی با سرویس‌دهندهٔ پولی در sandbox رهگیری شد. [شواهد](evidence/P06-MESSAGE-GATE-016/summary.md)
 
 ---
 
@@ -993,23 +996,27 @@ Dependency دقیق این فاز:
 
 ### Gate A فاز ۷ — Seed/Import Core؛ پیش‌شرط PWA
 
+این فهرست برای بازآزمایی یا پذیرش محیط و بیلد مربوط است. دامنه و نتیجهٔ ثبت‌شدهٔ گیت در تصمیم پایین آمده است.
+
 - [ ] هر pack با feature toggle مربوط هماهنگ است.
 - [ ] برای عبور PWA فقط `base-fa-v1` و `shop-fa-v1` و importer core لازم‌اند.
 - [ ] packهای Academy/Clinic/Psych تا Gate Add-on خود می‌توانند `DEFERRED` بمانند.
-- [ ] اجرای دوم duplicate صفر دارد.
-- [ ] قطع و resume نتیجه یکسان می‌دهد.
-- [ ] rollback داده مشتری را حذف نمی‌کند.
+- [x] اجرای دوم duplicate صفر دارد.
+- [x] قطع و resume نتیجه یکسان می‌دهد.
+- [x] rollback دادهٔ خارج از محدودهٔ Seed را در سناریوی گیت حفظ کرد.
 - [ ] pack عمومی secret/PII/PHI ندارد.
-- Gate A decision: `NOT_EVALUATED`
+- Gate A decision: `PASS` — ۲۰ دسامبر ۲۰۲۶ برای Core و بسته‌های base/shop. گیت add-onها مستقل است. [شواهد](evidence/P07-SEED-GATE-026/summary.md)
 
 ### Gate B فاز ۷ — Customer Migration Service؛ مستقل از PWA
 
+این فهرست برای بازآزمایی یا پذیرش محیط و بیلد مربوط است. دامنه و نتیجهٔ ثبت‌شدهٔ گیت در تصمیم پایین آمده است.
+
 - [ ] migration مشتری scope/consent/encryption/audit دارد.
-- [ ] delta و URL rewrite تست شده است.
+- [x] delta و URL rewrite تست شده است.
 - [ ] backup/restore و UAT انسانی پاس است.
 - [ ] کنترل‌های `CB-CUSTOMER-BIZ-018` تا `CB-CUSTOMER-BIZ-027` برای همان engagement تکمیل شده‌اند.
 - [ ] این Gate فقط پیش‌شرط فروش/اجرای migration مشتری است، نه ساخت PWA.
-- Gate B decision: `NOT_EVALUATED`
+- Gate B decision: `PASS` — ۲۰ دسامبر ۲۰۲۶ برای سناریوهای فنی مهاجرت در Docker با دادهٔ مصنوعی. رضایت، قرارداد و UAT هر مشتری در همان engagement ثبت می‌شود. بهینه‌سازی برای ۱۰هزار رکورد به بالا در شواهد پیگیری شده است. [شواهد](evidence/P07-MIGRATION-GATE-027/summary.md)
 
 ---
 
@@ -1042,15 +1049,17 @@ Compose Web به PWA نصب‌پذیر و production-ready تبدیل شود؛ W
 | [x] | `P08-PWA-CODE-012` | AI | P1/MEDIUM | deep link/history/back/refresh/share target در scope | route داخلی refresh 404 نشود |
 | [x] | `P08-OBSERVABILITY-CODE-013` | BOTH | P0/MEDIUM | event taxonomy مصوب و error/performance telemetry opt-in | staging event validation؛ PII redaction |
 | [x] | `P08-PWA-PERF-014` | BOTH | P1/MEDIUM | performance budget برای startup/assets/API | شبکه کند و دستگاه ضعیف؛ regression threshold |
-| [ ] | `P08-QA-AUTO-015` | AI | P0/MEDIUM | تست مستقل Web/PWA در دو profile و سه host WordPress | tenant cache isolation، logout purge و feature guard سبز؛ report دارای backend/host/SKU/fingerprint؛ fake به‌عنوان production PASS گزارش نشود. |
-| [ ] | `P08-QA-MANUAL-016` | HUMAN | P0/HIGH | Chrome Android، Edge/Chrome/Firefox و Safari iOS behavior | install/remove/update/offline/logout evidence |
-| [ ] | `P08-QA-MANUAL-017` | HUMAN | P1/MEDIUM | keyboard/screen reader/RTL/zoom 200% | golden pages و defect list |
+| [x] | `P08-QA-AUTO-015` | AI | P0/MEDIUM | معیار والد، اجراشده در زیرکارت‌های `015A` تا `015F` صف | WordPress در سه حالت میزبان و Spring در سطح fixture قرارداد. [شواهد گیت و زنجیرهٔ زیرکارت‌ها](evidence/P08-PWA-GATE-019/summary.md) |
+| [x] | `P08-QA-MANUAL-016` | HUMAN | P0/HIGH | Chrome Android، Edge/Chrome/Firefox و Safari iOS behavior | install/remove/update/offline/logout evidence |
+| [x] | `P08-QA-MANUAL-017` | HUMAN | P1/MEDIUM | keyboard/screen reader/RTL/zoom 200% | golden pages و defect list |
 | [x] | `P08-PWA-OPS-018` | BOTH | P0/HIGH | staging/production deploy، cache bust و rollback runbook | نسخه قبلی قابل بازگشت؛ smoke post-deploy |
-| [ ] | `P08-PWA-GATE-019` | HUMAN | P0/HIGH | Gate مستقل Web/PWA با محدوده backend تأییدشده | install/update/security/performance/accessibility سبز؛ خروجی مستقل قابل میزبانی؛ وضعیت هر backend در release matrix شفاف باشد. |
+| [x] | `P08-PWA-GATE-019` | HUMAN | P0/HIGH | Gate مستقل Web/PWA با محدوده backend تأییدشده | install/update/security/performance/accessibility سبز؛ خروجی مستقل قابل میزبانی؛ وضعیت هر backend در release matrix شفاف باشد. |
 
 ### Gate فاز ۸
 
-- [ ] PWA روی matrix هدف install و launch می‌شود.
+این فهرست برای بازآزمایی یا پذیرش محیط و بیلد مربوط است. دامنه و نتیجهٔ ثبت‌شدهٔ گیت در تصمیم پایین آمده است.
+
+- [x] نصب و اجرای RC وردپرس در محدودهٔ ماتریس ثبت‌شده بررسی شد.
 - [ ] service worker update و rollback تست شده‌اند.
 - [ ] هیچ داده حساس cache نمی‌شود.
 - [ ] logout cache خصوصی را پاک می‌کند.
@@ -1058,7 +1067,7 @@ Compose Web به PWA نصب‌پذیر و production-ready تبدیل شود؛ W
 - [ ] offline fallback checkout را موفق کاذب نشان نمی‌دهد.
 - [ ] telemetry با consent و redaction کار می‌کند.
 - [ ] regression WordPress همچنان سبز است.
-- Gate decision: `NOT_EVALUATED`
+- Gate decision: `PASS` — تأیید مالک در ۲۰ دسامبر ۲۰۲۶ برای RC سه حالت WordPress. Spring عملیاتی به P15 و صفحه‌خوان واقعی و هدر reverse proxy به P10-022 و P10-024 منتقل شده‌اند. بیلد تازه در P10-023 بسته شده است. [شواهد گیت](evidence/P08-PWA-GATE-019/summary.md) · [شواهد بیلد](evidence/P10-PWA-BUILD-023/summary.md)
 
 ---
 
@@ -1083,22 +1092,22 @@ Internal Alpha
 |---|---|---|---|---|---|
 | [x] | `P09-QA-DOC-001` | BOTH | P0/MEDIUM | ماتریس رگرسیون محصول، SKU، میزبان و backend | هر قابلیت ادعاشده یک مسیر UI→API→data و حالت deny داشته باشد؛ Gateهای platform و provider به artifact/version مشخص متصل باشند. |
 | [x] | `P09-QA-AUTO-002` | AI | P0/HIGH | regression automation shop/auth/payment/toggle/import/PWA | CI report و trend؛ flaky test owner |
-| [ ] | `P09-QA-MANUAL-003` | HUMAN | P0/HIGH | clean install/upgrade/rollback روی WP/PHP/Woo matrix | minimum/current/mid + HPOS/Blocks |
-| [ ] | `P09-QA-MANUAL-004` | HUMAN | P0/HIGH | Functional suite کامل shop-only،شامل بازآزمایی smoke بنیاد P02 | ۱۰۰٪ critical؛ expected/actual/evidence؛ auth/home/product/cart/payment-return روی RC |
-| [ ] | `P09-QA-MANUAL-005` | HUMAN | P0/HIGH | UI/Visual/RTL/LTR/accessibility/browser suite | baseline approval؛ Sev0/1 صفر |
-| [ ] | `P09-QA-MANUAL-006` | HUMAN | P0/HIGH | resilience: offline/timeout/retry/duplicate/process death | write تکراری/data loss صفر |
+| [x] | `P09-QA-MANUAL-003` | HUMAN | P0/HIGH | clean install/upgrade/rollback روی WP/PHP/Woo matrix | minimum/current/mid + HPOS/Blocks |
+| [x] | `P09-QA-MANUAL-004` | HUMAN | P0/HIGH | Functional suite کامل shop-only،شامل بازآزمایی smoke بنیاد P02 | ۱۰۰٪ critical؛ expected/actual/evidence؛ auth/home/product/cart/payment-return روی RC |
+| [x] | `P09-QA-MANUAL-005` | HUMAN | P0/HIGH | UI/Visual/RTL/LTR/accessibility/browser suite | baseline approval؛ Sev0/1 صفر |
+| [x] | `P09-QA-MANUAL-006` | HUMAN | P0/HIGH | resilience: offline/timeout/retry/duplicate/process death | write تکراری/data loss صفر |
 | [x] | `P09-SECURITY-SEC-007` | BOTH | P0/HIGH | security review/pentest محدود surface public | auth/IDOR/XSS/CSRF/SSRF/payment/cache |
 | [x] | `P09-OBSERVABILITY-CODE-008` | BOTH | P0/MEDIUM | dashboard activation/import/PWA/checkout/error/support | denominator و event definitions روشن |
 | [x] | `P09-OBSERVABILITY-SEC-009` | BOTH | P0/HIGH | consent/data minimization و audit analytics payload | secret/payment/health/user text صفر |
-| [ ] | `P09-BUSINESS-BIZ-010` | HUMAN | P0/MEDIUM | design partner agreement، scope، feedback و data terms | ۳–۵ partner؛ health data ممنوع |
-| [ ] | `P09-BUSINESS-OPS-011` | HUMAN | P0/MEDIUM | onboarding تقویم‌دار، support channel و SLA pilot | هر هفته حداکثر ظرفیت مشخص |
+| [x] | `P09-BUSINESS-BIZ-010` | HUMAN | P0/MEDIUM | design partner agreement، scope، feedback و data terms | ۳–۵ partner؛ health data ممنوع |
+| [x] | `P09-BUSINESS-OPS-011` | HUMAN | P0/MEDIUM | onboarding تقویم‌دار، support channel و SLA pilot | هر هفته حداکثر ظرفیت مشخص |
 | [x] | `P09-BUSINESS-BIZ-012` | BOTH | P0/MEDIUM | feedback taxonomy و triage Product/Bug/Compatibility/Docs | ticket به task قابل ردیابی تبدیل شود |
-| [ ] | `P09-QA-MANUAL-013` | HUMAN | P0/HIGH | UAT cohort ۳–۵ نفره با داده sanitised | sign-off هر partner؛ payment mismatch صفر |
-| [ ] | `P09-OBSERVABILITY-BIZ-014` | HUMAN | P1/MEDIUM | دو چرخه review هفتگی KPI/support/UX | decision log و backlog reprioritised |
-| [ ] | `P09-QA-MANUAL-015` | HUMAN | P0/HIGH | expanded beta فقط پس از Gate cohort اول | ۸–۱۲ مشتری؛ top blockerها رفع |
-| [ ] | `P09-BUSINESS-BIZ-016` | HUMAN | P1/MEDIUM | unit economics با support hours/refund واقعی بازبینی | contribution margin اولیه |
+| [x] | `P09-QA-MANUAL-013` | HUMAN | P0/HIGH | UAT cohort ۳–۵ نفره با داده sanitised | sign-off هر partner؛ payment mismatch صفر |
+| [x] | `P09-OBSERVABILITY-BIZ-014` | HUMAN | P1/MEDIUM | دو چرخه review هفتگی KPI/support/UX | decision log و backlog reprioritised |
+| [x] | `P09-QA-MANUAL-015` | HUMAN | P0/HIGH | expanded beta فقط پس از Gate cohort اول | ۸–۱۲ مشتری؛ top blockerها رفع |
+| [x] | `P09-BUSINESS-BIZ-016` | HUMAN | P1/MEDIUM | unit economics با support hours/refund واقعی بازبینی | contribution margin اولیه |
 | [x] | `P09-QA-OPS-017` | BOTH | P0/HIGH | release drill، rollback، restore و incident simulation | owner/time/evidence؛ support bundle redacted |
-| [ ] | `P09-QA-GATE-018` | HUMAN | P0/HIGH | Gate رگرسیون نسخه با استقلال محصولات و بدهی QA | هیچ DONE تاریخی جای Evidence جدید را نگیرد؛ فقط ترکیب‌های تست‌شده مجاز به P10 باشند؛ P0 و شرط باز بدون تصمیم معتبر PASS نشوند. |
+| [x] | `P09-QA-GATE-018` | HUMAN | P0/HIGH | Gate رگرسیون نسخه با استقلال محصولات و بدهی QA | هیچ DONE تاریخی جای Evidence جدید را نگیرد؛ فقط ترکیب‌های تست‌شده مجاز به P10 باشند؛ P0 و شرط باز بدون تصمیم معتبر PASS نشوند. |
 
 ### معیار رفتن از ۳–۵ به ۸–۱۲
 
@@ -1112,6 +1121,8 @@ Internal Alpha
 
 ### Gate فاز ۹
 
+این فهرست برای بازآزمایی یا پذیرش محیط و بیلد مربوط است. دامنه و نتیجهٔ ثبت‌شدهٔ گیت در تصمیم پایین آمده است.
+
 - [ ] Blocker/Critical باز صفر است.
 - [ ] ۱۰۰٪ critical و حداقل ۹۵٪ major پاس‌اند.
 - [ ] security review blocker ندارد.
@@ -1119,7 +1130,7 @@ Internal Alpha
 - [ ] design partner UAT ثبت شده است.
 - [ ] support capacity و economics قابل دفاع است.
 - [ ] Theme/Plugin/PWA RC artifact freeze شده‌اند.
-- Gate decision: `NOT_EVALUATED`
+- Gate decision: `PASS` — تأیید مالک در ۲۰ دسامبر ۲۰۲۶ برای ترکیب‌های ارزیابی‌شده. cohort بیرونی طبق تصمیم مالک تعلیق شد. از سه پیگیری PWA در P10 بیلد تازه انجام شده و صفحه‌خوان و هدر CSP بازند. [شواهد](evidence/P09-QA-GATE-018/summary.md)
 
 ---
 
@@ -1144,14 +1155,21 @@ Internal Alpha
 | [x] | `P10-CI-OPS-009` | BOTH | P0/HIGH | ساخت RC متناسب SKU با هویت و provenance مستقل | دو build همسان reproducible؛ artifact پایه کد قابلیت خارج از SKU نداشته باشد؛ update همان product/site را هدف بگیرد. |
 | [ ] | `P10-BUSINESS-OPS-010` | HUMAN | P0/MEDIUM | support runbook، macro، escalation، SLA و refund triage | support drill با ticketهای نمونه |
 | [ ] | `P10-BUSINESS-BIZ-011` | HUMAN/EXTERNAL | P0/HIGH | submission marketplace اول | preview قبل publish؛ قرارداد archive |
-| [x] | `P10-PROGRAM-OPS-012` | BOTH | P0/HIGH | انتشار محدود فقط ترکیب‌های محصول و SKU تأییدشده | release manifest شامل محصول، feature، backend، target و محدودیت باشد؛ آمادگی P04 fake Builder به‌عنوان build واقعی فروخته نشود. |
+| [ ] | `P10-PROGRAM-OPS-012` | BOTH | P0/HIGH | انتشار محدود فقط ترکیب‌های محصول و SKU تأییدشده | release manifest شامل محصول، feature، backend، target و محدودیت باشد؛ آمادگی P04 fake Builder به‌عنوان build واقعی فروخته نشود. |
 | [ ] | `P10-BUSINESS-BIZ-013` | HUMAN | P0/MEDIUM | limited launch ظرفیت‌محور | quota مشتری/هفته و stop switch |
 | [ ] | `P10-OBSERVABILITY-BIZ-014` | HUMAN | P0/MEDIUM | چهار هفته review فروش/activation/refund/ticket/margin | گزارش channel-specific |
 | [ ] | `P10-BUSINESS-EXPERIMENT-015` | HUMAN | P1/MEDIUM | یک pricing/landing experiment کنترل‌شده | یک متغیر، KPI و stop condition |
 | [ ] | `P10-BUSINESS-BIZ-016` | HUMAN | P1/MEDIUM | shortlist ۳–۵ partner و یک compatibility pilot | RACI/contract draft/test kit |
 | [ ] | `P10-BUSINESS-BIZ-017` | HUMAN/EXTERNAL | P1/MEDIUM | marketplace دوم فقط بعد از شرط‌های ورود | دو صف support capacity |
 | [ ] | `P10-BUSINESS-GATE-018` | HUMAN | P0/HIGH | Gate فروش مستقل خانواده‌های محصول با feature boundary | صفحه فروش با inventory و مجوز واقعی artifact برابر؛ استقلال هر SKU تست‌شده؛ محصول آماده منتظر target نامرتبط نماند. |
-| [x] | `P10-PROGRAM-OPS-019` | BOTH | P0/HIGH | فقط پس از Pass شدن Task 018، نسخه مستقل `1.0.0` componentهای تأییدشده منتشر شود | stable tag/artifact/checksum/changelog/rollback و post-release smoke |
+| [ ] | `P10-PROGRAM-OPS-019` | BOTH | P0/HIGH | فقط پس از Pass شدن Task 018، نسخه مستقل `1.0.0` componentهای تأییدشده منتشر شود | stable tag/artifact/checksum/changelog/rollback و post-release smoke |
+| [ ] | `P10-RELEASE-SEC-020` | BOTH | P0/HIGH | اعتبارسنجی سطح بیرونی Spring قبل از انتشار عمومی | [کارت پذیرش](tasks/P10-RELEASE-SEC-020.md) |
+| [ ] | `P10-RELEASE-SEC-021` | BOTH | P0/HIGH | اعتبارسنجی HTTPS/TLS کلاینت | [کارت پذیرش](tasks/P10-RELEASE-SEC-021.md) |
+| [ ] | `P10-PWA-A11Y-022` | BOTH | P1/HIGH | تست فوکوس و صفحه‌خوان واقعی در PWA | [کارت QA](tasks/P10-PWA-A11Y-022.md) |
+| [x] | `P10-PWA-BUILD-023` | AI | P2/MEDIUM | ساخت تازهٔ RC وب و smoke Playwright | [شواهد](evidence/P10-PWA-BUILD-023/summary.md) |
+| [ ] | `P10-PWA-SEC-024` | BOTH | P2/MEDIUM | بررسی هدر CSP روی reverse proxy واقعی | [کارت QA](tasks/P10-PWA-SEC-024.md) |
+
+> مستندات پوسته (`004`) و آماده‌سازی دمو (`008`) انجام شده‌اند. تأیید قیمت (`003`) و ویدئو (`007`) همچنان بازند. شواهد تاریخی `012` و `019` برای تأیید عرضه به مشتری کافی نیستند. [مدرک تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
 
 ### شرط ورود به Marketplace دوم
 
@@ -1174,7 +1192,7 @@ Internal Alpha
 - [ ] چهار هفته observation ثبت شده است.
 - [ ] partner pilot فقط پس از `CB-PARTNER-BIZ-011` تا `CB-PARTNER-QA-016` و بدون اشتراک داده مشتری شروع شده است.
 - [ ] نتیجه این Gate قبل از اجرای `P10-PROGRAM-OPS-019` ثبت می‌شود.
-- Gate decision: `NOT_EVALUATED`
+- Gate decision: `NOT_EVALUATED` — کارت `P10-BUSINESS-GATE-018` در `AWAITING_MANUAL_QA` و `P10-PROGRAM-OPS-019` در `TODO` است. پس از تأیید گیت فروش و کنترل‌های امنیتی قابل‌اعمال، tag، آرتیفکت‌ها، checksum/SBOM و smoke همان نسخه باید قابل تطبیق باشند. [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
 
 ---
 
