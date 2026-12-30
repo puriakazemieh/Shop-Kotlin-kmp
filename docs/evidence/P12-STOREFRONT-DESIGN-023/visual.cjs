@@ -27,7 +27,7 @@ fs.mkdirSync(dest, {recursive:true});
           });
           const name = [width,part,state].join('-')+'.png';
           const bytes = await page.screenshot({path:dest+'/'+name,fullPage:true,animations:'disabled'});
-          console.log(createHash('sha256').update(bytes).digest('hex'),name);
+          console.log(createHash('sha256').update(bytes).digest('hex'),' '+name);
         }
       }
     }
