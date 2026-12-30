@@ -162,7 +162,7 @@ fun MainGraphScreen(
     // نوارِ بالا بر اساسِ تبِ فعال — در هر دو چیدمان مشترک است
     val topBar: @Composable () -> Unit = {
         when (selectedDestination) {
-            BottomBarDestination.ProductsOverview -> HomeTopBar()
+            BottomBarDestination.ProductsOverview -> HomeTopBar(brand = brand)
             // صفحه‌ی جستجو هدر و فیلدِ جستجوی خودش را دارد
             BottomBarDestination.Search -> {}
             else -> TitleTopBar(title = stringResource(selectedDestination.title))

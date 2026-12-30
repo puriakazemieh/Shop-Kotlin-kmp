@@ -20,10 +20,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kazemieh.designsystem.AppTheme
+import com.kazemieh.designsystem.brand.BrandConfig
 
-/** هدرِ صفحه‌ی اصلی مطابق اسپک: لوگوی کارمیلا (جستجو به تبِ اختصاصیِ باتم‌بار منتقل شد). */
+/** هویت برند حتی هنگام در دسترس نبودن مانیفست از تنظیمات محلی خوانده می‌شود. */
 @Composable
 fun HomeTopBar(
+    brand: BrandConfig,
     modifier: Modifier = Modifier
 ) {
     val colors = AppTheme.colors
@@ -42,7 +44,7 @@ fun HomeTopBar(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "ک",
+                    text = brand.appName.trim().take(1),
                     color = Color.White,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.ExtraBold
@@ -51,17 +53,19 @@ fun HomeTopBar(
             Spacer(Modifier.size(10.dp))
             Column {
                 Text(
-                    text = "کارمیلا",
+                    text = brand.appName,
                     color = colors.onSurface,
                     fontSize = 21.sp,
                     fontWeight = FontWeight.ExtraBold
                 )
-                Text(
-                    text = "MODA · POSHAK",
-                    color = colors.onSurfaceVariant,
-                    fontSize = 9.5.sp,
-                    letterSpacing = 1.sp
-                )
+                if (brand.id == "carmila" || brand.id == "wp") {
+                    Text(
+                        text = "MODA · POSHAK",
+                        color = colors.onSurfaceVariant,
+                        fontSize = 9.5.sp,
+                        letterSpacing = 1.sp
+                    )
+                }
             }
         }
         Spacer(Modifier.height(2.dp))
