@@ -86,6 +86,6 @@ final class ShopCartWidget extends ShopWidget {
             return;
         }
         printf( '<form method="post" action="%s"><button type="submit" name="add-to-cart" value="%d">%s</button></form>',
-            esc_url( $product->get_permalink() ), $product->get_id(), esc_html( $label ?: self::TITLE ) );
+            esc_url( $product->get_permalink() ), absint( $product->get_id() ), esc_html( $label ?: self::TITLE ) );
     }
 }

@@ -66,9 +66,9 @@ final class CourseLessonsWidget extends AcademyWidget {
         $allowed = CourseCatalogService::is_course_accessible( $id, get_current_user_id() );
         echo '<ol aria-label="' . esc_attr( $label ?: self::TITLE ) . '">';
         foreach ( CourseCatalogService::parse_lessons( $id ) as $lesson ) {
-            $url = $allowed || $lesson['free'] ? esc_url( $lesson['url'], [ 'https', 'http' ] ) : '';
+            $url = $allowed || $lesson['free'] ? esc_url_raw( $lesson['url'], [ 'https', 'http' ] ) : '';
             if ( $url ) {
-                printf( '<li><a rel="noreferrer" href="%s">%s</a></li>', $url, esc_html( $lesson['title'] ) );
+                printf( '<li><a rel="noreferrer" href="%s">%s</a></li>', esc_url( $url, [ 'https', 'http' ] ), esc_html( $lesson['title'] ) );
             } else {
                 printf( '<li>%s</li>', esc_html( $lesson['title'] ) );
             }

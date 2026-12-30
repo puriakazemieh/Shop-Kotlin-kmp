@@ -73,7 +73,7 @@ final class BookingWidget extends ClinicWidget {
             printf( '<form method="post" action="%s">', esc_url( admin_url( 'admin-post.php' ) ) );
             echo '<input type="hidden" name="action" value="carmilla_widget_booking">';
             printf( '<input type="hidden" name="provider" value="%d"><input type="hidden" name="start" value="%s">',
-                $id, esc_attr( $value ) );
+                absint( $id ), esc_attr( $value ) );
             printf( '<input type="hidden" name="_wpnonce" value="%s">', esc_attr( wp_create_nonce( "carmilla_booking_{$id}_{$value}" ) ) );
             printf( '<button type="submit">%s — %s</button></form>', esc_html( $label ?: self::TITLE ),
                 esc_html( $slot['dayLabel'] . ' ' . $slot['timeLabel'] . ' ' . $slot['timezone'] ) );
@@ -83,7 +83,7 @@ final class BookingWidget extends ClinicWidget {
     public static function submit(): void {
         $id = absint( $_POST['provider'] ?? 0 );
         $start = sanitize_text_field( wp_unslash( $_POST['start'] ?? '' ) );
-        if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! current_user_can( 'read' ) || ! self::enabled() ) {
+        if ( 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || ! current_user_can( 'read' ) || ! self::enabled() ) {
             wp_die( 'رزرو فعال نیست.', '', [ 'response' => 403 ] );
         }
         check_admin_referer( "carmilla_booking_{$id}_{$start}" );

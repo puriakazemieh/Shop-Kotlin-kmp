@@ -57,9 +57,9 @@ final class SiteLinkWidget extends SiteWidget {
 
     protected function output( array $settings, string $label ): void {
         $link = $settings['url'] ?? [];
-        $url = is_string( $link['url'] ?? null ) ? esc_url( $link['url'] ) : '';
+        $url = is_string( $link['url'] ?? null ) ? esc_url_raw( $link['url'] ) : '';
         if ( '' !== $url ) {
-            printf( '<a href="%s" target="%s" rel="%s">%s</a>', $url,
+            printf( '<a href="%s" target="%s" rel="%s">%s</a>', esc_url( $url ),
                 empty( $link['is_external'] ) ? '_self' : '_blank',
                 empty( $link['nofollow'] ) ? 'noopener' : 'noopener nofollow',
                 esc_html( $label ?: self::TITLE ) );
