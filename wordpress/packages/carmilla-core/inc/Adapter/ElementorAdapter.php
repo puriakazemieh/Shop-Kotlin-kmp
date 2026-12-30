@@ -1,0 +1,30 @@
+<?php
+namespace Carmilla\Core\Adapter;
+
+defined( 'ABSPATH' ) || exit;
+
+/** Shared by both hosts. Do not autoload Widget_Base before Elementor initializes. */
+final class ElementorAdapter {
+    public static function compatible(): bool {
+        return PHP_VERSION_ID >= 70400
+            && defined( 'ELEMENTOR_VERSION' )
+            && version_compare( ELEMENTOR_VERSION, '3.25.0', '>=' )
+            && version_compare( ELEMENTOR_VERSION, '4.0.0', '<' )
+            && class_exists( '\Elementor\Plugin' );
+    }
+
+    public static function register(): void {
+        static $registered = false;
+        if ( $registered || ! self::compatible() ) {
+            return;
+        }
+        $registered = true;
+        add_action( 'elementor/elements/categories_registered', static function ( $manager ) {
+            $manager->add_category( 'carmilla', [
+                'title' => 'کارمیلا',
+                'icon'  => 'fa fa-star',
+            ] );
+        } );
+        do_action( 'carmilla/elementor/ready' );
+    }
+}

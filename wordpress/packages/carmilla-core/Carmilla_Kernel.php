@@ -194,6 +194,8 @@ class Carmilla_Kernel {
 
         // Initialize Entitlements and Claims
         add_action('init', [self::class, 'resolve_features']);
+        require_once __DIR__ . '/inc/Adapter/ElementorAdapter.php';
+        add_action('elementor/init', [\Carmilla\Core\Adapter\ElementorAdapter::class, 'register']);
         // WooCommerce Compatibility
         require_once __DIR__ . '/inc/Adapter/WooCompat.php';
         \Carmilla\Core\Adapter\WooCompat::init();

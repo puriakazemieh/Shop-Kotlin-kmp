@@ -1,0 +1,38 @@
+plugin off
+ready=0
+200
+plugin on
+ready=1
+200
+front 1
+error e.O is not a function
+editor []
+both off
+ready=0
+200
+both on
+ready=1
+200
+front 1
+error Cannot read properties of undefined (reading 'hasClass')
+error e.O is not a function
+editor [
+  'carmilla_hero',
+  'carmilla_button',
+  'carmilla_posts',
+  'carmilla_stories'
+]
+theme off
+ready=0
+200
+theme on
+ready=1
+200
+front 1
+error e.O is not a function
+editor [
+  'carmilla_hero',
+  'carmilla_button',
+  'carmilla_posts',
+  'carmilla_stories'
+]
