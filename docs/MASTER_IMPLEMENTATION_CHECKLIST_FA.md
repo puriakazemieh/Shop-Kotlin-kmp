@@ -1049,7 +1049,7 @@ Compose Web به PWA نصب‌پذیر و production-ready تبدیل شود؛ W
 | [x] | `P08-PWA-CODE-012` | AI | P1/MEDIUM | deep link/history/back/refresh/share target در scope | route داخلی refresh 404 نشود |
 | [x] | `P08-OBSERVABILITY-CODE-013` | BOTH | P0/MEDIUM | event taxonomy مصوب و error/performance telemetry opt-in | staging event validation؛ PII redaction |
 | [x] | `P08-PWA-PERF-014` | BOTH | P1/MEDIUM | performance budget برای startup/assets/API | شبکه کند و دستگاه ضعیف؛ regression threshold |
-| [ ] | `P08-QA-AUTO-015` | AI | P0/MEDIUM | [بازگشایی آزمون‌ها](evidence/AUDIT-P08/summary.md) در زیرکارت‌های `015A` تا `015F` صف | WordPress در سه حالت میزبان و Spring در سطح fixture قرارداد. [شواهد گیت و زنجیرهٔ زیرکارت‌ها](evidence/P08-PWA-GATE-019/summary.md) |
+| [x] | `P08-QA-AUTO-015` | AI | P0/MEDIUM | [بازآزمایی مسیریابی برنامه](evidence/P08-QA-AUTO-015F/summary.md) در زیرکارت‌های `015A` تا `015F` صف | WordPress در سه حالت میزبان و Spring در سطح fixture قرارداد. [شواهد گیت و زنجیرهٔ زیرکارت‌ها](evidence/P08-PWA-GATE-019/summary.md) |
 | [x] | `P08-QA-MANUAL-016` | HUMAN | P0/HIGH | Chrome Android، Edge/Chrome/Firefox و Safari iOS behavior | install/remove/update/offline/logout evidence |
 | [x] | `P08-QA-MANUAL-017` | HUMAN | P1/MEDIUM | keyboard/screen reader/RTL/zoom 200% | golden pages و defect list |
 | [x] | `P08-PWA-OPS-018` | BOTH | P0/HIGH | staging/production deploy، cache bust و rollback runbook | نسخه قبلی قابل بازگشت؛ smoke post-deploy |

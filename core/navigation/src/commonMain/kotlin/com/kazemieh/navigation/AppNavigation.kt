@@ -24,6 +24,10 @@ import com.kazemieh.admin.blog.AdminBlogListScreen
 import com.kazemieh.admin.blog.ManageBlogScreen
 import com.kazemieh.blog.BlogListScreen
 import com.kazemieh.blog.BlogDetailScreen
+import androidx.compose.runtime.produceState
+import com.kazemieh.common.AppResult
+import com.kazemieh.domain.auth.AuthRepository
+import com.kazemieh.domain.profile.GetProfileUseCase
 import com.kazemieh.common.AuthState
 import com.kazemieh.common.PaymentEventBus
 import com.kazemieh.common.Screen
@@ -88,20 +92,42 @@ import androidx.compose.ui.Alignment
 
 @Composable
 fun AppNavHost(
-    startDestination: Any = getInitialDestination() ?: Screen.HomeGraph(),
+    startDestination: Any? = null,
     routeGuard: FeatureRouteGuard? = null,
     modifier: Modifier = Modifier,
 ) {
     val store = koinInject<EffectiveFeatureStore>()
     val features by store.features.collectAsState()
 
-    val resolvedStartDestination = remember(startDestination, features) {
-        val decision = routeGuard?.checkRoute(startDestination)
-        if (decision is RouteGuardDecision.Blocked) {
-            Screen.FeatureUnavailable(decision.featureId)
-        } else {
-            startDestination
+    // Browser history changes during navigation. Consume the launch URL only once.
+    val requested = remember(startDestination) {
+        startDestination ?: getInitialDestination() ?: Screen.HomeGraph()
+    }
+    val adminLink = when (requested) {
+        Screen.AdminPanel, Screen.ManageOrders, Screen.ManageOptions, is Screen.ManageProduct,
+        Screen.ManageDiscounts, Screen.ManageWallets, Screen.ManageWithdrawals,
+        Screen.ManageStories, Screen.AdminBlogList, is Screen.ManageBlog -> true
+        else -> false
+    }
+    val auth = koinInject<AuthRepository>()
+    val guest = remember(requested, auth) { auth.authState.value != AuthState.Authenticated }
+    val decision = remember(requested, features) { routeGuard?.checkRoute(requested) }
+    val resolvedStartDestination = when {
+        adminLink && guest -> Screen.AuthGraph
+        decision is RouteGuardDecision.Blocked -> Screen.FeatureUnavailable(decision.featureId)
+        adminLink -> {
+            val profile = koinInject<GetProfileUseCase>()
+            val allowed by produceState<Boolean?>(null, profile, requested) {
+                val result = profile()
+                value = result is AppResult.Success && result.data.role == "ADMIN"
+            }
+            when (allowed) {
+                null -> return
+                true -> requested
+                false -> Screen.HomeGraph()
+            }
         }
+        else -> requested
     }
 
     val navController = rememberNavController()
