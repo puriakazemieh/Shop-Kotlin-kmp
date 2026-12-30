@@ -1233,7 +1233,7 @@ Android برای WordPress با هویت و signing مشتری، پرداخت ا
 |---|---|---|---|---|---|
 | [x] | `P11-ANDROID-DISC-001` | HUMAN | P0/HIGH | package/signing/store inventory فاز صفر نهایی شود | هیچ ID منتشرشده reset نشود |
 | [ ] | `P11-ANDROID-CODE-002` | AI | P0/HIGH | Android مستقل با دو BackendProfile و config تولیدشده | دو برند × دو profile بدون fork؛ tenant cache/token جدا؛ Spring fixture و backend production در گزارش تفکیک شوند. |
-| [ ] | `P11-ANDROID-CODE-003` | BOTH | P0/HIGH | name/icon/splash/color/applicationId/version از BuildIdentity | resource validation؛ collision صفر |
+| [x] | [`P11-ANDROID-CODE-003`](evidence/P11-ANDROID-CODE-003/summary.md) | BOTH | P0/HIGH | name/icon/splash/color/applicationId/version از BuildIdentity | resource validation؛ collision صفر |
 | [ ] | `P11-ANDROID-SEC-004` | BOTH | P0/HIGH | keystore/upload key policy، vault و access audit | key در repo/log/WordPress صفر |
 | [ ] | `P11-ANDROID-CODE-005` | AI | P0/MEDIUM | release build type، R8/shrink، baseline profile و mapping retention | signed AAB/APK install؛ crash symbol available |
 | [ ] | `P11-ANDROID-CODE-006` | BOTH | P0/HIGH | verified App Links و opaque payment result | cold/warm/killed؛ server polling |

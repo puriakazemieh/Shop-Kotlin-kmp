@@ -9,16 +9,39 @@ kotlin {
     jvmToolchain(17)
 }
 
+// Build-time identity is independent of the backend selected for this APK.
+data class AndroidBuildIdentity(
+    val brand: String,
+    val label: String,
+    val primary: String,
+    val applicationId: String = if (brand == "carmila") "com.kazemieh.shop" else "com.kazemieh.shop.$brand",
+    val versionCode: Int = 1,
+    val versionName: String = if (brand == "carmila") "1.0" else "1.0-$brand",
+)
+
+val identities = listOf(
+    AndroidBuildIdentity("carmila", "Carmila Shop", "#7B1E3A", versionCode = 1, versionName = "1.0"),
+    AndroidBuildIdentity("atris", "Atris", "#006A60"),
+    AndroidBuildIdentity("chronos", "Chronos", "#314B88"),
+    AndroidBuildIdentity("academy", "Academy", "#5B4094"),
+    AndroidBuildIdentity("psych", "Psych", "#206442"),
+    AndroidBuildIdentity("wp", "WordPress Theme", "#12648A"),
+)
+require(identities.distinctBy { it.applicationId }.size == identities.size) { "Android application ID collision" }
+require(identities.distinctBy { it.label }.size == identities.size) { "Android label collision" }
+require(identities.distinctBy { it.primary }.size == identities.size) { "Android launcher color collision" }
+identities.forEach {
+    require(it.primary.matches(Regex("#[0-9A-F]{6}")) && it.label.isNotBlank())
+    require(it.versionCode in 1..2100000000 && it.versionName.isNotBlank())
+}
+
 android {
     namespace = "com.kazemieh.shop.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.kazemieh.shop"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
 
         buildConfigField("String", "BRAND", "\"carmila\"")
         val backendProfileProp =
@@ -44,38 +67,16 @@ android {
     }
     flavorDimensions += "brand"
     productFlavors {
-        create("carmila") {
-            dimension = "brand"
-        }
-        create("atris") {
-            dimension = "brand"
-            applicationIdSuffix = ".atris"
-            versionNameSuffix = "-atris"
-            buildConfigField("String", "BRAND", "\"atris\"")
-        }
-        create("chronos") {
-            dimension = "brand"
-            applicationIdSuffix = ".chronos"
-            versionNameSuffix = "-chronos"
-            buildConfigField("String", "BRAND", "\"chronos\"")
-        }
-        create("academy") {
-            dimension = "brand"
-            applicationIdSuffix = ".academy"
-            versionNameSuffix = "-academy"
-            buildConfigField("String", "BRAND", "\"academy\"")
-        }
-        create("psych") {
-            dimension = "brand"
-            applicationIdSuffix = ".psych"
-            versionNameSuffix = "-psych"
-            buildConfigField("String", "BRAND", "\"psych\"")
-        }
-        create("wp") {
-            dimension = "brand"
-            applicationIdSuffix = ".wp"
-            versionNameSuffix = "-wp"
-            buildConfigField("String", "BRAND", "\"wp\"")
+        identities.forEach { identity ->
+            create(identity.brand) {
+                dimension = "brand"
+                applicationId = identity.applicationId
+                versionCode = identity.versionCode
+                versionName = identity.versionName
+                buildConfigField("String", "BRAND", "\"$name\"")
+                resValue("string", "app_name", identity.label)
+                resValue("color", "brand_primary", identity.primary)
+            }
         }
     }
     packaging {

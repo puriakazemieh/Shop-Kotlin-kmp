@@ -52,7 +52,7 @@ P11-ANDROID-CODE-002
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P11-ANDROID-CODE-002C
-- Blocks: P11-ANDROID-CODE-003
+- Blocks: P11-ANDROID-GATE-021
 - Requirement source: Master checklist row P11-ANDROID-CODE-002 و Source audit بخش ANDROID
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
 
