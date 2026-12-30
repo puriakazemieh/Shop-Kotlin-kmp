@@ -351,9 +351,8 @@ self.addEventListener('fetch', function(event) {
     }
     if (requestUrl.pathname === ROOT_PATH || requestUrl.pathname === INDEX_PATH) {
       event.respondWith(
-        caches.match(INDEX_URL, { cacheName: CACHE_NAME }).then(function(response) {
-          return response || fetch(event.request);
-        }).catch(function() {
+        // Cached HTML alone cannot start Compose without the live bootstrap and configuration.
+        fetch(event.request).catch(function() {
           return caches.match(OFFLINE_URL, { cacheName: CACHE_NAME });
         })
       );
@@ -562,9 +561,8 @@ self.addEventListener('fetch', function(event) {
     }
     if (requestUrl.pathname === ROOT_PATH || requestUrl.pathname === INDEX_PATH) {
       event.respondWith(
-        caches.match(INDEX_URL, { cacheName: CACHE_NAME }).then(function(response) {
-          return response || fetch(event.request);
-        }).catch(function() {
+        // Cached HTML alone cannot start Compose without the live bootstrap and configuration.
+        fetch(event.request).catch(function() {
           return caches.match(OFFLINE_URL, { cacheName: CACHE_NAME });
         })
       );
