@@ -72,6 +72,9 @@ jobs:
           fi
           echo "== built ==" && ls -la dist
 
+      - name: Verify ZIP contents and generate file SBOM
+        run: python3 tools/wordpress-packaging/inventory.py dist/*.zip
+
       - name: Summary
         run: |
           {
@@ -91,4 +94,5 @@ jobs:
           path: |
             dist/*.zip
             dist/*.zip.inventory.json
+            dist/*.zip.cdx.json
           if-no-files-found: error
