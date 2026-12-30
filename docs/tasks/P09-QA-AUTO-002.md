@@ -46,7 +46,7 @@ P09-QA-AUTO-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: BLOCKED
 - Phase/Area/Type: P09 / QA / AUTO
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: AI
@@ -134,3 +134,6 @@ CI report و trend؛ flaky test owner
 
 ## Completion record — 2026-12-30
 - [علت بازگشایی](../evidence/AUDIT-P09/summary.md) · TODO
+
+- [نتیجه و مانع اجرای کامل](../evidence/P09-QA-AUTO-002/summary.md)
+- Final status: BLOCKED

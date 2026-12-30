@@ -1,0 +1,41 @@
+name: PWA regression
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: node_modules/.bin/playwright install --with-deps chromium
+      - run: npm run test:e2e:prepare-pwa
+      - name: Run local browser fixtures
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: browser.json
+        run: node_modules/.bin/playwright test --config=playwright.config.cjs --project=fake-desktop --project=fake-mobile --workers=2 --reporter=list,json
+      - name: Summarize counts and retry ownership
+        if: always()
+        run: python3 docs/evidence/P09-QA-AUTO-002/report.py browser.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pwa-regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: browser.json
+          if-no-files-found: error
