@@ -177,11 +177,13 @@ class CourseQuizService {
 			$public = [];
 			foreach ( $passed || ! $items ? array_keys( $items ) : $state['order'] as $i ) {
 				$q = $items[ $i ];
-				unset( $q['_correct'] );
-				foreach ( $q['options'] as $j => $option ) {
-					$q['options'][ $j ]['correct'] = null;
-				}
-				$public[] = $q;
+				$public[] = [
+					'index'   => $q['index'],
+					'text'    => $q['text'],
+					'options' => array_map( static function ( $option ) {
+						return [ 'text' => $option['text'] ];
+					}, $q['options'] ),
+				];
 			}
 			return $base + [
 				'title' => $lesson ? ( $stored['title'] ?? 'آزمونِ این درس' ) : 'آزمونِ پایانِ دوره',

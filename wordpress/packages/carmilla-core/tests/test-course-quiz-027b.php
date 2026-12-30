@@ -78,7 +78,7 @@ try {
 	wp_set_current_user( $user_id );
 	$quiz = CourseQuizService::get_course_quiz( $cid, $user_id );
 	assert_027b( is_array( $quiz ) && 2 === count( $quiz['questions'] ), 'get_course_quiz returns 2 questions' );
-	assert_027b( null === $quiz['questions'][0]['options'][1]['correct'], 'get_course_quiz does NOT leak correct answer flag' );
+	assert_027b( ! array_key_exists( 'correct', $quiz['questions'][0]['options'][1] ), 'get_course_quiz does NOT leak correct answer flag' );
 
 	// 3. Submit passing answers -> issues certificate
 	$sub1 = CourseQuizService::submit_course_quiz( $cid, $user_id, array( '0' => 1, '1' => 0 ) );

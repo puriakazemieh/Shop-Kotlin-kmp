@@ -88,7 +88,11 @@ class CourseQuizRestController {
 	}
 
 	public static function submit_quiz( \WP_REST_Request $request ) {
-		$answers = (array) ( ( (array) $request->get_json_params() )['answers'] ?? [] );
+		$body = (array) $request->get_json_params();
+		if ( array_key_exists( 'answers', $body ) && ! is_array( $body['answers'] ) ) {
+			return self::to_response( new \WP_Error( 'INVALID_ANSWERS', 'پاسخ معتبر نیست.', [ 'status' => 400 ] ), 400, (string) $request->get_route() );
+		}
+		$answers = $body['answers'] ?? [];
 		return self::to_response( CourseQuizService::submit_course_quiz( (int) $request['id'], get_current_user_id(), $answers ), 200, (string) $request->get_route() );
 	}
 
@@ -97,7 +101,11 @@ class CourseQuizRestController {
 	}
 
 	public static function lesson_quiz_submit( \WP_REST_Request $request ) {
-		$answers = (array) ( ( (array) $request->get_json_params() )['answers'] ?? [] );
+		$body = (array) $request->get_json_params();
+		if ( array_key_exists( 'answers', $body ) && ! is_array( $body['answers'] ) ) {
+			return self::to_response( new \WP_Error( 'INVALID_ANSWERS', 'پاسخ معتبر نیست.', [ 'status' => 400 ] ), 400, (string) $request->get_route() );
+		}
+		$answers = $body['answers'] ?? [];
 		return self::to_response( CourseQuizService::submit_lesson_quiz( (int) $request['lid'], get_current_user_id(), $answers ), 200, (string) $request->get_route() );
 	}
 
@@ -120,14 +128,17 @@ class CourseQuizRestController {
 		if ( is_wp_error( $res ) ) {
 			$data   = $res->get_error_data();
 			$status = is_array( $data ) && isset( $data['status'] ) ? (int) $data['status'] : 400;
-			return RestInfrastructure::error_response(
+			$response = RestInfrastructure::error_response(
 				(string) $res->get_error_code(),
 				$res->get_error_message(),
 				$status,
 				$path
 			);
+		} else {
+			$response = new \WP_REST_Response( $res, $ok_status );
 		}
-		return new \WP_REST_Response( $res, $ok_status );
+		$response->header( 'Cache-Control', 'private, no-store, max-age=0' );
+		return $response;
 	}
 }
 
