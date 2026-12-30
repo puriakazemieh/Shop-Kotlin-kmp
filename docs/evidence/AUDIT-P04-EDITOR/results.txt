@@ -1,0 +1,32 @@
+MODE control
+error e.O is not a function
+widgets 0
+panelValue QA-Edited-18 iframe QA-Edited-18
+saved 200 true
+error e.O is not a function
+reopened PASS
+guest PASS 1
+MODE plugin
+error e.O is not a function
+widgets 9
+panelValue QA-Edited-22 iframe QA-Edited-22
+saved 200 true
+error e.O is not a function
+reopened PASS
+guest PASS 1
+MODE theme
+error e.O is not a function
+widgets 15
+panelValue QA-Edited-26 iframe QA-Edited-26
+saved 200 true
+error e.O is not a function
+reopened PASS
+guest PASS 1
+MODE both
+error e.O is not a function
+widgets 15
+panelValue QA-Edited-30 iframe QA-Edited-30
+saved 200 true
+error e.O is not a function
+reopened PASS
+guest PASS 1
