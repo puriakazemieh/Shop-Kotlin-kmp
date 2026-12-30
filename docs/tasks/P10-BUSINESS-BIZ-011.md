@@ -126,3 +126,6 @@ preview قبل publish؛ قرارداد archive
 - Evidence paths: docs/evidence/P10-BUSINESS-BIZ-011/summary.md
 - Remaining risks/blockers: Awaiting marketplace reviewer approval
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-BUSINESS-BIZ-011/summary.md)
+- Final status: AWAITING_MANUAL_QA
