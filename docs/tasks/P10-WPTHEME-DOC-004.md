@@ -46,7 +46,7 @@ P10-WPTHEME-DOC-004
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: DONE
 - Phase/Area/Type: P10 / WPTHEME / DOC
 - Priority/Risk/Size: P0/LOW / M
 - Owner: AI
@@ -130,3 +130,6 @@ version و behavior یکسان
 
 ## Completion record — 2026-12-30
 - [علت بازگشایی](../evidence/AUDIT-P10/summary.md) · TODO
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P10-WPTHEME-DOC-004/summary.md)
+- Final status: DONE

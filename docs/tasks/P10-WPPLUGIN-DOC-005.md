@@ -46,7 +46,7 @@ P10-WPPLUGIN-DOC-005
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P10 / WPPLUGIN / DOC
 - Priority/Risk/Size: P0/LOW / M
 - Owner: AI
