@@ -33,3 +33,11 @@ Not required for this fixture-only automated task. Real notification-permission 
 - The tested subscription is synthetic and no push is sent; no real push provider, VAPID key, account, or notification delivery has been validated.
 - No staging/production endpoint, SKU, or build fingerprint was supplied, so those tests intentionally remain skipped.
 - Roll back by reverting this task's commit. No schema, customer data, or production state changed.
+
+## ۲۰۲۶-۱۲-۳۰ · Chrome / macOS · 0f27b0d2
+
+هر دو مانیفست WP و Spring با URL نسبی و scope قابل نصب در زیردایرکتوری بررسی شدند. با کلید عمومی مصنوعی و PushManager جایگزین، بدون درخواست خودکار، پذیرش و لغو و رد بدون اشتراک پاس شد. تنظیم push.vapidPublicKey در app-config بر عهدهٔ میزبان است. ارسال و لغو سمت سرور در 011 باز است.
+
+    E2E_BROWSER_CHANNEL=chrome node_modules/.bin/playwright test manifest-push --config=playwright.config.cjs --project=fake-desktop --project=fake-mobile --workers=2
+  8 passed (9.0s)
+محیط محلی با دادهٔ مصنوعی و worker تولیدشده در generatePwaFiles. این اجرا گیت انتشار نیست.

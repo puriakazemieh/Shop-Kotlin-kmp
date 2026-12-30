@@ -88,6 +88,28 @@
     })
     .catch(error => console.error('Failed to load app config', error));
 
+  // Call only from an explicit user gesture. Deployment supplies the tenant public key.
+  window.requestPushPermission = async () => {
+    const key = window.appConfig?.push?.vapidPublicKey;
+    if (!key || !('Notification' in window) || !('serviceWorker' in navigator)) {
+      throw new Error('Push unavailable');
+    }
+    const raw = atob(key.replace(/-/g, '+').replace(/_/g, '/'));
+    const applicationServerKey = Uint8Array.from(raw, c => c.charCodeAt(0));
+    if (applicationServerKey.length !== 65 || applicationServerKey[0] !== 4) {
+      throw new Error('Invalid public key');
+    }
+    if (await Notification.requestPermission() !== 'granted') throw new Error('Permission denied');
+    const registration = await navigator.serviceWorker.ready;
+    return registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey });
+  };
+
+  window.revokePushPermission = async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    const subscription = await registration?.pushManager?.getSubscription();
+    return subscription ? subscription.unsubscribe() : true;
+  };
+
   if ('PerformanceObserver' in window) {
     for (const type of ['paint', 'largest-contentful-paint']) {
       if (PerformanceObserver.supportedEntryTypes && !PerformanceObserver.supportedEntryTypes.includes(type)) continue;
