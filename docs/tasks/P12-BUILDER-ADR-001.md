@@ -46,14 +46,14 @@ P12-BUILDER-ADR-001
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P12 / BUILDER / ADR
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P04-WORDPRESS-GATE-037
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. طراحی سرویس ساخت نیاز به انتشار تجاری اندروید ندارد و گیت در P12-BUILDER-CODE-021 و P18-QA-AUTO-001 محفوظ است.
-- Blocks: P12-BUILDER-DATA-002
+- Blocks: P12-BUILDER-GATE-019
 - Requirement source: Master checklist row P12-BUILDER-ADR-001 و Source audit بخش BUILDER
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
 
@@ -129,11 +129,6 @@ trust boundary و API نسخه‌دار؛ Gradle/Xcode/signing key در WordPres
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P12-BUILDER-ADR-001/summary.md)
+- Final status: AWAITING_MANUAL_QA

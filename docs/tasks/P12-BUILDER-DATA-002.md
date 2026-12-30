@@ -46,12 +46,13 @@ P12-BUILDER-DATA-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P12 / BUILDER / DATA
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P12-BUILDER-ADR-001
+- Depends on: P04-WORDPRESS-GATE-037
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. مدل محلی از ADR-041 استفاده می‌کند. بازبینی انسانی قرارداد در گیت 019 الزامی می‌ماند.
 - Blocks: P12-BUILDER-CODE-003
 - Requirement source: Master checklist row P12-BUILDER-DATA-002 و Source audit بخش BUILDER
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +69,7 @@ site/project binding و provenance؛ idempotency/audit؛ نصب هم‌زمان 
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P12-BUILDER-ADR-001
+- Dependencyها: P04-WORDPRESS-GATE-037
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
