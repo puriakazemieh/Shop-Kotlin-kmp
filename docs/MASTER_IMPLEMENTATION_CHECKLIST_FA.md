@@ -1243,7 +1243,7 @@ Android برای WordPress با هویت و signing مشتری، پرداخت ا
 | [x] | [`P11-ANDROID-CODE-009B`](evidence/P11-ANDROID-CODE-009B/summary.md) | AI | P0/HIGH | نوع سطر سبد ووکامرس | HTTP و ماتریس کالا |
 | [x] | [`P11-OBSERVABILITY-CODE-010`](evidence/P11-OBSERVABILITY-CODE-010/summary.md) | BOTH | P1/MEDIUM | crash/performance/product telemetry adapter؛ Firebase Analytics/Crashlytics/Performance فقط در صورت انتخاب | provider اختیاری؛ consent/Data Safety/redaction و event validation |
 | [x] | [`P11-ANDROID-CODE-011A`](evidence/P11-ANDROID-CODE-011A/summary.md) | AI | P0/HIGH | درخواست حذف یا خروجی در وب | احراز هویت و تأیید ایمیل |
-| [ ] | `P11-ANDROID-CODE-011` | BOTH | P0/HIGH | account deletion داخل app و web URL | delete/export/retention workflow |
+| [x] | [`P11-ANDROID-CODE-011`](evidence/P11-ANDROID-CODE-011/summary.md) | BOTH | P0/HIGH | account deletion داخل app و web URL | delete/export/retention workflow |
 | [ ] | `P11-ANDROID-DOC-012` | HUMAN | P0/HIGH | Data Safety، privacy، support و store declarations | behavior واقعی با فرم‌ها برابر |
 | [ ] | `P11-ANDROID-OPS-013` | BOTH | P0/HIGH | runbook ساخت مستقل Android و هویت artifact مشتری | artifact با applicationId/version/tenant/backend/SKU/template/checksum و signing reference؛ secret داخل WordPress، سورس یا log صفر. |
 | [ ] | `P11-QA-AUTO-014` | AI | P0/MEDIUM | unit/UI/deep-link/payment/process-death regression | release build test، نه فقط debug |

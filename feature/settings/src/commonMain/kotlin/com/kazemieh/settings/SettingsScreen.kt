@@ -1,6 +1,13 @@
 package com.kazemieh.settings
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -49,6 +56,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun SettingsScreen(
     viewModel: SettingsViewModel = koinViewModel(),
+    accountRightsUrl: String?,
     navigateBack: () -> Unit
 ) {
     val state by viewModel.state.collectAsState()
@@ -89,6 +97,7 @@ fun SettingsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .verticalScroll(rememberScrollState())
                 .responsiveMaxWidth(com.kazemieh.designsystem.ContentWidth.readable)
                 .padding(16.dp)
         ) {
@@ -152,6 +161,20 @@ fun SettingsScreen(
                         checked = telemetryEnabled,
                         onCheckedChange = Telemetry::setOptIn
                     )
+                }
+            }
+
+            if (accountRightsUrl != null) {
+                val browser = LocalUriHandler.current
+                var failed by remember(accountRightsUrl) { mutableStateOf(false) }
+                TextButton(
+                    onClick = { failed = runCatching { browser.openUri(accountRightsUrl) }.isFailure },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("درخواست حذف حساب یا دریافت داده‌ها در وب", fontFamily = AppFont())
+                }
+                if (failed) {
+                    Text("مرورگر باز نشد. این نشانی را در مرورگر وارد کنید\n$accountRightsUrl", fontFamily = AppFont())
                 }
             }
 
