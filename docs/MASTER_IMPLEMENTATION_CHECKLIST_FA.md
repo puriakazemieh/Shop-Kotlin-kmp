@@ -1,6 +1,6 @@
 # چک‌لیست اجرایی مادر Carmilla
 
-> بازآزمایی ۳۰ دسامبر فازهای ۰۰ تا ۱۰ شامل ۵۱۳ کارت بسته و [۳۰ کارت باز](evidence/P08-PWA-CODE-011/open.md) است. [گیت فعلی Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) رد شده است. گیت‌های تاریخی برای عرضهٔ فعلی کافی نیستند. [ماتریس سازگاری](PRODUCT_COMPATIBILITY_FA.md)
+> بازآزمایی ۳۰ دسامبر فازهای ۰۰ تا ۱۰ شامل ۵۱۴ کارت بسته و [۲۹ کارت باز](evidence/P10-PWA-A11Y-022/open.md) است. [گیت فعلی Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) رد شده است. گیت‌های تاریخی برای عرضهٔ فعلی کافی نیستند. [ماتریس سازگاری](PRODUCT_COMPATIBILITY_FA.md)
 
 > بازنگری فعال: ۶ سپتامبر ۲۰۲۶ — [تعریف محصولات مستقل](INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md) مرجع کارهای باقی‌مانده‌اند. جدول‌های این سند با صف همگام شده‌اند؛ checkboxهای تاریخی بدون مدرک جدید تیک نخورده‌اند. فصل «صف شروع دقیق» در انتهای نسخه قدیمی تاریخی است؛ اولین READY فقط از docs/tasks.md خوانده شود.
 >
@@ -1184,7 +1184,7 @@ Internal Alpha
 | [ ] | `P10-PROGRAM-OPS-019` | BOTH | P0/HIGH | فقط پس از Pass شدن Task 018، نسخه مستقل `1.0.0` componentهای تأییدشده منتشر شود | stable tag/artifact/checksum/changelog/rollback و post-release smoke |
 | [ ] | `P10-RELEASE-SEC-020` | BOTH | P0/HIGH | اعتبارسنجی سطح بیرونی Spring قبل از انتشار عمومی | [کارت پذیرش](tasks/P10-RELEASE-SEC-020.md) |
 | [ ] | `P10-RELEASE-SEC-021` | BOTH | P0/HIGH | اعتبارسنجی HTTPS/TLS کلاینت | [کارت پذیرش](tasks/P10-RELEASE-SEC-021.md) |
-| [ ] | `P10-PWA-A11Y-022` | BOTH | P1/HIGH | تست فوکوس و صفحه‌خوان واقعی در PWA | [کارت QA](tasks/P10-PWA-A11Y-022.md) |
+| [x] | `P10-PWA-A11Y-022` | BOTH | P1/HIGH | تست فوکوس و صفحه‌خوان واقعی در PWA | [کارت QA](tasks/P10-PWA-A11Y-022.md) |
 | [x] | `P10-PWA-BUILD-023` | AI | P2/MEDIUM | ساخت تازهٔ RC وب و smoke Playwright | [شواهد](evidence/P10-PWA-BUILD-023/summary.md) |
 | [ ] | `P10-PWA-SEC-024` | BOTH | P2/MEDIUM | بررسی هدر CSP روی reverse proxy واقعی | [کارت QA](tasks/P10-PWA-SEC-024.md) |
 

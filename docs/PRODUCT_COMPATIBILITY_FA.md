@@ -8,7 +8,7 @@
 | افزونهٔ 1.0.0 | همان حداقل‌ها، [نصب مستقل](evidence/P10-WPPLUGIN-DOC-005/summary.md) با Twenty Twenty-Four | نیازمند پوستهٔ کارمیلا نیست. API و نمایش عمومی تابع بسته و مجوزند. |
 | هر دو میزبان | هستهٔ سازگار، دو ZIP با inventory جدا. [آزمون‌های وردپرس](evidence/AUDIT-P04/summary.md) با WooCommerce 8.5.2 | خرید یک میزبان به دیگری حق خرید نمی‌دهد. سازگاری و مسیر به‌روزرسانی هر ترکیب باید جدا بررسی شوند. |
 | Elementor | [ویجت‌های Free 3.25.11](evidence/AUDIT-P04-WIDGETS/summary.md) در سه حالت نصب | تأیید Pro، منوهای Pro، Theme Builder و رفع خطای ویرایشگر باقی است. |
-| وب و PWA | [بیلد وب](evidence/AUDIT-00-10-FOLLOWUP/summary.md)، [وردپرس واقعی محلی](evidence/AUDIT-P08-WP-MANIFEST/summary.md) و [ورود مهمان](evidence/P08-QA-AUTO-015F/summary.md) | [Web Push واقعی با مستأجر آزمایشی](evidence/P08-PWA-CODE-011/summary.md) تأیید شد. صفحه‌خوان و CSP محیط استقرار بازند. Spring در سطح آزمایش قرارداد است. |
+| وب و PWA | [بیلد وب](evidence/AUDIT-00-10-FOLLOWUP/summary.md)، [وردپرس واقعی محلی](evidence/AUDIT-P08-WP-MANIFEST/summary.md) و [ورود مهمان](evidence/P08-QA-AUTO-015F/summary.md) | [Web Push واقعی با مستأجر آزمایشی](evidence/P08-PWA-CODE-011/summary.md) تأیید شد. [Orca](evidence/P10-PWA-A11Y-022/summary.md) ناوبری را خواند. CSP محیط استقرار باز است. Spring در سطح آزمایش قرارداد است. |
 | Android، iOS و Desktop | هدف‌های جداگانهٔ ساخت | وجود گزینهٔ ساخت به معنی تحویل باینری نیست. ساخت، امضا و تست هر هدف به تأیید جدا نیاز دارد. |
 
 ## تشخیص وضعیت یک قابلیت
