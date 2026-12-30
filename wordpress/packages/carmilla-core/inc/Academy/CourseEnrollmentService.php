@@ -19,14 +19,7 @@ if ( ! class_exists( __NAMESPACE__ . '\CourseEnrollmentService', false ) ) {
 class CourseEnrollmentService {
 
 	public static function is_enrolled( int $course_id, int $user_id ): bool {
-		if ( $user_id <= 0 ) {
-			return false;
-		}
-		$slug = (string) get_post_meta( $course_id, 'cb_product_slug', true );
-		if ( '' !== $slug ) {
-			return CourseCatalogService::is_course_accessible( $course_id, $user_id );
-		}
-		return is_array( get_user_meta( $user_id, "cb_course_prog_{$course_id}", true ) );
+		return CourseCatalogService::is_course_accessible( $course_id, $user_id );
 	}
 
 	/**
@@ -66,13 +59,17 @@ class CourseEnrollmentService {
 		}
 
 		$slug = (string) get_post_meta( $course_id, 'cb_product_slug', true );
-		if ( '' !== $slug && ! CourseCatalogService::is_course_accessible( $course_id, $user_id ) ) {
+		$policy = get_user_meta( $user_id, "cb_course_policy_{$course_id}", true );
+		$paid = '' !== $slug || (float) get_post_meta( $course_id, 'cb_price', true ) > 0;
+		if ( ! CourseCatalogService::is_enabled() || ( ( $paid || '' !== $policy ) && ! self::is_enrolled( $course_id, $user_id ) ) ) {
 			return new \WP_Error( 'ENROLLMENT_REQUIRED', 'برای ثبت‌نام در این دوره ابتدا باید آن را تهیه کنید.', [ 'status' => 403 ] );
 		}
 
 		$done = get_user_meta( $user_id, "cb_course_prog_{$course_id}", true );
 		if ( ! is_array( $done ) ) {
-			update_user_meta( $user_id, "cb_course_prog_{$course_id}", [] );
+			if ( ! update_user_meta( $user_id, "cb_course_prog_{$course_id}", [] ) ) {
+				return new \WP_Error( 'ENROLLMENT_FAILED', 'ثبت‌نام ذخیره نشد.', [ 'status' => 503 ] );
+			}
 		}
 
 		return CourseCatalogService::detail_dto( $course, $user_id );
@@ -99,8 +96,7 @@ class CourseEnrollmentService {
 			return new \WP_Error( 'NOT_FOUND', 'درس یافت نشد', [ 'status' => 404 ] );
 		}
 
-		$is_free = ! empty( $lessons[ $index ]['free'] );
-		if ( ! $is_free && ! CourseCatalogService::is_course_accessible( $course_id, $user_id ) ) {
+		if ( ! self::is_enrolled( $course_id, $user_id ) ) {
 			return new \WP_Error( 'ENROLLMENT_REQUIRED', 'دسترسی به پیشرفت این درس نیازمند ثبت‌نام در دوره است.', [ 'status' => 403 ] );
 		}
 

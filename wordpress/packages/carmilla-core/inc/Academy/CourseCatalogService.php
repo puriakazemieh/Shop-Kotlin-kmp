@@ -116,20 +116,64 @@ class CourseCatalogService {
 	 * Paid courses (cb_product_slug set) require authenticated user + purchase or explicit enrollment.
 	 */
 	public static function is_course_accessible( int $course_id, int $user_id ): bool {
-		$slug = (string) get_post_meta( $course_id, 'cb_product_slug', true );
-		if ( '' === $slug ) {
-			return true; // Free course.
-		}
-		if ( $user_id <= 0 ) {
+		if ( $course_id < 1 || $user_id < 1 || 'cb_course' !== get_post_type( $course_id )
+			|| 'publish' !== get_post_status( $course_id ) || ! self::is_enabled() ) {
 			return false;
 		}
-		if ( get_user_meta( $user_id, "cb_course_enrolled_{$course_id}", true ) ) {
-			return true;
+		$policy = get_user_meta( $user_id, "cb_course_policy_{$course_id}", true );
+		if ( '' !== $policy ) {
+			return is_array( $policy ) && 'grant' === ( $policy['action'] ?? '' )
+				&& is_int( $policy['until'] ?? null ) && $policy['until'] > time();
 		}
-		if ( function_exists( 'wc_customer_bought_product' ) ) {
-			$pid = self::product_id_for( $course_id );
-			if ( $pid > 0 ) {
-				return (bool) wc_customer_bought_product( '', $user_id, $pid );
+		$slug = (string) get_post_meta( $course_id, 'cb_product_slug', true );
+		if ( '' === $slug ) {
+			return (float) get_post_meta( $course_id, 'cb_price', true ) <= 0
+				&& is_array( get_user_meta( $user_id, "cb_course_prog_{$course_id}", true ) );
+		}
+
+		$grant = get_user_meta( $user_id, "cb_course_enrolled_{$course_id}", true );
+		if ( '1' === $grant ) {
+			return true; // Explicit legacy manual grant.
+		}
+		if ( is_array( $grant ) && ! empty( $grant['intentId'] ) && ! empty( $grant['grantedAt'] ) ) {
+			// The payment outbox withdraws this record on reversal. Also check Woo synchronously.
+			$order_id = (int) ( $grant['orderId'] ?? 0 );
+			if ( 0 === $order_id ) {
+				return true;
+			}
+			return $order_id > 0 && function_exists( 'wc_get_order' )
+				&& self::paid_item( wc_get_order( $order_id ), $user_id, self::product_id_for( $course_id ) );
+		}
+
+		$product = self::product_id_for( $course_id );
+		if ( '' !== $grant || ! $product || ! function_exists( 'wc_get_orders' )
+			|| ! wc_customer_bought_product( '', $user_id, $product ) ) {
+			return false;
+		}
+		// A cached purchase indicator is insufficient after a refund.
+		$page = 1;
+		do {
+			$orders = wc_get_orders( [
+				'customer_id' => $user_id, 'status' => wc_get_is_paid_statuses(),
+				'limit' => 25, 'page' => $page, 'paginate' => true,
+			] );
+			foreach ( $orders->orders as $order ) {
+				if ( self::paid_item( $order, $user_id, $product ) ) {
+					return true;
+				}
+			}
+		} while ( ++$page <= $orders->max_num_pages );
+		return false;
+	}
+
+	private static function paid_item( $order, int $student, int $product ): bool {
+		if ( ! ( $order instanceof \WC_Order ) || ! $product || (int) $order->get_customer_id() !== $student
+			|| ! $order->is_paid() || $order->get_total_refunded() > 0 ) {
+			return false;
+		}
+		foreach ( $order->get_items() as $item ) {
+			if ( (int) $item->get_product_id() === $product && $item->get_quantity() > 0 ) {
+				return true;
 			}
 		}
 		return false;

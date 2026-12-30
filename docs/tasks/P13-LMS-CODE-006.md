@@ -52,7 +52,7 @@ P13-LMS-CODE-006
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P13-LMS-SEC-005
-- Blocks: P13-LMS-CODE-007
+- Blocks: P13-LMS-GATE-027
 - Requirement source: Master checklist row P13-LMS-CODE-006 و Source audit بخش LMS
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
 

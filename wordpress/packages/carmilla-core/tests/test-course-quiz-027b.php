@@ -72,6 +72,8 @@ try {
 	) );
 	assert_027b( is_array( $upsert ) && ! empty( $upsert['ok'] ), 'Admin upserted course quiz' );
 
+	\Carmilla\Core\Academy\CourseEnrollmentService::enroll( $cid, $user_id );
+
 	// 2. Get quiz does NOT leak correct answer flags
 	wp_set_current_user( $user_id );
 	$quiz = CourseQuizService::get_course_quiz( $cid, $user_id );
