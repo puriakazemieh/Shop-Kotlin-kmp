@@ -1,6 +1,6 @@
 # AUDIT-P06 — ارسال پیام و حفاظت از تنظیمات
 
-- Status: TODO
+- Status: READY
 - Size: M
 - Depends on: AUDIT-00-10-INDEX
 - Scope: ارسال پیام و حفاظت از تنظیمات در فاز P06، کد، تست‌ها و شواهد همان دامنه
