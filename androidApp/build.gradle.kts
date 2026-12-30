@@ -74,6 +74,16 @@ android {
                 versionCode = identity.versionCode
                 versionName = identity.versionName
                 buildConfigField("String", "BRAND", "\"$name\"")
+                val returnHost = providers.gradleProperty("paymentReturnHost.${identity.brand}")
+                    .orNull.orEmpty().trim().lowercase()
+                require(returnHost.isEmpty() || (
+                    returnHost.length <= 253 && '.' in returnHost &&
+                        returnHost.substringAfterLast('.').any { it in 'a'..'z' } &&
+                        returnHost.split('.').all { it.matches(Regex("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?")) }
+                )) { "Expected a DNS hostname for ${identity.brand} payment return" }
+                buildConfigField("String", "PAYMENT_RETURN_HOST", "\"$returnHost\"")
+                manifestPlaceholders["paymentHost"] = returnHost.ifEmpty { "disabled.invalid" }
+                manifestPlaceholders["paymentEnabled"] = returnHost.isNotEmpty().toString()
                 resValue("string", "app_name", identity.label)
                 resValue("color", "brand_primary", identity.primary)
             }

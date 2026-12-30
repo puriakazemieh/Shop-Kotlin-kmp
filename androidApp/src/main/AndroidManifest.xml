@@ -27,7 +27,26 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="myapp" android:host="payment-result" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="carmilla" android:host="payment" android:path="/result" />
+            </intent-filter>
         </activity>
+        <activity-alias
+            android:name="com.kazemieh.shop.PaymentLink"
+            android:targetActivity="com.kazemieh.shop.MainActivity"
+            android:exported="true"
+            android:enabled="${paymentEnabled}">
+            <intent-filter android:autoVerify="${paymentEnabled}">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="${paymentHost}"
+                    android:path="/wp-json/carmilla/v1/api/payments/result" />
+            </intent-filter>
+        </activity-alias>
     </application>
 
 </manifest>

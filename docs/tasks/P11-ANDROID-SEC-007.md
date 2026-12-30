@@ -46,12 +46,13 @@ P11-ANDROID-SEC-007
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P11 / ANDROID / SEC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P11-ANDROID-CODE-006
+- Depends on: P11-ANDROID-CODE-002B
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. بررسی نشست محلی به مالکیت دامنه برگردان پرداخت نیاز ندارد. P11-ANDROID-CODE-006 در گیت باقی است.
 - Blocks: P11-ANDROID-CODE-008
 - Requirement source: Master checklist row P11-ANDROID-SEC-007 و Source audit بخش ANDROID
 
@@ -73,10 +74,11 @@ token migration/expiry/logout tests
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-ANDROID-CODE-006
+- Dependencyها: P11-ANDROID-CODE-002B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- androidApp/** برای پشتیبان‌گیری و آزمون دستگاه
 - composeApp/**
 - core/**
 - feature/**
