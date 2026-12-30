@@ -5,6 +5,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+import hashlib
+from artifacts import stage
 from jobs import claim, control, finish, recover
 from store import connect, enqueue
 import test_store
@@ -32,6 +34,8 @@ class JobTest(unittest.TestCase):
             self.action("retry")
             _, token, _ = claim(self.db, "WEB")
             self.assertFalse(finish(self.db, job, old, self.receipt))
+            self.receipt = stage(self.db, job, token, b"output", hashlib.sha256(b"output").hexdigest(),
+                                 b'{"bomFormat":"CycloneDX","components":[{"name":"demo"}]}', lambda _: True, 600)
             self.assertTrue(finish(self.db, job, token, self.receipt))
             self.assertFalse(finish(self.db, job, token, self.receipt))
             self.assertRaises(ValueError, self.action, "retry")

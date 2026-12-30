@@ -60,3 +60,15 @@ CREATE TABLE IF NOT EXISTS signing_event(
  digest TEXT, event TEXT NOT NULL CHECK(event IN ('rotate','disable','deny','authorize','signed','failed'))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS one_signature ON signing_event(job,attempt) WHERE event='authorize';
+CREATE TABLE IF NOT EXISTS stored_object(
+ id TEXT PRIMARY KEY NOT NULL, job TEXT NOT NULL REFERENCES job,
+ attempt INTEGER NOT NULL, body BLOB NOT NULL, sbom BLOB NOT NULL, sbom_hash TEXT NOT NULL,
+ sha256 TEXT NOT NULL, expires INTEGER NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS verified_storage BEFORE INSERT ON artifact
+WHEN NOT EXISTS (
+ SELECT 1 FROM stored_object s JOIN attempt a ON s.job=a.job AND s.attempt=a.number
+ WHERE s.id=NEW.id AND s.job=NEW.job AND s.sha256=NEW.sha256 AND length(s.body)=NEW.bytes
+ AND s.expires=NEW.expires AND a.outcome IS NULL
+)
+BEGIN SELECT RAISE(ABORT,'unverified artifact'); END;
