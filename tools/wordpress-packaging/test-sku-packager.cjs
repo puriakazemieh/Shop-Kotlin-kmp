@@ -67,6 +67,15 @@ try {
   check(acadList.includes('assets/js/academy.js') && acadList.includes('single-cb_course.php')
     && !acadList.includes('assets/js/psychtest.js'), 'Academy theme keeps its own files');
   check(combList.includes('assets/js/psychtest.js') && !combList.includes('assets/js/clinic.js'), 'Combined theme includes only selected verticals');
+  for (const [host, entries] of [['theme', baseList], ['plugin', plugList]]) {
+    check(!/inc\/(Payment|Commerce)\/|Catalog\/CatalogService|class-cb-(payment|cart|order)-controller/.test(entries),
+      host + ' excludes commerce and payment implementations from base');
+    const shop = path.join(tmpDir, host + '-shop.zip');
+    assembleZip({ host, skus: ['sku_' + host + '_base', 'sku_commerce'], outZip: shop });
+    const files = listEntries(shop);
+    check(files.includes('inc/Commerce/CartOrderService.php') && files.includes('inc/Payment/PaymentCoreService.php'),
+      host + ' includes cart and payment for commerce');
+  }
   const pluginAcademy = path.join(tmpDir, 'plugin-academy.zip');
   assembleZip({ host: 'plugin', skus: ['sku_plugin_base', 'sku_academy'], outZip: pluginAcademy });
   const pluginAcademyList = listEntries(pluginAcademy);

@@ -27,6 +27,11 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
     _BUILDERS_JSON='{}'
   fi
   printf '{"contractVersion":1,"host":"theme","features":[%s],"builders":%s}\n' "$_JSON_LIST" "$_BUILDERS_JSON" > "$stage/carmilla-theme/packages/carmilla-core/packaging-ceiling.json"
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",commerce.core,"* ]]; then
+    rm -rf "$stage/carmilla-theme/"packages/carmilla-core/inc/{Commerce,Payment}
+    rm -f "$stage/carmilla-theme/"packages/carmilla-core/inc/Catalog/{CatalogService,CatalogRestController}.php
+    rm -f "$stage/carmilla-theme/"carmilla/{cart-summary,catalog-list,catalog-product,orders-list,product-reviews}.php
+  fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",psych.tests,"* ]]; then
     rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Psych"
     rm -f "$stage/carmilla-theme/"{archive-cb_psychtest.php,single-cb_psychtest.php,assets/js/psychtest.js,carmilla/my-psych-results.php,carmilla/psych-test-detail.php,carmilla/psych-tests-list.php}

@@ -148,13 +148,21 @@ class Carmilla_Bridge_Plugin {
 		( new CB_Manifest_Controller() )->register_routes();
 		( new CB_Telemetry_Controller() )->register_routes();
 		( new CB_Auth_Controller() )->register_routes();
-		( new CB_Catalog_Controller() )->register_routes();
+		if ( class_exists( 'CB_Catalog_Controller', false ) ) {
+			( new CB_Catalog_Controller() )->register_routes();
+		}
 		( new CB_Blog_Controller() )->register_routes();
 		( new CB_Media_Controller() )->register_routes();
 		// Phase 2: full commerce.
-		( new CB_Cart_Controller() )->register_routes();
-		( new CB_Order_Controller() )->register_routes();
-		( new CB_Payment_Controller() )->register_routes();
+		if ( class_exists( 'CB_Cart_Controller', false ) ) {
+			( new CB_Cart_Controller() )->register_routes();
+		}
+		if ( class_exists( 'CB_Order_Controller', false ) ) {
+			( new CB_Order_Controller() )->register_routes();
+		}
+		if ( class_exists( 'CB_Payment_Controller', false ) ) {
+			( new CB_Payment_Controller() )->register_routes();
+		}
 		( new CB_Account_Controller() )->register_routes();
 		( new CB_Interaction_Controller() )->register_routes();
 		// Phase 3 & 4: LMS, Clinic, Psych tests (Disabled by default until Phase 13/14).
@@ -179,14 +187,24 @@ class Carmilla_Bridge_Plugin {
 		}
 		( new CB_Extras_Controller() )->register_routes();
 		( new CB_Support_Controller() )->register_routes();
-		( new CB_Bundle_Controller() )->register_routes();
+		if ( class_exists( 'CB_Bundle_Controller', false ) ) {
+			( new CB_Bundle_Controller() )->register_routes();
+		}
 		( new CB_Story_Controller() )->register_routes();
 		// Phase 6: admin panel.
-		( new CB_Admin_Controller() )->register_routes();
+		if ( class_exists( 'CB_Admin_Controller', false ) ) {
+			( new CB_Admin_Controller() )->register_routes();
+		}
 		( new CB_Admin_Content_Controller() )->register_routes();
-		( new CB_Admin_Product_Controller() )->register_routes();
-		( new CB_Admin_B2B_Controller() )->register_routes();
-		( new CB_Admin_Bundle_Controller() )->register_routes();
+		if ( class_exists( 'CB_Admin_Product_Controller', false ) ) {
+			( new CB_Admin_Product_Controller() )->register_routes();
+		}
+		if ( class_exists( 'CB_Admin_B2B_Controller', false ) ) {
+			( new CB_Admin_B2B_Controller() )->register_routes();
+		}
+		if ( class_exists( 'CB_Admin_Bundle_Controller', false ) ) {
+			( new CB_Admin_Bundle_Controller() )->register_routes();
+		}
 	}
 
 	/**

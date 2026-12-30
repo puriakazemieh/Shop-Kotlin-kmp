@@ -26,32 +26,9 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
     require_once __DIR__ . '/inc/Content/BlockMapper.php';
     require_once __DIR__ . '/inc/Content/ContentService.php';
     require_once __DIR__ . '/inc/Content/ContentRestController.php';
-    require_once __DIR__ . '/inc/Catalog/CatalogService.php';
-    require_once __DIR__ . '/inc/Catalog/CatalogRestController.php';
-    require_once __DIR__ . '/inc/Commerce/CartOrderService.php';
-    require_once __DIR__ . '/inc/Commerce/CartOrderRestController.php';
-    require_once __DIR__ . '/inc/Payment/Money.php';
-    require_once __DIR__ . '/inc/Payment/PaymentStateMachine.php';
-    require_once __DIR__ . '/inc/Payment/PaymentModels.php';
-    require_once __DIR__ . '/inc/Payment/PaymentCoreService.php';
-    require_once __DIR__ . '/inc/Payment/PaymentSchemaMigration.php';
-    require_once __DIR__ . '/inc/Payment/ProviderCapabilityRegistry.php';
-    require_once __DIR__ . '/inc/Payment/ZarinPalProvider.php';
-    require_once __DIR__ . '/inc/Payment/DigiPayProvider.php';
-    require_once __DIR__ . '/inc/Payment/SnappPayProvider.php';
-    require_once __DIR__ . '/inc/Payment/DirectPspProvider.php';
-    require_once __DIR__ . '/inc/Payment/PaymentPolicyRouter.php';
-    require_once __DIR__ . '/inc/Payment/ZarinPalRefundWorkflowService.php';
-    require_once __DIR__ . '/inc/Payment/PaymentReconciliationService.php';
-    require_once __DIR__ . '/inc/Payment/SettlementLedgerService.php';
-    require_once __DIR__ . '/inc/Payment/CarmillaGatewayBootstrap.php';
-    require_once __DIR__ . '/inc/Payment/HostedRedirectService.php';
-    require_once __DIR__ . '/inc/Payment/PaymentLockIdempotencyService.php';
-    require_once __DIR__ . '/inc/Payment/OutboxFulfillmentService.php';
-    require_once __DIR__ . '/inc/Payment/CallbackVerifierService.php';
-    require_once __DIR__ . '/inc/Payment/CheckoutSessionService.php';
-    require_once __DIR__ . '/inc/Payment/PaymentRestController.php';
-    \Carmilla\Core\Payment\CarmillaGatewayBootstrap::ensure_gateway_classes();
+    if ( is_file( __DIR__ . '/inc/Commerce/load.php' ) ) {
+        require_once __DIR__ . '/inc/Commerce/load.php';
+    }
     $carmilla_optional_modules = [
         '/inc/Academy/CourseCatalogService.php',
         '/inc/Academy/CourseCatalogRestController.php',
@@ -93,6 +70,7 @@ if ( ! class_exists( 'Carmilla_Kernel', false ) ) {
  */
 class Carmilla_Kernel {
     private const OPTIONAL_MODULE_FILES = [
+        '/inc/Commerce/load.php',
         '/inc/Academy/CourseCatalogService.php',
         '/inc/Academy/CourseCatalogRestController.php',
         '/inc/Academy/CourseEnrollmentService.php',
@@ -168,10 +146,34 @@ class Carmilla_Kernel {
             // First time this request boots the kernel
             self::init_core();
         }
+        // A second host may be the first to supply commerce. Do not consume
+        // payment checkpoints while only a content-only host is present.
+        if ( class_exists( '\Carmilla\Core\Payment\PaymentCoreService', false ) ) {
+            self::init_payments();
+        }
     }
 
     public static function get_arbitration_report(): array {
         return \Carmilla\Core\Lifecycle\KernelArbitrator::get_report();
+    }
+
+    private static function init_payments(): void {
+        // Register single shared payment write-path checkpoint (P05-PAYMENT-CODE-002)
+        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_core_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentCoreService' ) ) {
+            \Carmilla\Core\Payment\PaymentCoreService::instance();
+        }
+        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_schema_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentSchemaMigration' ) ) {
+            \Carmilla\Core\Payment\PaymentSchemaMigration::ensure_schema();
+        }
+        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_gateway_base_init' ) && class_exists( '\Carmilla\Core\Payment\CarmillaGatewayBootstrap' ) ) {
+            \Carmilla\Core\Payment\CarmillaGatewayBootstrap::init();
+        }
+        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_reconciliation_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentReconciliationService' ) ) {
+            \Carmilla\Core\Payment\PaymentReconciliationService::init();
+        }
+        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_settlement_init' ) && class_exists( '\Carmilla\Core\Payment\SettlementLedgerService' ) ) {
+            \Carmilla\Core\Payment\SettlementLedgerService::register_admin_post_handlers();
+        }
     }
 
     private static function init_core() {
@@ -200,23 +202,6 @@ class Carmilla_Kernel {
 
         // Initialize unified REST infrastructure
         \Carmilla\Core\Rest\RestInfrastructure::init();
-
-        // Register single shared payment write-path checkpoint (P05-PAYMENT-CODE-002)
-        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_core_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentCoreService' ) ) {
-            \Carmilla\Core\Payment\PaymentCoreService::instance();
-        }
-        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_schema_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentSchemaMigration' ) ) {
-            \Carmilla\Core\Payment\PaymentSchemaMigration::ensure_schema();
-        }
-        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_gateway_base_init' ) && class_exists( '\Carmilla\Core\Payment\CarmillaGatewayBootstrap' ) ) {
-            \Carmilla\Core\Payment\CarmillaGatewayBootstrap::init();
-        }
-        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_reconciliation_init' ) && class_exists( '\Carmilla\Core\Payment\PaymentReconciliationService' ) ) {
-            \Carmilla\Core\Payment\PaymentReconciliationService::init();
-        }
-        if ( \Carmilla\Core\Migration\SchemaRunner::register_checkpoint( 'payment_settlement_init' ) && class_exists( '\Carmilla\Core\Payment\SettlementLedgerService' ) ) {
-            \Carmilla\Core\Payment\SettlementLedgerService::register_admin_post_handlers();
-        }
 
         // Register shared lifecycle handlers (theme switch + explicit cleanup)
         \Carmilla\Core\Lifecycle\LifecycleManager::register_theme_switch_handler();

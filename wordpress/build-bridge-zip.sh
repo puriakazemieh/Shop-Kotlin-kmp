@@ -42,6 +42,12 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
     _BUILDERS_JSON='{}'
   fi
   printf '{"contractVersion":1,"host":"plugin","features":[%s],"builders":%s}\n' "$_JSON_LIST" "$_BUILDERS_JSON" > "$stage/carmilla-bridge/packages/carmilla-core/packaging-ceiling.json"
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",commerce.core,"* ]]; then
+    rm -rf "$stage/carmilla-bridge/"packages/carmilla-core/inc/{Commerce,Payment}
+    rm -f "$stage/carmilla-bridge/"packages/carmilla-core/inc/Catalog/{CatalogService,CatalogRestController}.php
+    rm -f "$stage/carmilla-bridge/"includes/class-cb-{catalog,cart,order,payment,bundle,admin,admin-product,admin-b2b,admin-bundle}-controller.php
+    rm -f "$stage/carmilla-bridge/"seeds/{shop,all}-fa-v1.json
+  fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",psych.tests,"* ]]; then
     rm -rf "$stage/carmilla-bridge/packages/carmilla-core/inc/Psych"
     rm -f "$stage/carmilla-bridge/includes/class-cb-psychtest-controller.php"
