@@ -19,6 +19,8 @@ final class ElementorAdapter {
             return;
         }
         $registered = true;
+        require_once __DIR__ . '/ElementorPublication.php';
+        ElementorPublication::init();
         add_action( 'elementor/elements/categories_registered', static function ( $manager ) {
             $manager->add_category( 'carmilla', [
                 'title' => 'کارمیلا',
