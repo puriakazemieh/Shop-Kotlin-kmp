@@ -1246,7 +1246,7 @@ Android برای WordPress با هویت و signing مشتری، پرداخت ا
 | [x] | [`P11-ANDROID-CODE-011`](evidence/P11-ANDROID-CODE-011/summary.md) | BOTH | P0/HIGH | account deletion داخل app و web URL | delete/export/retention workflow |
 | [ ] | `P11-ANDROID-DOC-012` | HUMAN | P0/HIGH | Data Safety، privacy، support و store declarations | behavior واقعی با فرم‌ها برابر |
 | [ ] | `P11-ANDROID-OPS-013` | BOTH | P0/HIGH | runbook ساخت مستقل Android و هویت artifact مشتری | artifact با applicationId/version/tenant/backend/SKU/template/checksum و signing reference؛ secret داخل WordPress، سورس یا log صفر. |
-| [ ] | `P11-QA-AUTO-014` | AI | P0/MEDIUM | unit/UI/deep-link/payment/process-death regression | release build test، نه فقط debug |
+| [x] | [`P11-QA-AUTO-014`](evidence/P11-QA-AUTO-014/summary.md) | AI | P0/MEDIUM | unit/UI/deep-link/payment/process-death regression | release build test، نه فقط debug |
 | [ ] | `P11-QA-MANUAL-015` | HUMAN | P0/HIGH | API 24، میانی، 36؛ small/normal/tablet/low-memory | install/upgrade/rotation/background/network |
 | [ ] | `P11-QA-MANUAL-016` | HUMAN | P0/HIGH | RTL/font 200%/TalkBack/light/dark | golden flows evidence |
 | [ ] | `P11-ANDROID-OPS-017` | HUMAN | P0/HIGH | آزمون داخلی Android با دو برند و hostهای مستقل | signing/update/app links/payment و feature-off pass؛ اعتبار آزمایش backend از نسخه و محیط آن قابل تشخیص باشد. |
