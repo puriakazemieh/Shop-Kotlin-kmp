@@ -79,10 +79,10 @@ try {
 	assert_027( is_array( $guest_detail ) && 'https://example.com/free.mp4' === $guest_detail['sections'][0]['lessons'][0]['videoUrl'], 'Guest can access freePreview lesson videoUrl' );
 	assert_027( null === $guest_detail['sections'][0]['lessons'][1]['videoUrl'], 'Guest CANNOT access protected lesson videoUrl (fail-closed)' );
 
-	// 3. Subscriber with explicit enrollment sees protected lesson
+	// 3. Explicit enrollment never exposes an unstaged private origin
 	update_user_meta( $sub_id, "cb_course_enrolled_{$cid}", '1' );
 	$enrolled_detail = CourseCatalogService::get_course_detail( $cid, $sub_id );
-	assert_027( 'https://example.com/secret.mp4' === $enrolled_detail['sections'][0]['lessons'][1]['videoUrl'], 'Enrolled user can access protected lesson videoUrl' );
+	assert_027( $enrolled_detail['enrolled'] && null === $enrolled_detail['sections'][0]['lessons'][1]['videoUrl'], 'No private origin for an unbound session' );
 	delete_user_meta( $sub_id, "cb_course_enrolled_{$cid}" );
 
 	// 4. REST routes: singular registration, unauthorized admin blocked, feature gate enforced

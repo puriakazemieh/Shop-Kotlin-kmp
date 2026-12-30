@@ -6,6 +6,7 @@ use Carmilla\Core\Academy\CourseQuizService as Quiz;
 if ( PHP_SAPI !== 'cli' || 'yes' !== getenv( 'CARMILLA_009B_DISPOSABLE' ) ) {
 	exit( 1 );
 }
+require '/tmp/local.php';
 require '/var/www/html/wp-load.php';
 add_filter( 'pre_wp_mail', '__return_true' );
 wp_set_current_user( 1 );
@@ -14,9 +15,14 @@ if ( is_wp_error( $student ) ) {
 	exit( 2 );
 }
 $id = wp_insert_post( [ 'post_type' => 'cb_course', 'post_status' => 'publish', 'post_title' => 'QA enrollment' ] );
-update_post_meta( $id, 'cb_lessons', 'Private|https://example.invalid/file|paid' );
+update_post_meta( $id, 'cb_lessons', 'Private|https://example.invalid/file.mp4|paid' );
 update_post_meta( $id, 'cb_quiz', 'Test|A*|B' );
+$dir = CARMILLA_LESSON_ROOT . "/1/$id";
+mkdir( $dir, 0700, true );
+file_put_contents( "$dir/" . hash( 'sha256', 'https://example.invalid/file.mp4' ) . '.mp4', 'sample' );
 $verify = static function ( bool $allowed, string $stage ) use ( $id, $student ) {
+	$before = get_current_user_id();
+	wp_set_current_user( $student );
 	$dto = Catalog::detail_dto( get_post( $id ), $student );
 	if ( $allowed !== Enrollment::is_enrolled( $id, $student )
 		|| $allowed !== (bool) $dto['sections'][0]['lessons'][0]['videoUrl']
@@ -24,6 +30,7 @@ $verify = static function ( bool $allowed, string $stage ) use ( $id, $student )
 		|| $allowed === is_wp_error( Enrollment::update_lesson_progress( Catalog::lesson_id( $id, 0 ), $student, true ) ) ) {
 		throw new RuntimeException( $stage );
 	}
+	wp_set_current_user( $before );
 };
 $policy = static function ( string $action, int $until, int $status ) use ( $id, $student ) {
 	$r = new WP_REST_Request( 'POST', "/carmilla/v1/api/admin/courses/$id/access/$student" );

@@ -305,7 +305,7 @@ class Carmilla_Bridge_Academy_Controller {
 		$duration  = 0;
 		$lesson_dtos = array();
 		foreach ( $lessons as $idx => $l ) {
-			$open = $l['free'] || $access;
+			$open = $l['free']; // Only the shared service may issue private links;
 			$files = (array) get_post_meta( $id, 'cb_lesson_files_' . $idx, true );
 			$quiz  = get_post_meta( $id, 'cb_lesson_quiz_' . $idx, true );
 			$lesson_dtos[] = array(

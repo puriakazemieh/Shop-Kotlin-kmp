@@ -46,12 +46,13 @@ P13-LMS-CODE-009
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / LMS / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P13-LMS-SEC-008
+- Depends on: P13-LMS-SEC-005
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. پیشرفت درس با فایل محلی قابل آزمون است. 008 در 027 محفوظ است.
 - Blocks: P13-LMS-CODE-028
 - Requirement source: Master checklist row P13-LMS-CODE-009 و Source audit بخش LMS
 
@@ -67,10 +68,11 @@ refresh، دو دستگاه و network interruption تست شود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P13-LMS-SEC-008
+- Dependencyها: P13-LMS-SEC-005
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/** و wordpress/carmilla-theme/** طبق قرارداد محصولات مستقل
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**

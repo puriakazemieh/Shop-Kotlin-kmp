@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( __NAMESPACE__ . '\CourseCatalogService', false ) ) {
 
+require_once __DIR__ . '/LessonMedia.php';
+
 /**
  * Canonical Shared Course Catalog & Lesson Content Service.
  *
@@ -425,18 +427,35 @@ class CourseCatalogService {
 		$lesson_dtos = [];
 
 		foreach ( $lessons as $idx => $l ) {
-			$open          = $l['free'] || $access;
 			$files         = (array) get_post_meta( $id, 'cb_lesson_files_' . $idx, true );
 			$quiz          = get_post_meta( $id, 'cb_lesson_quiz_' . $idx, true );
+			$lid = self::lesson_id( $id, $idx );
+			$video = $l['free'] ? $l['url'] : null;
+			$resources = [];
+			if ( $access && ! $l['free'] ) {
+				$video = LessonMedia::link( $user_id, $lid, 0, $l['url'] );
+			}
+			foreach ( array_values( $files ) as $offset => $file ) {
+				if ( ! is_array( $file ) || empty( $file['url'] ) || ! is_string( $file['url'] ) ) {
+					continue;
+				}
+				$url = $l['free'] ? $file['url'] : null;
+				if ( $access && ! $l['free'] ) {
+					$url = LessonMedia::link( $user_id, $lid, $offset + 1, $file['url'] );
+				}
+				if ( $url ) {
+					$resources[] = [ 'url' => $url, 'name' => (string) ( $file['name'] ?? '' ), 'sizeLabel' => $file['sizeLabel'] ?? null ];
+				}
+			}
 			$lesson_dtos[] = [
 				'id'                  => self::lesson_id( $id, $idx ),
 				'title'               => $l['title'],
 				'durationSeconds'     => 0,
 				'freePreview'         => $l['free'],
-				'videoUrl'            => $open ? ( $l['url'] ?: null ) : null,
+				'videoUrl'            => $video ?: null,
 				'completed'           => in_array( $idx, $done, true ),
 				'lastPositionSeconds' => 0,
-				'resourceFiles'       => $open ? array_values( $files ) : [],
+				'resourceFiles'       => $resources,
 				'hasQuiz'             => is_array( $quiz ) && ! empty( $quiz['questions'] ),
 			];
 		}
