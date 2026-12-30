@@ -48,7 +48,7 @@ P08-PWA-CODE-004
 
 - Status: DONE
 - Phase/Area/Type: P08 / PWA / CODE
-- Priority/Risk/Size: P0/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/MEDIUM / S
 - Owner: AI
 - Completion authority: BOTH
 - Depends on: P08-PWA-CODE-003
@@ -121,7 +121,7 @@ installability check؛ icon sizes
 - روش بازگشت کم‌خطر یا forward-fix پیش از تغییر ثبت شود.
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
-## Completion record
+## Completion record (historical)
 - Started at: 2026-09-08T11:10:53
 - Completed at: 2026-09-08T11:11:43
 - Changed files: composeApp/build.gradle.kts, composeApp/src/webMain/resources/icon-192.png, composeApp/src/webMain/resources/icon-512.png
@@ -129,4 +129,11 @@ installability check؛ icon sizes
 - Manual tester/date/result: AI / 2026-09-08 / PASS
 - Evidence paths: docs/evidence/P08-PWA-CODE-004/summary.md
 - Remaining risks/blockers: None
+- Final status: DONE
+
+## Completion record 2026-12-30
+
+- بازگشایی به علت PNG یک پیکسلی در هر دو اندازه.
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P08-PWA-CODE-004/summary.md)
 - Final status: DONE

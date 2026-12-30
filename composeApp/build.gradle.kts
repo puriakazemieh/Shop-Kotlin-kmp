@@ -262,7 +262,7 @@ val generatePwaFiles by tasks.registering {
         val wpSw = File(outDir, "sw-wp.js")
         wpSw.writeText("""
 const CACHE_PREFIX = 'carmilla-cache-wp:' + encodeURIComponent('${wpTenantId}') + ':' + encodeURIComponent(self.registration.scope) + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v12';
+const CACHE_NAME = CACHE_PREFIX + 'v13';
 const SENSITIVE_PATHS = ['/auth', '/account', '/profile', '/address', '/favorite', '/support', '/order', '/payment', '/message', '/health', '/clinic', '/psych', '/wp-json/cb/v1/auth'];
 const APP_SHELL_URLS = ['./', './index.html', './composeApp.js', './styles.css', './icon-192.png', './icon-512.png', './offline.html']
   .map(path => new URL(path, self.registration.scope).toString());
@@ -473,7 +473,7 @@ self.addEventListener('activate', function(event) {
         val springSw = File(outDir, "sw-spring.js")
         springSw.writeText("""
 const CACHE_PREFIX = 'carmilla-cache-spring:' + encodeURIComponent('${springTenantId}') + ':' + encodeURIComponent(self.registration.scope) + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v8';
+const CACHE_NAME = CACHE_PREFIX + 'v9';
 const SENSITIVE_PATHS = ['/auth', '/account', '/profile', '/address', '/favorite', '/support', '/order', '/payment', '/message', '/health', '/clinic', '/psych'];
 const APP_SHELL_URLS = ['./', './index.html', './composeApp.js', './styles.css', './icon-192.png', './icon-512.png', './offline.html']
   .map(path => new URL(path, self.registration.scope).toString());
