@@ -21,7 +21,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Carmilla_Bridge_Clinic_Controller {
 
 	const SLOT_BASE = 100000;
-	const FREE_MESSAGES = 3;
 
 	public function register_routes(): void {
 		$ns    = CB_REST_NAMESPACE;
@@ -46,12 +45,6 @@ class Carmilla_Bridge_Clinic_Controller {
 		) );
 		register_rest_route( $ns, '/api/clinic/switch-requests', array( 'methods' => 'POST', 'callback' => array( $this, 'request_switch' ), 'permission_callback' => $login ) );
 		register_rest_route( $ns, '/api/clinic/switch-requests/mine', array( 'methods' => 'GET', 'callback' => array( $this, 'my_switches' ), 'permission_callback' => $login ) );
-
-		register_rest_route( $ns, '/api/clinic/therapists/(?P<id>\d+)/messages', array(
-			array( 'methods' => 'GET', 'callback' => array( $this, 'list_messages' ), 'permission_callback' => $login ),
-			array( 'methods' => 'POST', 'callback' => array( $this, 'send_message' ), 'permission_callback' => $login ),
-		) );
-		register_rest_route( $ns, '/api/clinic/therapists/(?P<id>\d+)/messaging-status', array( 'methods' => 'GET', 'callback' => array( $this, 'messaging_status' ), 'permission_callback' => $login ) );
 
 		register_rest_route( $ns, '/api/clinic/homework', array( 'methods' => 'GET', 'callback' => array( $this, 'my_homework' ), 'permission_callback' => $login ) );
 		register_rest_route( $ns, '/api/clinic/homework/(?P<id>\d+)/complete', array( 'methods' => 'POST', 'callback' => array( $this, 'complete_homework' ), 'permission_callback' => $login ) );
@@ -384,69 +377,6 @@ class Carmilla_Bridge_Clinic_Controller {
 		}
 		update_user_meta( $uid, 'cb_homework', $list );
 		return carmilla_bridge_response( $found );
-	}
-
-	// ---- messaging ----------------------------------------------------------
-
-	public function list_messages( WP_REST_Request $request ): WP_REST_Response {
-		$tid = (int) $request['id'];
-		$uid = get_current_user_id();
-		$comments = get_comments( array(
-			'post_id'    => $tid,
-			'type'       => 'cb_msg',
-			'meta_key'   => 'cb_user_id',
-			'meta_value' => $uid,
-			'status'     => 'approve',
-			'orderby'    => 'comment_date_gmt',
-			'order'      => 'ASC',
-		) );
-		$out = array();
-		foreach ( $comments as $c ) {
-			$out[] = array(
-				'id'         => (int) $c->comment_ID,
-				'senderType' => user_can( (int) $c->user_id, 'edit_posts' ) ? 'THERAPIST' : 'PATIENT',
-				'body'       => $c->comment_content,
-				'createdAt'  => carmilla_bridge_iso( $c->comment_date_gmt ),
-			);
-		}
-		return carmilla_bridge_response( $out );
-	}
-
-	public function send_message( WP_REST_Request $request ): WP_REST_Response {
-		$tid  = (int) $request['id'];
-		$uid  = get_current_user_id();
-		$body = sanitize_textarea_field( (string) ( $request->get_json_params()['body'] ?? '' ) );
-		if ( $body === '' ) {
-			return carmilla_bridge_error( 'متن پیام خالی است', 400, 'EMPTY', 'api/clinic/therapists' );
-		}
-		$user = wp_get_current_user();
-		$cid  = wp_insert_comment( array(
-			'comment_post_ID'  => $tid,
-			'comment_type'     => 'cb_msg',
-			'comment_content'  => $body,
-			'user_id'          => $uid,
-			'comment_author'   => $user->display_name,
-			'comment_approved' => 1,
-		) );
-		add_comment_meta( $cid, 'cb_user_id', $uid );
-		return carmilla_bridge_response( array(
-			'id'         => (int) $cid,
-			'senderType' => 'PATIENT',
-			'body'       => $body,
-			'createdAt'  => gmdate( 'c' ),
-		), 201 );
-	}
-
-	public function messaging_status( WP_REST_Request $request ): WP_REST_Response {
-		$tid  = (int) $request['id'];
-		$uid  = get_current_user_id();
-		$sent = (int) get_comments( array( 'post_id' => $tid, 'type' => 'cb_msg', 'meta_key' => 'cb_user_id', 'meta_value' => $uid, 'count' => true ) );
-		$has_plan = (bool) get_post_meta( $tid, 'cb_messaging_product_slug', true );
-		return carmilla_bridge_response( array(
-			'therapistId'          => $tid,
-			'active'               => $has_plan || $sent < self::FREE_MESSAGES,
-			'freeMessagesRemaining' => max( 0, self::FREE_MESSAGES - $sent ),
-		) );
 	}
 
 	// ---- switch requests ----------------------------------------------------

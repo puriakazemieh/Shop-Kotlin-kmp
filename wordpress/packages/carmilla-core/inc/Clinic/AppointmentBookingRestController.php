@@ -38,6 +38,8 @@ class AppointmentBookingRestController {
 		}
 
 		self::$registered = true;
+		require_once __DIR__ . '/SessionMessages.php';
+		SessionMessages::routes();
 		$login            = [ self::class, 'require_login' ];
 		$admin            = [ AppointmentBookingService::class, 'can_manage_appointments' ];
 

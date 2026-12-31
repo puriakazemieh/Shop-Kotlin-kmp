@@ -32,10 +32,6 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients', array( 'methods' => 'GET', 'callback' => array( $this, 'list_patients' ), 'permission_callback' => $admin ) );
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)', array( 'methods' => 'GET', 'callback' => array( $this, 'patient_file' ), 'permission_callback' => $admin ) );
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/tags', array( 'methods' => 'PUT', 'callback' => array( $this, 'set_tags' ), 'permission_callback' => $admin ) );
-		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/messages', array(
-			array( 'methods' => 'GET', 'callback' => array( $this, 'list_messages' ), 'permission_callback' => $admin ),
-			array( 'methods' => 'POST', 'callback' => array( $this, 'send_message' ), 'permission_callback' => $admin ),
-		) );
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/homework', array(
 			array( 'methods' => 'GET', 'callback' => array( $this, 'list_homework' ), 'permission_callback' => $admin ),
 			array( 'methods' => 'POST', 'callback' => array( $this, 'assign_homework' ), 'permission_callback' => $admin ),
@@ -165,36 +161,6 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 		$tags = array_map( 'sanitize_text_field', (array) ( $request->get_json_params()['tags'] ?? array() ) );
 		update_user_meta( $uid, "cb_patient_tags_$tid", array_values( $tags ) );
 		return carmilla_bridge_response( null, 200 );
-	}
-
-	// ---- messaging with a patient (cb_msg comments on the therapist) --------
-
-	public function list_messages( WP_REST_Request $request ): WP_REST_Response {
-		$tid = (int) $request['id'];
-		$uid = (int) $request['uid'];
-		$out = array();
-		foreach ( get_comments( array( 'post_id' => $tid, 'type' => 'cb_msg', 'meta_key' => 'cb_user_id', 'meta_value' => $uid, 'status' => 'approve', 'orderby' => 'comment_date_gmt', 'order' => 'ASC' ) ) as $c ) {
-			$out[] = array(
-				'id'         => (int) $c->comment_ID,
-				'senderType' => user_can( (int) $c->user_id, 'edit_posts' ) ? 'THERAPIST' : 'PATIENT',
-				'body'       => $c->comment_content,
-				'createdAt'  => carmilla_bridge_iso( $c->comment_date_gmt ),
-			);
-		}
-		return carmilla_bridge_response( $out );
-	}
-
-	public function send_message( WP_REST_Request $request ): WP_REST_Response {
-		$tid  = (int) $request['id'];
-		$uid  = (int) $request['uid'];
-		$body = sanitize_textarea_field( (string) ( $request->get_json_params()['body'] ?? '' ) );
-		if ( $body === '' ) {
-			return carmilla_bridge_error( 'متن پیام خالی است', 400, 'EMPTY', 'api/admin/therapists' );
-		}
-		$me  = wp_get_current_user();
-		$cid = wp_insert_comment( array( 'comment_post_ID' => $tid, 'comment_type' => 'cb_msg', 'comment_content' => $body, 'user_id' => $me->ID, 'comment_author' => $me->display_name, 'comment_approved' => 1 ) );
-		add_comment_meta( $cid, 'cb_user_id', $uid ); // thread belongs to the patient
-		return carmilla_bridge_response( array( 'id' => (int) $cid, 'senderType' => 'THERAPIST', 'body' => $body, 'createdAt' => gmdate( 'c' ) ), 201 );
 	}
 
 	// ---- homework / journal -------------------------------------------------

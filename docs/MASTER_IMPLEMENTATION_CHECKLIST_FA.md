@@ -1439,6 +1439,8 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P14-CLINIC-CODE-010A`](evidence/P14-CLINIC-CODE-010A/summary.md) | BOTH | P0/HIGH | صدور لینک موقت جلسه | قرارداد ارائه‌دهنده، محدودیت زمان و نقش دو طرف، منع ضبط و نشانی ثابت، آزمون واقعی REST با ارائه‌دهنده محلی در سه میزبان. |
 | [x] | [`P14-CLINIC-CODE-010B`](evidence/P14-CLINIC-CODE-010B/summary.md) | BOTH | P0/HIGH | ورود از رابط دو میزبان و کلاینت | ورود از فهرست نوبت تنها با مجوز، بررسی تازه هنگام استفاده، عدم نمایش شماره خام و آزمون رابط و کامپایل. |
 | [ ] | `P14-CLINIC-CODE-010` | BOTH | P0/HIGH | جلسه مشاوره به‌عنوان قابلیت جدا با provider abstraction | recording پیش‌فرض خاموش؛ فقط صاحب نوبت و مشاور مجاز؛ booking-only به UI یا API جلسه غیرخریداری‌شده دسترسی نگیرد. |
+| [x] | [`P14-CLINIC-SEC-011A`](evidence/P14-CLINIC-SEC-011A/summary.md) | BOTH | P0/HIGH | پیام متنی خصوصی جلسه | دو جهت فقط در نوبت معتبر، منع دسترسی ثالث و دیدگاه عمومی، آزمون REST هر سه میزبان |
+| [ ] | `P14-CLINIC-SEC-011B` | BOTH | P0/HIGH | پیوست خصوصی جلسه | تطبیق نوع و حجم، اسکن اجباری، منع دسترسی ثالث، انقضا و آزمون سه میزبان |
 | [ ] | `P14-CLINIC-SEC-011` | BOTH | P0/HIGH | پیام/فایل امن در صورت تأیید Scope | authorization،MIME،size،malware و expiry |
 | [ ] | `P14-CLINIC-DATA-012` | BOTH | P0/HIGH | جداسازی note بالینی از note قابل مشاهده مراجع | export/API/log هرگز note داخلی را leak نکند |
 | [ ] | `P14-PSYCH-DATA-013` | BOTH | P0/HIGH | registry پرسش‌نامه: owner/license/version/norm/locale | هر attempt به نسخه immutable متصل باشد |

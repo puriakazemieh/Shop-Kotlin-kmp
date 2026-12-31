@@ -541,6 +541,9 @@ class RestInfrastructure {
             return null;
         }
 
+        if (preg_match('~^/api/(?:clinic/therapists/[^/]+|admin/therapists/[^/]+/patients/[^/]+)/(?:messages|messaging-status)(?:/|$)~i', $path)) {
+            return 'clinic.consultation';
+        }
         // Match specific clinical routes before the public directory and scheduling prefixes.
         if (preg_match('~^/api/admin/therapists/appointments/[^/]+/notes(?:/|$)|^/api/admin/therapists/[^/]+/patients(?:/|$)|^/api/clinic/(?:mood-checkins|journal|homework)(?:/|$)~i', $path)) {
             return 'clinic.records';
