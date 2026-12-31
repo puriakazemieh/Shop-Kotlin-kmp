@@ -916,6 +916,9 @@ class Carmilla_Bridge_Public_Renderer {
 						<strong><?php echo esc_html( (string) ( $a['therapistName'] ?? '' ) ); ?></strong>
 						<span>(<?php echo esc_html( (string) ( $a['dayLabel'] ?? '' ) . ' ' . (string) ( $a['timeLabel'] ?? '' ) ); ?>)</span>
 						<em><?php echo esc_html( (string) ( $a['status'] ?? '' ) ); ?></em>
+						<?php if ( ! empty( $a['canJoin'] ) && is_callable( [ \Carmilla\Core\Clinic\SessionAccess::class, 'render_form' ] ) ) {
+							\Carmilla\Core\Clinic\SessionAccess::render_form( (int) $a['id'] );
+						} ?>
 					</li>
 				<?php endforeach; ?>
 			</ul>

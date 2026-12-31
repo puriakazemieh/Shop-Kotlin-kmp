@@ -73,5 +73,36 @@ if ( ! class_exists( __NAMESPACE__ . '\SessionAccess', false ) ) {
 				return null;
 			}
 		}
+
+		public static function render_form( int $id ): void {
+			?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="carmilla_join_session">
+				<input type="hidden" name="appointment" value="<?php echo esc_attr( (string) $id ); ?>">
+				<?php wp_nonce_field( 'carmilla_join_' . $id, '_wpnonce', false ); ?>
+				<button type="submit">ورود به جلسه</button>
+			</form>
+			<?php
+		}
+
+		public static function enter(): void {
+			nocache_headers();
+			header( 'Referrer-Policy: no-referrer' );
+			$id = isset( $_POST['appointment'] ) ? absint( $_POST['appointment'] ) : 0;
+			check_admin_referer( 'carmilla_join_' . $id );
+			$grant = self::issue( $id );
+			if ( $grant ) {
+				// issue() has already required the exact configured HTTPS origin.
+				add_filter( 'allowed_redirect_hosts', static function ( $hosts ) {
+					$hosts[] = CARMILLA_MEETING_HOST;
+					return $hosts;
+				} );
+				if ( wp_safe_redirect( $grant['url'], 303 ) ) {
+					exit;
+				}
+			}
+			wp_die( 'ورود به جلسه در دسترس نیست.', '', [ 'response' => 403 ] );
+		}
 	}
+	add_action( 'admin_post_carmilla_join_session', [ SessionAccess::class, 'enter' ] );
 }

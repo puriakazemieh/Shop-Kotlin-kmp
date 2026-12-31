@@ -16,6 +16,10 @@ class BookAppointmentUseCase(private val repository: ClinicRepository) {
     suspend operator fun invoke(slotId: Long, notes: String? = null) = repository.book(slotId, notes)
 }
 
+class JoinSessionUseCase(private val repository: ClinicRepository) {
+    suspend operator fun invoke(id: Long) = repository.joinSession(id)
+}
+
 class CancelAppointmentUseCase(private val repository: ClinicRepository) {
     suspend operator fun invoke(appointmentId: Long) = repository.cancel(appointmentId)
 }

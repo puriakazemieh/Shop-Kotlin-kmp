@@ -7,6 +7,7 @@ interface ClinicApi {
     suspend fun getTherapist(slug: String): TherapistDetailResponse
     suspend fun getMyAppointments(): List<AppointmentResponse>
     suspend fun book(request: BookAppointmentRequestDto): AppointmentResponse
+    suspend fun joinSession(appointmentId: Long): String
     suspend fun cancel(appointmentId: Long)
     suspend fun getReceipt(appointmentId: Long): SessionReceiptResponse
     suspend fun submitMood(request: MoodCheckInRequestDto): MoodCheckInResponse

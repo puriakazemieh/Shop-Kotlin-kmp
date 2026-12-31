@@ -65,6 +65,8 @@ fun MyAppointmentsScreen(
     LaunchedEffect(Unit) {
         viewModel.effect.collectLatest { effect ->
             when (effect) {
+                is MyAppointmentsEffect.OpenSession -> runCatching { uriHandler.openUri(effect.url) }
+                    .onFailure { messageBarState.addError("باز کردن جلسه ممکن نشد.") }
                 is MyAppointmentsEffect.ShowError -> messageBarState.addError(effect.message)
             }
         }
@@ -105,11 +107,7 @@ fun MyAppointmentsScreen(
                             AppointmentCard(
                                 appointment = appointment,
                                 cancelling = state.cancellingId == appointment.id,
-                                onJoin = {
-                                    appointment.videoRoomUrl?.let { url ->
-                                        if (appointment.isPhone) uriHandler.openUri("tel:$url") else uriHandler.openUri(url)
-                                    }
-                                },
+                                onJoin = { viewModel.join(appointment.id) },
                                 onCancel = { viewModel.cancel(appointment.id) },
                                 onReceipt = { navigateToReceipt(appointment.id) }
                             )
@@ -185,11 +183,6 @@ private fun AppointmentCard(
         }
         Spacer(Modifier.height(8.dp))
         Text("${appointment.dayLabel}  •  ${appointment.timeLabel}", color = colors.onSurfaceVariant, fontSize = FontSize.SMALL)
-        if (appointment.isPhone && !appointment.videoRoomUrl.isNullOrBlank()) {
-            Spacer(Modifier.height(4.dp))
-            Text("شماره‌ی تماس: ${appointment.videoRoomUrl}", color = colors.onSurfaceVariant, fontSize = FontSize.SMALL)
-        }
-
         if (appointment.canJoin || appointment.status == AppointmentStatus.PENDING || appointment.status == AppointmentStatus.CONFIRMED) {
             Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -18,6 +18,7 @@ import com.kazemieh.domain.clinic.GetClinicMessagesUseCase
 import com.kazemieh.domain.clinic.GetMessagingStatusUseCase
 import com.kazemieh.domain.clinic.GetMoodHistoryUseCase
 import com.kazemieh.domain.clinic.GetMyAppointmentsUseCase
+import com.kazemieh.domain.clinic.JoinSessionUseCase
 import com.kazemieh.domain.clinic.GetMyHomeworkUseCase
 import com.kazemieh.domain.clinic.GetMyJournalUseCase
 import com.kazemieh.domain.clinic.GetMySwitchRequestsUseCase
@@ -35,6 +36,7 @@ import org.koin.dsl.module
 val clinicModule = module {
     factory { GetTherapistsUseCase(get()) }
     factory { GetTherapistDetailUseCase(get()) }
+    factory { JoinSessionUseCase(get()) }
     factory { GetMyAppointmentsUseCase(get()) }
     factory { BookAppointmentUseCase(get()) }
     factory { CancelAppointmentUseCase(get()) }
@@ -56,7 +58,7 @@ val clinicModule = module {
 
     viewModel { TherapistListViewModel(get()) }
     viewModel { TherapistDetailViewModel(get(), get(), get()) }
-    viewModel { MyAppointmentsViewModel(get(), get()) }
+    viewModel { MyAppointmentsViewModel(get(), get(), get()) }
     viewModel { MoodCheckInViewModel(get(), get()) }
     viewModel { SessionReceiptViewModel(get()) }
     viewModel { MessagingViewModel(get(), get(), get()) }

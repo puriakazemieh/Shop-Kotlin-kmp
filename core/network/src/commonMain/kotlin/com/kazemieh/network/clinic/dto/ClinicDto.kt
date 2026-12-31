@@ -53,6 +53,9 @@ data class BookAppointmentRequestDto(
 )
 
 @Serializable
+class ConsultationGrant(val url: String, val expiresAt: Long, val recording: Boolean)
+
+@Serializable
 data class AppointmentResponse(
     val id: Long,
     val therapistName: String,

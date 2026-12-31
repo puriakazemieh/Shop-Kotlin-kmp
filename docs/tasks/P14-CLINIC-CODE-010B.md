@@ -1,6 +1,6 @@
 # P14-CLINIC-CODE-010B — ورود از رابط دو میزبان و کلاینت
 
-- Status: READY
+- Status: DONE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Depends on: P14-CLINIC-CODE-010A
@@ -12,6 +12,10 @@
 وردپرس هر دو میزبان و Shared Core و تست مرتبط، core و feature/clinic و composeApp فقط سیم‌کشی ورود و آزمون. صف، کارت‌ها و شواهد. پذیرش ارائه‌دهنده خارجی در 010.
 
 ## Acceptance Criteria
-- [ ] ورود از فهرست نوبت تنها با مجوز، بررسی تازه هنگام استفاده، عدم نمایش شماره خام و آزمون رابط و کامپایل.
-- [ ] کنترل منفی، رفتار مجاز و محدودیت‌ها و نتایج در docs/evidence/P14-CLINIC-CODE-010B/summary.md.
+- [x] ورود از فهرست نوبت تنها با مجوز، بررسی تازه هنگام استفاده، عدم نمایش شماره خام و آزمون رابط و کامپایل.
+- [x] کنترل منفی، رفتار مجاز و محدودیت‌ها و نتایج در docs/evidence/P14-CLINIC-CODE-010B/summary.md.
+
 ## Completion record
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P14-CLINIC-CODE-010B/summary.md)
+- Final status: DONE

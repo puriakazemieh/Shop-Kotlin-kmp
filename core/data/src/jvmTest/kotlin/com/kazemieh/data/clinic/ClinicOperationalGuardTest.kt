@@ -69,6 +69,12 @@ class ClinicOperationalGuardTest {
                 "{\"id\":1,\"name\":\"Dr. Sara\",\"slug\":\"sample-therapist\",\"specialty\":\"CBT\",\"sessionPr" +
                     "ice\":500000.0,\"sessionDurationMinutes\":50,\"slots\":[]}"
             path.contains("/api/therapists") -> """[]"""
+            path.endsWith("/appointments/1/join") ->
+                """{"url":"https://meet.example.invalid/session","recording":false,"expiresAt":${System.currentTimeMillis()/1000 + 60}}"""
+            path.endsWith("/appointments/2/join") ->
+                """{"url":"https://meet.example.invalid/session","recording":false,"expiresAt":1}"""
+            path.endsWith("/appointments/3/join") ->
+                """{"url":"tel:123","recording":false,"expiresAt":${System.currentTimeMillis()/1000 + 60}}"""
             path.contains("/api/clinic/my-appointments") ->
                 """[{"id":1,"therapistName":"Test","status":"CONFIRMED","dayLabel":"day","timeLabel":"time",
                     "videoRoomUrl":"https://example.invalid","canJoin":true,"notes":"private"}]"""
@@ -210,7 +216,11 @@ class ClinicOperationalGuardTest {
             val adminClinicRepo = koin.get<AdminClinicRepository>()
 
             assertForwarded(clinicRepo.getTherapists(), 1, "clinic.therapists getTherapists")
-            assertForwarded(clinicRepo.getMyAppointments(), 2, "clinic.booking getMyAppointments")
+            val legacy = clinicRepo.getMyAppointments()
+            assertForwarded(legacy, 2, "clinic.booking getMyAppointments")
+            assertIs<AppResult.Success<*>>(legacy)
+            val visit = (legacy.data as List<*>).single() as com.kazemieh.domain.clinic.Appointment
+            assertTrue(visit.videoRoomUrl == null && !visit.canJoin)
             assertForwarded(clinicRepo.listMessages(1L), 3, "clinic.messaging listMessages")
             assertForwarded(clinicRepo.myHomework(), 4, "clinic.records myHomework")
             assertForwarded(adminClinicRepo.listTherapists(), 5, "clinic.therapists admin listTherapists")
@@ -219,6 +229,10 @@ class ClinicOperationalGuardTest {
                 6,
                 "clinic.messaging admin listMessagesWithPatient",
             )
+            assertForwarded(clinicRepo.joinSession(1L), 7, "clinic.consultation")
+            assertIs<AppResult.Error>(clinicRepo.joinSession(2L))
+            assertIs<AppResult.Error>(clinicRepo.joinSession(3L))
+            assertEquals(9, requestCount.get())
         }
 
     private fun assertForwarded(
@@ -269,6 +283,7 @@ class ClinicOperationalGuardTest {
             val adminClinicRepo = koin.get<AdminClinicRepository>()
 
             assertForwarded(clinicRepo.getTherapists(), 1, "clinic.therapists getTherapists")
+            assertBlockedAtCount(clinicRepo.joinSession(1L), "clinic.consultation", 1)
             assertBlockedAtCount(clinicRepo.myJournal(), "clinic.records", 1)
             assertBlockedAtCount(adminClinicRepo.listPatientNotes(1L), "clinic.records", 1)
             assertBlockedAtCount(clinicRepo.listMessages(1L), "clinic.messaging", 1)

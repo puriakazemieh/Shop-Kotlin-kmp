@@ -85,6 +85,11 @@ class ClinicRepositoryImpl(
             }
         }
 
+    override suspend fun joinSession(appointmentId: Long): AppResult<String> =
+        guard.guardOrError("clinic.consultation") {
+            safeApiCall { api.joinSession(appointmentId) }
+        }
+
     override suspend fun cancel(appointmentId: Long): AppResult<Unit> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
@@ -374,8 +379,8 @@ class ClinicRepositoryImpl(
                 },
             dayLabel = dayLabel,
             timeLabel = timeLabel,
-            videoRoomUrl = videoRoomUrl.takeIf { guard.isEnabled("clinic.consultation") },
-            canJoin = canJoin && guard.isEnabled("clinic.consultation"),
+            videoRoomUrl = null,
+            canJoin = canJoin && videoRoomUrl.isNullOrBlank() && guard.isEnabled("clinic.consultation"),
             notes = notes.takeIf { guard.isEnabled("clinic.records") },
             mode = mode,
         )

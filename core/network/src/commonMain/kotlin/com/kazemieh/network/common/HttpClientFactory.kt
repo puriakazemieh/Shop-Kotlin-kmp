@@ -52,6 +52,7 @@ object HttpClientFactory {
             }
 
             install(Logging) {
+                filter { !it.url.build().encodedPath.contains("/clinic/") }
                 logger = object : Logger {
                     override fun log(message: String) {
                         if (isDebugLoggingEnabled) message.redactedForLog().ld("ktor")
@@ -203,6 +204,7 @@ val FeatureGuardPlugin = createClientPlugin("FeatureGuardPlugin", ::FeatureGuard
             path.contains("/api/therapists/") || path.endsWith("/api/therapists") -> "clinic.therapists"
             path.contains("/api/clinic/therapists/") &&
                 (path.contains("/messages") || path.contains("/messaging-status")) -> "clinic.messaging"
+            path.contains("/api/clinic/appointments/") && path.endsWith("/join") -> "clinic.consultation"
             path.contains("/api/clinic/mood-checkins") || path.contains("/api/clinic/journal") ||
                 path.contains("/api/clinic/homework") -> "clinic.records"
             path.contains("/api/clinic") || path.contains("/api/appointments") || path.contains("/api/therapist") -> "clinic.booking"
