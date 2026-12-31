@@ -51,7 +51,7 @@ P14-PSYCH-CODE-014
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-PSYCH-CODE-014B
+- Depends on: P14-PSYCH-CODE-014C
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. اجرای تست ساختگی مستقل از مجوز انتشار است.
 - Blocks: P14-PSYCH-CODE-015
 - Requirement source: Master checklist row P14-PSYCH-CODE-014 و Source audit بخش PSYCH
@@ -68,7 +68,7 @@ answer key/score formula از client مخفی؛ golden cases
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-PSYCH-CODE-014B
+- Dependencyها: P14-PSYCH-CODE-014C
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

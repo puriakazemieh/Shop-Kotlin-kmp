@@ -999,17 +999,7 @@ class Carmilla_Bridge_Public_Renderer {
 		?>
 		<section class="carmilla-public-surface" dir="<?php echo esc_attr( $dir ); ?>" data-carmilla-surface="psych-test-form" data-test-id="<?php echo esc_attr( (string) ( $t['id'] ?? 0 ) ); ?>">
 			<h2 class="carmilla-public-surface__title"><?php echo esc_html( (string) ( $t['title'] ?? '' ) ); ?></h2>
-			<form class="carmilla-public-surface__form" method="post" action="<?php echo esc_url( rest_url( 'carmilla/v1/api/psych-tests/' . (int) ( $t['id'] ?? 0 ) . '/submit' ) ); ?>">
-				<?php foreach ( $questions as $q ) : ?>
-					<fieldset>
-						<legend><?php echo esc_html( (string) ( $q['text'] ?? '' ) ); ?></legend>
-						<?php foreach ( (array) ( $q['options'] ?? array() ) as $oi => $o ) : ?>
-							<label><input type="radio" name="q<?php echo esc_attr( (string) ( $q['index'] ?? 0 ) ); ?>" value="<?php echo esc_attr( (string) $oi ); ?>" required /> <?php echo esc_html( (string) ( $o['text'] ?? '' ) ); ?></label>
-						<?php endforeach; ?>
-					</fieldset>
-				<?php endforeach; ?>
-				<button type="submit" class="carmilla-public-surface__btn"><?php echo esc_html__( 'ثبت پاسخ و مشاهده نتیجه', 'carmilla-bridge' ); ?></button>
-			</form>
+			<?php \Carmilla\Core\Psych\QuestionnaireForm::render( (int) $t['id'] ); ?>
 		</section>
 		<?php
 		return (string) ob_get_clean();

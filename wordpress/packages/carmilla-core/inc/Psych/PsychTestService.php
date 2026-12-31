@@ -6,6 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/QuestionnaireRegistry.php';
+require_once __DIR__ . '/QuestionnaireForm.php';
 
 if ( ! class_exists( __NAMESPACE__ . '\PsychTestService', false ) ) {
 
@@ -304,12 +305,16 @@ class PsychTestService {
 	 *
 	 * @return array<int, array<string, mixed>>
 	 */
-	public static function my_tests( int $uid ): array {
+	public static function my_tests( int $uid, int $only = 0 ): array {
 		if ( $uid < 1 ) {
 			return [];
 		}
 		$attempts = self::raw_attempts( $uid );
-		$posts    = get_posts( [ 'post_type' => 'cb_psychtest', 'post_status' => 'publish', 'numberposts' => 100 ] );
+		$args = [ 'post_type' => 'cb_psychtest', 'post_status' => 'publish', 'numberposts' => 100 ];
+		if ( $only > 0 ) {
+			$args['include'] = [ $only ];
+		}
+		$posts = get_posts( $args );
 		$known    = array_map( static function ( $a ) { return (int) ( $a['testId'] ?? 0 ); }, $attempts );
 		foreach ( $posts as $t ) {
 			$id = (int) $t->ID;

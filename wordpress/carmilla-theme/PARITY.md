@@ -84,7 +84,7 @@
 |---|---|---|
 | PsychTestList | `archive-cb_psychtest.php` | ✅ |
 | PsychTest detail | `single-cb_psychtest.php` | ✅ |
-| TakeTest | `single-cb_psychtest.php` + `psychtest.js` (نمره‌دهی سمت سرور) | ✅ |
+| TakeTest | `single-cb_psychtest.php` + `QuestionnaireForm.php` (نمره‌دهی سمت سرور) | ✅ |
 
 ## درخواست دوره
 | اسکرین | قالب | وضعیت |

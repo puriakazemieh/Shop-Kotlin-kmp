@@ -265,15 +265,6 @@ function carmilla_enqueue_assets() {
 		) );
 	}
 
-	// Take-test screen (theme REST + JS).
-	if ( is_file( get_template_directory() . '/assets/js/psychtest.js' ) && is_singular( 'cb_psychtest' ) ) {
-		wp_enqueue_script( 'carmilla-psychtest', $dir . '/assets/js/psychtest.js', array(), $ver, true );
-		wp_localize_script( 'carmilla-psychtest', 'CarmillaData', array(
-			'restUrl' => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
-			'nonce'   => wp_create_nonce( 'wp_rest' ),
-		) );
-	}
-
 	// Interactive course-requests screen (theme REST + JS).
 	if ( is_file( get_template_directory() . '/assets/js/course-requests.js' ) && is_post_type_archive( 'cb_course_request' ) ) {
 		wp_enqueue_script( 'carmilla-course-requests', $dir . '/assets/js/course-requests.js', array(), $ver, true );

@@ -1,8 +1,6 @@
 <?php
 /**
- * Single psychology test ← PsychTest detail + TakeTest — DC styling; keeps the
- * test hooks (#pt-form / #pt-result / q<i> radios / data-id) intact for the
- * server-scored submit. No scores are exposed to the client.
+ * Single questionnaire with server-side draft and submission.
  *
  * @package Carmilla
  */
@@ -49,23 +47,7 @@ while ( have_posts() ) :
 				<?php if ( $product_slug ) : ?><a href="<?php echo esc_url( home_url( '/product/' . $product_slug ) ); ?>" style="display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:14px;padding:13px 24px;border-radius:13px;">خرید تست</a><?php endif; ?>
 			</div>
 		<?php elseif ( $questions ) : ?>
-			<form id="pt-form" data-id="<?php echo esc_attr( $id ); ?>" style="display:flex;flex-direction:column;gap:12px;">
-				<?php foreach ( $questions as $qi => $q ) : ?>
-					<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;">
-						<p style="font-size:14px;font-weight:700;margin:0 0 12px;line-height:1.7;"><?php echo esc_html( carmilla_to_persian_digits( $qi + 1 ) . '. ' . $q['text'] ); ?></p>
-						<div style="display:flex;flex-direction:column;gap:8px;">
-							<?php foreach ( $q['options'] as $oi => $opt ) : ?>
-								<label style="display:flex;gap:9px;align-items:center;cursor:pointer;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;">
-									<input type="radio" name="q<?php echo esc_attr( $qi ); ?>" value="<?php echo esc_attr( $oi ); ?>" style="accent-color:var(--accent);">
-									<span style="font-size:13px;color:var(--ink);"><?php echo esc_html( $opt['label'] ); ?></span>
-								</label>
-							<?php endforeach; ?>
-						</div>
-					</div>
-				<?php endforeach; ?>
-				<button type="submit" style="background:var(--accent);color:#fff;font-weight:700;font-size:15px;padding:15px;border-radius:14px;border:none;cursor:pointer;font-family:inherit;">مشاهده نتیجه</button>
-			</form>
-			<div id="pt-result" style="display:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;"></div>
+			<?php \Carmilla\Core\Psych\QuestionnaireForm::render( $id ); ?>
 		<?php else : ?>
 			<p style="font-size:13.5px;color:var(--ink-soft);">سؤالی برای این تست ثبت نشده است.</p>
 		<?php endif; ?>

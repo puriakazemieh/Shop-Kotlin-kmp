@@ -1445,7 +1445,8 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P14-CLINIC-DATA-012`](evidence/P14-CLINIC-DATA-012/summary.md) | BOTH | P0/HIGH | جداسازی note بالینی از note قابل مشاهده مراجع | export/API/log هرگز note داخلی را leak نکند |
 | [x] | [`P14-PSYCH-DATA-013`](evidence/P14-PSYCH-DATA-013/summary.md) | BOTH | P0/HIGH | registry پرسش‌نامه: owner/license/version/norm/locale | هر attempt به نسخه immutable متصل باشد |
 | [x] | [`P14-PSYCH-CODE-014A`](evidence/P14-PSYCH-CODE-014A/summary.md) | BOTH | P0/HIGH | ادامه و محاسبهٔ پاسخ روی سرور | ثبت موقت و ادامه، اعتبارسنجی پاسخ و امتیاز نمونه و منع افشای کلید با REST هر سه میزبان |
-| [ ] | `P14-PSYCH-CODE-014B` | BOTH | P0/HIGH | فرم آزمون دو میزبان | انتخاب گزینه صفر، ذخیره و ادامه در مرورگر، ارسال نهایی و خروجی متنی در هر سه میزبان |
+| [x] | [`P14-PSYCH-CODE-014B`](evidence/P14-PSYCH-CODE-014B/summary.md) | BOTH | P0/HIGH | فرم آزمون دو میزبان | انتخاب گزینه صفر، ذخیره و ادامه در مرورگر، ارسال نهایی و خروجی متنی در هر سه میزبان |
+| [ ] | `P14-PSYCH-CODE-014C` | BOTH | P0/HIGH | ذخیره و بازیابی پاسخ در KMP | پشتیبانی از پیش‌نویس سرور، منع درخواست در حالت خاموش، پوشش لاگ، تست JVM و کامپایل JS و JVM |
 | [ ] | `P14-PSYCH-CODE-014` | BOTH | P0/HIGH | اجرای تست،resume،submit و scoring server-side | answer key/score formula از client مخفی؛ golden cases |
 | [ ] | `P14-PSYCH-CODE-015` | HUMAN/EXTERNAL | P0/HIGH | قالب نتیجه،دامنه تفسیر و disclaimer بالینی | مسئول بالینی هر متن و threshold را تأیید کند |
 | [ ] | `P14-PSYCH-CODE-016` | BOTH | P0/HIGH | visibility policy نتیجه برای مراجع/مشاور | result حساس قبل از review ناخواسته نمایش داده نشود |
