@@ -23,6 +23,18 @@ class AppointmentBookingService {
 
 	private static bool $table_ensured = false;
 
+	/** Delayed cron never extends validity. Ignore already consumed or unrelated rows. */
+	public static function purge_hold( int $meta_id ): void {
+		$entry = get_metadata_by_mid( 'post', $meta_id );
+		if ( ! $entry || '_carmilla_slot_hold' !== $entry->meta_key || ! is_string( $entry->meta_value ) ) {
+			return;
+		}
+		$value = json_decode( $entry->meta_value, true );
+		if ( isset( $value['until'] ) && $value['until'] <= time() ) {
+			delete_metadata_by_mid( 'post', $meta_id );
+		}
+	}
+
 	public static function is_enabled(): bool {
 		return class_exists( '\Carmilla_Kernel' ) && \Carmilla_Kernel::is_booted()
 			&& \Carmilla_Kernel::is_feature_active( 'clinic.booking' );
@@ -149,7 +161,7 @@ class AppointmentBookingService {
 	 * @param array<string, mixed> $params
 	 * @return array<string, mixed>|\WP_Error
 	 */
-	public static function book( int $user_id, array $params ) {
+	public static function book( int $user_id, array $params, bool $hold_only = false ) {
 		if ( ! self::is_enabled() ) {
 			return new \WP_Error( 'FEATURE_DISABLED', 'این قابلیت در حال حاضر غیرفعال است', [ 'status' => 403 ] );
 		}
@@ -210,6 +222,87 @@ class AppointmentBookingService {
 		$appt_id = 0;
 		try {
 			$wpdb->last_error = '';
+			// Serialize hold checks and conversion on the provider row. The existing
+			// unique constraint remains authoritative for legacy writers.
+			$published = $wpdb->get_var( $wpdb->prepare(
+				"SELECT ID FROM %i WHERE ID=%d AND post_type='cb_therapist' AND post_status='publish' FOR UPDATE",
+				$wpdb->posts, $tid
+			) );
+			if ( ! $published || $wpdb->last_error ) {
+				throw new \RuntimeException( 'profile_lock' );
+			}
+			wp_cache_delete( $tid, 'post_meta' );
+			if ( $slot_time !== ( TherapistCatalogService::future_slots( $tid )[ $index ] ?? null ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				return new \WP_Error( 'SLOT_CHANGED', 'زمان انتخابی تغییر کرده است.', [ 'status' => 409 ] );
+			}
+			$holds = $wpdb->get_results( $wpdb->prepare(
+				"SELECT meta_id,meta_value FROM %i WHERE post_id=%d AND meta_key='_carmilla_slot_hold' FOR UPDATE",
+				$wpdb->postmeta, $tid
+			) );
+			if ( ! is_array( $holds ) || $wpdb->last_error ) {
+				throw new \RuntimeException( 'hold_read' );
+			}
+			$now = time();
+			$requested = $params['holdId'] ?? null;
+			if ( null !== $requested && ! is_int( $requested ) && ! is_string( $requested ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				return new \WP_Error( 'HOLD_INVALID', 'شناسه رزرو معتبر نیست.', [ 'status' => 400 ] );
+			}
+			$claimed = false;
+			foreach ( $holds as $entry ) {
+				$hold = json_decode( $entry->meta_value, true );
+				if ( ! isset( $hold['until'], $hold['owner'], $hold['slot'] ) ) {
+					throw new \RuntimeException( 'hold_invalid' );
+				}
+				if ( $hold['until'] > $now ) {
+					if ( $hold['slot'] !== $slot_time ) {
+						if ( $hold_only && $user_id === $hold['owner'] ) {
+							$wpdb->query( 'ROLLBACK' );
+							return new \WP_Error( 'HOLD_LIMIT', 'ابتدا رزرو موقت فعلی را تکمیل کنید.', [ 'status' => 409 ] );
+						}
+						continue;
+					}
+					if ( $hold_only || $hold['owner'] !== $user_id || (string) $requested !== (string) $entry->meta_id ) {
+						$wpdb->query( 'ROLLBACK' );
+						return new \WP_Error( 'SLOT_TAKEN', 'این زمان موقتاً در اختیار کاربر است.', [ 'status' => 409 ] );
+					}
+					$claimed = true;
+				}
+				if ( 1 !== $wpdb->delete( $wpdb->postmeta, [ 'meta_id' => $entry->meta_id ], [ '%d' ] ) ) {
+					throw new \RuntimeException( 'hold_release' );
+				}
+			}
+			if ( null !== $requested && ! $claimed ) {
+				$wpdb->query( 'ROLLBACK' );
+				return new \WP_Error( 'HOLD_INVALID', 'مهلت رزرو معتبر نیست.', [ 'status' => 409 ] );
+			}
+			if ( $hold_only ) {
+				$taken = $wpdb->get_var( $wpdb->prepare(
+					'SELECT id FROM %i WHERE therapist_id=%d AND slot_time=%s FOR UPDATE', $table, $tid, $slot_time
+				) );
+				if ( $wpdb->last_error ) {
+					throw new \RuntimeException( 'slot_read' );
+				}
+				if ( $taken ) {
+					$wpdb->query( 'ROLLBACK' );
+					return new \WP_Error( 'SLOT_TAKEN', 'این زمان رزرو شده است.', [ 'status' => 409 ] );
+				}
+				$until = min( $now + 300, TherapistCatalogService::parse_slot_datetime(
+					$slot_time, TherapistCatalogService::resolve_timezone( $tid )
+				)->getTimestamp() );
+				$created = $wpdb->insert( $wpdb->postmeta, [
+					'post_id' => $tid, 'meta_key' => '_carmilla_slot_hold',
+					'meta_value' => wp_json_encode( [ 'until' => $until, 'slot' => $slot_time, 'owner' => $user_id ] ),
+				] );
+				$hold_id = (int) $wpdb->insert_id;
+				if ( 1 !== $created || ! $hold_id || false === $wpdb->query( 'COMMIT' ) ) {
+					throw new \RuntimeException( 'hold_write' );
+				}
+				wp_cache_delete( $tid, 'post_meta' );
+				wp_schedule_single_event( $until, 'carmilla_expire_slot_hold', [ $hold_id ] );
+				return [ 'holdId' => $hold_id, 'expiresAt' => $until ];
+			}
 			$inserted = $wpdb->query( $wpdb->prepare(
 				'INSERT IGNORE INTO %i (therapist_id, slot_time, user_id, created_at) VALUES (%d, %s, %d, %s)',
 				$table, $tid, $slot_time, $user_id, current_time( 'mysql', true )
@@ -262,6 +355,7 @@ class AppointmentBookingService {
 				throw new \RuntimeException( 'booking_commit' );
 			}
 			if ( function_exists( 'wp_cache_delete' ) ) {
+				wp_cache_delete( $tid, 'post_meta' );
 				wp_cache_delete( 'booked_slots_' . $tid, 'carmilla_clinic_slots' );
 			}
 			return $dto;
@@ -510,4 +604,7 @@ class AppointmentBookingService {
 	}
 }
 
+if ( function_exists( 'add_action' ) ) {
+	add_action( 'carmilla_expire_slot_hold', [ AppointmentBookingService::class, 'purge_hold' ] );
+}
 }

@@ -48,6 +48,12 @@ class AppointmentBookingRestController {
 			'permission_callback' => $login,
 		] );
 
+		RestInfrastructure::register_route( '/api/clinic/holds', [
+			'methods'             => 'POST',
+			'callback'            => [ self::class, 'hold' ],
+			'permission_callback' => $login,
+		] );
+
 		RestInfrastructure::register_route( '/api/clinic/appointments', [
 			'methods'             => 'POST',
 			'callback'            => [ self::class, 'book' ],
@@ -113,6 +119,11 @@ class AppointmentBookingRestController {
 			return RestInfrastructure::error_response( 'FEATURE_DISABLED', 'این قابلیت در حال حاضر غیرفعال است', 403, (string) $request->get_route() );
 		}
 		return new \WP_REST_Response( AppointmentBookingService::my_appointments( get_current_user_id() ), 200 );
+	}
+
+	public static function hold( \WP_REST_Request $request ): \WP_REST_Response {
+		$res = AppointmentBookingService::book( get_current_user_id(), $request->get_params(), true );
+		return self::to_response( $res, 201, (string) $request->get_route() );
 	}
 
 	public static function book( \WP_REST_Request $request ): \WP_REST_Response {

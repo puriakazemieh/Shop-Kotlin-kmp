@@ -128,12 +128,19 @@ class TherapistCatalogService {
 		if ( ! isset( $wpdb ) || ! is_object( $wpdb ) ) {
 			return [];
 		}
+		$held = [];
+		foreach ( get_post_meta( $therapist_id, '_carmilla_slot_hold', false ) as $raw ) {
+			$hold = json_decode( $raw, true );
+			if ( isset( $hold['slot'], $hold['until'] ) && $hold['until'] > time() ) {
+				$held[] = $hold['slot'];
+			}
+		}
 		$cache_key   = 'booked_slots_' . $therapist_id;
 		$cache_group = 'carmilla_clinic_slots';
 		if ( function_exists( 'wp_cache_get' ) ) {
 			$cached = wp_cache_get( $cache_key, $cache_group );
 			if ( is_array( $cached ) ) {
-				return $cached;
+				return array_merge( $cached, $held );
 			}
 		}
 		$table = $wpdb->prefix . 'cb_bookings';
@@ -151,7 +158,7 @@ class TherapistCatalogService {
 		if ( function_exists( 'wp_cache_set' ) ) {
 			wp_cache_set( $cache_key, $slots, $cache_group, 60 );
 		}
-		return $slots;
+		return array_merge( $slots, $held );
 	}
 
 	public static function session_minutes( int $therapist_id ): int {
