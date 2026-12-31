@@ -949,8 +949,9 @@
 | BLOCKED | P14-PSYCH-CODE-015 | HUMAN/EXTERNAL | P14-PSYCH-CODE-014 | [P14-PSYCH-CODE-015](tasks/P14-PSYCH-CODE-015.md) · [شواهد](evidence/P14-PSYCH-CODE-015/summary.md) |
 | DONE | P14-PSYCH-CODE-016 | BOTH | P14-PSYCH-CODE-014 | [P14-PSYCH-CODE-016](tasks/P14-PSYCH-CODE-016.md) · [شواهد](evidence/P14-PSYCH-CODE-016/summary.md) |
 | DONE | P14-CLINIC-CODE-017A | BOTH | P14-PSYCH-CODE-016 | [P14-CLINIC-CODE-017A](tasks/P14-CLINIC-CODE-017A.md) · [شواهد](evidence/P14-CLINIC-CODE-017A/summary.md) |
-| READY | P14-CLINIC-CODE-017B | BOTH | P14-CLINIC-CODE-017A | [P14-CLINIC-CODE-017B](tasks/P14-CLINIC-CODE-017B.md) |
-| TODO | P14-CLINIC-CODE-017 | BOTH | P14-CLINIC-CODE-017B | [P14-CLINIC-CODE-017](tasks/P14-CLINIC-CODE-017.md) |
+| DONE | P14-CLINIC-CODE-017B | BOTH | P14-CLINIC-CODE-017A | [P14-CLINIC-CODE-017B](tasks/P14-CLINIC-CODE-017B.md) · [شواهد](evidence/P14-CLINIC-CODE-017B/summary.md) |
+| READY | P14-CLINIC-CODE-017C | BOTH | P14-CLINIC-CODE-017B | [P14-CLINIC-CODE-017C](tasks/P14-CLINIC-CODE-017C.md) |
+| TODO | P14-CLINIC-CODE-017 | BOTH | P14-CLINIC-CODE-017C | [P14-CLINIC-CODE-017](tasks/P14-CLINIC-CODE-017.md) |
 | TODO | P14-CLINIC-SAFETY-018 | HUMAN/EXTERNAL | P14-CLINIC-CODE-017 | [P14-CLINIC-SAFETY-018](tasks/P14-CLINIC-SAFETY-018.md) |
 | TODO | P14-MESSAGE-SEC-019 | BOTH | P14-CLINIC-SAFETY-018 | [P14-MESSAGE-SEC-019](tasks/P14-MESSAGE-SEC-019.md) |
 | TODO | P14-CLINIC-SEC-020 | BOTH | P14-MESSAGE-SEC-019 | [P14-CLINIC-SEC-020](tasks/P14-CLINIC-SEC-020.md) |
@@ -2644,7 +2645,8 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [ ] | `P14-PSYCH-CODE-015` | HUMAN/EXTERNAL | P0/HIGH | قالب نتیجه،دامنه تفسیر و disclaimer بالینی | مسئول بالینی هر متن و threshold را تأیید کند |
 | [x] | [`P14-PSYCH-CODE-016`](evidence/P14-PSYCH-CODE-016/summary.md) | BOTH | P0/HIGH | visibility policy نتیجه برای مراجع/مشاور | result حساس قبل از review ناخواسته نمایش داده نشود |
 | [x] | [`P14-CLINIC-CODE-017A`](evidence/P14-CLINIC-CODE-017A/summary.md) | BOTH | P1/HIGH | خروجی و حذف داده‌های خصوصی کلینیک | ثبت در فیلترهای وردپرس و آزمون تفکیک دو مالک، حذف تکراری و داده قدیمی در سه میزبان |
-| [ ] | `P14-CLINIC-CODE-017B` | BOTH | P1/HIGH | رضایت اشتراک یادداشت و مجوز تکلیف | آزمون HTTP حریم پیش‌فرض، رضایت صریح، درمانگر مرتبط و نامرتبط، مالک و لغو دسترسی |
+| [x] | [`P14-CLINIC-CODE-017B`](evidence/P14-CLINIC-CODE-017B/summary.md) | BOTH | P1/HIGH | رضایت اشتراک یادداشت و مجوز تکلیف | آزمون HTTP حریم پیش‌فرض، رضایت صریح، درمانگر مرتبط و نامرتبط، مالک و لغو دسترسی |
+| [ ] | `P14-CLINIC-CODE-017C` | BOTH | P1/HIGH | انتقال رضایت صریح اشتراک یادداشت از KMP | آزمون JSON برای ثبت خصوصی و اشتراک انتخابی و ساخت JVM و JS |
 | [ ] | `P14-CLINIC-CODE-017` | BOTH | P1/HIGH | journal/mood/homework فقط در صورت Scope | consent،private-by-default،export/delete تست شود |
 | [ ] | `P14-CLINIC-SAFETY-018` | HUMAN/EXTERNAL | P0/HIGH | crisis/emergency flow و محدودیت خدمت | متن/مسیر ارجاع محلی و عدم اتکای صرف به اپ |
 | [ ] | `P14-MESSAGE-SEC-019` | BOTH | P0/HIGH | پیامک/email/push کمینه و بدون جزئیات حساس | lock-screen/log/provider payload بازبینی شود |

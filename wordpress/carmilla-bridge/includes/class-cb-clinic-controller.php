@@ -333,11 +333,17 @@ class Carmilla_Bridge_Clinic_Controller {
 	public function add_journal( WP_REST_Request $request ): WP_REST_Response {
 		$uid   = get_current_user_id();
 		$body  = $request->get_json_params();
+		$tid   = $body['sharedWithTherapistId'] ?? null;
+		if ( null !== $tid && ( ! is_int( $tid ) || true !== ( $body['shareConsent'] ?? false )
+			|| ! Carmilla_Bridge_Admin_Clinic_Controller::record_relationship( $tid, $uid ) ) ) {
+			return carmilla_bridge_error( 'اشتراک مجاز نیست', 403, 'FORBIDDEN', 'api/clinic/journal' );
+		}
 		$list  = $this->user_list( $uid, 'cb_journal' );
 		$entry = array(
 			'id'                   => $this->next_seq( $uid, 'cb_journal_seq' ),
 			'content'              => sanitize_textarea_field( (string) ( $body['content'] ?? '' ) ),
-			'sharedWithTherapistId' => isset( $body['sharedWithTherapistId'] ) ? (int) $body['sharedWithTherapistId'] : null,
+			'sharedWithTherapistId' => $tid,
+			'shareConsent'          => null !== $tid,
 			'createdAt'            => gmdate( 'c' ),
 		);
 		array_unshift( $list, $entry );
@@ -347,7 +353,7 @@ class Carmilla_Bridge_Clinic_Controller {
 
 	public function delete_journal( WP_REST_Request $request ): WP_REST_Response {
 		$uid  = get_current_user_id();
-		$id   = (int) $request['id'];
+		$id   = (int) $request->get_url_params()['id'];
 		$list = array_values( array_filter( $this->user_list( $uid, 'cb_journal' ), function ( $e ) use ( $id ) {
 			return (int) $e['id'] !== $id;
 		} ) );
@@ -361,11 +367,11 @@ class Carmilla_Bridge_Clinic_Controller {
 
 	public function complete_homework( WP_REST_Request $request ): WP_REST_Response {
 		$uid  = get_current_user_id();
-		$id   = (int) $request['id'];
+		$id   = (int) $request->get_url_params()['id'];
 		$list = $this->user_list( $uid, 'cb_homework' );
 		$found = null;
 		foreach ( $list as &$h ) {
-			if ( (int) $h['id'] === $id ) {
+			if ( is_array( $h ) && $id > 0 && (int) ( $h['id'] ?? 0 ) === $id ) {
 				$h['status']      = 'COMPLETED';
 				$h['completedAt'] = gmdate( 'c' );
 				$found            = $h;

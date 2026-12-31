@@ -51,11 +51,11 @@ P14-CLINIC-CODE-017
 - Priority/Risk/Size: P1/HIGH / L
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-CLINIC-CODE-017B
+- Depends on: P14-CLINIC-CODE-017C
 - Blocks: P14-CLINIC-SAFETY-018
 - Requirement source: Master checklist row P14-CLINIC-CODE-017 و Source audit بخش CLINIC
 
-- ترتیب اجرا 017A سپس 017B و تأیید یکپارچه در کارت مادر.
+- ترتیب اجرا 017A سپس 017B سپس 017C و تأیید یکپارچه در کارت مادر.
 
 ## هدف قابل اندازه‌گیری
 journal/mood/homework فقط در صورت Scope
@@ -69,7 +69,7 @@ consent،private-by-default،export/delete تست شود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-CODE-017B
+- Dependencyها: P14-CLINIC-CODE-017C
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

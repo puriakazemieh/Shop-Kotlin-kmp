@@ -33,10 +33,10 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)', array( 'methods' => 'GET', 'callback' => array( $this, 'patient_file' ), 'permission_callback' => $admin ) );
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/tags', array( 'methods' => 'PUT', 'callback' => array( $this, 'set_tags' ), 'permission_callback' => $admin ) );
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/homework', array(
-			array( 'methods' => 'GET', 'callback' => array( $this, 'list_homework' ), 'permission_callback' => $admin ),
-			array( 'methods' => 'POST', 'callback' => array( $this, 'assign_homework' ), 'permission_callback' => $admin ),
+			array( 'methods' => 'GET', 'callback' => array( $this, 'list_homework' ), 'permission_callback' => array( $this, 'may_access_records' ) ),
+			array( 'methods' => 'POST', 'callback' => array( $this, 'assign_homework' ), 'permission_callback' => array( $this, 'may_access_records' ) ),
 		) );
-		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/journal', array( 'methods' => 'GET', 'callback' => array( $this, 'shared_journal' ), 'permission_callback' => $admin ) );
+		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/journal', array( 'methods' => 'GET', 'callback' => array( $this, 'shared_journal' ), 'permission_callback' => array( $this, 'may_access_records' ) ) );
 
 		register_rest_route( $ns, '/api/admin/therapists/match-questions', array(
 			array( 'methods' => 'GET', 'callback' => array( $this, 'list_match_questions' ), 'permission_callback' => $admin ),
@@ -131,9 +131,35 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 
 	// ---- homework / journal -------------------------------------------------
 
+	public static function record_relationship( int $tid, int $uid ): bool {
+		if ( $tid < 1 || $uid < 1 || 'cb_therapist' !== get_post_type( $tid )
+			|| 'publish' !== get_post_status( $tid ) || ! \Carmilla_Kernel::is_feature_active( 'clinic.records' ) ) {
+			return false;
+		}
+		return (bool) get_posts( array(
+			'post_type' => 'cb_appointment', 'post_status' => 'publish', 'fields' => 'ids',
+			'numberposts' => 1,
+			'meta_query' => array(
+				array( 'key' => 'cb_user_id', 'value' => $uid ),
+				array( 'key' => 'cb_therapist_id', 'value' => $tid ),
+				array( 'key' => 'cb_status', 'value' => 'CONFIRMED' ),
+			),
+		) );
+	}
+
+	public function may_access_records( WP_REST_Request $request ): bool {
+		$params = $request->get_url_params();
+		$tid    = (int) $params['id'];
+		$uid    = (int) $params['uid'];
+		$staff  = get_post_meta( $tid, '_carmilla_therapist_ids', true );
+		return get_current_user_id() !== $uid && current_user_can( 'carmilla_edit_appointments' )
+			&& is_array( $staff ) && in_array( get_current_user_id(), $staff, true )
+			&& self::record_relationship( $tid, $uid );
+	}
+
 	public function list_homework( WP_REST_Request $request ): WP_REST_Response {
-		$tid = (int) $request['id'];
-		$uid = (int) $request['uid'];
+		$tid = (int) $request->get_url_params()['id'];
+		$uid = (int) $request->get_url_params()['uid'];
 		$out = array_values( array_filter( (array) get_user_meta( $uid, 'cb_homework', true ), function ( $h ) use ( $tid ) {
 			return (int) ( $h['therapistId'] ?? 0 ) === $tid;
 		} ) );
@@ -141,12 +167,12 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 	}
 
 	public function assign_homework( WP_REST_Request $request ): WP_REST_Response {
-		$tid  = (int) $request['id'];
-		$uid  = (int) $request['uid'];
+		$tid  = (int) $request->get_url_params()['id'];
+		$uid  = (int) $request->get_url_params()['uid'];
 		$b    = $request->get_json_params();
-		$list = array_values( (array) get_user_meta( $uid, 'cb_homework', true ) );
+		$list = array_values( array_filter( (array) get_user_meta( $uid, 'cb_homework', true ), 'is_array' ) );
 		$hw   = array(
-			'id'            => count( $list ) + 1,
+			'id'            => 1 + max( array_merge( array( 0 ), array_map( 'intval', array_column( $list, 'id' ) ) ) ),
 			'therapistId'   => $tid,
 			'therapistName' => get_the_title( $tid ),
 			'title'         => sanitize_text_field( (string) ( $b['title'] ?? '' ) ),
@@ -162,10 +188,10 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 	}
 
 	public function shared_journal( WP_REST_Request $request ): WP_REST_Response {
-		$tid = (int) $request['id'];
-		$uid = (int) $request['uid'];
+		$tid = (int) $request->get_url_params()['id'];
+		$uid = (int) $request->get_url_params()['uid'];
 		$out = array_values( array_filter( (array) get_user_meta( $uid, 'cb_journal', true ), function ( $j ) use ( $tid ) {
-			return (int) ( $j['sharedWithTherapistId'] ?? 0 ) === $tid;
+			return true === ( $j['shareConsent'] ?? false ) && (int) ( $j['sharedWithTherapistId'] ?? 0 ) === $tid;
 		} ) );
 		return carmilla_bridge_response( $out );
 	}
