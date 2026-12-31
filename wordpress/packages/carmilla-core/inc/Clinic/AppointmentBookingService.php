@@ -6,6 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/SessionCredit.php';
+require_once __DIR__ . '/SessionAccess.php';
 require_once __DIR__ . '/SessionRefund.php';
 
 if ( ! class_exists( __NAMESPACE__ . '\AppointmentBookingService', false ) ) {
@@ -639,9 +640,6 @@ class AppointmentBookingService {
 		if ( ! SessionCredit::valid( $appointment_id ) || ! self::change_status( $appointment_id, 'PENDING', 'CONFIRMED' ) ) {
 			return self::conflict();
 		}
-		if ( ! empty( $params['videoRoomUrl'] ) && \Carmilla_Kernel::is_feature_active( 'clinic.consultation' ) ) {
-			update_post_meta( $appointment_id, 'cb_video_url', esc_url_raw( (string) $params['videoRoomUrl'], [ 'https' ] ) );
-		}
 		return true;
 	}
 
@@ -688,8 +686,6 @@ class AppointmentBookingService {
 		$tid    = (int) get_post_meta( $appt->ID, 'cb_therapist_id', true );
 		$slot   = (string) get_post_meta( $appt->ID, 'cb_slot', true );
 		$status = (string) ( get_post_meta( $appt->ID, 'cb_status', true ) ?: 'PENDING' );
-		$video  = 'CONFIRMED' === $status && SessionCredit::valid( $appt->ID ) && \Carmilla_Kernel::is_feature_active( 'clinic.consultation' )
-			? ( get_post_meta( $appt->ID, 'cb_video_url', true ) ?: null ) : null;
 		$tz     = TherapistCatalogService::resolve_timezone( $tid );
 		$dt     = TherapistCatalogService::parse_slot_datetime( $slot, $tz );
 		$ts     = $dt ? $dt->getTimestamp() : ( strtotime( $slot ) ?: time() );
@@ -703,8 +699,8 @@ class AppointmentBookingService {
 			'slot'              => $slot,
 			'dayLabel'          => $dt ? $dt->format( 'Y-m-d' ) : gmdate( 'Y-m-d', $ts ),
 			'timeLabel'         => $dt ? $dt->format( 'H:i' ) : gmdate( 'H:i', $ts ),
-			'videoRoomUrl'      => $video,
-			'canJoin'           => 'CONFIRMED' === $status && ! empty( $video ),
+			'videoRoomUrl'      => null,
+			'canJoin'           => SessionAccess::available( $appt->ID ),
 			'notes'             => \Carmilla_Kernel::is_feature_active( 'clinic.records' )
 				? ( get_post_meta( $appt->ID, 'cb_notes', true ) ?: null ) : null,
 			'mode'              => get_post_meta( $tid, 'cb_mode', true ) ?: 'ONLINE',

@@ -545,7 +545,7 @@ class RestInfrastructure {
         if (preg_match('~^/api/admin/therapists/appointments/[^/]+/notes(?:/|$)|^/api/admin/therapists/[^/]+/patients(?:/|$)|^/api/clinic/(?:mood-checkins|journal|homework)(?:/|$)~i', $path)) {
             return 'clinic.records';
         }
-        if (preg_match('~^/api/(?:admin/)?clinic/(?:therapists|switch-requests|therapist-match)(?:/|$)|^/api/admin/therapists/match-questions(?:/|$)|^/api/admin/organizations/[^/]+/clinic-seats(?:/|$)~i', $path)) {
+        if (preg_match('~^/api/clinic/appointments/[^/]+/join(?:/|$)|^/api/(?:admin/)?clinic/(?:therapists|switch-requests|therapist-match)(?:/|$)|^/api/admin/therapists/match-questions(?:/|$)|^/api/admin/organizations/[^/]+/clinic-seats(?:/|$)~i', $path)) {
             return 'clinic.consultation';
         }
         if (preg_match('~^/api/admin/therapists/(?:appointments(?:/|$)|[^/]+/slots(?:/|$))~i', $path)) {

@@ -61,7 +61,7 @@ try {
 		if ( $bookable ) {
 			verify33( [ $a ] === array_column( $mine, 'id' ), 'mine' );
 			verify33( $records === ! empty( $mine[0]['notes'] ), 'notes' );
-			verify33( $session === ! empty( $mine[0]['videoRoomUrl'] ) && $session === $mine[0]['canJoin'], 'link' );
+			verify33( empty( $mine[0]['videoRoomUrl'] ) && ! $mine[0]['canJoin'], 'link' );
 		}
 	}
 	echo "$count HTTP checks OK\n";

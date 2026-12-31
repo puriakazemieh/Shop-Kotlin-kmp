@@ -99,7 +99,7 @@ try {
 	check_role148( (float) $paid['amountPaid'] === (float) $order->get_total() && $paid['refundStatus'] === 'NONE', 'verified amount' );
 	http148( 1, "admin/therapists/appointments/$id/confirm", 200, [ 'videoRoomUrl' => 'https://example.invalid/room' ] );
 	$mine = http148( $owner, 'clinic/my-appointments', 200 );
-	check_role148( ! empty( $mine[0]['canJoin'] ), 'paid access' );
+	check_role148( empty( $mine[0]['canJoin'] ) && empty( $mine[0]['videoRoomUrl'] ), 'future visit cannot join early' );
 	$refund = wc_create_refund( [ 'order_id' => $oid, 'amount' => $order->get_total(), 'refund_payment' => false ] );
 	check_role148( ! is_wp_error( $refund ), 'refund' );
 	$mine = http148( $owner, 'clinic/my-appointments', 200 );

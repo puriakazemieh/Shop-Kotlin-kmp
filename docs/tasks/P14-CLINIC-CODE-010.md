@@ -46,12 +46,12 @@ P14-CLINIC-CODE-010
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: TODO
 - Phase/Area/Type: P14 / CLINIC / CODE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-CLINIC-CODE-009
+- Depends on: P14-CLINIC-CODE-010B
 - Blocks: P14-CLINIC-SEC-011
 - Requirement source: Master checklist row P14-CLINIC-CODE-010 و Source audit بخش CLINIC
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +68,7 @@ recording پیش‌فرض خاموش؛ فقط صاحب نوبت و مشاور م
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-CODE-009
+- Dependencyها: P14-CLINIC-CODE-010B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

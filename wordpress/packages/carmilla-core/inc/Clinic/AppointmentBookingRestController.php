@@ -60,6 +60,12 @@ class AppointmentBookingRestController {
 			'permission_callback' => $login,
 		] );
 
+		RestInfrastructure::register_route( '/api/clinic/appointments/(?P<id>\d+)/join', [
+			'methods'             => 'POST',
+			'callback'            => [ self::class, 'join' ],
+			'permission_callback' => $login,
+		] );
+
 		RestInfrastructure::register_route( '/api/clinic/appointments/(?P<id>\d+)/reschedule', [
 			'methods'             => 'POST',
 			'callback'            => [ self::class, 'reschedule' ],
@@ -145,6 +151,15 @@ class AppointmentBookingRestController {
 		}
 		$res = AppointmentBookingService::book( get_current_user_id(), is_array( $params ) ? $params : [] );
 		return self::to_response( $res, 201, (string) $request->get_route() );
+	}
+
+	public static function join( \WP_REST_Request $request ): \WP_REST_Response {
+		$grant = SessionAccess::issue( (int) $request->get_url_params()['id'] );
+		$response = $grant ? new \WP_REST_Response( $grant, 200 )
+			: RestInfrastructure::error_response( 'NOT_FOUND', 'ورود به جلسه در دسترس نیست.', 404, (string) $request->get_route() );
+		$response->header( 'Cache-Control', 'private, no-store' );
+		$response->header( 'Referrer-Policy', 'no-referrer' );
+		return $response;
 	}
 
 	public static function reschedule( \WP_REST_Request $request ): \WP_REST_Response {
