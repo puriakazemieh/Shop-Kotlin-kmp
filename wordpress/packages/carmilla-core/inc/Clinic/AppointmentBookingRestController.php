@@ -60,6 +60,12 @@ class AppointmentBookingRestController {
 			'permission_callback' => $login,
 		] );
 
+		RestInfrastructure::register_route( '/api/clinic/appointments/(?P<id>\d+)/reschedule', [
+			'methods'             => 'POST',
+			'callback'            => [ self::class, 'reschedule' ],
+			'permission_callback' => $login,
+		] );
+
 		RestInfrastructure::register_route( '/api/clinic/appointments/(?P<id>\d+)/cancel', [
 			'methods'             => 'POST',
 			'callback'            => [ self::class, 'cancel' ],
@@ -139,6 +145,12 @@ class AppointmentBookingRestController {
 		}
 		$res = AppointmentBookingService::book( get_current_user_id(), is_array( $params ) ? $params : [] );
 		return self::to_response( $res, 201, (string) $request->get_route() );
+	}
+
+	public static function reschedule( \WP_REST_Request $request ): \WP_REST_Response {
+		$id = (int) $request->get_url_params()['id'];
+		$result = AppointmentBookingService::book( get_current_user_id(), $request->get_params(), false, $id );
+		return self::to_response( $result, 200, (string) $request->get_route() );
 	}
 
 	public static function cancel( \WP_REST_Request $request ): \WP_REST_Response {

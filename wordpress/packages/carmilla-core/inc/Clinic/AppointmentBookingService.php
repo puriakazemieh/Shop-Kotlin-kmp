@@ -161,7 +161,7 @@ class AppointmentBookingService {
 	 * @param array<string, mixed> $params
 	 * @return array<string, mixed>|\WP_Error
 	 */
-	public static function book( int $user_id, array $params, bool $hold_only = false ) {
+	public static function book( int $user_id, array $params, bool $hold_only = false, ?int $move_id = null ) {
 		if ( ! self::is_enabled() ) {
 			return new \WP_Error( 'FEATURE_DISABLED', 'این قابلیت در حال حاضر غیرفعال است', [ 'status' => 403 ] );
 		}
@@ -169,6 +169,10 @@ class AppointmentBookingService {
 			return new \WP_Error( 'UNAUTHORIZED', 'ابتدا وارد شوید', [ 'status' => 401 ] );
 		}
 
+		if ( null !== $move_id && ( $move_id < 1 || $hold_only || 'cb_appointment' !== get_post_type( $move_id )
+			|| 'publish' !== get_post_status( $move_id ) || (int) get_post_meta( $move_id, 'cb_user_id', true ) !== $user_id ) ) {
+			return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
+		}
 		$notes   = isset( $params['notes'] ) && \Carmilla_Kernel::is_feature_active( 'clinic.records' ) ? sanitize_text_field( (string) $params['notes'] ) : null;
 		$slot_id = isset( $params['slotId'] ) ? (int) $params['slotId'] : 0;
 
@@ -277,7 +281,7 @@ class AppointmentBookingService {
 				$wpdb->query( 'ROLLBACK' );
 				return new \WP_Error( 'HOLD_INVALID', 'مهلت رزرو معتبر نیست.', [ 'status' => 409 ] );
 			}
-			if ( $hold_only ) {
+			if ( $hold_only || null !== $move_id ) {
 				$taken = $wpdb->get_var( $wpdb->prepare(
 					'SELECT id FROM %i WHERE therapist_id=%d AND slot_time=%s FOR UPDATE', $table, $tid, $slot_time
 				) );
@@ -287,6 +291,21 @@ class AppointmentBookingService {
 				if ( $taken ) {
 					$wpdb->query( 'ROLLBACK' );
 					return new \WP_Error( 'SLOT_TAKEN', 'این زمان رزرو شده است.', [ 'status' => 409 ] );
+				}
+				if ( null !== $move_id ) {
+					$appt_id = $move_id;
+					$previous = $params['previousSlot'] ?? null;
+					if ( ! is_string( $previous ) || ! self::move_locked( $move_id, $tid, $user_id, $previous, $slot_time ) ) {
+						$wpdb->query( 'ROLLBACK' );
+						return self::conflict();
+					}
+					if ( false === $wpdb->query( 'COMMIT' ) ) {
+						throw new \RuntimeException( 'move_commit' );
+					}
+					wp_cache_delete( $tid, 'post_meta' );
+					wp_cache_delete( 'booked_slots_' . $tid, 'carmilla_clinic_slots' );
+					clean_post_cache( $move_id );
+					return self::appointment_dto( get_post( $move_id ) );
 				}
 				$until = min( $now + 300, TherapistCatalogService::parse_slot_datetime(
 					$slot_time, TherapistCatalogService::resolve_timezone( $tid )
@@ -367,6 +386,39 @@ class AppointmentBookingService {
 			}
 			return new \WP_Error( 'BOOKING_UNAVAILABLE', 'رزرو در حال حاضر در دسترس نیست', [ 'status' => 503 ] );
 		}
+	}
+
+	/** Caller holds the profile and destination locks and owns the transaction. */
+	private static function move_locked( int $id, int $tid, int $user, string $from, string $to ): bool {
+		global $wpdb;
+		$table = self::bookings_table();
+		$lock = $wpdb->get_var( $wpdb->prepare(
+			'SELECT id FROM %i WHERE therapist_id=%d AND slot_time=%s AND user_id=%d AND appointment_id=%d FOR UPDATE',
+			$table, $tid, $from, $user, $id
+		) );
+		if ( $wpdb->last_error || ! $lock ) {
+			return false;
+		}
+		$states = $wpdb->get_col( $wpdb->prepare(
+			"SELECT meta_value FROM %i WHERE post_id=%d AND meta_key='cb_status' FOR UPDATE",
+			$wpdb->postmeta, $id
+		) );
+		if ( $wpdb->last_error || 1 !== count( $states ) || ! in_array( $states[0], [ 'PENDING', 'CONFIRMED' ], true ) ) {
+			return false;
+		}
+		wp_cache_delete( $id, 'post_meta' );
+		$start = TherapistCatalogService::parse_slot_datetime( $from, TherapistCatalogService::resolve_timezone( $tid ) );
+		if ( ! $start || $start->getTimestamp() <= time() || $from !== get_post_meta( $id, 'cb_slot', true )
+			|| $tid !== (int) get_post_meta( $id, 'cb_therapist_id', true ) || $user !== (int) get_post_meta( $id, 'cb_user_id', true ) ) {
+			return false;
+		}
+		if ( 1 !== $wpdb->update( $table, [ 'slot_time' => $to ], [ 'id' => $lock ], [ '%s' ], [ '%d' ] )
+			|| ! update_post_meta( $id, 'cb_slot', $to, $from )
+			|| ( 'CONFIRMED' === $states[0] && ! self::change_status( $id, 'CONFIRMED', 'PENDING' ) )
+			|| ( metadata_exists( 'post', $id, 'cb_video_url' ) && ! delete_post_meta( $id, 'cb_video_url' ) ) ) {
+			throw new \RuntimeException( 'move_failed' );
+		}
+		return true;
 	}
 
 	/**
