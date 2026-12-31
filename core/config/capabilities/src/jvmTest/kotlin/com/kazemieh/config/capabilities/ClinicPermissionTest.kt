@@ -6,6 +6,20 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class ClinicPermissionTest {
+    @Test
+    fun clinicProductsDoNotRequireAnEnabledBlog() {
+        for (id in listOf("clinic.booking", "clinic.therapists")) {
+            val manifest = FeatureManifest(
+                1, "clinic-only", BackendKind.WORDPRESS, "synthetic",
+                mapOf("content.blog" to false, id to true),
+            )
+            val actual = FeatureCatalog().resolve(manifest)
+            assertTrue(actual.isEnabled(id))
+            assertFalse(actual.isEnabled("content.blog"))
+            assertFalse(actual.isEnabled("clinic.records"))
+        }
+    }
+
     private fun resolve(vararg ids: String) = FeatureCatalog().resolve(
         FeatureManifest(1, "clinic-v1", BackendKind.WORDPRESS, "synthetic", (ids.toSet() + "content.blog").associateWith { true }),
     )

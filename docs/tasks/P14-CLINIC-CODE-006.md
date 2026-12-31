@@ -46,12 +46,13 @@ P14-CLINIC-CODE-006
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P14 / CLINIC / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-CLINIC-CODE-033
+- Depends on: P14-CLINIC-CODE-033A, P14-CLINIC-CODE-033B, P14-CLINIC-CODE-033C
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. مدیریت مشاور با مجوز مصنوعی قابل آزمون است. پذیرش ترکیبی 033 در گیت 032 حفظ شد.
 - Blocks: P14-CLINIC-CODE-007
 - Requirement source: Master checklist row P14-CLINIC-CODE-006 و Source audit بخش CLINIC
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +69,7 @@ P14-CLINIC-CODE-006
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-CODE-033
+- Dependencyها: P14-CLINIC-CODE-033A, P14-CLINIC-CODE-033B, P14-CLINIC-CODE-033C
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
