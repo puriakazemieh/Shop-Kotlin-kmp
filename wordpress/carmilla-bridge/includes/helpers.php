@@ -528,20 +528,10 @@ function carmilla_bridge_app_return_url( array $args ): string {
  * rejected at the database level — the atomic slot lock the clinic relies on.
  */
 function carmilla_bridge_create_tables(): void {
-	global $wpdb;
-	$charset = $wpdb->get_charset_collate();
-	$table   = $wpdb->prefix . 'cb_bookings';
-	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-	dbDelta( "CREATE TABLE $table (
-		id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-		therapist_id BIGINT UNSIGNED NOT NULL,
-		slot_time VARCHAR(40) NOT NULL,
-		appointment_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
-		user_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
-		created_at DATETIME NOT NULL,
-		PRIMARY KEY  (id),
-		UNIQUE KEY uniq_slot (therapist_id, slot_time)
-	) $charset;" );
+	// Restricted packages can omit Clinic entirely.
+	if ( class_exists( '\Carmilla\Core\Clinic\AppointmentBookingService' ) ) {
+		\Carmilla\Core\Clinic\AppointmentBookingService::ensure_bookings_table();
+	}
 }
 
 function carmilla_bridge_bookings_table(): string {

@@ -82,27 +82,62 @@ class AppointmentBookingService {
 			return;
 		}
 		$table   = self::bookings_table();
-		$charset = method_exists( $wpdb, 'get_charset_collate' ) ? $wpdb->get_charset_collate() : '';
-		$sql     = "CREATE TABLE IF NOT EXISTS $table (
-			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-			therapist_id BIGINT UNSIGNED NOT NULL,
-			slot_time VARCHAR(40) NOT NULL,
-			appointment_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
-			user_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
-			created_at DATETIME NOT NULL,
-			PRIMARY KEY  (id),
-			UNIQUE KEY uniq_slot (therapist_id, slot_time)
-		) $charset;";
-		if ( defined( 'ABSPATH' ) && file_exists( ABSPATH . 'wp-admin/includes/upgrade.php' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-		}
-		if ( function_exists( 'dbDelta' ) ) {
-			dbDelta( $sql );
-		} else {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Fallback CREATE TABLE DDL when dbDelta() is unavailable.
-			$wpdb->query( $sql );
+		$exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
+		if ( $table !== $exists ) {
+			$wpdb->query( $wpdb->prepare(
+				'CREATE TABLE IF NOT EXISTS %i (
+					id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+					therapist_id BIGINT UNSIGNED NOT NULL,
+					slot_time VARCHAR(40) NOT NULL,
+					appointment_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+					user_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+					created_at DATETIME NOT NULL,
+					PRIMARY KEY (id),
+					UNIQUE KEY uniq_slot (therapist_id, slot_time)
+				) ENGINE=InnoDB',
+				$table
+			) );
 		}
 		self::$table_ensured = true;
+	}
+
+	/** Check the full key, not just its name. A prefix or third column is not the slot lock. */
+	public static function has_slot_constraint(): bool {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SHOW INDEX FROM %i', self::bookings_table() ), ARRAY_A );
+		$keys = [];
+		foreach ( (array) $rows as $row ) {
+			if ( '0' === (string) $row['Non_unique'] ) {
+				$keys[ $row['Key_name'] ][ (int) $row['Seq_in_index'] ] = null === $row['Sub_part'] ? $row['Column_name'] : null;
+			}
+		}
+		foreach ( $keys as $columns ) {
+			if ( 2 === count( $columns ) && 'therapist_id' === ( $columns[1] ?? '' ) && 'slot_time' === ( $columns[2] ?? '' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Explicit maintenance after backup. Never reconcile conflicting appointments automatically. */
+	public static function repair_slot_constraint(): bool {
+		if ( 'cli' !== PHP_SAPI || ! current_user_can( 'manage_options' ) ) {
+			return false;
+		}
+		if ( self::has_slot_constraint() ) {
+			return true;
+		}
+		global $wpdb;
+		$table = self::bookings_table();
+		$conflict = $wpdb->get_var( $wpdb->prepare(
+			'SELECT 1 FROM %i GROUP BY therapist_id, slot_time HAVING COUNT(*) > 1 LIMIT 1', $table
+		) );
+		if ( $wpdb->last_error || null !== $conflict ) {
+			return false;
+		}
+		return false !== $wpdb->query( $wpdb->prepare(
+			'ALTER TABLE %i ADD UNIQUE KEY uniq_slot (therapist_id, slot_time)', $table
+		) ) && self::has_slot_constraint();
 	}
 
 	/**
@@ -158,7 +193,7 @@ class AppointmentBookingService {
 			'SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN (%s,%s,%s)',
 			$wpdb->posts, $wpdb->postmeta, $table
 		), ARRAY_A );
-		if ( $wpdb->last_error !== '' || ! is_array( $engines ) || count( $engines ) !== 3 ) {
+		if ( $wpdb->last_error !== '' || ! is_array( $engines ) || count( $engines ) !== 3 || ! self::has_slot_constraint() ) {
 			return new \WP_Error( 'BOOKING_UNAVAILABLE', 'رزرو در حال حاضر در دسترس نیست', [ 'status' => 503 ] );
 		}
 		foreach ( $engines as $engine ) {
