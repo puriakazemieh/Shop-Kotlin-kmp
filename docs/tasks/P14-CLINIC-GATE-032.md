@@ -51,7 +51,7 @@ P14-CLINIC-GATE-032
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN/EXTERNAL
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-CLINIC-DOC-031, P14-CLINIC-DISC-001
+- Depends on: P14-CLINIC-DOC-031, P14-CLINIC-DISC-001, P14-CLINIC-ADR-002
 - Blocks: P18-QA-AUTO-001
 - Requirement source: Master checklist row P14-CLINIC-GATE-032 و Source audit بخش CLINIC
 
@@ -67,7 +67,7 @@ legal،clinical،security،privacy و pilot همگی pass
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-DOC-031, P14-CLINIC-DISC-001
+- Dependencyها: P14-CLINIC-DOC-031, P14-CLINIC-DISC-001, P14-CLINIC-ADR-002
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

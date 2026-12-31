@@ -46,12 +46,13 @@ P14-CLINIC-PRIVACY-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P14 / CLINIC / PRIVACY
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN/EXTERNAL
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-CLINIC-ADR-002
+- Depends on: P04-ENTITLEMENT-DATA-039
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. ارزیابی حریم خصوصی روی پیش‌نویس 043 مستقل از پذیرش نهایی است. 002 در گیت 032 حفظ شد.
 - Blocks: P14-CLINIC-SEC-004
 - Requirement source: Master checklist row P14-CLINIC-PRIVACY-003 و Source audit بخش CLINIC
 
@@ -67,7 +68,7 @@ purpose،lawful basis،withdrawal و evidence تعریف شود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-ADR-002
+- Dependencyها: P04-ENTITLEMENT-DATA-039
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
