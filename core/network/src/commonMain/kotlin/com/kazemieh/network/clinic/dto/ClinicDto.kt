@@ -1,5 +1,7 @@
 package com.kazemieh.network.clinic.dto
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -165,7 +167,12 @@ data class HomeworkResponse(
 data class JournalEntryRequestDto(
     val content: String,
     val sharedWithTherapistId: Long? = null
-)
+) {
+    // The journal screen passes a recipient only after the user opts in.
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault
+    val shareConsent: Boolean = sharedWithTherapistId != null && sharedWithTherapistId > 0
+}
 
 @Serializable
 data class JournalEntryResponse(
