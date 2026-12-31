@@ -1,6 +1,6 @@
 # P14-PSYCH-CODE-014C — ذخیره و بازیابی پاسخ در KMP
 
-- Status: READY
+- Status: DONE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Depends on: P14-PSYCH-CODE-014B
@@ -12,7 +12,10 @@
 core و feature/psychtest در کلاینت چندسکویی، تست‌ها، صف و مدارک. پذیرش نهایی در 014.
 
 ## Acceptance Criteria
-- [ ] پشتیبانی از پیش‌نویس سرور، منع درخواست در حالت خاموش، پوشش لاگ، تست JVM و کامپایل JS و JVM
-- [ ] شواهد و محدودیت در docs/evidence/P14-PSYCH-CODE-014C/summary.md
+- [x] پشتیبانی از پیش‌نویس سرور، منع درخواست در حالت خاموش، پوشش لاگ، تست JVM و کامپایل JS و JVM
+- [x] شواهد و محدودیت در docs/evidence/P14-PSYCH-CODE-014C/summary.md
 
 ## Completion record
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P14-PSYCH-CODE-014C/summary.md)
+- Final status: DONE

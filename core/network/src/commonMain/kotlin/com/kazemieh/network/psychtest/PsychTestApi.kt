@@ -7,6 +7,7 @@ interface PsychTestApi {
     suspend fun getTest(slug: String): PsychTestDetailResponse
     suspend fun getMyTests(): List<UserPsychTestResponse>
     suspend fun getUserTestQuestions(userTestId: Long): PsychTestDetailResponse
+    suspend fun saveDraft(userTestId: Long, request: SubmitTestRequestDto): DraftReceipt
     suspend fun submit(userTestId: Long, request: SubmitTestRequestDto): UserPsychTestResponse
 }
 

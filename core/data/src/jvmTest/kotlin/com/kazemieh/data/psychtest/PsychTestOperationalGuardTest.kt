@@ -96,9 +96,10 @@ class PsychTestOperationalGuardTest {
                             "price\":0.0,\"resultMode\":\"AUTOMATIC\",\"owned\":true,\"questions\":[]}"
                     path.contains("/api/psych-tests") -> """[]"""
                     path.contains("/api/my-psych-tests/1/questions") ->
-                        "{\"id\":1,\"title\":\"Sample Test\",\"slug\":\"sample-test\"," +
-                            "\"description\":\"Sample Desc\",\"" +
-                            "price\":0.0,\"resultMode\":\"AUTOMATIC\",\"owned\":true,\"questions\":[]}"
+                        """{"id":1,"title":"Quiz","slug":"demo","price":0.0,"resultMode":"AUTO","owned":true,
+                            "draftAnswers":{"0":0,"1":-1},"attemptStatus":"IN_PROGRESS",
+                            "questions":[{"index":0,"text":"A","options":[{"text":"X","score":null}]}]}"""
+                    path.contains("/api/my-psych-tests/1/draft") -> """{"saved":true}"""
                     path.contains("/api/my-psych-tests/1/submit") ->
                         "{\"id\":1,\"testId\":1,\"testTitle\":\"Sample Test\"," +
                             "\"status\":\"COMPLETED\",\"resultMode\":\"" +
@@ -165,6 +166,7 @@ class PsychTestOperationalGuardTest {
             assertBlockedByFeature(psychRepo.getTest("sample-test"), "psych.tests", "getTest")
             assertBlockedByFeature(psychRepo.getMyTests(), "psych.tests", "getMyTests")
             assertBlockedByFeature(psychRepo.getUserTestQuestions(1L), "psych.tests", "getUserTestQuestions")
+            assertBlockedByFeature(psychRepo.saveDraft(1L, mapOf(0 to 0)), "psych.tests", "draft")
             assertBlockedByFeature(psychRepo.submit(1L, mapOf(0 to 1)), "psych.tests", "submit")
             assertBlockedByFeature(adminPsychRepo.list(), "psych.tests", "Admin list")
             assertBlockedByFeature(adminPsychRepo.detail(1L), "psych.tests", "Admin detail")
@@ -245,6 +247,10 @@ class PsychTestOperationalGuardTest {
                 requestCount.get(),
                 "Enabled psych.tests must forward admin pendingInterpretations to transport (count=5)",
             )
+            val detail = questionsResult.data as com.kazemieh.domain.psychtest.PsychTestDetail
+            assertEquals(mapOf(0 to 0), detail.draftAnswers)
+            assertIs<AppResult.Success<*>>(psychRepo.saveDraft(1L, mapOf(0 to 0)))
+            assertEquals(6, requestCount.get())
         }
 
     @Test

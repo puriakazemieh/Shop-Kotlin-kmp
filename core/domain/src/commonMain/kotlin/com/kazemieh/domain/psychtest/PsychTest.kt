@@ -44,7 +44,8 @@ data class PsychTestDetail(
     val resultMode: TestResultMode,
     val questions: List<TestQuestion>,
     val owned: Boolean,
-    val productId: Long?
+    val productId: Long?,
+    val draftAnswers: Map<Int, Int>? = null
 )
 
 data class UserPsychTest(

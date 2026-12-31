@@ -7,6 +7,7 @@ interface PsychTestRepository {
     suspend fun getTest(slug: String): AppResult<PsychTestDetail>
     suspend fun getMyTests(): AppResult<List<UserPsychTest>>
     suspend fun getUserTestQuestions(userTestId: Long): AppResult<PsychTestDetail>
+    suspend fun saveDraft(userTestId: Long, answers: Map<Int, Int>): AppResult<Unit>
     suspend fun submit(userTestId: Long, answers: Map<Int, Int>): AppResult<UserPsychTest>
 }
 

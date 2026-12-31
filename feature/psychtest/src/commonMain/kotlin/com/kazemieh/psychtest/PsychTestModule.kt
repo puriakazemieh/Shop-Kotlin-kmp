@@ -4,6 +4,7 @@ import com.kazemieh.domain.psychtest.GetMyPsychTestsUseCase
 import com.kazemieh.domain.psychtest.GetPsychTestDetailUseCase
 import com.kazemieh.domain.psychtest.GetPsychTestsUseCase
 import com.kazemieh.domain.psychtest.GetUserTestQuestionsUseCase
+import com.kazemieh.domain.psychtest.SavePsychDraftUseCase
 import com.kazemieh.domain.psychtest.SubmitPsychTestUseCase
 import com.kazemieh.psychtest.list.PsychTestListViewModel
 import com.kazemieh.psychtest.take.TakeTestViewModel
@@ -15,8 +16,9 @@ val psychTestModule = module {
     factory { GetPsychTestDetailUseCase(get()) }
     factory { GetMyPsychTestsUseCase(get()) }
     factory { GetUserTestQuestionsUseCase(get()) }
+    factory { SavePsychDraftUseCase(get()) }
     factory { SubmitPsychTestUseCase(get()) }
 
     viewModel { PsychTestListViewModel(get(), get()) }
-    viewModel { TakeTestViewModel(get(), get()) }
+    viewModel { TakeTestViewModel(get(), get(), get()) }
 }

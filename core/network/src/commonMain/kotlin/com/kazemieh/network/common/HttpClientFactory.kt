@@ -54,7 +54,8 @@ object HttpClientFactory {
             install(Logging) {
                 filter {
                     val path = it.url.build().encodedPath
-                    !path.contains("/clinic/") && !path.contains("/admin/therapists")
+                    !path.contains("/clinic/") && !path.contains("/admin/therapists") &&
+                        !path.contains("psych-tests")
                 }
                 logger = object : Logger {
                     override fun log(message: String) {
