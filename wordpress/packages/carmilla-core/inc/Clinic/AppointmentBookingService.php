@@ -5,6 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/SessionRefund.php';
+
 if ( ! class_exists( __NAMESPACE__ . '\AppointmentBookingService', false ) ) {
 
 /**
@@ -561,8 +563,7 @@ class AppointmentBookingService {
 			'slot'                   => $slot,
 			'status'                 => $status,
 			'sessionDurationMinutes' => TherapistCatalogService::session_minutes( $tid ),
-			'amountPaid'             => (float) get_post_meta( $tid, 'cb_session_price', true ),
-		];
+		] + SessionRefund::summary( $appointment_id );
 	}
 
 	/**
