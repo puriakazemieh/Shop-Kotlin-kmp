@@ -112,6 +112,12 @@ class PrivacyManager {
 		return $erasers;
 	}
 
+	private const CLINIC_FIELDS = array(
+		'cb_moods'    => array( 'id', 'moodScore', 'note', 'createdAt' ),
+		'cb_journal'  => array( 'id', 'content', 'sharedWithTherapistId', 'createdAt' ),
+		'cb_homework' => array( 'id', 'title', 'description', 'status', 'dueDate', 'completedAt', 'createdAt' ),
+	);
+
 	/**
 	 * Exports a user's Carmilla-specific data (orders, clinic bookings, psych test results, academy progress).
 	 *
@@ -142,6 +148,30 @@ class PrivacyManager {
 		$bookings_data = self::get_user_bookings_export( $user_id, $email_address );
 		if ( ! empty( $bookings_data ) ) {
 			$data_to_export = array_merge( $data_to_export, $bookings_data );
+		}
+
+		// Include historical records even after the clinic module is disabled.
+		foreach ( self::CLINIC_FIELDS as $key => $fields ) {
+			$records = get_user_meta( $user_id, $key, true );
+			foreach ( is_array( $records ) ? array_values( $records ) : array() as $index => $record ) {
+				if ( ! is_array( $record ) ) {
+					continue;
+				}
+				$data = array();
+				foreach ( $fields as $field ) {
+					if ( isset( $record[ $field ] ) && is_scalar( $record[ $field ] ) ) {
+						$data[] = array( 'name' => $field, 'value' => esc_html( (string) $record[ $field ] ) );
+					}
+				}
+				if ( $data ) {
+					$data_to_export[] = array(
+						'group_id'    => 'carmilla-' . $key,
+						'group_label' => __( 'Clinic records', 'carmilla' ),
+						'item_id'     => $key . '-' . $index,
+						'data'        => $data,
+					);
+				}
+			}
 		}
 
 		// 3. Export Psychological Test Results.
@@ -227,10 +257,13 @@ class PrivacyManager {
 			'cb_device_tokens',
 			'cb_referral_code',
 		);
-		foreach ( $meta_keys as $meta_key ) {
+		foreach ( array_merge( $meta_keys, array_keys( self::CLINIC_FIELDS ) ) as $meta_key ) {
 			if ( metadata_exists( 'user', $user_id, $meta_key ) ) {
-				delete_user_meta( $user_id, $meta_key );
-				$items_removed++;
+				if ( delete_user_meta( $user_id, $meta_key ) ) {
+					$items_removed++;
+				} else {
+					$items_retained++;
+				}
 			}
 		}
 
