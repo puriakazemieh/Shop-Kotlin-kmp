@@ -51,29 +51,6 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 		register_rest_route( $ns, '/api/admin/organizations/(?P<id>\d+)/clinic-seats/assign', array( 'methods' => 'POST', 'callback' => array( $this, 'assign_clinic_seat' ), 'permission_callback' => $admin ) );
 	}
 
-	// ---- appointment notes --------------------------------------------------
-
-	public function list_notes( WP_REST_Request $request ): WP_REST_Response {
-		$aid  = (int) $request['aid'];
-		$list = (array) get_post_meta( $aid, 'cb_notes_list', true );
-		return carmilla_bridge_response( array_values( $list ) );
-	}
-
-	public function add_note( WP_REST_Request $request ): WP_REST_Response {
-		$aid  = (int) $request['aid'];
-		$list = array_values( (array) get_post_meta( $aid, 'cb_notes_list', true ) );
-		$note = array(
-			'id'            => count( $list ) + 1,
-			'appointmentId' => $aid,
-			'counselorId'   => get_current_user_id(),
-			'note'          => sanitize_textarea_field( (string) ( $request->get_json_params()['note'] ?? '' ) ),
-			'createdAt'     => gmdate( 'c' ),
-		);
-		$list[] = $note;
-		update_post_meta( $aid, 'cb_notes_list', $list );
-		return carmilla_bridge_response( array( 'id' => $note['id'] ), 201 );
-	}
-
 	// ---- patients -----------------------------------------------------------
 
 	/** Appointment posts for a therapist. */
@@ -131,7 +108,7 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 				'status'    => get_post_meta( $p->ID, 'cb_status', true ) ?: 'PENDING',
 				'dayLabel'  => gmdate( 'Y-m-d', $ts ),
 				'timeLabel' => gmdate( 'H:i', $ts ),
-				'notes'     => array_values( (array) get_post_meta( $p->ID, 'cb_notes_list', true ) ),
+				'notes'     => array(),
 			);
 		}
 		$tests = array();

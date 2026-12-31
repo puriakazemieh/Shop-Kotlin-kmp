@@ -46,12 +46,13 @@ P14-PSYCH-DATA-013
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P14 / PSYCH / DATA
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P14-CLINIC-DATA-012
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. نسخه‌بندی فقط بر داده ساختگی اجرا می‌شود.
 - Blocks: P14-PSYCH-CODE-014
 - Requirement source: Master checklist row P14-PSYCH-DATA-013 و Source audit بخش PSYCH
 
@@ -71,6 +72,7 @@ registry پرسش‌نامه: owner/license/version/norm/locale
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/inc/Psych/** و آزمون‌ها برای مسیر اصلی هر دو میزبان.
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**

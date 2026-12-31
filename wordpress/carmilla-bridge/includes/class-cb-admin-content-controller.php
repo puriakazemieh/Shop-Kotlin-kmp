@@ -441,7 +441,7 @@ class Carmilla_Bridge_Admin_Content_Controller {
 				'dayLabel'     => gmdate( 'Y-m-d', $ts ),
 				'timeLabel'    => gmdate( 'H:i', $ts ),
 				'videoRoomUrl' => get_post_meta( $p->ID, 'cb_video_url', true ) ?: null,
-				'notes'        => get_post_meta( $p->ID, 'cb_notes', true ) ?: null,
+				'notes'        => null,
 				'mode'         => get_post_meta( $tid, 'cb_mode', true ) ?: 'ONLINE',
 			);
 		}

@@ -687,6 +687,12 @@ class AppointmentBookingService {
 	public static function appointment_dto( \WP_Post $appt ): array {
 		$tid    = (int) get_post_meta( $appt->ID, 'cb_therapist_id', true );
 		$slot   = (string) get_post_meta( $appt->ID, 'cb_slot', true );
+		$note = null;
+		if ( get_current_user_id() > 0 && get_current_user_id() === (int) get_post_meta( $appt->ID, 'cb_user_id', true )
+			&& \Carmilla_Kernel::is_feature_active( 'clinic.records' ) ) {
+			$value = get_post_meta( $appt->ID, 'cb_notes', true );
+			$note = is_string( $value ) && '' !== $value ? $value : null;
+		}
 		$status = (string) ( get_post_meta( $appt->ID, 'cb_status', true ) ?: 'PENDING' );
 		$tz     = TherapistCatalogService::resolve_timezone( $tid );
 		$dt     = TherapistCatalogService::parse_slot_datetime( $slot, $tz );
@@ -703,14 +709,26 @@ class AppointmentBookingService {
 			'timeLabel'         => $dt ? $dt->format( 'H:i' ) : gmdate( 'H:i', $ts ),
 			'videoRoomUrl'      => null,
 			'canJoin'           => SessionAccess::available( $appt->ID ),
-			'notes'             => \Carmilla_Kernel::is_feature_active( 'clinic.records' )
-				? ( get_post_meta( $appt->ID, 'cb_notes', true ) ?: null ) : null,
+			'notes'             => $note,
 			'mode'              => get_post_meta( $tid, 'cb_mode', true ) ?: 'ONLINE',
 		];
 	}
 }
 
 if ( function_exists( 'add_action' ) ) {
+	add_filter( 'register_post_type_args', static function ( $args, $type ) {
+		if ( 'cb_appointment' === $type ) {
+			$args['can_export'] = false;
+			$args['show_in_rest'] = false;
+		}
+		return $args;
+	}, 100, 2 );
+	add_filter( 'is_protected_meta', static function ( $protected, $key, $type ) {
+		return $protected || ( 'post' === $type && in_array( strtolower( $key ), [ 'cb_notes', 'cb_notes_list' ], true ) );
+	}, 10, 3 );
+	add_filter( 'wxr_export_skip_postmeta', static function ( $skip, $key ) {
+		return $skip || in_array( strtolower( $key ), [ 'cb_notes', 'cb_notes_list' ], true );
+	}, 10, 2 );
 	add_action( 'carmilla_expire_slot_hold', [ AppointmentBookingService::class, 'purge_hold' ] );
 }
 }

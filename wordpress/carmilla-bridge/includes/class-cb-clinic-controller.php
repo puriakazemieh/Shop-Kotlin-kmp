@@ -279,7 +279,7 @@ class Carmilla_Bridge_Clinic_Controller {
 			'timeLabel'        => gmdate( 'H:i', $ts ),
 			'videoRoomUrl'     => $video,
 			'canJoin'          => $status === 'CONFIRMED' && ! empty( $video ),
-			'notes'            => get_post_meta( $appt->ID, 'cb_notes', true ) ?: null,
+			'notes'            => null,
 			'mode'             => get_post_meta( $tid, 'cb_mode', true ) ?: 'ONLINE',
 		);
 	}

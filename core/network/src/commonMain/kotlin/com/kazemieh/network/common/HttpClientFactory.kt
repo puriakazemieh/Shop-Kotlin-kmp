@@ -52,7 +52,10 @@ object HttpClientFactory {
             }
 
             install(Logging) {
-                filter { !it.url.build().encodedPath.contains("/clinic/") }
+                filter {
+                    val path = it.url.build().encodedPath
+                    !path.contains("/clinic/") && !path.contains("/admin/therapists")
+                }
                 logger = object : Logger {
                     override fun log(message: String) {
                         if (isDebugLoggingEnabled) message.redactedForLog().ld("ktor")

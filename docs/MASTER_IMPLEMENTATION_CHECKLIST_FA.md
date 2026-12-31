@@ -1442,7 +1442,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P14-CLINIC-SEC-011A`](evidence/P14-CLINIC-SEC-011A/summary.md) | BOTH | P0/HIGH | پیام متنی خصوصی جلسه | دو جهت فقط در نوبت معتبر، منع دسترسی ثالث و دیدگاه عمومی، آزمون REST هر سه میزبان |
 | [x] | [`P14-CLINIC-SEC-011B`](evidence/P14-CLINIC-SEC-011B/summary.md) | BOTH | P0/HIGH | پیوست خصوصی جلسه | تطبیق نوع و حجم، اسکن اجباری، منع دسترسی ثالث، انقضا و آزمون سه میزبان |
 | [ ] | `P14-CLINIC-SEC-011` | BOTH | P0/HIGH | پیام/فایل امن در صورت تأیید Scope | authorization،MIME،size،malware و expiry |
-| [ ] | `P14-CLINIC-DATA-012` | BOTH | P0/HIGH | جداسازی note بالینی از note قابل مشاهده مراجع | export/API/log هرگز note داخلی را leak نکند |
+| [x] | [`P14-CLINIC-DATA-012`](evidence/P14-CLINIC-DATA-012/summary.md) | BOTH | P0/HIGH | جداسازی note بالینی از note قابل مشاهده مراجع | export/API/log هرگز note داخلی را leak نکند |
 | [ ] | `P14-PSYCH-DATA-013` | BOTH | P0/HIGH | registry پرسش‌نامه: owner/license/version/norm/locale | هر attempt به نسخه immutable متصل باشد |
 | [ ] | `P14-PSYCH-CODE-014` | BOTH | P0/HIGH | اجرای تست،resume،submit و scoring server-side | answer key/score formula از client مخفی؛ golden cases |
 | [ ] | `P14-PSYCH-CODE-015` | HUMAN/EXTERNAL | P0/HIGH | قالب نتیجه،دامنه تفسیر و disclaimer بالینی | مسئول بالینی هر متن و threshold را تأیید کند |
