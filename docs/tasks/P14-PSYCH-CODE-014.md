@@ -46,12 +46,12 @@ P14-PSYCH-CODE-014
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: TODO
 - Phase/Area/Type: P14 / PSYCH / CODE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-PSYCH-DATA-013
+- Depends on: P14-PSYCH-CODE-014B
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. اجرای تست ساختگی مستقل از مجوز انتشار است.
 - Blocks: P14-PSYCH-CODE-015
 - Requirement source: Master checklist row P14-PSYCH-CODE-014 و Source audit بخش PSYCH
@@ -68,7 +68,7 @@ answer key/score formula از client مخفی؛ golden cases
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-PSYCH-DATA-013
+- Dependencyها: P14-PSYCH-CODE-014B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

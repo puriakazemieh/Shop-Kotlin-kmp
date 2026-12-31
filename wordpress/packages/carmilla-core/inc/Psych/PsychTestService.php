@@ -134,7 +134,7 @@ class PsychTestService {
 	public static function max_score( array $questions ): int {
 		$max = 0;
 		foreach ( $questions as $q ) {
-			$best = 0;
+			$best = (int) ( $q['options'][0]['score'] ?? 0 );
 			foreach ( $q['options'] as $o ) {
 				$best = max( $best, (int) $o['score'] );
 			}
@@ -331,7 +331,9 @@ class PsychTestService {
 				];
 			}
 		}
-		self::save_attempts( $uid, $attempts );
+		if ( count( $known ) !== count( $attempts ) ) {
+			self::save_attempts( $uid, $attempts );
+		}
 		return array_map( [ self::class, 'attempt_dto' ], $attempts );
 	}
 
@@ -359,6 +361,8 @@ class PsychTestService {
 				$dto['resultMode'] = $snapshot['mode'];
 				$dto['questionnaireVersion'] = $snapshot['version'];
 				$dto['questions'] = self::redact_questions( $snapshot['questions'] );
+				$dto['draftAnswers'] = (object) ( $a['draftAnswers'] ?? [] );
+				$dto['attemptStatus'] = $a['status'] ?? 'UNKNOWN';
 				return $dto;
 			}
 		}
@@ -380,6 +384,40 @@ class PsychTestService {
 			}
 		}
 		return new \WP_Error( 'NOT_FOUND', 'نتیجه آزمون یافت نشد', [ 'status' => 404 ] );
+	}
+
+	private static function valid_choices( array $questions, array $answers, bool $partial ): bool {
+		if ( ! $questions || ( ! $partial && count( $questions ) !== count( $answers ) ) ) {
+			return false;
+		}
+		foreach ( $answers as $index => $choice ) {
+			if ( ! is_int( $index ) || ! is_int( $choice ) || ! isset( $questions[ $index ]['options'][ $choice ] ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	public static function save_draft( int $attempt_id, int $uid, array $answers ) {
+		$detail = self::attempt_questions( $attempt_id, $uid );
+		if ( is_wp_error( $detail ) ) {
+			return $detail;
+		}
+		if ( ! self::valid_choices( $detail['questions'], $answers, true ) ) {
+			return new \WP_Error( 'INVALID_CHOICES', 'گزینه نامعتبر است.', [ 'status' => 422 ] );
+		}
+		$before = self::raw_attempts( $uid );
+		foreach ( $before as $index => $row ) {
+			if ( (int) $row['id'] !== $attempt_id || 'IN_PROGRESS' !== $row['status'] ) {
+				continue;
+			}
+			$after = $before;
+			$after[ $index ]['draftAnswers'] = $answers;
+			if ( $before === $after || update_user_meta( $uid, 'cb_psych_attempts', wp_slash( $after ), $before ) ) {
+				return [ 'saved' => true ];
+			}
+		}
+		return new \WP_Error( 'CONFLICT', 'وضعیت آزمون تغییر کرده است.', [ 'status' => 409 ] );
 	}
 
 	/**
@@ -411,6 +449,14 @@ class PsychTestService {
 			return new \WP_Error( 'UNAVAILABLE', 'نسخه در دسترس نیست.', [ 'status' => 409 ] );
 		}
 		$questions = $snapshot['questions'];
+		if ( 'IN_PROGRESS' !== ( $attempts[ $idx ]['status'] ?? '' ) ) {
+			return new \WP_Error( 'ALREADY_SUBMITTED', 'پاسخ قبلاً ثبت شده است.', [ 'status' => 409 ] );
+		}
+		if ( ! self::valid_choices( $questions, $answers, false ) ) {
+			return new \WP_Error( 'INVALID_CHOICES', 'برای هر پرسش یک گزینه معتبر انتخاب کنید.', [ 'status' => 422 ] );
+		}
+		$before = $attempts;
+		unset( $attempts[ $idx ]['draftAnswers'] );
 		$score     = self::score_answers( $questions, $answers );
 		$mode      = $snapshot['mode'];
 
@@ -423,7 +469,9 @@ class PsychTestService {
 		}
 		$attempts[ $idx ]['completedAt'] = gmdate( 'c' );
 		$attempts[ $idx ]['totalScore']  = $score;
-		self::save_attempts( $uid, $attempts );
+		if ( ! update_user_meta( $uid, 'cb_psych_attempts', wp_slash( $attempts ), $before ) ) {
+			return new \WP_Error( 'CONFLICT', 'وضعیت آزمون تغییر کرده است.', [ 'status' => 409 ] );
+		}
 
 		return self::attempt_dto( $attempts[ $idx ] );
 	}
@@ -453,7 +501,7 @@ class PsychTestService {
 		$attempts = self::raw_attempts( $uid );
 		$idx      = null;
 		foreach ( $attempts as $i => $a ) {
-			if ( (int) ( $a['testId'] ?? 0 ) === $test_id ) {
+			if ( (int) ( $a['testId'] ?? 0 ) === $test_id && 'IN_PROGRESS' === ( $a['status'] ?? '' ) ) {
 				$idx = $i;
 				break;
 			}

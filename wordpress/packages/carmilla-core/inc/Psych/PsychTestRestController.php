@@ -66,6 +66,12 @@ class PsychTestRestController {
 			'permission_callback' => $login,
 		] );
 
+		RestInfrastructure::register_route( '/api/my-psych-tests/(?P<id>\d+)/draft', [
+			'methods'             => 'POST',
+			'callback'            => [ self::class, 'save_draft' ],
+			'permission_callback' => $login,
+		] );
+
 		RestInfrastructure::register_route( '/api/my-psych-tests/(?P<id>\d+)/submit', [
 			'methods'             => 'POST',
 			'callback'            => [ self::class, 'submit_attempt' ],
@@ -128,26 +134,39 @@ class PsychTestRestController {
 		return self::to_response( PsychTestService::get_test_detail( (string) $request['slug'], get_current_user_id(), [ 'publish' ] ), 200, (string) $request->get_route() );
 	}
 
+	private static function personal( \WP_REST_Response $response ): \WP_REST_Response {
+		$response->header( 'Cache-Control', 'private, no-store' );
+		return $response;
+	}
+
+	public static function save_draft( \WP_REST_Request $request ): \WP_REST_Response {
+		$answers = $request->get_json_params()['answers'] ?? null;
+		$result = is_array( $answers )
+			? PsychTestService::save_draft( (int) $request->get_url_params()['id'], get_current_user_id(), $answers )
+			: new \WP_Error( 'BAD_REQUEST', 'پاسخ نامعتبر است.', [ 'status' => 400 ] );
+		return self::personal( self::to_response( $result, 200, (string) $request->get_route() ) );
+	}
+
 	public static function my_tests(): \WP_REST_Response {
-		return new \WP_REST_Response( PsychTestService::my_tests( get_current_user_id() ), 200 );
+		return self::personal( new \WP_REST_Response( PsychTestService::my_tests( get_current_user_id() ), 200 ) );
 	}
 
 	public static function attempt_questions( \WP_REST_Request $request ): \WP_REST_Response {
-		return self::to_response( PsychTestService::attempt_questions( (int) $request['id'], get_current_user_id() ), 200, (string) $request->get_route() );
+		return self::personal( self::to_response( PsychTestService::attempt_questions( (int) $request->get_url_params()['id'], get_current_user_id() ), 200, (string) $request->get_route() ) );
 	}
 
 	public static function submit_attempt( \WP_REST_Request $request ): \WP_REST_Response {
 		$answers = self::extract_answers( $request );
-		return self::to_response( PsychTestService::submit_attempt( (int) $request['id'], get_current_user_id(), $answers ), 200, (string) $request->get_route() );
+		return self::personal( self::to_response( PsychTestService::submit_attempt( (int) $request->get_url_params()['id'], get_current_user_id(), $answers ), 200, (string) $request->get_route() ) );
 	}
 
 	public static function private_result( \WP_REST_Request $request ): \WP_REST_Response {
-		return self::to_response( PsychTestService::get_private_result( (int) $request['id'], get_current_user_id() ), 200, (string) $request->get_route() );
+		return self::personal( self::to_response( PsychTestService::get_private_result( (int) $request->get_url_params()['id'], get_current_user_id() ), 200, (string) $request->get_route() ) );
 	}
 
 	public static function submit_test( \WP_REST_Request $request ): \WP_REST_Response {
 		$answers = self::extract_answers( $request );
-		return self::to_response( PsychTestService::submit_for_test( (int) $request['id'], get_current_user_id(), $answers ), 200, (string) $request->get_route() );
+		return self::personal( self::to_response( PsychTestService::submit_for_test( (int) $request->get_url_params()['id'], get_current_user_id(), $answers ), 200, (string) $request->get_route() ) );
 	}
 
 	public static function admin_list(): \WP_REST_Response {
