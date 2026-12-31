@@ -1,6 +1,6 @@
 # P14-CLINIC-SEC-011B — پیوست خصوصی جلسه
 
-- Status: READY
+- Status: DONE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Depends on: P14-CLINIC-SEC-011A
@@ -12,7 +12,10 @@
 هسته مشترک، قالب و پل وردپرس، تست‌ها، صف و مدارک. فعال‌سازی واقعی و پذیرش نهایی در 011.
 
 ## Acceptance Criteria
-- [ ] تطبیق نوع و حجم، اسکن اجباری، منع دسترسی ثالث، انقضا و آزمون سه میزبان
-- [ ] شواهد و محدودیت در docs/evidence/P14-CLINIC-SEC-011B/summary.md
+- [x] تطبیق نوع و حجم، اسکن اجباری، منع دسترسی ثالث، انقضا و آزمون سه میزبان
+- [x] شواهد و محدودیت در docs/evidence/P14-CLINIC-SEC-011B/summary.md
 
 ## Completion record
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P14-CLINIC-SEC-011B/summary.md)
+- Final status: DONE

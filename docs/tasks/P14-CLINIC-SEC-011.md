@@ -46,7 +46,7 @@ P14-CLINIC-SEC-011
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P14 / CLINIC / SEC
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH

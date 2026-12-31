@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( ! class_exists( __NAMESPACE__ . '\SessionMessages', false ) ) {
 final class SessionMessages {
 	public static function routes(): void {
 		$patient = '/api/clinic/therapists/(?P<id>\d+)';
@@ -18,6 +19,7 @@ final class SessionMessages {
 		];
 		foreach ( [ $patient, $staff ] as $path ) {
 			RestInfrastructure::register_route( $path . '/messages', $args );
+			RestInfrastructure::register_route( $path . '/messages/file', [ 'callback' => [ SessionFiles::class, 'dispatch' ] ] + $args );
 		}
 		RestInfrastructure::register_route( $patient . '/messaging-status', [ 'methods' => 'GET' ] + $args );
 	}
@@ -154,4 +156,5 @@ final class SessionMessages {
 			$files->rmdir( $lock );
 		}
 	}
+}
 }

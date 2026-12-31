@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once __DIR__ . '/SessionCredit.php';
 require_once __DIR__ . '/SessionAccess.php';
+require_once __DIR__ . '/SessionMessages.php';
+require_once __DIR__ . '/SessionFiles.php';
 require_once __DIR__ . '/SessionRefund.php';
 
 if ( ! class_exists( __NAMESPACE__ . '\AppointmentBookingService', false ) ) {
