@@ -947,8 +947,8 @@
 | DONE | P14-PSYCH-CODE-014C | BOTH | P14-PSYCH-CODE-014B | [P14-PSYCH-CODE-014C](tasks/P14-PSYCH-CODE-014C.md) · [شواهد](evidence/P14-PSYCH-CODE-014C/summary.md) |
 | DONE | P14-PSYCH-CODE-014 | BOTH | P14-PSYCH-CODE-014C | [P14-PSYCH-CODE-014](tasks/P14-PSYCH-CODE-014.md) · [شواهد](evidence/P14-PSYCH-CODE-014/summary.md) |
 | BLOCKED | P14-PSYCH-CODE-015 | HUMAN/EXTERNAL | P14-PSYCH-CODE-014 | [P14-PSYCH-CODE-015](tasks/P14-PSYCH-CODE-015.md) · [شواهد](evidence/P14-PSYCH-CODE-015/summary.md) |
-| READY | P14-PSYCH-CODE-016 | BOTH | P14-PSYCH-CODE-014 | [P14-PSYCH-CODE-016](tasks/P14-PSYCH-CODE-016.md) |
-| TODO | P14-CLINIC-CODE-017 | BOTH | P14-PSYCH-CODE-016 | [P14-CLINIC-CODE-017](tasks/P14-CLINIC-CODE-017.md) |
+| DONE | P14-PSYCH-CODE-016 | BOTH | P14-PSYCH-CODE-014 | [P14-PSYCH-CODE-016](tasks/P14-PSYCH-CODE-016.md) · [شواهد](evidence/P14-PSYCH-CODE-016/summary.md) |
+| READY | P14-CLINIC-CODE-017 | BOTH | P14-PSYCH-CODE-016 | [P14-CLINIC-CODE-017](tasks/P14-CLINIC-CODE-017.md) |
 | TODO | P14-CLINIC-SAFETY-018 | HUMAN/EXTERNAL | P14-CLINIC-CODE-017 | [P14-CLINIC-SAFETY-018](tasks/P14-CLINIC-SAFETY-018.md) |
 | TODO | P14-MESSAGE-SEC-019 | BOTH | P14-CLINIC-SAFETY-018 | [P14-MESSAGE-SEC-019](tasks/P14-MESSAGE-SEC-019.md) |
 | TODO | P14-CLINIC-SEC-020 | BOTH | P14-MESSAGE-SEC-019 | [P14-CLINIC-SEC-020](tasks/P14-CLINIC-SEC-020.md) |
@@ -2640,7 +2640,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P14-PSYCH-CODE-014C`](evidence/P14-PSYCH-CODE-014C/summary.md) | BOTH | P0/HIGH | ذخیره و بازیابی پاسخ در KMP | پشتیبانی از پیش‌نویس سرور، منع درخواست در حالت خاموش، پوشش لاگ، تست JVM و کامپایل JS و JVM |
 | [x] | [`P14-PSYCH-CODE-014`](evidence/P14-PSYCH-CODE-014/summary.md) | BOTH | P0/HIGH | اجرای تست،resume،submit و scoring server-side | answer key/score formula از client مخفی؛ golden cases |
 | [ ] | `P14-PSYCH-CODE-015` | HUMAN/EXTERNAL | P0/HIGH | قالب نتیجه،دامنه تفسیر و disclaimer بالینی | مسئول بالینی هر متن و threshold را تأیید کند |
-| [ ] | `P14-PSYCH-CODE-016` | BOTH | P0/HIGH | visibility policy نتیجه برای مراجع/مشاور | result حساس قبل از review ناخواسته نمایش داده نشود |
+| [x] | [`P14-PSYCH-CODE-016`](evidence/P14-PSYCH-CODE-016/summary.md) | BOTH | P0/HIGH | visibility policy نتیجه برای مراجع/مشاور | result حساس قبل از review ناخواسته نمایش داده نشود |
 | [ ] | `P14-CLINIC-CODE-017` | BOTH | P1/HIGH | journal/mood/homework فقط در صورت Scope | consent،private-by-default،export/delete تست شود |
 | [ ] | `P14-CLINIC-SAFETY-018` | HUMAN/EXTERNAL | P0/HIGH | crisis/emergency flow و محدودیت خدمت | متن/مسیر ارجاع محلی و عدم اتکای صرف به اپ |
 | [ ] | `P14-MESSAGE-SEC-019` | BOTH | P0/HIGH | پیامک/email/push کمینه و بدون جزئیات حساس | lock-screen/log/provider payload بازبینی شود |

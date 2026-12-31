@@ -111,24 +111,13 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 				'notes'     => array(),
 			);
 		}
-		$tests = array();
-		foreach ( (array) get_user_meta( $uid, 'cb_psych_attempts', true ) as $a ) {
-			if ( ( $a['status'] ?? '' ) === 'COMPLETED' ) {
-				$tests[] = array(
-					'testTitle'      => (string) ( $a['testTitle'] ?? '' ),
-					'totalScore'     => isset( $a['totalScore'] ) ? (int) $a['totalScore'] : null,
-					'interpretation' => $a['interpretation'] ?? null,
-					'completedAt'    => $a['completedAt'] ?? null,
-				);
-			}
-		}
 		return carmilla_bridge_response( array(
 			'userId'       => $uid,
 			'userName'     => $u ? $u->display_name : 'کاربر',
 			'therapistId'  => $tid,
 			'tags'         => $this->tags( $tid, $uid ),
 			'appointments' => $appointments,
-			'testResults'  => $tests,
+			'testResults'  => array(),
 		) );
 	}
 

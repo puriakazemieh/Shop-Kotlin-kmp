@@ -112,13 +112,13 @@ class PsychTestRestController {
 		RestInfrastructure::register_route( '/api/admin/psych-tests/pending-interpretations', [
 			'methods'             => 'GET',
 			'callback'            => [ self::class, 'pending_interpretations' ],
-			'permission_callback' => $admin,
+			'permission_callback' => [ PsychTestService::class, 'can_review' ],
 		] );
 
 		RestInfrastructure::register_route( '/api/admin/psych-tests/user-tests/(?P<uid>\d+)/interpret', [
 			'methods'             => 'POST',
 			'callback'            => [ self::class, 'interpret_attempt' ],
-			'permission_callback' => $admin,
+			'permission_callback' => [ PsychTestService::class, 'can_review' ],
 		] );
 	}
 
@@ -191,12 +191,12 @@ class PsychTestRestController {
 	}
 
 	public static function pending_interpretations(): \WP_REST_Response {
-		return new \WP_REST_Response( PsychTestService::pending_interpretations(), 200 );
+		return self::personal( new \WP_REST_Response( PsychTestService::pending_interpretations(), 200 ) );
 	}
 
 	public static function interpret_attempt( \WP_REST_Request $request ): \WP_REST_Response {
 		$params = self::extract_params( $request );
-		$res    = PsychTestService::interpret_attempt( (int) $request['uid'], (string) ( $params['interpretation'] ?? '' ) );
+		$res    = PsychTestService::interpret_attempt( (int) $request->get_url_params()['uid'], (string) ( $params['interpretation'] ?? '' ) );
 		return is_wp_error( $res ) ? self::to_response( $res, 404, (string) $request->get_route() ) : new \WP_REST_Response( null, 200 );
 	}
 

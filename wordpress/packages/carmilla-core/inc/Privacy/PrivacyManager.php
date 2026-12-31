@@ -370,8 +370,6 @@ class PrivacyManager {
 					'data'        => array(
 						array( 'name' => __( 'Test Title', 'carmilla' ), 'value' => $item['title'] ?? '' ),
 						array( 'name' => __( 'Date Completed', 'carmilla' ), 'value' => $item['date'] ?? '' ),
-						array( 'name' => __( 'Score', 'carmilla' ), 'value' => $item['score'] ?? '' ),
-						array( 'name' => __( 'Interpretation', 'carmilla' ), 'value' => $item['interpretation'] ?? '' ),
 					),
 				);
 			}
