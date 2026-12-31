@@ -51,6 +51,7 @@ while ( have_posts() ) :
 		</div>
 
 		<?php
+		if ( carmilla_feature_enabled( 'clinic.booking' ) ) :
 		$accessible = carmilla_therapist_accessible( $id );
 		$slots      = $accessible ? carmilla_available_slots( $id ) : array();
 		?>
@@ -92,6 +93,7 @@ while ( have_posts() ) :
 			</div>
 		<?php else : ?>
 			<p style="font-size:13.5px;color:var(--ink-soft);">فعلاً بازه‌ی خالی موجود نیست.</p>
+		<?php endif; ?>
 		<?php endif; ?>
 	</div>
 	<?php

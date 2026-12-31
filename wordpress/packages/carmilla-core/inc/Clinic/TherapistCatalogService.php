@@ -25,9 +25,9 @@ class TherapistCatalogService {
 
 	public static function is_enabled(): bool {
 		if ( class_exists( '\Carmilla_Kernel' ) && \Carmilla_Kernel::is_booted() ) {
-			return \Carmilla_Kernel::is_feature_active( 'clinic.booking' );
+			return \Carmilla_Kernel::is_feature_active( 'clinic.therapists' );
 		}
-		return true;
+		return false;
 	}
 
 	public static function can_manage_therapists(): bool {
@@ -159,6 +159,9 @@ class TherapistCatalogService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function slot_dtos( int $therapist_id ): array {
+		if ( ! AppointmentBookingService::is_enabled() ) {
+			return [];
+		}
 		$booked  = self::booked_slot_times( $therapist_id );
 		$minutes = self::session_minutes( $therapist_id );
 		$tz      = self::resolve_timezone( $therapist_id );
@@ -390,7 +393,7 @@ class TherapistCatalogService {
 		if ( isset( $data['productSlug'] ) ) {
 			update_post_meta( $id, 'cb_product_slug', sanitize_title( (string) $data['productSlug'] ) );
 		}
-		if ( isset( $data['slots'] ) && is_array( $data['slots'] ) ) {
+		if ( isset( $data['slots'] ) && is_array( $data['slots'] ) && AppointmentBookingService::is_enabled() ) {
 			$tz    = self::resolve_timezone( $id );
 			$clean = [];
 			foreach ( $data['slots'] as $s ) {

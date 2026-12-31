@@ -184,10 +184,19 @@ $legacy_alias_claims = [
     'status'      => 'active',
     'site_url'    => 'https://example.com',
     'features_override' => [
+        'clinic.booking'    => true,
         'consultation.core' => true,
         'builder.ui'        => true
     ]
 ];
+$no_booking = EntitlementClaims::resolve_effective_features(['features' => ['consultation.core' => true]]);
+assert_test(!$no_booking['clinic.booking'] && !$no_booking['clinic.consultation'], 'An alias cannot grant booking');
+$records = EntitlementClaims::resolve_effective_features(['skus' => ['sku_clinic_booking', 'sku_clinic_consultation', 'sku_clinic_records']]);
+assert_test($records['clinic.records'] === true, 'Records require explicit purchase and both prerequisites');
+foreach (['features', 'features_override'] as $source) {
+    $conflict = EntitlementClaims::resolve_effective_features([$source => ['clinic.booking' => true, 'clinic.consultation' => false, 'clinic.sessions' => true]]);
+    assert_test(!$conflict['clinic.consultation'], 'Explicit denial survives a conflicting legacy alias in ' . $source);
+}
 $resolved_alias = EntitlementClaims::resolve_effective_features($legacy_alias_claims);
 assert_test($resolved_alias['clinic.consultation'] === true, 'consultation.core override activates clinic.consultation');
 assert_test($resolved_alias['builder.core'] === true, 'builder.ui override activates builder.core');

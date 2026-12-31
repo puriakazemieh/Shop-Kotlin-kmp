@@ -19,6 +19,15 @@ if (!defined('ABSPATH')) {
     define('ABSPATH', __DIR__ . '/');
 }
 
+// Standalone CLI loads the shared kernel, including modules that register WP hooks.
+// This suite checks catalog data only. WordPress dispatch is covered on real hosts.
+if (PHP_SAPI === 'cli' && !function_exists('add_action')) {
+    function add_action($hook, $callback, $priority = 10, $accepted_args = 1) { return true; }
+}
+if (PHP_SAPI === 'cli' && !function_exists('add_filter')) {
+    function add_filter($hook, $callback, $priority = 10, $accepted_args = 1) { return true; }
+}
+
 // Locate and load Kernel
 $core_candidates = [
     dirname(__DIR__) . '/Carmilla_Kernel.php',
@@ -187,7 +196,21 @@ assert_test($matrix_disabled['features']['clinic.booking']['admin_enabled'] === 
 assert_test($matrix_disabled['features']['clinic.booking']['status'] === CapabilityResolver::STATUS_DISABLED_BY_ADMIN, 'clinic.booking status is DISABLED_BY_ADMIN');
 assert_test($matrix_disabled['features']['psych.tests']['admin_enabled'] === false, 'psych.tests admin_enabled is false');
 assert_test($matrix_disabled['features']['psych.tests']['status'] === CapabilityResolver::STATUS_DISABLED_BY_ADMIN, 'psych.tests status is DISABLED_BY_ADMIN');
-assert_test($matrix_disabled['features']['clinic.therapists']['status'] === CapabilityResolver::STATUS_PREREQUISITE_MISSING, 'clinic.therapists child feature gets PREREQUISITE_MISSING');
+assert_test($matrix_disabled['features']['clinic.therapists']['is_active'] === true, 'Directory remains available without booking');
+foreach ([
+    ['sku_clinic_therapists', ['clinic.therapists']],
+    ['sku_clinic_booking', ['clinic.therapists', 'clinic.booking']],
+    ['sku_clinic_consultation', []],
+    ['sku_clinic_records', []],
+] as [$sku, $expected]) {
+    $m = CapabilityResolver::resolve_matrix(['entitlements' => ['skus' => [$sku]]]);
+    foreach (['clinic.booking', 'clinic.therapists', 'clinic.consultation', 'clinic.records', 'psych.tests'] as $feature) {
+        assert_test(in_array($feature, $expected, true) === $m['features'][$feature]['is_active'], "$sku isolates $feature");
+    }
+}
+$session = CapabilityResolver::resolve_matrix(['entitlements' => ['skus' => ['sku_clinic_booking', 'sku_clinic_consultation']]]);
+assert_test($session['features']['clinic.consultation']['is_active'] && !$session['features']['clinic.records']['is_active'], 'Sessions do not unlock private records');
+
 
 // -------------------------------------------------------------
 // Group 5: Missing WooCommerce Restricts ONLY Commerce

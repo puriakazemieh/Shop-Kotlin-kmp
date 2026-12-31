@@ -7,12 +7,13 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: READY
+- Status: TODO
 - Phase/Area/Type: P14 / CLINIC / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
 - Completion authority: مطابق نوع خروجی؛ UI/network/migration با تأیید انسانی
-- Depends on: P14-CLINIC-SEC-004, P04-ENTITLEMENT-DATA-039
+- Depends on: P14-CLINIC-CODE-033A, P14-CLINIC-CODE-033B
+- مراحل مستقل 033A و 033B پیش از آزمون تطبیق نهایی هر دو میزبان و کلاینت انجام می‌شوند.
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. تفکیک فنی روی دو نصب آزمایشی 005 ممکن است. پذیرش مهاجرت مشتری در 032 باقی ماند.
 - Blocks: P14-CLINIC-CODE-006
 - Requirement source: درخواست مالک محصول 2026-09-06، ADR-006 و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md`

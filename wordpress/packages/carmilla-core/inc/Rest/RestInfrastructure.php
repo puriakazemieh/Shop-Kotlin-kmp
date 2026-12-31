@@ -541,12 +541,22 @@ class RestInfrastructure {
             return null;
         }
 
+        // Match specific clinical routes before the public directory and scheduling prefixes.
+        if (preg_match('~^/api/admin/therapists/appointments/[^/]+/notes(?:/|$)|^/api/admin/therapists/[^/]+/patients(?:/|$)|^/api/clinic/(?:mood-checkins|journal|homework)(?:/|$)~i', $path)) {
+            return 'clinic.records';
+        }
+        if (preg_match('~^/api/(?:admin/)?clinic/(?:therapists|switch-requests|therapist-match)(?:/|$)|^/api/admin/therapists/match-questions(?:/|$)|^/api/admin/organizations/[^/]+/clinic-seats(?:/|$)~i', $path)) {
+            return 'clinic.consultation';
+        }
+        if (preg_match('~^/api/admin/therapists/(?:appointments(?:/|$)|[^/]+/slots(?:/|$))~i', $path)) {
+            return 'clinic.booking';
+        }
         $map = [
             '/api/admin/psych-tests' => 'psych.tests',
             '/api/psych-tests'       => 'psych.tests',
             '/api/my-psych-tests'    => 'psych.tests',
-            '/api/admin/therapists'  => 'clinic.booking',
-            '/api/therapists'        => 'clinic.booking',
+            '/api/admin/therapists'  => 'clinic.therapists',
+            '/api/therapists'        => 'clinic.therapists',
             '/api/clinic'            => 'clinic.booking',
             '/api/admin/courses'     => 'academy.core',
             '/api/courses'           => 'academy.core',

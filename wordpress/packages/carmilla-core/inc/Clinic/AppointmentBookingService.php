@@ -24,7 +24,8 @@ class AppointmentBookingService {
 	private static bool $table_ensured = false;
 
 	public static function is_enabled(): bool {
-		return TherapistCatalogService::is_enabled();
+		return class_exists( '\Carmilla_Kernel' ) && \Carmilla_Kernel::is_booted()
+			&& \Carmilla_Kernel::is_feature_active( 'clinic.booking' );
 	}
 
 	public static function can_manage_appointments(): bool {
@@ -156,7 +157,7 @@ class AppointmentBookingService {
 			return new \WP_Error( 'UNAUTHORIZED', 'ابتدا وارد شوید', [ 'status' => 401 ] );
 		}
 
-		$notes   = isset( $params['notes'] ) ? sanitize_text_field( (string) $params['notes'] ) : null;
+		$notes   = isset( $params['notes'] ) && \Carmilla_Kernel::is_feature_active( 'clinic.records' ) ? sanitize_text_field( (string) $params['notes'] ) : null;
 		$slot_id = isset( $params['slotId'] ) ? (int) $params['slotId'] : 0;
 
 		if ( $slot_id > 0 ) {
@@ -457,7 +458,9 @@ class AppointmentBookingService {
 			if ( ! TherapistCatalogService::can_manage_therapists() ) {
 				return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
 			}
-			update_post_meta( $appointment_id, 'cb_video_url', esc_url_raw( (string) $params['videoRoomUrl'] ) );
+			if ( \Carmilla_Kernel::is_feature_active( 'clinic.consultation' ) ) {
+				update_post_meta( $appointment_id, 'cb_video_url', esc_url_raw( (string) $params['videoRoomUrl'] ) );
+			}
 		}
 		update_post_meta( $appointment_id, 'cb_status', 'CONFIRMED' );
 		return true;
@@ -483,7 +486,8 @@ class AppointmentBookingService {
 		$tid    = (int) get_post_meta( $appt->ID, 'cb_therapist_id', true );
 		$slot   = (string) get_post_meta( $appt->ID, 'cb_slot', true );
 		$status = (string) ( get_post_meta( $appt->ID, 'cb_status', true ) ?: 'PENDING' );
-		$video  = get_post_meta( $appt->ID, 'cb_video_url', true ) ?: null;
+		$video  = \Carmilla_Kernel::is_feature_active( 'clinic.consultation' )
+			? ( get_post_meta( $appt->ID, 'cb_video_url', true ) ?: null ) : null;
 		$tz     = TherapistCatalogService::resolve_timezone( $tid );
 		$dt     = TherapistCatalogService::parse_slot_datetime( $slot, $tz );
 		$ts     = $dt ? $dt->getTimestamp() : ( strtotime( $slot ) ?: time() );
@@ -499,7 +503,8 @@ class AppointmentBookingService {
 			'timeLabel'         => $dt ? $dt->format( 'H:i' ) : gmdate( 'H:i', $ts ),
 			'videoRoomUrl'      => $video,
 			'canJoin'           => 'CONFIRMED' === $status && ! empty( $video ),
-			'notes'             => get_post_meta( $appt->ID, 'cb_notes', true ) ?: null,
+			'notes'             => \Carmilla_Kernel::is_feature_active( 'clinic.records' )
+				? ( get_post_meta( $appt->ID, 'cb_notes', true ) ?: null ) : null,
 			'mode'              => get_post_meta( $tid, 'cb_mode', true ) ?: 'ONLINE',
 		];
 	}

@@ -48,9 +48,12 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
     rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Academy"
     rm -f "$stage/carmilla-theme/"{archive-cb_course.php,archive-cb_course_request.php,single-cb_course.php,assets/js/academy.js,assets/js/course-learn.js,assets/js/course-requests.js,carmilla/certificates.php,carmilla/course-detail.php,carmilla/courses-list.php,carmilla/my-courses.php}
   fi
-  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* ]]; then
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* && ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.therapists,"* ]]; then
     rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Clinic"
     rm -f "$stage/carmilla-theme/"{archive-cb_therapist.php,single-cb_therapist.php,assets/js/appointments.js,assets/js/booking.js,assets/js/clinic.js,assets/js/therapist-match.js,carmilla/booking-form.php,carmilla/my-appointments.php,carmilla/therapist-detail.php,carmilla/therapists-list.php}
+  fi
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* ]]; then
+    rm -f "$stage/carmilla-theme/"{assets/js/appointments.js,assets/js/booking.js,carmilla/booking-form.php,carmilla/my-appointments.php}
   fi
 fi
 

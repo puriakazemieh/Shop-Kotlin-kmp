@@ -130,15 +130,35 @@ class EntitlementSchema {
                 'builders'     => ['android' => false, 'ios' => false, 'desktop' => false, 'pwa' => false, 'web' => false],
                 'description'  => 'Appointment scheduling without psych test dependency.'
             ],
+            'sku_clinic_therapists' => [
+                'id'           => 'sku_clinic_therapists',
+                'name'         => 'Carmilla Clinic Directory',
+                'artifactKind' => 'both',
+                'type'         => 'vertical',
+                'requires'     => [],
+                'features'     => ['clinic.therapists'],
+                'builders'     => ['android' => false, 'ios' => false, 'desktop' => false, 'pwa' => false, 'web' => false],
+                'description'  => 'Directory access.'
+            ],
             'sku_clinic_consultation' => [
                 'id'           => 'sku_clinic_consultation',
-                'name'         => 'Carmilla Clinic Consultation & Records',
+                'name'         => 'Carmilla Clinic Consultation',
                 'artifactKind' => 'both',
                 'type'         => 'vertical',
                 'requires'     => ['sku_clinic_booking'],
-                'features'     => ['clinic.consultation', 'clinic.records'],
+                'features'     => ['clinic.consultation'],
                 'builders'     => ['android' => false, 'ios' => false, 'desktop' => false, 'pwa' => false, 'web' => false],
-                'description'  => 'Online consultation rooms and private clinical records.'
+                'description'  => 'Consultation access.'
+            ],
+            'sku_clinic_records' => [
+                'id'           => 'sku_clinic_records',
+                'name'         => 'Carmilla Clinic Private Records',
+                'artifactKind' => 'both',
+                'type'         => 'vertical',
+                'requires'     => ['sku_clinic_consultation'],
+                'features'     => ['clinic.records'],
+                'builders'     => ['android' => false, 'ios' => false, 'desktop' => false, 'pwa' => false, 'web' => false],
+                'description'  => 'Private Records access.'
             ],
             'sku_psych' => [
                 'id'           => 'sku_psych',
@@ -267,7 +287,7 @@ class EntitlementSchema {
 
             // Clinic & Booking (NO psych dependency)
             'clinic.booking'         => ['default' => false, 'domain' => 'clinic',    'label' => 'Booking System', 'requires' => []],
-            'clinic.therapists'      => ['default' => false, 'domain' => 'clinic',    'label' => 'Therapist Management', 'requires' => ['clinic.booking']],
+            'clinic.therapists'      => ['default' => false, 'domain' => 'clinic',    'label' => 'Therapist Management', 'requires' => []],
             'clinic.consultation'    => ['default' => false, 'domain' => 'clinic',    'label' => 'Teleconsultation Sessions', 'requires' => ['clinic.booking']],
             'clinic.records'         => ['default' => false, 'domain' => 'clinic',    'label' => 'Clinical Confidential Records', 'requires' => ['clinic.booking', 'clinic.consultation']],
 

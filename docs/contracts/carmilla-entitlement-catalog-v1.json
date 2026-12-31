@@ -143,7 +143,7 @@
       "label": "Service Provider and Specialist Directory",
       "default": false,
       "type": "vertical",
-      "requires": ["clinic.booking"],
+      "requires": [],
       "description": "Therapist/specialist profiles, specialties, working hours, pricing tiers, and public bios."
     },
     "clinic.consultation": {
@@ -306,15 +306,35 @@
       "builders": { "android": false, "ios": false, "desktop": false, "pwa": false, "web": false },
       "description": "Appointment scheduling and therapist directory without requiring psych tests or clinical notes."
     },
+    "sku_clinic_therapists": {
+      "id": "sku_clinic_therapists",
+      "name": "Carmilla Clinic Directory",
+      "artifactKind": "both",
+      "type": "vertical",
+      "requires": [],
+      "features": ["clinic.therapists"],
+      "builders": { "android": false, "ios": false, "desktop": false, "pwa": false, "web": false },
+      "description": "Directory access."
+    },
     "sku_clinic_consultation": {
       "id": "sku_clinic_consultation",
-      "name": "Carmilla Clinic Teleconsultation & Records",
+      "name": "Carmilla Clinic Consultation",
       "artifactKind": "both",
       "type": "vertical",
       "requires": ["sku_clinic_booking"],
-      "features": ["clinic.consultation", "clinic.records"],
+      "features": ["clinic.consultation"],
       "builders": { "android": false, "ios": false, "desktop": false, "pwa": false, "web": false },
-      "description": "Secure online consultation rooms, therapist session communication, and private patient clinical records."
+      "description": "Consultation access."
+    },
+    "sku_clinic_records": {
+      "id": "sku_clinic_records",
+      "name": "Carmilla Clinic Private Records",
+      "artifactKind": "both",
+      "type": "vertical",
+      "requires": ["sku_clinic_consultation"],
+      "features": ["clinic.records"],
+      "builders": { "android": false, "ios": false, "desktop": false, "pwa": false, "web": false },
+      "description": "Private Records access."
     },
     "sku_psych": {
       "id": "sku_psych",
@@ -537,49 +557,38 @@
     },
     "clinic.booking": {
       "module": "carmilla-clinic-booking",
-      "files": ["includes/class-cb-clinic-controller.php", "assets/js/booking.js"],
-      "resources": ["assets/js/booking.js", "assets/css/booking.css"],
-      "routes": [
-        "/carmilla/v1/clinic/appointments",
-        "/carmilla/v1/clinic/appointments/(?P<id>\\d+)",
-        "/carmilla/v1/clinic/slots"
-      ],
-      "admin": ["includes/class-cb-admin-clinic-controller.php"],
-      "view": ["single-cb_therapist.php", "template-parts/booking-calendar.php"],
+      "files": ["packages/carmilla-core/inc/Clinic/AppointmentBookingService.php", "packages/carmilla-core/inc/Clinic/AppointmentBookingRestController.php", "packages/carmilla-core/inc/Clinic/TherapistCatalogRestController.php"],
+      "resources": [],
+      "routes": ["/carmilla/v1/api/clinic/my-appointments", "/carmilla/v1/api/clinic/appointments", "/carmilla/v1/api/clinic/appointments/(?P<id>\\d+)/cancel", "/carmilla/v1/api/clinic/appointments/(?P<id>\\d+)/receipt", "/carmilla/v1/appointments", "/carmilla/v1/appointments/(?P<id>\\d+)/cancel", "/carmilla/v1/appointments/(?P<id>\\d+)/receipt", "/carmilla/v1/api/admin/therapists/appointments", "/carmilla/v1/api/admin/therapists/appointments/(?P<id>\\d+)/confirm", "/carmilla/v1/api/admin/therapists/appointments/(?P<id>\\d+)/complete", "/carmilla/v1/api/admin/therapists/(?P<id>\\d+)/slots"],
+      "admin": [],
+      "view": ["single-cb_therapist.php"],
       "dependencies": []
     },
     "clinic.therapists": {
       "module": "carmilla-clinic-therapists",
-      "files": ["includes/class-cb-clinic-controller.php"],
-      "resources": ["assets/css/therapists.css"],
-      "routes": ["/carmilla/v1/clinic/therapists", "/carmilla/v1/clinic/therapists/(?P<id>\\d+)"],
-      "admin": ["includes/class-cb-admin-clinic-controller.php"],
+      "files": ["packages/carmilla-core/inc/Clinic/TherapistCatalogService.php", "packages/carmilla-core/inc/Clinic/TherapistCatalogRestController.php"],
+      "resources": [],
+      "routes": ["/carmilla/v1/api/therapists", "/carmilla/v1/api/therapists/(?P<slug>[a-zA-Z0-9\\-_%]+)", "/carmilla/v1/api/admin/therapists", "/carmilla/v1/api/admin/therapists/(?P<id>\\d+)"],
+      "admin": [],
       "view": ["archive-cb_therapist.php", "single-cb_therapist.php"],
-      "dependencies": ["clinic.booking"]
+      "dependencies": []
     },
     "clinic.consultation": {
       "module": "carmilla-clinic-consultation",
-      "files": ["includes/class-cb-clinic-controller.php"],
-      "resources": ["assets/js/consultation-room.js", "assets/css/consultation.css"],
-      "routes": [
-        "/carmilla/v1/clinic/consultations",
-        "/carmilla/v1/clinic/consultations/(?P<id>\\d+)/join",
-        "/carmilla/v1/clinic/consultations/(?P<id>\\d+)/end"
-      ],
-      "admin": ["includes/class-cb-admin-clinic-controller.php"],
-      "view": ["template-parts/consultation-room.php"],
+      "files": ["packages/carmilla-core/inc/Clinic/AppointmentBookingService.php"],
+      "resources": [],
+      "routes": [],
+      "admin": [],
+      "view": [],
       "dependencies": ["clinic.booking"]
     },
     "clinic.records": {
       "module": "carmilla-clinic-records",
-      "files": ["includes/class-cb-clinic-controller.php"],
+      "files": ["packages/carmilla-core/inc/Clinic/AppointmentBookingService.php"],
       "resources": [],
-      "routes": [
-        "/carmilla/v1/clinic/records/(?P<patient_id>\\d+)",
-        "/carmilla/v1/clinic/records/(?P<patient_id>\\d+)/notes"
-      ],
-      "admin": ["includes/class-cb-admin-clinic-controller.php"],
-      "view": ["template-parts/patient-record.php"],
+      "routes": [],
+      "admin": [],
+      "view": [],
       "dependencies": ["clinic.booking", "clinic.consultation"]
     },
     "psych.tests": {

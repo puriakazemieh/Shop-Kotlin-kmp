@@ -66,7 +66,7 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
     rm -f "$stage/carmilla-bridge/includes/class-cb-course-request-controller.php"
     rm -f "$stage/carmilla-bridge/seeds/academy-fa-v1.json" "$stage/carmilla-bridge/seeds/all-fa-v1.json"
   fi
-  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* ]]; then
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* && ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.therapists,"* ]]; then
     rm -rf "$stage/carmilla-bridge/packages/carmilla-core/inc/Clinic"
   fi
   # Booking routes live in the shared kernel. Exclude legacy clinical endpoints
