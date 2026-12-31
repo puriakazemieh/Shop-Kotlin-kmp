@@ -46,12 +46,13 @@ P14-PSYCH-CODE-016
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P14 / PSYCH / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-PSYCH-CODE-015
+- Depends on: P14-PSYCH-CODE-014
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آزمون محرمانگی داده ساختگی مستقل از بازبینی بالینی است. 015 در گیت 032 محفوظ است.
 - Blocks: P14-CLINIC-CODE-017
 - Requirement source: Master checklist row P14-PSYCH-CODE-016 و Source audit بخش PSYCH
 
@@ -67,10 +68,11 @@ result حساس قبل از review ناخواسته نمایش داده نشود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-PSYCH-CODE-015
+- Dependencyها: P14-PSYCH-CODE-014
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/inc/{Psych,Privacy}/** و تست‌ها و وردپرس قالب در محدوده محرمانگی نتیجه.
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**

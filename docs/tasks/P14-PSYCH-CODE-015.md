@@ -46,13 +46,13 @@ P14-PSYCH-CODE-015
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: BLOCKED
 - Phase/Area/Type: P14 / PSYCH / CODE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN/EXTERNAL
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P14-PSYCH-CODE-014
-- Blocks: P14-PSYCH-CODE-016
+- Blocks: P14-CLINIC-GATE-032
 - Requirement source: Master checklist row P14-PSYCH-CODE-015 و Source audit بخش PSYCH
 
 ## هدف قابل اندازه‌گیری
@@ -124,11 +124,6 @@ P14-PSYCH-CODE-015
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P14-PSYCH-CODE-015/summary.md)
+- Final status: BLOCKED
