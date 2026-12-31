@@ -28,7 +28,41 @@ class AppointmentBookingService {
 	}
 
 	public static function can_manage_appointments(): bool {
-		return TherapistCatalogService::can_manage_therapists();
+		return self::is_enabled() && ( TherapistCatalogService::can_manage_therapists()
+			|| current_user_can( 'carmilla_view_appointments' )
+			|| current_user_can( 'carmilla_schedule_assigned' )
+			|| current_user_can( 'carmilla_review_assigned' ) );
+	}
+
+	/** Each site maintains its own protected, role-specific lists of assigned user IDs. */
+	private static function permits_appointment( int $id, string $action ): bool {
+		if ( ! self::can_manage_appointments() || 'cb_appointment' !== get_post_type( $id )
+			|| 'publish' !== get_post_status( $id ) || ! in_array( $action, [ 'read', 'confirm', 'complete' ], true ) ) {
+			return false;
+		}
+		if ( TherapistCatalogService::can_manage_therapists() ) {
+			return true;
+		}
+		$profile = (int) get_post_meta( $id, 'cb_therapist_id', true );
+		$user = get_current_user_id();
+		if ( $profile < 1 || $user < 1 || 'cb_therapist' !== get_post_type( $profile ) || 'publish' !== get_post_status( $profile ) ) {
+			return false;
+		}
+		$rules = [
+			'therapist' => 'read' === $action ? 'carmilla_view_appointments' : 'carmilla_edit_appointments',
+			'reception' => 'complete' !== $action ? 'carmilla_schedule_assigned' : '',
+			'supervisor' => 'read' === $action ? 'carmilla_review_assigned' : '',
+		];
+		foreach ( $rules as $role => $cap ) {
+			if ( '' === $cap || ! current_user_can( $cap ) ) {
+				continue;
+			}
+			$ids = get_post_meta( $profile, '_carmilla_' . $role . '_ids', true );
+			if ( is_array( $ids ) && in_array( $user, $ids, true ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public static function bookings_table(): string {
@@ -360,12 +394,16 @@ class AppointmentBookingService {
 		] );
 		$out = [];
 		foreach ( $posts as $p ) {
-			if ( ! $p instanceof \WP_Post ) {
+			if ( ! $p instanceof \WP_Post || ! self::permits_appointment( $p->ID, 'read' ) ) {
 				continue;
 			}
 			$dto           = self::appointment_dto( $p );
 			$dto['userId'] = (int) get_post_meta( $p->ID, 'cb_user_id', true );
-			$out[]         = $dto;
+			// Scheduling and supervision do not authorize clinical notes or session links.
+			$dto['notes'] = null;
+			$dto['videoRoomUrl'] = null;
+			$dto['canJoin'] = false;
+			$out[] = $dto;
 		}
 		return $out;
 	}
@@ -377,11 +415,15 @@ class AppointmentBookingService {
 	 * @return true|\WP_Error
 	 */
 	public static function admin_confirm_appointment( int $appointment_id, array $params = [] ) {
-		if ( get_post_type( $appointment_id ) !== 'cb_appointment' ) {
+		if ( ! self::permits_appointment( $appointment_id, 'confirm' ) ) {
 			return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
 		}
-		$url = esc_url_raw( (string) ( $params['videoRoomUrl'] ?? '' ) );
-		update_post_meta( $appointment_id, 'cb_video_url', $url );
+		if ( array_key_exists( 'videoRoomUrl', $params ) ) {
+			if ( ! TherapistCatalogService::can_manage_therapists() ) {
+				return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
+			}
+			update_post_meta( $appointment_id, 'cb_video_url', esc_url_raw( (string) $params['videoRoomUrl'] ) );
+		}
 		update_post_meta( $appointment_id, 'cb_status', 'CONFIRMED' );
 		return true;
 	}
@@ -392,7 +434,7 @@ class AppointmentBookingService {
 	 * @return true|\WP_Error
 	 */
 	public static function admin_complete_appointment( int $appointment_id ) {
-		if ( get_post_type( $appointment_id ) !== 'cb_appointment' ) {
+		if ( ! self::permits_appointment( $appointment_id, 'complete' ) ) {
 			return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
 		}
 		update_post_meta( $appointment_id, 'cb_status', 'COMPLETED' );

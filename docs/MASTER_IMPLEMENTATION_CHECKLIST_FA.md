@@ -1424,7 +1424,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [ ] | `P14-CLINIC-DISC-001` | HUMAN/EXTERNAL | P0/HIGH | دامنه،کشور/بازار،non-goal و ادعاهای ممنوع | legal/clinical sign-off versioned |
 | [ ] | `P14-CLINIC-ADR-002` | BOTH | P0/HIGH | قرارداد قابلیت‌های جداگانه نوبت، مشاوره و داده خصوصی | خرید clinic.booking خرید psych یا پرونده بالینی را لازم نکند؛ شناسه legacy حفظ و migration alias صریح؛ سیاست public/private در هر دو host برابر. |
 | [ ] | `P14-CLINIC-PRIVACY-003` | HUMAN/EXTERNAL | P0/HIGH | DPIA/ارزیابی حریم خصوصی و consent matrix | purpose،lawful basis،withdrawal و evidence تعریف شود |
-| [ ] | `P14-CLINIC-SEC-004` | BOTH | P0/HIGH | نقش/رابطه مراجع،مشاور،پذیرش،ناظر و مدیر | RBAC + relationship-based access + deny-by-default |
+| [x] | [`P14-CLINIC-SEC-004`](evidence/P14-CLINIC-SEC-004/summary.md) | BOTH | P0/HIGH | نقش/رابطه مراجع،مشاور،پذیرش،ناظر و مدیر | RBAC + relationship-based access + deny-by-default |
 | [ ] | `P14-CLINIC-DATA-005` | AI | P0/HIGH | مدل نوبت‌دهی مشترک با حفظ هویت و تفکیک SKU | clean/upgrade و جابه‌جایی میزبان شناسه را حفظ کند؛ booking-only بدون جداول/endpointهای غیرمجاز دیگر قابل استفاده باشد. |
 | [ ] | `P14-CLINIC-CODE-033` | BOTH | P0/HIGH | تفکیک قابلیت نوبت‌دهی از خدمات و اطلاعات مشاوره | SKU booking-only رزرو دارد و هیچ psych/note/file خصوصی فعال نیست؛ consultation ترکیب وابستگی معتبر؛ Theme/Plugin/client و API همسو. |
 | [ ] | `P14-CLINIC-CODE-006` | BOTH | P0/HIGH | نمایش و مدیریت مشاور در Theme و Plugin مستقل | مدارک خصوصی از profile عمومی جدا؛ status تأیید audit شود؛ صفحه و API هر دو host همان entitlement و permission را enforce کنند. |

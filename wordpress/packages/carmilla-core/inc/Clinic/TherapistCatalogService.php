@@ -32,9 +32,7 @@ class TherapistCatalogService {
 
 	public static function can_manage_therapists(): bool {
 		return current_user_can( 'manage_options' )
-			|| current_user_can( 'carmilla_manage_appointments' )
-			|| current_user_can( 'carmilla_edit_appointments' )
-			|| current_user_can( 'edit_others_posts' );
+			|| current_user_can( 'carmilla_manage_appointments' );
 	}
 
 	public static function slot_id( int $therapist_id, int $index ): int {

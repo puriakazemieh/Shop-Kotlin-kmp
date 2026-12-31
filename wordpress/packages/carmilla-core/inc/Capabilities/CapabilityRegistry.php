@@ -132,6 +132,20 @@ class CapabilityRegistry {
                 'carmilla_manage_appointments' => false,
             ],
         ],
+        'carmilla_reception' => [
+            'display_name' => 'پذیرش کارمیلا',
+            'capabilities' => [
+                'read' => true,
+                'carmilla_schedule_assigned' => true,
+            ],
+        ],
+        'carmilla_supervisor' => [
+            'display_name' => 'ناظر نوبت‌های کارمیلا',
+            'capabilities' => [
+                'read' => true,
+                'carmilla_review_assigned' => true,
+            ],
+        ],
         'carmilla_therapist' => [
             'display_name' => 'متخصص کارمیلا (Carmilla Therapist)',
             'capabilities' => [
