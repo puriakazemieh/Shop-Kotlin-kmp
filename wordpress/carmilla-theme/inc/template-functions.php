@@ -130,8 +130,8 @@ if ( ! function_exists( 'carmilla_therapist_credits' ) ) {
 		if ( $uid <= 0 ) {
 			return 0;
 		}
-		$credits = get_user_meta( $uid, '_cb_therapist_credits_' . (int) $therapist_id, true );
-		return max( 0, (int) $credits );
+		return class_exists( '\Carmilla\Core\Clinic\SessionCredit' )
+			? count( \Carmilla\Core\Clinic\SessionCredit::available( (int) $therapist_id, $uid ) ) : 0;
 	}
 }
 
@@ -139,7 +139,7 @@ if ( ! function_exists( 'carmilla_therapist_accessible' ) ) {
 	/** Free unless a product slug is set; then requires session credits > 0. */
 	function carmilla_therapist_accessible( $therapist_id ) {
 		$slug = get_post_meta( (int) $therapist_id, 'cb_product_slug', true );
-		if ( ! $slug ) {
+		if ( ! $slug && ! get_post_meta( (int) $therapist_id, 'cb_is_paid', true ) ) {
 			return true;
 		}
 		if ( ! is_user_logged_in() ) {

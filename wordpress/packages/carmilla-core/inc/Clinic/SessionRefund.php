@@ -19,7 +19,7 @@ if ( ! class_exists( __NAMESPACE__ . '\SessionRefund', false ) ) {
 				return false;
 			}
 			$order = wc_get_order( $order_id );
-			if ( ! $order instanceof \WC_Order || (int) $order->get_meta( '_carmilla_appointment_id' ) !== $id
+			if ( ! $order instanceof \WC_Order || SessionCredit::linked_id( $order ) !== $id
 				|| (int) $order->get_customer_id() !== $user || ! $order->get_date_paid()
 				|| ( ! $order->is_paid() && ! $order->has_status( 'refunded' ) ) || (float) $order->get_total() <= 0 ) {
 				return false;
@@ -58,7 +58,7 @@ if ( ! class_exists( __NAMESPACE__ . '\SessionRefund', false ) ) {
 			if ( ! $order instanceof \WC_Order ) {
 				return false;
 			}
-			$id = (int) $order->get_meta( '_carmilla_appointment_id' );
+			$id = SessionCredit::linked_id( $order );
 			if ( $id <= 0 || $order_id !== (int) get_post_meta( $id, '_carmilla_clinic_order', true ) ) {
 				return false;
 			}

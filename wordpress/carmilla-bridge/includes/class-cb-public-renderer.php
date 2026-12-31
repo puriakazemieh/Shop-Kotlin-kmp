@@ -837,6 +837,15 @@ class Carmilla_Bridge_Public_Renderer {
 			return '<div class="carmilla-public-surface">' . esc_html( $t->get_error_message() ) . '</div>';
 		}
 
+		if ( \Carmilla\Core\Clinic\SessionCredit::required( (int) $t['id'] )
+			&& ! \Carmilla\Core\Clinic\SessionCredit::available( (int) $t['id'], get_current_user_id(), true ) ) {
+			$product = (int) ( $t['productId'] ?? 0 );
+			$link = $product && 'publish' === get_post_status( $product ) ? get_permalink( $product ) : '';
+			return '<div class="carmilla-public-surface" data-carmilla-surface="session-credit">'
+				. esc_html__( 'برای ثبت نوبت با حساب خریدار وارد شوید و اعتبار جلسه تهیه کنید.', 'carmilla-bridge' )
+				. ( $link ? ' <a href="' . esc_url( $link ) . '">' . esc_html__( 'خرید اعتبار جلسه', 'carmilla-bridge' ) . '</a>' : '' )
+				. '</div>';
+		}
 		$override_tpl = locate_template( array( 'carmilla/booking-form.php', 'carmilla-booking-form.php' ) );
 		$override_tpl = apply_filters( 'carmilla_booking_form_template', $override_tpl, $t );
 		if ( is_string( $override_tpl ) && ! empty( $override_tpl ) && file_exists( $override_tpl ) ) {

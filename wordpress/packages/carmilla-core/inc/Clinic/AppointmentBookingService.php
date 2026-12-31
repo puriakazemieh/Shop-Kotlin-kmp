@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/SessionCredit.php';
 require_once __DIR__ . '/SessionRefund.php';
 
 if ( ! class_exists( __NAMESPACE__ . '\AppointmentBookingService', false ) ) {
@@ -228,6 +229,15 @@ class AppointmentBookingService {
 		$appt_id = 0;
 		try {
 			$wpdb->last_error = '';
+			// Serialize competing redemptions before taking any provider or postmeta locks.
+			if ( ! $hold_only && null === $move_id && SessionCredit::required( $tid ) ) {
+				$buyer = $wpdb->get_var( $wpdb->prepare(
+					'SELECT ID FROM %i WHERE ID=%d FOR UPDATE', $wpdb->users, $user_id
+				) );
+				if ( (int) $buyer !== $user_id || $wpdb->last_error ) {
+					throw new \RuntimeException( 'buyer_lock' );
+				}
+			}
 			// Serialize hold checks and conversion on the provider row. The existing
 			// unique constraint remains authoritative for legacy writers.
 			$published = $wpdb->get_var( $wpdb->prepare(
@@ -297,7 +307,7 @@ class AppointmentBookingService {
 				if ( null !== $move_id ) {
 					$appt_id = $move_id;
 					$previous = $params['previousSlot'] ?? null;
-					if ( ! is_string( $previous ) || ! self::move_locked( $move_id, $tid, $user_id, $previous, $slot_time ) ) {
+					if ( ! is_string( $previous ) || ! SessionCredit::valid( $move_id ) || ! self::move_locked( $move_id, $tid, $user_id, $previous, $slot_time ) ) {
 						$wpdb->query( 'ROLLBACK' );
 						return self::conflict();
 					}
@@ -323,6 +333,14 @@ class AppointmentBookingService {
 				wp_cache_delete( $tid, 'post_meta' );
 				wp_schedule_single_event( $until, 'carmilla_expire_slot_hold', [ $hold_id ] );
 				return [ 'holdId' => $hold_id, 'expiresAt' => $until ];
+			}
+			$credit = [];
+			if ( SessionCredit::required( $tid ) ) {
+				$credit = SessionCredit::available( $tid, $user_id, true );
+				if ( ! $credit ) {
+					$wpdb->query( 'ROLLBACK' );
+					return new \WP_Error( 'SESSION_PAYMENT_REQUIRED', 'اعتبار پرداخت‌شدهٔ جلسه لازم است.', [ 'status' => 402 ] );
+				}
 			}
 			$inserted = $wpdb->query( $wpdb->prepare(
 				'INSERT IGNORE INTO %i (therapist_id, slot_time, user_id, created_at) VALUES (%d, %s, %d, %s)',
@@ -354,6 +372,11 @@ class AppointmentBookingService {
 					throw new \RuntimeException( 'appointment_meta' );
 				}
 			}
+			if ( $credit && ! SessionCredit::claim( $appt_id, $credit ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				clean_post_cache( $appt_id );
+				return new \WP_Error( 'CREDIT_USED', 'این اعتبار قبلاً مصرف شده است.', [ 'status' => 409 ] );
+			}
 			if ( $notes && update_post_meta( $appt_id, 'cb_notes', $notes ) === false ) {
 				throw new \RuntimeException( 'appointment_notes' );
 			}
@@ -374,6 +397,10 @@ class AppointmentBookingService {
 			$dto = self::appointment_dto( $appointment );
 			if ( $wpdb->query( 'COMMIT' ) === false ) {
 				throw new \RuntimeException( 'booking_commit' );
+			}
+			if ( $credit ) {
+				wp_cache_delete( 'notoptions', 'options' );
+				wp_cache_delete( '_carmilla_session_used_' . array_key_first( $credit ), 'options' );
 			}
 			if ( function_exists( 'wp_cache_delete' ) ) {
 				wp_cache_delete( $tid, 'post_meta' );
@@ -609,7 +636,7 @@ class AppointmentBookingService {
 			return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
 		}
 		// Conditional updates include the source state in the SQL predicate.
-		if ( ! self::change_status( $appointment_id, 'PENDING', 'CONFIRMED' ) ) {
+		if ( ! SessionCredit::valid( $appointment_id ) || ! self::change_status( $appointment_id, 'PENDING', 'CONFIRMED' ) ) {
 			return self::conflict();
 		}
 		if ( ! empty( $params['videoRoomUrl'] ) && \Carmilla_Kernel::is_feature_active( 'clinic.consultation' ) ) {
@@ -661,7 +688,7 @@ class AppointmentBookingService {
 		$tid    = (int) get_post_meta( $appt->ID, 'cb_therapist_id', true );
 		$slot   = (string) get_post_meta( $appt->ID, 'cb_slot', true );
 		$status = (string) ( get_post_meta( $appt->ID, 'cb_status', true ) ?: 'PENDING' );
-		$video  = 'CONFIRMED' === $status && \Carmilla_Kernel::is_feature_active( 'clinic.consultation' )
+		$video  = 'CONFIRMED' === $status && SessionCredit::valid( $appt->ID ) && \Carmilla_Kernel::is_feature_active( 'clinic.consultation' )
 			? ( get_post_meta( $appt->ID, 'cb_video_url', true ) ?: null ) : null;
 		$tz     = TherapistCatalogService::resolve_timezone( $tid );
 		$dt     = TherapistCatalogService::parse_slot_datetime( $slot, $tz );

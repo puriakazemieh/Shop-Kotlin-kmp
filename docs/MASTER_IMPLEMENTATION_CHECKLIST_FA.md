@@ -1435,7 +1435,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P14-CLINIC-CODE-008A`](evidence/P14-CLINIC-CODE-008A/summary.md) | BOTH | P0/HIGH | چرخهٔ وضعیت نوبت | تأیید و اتمام و غیبت تنها از وضعیت و نقش مجاز با یک اثر. لغو نوبت نهایی ممنوع. تکرار لغو قبلی بدون اثر دوم. |
 | [x] | [`P14-CLINIC-CODE-008B`](evidence/P14-CLINIC-CODE-008B/summary.md) | BOTH | P0/HIGH | تغییر اتمیک زمان نوبت | مالک بتواند زمان آینده همان مشاور را با حفظ شناسه تغییر دهد. تغییر تکراری، تعارض، زمان نگه‌داشته و دسترسی دیگری رد شوند. شکست قفل پیشین را حفظ کند. |
 | [x] | [`P14-CLINIC-CODE-008`](evidence/P14-CLINIC-CODE-008/summary.md) | BOTH | P0/HIGH | reschedule/cancel/no-show/refund policy | transitionهای غیرمجاز و callback تکراری رد شوند |
-| [ ] | `P14-CLINIC-CODE-009` | BOTH | P0/HIGH | پرداخت و entitlement جلسه | پرداخت موفق بدون slot و slot بدون payment resolve شود |
+| [x] | [`P14-CLINIC-CODE-009`](evidence/P14-CLINIC-CODE-009/summary.md) | BOTH | P0/HIGH | پرداخت و entitlement جلسه | پرداخت موفق بدون slot و slot بدون payment resolve شود |
 | [ ] | `P14-CLINIC-CODE-010` | BOTH | P0/HIGH | جلسه مشاوره به‌عنوان قابلیت جدا با provider abstraction | recording پیش‌فرض خاموش؛ فقط صاحب نوبت و مشاور مجاز؛ booking-only به UI یا API جلسه غیرخریداری‌شده دسترسی نگیرد. |
 | [ ] | `P14-CLINIC-SEC-011` | BOTH | P0/HIGH | پیام/فایل امن در صورت تأیید Scope | authorization،MIME،size،malware و expiry |
 | [ ] | `P14-CLINIC-DATA-012` | BOTH | P0/HIGH | جداسازی note بالینی از note قابل مشاهده مراجع | export/API/log هرگز note داخلی را leak نکند |
