@@ -1,0 +1,3 @@
+{"saved":true}
+{"id":1,"title":"Synthetic","slug":"synthetic","description":null,"price":0,"discountedPrice":null,"resultMode":"AUTO","questions":[{"index":0,"text":"A","options":[{"text":"x","score":null},{"text":"y","score":null}]},{"index":1,"text":"B","options":[{"text":"x","score":null},{"text":"y","score":null}]}],"owned":true,"productId":null,"questionnaireVersion":"1","draftAnswers":{"0":0},"attemptStatus":"IN_PROGRESS"}
+{"questionnaireVersion":"1","id":1,"testId":1,"testTitle":"Synthetic","status":"COMPLETED","resultMode":"AUTO","totalScore":-3,"interpretation":"first","completedAt":"2026-12-31T00:00:00+00:00"}

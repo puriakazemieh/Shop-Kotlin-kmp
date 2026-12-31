@@ -31,9 +31,14 @@ function http148( $uid, $suffix, $expected, $body = null ) {
 	if ( null !== $body ) {
 		curl_setopt( $c, CURLOPT_POSTFIELDS, wp_json_encode( $body ) );
 	}
-	$r = json_decode( curl_exec( $c ), true );
+	$raw = curl_exec( $c );
+	$r = json_decode( $raw, true );
 	$status = curl_getinfo( $c, CURLINFO_HTTP_CODE );
 	check_role148( $expected === $status, "HTTP $status expected $expected at step $count" );
+	if ( 'yes' === getenv( 'CAPTURE_SYNTHETIC_DTO' ) && in_array( $count, [ 4, 5, 13 ], true ) ) {
+		check_role148( is_array( $r ), 'JSON' );
+		echo $raw, "\n";
+	}
 	++$count;
 	return $r;
 }
