@@ -103,6 +103,12 @@ class AppointmentBookingRestController {
 			'permission_callback' => $admin,
 		] );
 
+		RestInfrastructure::register_route( '/api/admin/therapists/appointments/(?P<id>\d+)/no-show', [
+			'methods'             => 'POST',
+			'callback'            => [ self::class, 'admin_no_show' ],
+			'permission_callback' => $admin,
+		] );
+
 		RestInfrastructure::register_route( '/api/admin/therapists/appointments/(?P<id>\d+)/complete', [
 			'methods'             => 'POST',
 			'callback'            => [ self::class, 'admin_complete' ],
@@ -157,6 +163,13 @@ class AppointmentBookingRestController {
 			$params = $request->get_params();
 		}
 		$res = AppointmentBookingService::admin_confirm_appointment( (int) $request['id'], is_array( $params ) ? $params : [] );
+		return is_wp_error( $res )
+			? self::to_response( $res, 404, (string) $request->get_route() )
+			: new \WP_REST_Response( null, 200 );
+	}
+
+	public static function admin_no_show( \WP_REST_Request $request ): \WP_REST_Response {
+		$res = AppointmentBookingService::admin_no_show( (int) $request['id'] );
 		return is_wp_error( $res )
 			? self::to_response( $res, 404, (string) $request->get_route() )
 			: new \WP_REST_Response( null, 200 );

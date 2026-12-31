@@ -46,12 +46,12 @@ P14-CLINIC-CODE-008
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: TODO
 - Phase/Area/Type: P14 / CLINIC / CODE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-CLINIC-CODE-007
+- Depends on: P14-CLINIC-CODE-008B
 - Blocks: P14-CLINIC-CODE-009
 - Requirement source: Master checklist row P14-CLINIC-CODE-008 و Source audit بخش CLINIC
 
@@ -67,10 +67,11 @@ transitionهای غیرمجاز و callback تکراری رد شوند
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-CODE-007
+- Dependencyها: P14-CLINIC-CODE-008B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/inc/Clinic و آزمون مرتبط، برای سیاست بازپرداخت مشترک پس از 008A و 008B مطابق ADR-006
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**

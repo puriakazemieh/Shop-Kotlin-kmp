@@ -427,6 +427,10 @@ class AppointmentBookingService {
 			if ( $wpdb->last_error !== '' || ! is_string( $status ) || ( ! $lock && $status !== 'CANCELLED' ) ) {
 				throw new \RuntimeException( 'appointment_status' );
 			}
+			if ( ! in_array( $status, [ 'PENDING', 'CONFIRMED', 'CANCELLED' ], true ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				return self::conflict();
+			}
 			if ( $status !== 'CANCELLED' && update_post_meta( $appt->ID, 'cb_status', 'CANCELLED' ) === false ) {
 				throw new \RuntimeException( 'status_update' );
 			}
@@ -548,16 +552,41 @@ class AppointmentBookingService {
 		if ( ! self::permits_appointment( $appointment_id, 'confirm' ) ) {
 			return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
 		}
-		if ( array_key_exists( 'videoRoomUrl', $params ) ) {
-			if ( ! TherapistCatalogService::can_manage_therapists() ) {
-				return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
-			}
-			if ( \Carmilla_Kernel::is_feature_active( 'clinic.consultation' ) ) {
-				update_post_meta( $appointment_id, 'cb_video_url', esc_url_raw( (string) $params['videoRoomUrl'] ) );
-			}
+		if ( ! empty( $params['videoRoomUrl'] ) && ! TherapistCatalogService::can_manage_therapists() ) {
+			return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
 		}
-		update_post_meta( $appointment_id, 'cb_status', 'CONFIRMED' );
+		// Conditional updates include the source state in the SQL predicate.
+		if ( ! self::change_status( $appointment_id, 'PENDING', 'CONFIRMED' ) ) {
+			return self::conflict();
+		}
+		if ( ! empty( $params['videoRoomUrl'] ) && \Carmilla_Kernel::is_feature_active( 'clinic.consultation' ) ) {
+			update_post_meta( $appointment_id, 'cb_video_url', esc_url_raw( (string) $params['videoRoomUrl'], [ 'https' ] ) );
+		}
 		return true;
+	}
+
+	private static function change_status( int $id, string $from, string $to ): bool {
+		// update_post_meta creates missing keys even with prev_value set.
+		return [ $from ] === get_post_meta( $id, 'cb_status' )
+			&& update_post_meta( $id, 'cb_status', $to, $from );
+	}
+
+	private static function conflict(): \WP_Error {
+		return new \WP_Error( 'INVALID_TRANSITION', 'وضعیت نوبت اجازهٔ این تغییر را نمی‌دهد.', [ 'status' => 409 ] );
+	}
+
+	public static function admin_no_show( int $id ) {
+		if ( ! self::permits_appointment( $id, 'complete' ) ) {
+			return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
+		}
+		$tid = (int) get_post_meta( $id, 'cb_therapist_id', true );
+		$start = TherapistCatalogService::parse_slot_datetime(
+			(string) get_post_meta( $id, 'cb_slot', true ), TherapistCatalogService::resolve_timezone( $tid )
+		);
+		if ( ! $start || $start->getTimestamp() + 60 * TherapistCatalogService::session_minutes( $tid ) > time() ) {
+			return self::conflict();
+		}
+		return self::change_status( $id, 'CONFIRMED', 'NO_SHOW' ) ? true : self::conflict();
 	}
 
 	/**
@@ -569,8 +598,7 @@ class AppointmentBookingService {
 		if ( ! self::permits_appointment( $appointment_id, 'complete' ) ) {
 			return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
 		}
-		update_post_meta( $appointment_id, 'cb_status', 'COMPLETED' );
-		return true;
+		return self::change_status( $appointment_id, 'CONFIRMED', 'COMPLETED' ) ? true : self::conflict();
 	}
 
 	/**
@@ -580,7 +608,7 @@ class AppointmentBookingService {
 		$tid    = (int) get_post_meta( $appt->ID, 'cb_therapist_id', true );
 		$slot   = (string) get_post_meta( $appt->ID, 'cb_slot', true );
 		$status = (string) ( get_post_meta( $appt->ID, 'cb_status', true ) ?: 'PENDING' );
-		$video  = \Carmilla_Kernel::is_feature_active( 'clinic.consultation' )
+		$video  = 'CONFIRMED' === $status && \Carmilla_Kernel::is_feature_active( 'clinic.consultation' )
 			? ( get_post_meta( $appt->ID, 'cb_video_url', true ) ?: null ) : null;
 		$tz     = TherapistCatalogService::resolve_timezone( $tid );
 		$dt     = TherapistCatalogService::parse_slot_datetime( $slot, $tz );
