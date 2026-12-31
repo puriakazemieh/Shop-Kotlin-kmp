@@ -46,12 +46,13 @@ P14-CLINIC-SEC-011
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P14 / CLINIC / SEC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-CLINIC-CODE-010
+- Depends on: P14-CLINIC-CODE-010A, P14-CLINIC-CODE-010B
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آزمون پیام ساختگی مستقل از اتصال واقعی جلسه است. پذیرش 010 در گیت 032 حفظ شد.
 - Blocks: P14-CLINIC-DATA-012
 - Requirement source: Master checklist row P14-CLINIC-SEC-011 و Source audit بخش CLINIC
 
@@ -67,10 +68,11 @@ authorization،MIME،size،malware و expiry
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-CODE-010
+- Dependencyها: P14-CLINIC-CODE-010A, P14-CLINIC-CODE-010B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/** و wordpress/carmilla-theme/** فقط برای استقلال پیام در هر دو میزبان.
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**

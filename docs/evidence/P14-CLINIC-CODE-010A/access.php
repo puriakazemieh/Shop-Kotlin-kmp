@@ -91,6 +91,13 @@ try {
 	update_post_meta( $id, 'cb_status', 'CANCELLED' );
 	http148( $owner, $path, 404, [] );
 	update_post_meta( $id, 'cb_status', 'CONFIRMED' );
+	update_post_meta( $t, 'cb_mode', 'IN_PERSON' );
+	http148( $owner, $path, 404, [] );
+	update_post_meta( $t, 'cb_mode', 'ONLINE' );
+	update_option( 'cb_manifest_features', [ 'clinic.booking' => true, 'clinic.consultation' => false ] );
+	http148( $owner, $path, 403, [] );
+	check_role148( empty( http148( $owner, $list, 200 )[0]['canJoin'] ), 'disabled' );
+	update_option( 'cb_manifest_features', [ 'clinic.booking' => true, 'clinic.consultation' => true ] );
 	array_pop( $local['skus'] );
 	update_option( 'carmilla_license_claims', $local );
 	http148( $owner, $path, 403, [] );
