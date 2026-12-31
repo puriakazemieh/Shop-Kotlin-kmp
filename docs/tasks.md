@@ -951,8 +951,8 @@
 | DONE | P14-CLINIC-CODE-017A | BOTH | P14-PSYCH-CODE-016 | [P14-CLINIC-CODE-017A](tasks/P14-CLINIC-CODE-017A.md) · [شواهد](evidence/P14-CLINIC-CODE-017A/summary.md) |
 | DONE | P14-CLINIC-CODE-017B | BOTH | P14-CLINIC-CODE-017A | [P14-CLINIC-CODE-017B](tasks/P14-CLINIC-CODE-017B.md) · [شواهد](evidence/P14-CLINIC-CODE-017B/summary.md) |
 | DONE | P14-CLINIC-CODE-017C | BOTH | P14-CLINIC-CODE-017B | [P14-CLINIC-CODE-017C](tasks/P14-CLINIC-CODE-017C.md) · [شواهد](evidence/P14-CLINIC-CODE-017C/summary.md) |
-| READY | P14-CLINIC-CODE-017 | BOTH | P14-CLINIC-CODE-017C | [P14-CLINIC-CODE-017](tasks/P14-CLINIC-CODE-017.md) |
-| TODO | P14-CLINIC-SAFETY-018 | HUMAN/EXTERNAL | P14-CLINIC-CODE-017 | [P14-CLINIC-SAFETY-018](tasks/P14-CLINIC-SAFETY-018.md) |
+| DONE | P14-CLINIC-CODE-017 | BOTH | P14-CLINIC-CODE-017C | [P14-CLINIC-CODE-017](tasks/P14-CLINIC-CODE-017.md) · [شواهد](evidence/P14-CLINIC-CODE-017/summary.md) |
+| READY | P14-CLINIC-SAFETY-018 | HUMAN/EXTERNAL | P14-CLINIC-CODE-017 | [P14-CLINIC-SAFETY-018](tasks/P14-CLINIC-SAFETY-018.md) |
 | TODO | P14-MESSAGE-SEC-019 | BOTH | P14-CLINIC-SAFETY-018 | [P14-MESSAGE-SEC-019](tasks/P14-MESSAGE-SEC-019.md) |
 | TODO | P14-CLINIC-SEC-020 | BOTH | P14-MESSAGE-SEC-019 | [P14-CLINIC-SEC-020](tasks/P14-CLINIC-SEC-020.md) |
 | TODO | P14-CLINIC-PRIVACY-021 | BOTH | P14-CLINIC-SEC-020 | [P14-CLINIC-PRIVACY-021](tasks/P14-CLINIC-PRIVACY-021.md) |
@@ -2647,7 +2647,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P14-CLINIC-CODE-017A`](evidence/P14-CLINIC-CODE-017A/summary.md) | BOTH | P1/HIGH | خروجی و حذف داده‌های خصوصی کلینیک | ثبت در فیلترهای وردپرس و آزمون تفکیک دو مالک، حذف تکراری و داده قدیمی در سه میزبان |
 | [x] | [`P14-CLINIC-CODE-017B`](evidence/P14-CLINIC-CODE-017B/summary.md) | BOTH | P1/HIGH | رضایت اشتراک یادداشت و مجوز تکلیف | آزمون HTTP حریم پیش‌فرض، رضایت صریح، درمانگر مرتبط و نامرتبط، مالک و لغو دسترسی |
 | [x] | [`P14-CLINIC-CODE-017C`](evidence/P14-CLINIC-CODE-017C/summary.md) | BOTH | P1/HIGH | انتقال رضایت صریح اشتراک یادداشت از KMP | آزمون JSON برای ثبت خصوصی و اشتراک انتخابی و ساخت JVM و JS |
-| [ ] | `P14-CLINIC-CODE-017` | BOTH | P1/HIGH | journal/mood/homework فقط در صورت Scope | consent،private-by-default،export/delete تست شود |
+| [x] | [`P14-CLINIC-CODE-017`](evidence/P14-CLINIC-CODE-017/summary.md) | BOTH | P1/HIGH | journal/mood/homework فقط در صورت Scope | consent،private-by-default،export/delete تست شود |
 | [ ] | `P14-CLINIC-SAFETY-018` | HUMAN/EXTERNAL | P0/HIGH | crisis/emergency flow و محدودیت خدمت | متن/مسیر ارجاع محلی و عدم اتکای صرف به اپ |
 | [ ] | `P14-MESSAGE-SEC-019` | BOTH | P0/HIGH | پیامک/email/push کمینه و بدون جزئیات حساس | lock-screen/log/provider payload بازبینی شود |
 | [ ] | `P14-CLINIC-SEC-020` | BOTH | P0/HIGH | encryption at rest/in transit،key rotation و audit | backup/export/log نیز پوشش داده شود |
