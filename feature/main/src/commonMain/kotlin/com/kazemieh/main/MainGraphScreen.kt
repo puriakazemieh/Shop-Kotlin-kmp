@@ -210,7 +210,7 @@ fun MainGraphScreen(
                     flags =
                         MoreScreenFlags(
                             showAcademy = features.isEnabled("academy.core"),
-                            showClinic = features.isEnabled("clinic.booking"),
+                            showClinic = features.isEnabled("clinic.therapists") || features.isEnabled("clinic.booking"),
                             showPsychTests = features.isEnabled("psych.tests"),
                             showComparison = features.isEnabled("commerce.physical"),
                             showFreeCourses = features.isEnabled("academy.core"),

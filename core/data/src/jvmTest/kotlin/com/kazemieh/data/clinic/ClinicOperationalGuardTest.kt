@@ -69,7 +69,9 @@ class ClinicOperationalGuardTest {
                 "{\"id\":1,\"name\":\"Dr. Sara\",\"slug\":\"sample-therapist\",\"specialty\":\"CBT\",\"sessionPr" +
                     "ice\":500000.0,\"sessionDurationMinutes\":50,\"slots\":[]}"
             path.contains("/api/therapists") -> """[]"""
-            path.contains("/api/clinic/my-appointments") -> """[]"""
+            path.contains("/api/clinic/my-appointments") ->
+                """[{"id":1,"therapistName":"Test","status":"CONFIRMED","dayLabel":"day","timeLabel":"time",
+                    "videoRoomUrl":"https://example.invalid","canJoin":true,"notes":"private"}]"""
             path.contains("/api/clinic/appointments/1/receipt") ->
                 "{\"appointmentId\":1,\"patientName\":\"Ali\",\"therapistName\":\"Dr. Sara\",\"therapistSpec" +
                     "ialty\":\"CBT\",\"sessionMode\":\"ONLINE\",\"sessionDate\":\"2026-11-22\",\"sessionDurationM" +
@@ -157,14 +159,14 @@ class ClinicOperationalGuardTest {
             val clinicRepo = koin.get<ClinicRepository>()
             val adminClinicRepo = koin.get<AdminClinicRepository>()
 
-            assertBlockedByFeature(clinicRepo.getTherapists(), "clinic.booking", "getTherapists")
-            assertBlockedByFeature(clinicRepo.getTherapist("sample-therapist"), "clinic.booking", "getTherapist")
+            assertBlockedByFeature(clinicRepo.getTherapists(), "clinic.therapists", "getTherapists")
+            assertBlockedByFeature(clinicRepo.getTherapist("sample-therapist"), "clinic.therapists", "getTherapist")
             assertBlockedByFeature(clinicRepo.getMyAppointments(), "clinic.booking", "getMyAppointments")
             assertBlockedByFeature(clinicRepo.listMessages(1L), "clinic.messaging", "listMessages")
-            assertBlockedByFeature(clinicRepo.myHomework(), "clinic.booking", "myHomework")
-            assertBlockedByFeature(clinicRepo.myJournal(), "clinic.booking", "myJournal")
+            assertBlockedByFeature(clinicRepo.myHomework(), "clinic.records", "myHomework")
+            assertBlockedByFeature(clinicRepo.myJournal(), "clinic.records", "myJournal")
             assertBlockedByFeature(clinicRepo.matchQuestions(), "clinic.booking", "matchQuestions")
-            assertBlockedByFeature(adminClinicRepo.listTherapists(), "clinic.booking", "Admin listTherapists")
+            assertBlockedByFeature(adminClinicRepo.listTherapists(), "clinic.therapists", "Admin listTherapists")
             assertBlockedByFeature(adminClinicRepo.listAppointments(), "clinic.booking", "Admin listAppointments")
             assertBlockedByFeature(
                 adminClinicRepo.listMessagesWithPatient(1L, 2L),
@@ -182,7 +184,10 @@ class ClinicOperationalGuardTest {
                         mapOf(
                             "admin.mobile" to true,
                             "clinic.booking" to true,
+                            "clinic.therapists" to true,
                             "clinic.messaging" to true,
+                            "clinic.consultation" to true,
+                            "clinic.records" to true,
                         ),
                     ),
                 )
@@ -204,11 +209,11 @@ class ClinicOperationalGuardTest {
             val clinicRepo = koin.get<ClinicRepository>()
             val adminClinicRepo = koin.get<AdminClinicRepository>()
 
-            assertForwarded(clinicRepo.getTherapists(), 1, "clinic.booking getTherapists")
+            assertForwarded(clinicRepo.getTherapists(), 1, "clinic.therapists getTherapists")
             assertForwarded(clinicRepo.getMyAppointments(), 2, "clinic.booking getMyAppointments")
             assertForwarded(clinicRepo.listMessages(1L), 3, "clinic.messaging listMessages")
-            assertForwarded(clinicRepo.myHomework(), 4, "clinic.booking myHomework")
-            assertForwarded(adminClinicRepo.listTherapists(), 5, "clinic.booking admin listTherapists")
+            assertForwarded(clinicRepo.myHomework(), 4, "clinic.records myHomework")
+            assertForwarded(adminClinicRepo.listTherapists(), 5, "clinic.therapists admin listTherapists")
             assertForwarded(
                 adminClinicRepo.listMessagesWithPatient(1L, 2L),
                 6,
@@ -244,6 +249,7 @@ class ClinicOperationalGuardTest {
                     ResolvedFeatures.fromMap(
                         mapOf(
                             "clinic.booking" to true,
+                            "clinic.therapists" to true,
                             "clinic.messaging" to false,
                         ),
                     ),
@@ -262,11 +268,17 @@ class ClinicOperationalGuardTest {
             val clinicRepo = koin.get<ClinicRepository>()
             val adminClinicRepo = koin.get<AdminClinicRepository>()
 
-            assertForwarded(clinicRepo.getTherapists(), 1, "clinic.booking getTherapists")
+            assertForwarded(clinicRepo.getTherapists(), 1, "clinic.therapists getTherapists")
+            assertBlockedAtCount(clinicRepo.myJournal(), "clinic.records", 1)
+            assertBlockedAtCount(adminClinicRepo.listPatientNotes(1L), "clinic.records", 1)
             assertBlockedAtCount(clinicRepo.listMessages(1L), "clinic.messaging", 1)
             assertBlockedAtCount(clinicRepo.sendMessage(1L, "Hello doctor"), "clinic.messaging", 1)
             assertBlockedAtCount(clinicRepo.messagingStatus(1L), "clinic.messaging", 1)
             assertBlockedAtCount(adminClinicRepo.listMessagesWithPatient(1L, 2L), "clinic.messaging", 1)
+            val response = clinicRepo.getMyAppointments()
+            assertIs<AppResult.Success<*>>(response)
+            val appointment = (response.data as List<*>).single() as com.kazemieh.domain.clinic.Appointment
+            assertTrue(appointment.notes == null && appointment.videoRoomUrl == null && !appointment.canJoin)
         }
 
     @Test
@@ -278,7 +290,10 @@ class ClinicOperationalGuardTest {
                         mapOf(
                             "admin.mobile" to true,
                             "clinic.booking" to true,
+                            "clinic.therapists" to true,
                             "clinic.messaging" to true,
+                            "clinic.consultation" to true,
+                            "clinic.records" to true,
                         ),
                     ),
                 )
@@ -368,7 +383,10 @@ class ClinicOperationalGuardTest {
                     ResolvedFeatures.fromMap(
                         mapOf(
                             "clinic.booking" to true,
+                            "clinic.therapists" to true,
                             "clinic.messaging" to true,
+                            "clinic.consultation" to true,
+                            "clinic.records" to true,
                         ),
                     ),
                     ManifestBootstrapSource.REMOTE,

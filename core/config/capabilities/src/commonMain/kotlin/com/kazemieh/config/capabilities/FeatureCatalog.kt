@@ -30,7 +30,10 @@ class FeatureCatalog(private val definitions: List<FeatureDefinition> = v1Defini
     fun resolve(manifest: FeatureManifest): ResolvedFeatures {
         require(manifest.schemaVersion == 1) { "Unsupported manifest schema." }
         require(manifest.features.keys.all(byId::containsKey)) { "Unknown manifest feature." }
-        val requested = byId.keys.associateWith { manifest.features[it] == true }
+        val requested = byId.keys.associateWith { id ->
+            // Older manifests bundled the public directory with booking.
+            manifest.features[id] ?: (id == "clinic.therapists" && manifest.features["clinic.booking"] == true)
+        }
         return ResolvedFeatures(requested.mapValues { (id, enabled) -> enabled && dependenciesEnabled(id, requested) })
     }
 
@@ -55,7 +58,10 @@ class FeatureCatalog(private val definitions: List<FeatureDefinition> = v1Defini
             FeatureDefinition("academy.quiz", setOf("academy.core")),
             FeatureDefinition("academy.certificate", setOf("academy.core")),
             FeatureDefinition("clinic.booking", setOf("content.blog")),
-            FeatureDefinition("clinic.messaging", setOf("clinic.booking")),
+            FeatureDefinition("clinic.therapists", setOf("content.blog")),
+            FeatureDefinition("clinic.consultation", setOf("clinic.booking")),
+            FeatureDefinition("clinic.records", setOf("clinic.consultation")),
+            FeatureDefinition("clinic.messaging", setOf("clinic.consultation")),
             FeatureDefinition("psych.tests", setOf("content.blog")),
             FeatureDefinition("wallet", setOf("commerce.core")),
             FeatureDefinition("admin.mobile")

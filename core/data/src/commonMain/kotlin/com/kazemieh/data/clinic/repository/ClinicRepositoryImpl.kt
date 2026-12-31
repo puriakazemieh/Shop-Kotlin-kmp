@@ -45,17 +45,23 @@ import com.kazemieh.network.common.safeApiCall
 
 class ClinicRepositoryImpl(
     private val api: ClinicApi,
-    private val guard: FeatureUseCaseGuard? = null,
+    guard: FeatureUseCaseGuard? = null,
 ) : ClinicRepository {
+    private val guard = guard ?: FeatureUseCaseGuard(
+        com.kazemieh.config.capabilities.DefaultEffectiveFeatureStore(
+            com.kazemieh.config.capabilities.ResolvedFeatures.fromMap(emptyMap()),
+        ),
+    )
+
     override suspend fun getTherapists(): AppResult<List<TherapistSummary>> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.therapists") {
             safeApiCall {
                 api.getTherapists().map { it.toDomain() }
             }
         }
 
     override suspend fun getTherapist(slug: String): AppResult<TherapistDetail> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.therapists") {
             safeApiCall {
                 api.getTherapist(slug).toDomain()
             }
@@ -74,7 +80,8 @@ class ClinicRepositoryImpl(
     ): AppResult<Appointment> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
-                api.book(BookAppointmentRequestDto(slotId = slotId, notes = notes)).toDomain()
+                val allowedNotes = notes.takeIf { guard.isEnabled("clinic.records") }
+                api.book(BookAppointmentRequestDto(slotId = slotId, notes = allowedNotes)).toDomain()
             }
         }
 
@@ -96,14 +103,14 @@ class ClinicRepositoryImpl(
         moodScore: Int,
         note: String?,
     ): AppResult<MoodCheckIn> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.submitMood(MoodCheckInRequestDto(moodScore = moodScore, note = note)).toDomain()
             }
         }
 
     override suspend fun getMoodHistory(): AppResult<List<MoodCheckIn>> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.getMoodHistory().map { it.toDomain() }
             }
@@ -159,21 +166,21 @@ class ClinicRepositoryImpl(
         }
 
     override suspend fun myHomework(): AppResult<List<Homework>> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.myHomework().map { it.toDomain() }
             }
         }
 
     override suspend fun completeHomework(id: Long): AppResult<Homework> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.completeHomework(id).toDomain()
             }
         }
 
     override suspend fun myJournal(): AppResult<List<JournalEntry>> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.myJournal().map { it.toDomain() }
             }
@@ -183,14 +190,14 @@ class ClinicRepositoryImpl(
         content: String,
         sharedWithTherapistId: Long?,
     ): AppResult<JournalEntry> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.addJournalEntry(JournalEntryRequestDto(content = content, sharedWithTherapistId = sharedWithTherapistId)).toDomain()
             }
         }
 
     override suspend fun deleteJournalEntry(id: Long): AppResult<Unit> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.deleteJournalEntry(id)
             }
@@ -343,7 +350,7 @@ class ClinicRepositoryImpl(
             photoUrl = photoUrl,
             sessionPrice = sessionPrice,
             sessionDurationMinutes = sessionDurationMinutes,
-            slots = slots.map { it.toDomain() },
+            slots = if (guard.isEnabled("clinic.booking")) slots.map { it.toDomain() } else emptyList(),
             requiresPurchase = requiresPurchase,
             productSlug = productSlug,
             sessionCredits = sessionCredits,
@@ -367,9 +374,9 @@ class ClinicRepositoryImpl(
                 },
             dayLabel = dayLabel,
             timeLabel = timeLabel,
-            videoRoomUrl = videoRoomUrl,
-            canJoin = canJoin,
-            notes = notes,
+            videoRoomUrl = videoRoomUrl.takeIf { guard.isEnabled("clinic.consultation") },
+            canJoin = canJoin && guard.isEnabled("clinic.consultation"),
+            notes = notes.takeIf { guard.isEnabled("clinic.records") },
             mode = mode,
         )
 }
