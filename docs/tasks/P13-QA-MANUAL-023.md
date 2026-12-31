@@ -46,14 +46,14 @@ P13-QA-MANUAL-023
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P13 / QA / MANUAL
 - Priority/Risk/Size: P1/MEDIUM / M
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P13-LMS-CODE-015, P13-QA-AUTO-021A
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. آزمون دسترس‌پذیری محلی مستقل از نصب مشتری است. 022 در گیت 027 باقی است.
-- Blocks: P13-LMS-BIZ-024
+- Blocks: P13-LMS-GATE-027
 - Requirement source: Master checklist row P13-QA-MANUAL-023 و Source audit بخش QA
 
 ## هدف قابل اندازه‌گیری
@@ -125,11 +125,6 @@ WCAG checklist محصولی تکمیل شود
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P13-QA-MANUAL-023/summary.md)
+- Final status: AWAITING_MANUAL_QA

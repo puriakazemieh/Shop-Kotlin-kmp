@@ -95,21 +95,22 @@ while ( have_posts() ) :
 
 			<?php if ( $accessible || array_filter( array_column( $lessons, 'freePreview' ) ) ) : ?>
 				<div style="border-radius:16px;overflow:hidden;margin-bottom:10px;">
-					<video id="cl-video" controls playsinline style="width:100%;display:block;background:#000;aspect-ratio:16/9;"></video>
+					<video id="cl-video" aria-label="<?php esc_attr_e( 'ویدئوی درس', 'carmilla' ); ?>" controls playsinline style="width:100%;display:block;background:#000;aspect-ratio:16/9;"></video>
 				</div>
 				<div style="font-size:12.5px;color:var(--ink-soft);margin-bottom:12px;">پیشرفت: <span id="cl-percent"><?php echo esc_html( carmilla_to_persian_digits( $detail['progressPercent'] ) ); ?></span>٪</div>
 			<?php endif; ?>
 
-			<div id="cl" data-id="<?php echo esc_attr( $id ); ?>" style="display:flex;flex-direction:column;gap:8px;">
+			<div id="cl" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>" data-id="<?php echo esc_attr( $id ); ?>" style="display:flex;flex-direction:column;gap:8px;">
 				<?php foreach ( $lessons as $i => $lesson ) :
 					$playable = ! empty( $lesson['videoUrl'] );
 					$is_done  = $lesson['completed'];
 					?>
-					<div class="cl-lesson<?php echo $is_done ? ' cl-done' : ''; ?>" role="button" tabindex="<?php echo $playable ? '0' : '-1'; ?>" data-lesson="<?php echo esc_attr( $lesson['id'] ); ?>" data-resume="<?php echo esc_attr( $lesson['lastPositionSeconds'] ); ?>" data-track="<?php echo $accessible ? '1' : '0'; ?>" data-index="<?php echo esc_attr( $i ); ?>" data-url="<?php echo esc_url( $lesson['videoUrl'] ?? '' ); ?>" data-playable="<?php echo $playable ? '1' : '0'; ?>" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:<?php echo $playable ? 'pointer' : 'default'; ?>;">
+					<div class="cl-lesson<?php echo $is_done ? ' cl-done' : ''; ?>" role="button" aria-disabled="<?php echo $playable ? 'false' : 'true'; ?>" tabindex="<?php echo $playable ? '0' : '-1'; ?>" data-lesson="<?php echo esc_attr( $lesson['id'] ); ?>" data-resume="<?php echo esc_attr( $lesson['lastPositionSeconds'] ); ?>" data-track="<?php echo $accessible ? '1' : '0'; ?>" data-index="<?php echo esc_attr( $i ); ?>" data-url="<?php echo esc_url( $lesson['videoUrl'] ?? '' ); ?>" data-playable="<?php echo $playable ? '1' : '0'; ?>" style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:<?php echo $playable ? 'pointer' : 'default'; ?>;">
 						<div style="display:flex;align-items:center;gap:12px;min-width:0;">
 							<span style="width:28px;height:28px;border-radius:9px;flex-shrink:0;font-size:12px;font-weight:800;display:grid;place-items:center;<?php echo $is_done ? 'background:rgba(31,157,107,.14);color:var(--ok);' : 'background:var(--accent-soft);color:var(--accent);'; ?>"><?php echo $is_done ? '✓' : esc_html( carmilla_to_persian_digits( $i + 1 ) ); ?></span>
-							<span style="font-size:13.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><?php echo esc_html( $lesson['title'] ); ?></span>
+							<span style="font-size:13.5px;color:var(--ink);overflow-wrap:anywhere;white-space:normal;"><?php echo esc_html( $lesson['title'] ); ?></span>
 						</div>
+						<?php if ( $is_done ) : ?><span class="cl-complete"><?php esc_html_e( 'تکمیل شد', 'carmilla' ); ?></span><?php endif; ?>
 						<?php if ( $lesson['freePreview'] && ! $accessible ) : ?><span style="font-size:10.5px;font-weight:700;color:var(--gold);background:var(--gold-soft);padding:3px 9px;border-radius:8px;flex-shrink:0;">پیش‌نمایش رایگان</span>
 						<?php elseif ( ! $playable ) : ?><span style="color:var(--ink-soft);flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span><?php endif; ?>
 					</div>

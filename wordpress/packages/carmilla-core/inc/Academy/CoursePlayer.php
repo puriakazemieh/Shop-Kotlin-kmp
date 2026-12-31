@@ -39,19 +39,19 @@ add_filter( 'the_content', static function ( $content ) {
 		<?php endif; ?>
 		<h2><?php esc_html_e( 'درس‌ها', 'carmilla' ); ?></h2>
 		<?php if ( $access || array_filter( array_column( $detail['sections'][0]['lessons'], 'freePreview' ) ) ) : ?>
-			<video id="cl-video" controls playsinline style="width:100%"></video>
+			<video id="cl-video" aria-label="<?php esc_attr_e( 'ویدئوی درس', 'carmilla' ); ?>" controls playsinline style="width:100%"></video>
 			<p><?php esc_html_e( 'پیشرفت', 'carmilla' ); ?> <span id="cl-percent"><?php echo (int) $detail['progressPercent']; ?></span>٪</p>
 		<?php endif; ?>
-		<div id="cl">
+		<div id="cl" dir="<?php echo is_rtl() ? 'rtl' : 'ltr'; ?>">
 			<?php foreach ( $detail['sections'][0]['lessons'] as $lesson ) : ?>
-				<button type="button" class="cl-lesson<?php echo $lesson['completed'] ? ' cl-done' : ''; ?>"
+				<button type="button" style="white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:44px" class="cl-lesson<?php echo $lesson['completed'] ? ' cl-done' : ''; ?>"
 					data-lesson="<?php echo (int) $lesson['id']; ?>" data-track="<?php echo (int) $access; ?>"
 					data-resume="<?php echo (int) $lesson['lastPositionSeconds']; ?>"
 					data-url="<?php echo esc_url( $lesson['videoUrl'] ?? '' ); ?>"
 					data-playable="<?php echo (int) ! empty( $lesson['videoUrl'] ); ?>" <?php disabled( empty( $lesson['videoUrl'] ) ); ?>>
 					<?php echo esc_html( $lesson['title'] ); ?>
 					<?php if ( $lesson['completed'] ) : ?>
-						<span><?php esc_html_e( 'تکمیل شد', 'carmilla' ); ?></span>
+						<span class="cl-complete"><?php esc_html_e( 'تکمیل شد', 'carmilla' ); ?></span>
 					<?php endif; ?>
 				</button>
 			<?php endforeach; ?>

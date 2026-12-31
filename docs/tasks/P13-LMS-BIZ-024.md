@@ -46,12 +46,13 @@ P13-LMS-BIZ-024
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / LMS / BIZ
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / M
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P13-QA-MANUAL-023
+- Depends on: P13-LMS-CODE-015
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. مدل‌سازی قیمت مستقل از سنجش گفتار روی دستگاه است. 023 در گیت 027 حفظ شد.
 - Blocks: P13-LMS-BIZ-025
 - Requirement source: Master checklist row P13-LMS-BIZ-024 و Source audit بخش LMS
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +69,7 @@ P13-LMS-BIZ-024
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P13-QA-MANUAL-023
+- Dependencyها: P13-LMS-CODE-015
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

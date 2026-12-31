@@ -56,8 +56,15 @@
 				if ( percent ) { percent.textContent = state.progressPercent.toLocaleString( 'fa-IR' ); }
 				if ( body.completed ) {
 					row.classList.add( 'cl-done' );
+					if ( ! row.querySelector( '.cl-complete' ) ) {
+						var label = document.createElement( 'span' );
+						label.className = 'cl-complete';
+						label.textContent = ' تکمیل شد';
+						row.append( label );
+					}
 					row.dataset.resume = '0';
 					status.textContent = 'درس تکمیل شد.';
+					if ( document.activeElement === row ) { keepVisible( row ); }
 				} else {
 					status.textContent = '';
 				}
@@ -90,6 +97,19 @@
 			if ( current === row ) { status.textContent = 'پخش شروع نشد. صفحه را تازه کنید.'; }
 		} );
 	}
+	// A sticky navigation bar can cover a keyboard-focused lesson after text reflows.
+	function keepVisible( row ) {
+		var rect = row.getBoundingClientRect();
+		var nav = document.querySelector( '.bottom-nav' );
+		var limit = nav && nav.offsetHeight ? nav.getBoundingClientRect().top : window.innerHeight;
+		if ( rect.top < 0 || rect.bottom > limit ) {
+			row.scrollIntoView( { block: 'center', inline: 'nearest', behavior: 'instant' } );
+		}
+	}
+	wrap.addEventListener( 'focusin', function ( event ) {
+		var row = event.target.closest( '.cl-lesson' );
+		if ( row && row.matches( ':focus-visible' ) ) { keepVisible( row ); }
+	} );
 	wrap.addEventListener( 'click', select );
 	wrap.addEventListener( 'keydown', function ( event ) {
 		if ( event.key === 'Enter' || event.key === ' ' ) { event.preventDefault(); select( event ); }
