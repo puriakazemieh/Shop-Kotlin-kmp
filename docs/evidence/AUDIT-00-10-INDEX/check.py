@@ -6,8 +6,6 @@ from urllib.parse import unquote
 
 docs = Path("docs")
 queue = docs / "tasks.md"
-master = docs / "MASTER_IMPLEMENTATION_CHECKLIST_FA.md"
-guide = docs / "راهنمای جامع تست دستی فازهای ۰۰ تا ۱۰.md"
 rows = re.findall(r"^\| (\w+) +\| (P(?:0\d|10)-[\w-]+) \| [^|]+ \| ([^|]*) \|", queue.read_text().split("## Taskهای فازی", 1)[1], re.M)
 states = {task: state for state, task, _ in rows}
 assert rows and len(states) == len(rows), "Empty queue or duplicate IDs"
@@ -29,7 +27,7 @@ for state, task, deps in rows:
     status = re.search(r"^- (?:Status|وضعیت): [`*]*(\w+)", text, re.M)
     if status and status[1] in {"DONE","TODO","BLOCKED","READY","AWAITING_MANUAL_QA"} and status[1] != state:
         print("Check card", task, status[1], state)
-for path in (queue, master, guide):
+for path in (queue,):
     lines = path.read_text().splitlines()
     print(path.name, len(lines), "lines")
     for n, line in enumerate(lines, 1):
@@ -44,7 +42,7 @@ for path in (queue, master, guide):
         if match and (match[2] not in states or (match[1] != " ") != (states[match[2]] == "DONE")):
             print("Check row", n, match[2], match[1], states.get(match[2]))
         phase = re.match(r"^\| (P(?:0\d|10)) \| ([۰-۹]+) `DONE`", line)
-        if path == guide and phase:
+        if phase:
             count = sum(s == "DONE" and i.startswith(phase[1] + "-") for i, s in states.items())
             if int(phase[2]) != count:
                 print("Guide count", phase[1], phase[2], count)

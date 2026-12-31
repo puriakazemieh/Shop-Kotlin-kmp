@@ -75,7 +75,7 @@ function Manual-Test-Lines($Task) {
     return @($lines)
 }
 
-$master = Join-Path $RepositoryRoot 'docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md'
+$master = Join-Path $RepositoryRoot 'docs\tasks.md'
 $tasksDirectory = Join-Path $RepositoryRoot 'docs\tasks'
 $indexPath = Join-Path $RepositoryRoot 'docs\tasks.md'
 $summaryPath = Join-Path $RepositoryRoot 'docs\PHASE_SUMMARY_FA.md'
@@ -84,6 +84,10 @@ if (((Test-Path -LiteralPath $tasksDirectory) -or (Test-Path -LiteralPath $index
     throw 'Generated task files already exist. Do not overwrite active Status/Evidence; use -Overwrite only before execution begins.'
 }
 
+# This legacy bootstrapper reconstructs the entire queue and overwrites verified cards.
+if (Select-String -LiteralPath $master -SimpleMatch '<a id="acceptance">' -Quiet) {
+    throw 'Unified reference detected. Update the queue and card together. Bulk regeneration would erase verified work.'
+}
 $lines = Get-Content -LiteralPath $master -Encoding UTF8
 $records = New-Object System.Collections.Generic.List[object]
 $phases = @{}
@@ -230,7 +234,7 @@ foreach ($task in $records) {
     [void]$card.AppendLine('D:\Android\AndroidStudioProjects\kmp-shop')
     [void]$card.AppendLine()
     [void]$card.AppendLine('Master checklist:')
-    [void]$card.AppendLine('D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md')
+    [void]$card.AppendLine('D:\Android\AndroidStudioProjects\kmp-shop\docs\tasks.md')
     [void]$card.AppendLine()
     [void]$card.AppendLine('Source audit:')
     [void]$card.AppendLine('D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md')
