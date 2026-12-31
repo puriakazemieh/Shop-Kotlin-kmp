@@ -46,12 +46,13 @@ P14-MESSAGE-SEC-019
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P14 / MESSAGE / SEC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P14-CLINIC-SAFETY-018
+- Depends on: P14-CLINIC-CODE-017
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. بازبینی پیام‌های ساختگی مستقل از متن بحران است. تأیید انسانی 018 در گیت 032 باقی می‌ماند.
 - Blocks: P14-CLINIC-SEC-020
 - Requirement source: Master checklist row P14-MESSAGE-SEC-019 و Source audit بخش MESSAGE
 
@@ -67,7 +68,7 @@ lock-screen/log/provider payload بازبینی شود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-SAFETY-018
+- Dependencyها: P14-CLINIC-CODE-017
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
