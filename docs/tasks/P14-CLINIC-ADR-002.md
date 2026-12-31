@@ -46,12 +46,13 @@ P14-CLINIC-ADR-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P14 / CLINIC / ADR
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-CLINIC-DISC-001
+- Depends on: P04-ENTITLEMENT-DATA-039
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. طراحی مبتنی بر کاتالوگ با داده ساختگی مستقل از تصمیم دامنه بازار است. 001 در گیت 032 حفظ شد.
 - Blocks: P14-CLINIC-PRIVACY-003
 - Requirement source: Master checklist row P14-CLINIC-ADR-002 و Source audit بخش CLINIC
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +69,7 @@ P14-CLINIC-ADR-002
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-DISC-001
+- Dependencyها: P04-ENTITLEMENT-DATA-039
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

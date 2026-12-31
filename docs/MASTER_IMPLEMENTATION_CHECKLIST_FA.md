@@ -1374,7 +1374,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [ ] | `P13-QA-MANUAL-023` | HUMAN | P1/MEDIUM | RTL،keyboard،screen reader،فونت ۲۰۰٪ و ویدئو | WCAG checklist محصولی تکمیل شود |
 | [ ] | `P13-LMS-BIZ-024` | HUMAN | P1/MEDIUM | قیمت و حقوق بسته آموزش برای هر خانواده محصول | سه سناریوی margin با تعداد کاربر/فضا/پشتیبانی؛ included/excluded و prerequisiteها و کنترل روشن/خاموش مشتری شفاف. |
 | [ ] | `P13-LMS-BIZ-025` | HUMAN | P0/MEDIUM | pilot با ۲–۳ آموزشگاه/مدرس واقعی | completion،ticket،refund و willingness-to-pay ثبت شود |
-| [ ] | `P13-LMS-DOC-026` | BOTH | P0/MEDIUM | راهنمای مدیر/مدرس/دانشجو و troubleshooting | کاربر آزمایشی با راهنما golden flow را تمام کند |
+| [x] | [`P13-LMS-DOC-026`](evidence/P13-LMS-DOC-026/summary.md) | BOTH | P0/MEDIUM | راهنمای مدیر/مدرس/دانشجو و troubleshooting | کاربر آزمایشی با راهنما golden flow را تمام کند |
 | [ ] | `P13-LMS-GATE-027` | HUMAN | P0/HIGH | Gate عرضه Add-on آموزشی | کیفیت،امنیت،حقوق،اقتصاد و pilot همگی pass |
 
 ### تست دستی حداقلی LMS

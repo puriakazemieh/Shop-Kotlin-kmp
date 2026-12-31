@@ -52,7 +52,7 @@ P14-CLINIC-DISC-001
 - Owner: HUMAN/EXTERNAL
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P04-WORDPRESS-GATE-037, P05-PAYMENT-GATE-024, P06-MESSAGE-GATE-016, P07-SEED-GATE-026
-- Blocks: P14-CLINIC-ADR-002
+- Blocks: P14-CLINIC-GATE-032
 - Requirement source: Master checklist row P14-CLINIC-DISC-001 و Source audit بخش CLINIC
 
 ## هدف قابل اندازه‌گیری
