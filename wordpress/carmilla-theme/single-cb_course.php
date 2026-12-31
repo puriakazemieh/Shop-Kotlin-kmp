@@ -82,6 +82,13 @@ while ( have_posts() ) :
 		$detail     = \Carmilla\Core\Academy\CourseCatalogService::detail_dto( get_post(), get_current_user_id() );
 		$lessons    = $detail['sections'][0]['lessons'];
 		$accessible = \Carmilla\Core\Academy\CourseCatalogService::is_course_accessible( $id, get_current_user_id() );
+		if ( ! $accessible && ! $product_slug && (float) $price <= 0 && '' === get_user_meta( get_current_user_id(), "cb_course_policy_$id", true ) ) :
+			if ( is_user_logged_in() ) : ?>
+				<button id="cl-enroll" type="button" data-course="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'ثبت‌نام رایگان', 'carmilla' ); ?></button>
+			<?php else : ?>
+				<a href="<?php echo esc_url( wp_login_url( get_permalink() ) ); ?>"><?php esc_html_e( 'ورود برای ثبت‌نام', 'carmilla' ); ?></a>
+			<?php endif;
+		endif;
 		if ( $lessons ) :
 			?>
 			<h2 style="font-size:clamp(17px,2.5vw,21px);font-weight:800;margin:24px 0 12px;letter-spacing:-.5px;">درس‌ها</h2>

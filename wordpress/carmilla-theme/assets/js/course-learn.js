@@ -2,6 +2,26 @@
 ( function () {
 	'use strict';
 	var cfg = window.CarmillaData || {};
+	var enroll = document.getElementById( 'cl-enroll' );
+	if ( enroll && cfg.loggedIn ) {
+		var feedback = document.createElement( 'span' );
+		feedback.setAttribute( 'role', 'status' );
+		enroll.after( feedback );
+		enroll.addEventListener( 'click', async function () {
+			enroll.disabled = true;
+			feedback.textContent = 'در حال ثبت‌نام…';
+			try {
+				var response = await fetch( cfg.restUrl + 'api/academy/courses/' + enroll.dataset.course + '/enroll', {
+					method: 'POST', credentials: 'same-origin', headers: { 'X-WP-Nonce': cfg.nonce }
+				} );
+				if ( ! response.ok ) { throw new Error(); }
+				window.location.reload();
+			} catch ( error ) {
+				feedback.textContent = 'ثبت‌نام انجام نشد. اتصال و دسترسی خود را بررسی کنید.';
+				enroll.disabled = false;
+			}
+		} );
+	}
 	var wrap = document.getElementById( 'cl' );
 	var video = document.getElementById( 'cl-video' );
 	if ( ! wrap || ! video ) { return; }

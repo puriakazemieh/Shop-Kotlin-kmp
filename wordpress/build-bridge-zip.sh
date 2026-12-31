@@ -13,6 +13,9 @@ mkdir -p "$stage/carmilla-bridge/packages"
 rm -rf "$stage/carmilla-bridge/packages/carmilla-core"
 cp -R packages/carmilla-core "$stage/carmilla-bridge/packages/carmilla-core"
 
+# Ship the same player with each independent host, inside the Academy ceiling.
+cp carmilla-theme/assets/js/course-learn.js "$stage/carmilla-bridge/packages/carmilla-core/inc/Academy/course-learn.js"
+
 # Align bundled shared-core text domain to 'carmilla-bridge' in the standalone plugin package.
 find "$stage/carmilla-bridge/packages/carmilla-core" -maxdepth 4 -type f -name '*.php' ! -path '*/tests/*' -print0 \
   | xargs -0 perl -0777 -i -pe 's{\b(?:__|_e|esc_html__|esc_attr__|esc_html_e|esc_attr_e)\s*\(\s*\x27(?:\\.|[^\\\x27])*\x27\s*,\s*\x27\Kcarmilla(?=\x27\s*\))}{carmilla-bridge}g'

@@ -16,7 +16,7 @@ $courses = isset( $carmilla_courses_data ) && is_array( $carmilla_courses_data )
 	<ul class="carmilla-courses-list">
 		<?php foreach ( $courses as $c ) : ?>
 			<li data-course-id="<?php echo esc_attr( (string) ( $c['id'] ?? 0 ) ); ?>">
-				<strong><?php echo esc_html( (string) ( $c['title'] ?? '' ) ); ?></strong>
+				<a href="<?php echo esc_url( get_permalink( (int) $c['id'] ) ); ?>"><strong><?php echo esc_html( (string) ( $c['title'] ?? '' ) ); ?></strong></a>
 			</li>
 		<?php endforeach; ?>
 	</ul>
