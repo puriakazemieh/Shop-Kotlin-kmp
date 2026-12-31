@@ -26,6 +26,7 @@ if ( ! $state ) {
 	check145( is_wp_error( Catalog::create_therapist( [ 'name' => 'QA', 'timezone' => 'Invalid/Location' ] ) ), 'invalid zone' );
 	$t = Catalog::create_therapist( [ 'name' => 'QA', 'timezone' => 'Asia/Tehran', 'slots' => [ $slot ] ] );
 	$tid = $t['id'];
+	wp_update_post( [ 'ID' => $tid, 'post_status' => 'publish' ] );
 	$input = [ 'slotId' => $t['slots'][0]['id'] ];
 	if ( $legacy ) {
 		check145( ! Booking::has_slot_constraint(), 'legacy fixture' );

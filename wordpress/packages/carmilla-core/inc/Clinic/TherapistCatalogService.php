@@ -5,6 +5,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( function_exists( 'add_action' ) && function_exists( 'add_filter' ) ) {
+	require_once __DIR__ . '/TherapistReview.php';
+}
+
 if ( ! class_exists( __NAMESPACE__ . '\TherapistCatalogService', false ) ) {
 
 /**
@@ -263,7 +267,7 @@ class TherapistCatalogService {
 			'post_type'    => 'cb_therapist',
 			'post_title'   => sanitize_text_field( $name ),
 			'post_content' => wp_kses_post( (string) ( $data['bio'] ?? '' ) ),
-			'post_status'  => 'publish',
+			'post_status'  => 'pending',
 		];
 		if ( ! empty( $data['slug'] ) ) {
 			$insert['post_name'] = sanitize_title( (string) $data['slug'] );
@@ -297,14 +301,17 @@ class TherapistCatalogService {
 			return new \WP_Error( 'INVALID_TIMEZONE', 'منطقه زمانی نامعتبر است', [ 'status' => 400 ] );
 		}
 
-		$update = [ 'ID' => $id ];
+		$update = [ 'ID' => $id, 'post_status' => 'pending' ];
 		if ( isset( $data['name'] ) ) {
 			$update['post_title'] = sanitize_text_field( (string) $data['name'] );
 		}
 		if ( isset( $data['bio'] ) ) {
 			$update['post_content'] = wp_kses_post( (string) $data['bio'] );
 		}
-		wp_update_post( $update );
+		$result = wp_update_post( $update, true );
+		if ( is_wp_error( $result ) || ! $result || 'pending' !== get_post_status( $id ) ) {
+			return new \WP_Error( 'UPDATE_FAILED', 'ذخیره برای بازبینی انجام نشد.', [ 'status' => 500 ] );
+		}
 
 		$meta_err = self::apply_therapist_meta( $id, $data );
 		if ( is_wp_error( $meta_err ) ) {

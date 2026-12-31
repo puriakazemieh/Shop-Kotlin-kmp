@@ -32,7 +32,8 @@ class Carmilla_Bridge_CPT {
 		}
 		if ( apply_filters( 'carmilla_bridge_enable_health_lms', false ) ) {
 			// Clinic + psych test (guarded, theme-aligned meta).
-			if ( ! post_type_exists( 'cb_therapist' ) ) {
+			if ( ! post_type_exists( 'cb_therapist' ) && class_exists( '\Carmilla\Core\Clinic\TherapistCatalogService' )
+				&& \Carmilla\Core\Clinic\TherapistCatalogService::is_enabled() ) {
 				register_post_type( 'cb_therapist', self::args( 'Therapist', 'Therapists', 'dashicons-heart', array( 'title', 'editor', 'thumbnail' ) ) );
 			}
 			if ( ! post_type_exists( 'cb_psychtest' ) ) {

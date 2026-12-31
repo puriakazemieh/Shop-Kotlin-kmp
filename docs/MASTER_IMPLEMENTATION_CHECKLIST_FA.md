@@ -1430,7 +1430,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P14-CLINIC-CODE-033B`](evidence/P14-CLINIC-CODE-033B/summary.md) | BOTH | P0/HIGH | تفکیک مجوز کلینیک در کلاینت | کلاینت سقف ساخت و مجوز دریافتی را رعایت کند. رزرو به تنهایی یادداشت، پرونده، جلسه و پیام فعال نکند. حالت‌های مجاز و غیرفعال و نام قدیمی در تست پوشش داده شوند. |
 | [x] | [`P14-CLINIC-CODE-033C`](evidence/P14-CLINIC-CODE-033C/summary.md) | BOTH | P0/HIGH | بسته‌بندی SKU کلینیک | بررسی سقف ZIP هر دو محصول و رد وابستگی ناقص |
 | [ ] | `P14-CLINIC-CODE-033` | BOTH | P0/HIGH | تفکیک قابلیت نوبت‌دهی از خدمات و اطلاعات مشاوره | SKU booking-only رزرو دارد و هیچ psych/note/file خصوصی فعال نیست؛ consultation ترکیب وابستگی معتبر؛ Theme/Plugin/client و API همسو. |
-| [ ] | `P14-CLINIC-CODE-006` | BOTH | P0/HIGH | نمایش و مدیریت مشاور در Theme و Plugin مستقل | مدارک خصوصی از profile عمومی جدا؛ status تأیید audit شود؛ صفحه و API هر دو host همان entitlement و permission را enforce کنند. |
+| [x] | [`P14-CLINIC-CODE-006`](evidence/P14-CLINIC-CODE-006/summary.md) | BOTH | P0/HIGH | نمایش و مدیریت مشاور در Theme و Plugin مستقل | مدارک خصوصی از profile عمومی جدا؛ status تأیید audit شود؛ صفحه و API هر دو host همان entitlement و permission را enforce کنند. |
 | [ ] | `P14-CLINIC-CODE-007` | BOTH | P0/HIGH | رزرو اتمیک با hold و expiry در هر دو محصول مستقل | ۱۰۰ درخواست هم‌زمان double booking نسازند؛ co-install یک اثر؛ feature خاموش یا مجوز غایب عملیات جدید را رد کند. |
 | [ ] | `P14-CLINIC-CODE-008` | BOTH | P0/HIGH | reschedule/cancel/no-show/refund policy | transitionهای غیرمجاز و callback تکراری رد شوند |
 | [ ] | `P14-CLINIC-CODE-009` | BOTH | P0/HIGH | پرداخت و entitlement جلسه | پرداخت موفق بدون slot و slot بدون payment resolve شود |

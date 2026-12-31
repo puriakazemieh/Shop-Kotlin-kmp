@@ -177,7 +177,7 @@ class AppointmentBookingService {
 		}
 
 		$therapist = $tid > 0 ? get_post( $tid ) : null;
-		if ( ! $therapist || 'cb_therapist' !== $therapist->post_type ) {
+		if ( ! $therapist || 'cb_therapist' !== $therapist->post_type || 'publish' !== $therapist->post_status ) {
 			return new \WP_Error( 'NOT_FOUND', 'درمانگر یافت نشد', [ 'status' => 404 ] );
 		}
 

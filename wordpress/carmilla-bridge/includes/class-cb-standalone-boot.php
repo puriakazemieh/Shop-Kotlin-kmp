@@ -425,7 +425,8 @@ class Carmilla_Bridge_Standalone_Boot {
 		}
 
 		// 3. cb_therapist
-		if ( ! post_type_exists( 'cb_therapist' ) ) {
+		if ( ! post_type_exists( 'cb_therapist' ) && class_exists( '\Carmilla\Core\Clinic\TherapistCatalogService' )
+				&& \Carmilla\Core\Clinic\TherapistCatalogService::is_enabled() ) {
 			register_post_type(
 				'cb_therapist',
 				array(

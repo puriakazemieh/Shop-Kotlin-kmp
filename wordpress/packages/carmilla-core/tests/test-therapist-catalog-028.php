@@ -75,6 +75,7 @@ try {
 	) );
 	assert_028( is_array( $t ) && ! empty( $t['id'] ), 'Therapist created via TherapistCatalogService' );
 	$tid = (int) $t['id'];
+	wp_update_post( [ 'ID' => $tid, 'post_status' => 'publish' ] );
 	$created_ids[] = $tid;
 	assert_028( 'Asia/Tehran' === $t['timezone'] && count( $t['slots'] ) === 2, 'Therapist timezone Asia/Tehran and 2 slots persisted' );
 
