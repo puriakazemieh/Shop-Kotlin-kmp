@@ -48,12 +48,13 @@ P14-CLINIC-SEC-004
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P14 / CLINIC / SEC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-CLINIC-PRIVACY-003
+- Depends on: P04-ENTITLEMENT-CODE-040
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. کنترل دفاعی نقش‌ها و آزمون داده ساختگی به مجوز استفاده از داده واقعی وابسته نیست. 003 در گیت 032 حفظ شد.
 - Blocks: P14-CLINIC-DATA-005
 - Requirement source: Master checklist row P14-CLINIC-SEC-004 و Source audit بخش CLINIC
 
@@ -69,10 +70,11 @@ RBAC + relationship-based access + deny-by-default
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-PRIVACY-003
+- Dependencyها: P04-ENTITLEMENT-CODE-040
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/** طبق قرارداد محصولات مستقل
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**

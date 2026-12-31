@@ -46,14 +46,14 @@ P14-CLINIC-PRIVACY-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: BLOCKED
 - Phase/Area/Type: P14 / CLINIC / PRIVACY
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: HUMAN/EXTERNAL
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P04-ENTITLEMENT-DATA-039
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. ارزیابی حریم خصوصی روی پیش‌نویس 043 مستقل از پذیرش نهایی است. 002 در گیت 032 حفظ شد.
-- Blocks: P14-CLINIC-SEC-004
+- Blocks: P14-CLINIC-GATE-032
 - Requirement source: Master checklist row P14-CLINIC-PRIVACY-003 و Source audit بخش CLINIC
 
 ## هدف قابل اندازه‌گیری
@@ -125,11 +125,6 @@ purpose،lawful basis،withdrawal و evidence تعریف شود
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P14-CLINIC-PRIVACY-003/summary.md)
+- Final status: BLOCKED
