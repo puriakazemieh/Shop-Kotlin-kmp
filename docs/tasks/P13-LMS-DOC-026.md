@@ -46,12 +46,13 @@ P13-LMS-DOC-026
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P13 / LMS / DOC
-- Priority/Risk/Size: P0/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/MEDIUM / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P13-LMS-BIZ-025
+- Depends on: P13-LMS-CODE-015
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. راهنمای آزمایش محلی می‌تواند پیش از دریافت داده واقعی نوشته و آزموده شود. 025 در گیت 027 قرار دارد.
 - Blocks: P13-LMS-GATE-027
 - Requirement source: Master checklist row P13-LMS-DOC-026 و Source audit بخش LMS
 
@@ -67,7 +68,7 @@ P13-LMS-DOC-026
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P13-LMS-BIZ-025
+- Dependencyها: P13-LMS-CODE-015
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

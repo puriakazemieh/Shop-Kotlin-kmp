@@ -46,14 +46,14 @@ P13-LMS-BIZ-025
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: BLOCKED
 - Phase/Area/Type: P13 / LMS / BIZ
 - Priority/Risk/Size: P0/MEDIUM / M
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P13-LMS-CODE-015
 - استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. طراحی پایلوت با قیمت پیشنهادی بدون فروش و تأیید تعرفه ممکن است. 024 در گیت حفظ شد.
-- Blocks: P13-LMS-DOC-026
+- Blocks: P13-LMS-GATE-027
 - Requirement source: Master checklist row P13-LMS-BIZ-025 و Source audit بخش LMS
 
 ## هدف قابل اندازه‌گیری
@@ -123,11 +123,6 @@ completion،ticket،refund و willingness-to-pay ثبت شود
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P13-LMS-BIZ-025/summary.md)
+- Final status: BLOCKED
