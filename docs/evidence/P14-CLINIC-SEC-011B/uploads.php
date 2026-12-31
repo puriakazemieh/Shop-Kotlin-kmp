@@ -87,6 +87,16 @@ try {
 	update_post_meta( $id, 'cb_status', 'CANCELLED' );
 	http148( $owner, $mine, 404 );
 	update_post_meta( $id, 'cb_status', 'CONFIRMED' );
+	if ( 'yes' === getenv( 'CLINIC_CLOCK_TEST' ) ) {
+		$until = $r['expiresAt'] + 3;
+		sleep( max( 0, $until - time() ) );
+		http148( $staff, $admin, 404 );
+		http148( $owner, $mine, 404 );
+		clearstatcache();
+		check_role148( ! file_exists( $file . 'patient' ) && ! file_exists( $file . 'therapist' ), 'real expiry' );
+		echo "$count HTTP real clock expiry OK\n";
+		return;
+	}
 	foreach ( [ 'patient', 'therapist' ] as $role ) {
 		$path = $file . $role;
 		wp_cache_delete( "alloptions", "options" );
