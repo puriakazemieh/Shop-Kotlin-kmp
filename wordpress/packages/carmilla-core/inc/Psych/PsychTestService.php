@@ -5,6 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/QuestionnaireRegistry.php';
+
 if ( ! class_exists( __NAMESPACE__ . '\PsychTestService', false ) ) {
 
 /**
@@ -220,8 +222,12 @@ class PsychTestService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function public_questions( int $test_id ): array {
+		return self::redact_questions( self::questions( $test_id ) );
+	}
+
+	private static function redact_questions( array $questions ): array {
 		$out = [];
-		foreach ( self::questions( $test_id ) as $q ) {
+		foreach ( $questions as $q ) {
 			$opts = [];
 			foreach ( $q['options'] as $o ) {
 				$opts[] = [ 'text' => $o['text'], 'score' => null ];
@@ -308,7 +314,12 @@ class PsychTestService {
 		foreach ( $posts as $t ) {
 			$id = (int) $t->ID;
 			if ( self::is_owned( $id, $uid ) && ! in_array( $id, $known, true ) ) {
+				$version = QuestionnaireRegistry::freeze( $id );
+				if ( null === $version ) {
+					continue;
+				}
 				$attempts[] = [
+					'questionnaireVersion' => $version,
 					'id'             => self::next_attempt_id( $uid ),
 					'testId'         => $id,
 					'testTitle'      => get_the_title( $t ),
@@ -339,7 +350,16 @@ class PsychTestService {
 				if ( ! $t || 'cb_psychtest' !== $t->post_type ) {
 					return new \WP_Error( 'NOT_FOUND', 'تست یافت نشد', [ 'status' => 404 ] );
 				}
-				return self::detail_dto( $t, $uid );
+				$snapshot = QuestionnaireRegistry::read( $a );
+				if ( ! $snapshot || 'publish' !== $t->post_status || ! self::is_owned( $t->ID, $uid ) ) {
+					return new \WP_Error( 'UNAVAILABLE', 'نسخه در دسترس نیست.', [ 'status' => 409 ] );
+				}
+				$dto = self::detail_dto( $t, $uid );
+				$dto['title'] = $snapshot['title'];
+				$dto['resultMode'] = $snapshot['mode'];
+				$dto['questionnaireVersion'] = $snapshot['version'];
+				$dto['questions'] = self::redact_questions( $snapshot['questions'] );
+				return $dto;
 			}
 		}
 		return new \WP_Error( 'NOT_FOUND', 'آزمون یافت نشد', [ 'status' => 404 ] );
@@ -385,13 +405,18 @@ class PsychTestService {
 		}
 
 		$test_id   = (int) $attempts[ $idx ]['testId'];
-		$questions = self::questions( $test_id );
+		$snapshot = QuestionnaireRegistry::read( $attempts[ $idx ] );
+		if ( ! $snapshot || 'cb_psychtest' !== get_post_type( $test_id ) || 'publish' !== get_post_status( $test_id )
+			|| ! self::is_owned( $test_id, $uid ) ) {
+			return new \WP_Error( 'UNAVAILABLE', 'نسخه در دسترس نیست.', [ 'status' => 409 ] );
+		}
+		$questions = $snapshot['questions'];
 		$score     = self::score_answers( $questions, $answers );
-		$mode      = self::result_mode( $test_id );
+		$mode      = $snapshot['mode'];
 
 		if ( 'AUTO' === $mode ) {
 			$attempts[ $idx ]['status']         = 'COMPLETED';
-			$attempts[ $idx ]['interpretation'] = self::interpret( self::ranges( $test_id ), $score );
+			$attempts[ $idx ]['interpretation'] = self::interpret( $snapshot['ranges'], $score );
 		} else {
 			$attempts[ $idx ]['status']         = 'AWAITING_INTERPRETATION';
 			$attempts[ $idx ]['interpretation'] = null;
@@ -434,7 +459,12 @@ class PsychTestService {
 			}
 		}
 		if ( null === $idx ) {
+			$version = QuestionnaireRegistry::freeze( $test_id );
+			if ( null === $version ) {
+				return new \WP_Error( 'UNAVAILABLE', 'نسخه در دسترس نیست.', [ 'status' => 409 ] );
+			}
 			$attempts[] = [
+				'questionnaireVersion' => $version,
 				'id'             => self::next_attempt_id( $uid ),
 				'testId'         => $test_id,
 				'testTitle'      => get_the_title( $t ),
@@ -452,7 +482,8 @@ class PsychTestService {
 			return $dto;
 		}
 		$dto['score']    = $dto['totalScore'];
-		$dto['maxScore'] = self::max_score( self::questions( $test_id ) );
+		$snapshot = QuestionnaireRegistry::read( $attempts[ $idx ?? ( count( $attempts ) - 1 ) ] );
+		$dto['maxScore'] = self::max_score( $snapshot['questions'] );
 		return $dto;
 	}
 
@@ -566,6 +597,9 @@ class PsychTestService {
 	 * @param array<string, mixed> $b
 	 */
 	private static function apply_test_meta( int $id, array $b ): void {
+		if ( array_key_exists( 'registry', $b ) ) {
+			QuestionnaireRegistry::configure( $id, $b['registry'] );
+		}
 		if ( isset( $b['resultMode'] ) ) {
 			update_post_meta( $id, 'cb_result_mode', strtoupper( (string) $b['resultMode'] ) === 'COUNSELOR' ? 'COUNSELOR' : 'AUTO' );
 		}
@@ -637,6 +671,7 @@ class PsychTestService {
 	 */
 	private static function attempt_dto( array $a ): array {
 		return [
+			'questionnaireVersion' => $a['questionnaireVersion'] ?? null,
 			'id'             => (int) ( $a['id'] ?? 0 ),
 			'testId'         => (int) ( $a['testId'] ?? 0 ),
 			'testTitle'      => (string) ( $a['testTitle'] ?? '' ),

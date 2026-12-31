@@ -76,6 +76,7 @@ try {
 	$req_auto = new WP_REST_Request( 'POST', '/carmilla/v1/api/admin/psych-tests' );
 	$req_auto->set_header( 'content-type', 'application/json' );
 	$req_auto->set_body( wp_json_encode( array(
+		'registry'   => [ 'owner' => 'QA', 'license' => 'synthetic', 'version' => 'v1', 'norm' => 'test', 'locale' => 'fa-IR' ],
 		'title'      => 'تست خلق آزمایشی ۰۲۹',
 		'slug'       => 'qa-psych-auto-029',
 		'resultMode' => 'AUTO',
@@ -109,6 +110,7 @@ try {
 	$req_cns = new WP_REST_Request( 'POST', '/carmilla/v1/api/admin/psych-tests' );
 	$req_cns->set_header( 'content-type', 'application/json' );
 	$req_cns->set_body( wp_json_encode( array(
+		'registry'   => [ 'owner' => 'QA', 'license' => 'synthetic', 'version' => 'v1', 'norm' => 'test', 'locale' => 'fa-IR' ],
 		'title'      => 'تست تفسیری آزمایشی ۰۲۹',
 		'slug'       => 'qa-psych-counselor-029',
 		'resultMode' => 'COUNSELOR',

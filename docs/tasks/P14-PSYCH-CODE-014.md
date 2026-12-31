@@ -46,12 +46,13 @@ P14-PSYCH-CODE-014
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: READY
 - Phase/Area/Type: P14 / PSYCH / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P14-PSYCH-DATA-013
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. اجرای تست ساختگی مستقل از مجوز انتشار است.
 - Blocks: P14-PSYCH-CODE-015
 - Requirement source: Master checklist row P14-PSYCH-CODE-014 و Source audit بخش PSYCH
 
@@ -71,6 +72,7 @@ answer key/score formula از client مخفی؛ golden cases
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/inc/Psych/** و آزمون‌های آن و wordpress/carmilla-theme/** در مسیر پاسخ به پرسش‌نامه.
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**

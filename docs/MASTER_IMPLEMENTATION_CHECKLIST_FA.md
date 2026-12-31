@@ -1443,7 +1443,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P14-CLINIC-SEC-011B`](evidence/P14-CLINIC-SEC-011B/summary.md) | BOTH | P0/HIGH | پیوست خصوصی جلسه | تطبیق نوع و حجم، اسکن اجباری، منع دسترسی ثالث، انقضا و آزمون سه میزبان |
 | [ ] | `P14-CLINIC-SEC-011` | BOTH | P0/HIGH | پیام/فایل امن در صورت تأیید Scope | authorization،MIME،size،malware و expiry |
 | [x] | [`P14-CLINIC-DATA-012`](evidence/P14-CLINIC-DATA-012/summary.md) | BOTH | P0/HIGH | جداسازی note بالینی از note قابل مشاهده مراجع | export/API/log هرگز note داخلی را leak نکند |
-| [ ] | `P14-PSYCH-DATA-013` | BOTH | P0/HIGH | registry پرسش‌نامه: owner/license/version/norm/locale | هر attempt به نسخه immutable متصل باشد |
+| [x] | [`P14-PSYCH-DATA-013`](evidence/P14-PSYCH-DATA-013/summary.md) | BOTH | P0/HIGH | registry پرسش‌نامه: owner/license/version/norm/locale | هر attempt به نسخه immutable متصل باشد |
 | [ ] | `P14-PSYCH-CODE-014` | BOTH | P0/HIGH | اجرای تست،resume،submit و scoring server-side | answer key/score formula از client مخفی؛ golden cases |
 | [ ] | `P14-PSYCH-CODE-015` | HUMAN/EXTERNAL | P0/HIGH | قالب نتیجه،دامنه تفسیر و disclaimer بالینی | مسئول بالینی هر متن و threshold را تأیید کند |
 | [ ] | `P14-PSYCH-CODE-016` | BOTH | P0/HIGH | visibility policy نتیجه برای مراجع/مشاور | result حساس قبل از review ناخواسته نمایش داده نشود |
