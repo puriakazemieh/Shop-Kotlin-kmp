@@ -5,6 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/../Clinic/ClinicalList.php';
+
 use Carmilla\Core\Capabilities\CapabilityRegistry;
 use Carmilla\Core\Migration\SchemaRunner;
 
@@ -153,6 +155,9 @@ class PrivacyManager {
 		// Include historical records even after the clinic module is disabled.
 		foreach ( self::CLINIC_FIELDS as $key => $fields ) {
 			$records = get_user_meta( $user_id, $key, true );
+			if ( is_string( $records ) && '' !== $records ) {
+				$records = ( new \Carmilla\Core\Clinic\ClinicalList( $user_id, $key ) )->rows();
+			}
 			foreach ( is_array( $records ) ? array_values( $records ) : array() as $index => $record ) {
 				if ( ! is_array( $record ) ) {
 					continue;

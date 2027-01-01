@@ -160,7 +160,11 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 	public function list_homework( WP_REST_Request $request ): WP_REST_Response {
 		$tid = (int) $request->get_url_params()['id'];
 		$uid = (int) $request->get_url_params()['uid'];
-		$out = array_values( array_filter( (array) get_user_meta( $uid, 'cb_homework', true ), function ( $h ) use ( $tid ) {
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, 'cb_homework' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		$out = array_values( array_filter( $records->rows(), function ( $h ) use ( $tid ) {
 			return (int) ( $h['therapistId'] ?? 0 ) === $tid;
 		} ) );
 		return carmilla_bridge_response( $out );
@@ -170,7 +174,11 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 		$tid  = (int) $request->get_url_params()['id'];
 		$uid  = (int) $request->get_url_params()['uid'];
 		$b    = $request->get_json_params();
-		$list = array_values( array_filter( (array) get_user_meta( $uid, 'cb_homework', true ), 'is_array' ) );
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, 'cb_homework' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		$list = array_values( array_filter( $records->rows(), 'is_array' ) );
 		$hw   = array(
 			'id'            => 1 + max( array_merge( array( 0 ), array_map( 'intval', array_column( $list, 'id' ) ) ) ),
 			'therapistId'   => $tid,
@@ -183,14 +191,20 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 			'createdAt'     => gmdate( 'c' ),
 		);
 		$list[] = $hw;
-		update_user_meta( $uid, 'cb_homework', $list );
+		if ( ! $records->save( $list ) ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
 		return carmilla_bridge_response( $hw, 201 );
 	}
 
 	public function shared_journal( WP_REST_Request $request ): WP_REST_Response {
 		$tid = (int) $request->get_url_params()['id'];
 		$uid = (int) $request->get_url_params()['uid'];
-		$out = array_values( array_filter( (array) get_user_meta( $uid, 'cb_journal', true ), function ( $j ) use ( $tid ) {
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, 'cb_journal' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		$out = array_values( array_filter( $records->rows(), function ( $j ) use ( $tid ) {
 			return true === ( $j['shareConsent'] ?? false ) && (int) ( $j['sharedWithTherapistId'] ?? 0 ) === $tid;
 		} ) );
 		return carmilla_bridge_response( $out );

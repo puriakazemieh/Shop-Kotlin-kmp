@@ -310,7 +310,11 @@ class Carmilla_Bridge_Clinic_Controller {
 		$uid   = get_current_user_id();
 		$body  = $request->get_json_params();
 		$score = max( 1, min( 5, (int) ( $body['moodScore'] ?? 3 ) ) );
-		$list  = $this->user_list( $uid, 'cb_moods' );
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, 'cb_moods' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		$list  = $records->rows();
 		$entry = array(
 			'id'        => $this->next_seq( $uid, 'cb_moods_seq' ),
 			'moodScore' => $score,
@@ -318,16 +322,26 @@ class Carmilla_Bridge_Clinic_Controller {
 			'createdAt' => gmdate( 'c' ),
 		);
 		array_unshift( $list, $entry );
-		update_user_meta( $uid, 'cb_moods', $list );
+		if ( ! $records->save( $list ) ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
 		return carmilla_bridge_response( $entry, 201 );
 	}
 
 	public function mood_history(): WP_REST_Response {
-		return carmilla_bridge_response( $this->user_list( get_current_user_id(), 'cb_moods' ) );
+		$records = new \Carmilla\Core\Clinic\ClinicalList( get_current_user_id(), 'cb_moods' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		return carmilla_bridge_response( $records->rows() );
 	}
 
 	public function my_journal(): WP_REST_Response {
-		return carmilla_bridge_response( $this->user_list( get_current_user_id(), 'cb_journal' ) );
+		$records = new \Carmilla\Core\Clinic\ClinicalList( get_current_user_id(), 'cb_journal' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		return carmilla_bridge_response( $records->rows() );
 	}
 
 	public function add_journal( WP_REST_Request $request ): WP_REST_Response {
@@ -338,7 +352,11 @@ class Carmilla_Bridge_Clinic_Controller {
 			|| ! Carmilla_Bridge_Admin_Clinic_Controller::record_relationship( $tid, $uid ) ) ) {
 			return carmilla_bridge_error( 'اشتراک مجاز نیست', 403, 'FORBIDDEN', 'api/clinic/journal' );
 		}
-		$list  = $this->user_list( $uid, 'cb_journal' );
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, 'cb_journal' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		$list  = $records->rows();
 		$entry = array(
 			'id'                   => $this->next_seq( $uid, 'cb_journal_seq' ),
 			'content'              => sanitize_textarea_field( (string) ( $body['content'] ?? '' ) ),
@@ -347,28 +365,44 @@ class Carmilla_Bridge_Clinic_Controller {
 			'createdAt'            => gmdate( 'c' ),
 		);
 		array_unshift( $list, $entry );
-		update_user_meta( $uid, 'cb_journal', $list );
+		if ( ! $records->save( $list ) ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
 		return carmilla_bridge_response( $entry, 201 );
 	}
 
 	public function delete_journal( WP_REST_Request $request ): WP_REST_Response {
 		$uid  = get_current_user_id();
 		$id   = (int) $request->get_url_params()['id'];
-		$list = array_values( array_filter( $this->user_list( $uid, 'cb_journal' ), function ( $e ) use ( $id ) {
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, 'cb_journal' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		$list = array_values( array_filter( $records->rows(), function ( $e ) use ( $id ) {
 			return (int) $e['id'] !== $id;
 		} ) );
-		update_user_meta( $uid, 'cb_journal', $list );
+		if ( ! $records->save( $list ) ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
 		return carmilla_bridge_response( null, 204 );
 	}
 
 	public function my_homework(): WP_REST_Response {
-		return carmilla_bridge_response( $this->user_list( get_current_user_id(), 'cb_homework' ) );
+		$records = new \Carmilla\Core\Clinic\ClinicalList( get_current_user_id(), 'cb_homework' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		return carmilla_bridge_response( $records->rows() );
 	}
 
 	public function complete_homework( WP_REST_Request $request ): WP_REST_Response {
 		$uid  = get_current_user_id();
 		$id   = (int) $request->get_url_params()['id'];
-		$list = $this->user_list( $uid, 'cb_homework' );
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, 'cb_homework' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		$list = $records->rows();
 		$found = null;
 		foreach ( $list as &$h ) {
 			if ( is_array( $h ) && $id > 0 && (int) ( $h['id'] ?? 0 ) === $id ) {
@@ -381,7 +415,9 @@ class Carmilla_Bridge_Clinic_Controller {
 		if ( ! $found ) {
 			return carmilla_bridge_error( 'تمرین یافت نشد', 404, 'NOT_FOUND', 'api/clinic/homework' );
 		}
-		update_user_meta( $uid, 'cb_homework', $list );
+		if ( ! $records->save( $list ) ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
 		return carmilla_bridge_response( $found );
 	}
 
