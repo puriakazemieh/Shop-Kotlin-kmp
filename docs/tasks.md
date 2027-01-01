@@ -22,7 +22,7 @@
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۶ | ۱۴ |
-| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۴۶ | ۲۵ |
+| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۴۷ | ۲۵ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۱ | ۳۰ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۲ | ۲۰ |
@@ -981,7 +981,8 @@
 | TODO | P14-CLINIC-PERF-CODE-034D | AI | P14-CLINIC-PERF-CODE-034C | [P14-CLINIC-PERF-CODE-034D](tasks/P14-CLINIC-PERF-CODE-034D.md) |
 | DONE | P14-QA-AUTO-024 | AI | P14-CLINIC-DATA-023 | [P14-QA-AUTO-024](tasks/P14-QA-AUTO-024.md) · [شواهد](evidence/P14-QA-AUTO-024/summary.md) |
 | DONE | P14-QA-AUTO-025 | AI | P14-QA-AUTO-024 | [P14-QA-AUTO-025](tasks/P14-QA-AUTO-025.md) · [شواهد](evidence/P14-QA-AUTO-025/summary.md) |
-| TODO | P14-CLINIC-QA-025A | AI | P14-QA-AUTO-025 | [P14-CLINIC-QA-025A](tasks/P14-CLINIC-QA-025A.md) |
+| DONE | P14-CLINIC-QA-025A01 | AI | P14-QA-AUTO-025 | [P14-CLINIC-QA-025A01](tasks/P14-CLINIC-QA-025A01.md) · [شواهد](evidence/P14-CLINIC-QA-025A01/summary.md) |
+| TODO | P14-CLINIC-QA-025A | AI | P14-CLINIC-QA-025A01 | [P14-CLINIC-QA-025A](tasks/P14-CLINIC-QA-025A.md) |
 | TODO | P14-CLINIC-QA-025B | AI | P14-CLINIC-QA-025A | [P14-CLINIC-QA-025B](tasks/P14-CLINIC-QA-025B.md) |
 | TODO | P14-QA-MANUAL-026 | HUMAN | P14-CLINIC-QA-025B | [P14-QA-MANUAL-026](tasks/P14-QA-MANUAL-026.md) |
 | TODO | P14-SECURITY-SEC-027 | EXTERNAL | P14-QA-MANUAL-026 | [P14-SECURITY-SEC-027](tasks/P14-SECURITY-SEC-027.md) |

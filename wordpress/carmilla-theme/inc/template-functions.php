@@ -157,7 +157,7 @@ if ( ! function_exists( 'carmilla_available_slots' ) ) {
 		}
 		$future = \Carmilla\Core\Clinic\TherapistCatalogService::future_slots( (int) $therapist_id );
 		$booked = \Carmilla\Core\Clinic\TherapistCatalogService::booked_slot_times( (int) $therapist_id );
-		return array_values( array_diff( $future, $booked ) );
+		return null === $booked ? [] : array_values( array_diff( $future, $booked ) );
 	}
 }
 

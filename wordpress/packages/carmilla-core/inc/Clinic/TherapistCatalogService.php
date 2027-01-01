@@ -121,12 +121,12 @@ class TherapistCatalogService {
 	}
 
 	/**
-	 * @return array<int, string>
+	 * @return array<int, string>|null
 	 */
-	public static function booked_slot_times( int $therapist_id ): array {
+	public static function booked_slot_times( int $therapist_id ): ?array {
 		global $wpdb;
 		if ( ! isset( $wpdb ) || ! is_object( $wpdb ) ) {
-			return [];
+			return null;
 		}
 		$held = [];
 		foreach ( get_post_meta( $therapist_id, '_carmilla_slot_hold', false ) as $raw ) {
@@ -150,11 +150,14 @@ class TherapistCatalogService {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Table existence probe before cached slot lookup.
 		$exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) );
 		if ( $exists !== $table ) {
-			return [];
+			return null;
 		}
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Cached immediately below via wp_cache_set().
 		$rows = $wpdb->get_col( $wpdb->prepare( 'SELECT slot_time FROM %i WHERE therapist_id = %d', $table, $therapist_id ) );
-		$slots = is_array( $rows ) ? $rows : [];
+		if ( '' !== $wpdb->last_error || ! is_array( $rows ) ) {
+			return null;
+		}
+		$slots = $rows;
 		if ( function_exists( 'wp_cache_set' ) ) {
 			wp_cache_set( $cache_key, $slots, $cache_group, 60 );
 		}
@@ -167,13 +170,18 @@ class TherapistCatalogService {
 	}
 
 	/**
-	 * @return array<int, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>|\WP_Error
 	 */
-	public static function slot_dtos( int $therapist_id ): array {
+	public static function slot_dtos( int $therapist_id, bool $require_availability = false ) {
 		if ( ! AppointmentBookingService::is_enabled() ) {
 			return [];
 		}
 		$booked  = self::booked_slot_times( $therapist_id );
+		if ( null === $booked ) {
+			return $require_availability
+				? new \WP_Error( 'AVAILABILITY_UNAVAILABLE', 'ظرفیت نوبت‌دهی موقتاً در دسترس نیست.', [ 'status' => 503 ] )
+				: [];
+		}
 		$minutes = self::session_minutes( $therapist_id );
 		$tz      = self::resolve_timezone( $therapist_id );
 		$utc     = new \DateTimeZone( 'UTC' );
@@ -207,9 +215,9 @@ class TherapistCatalogService {
 	}
 
 	/**
-	 * @return array<int, array<string, mixed>>
+	 * @return array<int, array<string, mixed>>|\WP_Error
 	 */
-	public static function list_therapists( bool $include_drafts = false ): array {
+	public static function list_therapists( bool $include_drafts = false, bool $require_availability = false ) {
 		$posts = get_posts( [
 			'post_type'   => 'cb_therapist',
 			'post_status' => $include_drafts ? [ 'publish', 'draft', 'pending', 'private' ] : [ 'publish' ],
@@ -221,7 +229,11 @@ class TherapistCatalogService {
 		$out = [];
 		foreach ( $posts as $t ) {
 			if ( $t instanceof \WP_Post ) {
-				$out[] = self::summary_dto( $t );
+				$summary = self::summary_dto( $t, $require_availability );
+				if ( is_wp_error( $summary ) ) {
+					return $summary;
+				}
+				$out[] = $summary;
 			}
 		}
 		return $out;
@@ -231,7 +243,7 @@ class TherapistCatalogService {
 	 * @param int|string $id_or_slug
 	 * @return array<string, mixed>|\WP_Error
 	 */
-	public static function get_therapist_detail( $id_or_slug, array $statuses = [ 'publish' ] ) {
+	public static function get_therapist_detail( $id_or_slug, array $statuses = [ 'publish' ], bool $require_availability = false ) {
 		$t = null;
 		if ( is_numeric( $id_or_slug ) ) {
 			$candidate = get_post( (int) $id_or_slug );
@@ -253,7 +265,7 @@ class TherapistCatalogService {
 			return new \WP_Error( 'NOT_FOUND', 'درمانگر یافت نشد', [ 'status' => 404 ] );
 		}
 
-		return self::detail_dto( $t );
+		return self::detail_dto( $t, $require_availability );
 	}
 
 	/**
@@ -423,12 +435,15 @@ class TherapistCatalogService {
 	}
 
 	/**
-	 * @return array<string, mixed>
+	 * @return array<string, mixed>|\WP_Error
 	 */
-	public static function summary_dto( \WP_Post $t ): array {
+	public static function summary_dto( \WP_Post $t, bool $require_availability = false ) {
 		$id    = (int) $t->ID;
 		$slug  = (string) get_post_meta( $id, 'cb_product_slug', true );
-		$slots = self::slot_dtos( $id );
+		$slots = self::slot_dtos( $id, $require_availability );
+		if ( is_wp_error( $slots ) ) {
+			return $slots;
+		}
 
 		return [
 			'id'                 => $id,
@@ -448,12 +463,15 @@ class TherapistCatalogService {
 	/**
 	 * Public therapist profile + availability (strictly excludes any private clinical/patient data).
 	 *
-	 * @return array<string, mixed>
+	 * @return array<string, mixed>|\WP_Error
 	 */
-	public static function detail_dto( \WP_Post $t ): array {
+	public static function detail_dto( \WP_Post $t, bool $require_availability = false ) {
 		$id    = (int) $t->ID;
 		$slug  = (string) get_post_meta( $id, 'cb_product_slug', true );
-		$slots = self::slot_dtos( $id );
+		$slots = self::slot_dtos( $id, $require_availability );
+		if ( is_wp_error( $slots ) ) {
+			return $slots;
+		}
 		$p     = '' !== $slug ? get_page_by_path( $slug, OBJECT, 'product' ) : null;
 
 		return [

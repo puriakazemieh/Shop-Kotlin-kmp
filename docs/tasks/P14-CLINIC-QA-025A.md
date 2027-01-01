@@ -4,7 +4,7 @@
 - Phase/Area/Type: P14 / Clinic / QA
 - Priority/Risk/Size: P1 / HIGH / S
 - Owner: AI; HUMAN only if a representative disposable HTTP environment cannot be supplied or reached
-- Depends on: P14-QA-AUTO-025
+- Depends on: P14-CLINIC-QA-025A01
 - Blocks: P14-CLINIC-QA-025B, P14-QA-MANUAL-026
 
 ## Scope and acceptance
