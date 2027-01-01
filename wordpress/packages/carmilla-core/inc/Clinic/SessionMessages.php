@@ -92,7 +92,12 @@ final class SessionMessages {
 			return self::response();
 		}
 		if ( str_ends_with( rtrim( $request->get_route(), '/' ), '/messaging-status' ) ) {
-			return self::response( [ 'therapistId' => (int) $params['id'], 'active' => true, 'freeMessagesRemaining' => 0 ], 200 );
+			return self::response( [
+				'therapistId' => (int) $params['id'],
+				'active' => true,
+				'freeMessagesRemaining' => 0,
+				'messagePageSchemaVersion' => 1,
+			], 200 );
 		}
 		if ( ! ClinicalStorage::available() ) {
 			return self::response( null, 503 );

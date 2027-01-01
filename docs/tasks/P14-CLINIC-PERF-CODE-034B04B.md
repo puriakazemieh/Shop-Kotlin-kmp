@@ -1,6 +1,6 @@
 # P14-CLINIC-PERF-CODE-034B04B — اعلام نسخهٔ صفحه‌بندی در WordPress
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P14 / Clinic / CODE
 - Priority/Risk/Size: P2 / MEDIUM / XS
 - Owner: AI
@@ -14,4 +14,7 @@
 
 ## Completion record
 
-- Final status: TODO
+- Final status: READY
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [نتیجهٔ پذیرش و حدود بررسی](../evidence/P14-CLINIC-PERF-CODE-034B04B/summary.md)
+- Final status: DONE
