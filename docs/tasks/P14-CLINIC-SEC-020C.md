@@ -1,9 +1,9 @@
 # P14-CLINIC-SEC-020C — حفاظت داده‌های بالینی ذخیره شده در وردپرس
 
-- Status: READY
-- Depends on: P14-CLINIC-SEC-020B
+- Status: TODO
+- Depends on: P14-CLINIC-SEC-020C3
 - Parent: P14-CLINIC-SEC-020
-- Size: M
+- Size: L
 - Scope: wordpress/carmilla-bridge/includes و wordpress/packages/carmilla-core/inc و docs
 - دامنهٔ فنیِ مشترک قالب و افزونه بر اساس قرارداد محصولات مستقل و اجرای یک نسخه از هسته است. بدون انتشار، اطلاعات سلامت یا کلید واقعی.
 - [ ] آزمون نتایج، یادداشت و تکلیف و خلق و نوبت، جداسازی مالک و خروجی مجاز

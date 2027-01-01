@@ -180,6 +180,9 @@ class AppointmentBookingService {
 			return new \WP_Error( 'NOT_FOUND', 'نوبت یافت نشد', [ 'status' => 404 ] );
 		}
 		$notes   = isset( $params['notes'] ) && \Carmilla_Kernel::is_feature_active( 'clinic.records' ) ? sanitize_text_field( (string) $params['notes'] ) : null;
+		if ( null !== $notes && '' !== $notes && ! ClinicalStorage::available() ) {
+			return new \WP_Error( 'CLINIC_STORAGE_UNAVAILABLE', 'ذخیره یادداشت در دسترس نیست.', [ 'status' => 503 ] );
+		}
 		$slot_id = isset( $params['slotId'] ) ? (int) $params['slotId'] : 0;
 
 		if ( $slot_id > 0 ) {
@@ -380,8 +383,11 @@ class AppointmentBookingService {
 				clean_post_cache( $appt_id );
 				return new \WP_Error( 'CREDIT_USED', 'این اعتبار قبلاً مصرف شده است.', [ 'status' => 409 ] );
 			}
-			if ( $notes && update_post_meta( $appt_id, 'cb_notes', $notes ) === false ) {
-				throw new \RuntimeException( 'appointment_notes' );
+			if ( null !== $notes && '' !== $notes ) {
+				$stored = ClinicalStorage::seal( [ 'note' => $notes ], "booking/$appt_id/$user_id" );
+				if ( null === $stored || ! update_post_meta( $appt_id, 'cb_notes', $stored ) ) {
+					throw new \RuntimeException( 'appointment_notes' );
+				}
 			}
 			if ( $wpdb->update( $table, [ 'appointment_id' => $appt_id ], [ 'id' => $booking_id ], [ '%d' ], [ '%d' ] ) !== 1 ) {
 				throw new \RuntimeException( 'slot_link' );
@@ -691,7 +697,9 @@ class AppointmentBookingService {
 		if ( get_current_user_id() > 0 && get_current_user_id() === (int) get_post_meta( $appt->ID, 'cb_user_id', true )
 			&& \Carmilla_Kernel::is_feature_active( 'clinic.records' ) ) {
 			$value = get_post_meta( $appt->ID, 'cb_notes', true );
-			$note = is_string( $value ) && '' !== $value ? $value : null;
+			$owner = get_current_user_id();
+			$data = is_string( $value ) ? ClinicalStorage::open( $value, "booking/{$appt->ID}/$owner" ) : null;
+			$note = is_string( $data['note'] ?? null ) ? $data['note'] : null;
 		}
 		$status = (string) ( get_post_meta( $appt->ID, 'cb_status', true ) ?: 'PENDING' );
 		$tz     = TherapistCatalogService::resolve_timezone( $tid );

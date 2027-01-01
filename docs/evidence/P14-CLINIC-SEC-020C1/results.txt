@@ -1,0 +1,6 @@
+plugin
+12 HTTP checks, WXR, privacy export, protected meta OK
+theme
+12 HTTP checks, WXR, privacy export, protected meta OK
+both
+12 HTTP checks, WXR, privacy export, protected meta OK
