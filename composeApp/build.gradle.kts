@@ -7,6 +7,40 @@ plugins {
     id("carmilla.compose.application")
 }
 
+val desktopSku = providers.gradleProperty("desktopSku").map { sku ->
+    require(sku.matches(Regex("[a-z][a-z0-9-]*"))) { "Invalid desktopSku: '$sku'" }
+    sku
+}
+val desktopPackageName = desktopSku.map { sku ->
+    val products = JsonSlurper().parse(rootProject.file("tools/build-config/products.json")) as Map<*, *>
+    val identities = JsonSlurper().parse(rootProject.file("build-logic/android-identities.json")) as Map<*, *>
+    require(products.containsKey(sku)) { "Unknown desktopSku: '$sku'" }
+    val identity = identities[sku] as? Map<*, *>
+    requireNotNull(identity?.get("applicationId") as? String) { "Missing package identity for desktopSku '$sku'" }
+}
+
+val generateDesktopPackageConfig by tasks.registering {
+    val selectedSku = desktopSku.orElse("")
+    val outputDir = layout.buildDirectory.dir("generated/source/desktopPackageConfig/jvmMain/kotlin")
+    inputs.property("desktopSku", selectedSku)
+    outputs.dir(outputDir)
+
+    doLast {
+        val file = outputDir.get().file("com/kazemieh/shop/DesktopPackageConfig.kt").asFile
+        file.parentFile.mkdirs()
+        val skuLiteral = selectedSku.get().takeIf { it.isNotEmpty() }?.let { "\"$it\"" } ?: "null"
+        file.writeText(
+            """
+            package com.kazemieh.shop
+
+            internal object DesktopPackageConfig {
+                val sku: String? = $skuLiteral
+            }
+            """.trimIndent() + "\n"
+        )
+    }
+}
+
 val generateProductSpecs by tasks.registering {
     val inputFile = rootProject.file("tools/build-config/products.json")
     val outputDir = layout.buildDirectory.dir("generated/source/buildConfig/commonMain/kotlin")
@@ -179,6 +213,7 @@ kotlin {
 
         }
 
+        jvmMain { kotlin.srcDir(generateDesktopPackageConfig.map { it.outputs.files.singleFile }) }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
@@ -207,8 +242,10 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.kazemieh.shop"
+            val appId = desktopPackageName.getOrElse("com.kazemieh.shop")
+            packageName = appId
             packageVersion = "1.0.0"
+            macOS { bundleID = appId }
         }
     }
 }

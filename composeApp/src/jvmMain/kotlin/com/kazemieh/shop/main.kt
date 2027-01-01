@@ -11,9 +11,10 @@ import java.awt.Dimension
 import java.net.URI
 
 fun main(args: Array<String>) = application {
-    val sku = System.getProperty("brand")?.takeIf { it.isNotBlank() } ?: "carmila"
-    val apiOverride = System.getProperty("api")?.takeIf { it.isNotBlank() }
-    
+    val packagedSku = DesktopPackageConfig.sku
+    val sku = packagedSku ?: System.getProperty("brand")?.takeIf { it.isNotBlank() } ?: "carmila"
+    val apiOverride = if (packagedSku == null) System.getProperty("api")?.takeIf { it.isNotBlank() } else null
+
     initKoin(sku = sku, apiBaseUrlOverride = apiOverride)
 
     // Handle deep link from arguments (if app was launched with URI)
