@@ -48,14 +48,16 @@ P14-CLINIC-SEC-020
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: READY
+- Status: TODO
 - Phase/Area/Type: P14 / CLINIC / SEC
-- Priority/Risk/Size: P0/HIGH / M
+- Priority/Risk/Size: P0/HIGH / XL
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-MESSAGE-SEC-019
+- Depends on: P14-CLINIC-SEC-020E
 - Blocks: P14-CLINIC-PRIVACY-021
 - Requirement source: Master checklist row P14-CLINIC-SEC-020 و Source audit بخش CLINIC
+
+- ترتیب اجرای زیرکارها از 020A تا 020E و سپس ارزیابی یکپارچهٔ شواهد و گیت انسانی در کارت مادر.
 
 ## هدف قابل اندازه‌گیری
 encryption at rest/in transit،key rotation و audit
@@ -69,7 +71,7 @@ backup/export/log نیز پوشش داده شود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-MESSAGE-SEC-019
+- Dependencyها: P14-CLINIC-SEC-020E
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

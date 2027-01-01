@@ -26,7 +26,7 @@ for mode in theme plugin both;do
   fi
   rm -f /tmp/qa019/events /tmp/qa019/php.log
   printf '%s %s ' "$mode" "$case"
-  result=$(php "/tmp/$case.php")
+  result=$(php "/tmp/tls-$case.php")
   echo "$result"
   expected=$(echo "$result" | awk 'NR==1 {print $1}')
   sort /tmp/qa019/events | uniq -c

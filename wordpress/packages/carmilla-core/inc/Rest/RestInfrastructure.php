@@ -617,6 +617,30 @@ class RestInfrastructure {
         }
 
         $method  = method_exists( $request, 'get_method' ) ? (string) $request->get_method() : '';
+        // Require the server's TLS signal, never a client-supplied forwarding header.
+        // Local CLI dispatch has no network transport. Keep public catalog reads available.
+        $route = strtolower( (string) $request->get_route() );
+        $prefix = '/' . self::NAMESPACE . '/api/';
+        if ( 'cli' !== PHP_SAPI && 0 === strpos( $route, $prefix ) ) {
+            $path = substr( $route, strlen( $prefix ) );
+            $private = preg_match( '~^(?:clinic|my-psych-tests|admin/(?:clinic|therapists|psych-tests|organizations/[^/]+/clinic-seats))(?:/|$)~', $path );
+            $catalog_write = ! in_array( strtoupper( $method ), [ 'GET', 'HEAD', 'OPTIONS' ], true )
+                && preg_match( '~^(?:psych-tests|therapists)(?:/|$)~', $path );
+            // Some wp-config templates copy X-Forwarded-Proto to HTTPS for every peer.
+            // On a proxied non-TLS port require an explicitly configured upstream address.
+            $tls = is_ssl();
+            if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 443 !== filter_var( wp_unslash( $_SERVER['SERVER_PORT'] ?? '' ), FILTER_VALIDATE_INT ) ) {
+                $peer = filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ), FILTER_VALIDATE_IP );
+                $tls = $tls && $peer && 'https' === sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) )
+                    && defined( 'CARMILLA_TRUSTED_TLS_PROXIES' )
+                    && is_array( CARMILLA_TRUSTED_TLS_PROXIES )
+                    && in_array( $peer, CARMILLA_TRUSTED_TLS_PROXIES, true );
+            }
+            if ( ! $tls && ( $private || $catalog_write ) ) {
+                return new \WP_Error( 'CLINIC_HTTPS_REQUIRED', __( 'برای دسترسی به این بخش از HTTPS استفاده کنید.', 'carmilla' ), [ 'status' => 403 ] );
+            }
+        }
+
         $feature = self::feature_for_route( $request->get_route(), $method );
         if ( $feature === null ) {
             return $result;
