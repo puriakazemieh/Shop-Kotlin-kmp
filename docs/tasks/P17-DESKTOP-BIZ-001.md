@@ -46,7 +46,7 @@ P17-DESKTOP-BIZ-001
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: AWAITING_MANUAL_QA
+- Status: DONE
 - Phase/Area/Type: P17 / DESKTOP / BIZ
 - Priority/Risk/Size: P0/HIGH / S
 - Owner: HUMAN
@@ -102,10 +102,10 @@ P17-DESKTOP-BIZ-001
 - reviewer، تاریخ، نسخه سند/artifact و نتیجه PASS/FAIL/BLOCKED ثبت شود.
 
 ## Acceptance Criteria
-- [ ] دامنه OS و زمان‌بندی تحویل و EOL روشن؛ هدف Desktop با No-Go کلی حذف نشود؛ محدودیت منابع شفاف و ownerدار باشد.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] دامنه OS و زمان‌بندی تحویل و EOL روشن؛ هدف Desktop با No-Go کلی حذف نشود؛ محدودیت منابع شفاف و ownerدار باشد.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -124,3 +124,6 @@ P17-DESKTOP-BIZ-001
 
 - 2026-12-30 · [شواهد، مانع و شرایط ادامه](../evidence/P17-DESKTOP-BIZ-001/summary.md)
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · تصمیم پایلوت و بازبینی بسته در شواهد همین کارت.
+- Final status: DONE
