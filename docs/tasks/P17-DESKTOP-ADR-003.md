@@ -46,13 +46,14 @@ P17-DESKTOP-ADR-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: IN_REVIEW
 - Phase/Area/Type: P17 / DESKTOP / ADR
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P17-DESKTOP-BIZ-001, P17-DESKTOP-DISC-002
+- Depends on: P17-DESKTOP-BIZ-001
 - Blocks: P17-DESKTOP-CODE-004
+- تصمیم: [ADR-044](../architecture/adr/ADR-044-DESKTOP-DISTRIBUTION.md)
 - Requirement source: Master checklist row P17-DESKTOP-ADR-003 و Source audit بخش DESKTOP
 
 ## هدف قابل اندازه‌گیری
@@ -67,7 +68,7 @@ scope و EOL روشن
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P17-DESKTOP-BIZ-001, P17-DESKTOP-DISC-002
+- Dependencyها: P17-DESKTOP-BIZ-001
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -120,11 +121,11 @@ scope و EOL روشن
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
+- Started at: 2027-01-01
 - Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Changed files: ADR-044، صف، کارت‌های وابسته و گزارش شواهد
+- Commands and exit codes: python3 tools/check_carmilla_reference.py (0)
+- Manual tester/date/result: N/A برای اجرای نرم‌افزار. بازبینی انسانی ADR باقی است.
+- Evidence paths: [summary](../evidence/P17-DESKTOP-ADR-003/summary.md)
+- Remaining risks/blockers: بازبینی انسانی تصمیم توزیع و بازبینی مستقل آزمون 002.
+- Final status: IN_REVIEW

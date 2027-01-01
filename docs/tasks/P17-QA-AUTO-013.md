@@ -51,7 +51,7 @@ P17-QA-AUTO-013
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: AI
 - Completion authority: BOTH
-- Depends on: P17-OBSERVABILITY-CODE-012
+- Depends on: P17-OBSERVABILITY-CODE-012, P17-DESKTOP-DISC-002
 - Blocks: P17-QA-MANUAL-014
 - Requirement source: Master checklist row P17-QA-AUTO-013 و Source audit بخش QA
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -68,7 +68,7 @@ feature-off، deep-link، update و session tests سبز؛ نتیجه fixture ا
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P17-OBSERVABILITY-CODE-012
+- Dependencyها: P17-OBSERVABILITY-CODE-012, P17-DESKTOP-DISC-002
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

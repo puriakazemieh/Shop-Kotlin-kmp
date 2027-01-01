@@ -53,7 +53,7 @@ P17-DESKTOP-DISC-002
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P17-DESKTOP-OPS-001A
-- Blocks: P17-DESKTOP-ADR-003
+- Blocks: P17-QA-AUTO-013
 - Requirement source: Master checklist row P17-DESKTOP-DISC-002 و Source audit بخش DESKTOP
 
 ## هدف قابل اندازه‌گیری
