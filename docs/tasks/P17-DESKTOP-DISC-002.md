@@ -46,7 +46,7 @@ P17-DESKTOP-DISC-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: IN_REVIEW
+- Status: AWAITING_MANUAL_QA
 - با مجوز مالک، بررسی محلی نسخهٔ موجود مستقل از تصمیم تجاری انجام می‌شود. تأیید تجاری پیش‌نیاز 003 باقی است.
 - Phase/Area/Type: P17 / DESKTOP / DISC
 - Priority/Risk/Size: P0/HIGH / M
@@ -123,4 +123,5 @@ baseline برای هر OS منتخب
 ## Completion record
 
 - ۲۰۲۷/۰۱/۰۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P17-DESKTOP-DISC-002/summary.md)
-- Final status: IN_REVIEW
+- ۲۰۲۷/۰۱/۰۱ · بازبینی Codex · بررسی دسکتاپ و اجرای macOS تأیید شد. baseline بومی Windows و Ubuntu باقی است. [نتیجه](../evidence/P17-DESKTOP-DISC-002/summary.md#review-20270101)
+- Final status: AWAITING_MANUAL_QA
