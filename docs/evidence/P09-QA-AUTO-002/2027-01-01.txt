@@ -1,0 +1,13 @@
+## PWA fixture regression
+Owner for retry failures: PWA maintainers (P09-QA-AUTO-002)
+b1.json {'expected': 32, 'unexpected': 0, 'flaky': 0, 'skipped': 4}
+b2.json {'expected': 32, 'unexpected': 0, 'flaky': 0, 'skipped': 4}
+Change in unexpected outcomes: 0
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.127125

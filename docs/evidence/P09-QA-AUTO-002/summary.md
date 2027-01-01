@@ -38,3 +38,7 @@
     python3 docs/evidence/P09-QA-AUTO-002/report.py /tmp/browser-qa1.json /tmp/browser-qa2.json
 
 این دو اجرا محلی بودند. در کنار آن‌ها، [تست برنامهٔ واقعی](../P08-QA-AUTO-015F/summary.md) جداگانه با پاسخ مصنوعی HTTP انجام شد. ابزار gh در این نشست نصب نیست و دو گزارش اجرای میزبانی‌شده در دسترس نبود. معیار گزارش Actions و روند آن باز است.
+
+## بازآزمایی ۲۰۲۷/۰۱/۰۱
+
+در macOS، مبنای 84feaadd، اجرای آفلاین Gradle با تنظیم محلی Android SDK و دو worker برای :composeApp:compileKotlinJvm و :composeApp:compileKotlinJs و :composeApp:generatePwaFiles موفق شد. هر دو اجرای Chrome طبق فرمان بالا با نام گزارش‌های b1.json و b2.json به‌ترتیب در ۲۷٫۱ و ۲۸٫۸ ثانیه تمام شدند. [خروجی خلاصه‌ساز و دو آزمون اعلان](2027-01-01.txt) حاصل اجرای واقعی report.py و node --test tests/e2e/notification-worker.check.cjs است. چهار سناریوی وابسته به staging در هر دور کنار گذاشته شدند. هیچ retry یا شکست دیده نشد. هیچ‌کدام از این اجراها گزارش میزبانی‌شدهٔ CI یا آزمون درگاه واقعی نیست. وضعیت BLOCKED تا دریافت دو گزارش هم‌شاخهٔ Actions و تطبیق با گیت‌های وردپرس و PR حفظ شد.
