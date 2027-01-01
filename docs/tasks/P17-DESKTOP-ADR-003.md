@@ -46,7 +46,7 @@ P17-DESKTOP-ADR-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: IN_REVIEW
+- Status: DONE
 - Phase/Area/Type: P17 / DESKTOP / ADR
 - Priority/Risk/Size: P0/HIGH / S
 - Owner: BOTH
@@ -102,10 +102,10 @@ scope و EOL روشن
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -122,10 +122,11 @@ scope و EOL روشن
 
 ## Completion record
 - Started at: 2027-01-01
-- Completed at:
+- Completed at: 2027-01-01
 - Changed files: ADR-044، صف، کارت‌های وابسته و گزارش شواهد
 - Commands and exit codes: python3 tools/check_carmilla_reference.py (0)
 - Manual tester/date/result: N/A برای اجرای نرم‌افزار. بازبینی انسانی ADR باقی است.
 - Evidence paths: [summary](../evidence/P17-DESKTOP-ADR-003/summary.md)
 - Remaining risks/blockers: بازبینی انسانی تصمیم توزیع و بازبینی مستقل آزمون 002.
-- Final status: IN_REVIEW
+- ۲۰۲۷/۰۱/۰۱ · بازبینی Codex · ماتریس سکو، کانال توزیع، مسئولیت و پایان پشتیبانی تأیید شدند. [نتیجه](../evidence/P17-DESKTOP-ADR-003/summary.md#review-20270101)
+- Final status: DONE

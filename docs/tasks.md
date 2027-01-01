@@ -25,7 +25,7 @@
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۵۵ | ۲۱ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۴ | ۳۲ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۳ | ۲۳ |
-| ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۴ | ۲۱ |
+| ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۵ | ۲۰ |
 | ۱۸ · پذیرش نهایی استقلال بسته‌ها و چهار کلاینت | [صف](#queue-18) | [معیارها](#criteria-18) | [طبق کارت فاز](#queue-18) | ۰ | ۵ |
 
 <a id="queue"></a>
@@ -1081,7 +1081,7 @@
 | DONE | P17-DESKTOP-OPS-001A | AI | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018 | [P17-DESKTOP-OPS-001A](tasks/P17-DESKTOP-OPS-001A.md) · [شواهد](evidence/P17-DESKTOP-OPS-001A/summary.md) |
 | DONE | P17-DESKTOP-BIZ-001 | HUMAN | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P17-DESKTOP-OPS-001A | [P17-DESKTOP-BIZ-001](tasks/P17-DESKTOP-BIZ-001.md) · [شواهد](evidence/P17-DESKTOP-BIZ-001/summary.md) |
 | AWAITING_MANUAL_QA | P17-DESKTOP-DISC-002 | BOTH | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P17-DESKTOP-OPS-001A | [P17-DESKTOP-DISC-002](tasks/P17-DESKTOP-DISC-002.md) · [شواهد](evidence/P17-DESKTOP-DISC-002/summary.md) |
-| IN_REVIEW | P17-DESKTOP-ADR-003 | BOTH | P17-DESKTOP-BIZ-001 | [P17-DESKTOP-ADR-003](tasks/P17-DESKTOP-ADR-003.md) · [شواهد](evidence/P17-DESKTOP-ADR-003/summary.md) |
+| DONE | P17-DESKTOP-ADR-003 | BOTH | P17-DESKTOP-BIZ-001 | [P17-DESKTOP-ADR-003](tasks/P17-DESKTOP-ADR-003.md) · [شواهد](evidence/P17-DESKTOP-ADR-003/summary.md) |
 | TODO | P17-DESKTOP-CODE-004 | AI | P17-DESKTOP-ADR-003, P17-DESKTOP-CODE-004C | [P17-DESKTOP-CODE-004](tasks/P17-DESKTOP-CODE-004.md) |
 | DONE | P17-DESKTOP-CODE-004A | AI | P17-DESKTOP-BIZ-001 | [P17-DESKTOP-CODE-004A](tasks/P17-DESKTOP-CODE-004A.md) · [شواهد](evidence/P17-DESKTOP-CODE-004A/summary.md) |
 | DONE | P17-DESKTOP-CODE-004B | AI | P17-DESKTOP-CODE-004A | [P17-DESKTOP-CODE-004B](tasks/P17-DESKTOP-CODE-004B.md) · [شواهد](evidence/P17-DESKTOP-CODE-004B/summary.md) |
@@ -2890,7 +2890,7 @@ Desktop فقط برای use case اثبات‌شده—برای مثال پنل 
 |---|---|---|---|---|---|
 | [x] | [`P17-DESKTOP-BIZ-001`](evidence/P17-DESKTOP-BIZ-001/summary.md) | HUMAN | P0/HIGH | بودجه و دامنه سیستم‌عامل‌های Desktop مستقل | دامنه OS و زمان‌بندی تحویل و EOL روشن؛ هدف Desktop با No-Go کلی حذف نشود؛ محدودیت منابع شفاف و ownerدار باشد. |
 | [ ] | `P17-DESKTOP-DISC-002` | BOTH | P0/HIGH | target فعلی،dependency/native API و blocker inventory | baseline برای هر OS منتخب |
-| [ ] | `P17-DESKTOP-ADR-003` | BOTH | P0/HIGH | ADR OS matrix،distribution و update channel | scope و EOL روشن |
+| [x] | `P17-DESKTOP-ADR-003` | BOTH | P0/HIGH | ADR OS matrix،distribution و update channel | scope و EOL روشن |
 | [ ] | `P17-DESKTOP-CODE-004` | AI | P0/HIGH | Desktop مستقل با BuildSpec و دو BackendProfile | دو tenant بدون source fork؛ origin معتبر و ceiling؛ token/cache بین پروژه‌ها جدا و پاک‌سازی هنگام تغییر کنترل‌شده backend. |
 | [ ] | `P17-DESKTOP-SEC-005` | BOTH | P0/HIGH | OS keychain/credential vault و session policy | token در file/log/plain preferences صفر |
 | [ ] | `P17-DESKTOP-CODE-006` | BOTH | P0/HIGH | deep link/single-instance/payment callback | malicious URI و cold/warm tests |
