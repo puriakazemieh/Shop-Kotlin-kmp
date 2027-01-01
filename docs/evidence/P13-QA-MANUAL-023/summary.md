@@ -21,3 +21,37 @@ Codex، macOS و Chrome، ۲۰۲۶/۱۲/۳۱، d1c0e2e3، محیط و [روش س
 تصاویر پس از اصلاح [پوسته](theme.png)، [افزونه](plugin.png) و [هم‌نصب](both.png) بازبینی شدند. CSS محلی قالب بارگذاری شد. همه دارایی‌های سایت، کل صفحه و زوم واقعی مرورگر در این سنجش پوشش ندارند. Plugin Check روی تغییرات PHP طبق ۰۲۲ همچنان ۳۸ خطا و ۴۴۴ هشدار در کل بسته داشت. اصلاح بعدی فقط JavaScript بود.
 
 برای پذیرش باقی‌مانده روی دستگاه واقعی با VoiceOver یا TalkBack و بزرگ‌نمایی ۲۰۰٪، در هر دو نصب وارد یک دوره دارای ویدئوی گفتاری و زیرنویس شوید. با پیمایش متوالی عنوان، کنترل پخش، توقف، زیرنویس و اعلام تکمیل را بشنوید. تمرکز نباید پشت نوار بماند و تکمیل باید یک‌بار اعلام شود. محتوای آزمایشی ساکت است. دسترسی به رسانه گفتاری مجاز و آزمون گفتار واقعی باز است. بازگشت با ZIPهای ۰۲۲ انجام می‌شود.
+
+## ۲۰۲۷/۰۱/۰۱ · پخش گفتاری و بزرگ‌نمایی واقعی
+
+در مبنای 84feaadd پخش ۲۰۶ بود اما آزمون active captions با timeout شکست خورد. اکنون در هر دو ZIP فایل منبع مجاز هم‌مبدأ با نامی مانند demo.en.vtt یا lesson.fa.vtt به track تبدیل می‌شود. برای درس پولی همان مسیر خصوصی فایل مکمل و کنترل مجوز و زمان انقضا استفاده می‌شود. زیرنویس را همراه فایل‌های درس در ریشهٔ خصوصی با پسوند vtt و نام مبتنی بر SHA-256 نشانی منبع قرار دهید. در تغییر درس، همهٔ trackهای قبلی پاک می‌شوند. ساخت رابط بارگذاری زیرنویس، ترجمه و تولید خودکار زیرنویس در این تغییر نیست.
+
+محیط ۰۲۲ با PHP 8.3، WP 7.2، Chrome محلی و هر دو ZIP بازسازی‌شده. پیش از اجرا، qa27.php فقط در mu-plugins محیط دورریختنی، زبان fa_IR، مسیرهای بازنویسی با flush_rewrite_rules(false)، و relay.php و router.php و qa.webm طبق ۰۲۲ و ۰۰۹. پس از اجرا فایل موقت حذف و زبان و مسیرها بازیابی شدند. ساخت نمونه با say و FFmpeg و اجرا از ریشه، در یک پوشه موقت خالی، با متغیرهای مسیر ابزار و نام کانتینر
+
+```sh
+e=docs/evidence/P13-QA-MANUAL-023
+u=$(mktemp -d)
+export NODE_PATH="$PWD/node_modules"
+say -v Samantha -o "$u/demo.aiff" "Welcome to the practice lesson. Use your keyboard to play or pause this video."
+"$ffmpeg" -loglevel error -f lavfi -i 'color=c=0x1b3152:s=640x360:r=12' -i "$u/demo.aiff" -t 8 -c:v libvpx -c:a libopus -threads 2 "$u/demo.webm"
+python3 "$e/zoom.py" "$u"
+cp "$e/rtl.cjs" "$u/"
+docker cp "$u/demo.webm" "$n:/tmp/demo.webm"
+docker cp "$u/zoom.php" "$n:/tmp/zoom.php"
+for mode in plugin theme both; do
+  docker exec "$n" php /tmp/switch.php "$mode" on off
+  docker exec "$n" php -r 'require "wp-load.php";flush_rewrite_rules(false);'
+  node "$u/zoom.cjs" "$n" "$mode"
+  node "$u/rtl.cjs" "$n" "$mode"
+done
+```
+
+[خروجی و شناسه بسته‌ها](2027-01-01.txt). عرض ۱۰۲۴ با زوم مرورگر ۲۰۰٪ به ۵۱۲ پیکسل CSS با نسبت ۲ رسید. متن فعال، توقف و ادامه، عدم تحویل زیرنویس به مهمان، یک تکمیل، نام دسترس‌پذیر و موقعیت فوکوس قبل از جابه‌جایی برای عکس بررسی شد. آزمون جداگانهٔ متن دوبرابر در عرض ۳۶۰ بدون زیرنویس هم گذشت. اسکرین‌شات‌های نهایی در Chrome با CDP بازبینی شدند.
+
+| نصب | پخش | تکمیل |
+|---|---|---|
+| قالب | [زیرنویس](caption-theme.png) | [فوکوس](focus-theme.png) |
+| افزونه | [زیرنویس](caption-plugin.png) | [فوکوس](focus-plugin.png) |
+| هر دو | [زیرنویس](caption-both.png) | [فوکوس](focus-both.png) |
+
+PHP 7.4 lint سه فایل، node --check، Gradle JVM و JS، ساخت دو ZIP موفق. Plugin Check 2.1.0 با ۳۸ خطا و ۴۸۵ هشدار بدون افزایش به تفکیک فایل، شدت و کد نسبت به 020D، همچنان مانع انتشار. آزمون گفتار واقعی صفحه‌خوان و کیفیت شنیداری انجام نشده است. بازگشت با بازیابی هر دو بستهٔ قبلی و کنار گذاشتن trackهای آزمایشی.

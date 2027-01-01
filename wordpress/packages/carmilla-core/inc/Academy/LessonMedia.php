@@ -5,7 +5,7 @@ defined( 'ABSPATH' ) || exit;
 
 /** Serve only staged media. Never fetch or redirect to a stored lesson URL. */
 final class LessonMedia {
-	private const TYPES = [ 'mp4' => 'video/mp4', 'webm' => 'video/webm', 'mp3' => 'audio/mpeg', 'pdf' => 'application/pdf' ];
+	private const TYPES = [ 'mp4' => 'video/mp4', 'webm' => 'video/webm', 'mp3' => 'audio/mpeg', 'pdf' => 'application/pdf', 'vtt' => 'text/vtt' ];
 
 	private static function file( int $course, string $source ): ?string {
 		if ( ! defined( 'CARMILLA_LESSON_ROOT' ) || ! CARMILLA_LESSON_ROOT || '' === $source ) {
@@ -49,6 +49,17 @@ final class LessonMedia {
 			'action' => 'carmilla_lesson', 'lesson' => $lesson, 'slot' => $slot, 'until' => $until,
 			'proof' => self::signature( $user, $lesson, $slot, $until, $source ),
 		], $url );
+	}
+
+	/** Only expose a track that the lesson DTO already permits this viewer to read. */
+	public static function captions( array $lesson ): string {
+		$tracks = [];
+		foreach ( $lesson['resourceFiles'] ?? [] as $file ) {
+			if ( ! empty( $file['url'] ) && preg_match( '/(?:^|\.)([a-z]{2,3}(?:-[a-z]{2})?)\.vtt$/iD', $file['name'] ?? '', $match ) ) {
+				$tracks[ strtolower( $match[1] ) ] = $file['url'];
+			}
+		}
+		return $tracks ? (string) wp_json_encode( $tracks ) : '';
 	}
 
 	private static function stop( int $code ): void {
@@ -118,7 +129,7 @@ final class LessonMedia {
 		$length = $end - $start + 1;
 		header( 'Content-Type: ' . self::TYPES[ pathinfo( $path, PATHINFO_EXTENSION ) ] );
 		header( 'Content-Length: ' . $length );
-		if ( $slot ) {
+		if ( $slot && 'vtt' !== pathinfo( $path, PATHINFO_EXTENSION ) ) {
 			header( 'Content-Disposition: attachment' );
 		}
 		if ( 'GET' === $_SERVER['REQUEST_METHOD'] ) {

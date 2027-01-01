@@ -47,7 +47,7 @@ add_filter( 'the_content', static function ( $content ) {
 				<button type="button" style="white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:44px" class="cl-lesson<?php echo $lesson['completed'] ? ' cl-done' : ''; ?>"
 					data-lesson="<?php echo (int) $lesson['id']; ?>" data-track="<?php echo (int) $access; ?>"
 					data-resume="<?php echo (int) $lesson['lastPositionSeconds']; ?>"
-					data-url="<?php echo esc_url( $lesson['videoUrl'] ?? '' ); ?>"
+					data-captions="<?php echo esc_attr( \Carmilla\Core\Academy\LessonMedia::captions( $lesson ) ); ?>" data-url="<?php echo esc_url( $lesson['videoUrl'] ?? '' ); ?>"
 					data-playable="<?php echo (int) ! empty( $lesson['videoUrl'] ); ?>" <?php disabled( empty( $lesson['videoUrl'] ) ); ?>>
 					<?php echo esc_html( $lesson['title'] ); ?>
 					<?php if ( $lesson['completed'] ) : ?>

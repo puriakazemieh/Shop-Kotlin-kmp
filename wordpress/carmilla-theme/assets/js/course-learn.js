@@ -92,7 +92,21 @@
 		if ( ! row || row.dataset.playable !== '1' || ! row.dataset.url ) { return; }
 		save( false );
 		current = row;
+		video.querySelectorAll( 'track' ).forEach( function ( track ) { track.remove(); } );
 		video.src = row.dataset.url;
+		var tracks = JSON.parse( row.dataset.captions || '{}' );
+		Object.keys( tracks ).forEach( function ( lang ) {
+			var url;
+			try { url = new URL( tracks[lang], location.href ); } catch ( error ) { return; }
+			if ( url.origin !== location.origin ) { return; }
+			var track = document.createElement( 'track' );
+			track.kind = 'captions';
+			track.srclang = lang;
+			track.label = lang.toUpperCase();
+			track.src = url.href;
+			track.default = ! video.querySelector( 'track' );
+			video.append( track );
+		} );
 		video.play().catch( function () {
 			if ( current === row ) { status.textContent = 'پخش شروع نشد. صفحه را تازه کنید.'; }
 		} );
