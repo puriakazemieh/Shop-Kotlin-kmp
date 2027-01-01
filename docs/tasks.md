@@ -888,7 +888,7 @@
 | DONE | P13-LMS-DATA-004 | AI | P04-WORDPRESS-GATE-037 | [P13-LMS-DATA-004](tasks/P13-LMS-DATA-004.md) · [شواهد](evidence/P13-LMS-DATA-004/summary.md) |
 | DONE | P13-LMS-SEC-005 | BOTH | P04-WORDPRESS-GATE-037 | [P13-LMS-SEC-005](tasks/P13-LMS-SEC-005.md) · [شواهد](evidence/P13-LMS-SEC-005/summary.md) |
 | AWAITING_MANUAL_QA | P13-LMS-CODE-006 | AI | P13-LMS-SEC-005 | [P13-LMS-CODE-006](tasks/P13-LMS-CODE-006.md) · [شواهد](evidence/P13-LMS-CODE-006/summary.md) |
-| AWAITING_MANUAL_QA | P13-LMS-CODE-007 | BOTH | P13-LMS-SEC-005 | [P13-LMS-CODE-007](tasks/P13-LMS-CODE-007.md) · [شواهد](evidence/P13-LMS-CODE-007/summary.md) |
+| DONE | P13-LMS-CODE-007 | BOTH | P13-LMS-SEC-005 | [P13-LMS-CODE-007](tasks/P13-LMS-CODE-007.md) · [شواهد](evidence/P13-LMS-CODE-007/summary.md) |
 | AWAITING_MANUAL_QA | P13-LMS-SEC-008 | BOTH | P13-LMS-SEC-005 | [P13-LMS-SEC-008](tasks/P13-LMS-SEC-008.md) · [شواهد](evidence/P13-LMS-SEC-008/summary.md) |
 | AWAITING_MANUAL_QA | P13-LMS-CODE-009 | AI | P13-LMS-SEC-005 | [P13-LMS-CODE-009](tasks/P13-LMS-CODE-009.md) · [شواهد](evidence/P13-LMS-CODE-009/summary.md) |
 | DONE | P13-LMS-PERF-CODE-029 | AI | P13-LMS-SEC-005 | [P13-LMS-PERF-CODE-029](tasks/P13-LMS-PERF-CODE-029.md) · [شواهد](evidence/P13-LMS-PERF-CODE-029/summary.md) |
@@ -2575,7 +2575,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | `P13-LMS-DATA-004` | AI | P0/HIGH | schema/migration برای Quiz،Question،Attempt،Certificate | versioning سؤال و attempt قابل بازتولید باشد |
 | [x] | [`P13-LMS-SEC-005`](evidence/P13-LMS-SEC-005/summary.md) | BOTH | P0/HIGH | نقش‌ها و capabilities مدرس/دانشجو/مدیر | deny-by-default و ماتریس RBAC/IDOR پاس شود |
 | [ ] | `P13-LMS-CODE-006` | AI | P0/HIGH | فهرست و جزئیات دوره در دو محصول و کلاینت مستقل | Theme-only و Plugin-only بدون اپ نیز دوره را نمایش دهند؛ feature غایب/غیرمجاز/خاموش از لینک مستقیم و API باز نشود. |
-| [ ] | `P13-LMS-CODE-007` | BOTH | P0/HIGH | enrollment و entitlement رایگان/پولی/دستی | refund/expiry/revoke دسترسی را واقعاً قطع کند |
+| [x] | `P13-LMS-CODE-007` | BOTH | P0/HIGH | enrollment و entitlement رایگان/پولی/دستی | refund/expiry/revoke دسترسی را واقعاً قطع کند |
 | [ ] | `P13-LMS-SEC-008` | BOTH | P0/HIGH | محافظت محتوای خصوصی و URL امضاشده کوتاه‌عمر | URL منقضی/کاربر دیگر/دوره دیگر رد شود |
 | [ ] | `P13-LMS-CODE-009` | AI | P0/HIGH | پخش/نمایش lesson با resume و completion policy | refresh، دو دستگاه و network interruption تست شود |
 | [x] | [`P13-LMS-PERF-CODE-029`](evidence/P13-LMS-PERF-CODE-029/summary.md) | AI | P2/MEDIUM | صفحه‌بندی اختیاری پرسش درس در افزونه | ۳۰ هزار دیدگاه، بدون حذف یا تکرار، ۱۰۰ مورد زیر ۲۰ میلی‌ثانیه SQL محلی |
