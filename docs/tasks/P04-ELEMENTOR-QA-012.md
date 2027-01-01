@@ -22,4 +22,5 @@
 ## Completion record
 
 - ۲۰۲۶-۱۲-۳۰ [آزمون ارتقا و برگشت و موانع](../evidence/P04-ELEMENTOR-QA-012/summary.md)
+- ۲۰۲۷/۰۱/۰۱ · [آزمون مجدد Pro 3.7.2 و محدودیت نسخه](../evidence/P04-ELEMENTOR-QA-012/summary.md)
 - Final status: BLOCKED

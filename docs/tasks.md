@@ -40,7 +40,7 @@
 - حق خرید، محتوای بسته و toggle جدا هستند؛ App Builder از هر دو میزبان مستقل عرضه و هدف‌های آن جداگانه مجاز می‌شوند.
 - DONEهای قبلی تاریخچه‌اند؛ انطباق جدید باید در کارت‌های جبرانی ثابت شود. به‌ویژه QA020 و ADR001 فاز چهار، شواهد ناقص/متناقض دارند و مجوز Gate جدید نیستند.
 - **سابقهٔ گیت‌ها تا ۳۰ دسامبر ۲۰۲۶:** گیت‌های P00، P02، P03، P04، P06، P07 A/B، P08 و P09 برای نسخه‌های بررسی‌شده `PASS` ثبت شده‌اند. وضعیت بازآزمایی فعلی P08 و P09 در ردیف‌های صف است. P01 در سطح baseline/routing بسته شده است. در P05، گیت Core/زرین‌پال `PASS` است و گیت‌های مستقل دیجی‌پی، اسنپ‌پی و SEP بازند. پذیرش P08 به RC وردپرس محدود است و Spring عملیاتی در P15 بررسی می‌شود. [تصمیم‌ها و محدودهٔ گیت‌ها](#acceptance) · [شواهد تطبیق](evidence/P10-PROGRAM-OPS-019/status-reconciliation-20261230.md)
-- **صف و انتشار** پس از [بازآزمایی فازهای ۰۰ تا ۱۰](evidence/AUDIT-00-10-DIST/summary.md) از ۵۴۳ کارت محصول، ۵۱۴ مورد `DONE`، ۱۶ مورد `BLOCKED` و ۱۳ مورد `AWAITING_MANUAL_QA` هستند. [۲۹ مورد باز](evidence/P10-PWA-A11Y-022/open.md) شامل پنج کارت Elementor و هر دو انتشار محدود و پایدار است. کارهای ممیزی جدا هستند. [گیت Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) روی نسخهٔ فعلی رد شد.
+- **صف و انتشار** پس از [بازآزمایی فازهای ۰۰ تا ۱۰](evidence/AUDIT-00-10-DIST/summary.md) و [تست محلی Pro در ۱ ژانویه](evidence/P04-ELEMENTOR-DISC-001/summary.md#pro372)، از ۵۴۳ کارت محصول، ۵۱۷ مورد `DONE`، ۱۳ مورد `BLOCKED` و ۱۳ مورد `AWAITING_MANUAL_QA` هستند. از [۲۹ مورد باز قبلی](evidence/P10-PWA-A11Y-022/open.md) سه کارت Elementor بسته شد. مگامنو و [گیت المنتور](evidence/P04-ELEMENTOR-QA-012/summary.md) بازند. کارهای ممیزی جدا هستند. [گیت Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) روی نسخهٔ فعلی رد شد.
 - [موجودی Android](evidence/P11-ANDROID-DISC-001/review.md) با تأیید پیشین مالک تطبیق یافت. وضعیت اجرای کارت‌های بعدی در جدول هر فاز ثبت می‌شود.
 - ترتیب فازها اولویت اجراست؛ dependencyهای شروع iOS/Desktop/LMS/Clinic به محصول نامرتبط وابسته نیستند. فروش هر ترکیب محصول/فیچر/backend/پلتفرم فقط پس از Gate همان ترکیب؛ fixture یا mock خروجی قابل فروش نیست.
 - P04 فقط kernel/میزبان/SKU و قرارداد آزمایشی Builder را آماده می‌کند. build واقعی Android/Web/PWA در P12 و تکمیل iOS/Desktop در P16/P17 است. Gate پایه P04 به آینده وابسته نمی‌شود.
@@ -3974,7 +3974,7 @@ npm run test:e2e:fake
 
 - [x] Shared Core در سورس و اسکریپت‌های ساخت دو ZIP وجود دارد.
 - [x] Theme، Bridge، REST controllerها، Woo adapter، capability UI و اسناد اولیه وجود دارند.
-- [x] [بازآزمایی ۳۲ جفت ZIP](evidence/P04-CI-CODE-043/summary.md) موفق بود. از ۱۲ کارت Elementor، هفت مورد تکمیل شده‌اند. [آزمون ویجت‌ها](evidence/AUDIT-P04-WIDGETS/summary.md)، [ماتریس سه میزبان](evidence/AUDIT-P04-ZIP/summary.md) و [مانع Pro](evidence/P04-ELEMENTOR-QA-012/summary.md). گیت [Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) فعلاً رد شده است.
+- [x] [بازآزمایی ۳۲ جفت ZIP](evidence/P04-CI-CODE-043/summary.md) موفق بود. از ۱۲ کارت Elementor، ۱۰ مورد تکمیل شده‌اند. [آزمون ویجت‌ها](evidence/AUDIT-P04-WIDGETS/summary.md)، [ماتریس سه میزبان](evidence/AUDIT-P04-ZIP/summary.md) و [آزمون Pro 3.7.2 و محدودیت‌ها](evidence/P04-ELEMENTOR-QA-012/summary.md). گیت [Plugin Check](evidence/AUDIT-P04-POLICY/summary.md) فعلاً رد شده است.
 
 ### نتیجهٔ پذیرش
 

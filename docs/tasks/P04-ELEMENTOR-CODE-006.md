@@ -23,4 +23,5 @@
 ## Completion record
 
 - [نتیجه و مانع اجرای کامل](../evidence/P04-ELEMENTOR-CODE-006/summary.md)
+- ۲۰۲۷/۰۱/۰۱ · [آزمون مجدد Pro 3.7.2 و محدودیت نسخه](../evidence/P04-ELEMENTOR-CODE-006/summary.md)
 - Final status: BLOCKED
