@@ -21,8 +21,8 @@
 | ۱۰ · انتشار محدود WordPress/PWA، Marketplace و Partner Pilot | [صف](#queue-10) | [معیارها](#criteria-10) | [سناریوها](#manual-10) | ۵ | ۱۹ |
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
-| ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۶ | ۱۴ |
-| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۵۳ | ۲۳ |
+| ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۲۰ | ۱۰ |
+| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۵۵ | ۲۱ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۳ | ۳۳ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۴ | ۲۱ |
@@ -920,7 +920,7 @@
 | Status | Task ID | Owner | Depends on | کارت |
 |---|---|---|---|---|
 | AWAITING_MANUAL_QA | P14-CLINIC-DISC-001 | HUMAN/EXTERNAL | P04-WORDPRESS-GATE-037, P05-PAYMENT-GATE-024, P06-MESSAGE-GATE-016, P07-SEED-GATE-026 | [P14-CLINIC-DISC-001](tasks/P14-CLINIC-DISC-001.md) · [شواهد](evidence/P14-CLINIC-DISC-001/summary.md) |
-| IN_REVIEW | P14-CLINIC-ADR-002 | BOTH | P04-ENTITLEMENT-DATA-039 | [P14-CLINIC-ADR-002](tasks/P14-CLINIC-ADR-002.md) · [شواهد](evidence/P14-CLINIC-ADR-002/summary.md) |
+| DONE | P14-CLINIC-ADR-002 | BOTH | P04-ENTITLEMENT-DATA-039 | [P14-CLINIC-ADR-002](tasks/P14-CLINIC-ADR-002.md) · [شواهد](evidence/P14-CLINIC-ADR-002/summary.md) |
 | BLOCKED | P14-CLINIC-PRIVACY-003 | HUMAN/EXTERNAL | P04-ENTITLEMENT-DATA-039 | [P14-CLINIC-PRIVACY-003](tasks/P14-CLINIC-PRIVACY-003.md) · [شواهد](evidence/P14-CLINIC-PRIVACY-003/summary.md) |
 | DONE | P14-CLINIC-SEC-004 | BOTH | P04-ENTITLEMENT-CODE-040 | [P14-CLINIC-SEC-004](tasks/P14-CLINIC-SEC-004.md) · [شواهد](evidence/P14-CLINIC-SEC-004/summary.md) |
 | DONE | P14-CLINIC-DATA-005 | AI | P14-CLINIC-SEC-004 | [P14-CLINIC-DATA-005](tasks/P14-CLINIC-DATA-005.md) · [شواهد](evidence/P14-CLINIC-DATA-005/summary.md) |
@@ -2647,7 +2647,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | انجام | Task ID | مجری | اولویت/ریسک | کار و خروجی | اعتبارسنجی |
 |---|---|---|---|---|---|
 | [ ] | `P14-CLINIC-DISC-001` | HUMAN/EXTERNAL | P0/HIGH | دامنه،کشور/بازار،non-goal و ادعاهای ممنوع | legal/clinical sign-off versioned |
-| [ ] | `P14-CLINIC-ADR-002` | BOTH | P0/HIGH | قرارداد قابلیت‌های جداگانه نوبت، مشاوره و داده خصوصی | خرید clinic.booking خرید psych یا پرونده بالینی را لازم نکند؛ شناسه legacy حفظ و migration alias صریح؛ سیاست public/private در هر دو host برابر. |
+| [x] | `P14-CLINIC-ADR-002` | BOTH | P0/HIGH | قرارداد قابلیت‌های جداگانه نوبت، مشاوره و داده خصوصی | خرید clinic.booking خرید psych یا پرونده بالینی را لازم نکند؛ شناسه legacy حفظ و migration alias صریح؛ سیاست public/private در هر دو host برابر. |
 | [ ] | `P14-CLINIC-PRIVACY-003` | HUMAN/EXTERNAL | P0/HIGH | DPIA/ارزیابی حریم خصوصی و consent matrix | purpose،lawful basis،withdrawal و evidence تعریف شود |
 | [x] | [`P14-CLINIC-SEC-004`](evidence/P14-CLINIC-SEC-004/summary.md) | BOTH | P0/HIGH | نقش/رابطه مراجع،مشاور،پذیرش،ناظر و مدیر | RBAC + relationship-based access + deny-by-default |
 | [x] | `P14-CLINIC-DATA-005` | AI | P0/HIGH | مدل نوبت‌دهی مشترک با حفظ هویت و تفکیک SKU | clean/upgrade و جابه‌جایی میزبان شناسه را حفظ کند؛ booking-only بدون جداول/endpointهای غیرمجاز دیگر قابل استفاده باشد. |

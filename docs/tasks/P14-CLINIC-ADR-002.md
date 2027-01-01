@@ -46,7 +46,7 @@ P14-CLINIC-ADR-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: IN_REVIEW
+- Status: DONE
 - Phase/Area/Type: P14 / CLINIC / ADR
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -108,10 +108,10 @@ P14-CLINIC-ADR-002
 - reviewer، تاریخ، نسخه سند/artifact و نتیجه PASS/FAIL/BLOCKED ثبت شود.
 
 ## Acceptance Criteria
-- [ ] خرید clinic.booking خرید psych یا پرونده بالینی را لازم نکند؛ شناسه legacy حفظ و migration alias صریح؛ سیاست public/private در هر دو host برابر.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خرید clinic.booking خرید psych یا پرونده بالینی را لازم نکند؛ شناسه legacy حفظ و migration alias صریح؛ سیاست public/private در هر دو host برابر.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -129,4 +129,5 @@ P14-CLINIC-ADR-002
 ## Completion record
 
 - ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P14-CLINIC-ADR-002/summary.md)
-- Final status: IN_REVIEW
+- ۲۰۲۷/۰۱/۰۱ · بازبینی Codex · مرز قابلیت، SKU، alias و برابری میزبان‌ها بررسی شد. [نتیجه](../evidence/P14-CLINIC-ADR-002/summary.md#review-20270101)
+- Final status: DONE
