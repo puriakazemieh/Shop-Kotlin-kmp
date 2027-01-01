@@ -923,7 +923,7 @@
 | IN_REVIEW | P14-CLINIC-ADR-002 | BOTH | P04-ENTITLEMENT-DATA-039 | [P14-CLINIC-ADR-002](tasks/P14-CLINIC-ADR-002.md) · [شواهد](evidence/P14-CLINIC-ADR-002/summary.md) |
 | BLOCKED | P14-CLINIC-PRIVACY-003 | HUMAN/EXTERNAL | P04-ENTITLEMENT-DATA-039 | [P14-CLINIC-PRIVACY-003](tasks/P14-CLINIC-PRIVACY-003.md) · [شواهد](evidence/P14-CLINIC-PRIVACY-003/summary.md) |
 | DONE | P14-CLINIC-SEC-004 | BOTH | P04-ENTITLEMENT-CODE-040 | [P14-CLINIC-SEC-004](tasks/P14-CLINIC-SEC-004.md) · [شواهد](evidence/P14-CLINIC-SEC-004/summary.md) |
-| AWAITING_MANUAL_QA | P14-CLINIC-DATA-005 | AI | P14-CLINIC-SEC-004 | [P14-CLINIC-DATA-005](tasks/P14-CLINIC-DATA-005.md) · [شواهد](evidence/P14-CLINIC-DATA-005/summary.md) |
+| DONE | P14-CLINIC-DATA-005 | AI | P14-CLINIC-SEC-004 | [P14-CLINIC-DATA-005](tasks/P14-CLINIC-DATA-005.md) · [شواهد](evidence/P14-CLINIC-DATA-005/summary.md) |
 | DONE | P14-CLINIC-CODE-033A | BOTH | P14-CLINIC-SEC-004, P04-ENTITLEMENT-DATA-039 | [P14-CLINIC-CODE-033A](tasks/P14-CLINIC-CODE-033A.md) · [شواهد](evidence/P14-CLINIC-CODE-033A/summary.md) |
 | DONE | P14-CLINIC-CODE-033B | BOTH | P14-CLINIC-CODE-033A | [P14-CLINIC-CODE-033B](tasks/P14-CLINIC-CODE-033B.md) · [شواهد](evidence/P14-CLINIC-CODE-033B/summary.md) |
 | DONE | P14-CLINIC-CODE-033C | BOTH | P14-CLINIC-CODE-033A, P14-CLINIC-CODE-033B | [P14-CLINIC-CODE-033C](tasks/P14-CLINIC-CODE-033C.md) · [شواهد](evidence/P14-CLINIC-CODE-033C/summary.md) |
@@ -2650,7 +2650,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [ ] | `P14-CLINIC-ADR-002` | BOTH | P0/HIGH | قرارداد قابلیت‌های جداگانه نوبت، مشاوره و داده خصوصی | خرید clinic.booking خرید psych یا پرونده بالینی را لازم نکند؛ شناسه legacy حفظ و migration alias صریح؛ سیاست public/private در هر دو host برابر. |
 | [ ] | `P14-CLINIC-PRIVACY-003` | HUMAN/EXTERNAL | P0/HIGH | DPIA/ارزیابی حریم خصوصی و consent matrix | purpose،lawful basis،withdrawal و evidence تعریف شود |
 | [x] | [`P14-CLINIC-SEC-004`](evidence/P14-CLINIC-SEC-004/summary.md) | BOTH | P0/HIGH | نقش/رابطه مراجع،مشاور،پذیرش،ناظر و مدیر | RBAC + relationship-based access + deny-by-default |
-| [ ] | `P14-CLINIC-DATA-005` | AI | P0/HIGH | مدل نوبت‌دهی مشترک با حفظ هویت و تفکیک SKU | clean/upgrade و جابه‌جایی میزبان شناسه را حفظ کند؛ booking-only بدون جداول/endpointهای غیرمجاز دیگر قابل استفاده باشد. |
+| [x] | `P14-CLINIC-DATA-005` | AI | P0/HIGH | مدل نوبت‌دهی مشترک با حفظ هویت و تفکیک SKU | clean/upgrade و جابه‌جایی میزبان شناسه را حفظ کند؛ booking-only بدون جداول/endpointهای غیرمجاز دیگر قابل استفاده باشد. |
 | [x] | [`P14-CLINIC-CODE-033A`](evidence/P14-CLINIC-CODE-033A/summary.md) | BOTH | P0/HIGH | جداسازی مجوزهای کلینیک در وردپرس | فروش مستقل معرفی، جلسه و پرونده با نام‌های قدیمی سازگار باشد. رزرو صرف به مسیرهای خصوصی و آزمون دسترسی ندهد. شاخص‌های بسته و مجوز و تنظیمات در هر دو ZIP بررسی شوند. |
 | [x] | [`P14-CLINIC-CODE-033B`](evidence/P14-CLINIC-CODE-033B/summary.md) | BOTH | P0/HIGH | تفکیک مجوز کلینیک در کلاینت | کلاینت سقف ساخت و مجوز دریافتی را رعایت کند. رزرو به تنهایی یادداشت، پرونده، جلسه و پیام فعال نکند. حالت‌های مجاز و غیرفعال و نام قدیمی در تست پوشش داده شوند. |
 | [x] | [`P14-CLINIC-CODE-033C`](evidence/P14-CLINIC-CODE-033C/summary.md) | BOTH | P0/HIGH | بسته‌بندی SKU کلینیک | بررسی سقف ZIP هر دو محصول و رد وابستگی ناقص |

@@ -22,3 +22,5 @@ theme 4 manifest, detail, HTML and POST OK
 plugin 4 manifest, detail, HTML and POST OK
 both 4 manifest, detail, HTML and POST OK
 ```
+
+[بازآزمون فاز ۱۴ در ۱ ژانویهٔ ۲۰۲۷](../P14-CLINIC-DATA-005/recheck-20270101/summary.md).

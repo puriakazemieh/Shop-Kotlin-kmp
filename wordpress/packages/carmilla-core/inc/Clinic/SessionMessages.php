@@ -1,6 +1,7 @@
 <?php
 namespace Carmilla\Core\Clinic;
 
+use Carmilla\Core\Entitlement\FeatureLifecycleService;
 use Carmilla\Core\Rest\RestInfrastructure;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,6 +13,10 @@ require_once __DIR__ . '/ClinicalStorage.php';
 if ( ! class_exists( __NAMESPACE__ . '\SessionMessages', false ) ) {
 final class SessionMessages {
 	public static function routes(): void {
+		if ( ! FeatureLifecycleService::is_in_artifact_ceiling( 'clinic.consultation' ) ) {
+			return;
+		}
+
 		$patient = '/api/clinic/therapists/(?P<id>\d+)';
 		$staff   = '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)';
 		$args    = [
