@@ -604,6 +604,38 @@ class RestInfrastructure {
         return null;
     }
 
+    private static function private_clinic_request( $request, string $method ): bool {
+        $route = strtolower( (string) $request->get_route() );
+        $prefix = '/' . self::NAMESPACE . '/api/';
+        if ( 0 === strpos( $route, $prefix ) ) {
+            $path = substr( $route, strlen( $prefix ) );
+            $private = preg_match( '~^(?:clinic|my-psych-tests|admin/(?:clinic|therapists|psych-tests|organizations/[^/]+/clinic-seats))(?:/|$)~', $path );
+            $catalog_write = ! in_array( strtoupper( $method ), [ 'GET', 'HEAD', 'OPTIONS' ], true )
+                && preg_match( '~^(?:psych-tests|therapists)(?:/|$)~', $path );
+            return $private || $catalog_write;
+        }
+        return false;
+    }
+
+    private static function record_clinic_access( $request, $result ): void {
+        if ( ! ( $request instanceof \WP_REST_Request ) || ! ( $result instanceof \WP_REST_Response )
+            || ! self::private_clinic_request( $request, $request->get_method() ) ) {
+            return;
+        }
+        // Never persist request paths, identifiers, bodies, headers or response text.
+        $event = [
+            'time'      => time(),
+            'operation' => in_array( $request->get_method(), [ 'GET', 'HEAD', 'OPTIONS' ], true ) ? 'read' : 'write',
+            'status'    => (int) $result->get_status(),
+        ];
+        // A bounded local diagnostic history. Durable collectors can subscribe separately.
+        $history = get_option( 'carmilla_clinic_audit', [] );
+        $history = is_array( $history ) ? array_slice( $history, -99 ) : [];
+        $history[] = $event;
+        update_option( 'carmilla_clinic_audit', $history, false );
+        do_action( 'carmilla_clinic_access', $event );
+    }
+
     /**
      * Enforce the manifest policy at the REST dispatch boundary.
      * Dispatches HTTP 403 FEATURE_DISABLED if the feature is inactive.
@@ -619,13 +651,7 @@ class RestInfrastructure {
         $method  = method_exists( $request, 'get_method' ) ? (string) $request->get_method() : '';
         // Require the server's TLS signal, never a client-supplied forwarding header.
         // Local CLI dispatch has no network transport. Keep public catalog reads available.
-        $route = strtolower( (string) $request->get_route() );
-        $prefix = '/' . self::NAMESPACE . '/api/';
-        if ( 'cli' !== PHP_SAPI && 0 === strpos( $route, $prefix ) ) {
-            $path = substr( $route, strlen( $prefix ) );
-            $private = preg_match( '~^(?:clinic|my-psych-tests|admin/(?:clinic|therapists|psych-tests|organizations/[^/]+/clinic-seats))(?:/|$)~', $path );
-            $catalog_write = ! in_array( strtoupper( $method ), [ 'GET', 'HEAD', 'OPTIONS' ], true )
-                && preg_match( '~^(?:psych-tests|therapists)(?:/|$)~', $path );
+        if ( 'cli' !== PHP_SAPI && self::private_clinic_request( $request, $method ) ) {
             // Some wp-config templates copy X-Forwarded-Proto to HTTPS for every peer.
             // On a proxied non-TLS port require an explicitly configured upstream address.
             $tls = is_ssl();
@@ -636,7 +662,7 @@ class RestInfrastructure {
                     && is_array( CARMILLA_TRUSTED_TLS_PROXIES )
                     && in_array( $peer, CARMILLA_TRUSTED_TLS_PROXIES, true );
             }
-            if ( ! $tls && ( $private || $catalog_write ) ) {
+            if ( ! $tls ) {
                 return new \WP_Error( 'CLINIC_HTTPS_REQUIRED', __( 'برای دسترسی به این بخش از HTTPS استفاده کنید.', 'carmilla' ), [ 'status' => 403 ] );
             }
         }
@@ -712,6 +738,7 @@ class RestInfrastructure {
      * Injects diagnostic provider headers into outgoing REST responses.
      */
     public static function add_provider_headers( $result, $server, $request ) {
+        self::record_clinic_access( $request, $result );
         if ( is_object( $result ) && method_exists( $result, 'header' ) ) {
             $mode = self::get_provider_mode();
             $result->header( 'X-Carmilla-Provider-Mode', $mode );

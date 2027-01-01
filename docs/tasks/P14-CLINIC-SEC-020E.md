@@ -1,6 +1,6 @@
 # P14-CLINIC-SEC-020E — آزمون پشتیبان، بازگردانی و خروجی کلینیک
 
-- Status: TODO
+- Status: READY
 - Depends on: P14-CLINIC-SEC-020D
 - Parent: P14-CLINIC-SEC-020
 - Size: M

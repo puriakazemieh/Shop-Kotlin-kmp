@@ -1,0 +1,4 @@
+plugin
+7 HTTP rotation and audit checks OK
+both
+7 HTTP rotation and audit checks OK

@@ -1,0 +1,14 @@
+theme
+HTTP guards and public lookup OK
+23 private messaging checks OK
+13 review checks OK
+plugin
+HTTP guards and public lookup OK
+23 private messaging checks OK
+13 review checks OK
+20 HTTP checks OK
+both
+HTTP guards and public lookup OK
+23 private messaging checks OK
+13 review checks OK
+20 HTTP checks OK
