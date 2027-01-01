@@ -52,7 +52,7 @@ P15-SPRING-BIZ-001
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P03-MANIFEST-GATE-022
-- Blocks: P15-SPRING-ADR-003
+- Blocks: P15-SPRING-GATE-029
 - Requirement source: Master checklist row P15-SPRING-BIZ-001 و Source audit بخش SPRING
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
 

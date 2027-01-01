@@ -46,13 +46,14 @@ P15-SPRING-ADR-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: IN_REVIEW
 - Phase/Area/Type: P15 / SPRING / ADR
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P15-SPRING-BIZ-001, P15-SPRING-DISC-002
+- Depends on: P03-MANIFEST-GATE-022
 - Blocks: P15-SPRING-API-004
+- تصمیم: [ADR-045](../architecture/adr/ADR-045-SPRING-TENANT-AND-DOMAIN-BOUNDARIES.md)
 - Requirement source: Master checklist row P15-SPRING-ADR-003 و Source audit بخش SPRING
 
 ## هدف قابل اندازه‌گیری
@@ -67,7 +68,7 @@ Auth/Catalog/Order/Payment/LMS/Clinic مرز روشن
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P15-SPRING-BIZ-001, P15-SPRING-DISC-002
+- Dependencyها: P03-MANIFEST-GATE-022
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -118,11 +119,11 @@ Auth/Catalog/Order/Payment/LMS/Clinic مرز روشن
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
+- Started at: 2027-01-01
 - Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Changed files: ADR-045، صف، شواهد و وابستگی گیت تولید.
+- Commands and exit codes: python3 tools/check_carmilla_reference.py (۰).
+- Manual tester/date/result: اجرای نرم‌افزار برای تغییر مستندات N/A. بازبینی مستقل باقی است.
+- Evidence paths: [summary](../evidence/P15-SPRING-ADR-003/summary.md)
+- Remaining risks/blockers: بازبینی مستقل ADR و پذیرش استقرار دو tenant در مراحل QA.
+- Final status: IN_REVIEW

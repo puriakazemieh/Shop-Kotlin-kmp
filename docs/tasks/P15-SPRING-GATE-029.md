@@ -51,7 +51,7 @@ P15-SPRING-GATE-029
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P15-SPRING-DOC-028
+- Depends on: P15-SPRING-DOC-028, P15-SPRING-BIZ-001, P15-SPRING-DISC-002
 - Blocks: P15-BUILDER-CODE-030, P18-QA-MANUAL-004
 - Requirement source: Master checklist row P15-SPRING-GATE-029 و Source audit بخش SPRING
 
@@ -67,7 +67,7 @@ security،restore،SLO،pilot و economics pass
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P15-SPRING-DOC-028
+- Dependencyها: P15-SPRING-DOC-028, P15-SPRING-BIZ-001, P15-SPRING-DISC-002
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

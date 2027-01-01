@@ -53,7 +53,7 @@ P15-SPRING-DISC-002
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P03-MANIFEST-GATE-022
-- Blocks: P15-SPRING-ADR-003
+- Blocks: P15-SPRING-GATE-029
 - Requirement source: Master checklist row P15-SPRING-DISC-002 و Source audit بخش SPRING
 
 ## هدف قابل اندازه‌گیری

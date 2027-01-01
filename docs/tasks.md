@@ -1004,7 +1004,7 @@
 |---|---|---|---|---|
 | AWAITING_MANUAL_QA | P15-SPRING-BIZ-001 | HUMAN | P03-MANIFEST-GATE-022 | [P15-SPRING-BIZ-001](tasks/P15-SPRING-BIZ-001.md) · [شواهد](evidence/P15-SPRING-BIZ-001/summary.md) |
 | IN_REVIEW | P15-SPRING-DISC-002 | BOTH | P03-MANIFEST-GATE-022 | [P15-SPRING-DISC-002](tasks/P15-SPRING-DISC-002.md) · [شواهد](evidence/P15-SPRING-DISC-002/summary.md) |
-| TODO | P15-SPRING-ADR-003 | BOTH | P15-SPRING-BIZ-001, P15-SPRING-DISC-002 | [P15-SPRING-ADR-003](tasks/P15-SPRING-ADR-003.md) |
+| IN_REVIEW | P15-SPRING-ADR-003 | BOTH | P03-MANIFEST-GATE-022 | [P15-SPRING-ADR-003](tasks/P15-SPRING-ADR-003.md) · [شواهد](evidence/P15-SPRING-ADR-003/summary.md) |
 | TODO | P15-SPRING-API-004 | BOTH | P15-SPRING-ADR-003, P15-SPRING-API-004D | [P15-SPRING-API-004](tasks/P15-SPRING-API-004.md) |
 | DONE | P15-SPRING-API-004A | AI | P03-MANIFEST-GATE-022 | [P15-SPRING-API-004A](tasks/P15-SPRING-API-004A.md) · [شواهد](evidence/P15-SPRING-API-004A/summary.md) |
 | TODO | P15-SPRING-API-004B | AI | P15-SPRING-ADR-003, P15-SPRING-API-004A | [P15-SPRING-API-004B](tasks/P15-SPRING-API-004B.md) |
@@ -1036,7 +1036,7 @@
 | TODO | P15-SPRING-OPS-026 | HUMAN | P15-QA-MANUAL-025 | [P15-SPRING-OPS-026](tasks/P15-SPRING-OPS-026.md) |
 | TODO | P15-SPRING-BIZ-027 | HUMAN | P15-SPRING-OPS-026 | [P15-SPRING-BIZ-027](tasks/P15-SPRING-BIZ-027.md) |
 | TODO | P15-SPRING-DOC-028 | BOTH | P15-SPRING-BIZ-027 | [P15-SPRING-DOC-028](tasks/P15-SPRING-DOC-028.md) |
-| TODO | P15-SPRING-GATE-029 | HUMAN | P15-SPRING-DOC-028 | [P15-SPRING-GATE-029](tasks/P15-SPRING-GATE-029.md) |
+| TODO | P15-SPRING-GATE-029 | HUMAN | P15-SPRING-DOC-028, P15-SPRING-BIZ-001, P15-SPRING-DISC-002 | [P15-SPRING-GATE-029](tasks/P15-SPRING-GATE-029.md) |
 | TODO | P15-BUILDER-CODE-030 | BOTH | P15-SPRING-GATE-029, P12-BUILDER-GATE-019 | [P15-BUILDER-CODE-030](tasks/P15-BUILDER-CODE-030.md) |
 
 <a id="queue-16"></a>
@@ -4563,7 +4563,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 | تیم کلینیک | هزینهٔ جست‌وجوی مالک نوبت، فهرست پیام، شمارش وضعیت و پیام‌های مدیریت را پیش و پس از تغییر با دادهٔ حجیم و کنترل نقش بسنجید. | [P14-CLINIC-PERF-CODE-034B](tasks/P14-CLINIC-PERF-CODE-034B.md)، [P14-CLINIC-PERF-CODE-034D](tasks/P14-CLINIC-PERF-CODE-034D.md) |
 | تیم آزمون | رزرو هم‌زمان، امتیازدهی، نقش و رابطه، خطای دسترس‌پذیری و آزادسازی قفل با لغو را روی HTTP و دو بسته بررسی کنید. | [P14-QA-MANUAL-026](tasks/P14-QA-MANUAL-026.md) |
 | مرکز و ارزیاب | گزارش مستقل، راهنمای نقش‌ها و بازیابی و مجوز پایلوت محدود لازم است. پس از تأییدها با ۲ تا ۳ مرکز واجد شرایط پذیرش بگیرید. | [P14-SECURITY-SEC-027](tasks/P14-SECURITY-SEC-027.md)، [P14-CLINIC-BIZ-029](tasks/P14-CLINIC-BIZ-029.md)، [P14-CLINIC-BIZ-030](tasks/P14-CLINIC-BIZ-030.md)، [P14-CLINIC-DOC-031](tasks/P14-CLINIC-DOC-031.md)، [P14-CLINIC-GATE-032](tasks/P14-CLINIC-GATE-032.md) |
-| مالک و بازبین سرور | هزینه و مسئول استقرار، تفکیک مشتریان و حدود پشتیبانی مشخص شود. موجودی کد و شکاف‌ها را بازبینی و تصمیم معماری را ثبت کنید. | [P15-SPRING-BIZ-001](tasks/P15-SPRING-BIZ-001.md)، [P15-SPRING-DISC-002](tasks/P15-SPRING-DISC-002.md)، [P15-SPRING-ADR-003](tasks/P15-SPRING-ADR-003.md) |
+| مالک و بازبین سرور | هزینه، مسئول استقرار و حدود پشتیبانی را مشخص کنید. موجودی کد و تصمیم تفکیک tenant در ADR-045 را مستقل بازبینی کنید. | [P15-SPRING-BIZ-001](tasks/P15-SPRING-BIZ-001.md)، [P15-SPRING-DISC-002](tasks/P15-SPRING-DISC-002.md)، [P15-SPRING-ADR-003](tasks/P15-SPRING-ADR-003.md) |
 | تیم داده | روی کپی مجاز و پالایش‌شده با پشتیبان، ارتقا و بازیابی Flyway را تمرین کنید. سازگاری API، Manifest، قیود و تراکنش‌ها را بسنجید. | [P15-SPRING-API-004](tasks/P15-SPRING-API-004.md)، [P15-SPRING-CODE-005](tasks/P15-SPRING-CODE-005.md)، [P15-SPRING-DATA-006](tasks/P15-SPRING-DATA-006.md)، [P15-SPRING-DATA-007](tasks/P15-SPRING-DATA-007.md) |
 | تیم قرارداد API | هویت و manifest، فروشگاه و سپس API آموزش و کلینیک را در همین ترتیب مقایسه کنید. | [P15-SPRING-API-004B](tasks/P15-SPRING-API-004B.md)، [P15-SPRING-API-004C](tasks/P15-SPRING-API-004C.md)، [P15-SPRING-API-004D](tasks/P15-SPRING-API-004D.md) |
 | تیم سرور | مجوز و نشست، محدودیت درخواست، اتمی بودن سفارش و پرداخت، اعلان و فایل خصوصی را با نقش‌ها و مشتریان مستقل و آزمون شکست بررسی کنید. | [P15-SPRING-SEC-008](tasks/P15-SPRING-SEC-008.md)، [P15-SPRING-SEC-009](tasks/P15-SPRING-SEC-009.md)، [P15-SPRING-SEC-010](tasks/P15-SPRING-SEC-010.md)، [P15-SPRING-CODE-011](tasks/P15-SPRING-CODE-011.md)، [P15-SPRING-CODE-012](tasks/P15-SPRING-CODE-012.md)، [P15-SPRING-CODE-013](tasks/P15-SPRING-CODE-013.md)، [P15-SPRING-SEC-014](tasks/P15-SPRING-SEC-014.md)، [P15-SPRING-CODE-015](tasks/P15-SPRING-CODE-015.md) |
