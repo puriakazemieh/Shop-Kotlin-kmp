@@ -1,0 +1,12 @@
+plugin
+20 draft, validation and scoring HTTP checks OK
+15 review checks OK
+8 HTTP registry checks OK
+theme
+20 draft, validation and scoring HTTP checks OK
+15 review checks OK
+8 HTTP registry checks OK
+both
+20 draft, validation and scoring HTTP checks OK
+15 review checks OK
+8 HTTP registry checks OK

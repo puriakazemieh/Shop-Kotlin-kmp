@@ -5,6 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Carmilla\Core\Clinic\ClinicalList;
+
+require_once __DIR__ . '/../Clinic/ClinicalList.php';
 require_once __DIR__ . '/QuestionnaireRegistry.php';
 require_once __DIR__ . '/QuestionnaireForm.php';
 
@@ -283,15 +286,15 @@ class PsychTestService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function raw_attempts( int $uid ): array {
-		$v = get_user_meta( $uid, 'cb_psych_attempts', true );
-		return is_array( $v ) ? array_values( $v ) : [];
+		return ( new ClinicalList( $uid, 'cb_psych_attempts' ) )->rows() ?? [];
 	}
 
 	/**
 	 * @param array<int, array<string, mixed>> $list
 	 */
-	private static function save_attempts( int $uid, array $list ): void {
-		update_user_meta( $uid, 'cb_psych_attempts', array_values( $list ) );
+	private static function save_attempts( int $uid, array $list, array $before ): bool {
+		$store = new ClinicalList( $uid, 'cb_psych_attempts' );
+		return $before === $store->rows() && $store->save( $list );
 	}
 
 	private static function next_attempt_id( int $uid ): int {
@@ -309,7 +312,11 @@ class PsychTestService {
 		if ( $uid < 1 ) {
 			return [];
 		}
-		$attempts = self::raw_attempts( $uid );
+		$attempts = ( new ClinicalList( $uid, 'cb_psych_attempts' ) )->rows();
+		if ( null === $attempts ) {
+			return [];
+		}
+		$original = $attempts;
 		$args = [ 'post_type' => 'cb_psychtest', 'post_status' => 'publish', 'numberposts' => 100 ];
 		if ( $only > 0 ) {
 			$args['include'] = [ $only ];
@@ -337,7 +344,9 @@ class PsychTestService {
 			}
 		}
 		if ( count( $known ) !== count( $attempts ) ) {
-			self::save_attempts( $uid, $attempts );
+			if ( ! self::save_attempts( $uid, $attempts, $original ) ) {
+				return [];
+			}
 		}
 		return array_map( [ self::class, 'attempt_dto' ], $attempts );
 	}
@@ -418,7 +427,7 @@ class PsychTestService {
 			}
 			$after = $before;
 			$after[ $index ]['draftAnswers'] = $answers;
-			if ( $before === $after || update_user_meta( $uid, 'cb_psych_attempts', wp_slash( $after ), $before ) ) {
+			if ( $before === $after || self::save_attempts( $uid, $after, $before ) ) {
 				return [ 'saved' => true ];
 			}
 		}
@@ -474,7 +483,7 @@ class PsychTestService {
 		}
 		$attempts[ $idx ]['completedAt'] = gmdate( 'c' );
 		$attempts[ $idx ]['totalScore']  = $score;
-		if ( ! update_user_meta( $uid, 'cb_psych_attempts', wp_slash( $attempts ), $before ) ) {
+		if ( ! self::save_attempts( $uid, $attempts, $before ) ) {
 			return new \WP_Error( 'CONFLICT', 'وضعیت آزمون تغییر کرده است.', [ 'status' => 409 ] );
 		}
 
@@ -503,7 +512,11 @@ class PsychTestService {
 			return new \WP_Error( 'FORBIDDEN', 'ابتدا این تست را خریداری کنید', [ 'status' => 403 ] );
 		}
 
-		$attempts = self::raw_attempts( $uid );
+		$attempts = ( new ClinicalList( $uid, 'cb_psych_attempts' ) )->rows();
+		if ( null === $attempts ) {
+			return new \WP_Error( 'CLINIC_STORAGE_UNAVAILABLE', 'پرونده در دسترس نیست.', [ 'status' => 503 ] );
+		}
+		$original = $attempts;
 		$idx      = null;
 		foreach ( $attempts as $i => $a ) {
 			if ( (int) ( $a['testId'] ?? 0 ) === $test_id && 'IN_PROGRESS' === ( $a['status'] ?? '' ) ) {
@@ -527,7 +540,9 @@ class PsychTestService {
 				'interpretation' => null,
 				'completedAt'    => null,
 			];
-			self::save_attempts( $uid, $attempts );
+			if ( ! self::save_attempts( $uid, $attempts, $original ) ) {
+				return new \WP_Error( 'CONFLICT', 'وضعیت آزمون تغییر کرده است.', [ 'status' => 409 ] );
+			}
 		}
 		$attempt_id = (int) ( $attempts[ $idx ?? ( count( $attempts ) - 1 ) ]['id'] );
 		$dto        = self::submit_attempt( $attempt_id, $uid, $answers );
@@ -666,7 +681,7 @@ class PsychTestService {
 			$next[ $index ]['interpretation'] = $text;
 			$next[ $index ]['reviewedBy'] = get_current_user_id();
 			$next[ $index ]['status'] = 'COMPLETED';
-			if ( update_user_meta( $owner, 'cb_psych_attempts', wp_slash( $next ), $rows ) ) {
+			if ( self::save_attempts( $owner, $next, $rows ) ) {
 				delete_user_meta( $owner, '_carmilla_psych_reviewer_' . get_current_blog_id() . '_' . $attempt_id, get_current_user_id() );
 				return true;
 			}

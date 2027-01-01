@@ -1,6 +1,6 @@
 # P14-CLINIC-SEC-020C — حفاظت داده‌های بالینی ذخیره شده در وردپرس
 
-- Status: TODO
+- Status: READY
 - Depends on: P14-CLINIC-SEC-020C3
 - Parent: P14-CLINIC-SEC-020
 - Size: L
