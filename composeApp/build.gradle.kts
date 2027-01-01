@@ -21,20 +21,28 @@ val desktopPackageName = desktopSku.map { sku ->
 
 val generateDesktopPackageConfig by tasks.registering {
     val selectedSku = desktopSku.orElse("")
+    val tenantId = providers.gradleProperty("desktopTenantId").map { id ->
+        require(id.matches(Regex("[A-Za-z0-9][A-Za-z0-9._-]*"))) { "Invalid desktopTenantId" }
+        require(desktopSku.isPresent) { "desktopTenantId requires desktopSku" }
+        id
+    }.orElse("")
     val outputDir = layout.buildDirectory.dir("generated/source/desktopPackageConfig/jvmMain/kotlin")
     inputs.property("desktopSku", selectedSku)
+    inputs.property("desktopTenantId", tenantId)
     outputs.dir(outputDir)
 
     doLast {
         val file = outputDir.get().file("com/kazemieh/shop/DesktopPackageConfig.kt").asFile
         file.parentFile.mkdirs()
         val skuLiteral = selectedSku.get().takeIf { it.isNotEmpty() }?.let { "\"$it\"" } ?: "null"
+        val tenantLiteral = tenantId.get().takeIf { it.isNotEmpty() }?.let { "\"$it\"" } ?: "null"
         file.writeText(
             """
             package com.kazemieh.shop
 
             internal object DesktopPackageConfig {
                 val sku: String? = $skuLiteral
+                val tenantId: String? = $tenantLiteral
             }
             """.trimIndent() + "\n"
         )

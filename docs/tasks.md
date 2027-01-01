@@ -25,7 +25,7 @@
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۵۳ | ۲۳ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۱ | ۳۰ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
-| ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۳ | ۲۲ |
+| ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۴ | ۲۱ |
 | ۱۸ · پذیرش نهایی استقلال بسته‌ها و چهار کلاینت | [صف](#queue-18) | [معیارها](#criteria-18) | [طبق کارت فاز](#queue-18) | ۰ | ۵ |
 
 <a id="queue"></a>
@@ -1079,7 +1079,7 @@
 | IN_REVIEW | P17-DESKTOP-ADR-003 | BOTH | P17-DESKTOP-BIZ-001 | [P17-DESKTOP-ADR-003](tasks/P17-DESKTOP-ADR-003.md) · [شواهد](evidence/P17-DESKTOP-ADR-003/summary.md) |
 | TODO | P17-DESKTOP-CODE-004 | AI | P17-DESKTOP-ADR-003, P17-DESKTOP-CODE-004C | [P17-DESKTOP-CODE-004](tasks/P17-DESKTOP-CODE-004.md) |
 | DONE | P17-DESKTOP-CODE-004A | AI | P17-DESKTOP-BIZ-001 | [P17-DESKTOP-CODE-004A](tasks/P17-DESKTOP-CODE-004A.md) · [شواهد](evidence/P17-DESKTOP-CODE-004A/summary.md) |
-| READY | P17-DESKTOP-CODE-004B | AI | P17-DESKTOP-CODE-004A | [P17-DESKTOP-CODE-004B](tasks/P17-DESKTOP-CODE-004B.md) |
+| DONE | P17-DESKTOP-CODE-004B | AI | P17-DESKTOP-CODE-004A | [P17-DESKTOP-CODE-004B](tasks/P17-DESKTOP-CODE-004B.md) · [شواهد](evidence/P17-DESKTOP-CODE-004B/summary.md) |
 | TODO | P17-DESKTOP-CODE-004C | AI | P17-DESKTOP-CODE-004B, P17-DESKTOP-DISC-002, P17-DESKTOP-ADR-003 | [P17-DESKTOP-CODE-004C](tasks/P17-DESKTOP-CODE-004C.md) |
 | TODO | P17-DESKTOP-SEC-005 | BOTH | P17-DESKTOP-CODE-004 | [P17-DESKTOP-SEC-005](tasks/P17-DESKTOP-SEC-005.md) |
 | TODO | P17-DESKTOP-CODE-006 | BOTH | P17-DESKTOP-SEC-005 | [P17-DESKTOP-CODE-006](tasks/P17-DESKTOP-CODE-006.md) |
@@ -4525,7 +4525,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 
 ## راهنمای پیگیری مالک و تیم در ۲۰۲۷/۰۱/۰۱
 
-این نمایه عکس لحظه‌ای از ۱۷۳ کارت فازها و یک ممیزی مستقل است. وضعیت جاری و وابستگی‌ها را در [صف](#queue) بخوانید. هر شناسه به کارت و معیارهای آن می‌رسد. تحویل ورودی مالک فقط مسیر اجرا را باز می‌کند. برای بستن کارت، نسخه، محیط، گام‌ها، نتیجهٔ واقعی و شواهد پالایش‌شده را ثبت و معیارهای همان کارت را بررسی کنید. کلید، هویت مشتری، دادهٔ سلامت و قرارداد خام در مخزن یا چت قرار نگیرد.
+این نمایه عکس لحظه‌ای از ۱۷۲ کارت فازها و یک ممیزی مستقل است. وضعیت جاری و وابستگی‌ها را در [صف](#queue) بخوانید. هر شناسه به کارت و معیارهای آن می‌رسد. تحویل ورودی مالک فقط مسیر اجرا را باز می‌کند. برای بستن کارت، نسخه، محیط، گام‌ها، نتیجهٔ واقعی و شواهد پالایش‌شده را ثبت و معیارهای همان کارت را بررسی کنید. کلید، هویت مشتری، دادهٔ سلامت و قرارداد خام در مخزن یا چت قرار نگیرد.
 
 | مسئول پیگیری | اقدام و مدرک لازم | کارت‌های مرتبط |
 |---|---|---|
@@ -4570,7 +4570,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 | مالک و انتشار | ۳ تا ۵ آزمایشگر TestFlight معرفی کنید. گزارش بازبینی، عرضه مرحله‌ای و امکان توقف لازم است. | [P16-IOS-BIZ-020](tasks/P16-IOS-BIZ-020.md)، [P16-IOS-OPS-021](tasks/P16-IOS-OPS-021.md)، [P16-IOS-GATE-022](tasks/P16-IOS-GATE-022.md) |
 | مالک و بازبین دسکتاپ | ADR کانال تحویل و سیاست پشتیبانی را بازبینی و متولی گواهی را تعیین کنید. نتیجهٔ مک و گام‌های لازم برای ویندوز و لینوکس بازبینی شوند. | [P17-DESKTOP-DISC-002](tasks/P17-DESKTOP-DISC-002.md)، [P17-DESKTOP-ADR-003](tasks/P17-DESKTOP-ADR-003.md)، [P17-DESKTOP-OPS-010](tasks/P17-DESKTOP-OPS-010.md) |
 | تیم دسکتاپ | بسته بومی دو backend، خزانه، بازگشت پرداخت، فایل و درس، به‌روزرسانی امضاشده، پایش و اتصال اپ‌ساز را در هر سیستم هدف بیازمایید. | [P17-DESKTOP-CODE-004](tasks/P17-DESKTOP-CODE-004.md)، [P17-DESKTOP-SEC-005](tasks/P17-DESKTOP-SEC-005.md)، [P17-DESKTOP-CODE-006](tasks/P17-DESKTOP-CODE-006.md)، [P17-DESKTOP-CODE-007](tasks/P17-DESKTOP-CODE-007.md)، [P17-DESKTOP-CODE-008](tasks/P17-DESKTOP-CODE-008.md)، [P17-DESKTOP-OPS-009](tasks/P17-DESKTOP-OPS-009.md)، [P17-DESKTOP-OPS-011](tasks/P17-DESKTOP-OPS-011.md)، [P17-OBSERVABILITY-CODE-012](tasks/P17-OBSERVABILITY-CODE-012.md)، [P17-BUILDER-CODE-020](tasks/P17-BUILDER-CODE-020.md)، [P17-DESKTOP-CODE-021](tasks/P17-DESKTOP-CODE-021.md) |
-| مهندسی دسکتاپ | نشست دو tenant و ماتریس بسته و backend را اثبات کنید. | [P17-DESKTOP-CODE-004B](tasks/P17-DESKTOP-CODE-004B.md)، [P17-DESKTOP-CODE-004C](tasks/P17-DESKTOP-CODE-004C.md) |
+| مهندسی دسکتاپ | ماتریس نصب بسته و اتصال به backendهای واقعی را با دو tenant اثبات کنید. | [P17-DESKTOP-CODE-004C](tasks/P17-DESKTOP-CODE-004C.md) |
 | آزمایشگاه و مالک | نصب، ارتقا، بازگشت، آفلاین، صفحه‌خوان، DPI، درگاه دانلود و پشتیبانی را بررسی کنید. پایلوت قراردادی ۱ تا ۳ مشتری و پذیرش ثبت شود. | [P17-QA-AUTO-013](tasks/P17-QA-AUTO-013.md)، [P17-QA-MANUAL-014](tasks/P17-QA-MANUAL-014.md)، [P17-QA-MANUAL-015](tasks/P17-QA-MANUAL-015.md)، [P17-DESKTOP-OPS-016](tasks/P17-DESKTOP-OPS-016.md)، [P17-DESKTOP-BIZ-017](tasks/P17-DESKTOP-BIZ-017.md)، [P17-DESKTOP-DOC-018](tasks/P17-DESKTOP-DOC-018.md)، [P17-DESKTOP-GATE-019](tasks/P17-DESKTOP-GATE-019.md) |
 | تیم پذیرش و مالک | پس از تکمیل پیش‌نیازها، هر دو بسته را مستقل با چهار بیلدر و هر چهار کلاینت را با Spring و سه حالت وردپرس بیازمایید. نسخه، مدرک هر ترکیب و تصمیم نهایی سه خانواده ثبت شود. | [P18-QA-AUTO-001](tasks/P18-QA-AUTO-001.md)، [P18-QA-MANUAL-002](tasks/P18-QA-MANUAL-002.md)، [P18-QA-MANUAL-003](tasks/P18-QA-MANUAL-003.md)، [P18-QA-MANUAL-004](tasks/P18-QA-MANUAL-004.md)، [P18-PRODUCT-GATE-005](tasks/P18-PRODUCT-GATE-005.md) |
 | تیم وردپرس، Spring و کلاینت | با صفحه‌بندی، تاریخچهٔ قدیمی قابل دسترس بماند. هر پیاده‌سازی و نتیجهٔ پذیرش با دادهٔ ساختگی ثبت شود. | [P14-CLINIC-PERF-CODE-034B05](tasks/P14-CLINIC-PERF-CODE-034B05.md) |

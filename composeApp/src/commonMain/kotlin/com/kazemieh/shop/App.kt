@@ -55,6 +55,7 @@ import com.kazemieh.config.capabilities.AssetUrlResolver
 import com.kazemieh.config.capabilities.BackendProfile
 import com.kazemieh.config.capabilities.BackendKind
 import com.kazemieh.config.capabilities.BootstrapProfiles
+import com.kazemieh.config.capabilities.ClientPlatform
 import com.kazemieh.config.capabilities.EndpointResolver
 import com.kazemieh.config.capabilities.FeatureManifestBootstrapCoordinator
 import com.kazemieh.config.capabilities.FeatureUseCaseGuard
@@ -200,11 +201,16 @@ fun initKoin(
     apiBaseUrlOverride: String? = null,
     telemetryClient: String = "web",
     androidBackend: String? = null,
+    desktopTenant: TenantConfig? = null,
     config: KoinAppDeclaration? = null
 ) {
     val startup = kotlin.time.TimeSource.Monotonic.markNow()
     val android = androidBackend?.let { androidProductConfig(sku, it) }
-    val spec = android?.spec ?: GeneratedProductSpecs.specs[sku] ?: throw IllegalStateException("Unknown SKU: $sku")
+    val selectedSpec = android?.spec ?: GeneratedProductSpecs.specs[sku] ?: throw IllegalStateException("Unknown SKU: $sku")
+    val spec = if (desktopTenant == null) selectedSpec else selectedSpec.copy(
+        platform = ClientPlatform.DESKTOP,
+        tenant = desktopTenant,
+    )
     
     val brand = com.kazemieh.designsystem.brand.BrandRegistry.byId(spec.branding.id)
     val validatedOverride = apiBaseUrlOverride?.let {
@@ -226,6 +232,7 @@ fun initKoin(
                 single<ProductBuildSpec> { spec }
                 single {
                     when {
+                        desktopTenant != null -> DistributionChannel.DESKTOP
                         android == null -> DistributionChannel.WEB
                         GeneratedProductSpecs.isPlayDistribution -> DistributionChannel.ANDROID_PLAY
                         else -> DistributionChannel.ANDROID_DIRECT
@@ -255,7 +262,8 @@ fun initKoin(
                 }
                 single {
                     val localConfig = android?.local ?: GeneratedProductSpecs.localConfigs[sku] ?: throw IllegalStateException("Unknown SKU local config: $sku")
-                    val source = LocalFeatureManifestSource(localConfig, ceiling = get())
+                    val local = if (desktopTenant == null) localConfig else localConfig.copy(tenantId = desktopTenant.id)
+                    val source = LocalFeatureManifestSource(local, ceiling = get())
                     source.resolveFor(get<ProductBuildSpec>().backendProfile.kind)
                 }
                 single<EffectiveFeatureStore> { DefaultEffectiveFeatureStore(get(), get()) }

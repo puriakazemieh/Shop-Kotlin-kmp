@@ -82,6 +82,7 @@ import com.kazemieh.domain.bundle.AdminBundleRepository
 import com.kazemieh.data.bundle.repository.AdminBundleRepositoryImpl
 import com.kazemieh.config.capabilities.FeatureUseCaseGuard
 import org.koin.dsl.module
+import org.koin.core.qualifier.named
 
 
 val dataModule = module {
@@ -201,7 +202,7 @@ val dataModule = module {
         PaymentDataSourceImpl(get())
     }
 
-    single { ProfileLocalDataSource(get()) }
+    single { ProfileLocalDataSource(getOrNull(named("session-profile")) ?: get()) }
 
     single<SupportRepository> {
         SupportRepositoryImpl(get())
