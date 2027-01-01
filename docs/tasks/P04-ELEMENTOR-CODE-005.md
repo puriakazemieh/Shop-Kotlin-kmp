@@ -1,6 +1,6 @@
 # P04-ELEMENTOR-CODE-005 — منوهای وردپرس
 
-- Status: BLOCKED
+- Status: DONE
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
 - Depends on: P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025
@@ -23,4 +23,5 @@
 ## Completion record
 
 - [نتیجه و مانع اجرای کامل](../evidence/P04-ELEMENTOR-CODE-005/summary.md)
-- Final status: BLOCKED
+- ۲۰۲۷/۰۱/۰۱ · [آزمون محلی نسخه ارسالی ۳.۷.۲](../evidence/P04-ELEMENTOR-CODE-005/summary.md#pro372) با مجوز تست مالک. تأیید نسخه‌های دیگر یا عرضه تجاری خارج از این نتیجه است.
+- Final status: DONE

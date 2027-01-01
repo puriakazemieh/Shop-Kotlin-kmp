@@ -801,7 +801,7 @@
 | DONE | P04-ELEMENTOR-ADR-002 | AI | AUDIT-WEB-DIST, P04-WPTHEME-CODE-025 | [P04-ELEMENTOR-ADR-002](tasks/P04-ELEMENTOR-ADR-002.md) · [شواهد](evidence/P04-ELEMENTOR-ADR-002/summary.md) |
 | DONE | P04-ELEMENTOR-CODE-003 | AI | P04-ELEMENTOR-ADR-002 | [P04-ELEMENTOR-CODE-003](tasks/P04-ELEMENTOR-CODE-003.md) · [شواهد](evidence/P04-ELEMENTOR-CODE-003/summary.md) |
 | DONE | P04-ELEMENTOR-CODE-004 | AI | P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025 | [P04-ELEMENTOR-CODE-004](tasks/P04-ELEMENTOR-CODE-004.md) · [شواهد](evidence/P04-ELEMENTOR-CODE-004/summary.md) |
-| BLOCKED | P04-ELEMENTOR-CODE-005 | AI | P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025 | [P04-ELEMENTOR-CODE-005](tasks/P04-ELEMENTOR-CODE-005.md) · [شواهد](evidence/P04-ELEMENTOR-CODE-005/summary.md) |
+| DONE | P04-ELEMENTOR-CODE-005 | AI | P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025 | [P04-ELEMENTOR-CODE-005](tasks/P04-ELEMENTOR-CODE-005.md) · [شواهد](evidence/P04-ELEMENTOR-CODE-005/summary.md) |
 | BLOCKED | P04-ELEMENTOR-CODE-006 | AI | P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025 | [P04-ELEMENTOR-CODE-006](tasks/P04-ELEMENTOR-CODE-006.md) · [شواهد](evidence/P04-ELEMENTOR-CODE-006/summary.md) |
 | DONE | P04-ELEMENTOR-CODE-007 | AI | P04-ELEMENTOR-CODE-003 | [P04-ELEMENTOR-CODE-007](tasks/P04-ELEMENTOR-CODE-007.md) · [شواهد](evidence/P04-ELEMENTOR-CODE-007/summary.md) |
 | DONE | P04-ELEMENTOR-CODE-008 | AI | P04-ELEMENTOR-CODE-003 | [P04-ELEMENTOR-CODE-008](tasks/P04-ELEMENTOR-CODE-008.md) · [شواهد](evidence/P04-ELEMENTOR-CODE-008/summary.md) |
@@ -2005,7 +2005,7 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 | [x] | `P04-ELEMENTOR-ADR-002` | قرارداد معماری و همگام‌سازی | [DONE](evidence/P04-ELEMENTOR-ADR-002/summary.md) |
 | [x] | `P04-ELEMENTOR-CODE-003` | adapter مستقل | [DONE](evidence/P04-ELEMENTOR-CODE-003/summary.md) |
 | [x] | `P04-ELEMENTOR-CODE-004` | مکان‌های هدر و فوتر | [DONE](evidence/P04-ELEMENTOR-CODE-004/summary.md) |
-| [ ] | `P04-ELEMENTOR-CODE-005` | منوهای وردپرس | [BLOCKED](evidence/P04-ELEMENTOR-CODE-005/summary.md) |
+| [x] | `P04-ELEMENTOR-CODE-005` | منوهای وردپرس | [DONE](evidence/P04-ELEMENTOR-CODE-005/summary.md) |
 | [ ] | `P04-ELEMENTOR-CODE-006` | مگامنو | [BLOCKED](evidence/P04-ELEMENTOR-CODE-006/summary.md) |
 | [x] | `P04-ELEMENTOR-CODE-007` | ویجت‌های پایه سایت | [DONE](evidence/P04-ELEMENTOR-CODE-007/summary.md) |
 | [x] | `P04-ELEMENTOR-CODE-008` | ویجت‌های فروشگاه | [DONE](evidence/P04-ELEMENTOR-CODE-008/summary.md) |
