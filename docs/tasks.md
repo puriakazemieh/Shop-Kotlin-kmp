@@ -22,7 +22,7 @@
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۶ | ۱۴ |
-| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۳۷ | ۲۷ |
+| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۳۸ | ۲۶ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۱ | ۳۰ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۲ | ۲۰ |
@@ -968,7 +968,7 @@
 | TODO | P14-CLINIC-PRIVACY-021 | BOTH | P14-CLINIC-SEC-020 | [P14-CLINIC-PRIVACY-021](tasks/P14-CLINIC-PRIVACY-021.md) |
 | TODO | P14-CLINIC-OPS-022 | BOTH | P14-CLINIC-PRIVACY-021 | [P14-CLINIC-OPS-022](tasks/P14-CLINIC-OPS-022.md) |
 | DONE | P14-CLINIC-DATA-023 | AI | P07-SEED-DATA-013, P07-SEED-DATA-014 | [P14-CLINIC-DATA-023](tasks/P14-CLINIC-DATA-023.md) · [شواهد](evidence/P14-CLINIC-DATA-023/summary.md) |
-| TODO | P14-CLINIC-PERF-CODE-034A | AI | P14-CLINIC-DATA-023 | [P14-CLINIC-PERF-CODE-034A](tasks/P14-CLINIC-PERF-CODE-034A.md) |
+| DONE | P14-CLINIC-PERF-CODE-034A | AI | P14-CLINIC-DATA-023 | [P14-CLINIC-PERF-CODE-034A](tasks/P14-CLINIC-PERF-CODE-034A.md) · [شواهد](evidence/P14-CLINIC-PERF-CODE-034A/summary.md) |
 | TODO | P14-CLINIC-PERF-CODE-034B | AI | P14-CLINIC-PERF-CODE-034A | [P14-CLINIC-PERF-CODE-034B](tasks/P14-CLINIC-PERF-CODE-034B.md) |
 | TODO | P14-CLINIC-PERF-CODE-034C | AI | P14-CLINIC-PERF-CODE-034B | [P14-CLINIC-PERF-CODE-034C](tasks/P14-CLINIC-PERF-CODE-034C.md) |
 | TODO | P14-CLINIC-PERF-CODE-034D | AI | P14-CLINIC-PERF-CODE-034C | [P14-CLINIC-PERF-CODE-034D](tasks/P14-CLINIC-PERF-CODE-034D.md) |
@@ -4510,7 +4510,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 
 ## راهنمای پیگیری مالک و تیم در ۲۰۲۷/۰۱/۰۱
 
-این نمایه عکس لحظه‌ای از ۱۷۵ کارت فازها و یک ممیزی مستقل است. وضعیت جاری و وابستگی‌ها را در [صف](#queue) بخوانید. هر شناسه به کارت و معیارهای آن می‌رسد. تحویل ورودی مالک فقط مسیر اجرا را باز می‌کند. برای بستن کارت، نسخه، محیط، گام‌ها، نتیجهٔ واقعی و شواهد پالایش‌شده را ثبت و معیارهای همان کارت را بررسی کنید. کلید، هویت مشتری، دادهٔ سلامت و قرارداد خام در مخزن یا چت قرار نگیرد.
+این نمایه عکس لحظه‌ای از ۱۷۴ کارت فازها و یک ممیزی مستقل است. وضعیت جاری و وابستگی‌ها را در [صف](#queue) بخوانید. هر شناسه به کارت و معیارهای آن می‌رسد. تحویل ورودی مالک فقط مسیر اجرا را باز می‌کند. برای بستن کارت، نسخه، محیط، گام‌ها، نتیجهٔ واقعی و شواهد پالایش‌شده را ثبت و معیارهای همان کارت را بررسی کنید. کلید، هویت مشتری، دادهٔ سلامت و قرارداد خام در مخزن یا چت قرار نگیرد.
 
 | مسئول پیگیری | اقدام و مدرک لازم | کارت‌های مرتبط |
 |---|---|---|
@@ -4540,7 +4540,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 | مالک، حقوقی و بالینی | کشور، حدود خدمت، جدایی رزرو از مشاوره، رضایت و ارزیابی اثر حریم خصوصی، اعتبار تفسیر، متن بحران و مسیر ارجاع را برای هر نقش تصویب کنید. | [P14-CLINIC-DISC-001](tasks/P14-CLINIC-DISC-001.md)، [P14-CLINIC-ADR-002](tasks/P14-CLINIC-ADR-002.md)، [P14-CLINIC-PRIVACY-003](tasks/P14-CLINIC-PRIVACY-003.md)، [P14-PSYCH-CODE-015](tasks/P14-PSYCH-CODE-015.md)، [P14-CLINIC-SAFETY-018](tasks/P14-CLINIC-SAFETY-018.md)، [P14-CLINIC-REVIEW-028](tasks/P14-CLINIC-REVIEW-028.md) |
 | مرکز و تیم | سرویس جلسه و اسکنر مجاز را در آزمایشگاه معرفی کنید. جداسازی رزرو و پرونده، رد فایل هنگام قطع اسکنر، انقضا، حذف خودکار و لغو نشست را با داده ساختگی نشان دهید. | [P14-CLINIC-DATA-005](tasks/P14-CLINIC-DATA-005.md)، [P14-CLINIC-CODE-010](tasks/P14-CLINIC-CODE-010.md)، [P14-CLINIC-SEC-011](tasks/P14-CLINIC-SEC-011.md)، [P14-CLINIC-CODE-033](tasks/P14-CLINIC-CODE-033.md) |
 | متولی داده | سیاست نگهداری و منع حذف قانونی را ثبت کنید. با داده ساختگی چرخش کلید، خروجی، اصلاح، حذف از چرخهٔ پشتیبان و تمرین رخداد را مستند کنید. | [P14-CLINIC-SEC-020](tasks/P14-CLINIC-SEC-020.md)، [P14-CLINIC-PRIVACY-021](tasks/P14-CLINIC-PRIVACY-021.md)، [P14-CLINIC-OPS-022](tasks/P14-CLINIC-OPS-022.md) |
-| تیم کلینیک | هزینهٔ جست‌وجوی مالک نوبت، فهرست پیام، شمارش وضعیت و پیام‌های مدیریت را پیش و پس از تغییر با دادهٔ حجیم و کنترل نقش بسنجید. | [P14-CLINIC-PERF-CODE-034A](tasks/P14-CLINIC-PERF-CODE-034A.md)، [P14-CLINIC-PERF-CODE-034B](tasks/P14-CLINIC-PERF-CODE-034B.md)، [P14-CLINIC-PERF-CODE-034C](tasks/P14-CLINIC-PERF-CODE-034C.md)، [P14-CLINIC-PERF-CODE-034D](tasks/P14-CLINIC-PERF-CODE-034D.md) |
+| تیم کلینیک | هزینهٔ جست‌وجوی مالک نوبت، فهرست پیام، شمارش وضعیت و پیام‌های مدیریت را پیش و پس از تغییر با دادهٔ حجیم و کنترل نقش بسنجید. | [P14-CLINIC-PERF-CODE-034B](tasks/P14-CLINIC-PERF-CODE-034B.md)، [P14-CLINIC-PERF-CODE-034C](tasks/P14-CLINIC-PERF-CODE-034C.md)، [P14-CLINIC-PERF-CODE-034D](tasks/P14-CLINIC-PERF-CODE-034D.md) |
 | تیم آزمون | رزرو هم‌زمان، امتیازدهی، نقش و رابطه، خطای دسترس‌پذیری و آزادسازی قفل با لغو را روی HTTP و دو بسته بررسی کنید. | [P14-QA-AUTO-024](tasks/P14-QA-AUTO-024.md)، [P14-QA-AUTO-025](tasks/P14-QA-AUTO-025.md)، [P14-CLINIC-QA-025A](tasks/P14-CLINIC-QA-025A.md)، [P14-CLINIC-QA-025B](tasks/P14-CLINIC-QA-025B.md)، [P14-QA-MANUAL-026](tasks/P14-QA-MANUAL-026.md) |
 | مرکز و ارزیاب | گزارش مستقل، راهنمای نقش‌ها و بازیابی و مجوز پایلوت محدود لازم است. پس از تأییدها با ۲ تا ۳ مرکز واجد شرایط پذیرش بگیرید. | [P14-SECURITY-SEC-027](tasks/P14-SECURITY-SEC-027.md)، [P14-CLINIC-BIZ-029](tasks/P14-CLINIC-BIZ-029.md)، [P14-CLINIC-BIZ-030](tasks/P14-CLINIC-BIZ-030.md)، [P14-CLINIC-DOC-031](tasks/P14-CLINIC-DOC-031.md)، [P14-CLINIC-GATE-032](tasks/P14-CLINIC-GATE-032.md) |
 | مالک و بازبین سرور | هزینه و مسئول استقرار، تفکیک مشتریان و حدود پشتیبانی مشخص شود. موجودی کد و شکاف‌ها را بازبینی و تصمیم معماری را ثبت کنید. | [P15-SPRING-BIZ-001](tasks/P15-SPRING-BIZ-001.md)، [P15-SPRING-DISC-002](tasks/P15-SPRING-DISC-002.md)، [P15-SPRING-ADR-003](tasks/P15-SPRING-ADR-003.md) |
