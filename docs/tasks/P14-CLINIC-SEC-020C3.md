@@ -1,6 +1,6 @@
 # P14-CLINIC-SEC-020C3 — نتایج آزمون
 
-- Status: TODO
+- Status: READY
 - Depends on: P14-CLINIC-SEC-020C2
 - Parent: P14-CLINIC-SEC-020C
 - Size: M
