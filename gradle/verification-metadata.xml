@@ -7115,5 +7115,13 @@
             <sha256 value="97ba20c9eaf66f5dd00c787b817b39992838155f96065e6629d08e18633ff55f" origin="Official Google Maven SHA-256 for Android lint CI"/>
          </artifact>
       </component>
+      <component group="com.android.tools" name="r8" version="8.13.19">
+         <artifact name="r8-8.13.19.jar">
+            <sha256 value="7712edbae6a71f35937ffc1bd5f4c202919ef2a5e58d3c3544015a868a3cf457" origin="Google Maven"/>
+         </artifact>
+         <artifact name="r8-8.13.19.pom">
+            <sha256 value="6ea9ab122d76ba94acd4c061391d93272f646fd36474786de0665e19939effc3" origin="Google Maven"/>
+         </artifact>
+      </component>
    </components>
 </verification-metadata>

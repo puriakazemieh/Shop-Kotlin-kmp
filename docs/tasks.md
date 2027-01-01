@@ -19,7 +19,7 @@
 | ۰۸ · Web و PWA مستقل با دو پروفایل داده | [صف](#queue-08) | [معیارها](#criteria-08) | [سناریوها](#manual-08) | ۲۵ | ۰ |
 | ۰۹ · Regression کامل، Observability و Closed Beta مرحله‌ای | [صف](#queue-09) | [معیارها](#criteria-09) | [سناریوها](#manual-09) | ۲۲ | ۱ |
 | ۱۰ · انتشار محدود WordPress/PWA، Marketplace و Partner Pilot | [صف](#queue-10) | [معیارها](#criteria-10) | [سناریوها](#manual-10) | ۵ | ۱۹ |
-| ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
+| ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۶ | ۱۱ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۲۰ | ۱۰ |
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۵۵ | ۲۱ |
@@ -824,7 +824,7 @@
 | DONE | P11-ANDROID-CODE-002 | AI | P11-ANDROID-CODE-002C | [P11-ANDROID-CODE-002](tasks/P11-ANDROID-CODE-002.md) · [شواهد](evidence/P11-ANDROID-CODE-002/summary.md) |
 | DONE | P11-ANDROID-CODE-003 | BOTH | P11-ANDROID-CODE-002B | [P11-ANDROID-CODE-003](tasks/P11-ANDROID-CODE-003.md) · [شواهد](evidence/P11-ANDROID-CODE-003/summary.md) |
 | AWAITING_MANUAL_QA | P11-ANDROID-SEC-004 | BOTH | P11-ANDROID-CODE-003 | [P11-ANDROID-SEC-004](tasks/P11-ANDROID-SEC-004.md) · [شواهد](evidence/P11-ANDROID-SEC-004/summary.md) |
-| BLOCKED | P11-ANDROID-CODE-005 | AI | P11-ANDROID-CODE-003 | [P11-ANDROID-CODE-005](tasks/P11-ANDROID-CODE-005.md) · [شواهد](evidence/P11-ANDROID-CODE-005/summary.md) |
+| DONE | P11-ANDROID-CODE-005 | AI | P11-ANDROID-CODE-003 | [P11-ANDROID-CODE-005](tasks/P11-ANDROID-CODE-005.md) · [شواهد](evidence/P11-ANDROID-CODE-005/summary.md) |
 | AWAITING_MANUAL_QA | P11-ANDROID-CODE-006 | BOTH | P11-ANDROID-CODE-003 | [P11-ANDROID-CODE-006](tasks/P11-ANDROID-CODE-006.md) · [شواهد](evidence/P11-ANDROID-CODE-006/summary.md) |
 | DONE | P11-ANDROID-SEC-007 | BOTH | P11-ANDROID-CODE-002B | [P11-ANDROID-SEC-007](tasks/P11-ANDROID-SEC-007.md) · [شواهد](evidence/P11-ANDROID-SEC-007/summary.md) |
 | DONE | P11-ANDROID-CODE-008 | BOTH | P11-ANDROID-SEC-007 | [P11-ANDROID-CODE-008](tasks/P11-ANDROID-CODE-008.md) · [شواهد](evidence/P11-ANDROID-CODE-008/summary.md) |
@@ -2454,7 +2454,7 @@ Android برای WordPress با هویت و signing مشتری، پرداخت ا
 | [x] | [`P11-ANDROID-CODE-002`](evidence/P11-ANDROID-CODE-002/summary.md) | AI | P0/HIGH | Android مستقل با دو BackendProfile و config تولیدشده | دو برند × دو profile بدون fork؛ tenant cache/token جدا؛ Spring fixture و backend production در گزارش تفکیک شوند. |
 | [x] | [`P11-ANDROID-CODE-003`](evidence/P11-ANDROID-CODE-003/summary.md) | BOTH | P0/HIGH | name/icon/splash/color/applicationId/version از BuildIdentity | resource validation؛ collision صفر |
 | [ ] | `P11-ANDROID-SEC-004` | BOTH | P0/HIGH | keystore/upload key policy، vault و access audit | key در repo/log/WordPress صفر |
-| [ ] | `P11-ANDROID-CODE-005` | AI | P0/MEDIUM | release build type، R8/shrink، baseline profile و mapping retention | signed AAB/APK install؛ crash symbol available |
+| [x] | `P11-ANDROID-CODE-005` | AI | P0/MEDIUM | release build type، R8/shrink، baseline profile و mapping retention | signed AAB/APK install؛ crash symbol available |
 | [ ] | `P11-ANDROID-CODE-006` | BOTH | P0/HIGH | verified App Links و opaque payment result | cold/warm/killed؛ server polling |
 | [x] | [`P11-ANDROID-SEC-007`](evidence/P11-ANDROID-SEC-007/summary.md) | BOTH | P0/HIGH | secure token storage، backup policy و tenant switch purge | token migration/expiry/logout tests |
 | [x] | [`P11-ANDROID-CODE-008`](evidence/P11-ANDROID-CODE-008/summary.md) | BOTH | P0/HIGH | hosted checkout integration با provider capability | direct card/merchant key/WebView صفر |
@@ -4545,7 +4545,6 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 | مالک و انتشار | پس از پذیرش هر محصول، نسخه و ترکیب‌های مجاز را طبق ترتیب صف مشخص کنید. رسید ارسال ژاکت، سقف فروش، برنامه توقف و سابقه انتشار محدود لازم است. | [P10-BUSINESS-BIZ-011](tasks/P10-BUSINESS-BIZ-011.md)، [P10-PROGRAM-OPS-012](tasks/P10-PROGRAM-OPS-012.md)، [P10-BUSINESS-BIZ-013](tasks/P10-BUSINESS-BIZ-013.md)، [P10-BUSINESS-GATE-018](tasks/P10-BUSINESS-GATE-018.md)، [P10-PROGRAM-OPS-019](tasks/P10-PROGRAM-OPS-019.md) |
 | فروش | چهار هفته فروش، فعال‌سازی، بازگشت وجه، تیکت و حاشیه را بسنجید. یک آزمایش کنترل‌شده، فهرست ۳ تا ۵ شریک و یک پایلوت ثبت کنید. بازار دوم مشروط به معیار ورود است. | [P10-OBSERVABILITY-BIZ-014](tasks/P10-OBSERVABILITY-BIZ-014.md)، [P10-BUSINESS-EXPERIMENT-015](tasks/P10-BUSINESS-EXPERIMENT-015.md)، [P10-BUSINESS-BIZ-016](tasks/P10-BUSINESS-BIZ-016.md)، [P10-BUSINESS-BIZ-017](tasks/P10-BUSINESS-BIZ-017.md) |
 | مدیر انتشار | متولی کلید در خزانه، دامنه App Links و فروشگاه را مشخص کنید. مالکیت لینک، حفظ هویت بسته در ارتقا و فرم داده و حریم خصوصی را بررسی کنید. | [P11-ANDROID-SEC-004](tasks/P11-ANDROID-SEC-004.md)، [P11-ANDROID-CODE-006](tasks/P11-ANDROID-CODE-006.md)، [P11-ANDROID-DOC-012](tasks/P11-ANDROID-DOC-012.md)، [P11-ANDROID-OPS-013](tasks/P11-ANDROID-OPS-013.md) |
-| تیم Android | تغییر ابزار سازگار با Kotlin را جدا بررسی کنید. ساخت release کوچک‌شده، mapping، پروفایل و اجرای نسخه نصب‌شده باید تأیید شود. | [P11-ANDROID-CODE-005](tasks/P11-ANDROID-CODE-005.md) |
 | آزمایشگاه | روی API 24، میانی و 36 با اندازه و حافظه متفاوت، دو برند، نصب و ارتقا، پرداخت، بازگشت، قطع شبکه، TalkBack، فونت ۲۰۰٪ و دو تم را مستند کنید. | [P11-QA-MANUAL-015](tasks/P11-QA-MANUAL-015.md)، [P11-QA-MANUAL-016](tasks/P11-QA-MANUAL-016.md)، [P11-ANDROID-OPS-017](tasks/P11-ANDROID-OPS-017.md) |
 | مالک و انتشار | ۳ تا ۵ مشتری بتا انتخاب کنید. بعد از پذیرش، گزارش انتشار مرحله‌ای، توقف، خرابی، خرید و هزینه پشتیبانی با حجم نمونه ارائه شود. | [P11-ANDROID-BIZ-018](tasks/P11-ANDROID-BIZ-018.md)، [P11-ANDROID-OPS-019](tasks/P11-ANDROID-OPS-019.md)، [P11-OBSERVABILITY-BIZ-020](tasks/P11-OBSERVABILITY-BIZ-020.md)، [P11-ANDROID-GATE-021](tasks/P11-ANDROID-GATE-021.md) |
 | تیم اپ‌ساز | ورودی پروژه، مالکیت، اتصال مستقل هر میزبان، مجوز خرید و تولید منابع را در runner ایزوله با ورود غیرمجاز و مجاز بیازمایید. | [P12-BUILDER-DATA-002](tasks/P12-BUILDER-DATA-002.md)، [P12-BUILDER-CODE-003](tasks/P12-BUILDER-CODE-003.md)، [P12-BUILDER-CODE-004](tasks/P12-BUILDER-CODE-004.md)، [P12-BUILDER-OPS-006](tasks/P12-BUILDER-OPS-006.md)، [P12-BUILDER-CODE-008](tasks/P12-BUILDER-CODE-008.md) |

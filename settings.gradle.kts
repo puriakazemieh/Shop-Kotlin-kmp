@@ -2,6 +2,14 @@ rootProject.name = "kmp-shop"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
+    if (providers.gradleProperty("androidOptimizeRelease").orNull == "true") {
+        buildscript {
+            repositories {
+                google { content { includeModule("com.android.tools", "r8") } }
+            }
+            dependencies { classpath("com.android.tools:r8:8.13.19") }
+        }
+    }
     includeBuild("build-logic")
     repositories {
 //        maven {url = uri("https://maven.myket.ir") }
