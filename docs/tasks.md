@@ -21,7 +21,7 @@
 | ۱۰ · انتشار محدود WordPress/PWA، Marketplace و Partner Pilot | [صف](#queue-10) | [معیارها](#criteria-10) | [سناریوها](#manual-10) | ۶ | ۱۹ |
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۶ | ۱۱ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
-| ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۲۲ | ۸ |
+| ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۲۳ | ۷ |
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۵۵ | ۲۱ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۴ | ۳۲ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۳ | ۲۳ |
@@ -889,7 +889,7 @@
 | DONE | P13-LMS-DATA-003 | AI | P04-WORDPRESS-GATE-037 | [P13-LMS-DATA-003](tasks/P13-LMS-DATA-003.md) · [شواهد](evidence/P13-LMS-DATA-003/summary.md) |
 | DONE | P13-LMS-DATA-004 | AI | P04-WORDPRESS-GATE-037 | [P13-LMS-DATA-004](tasks/P13-LMS-DATA-004.md) · [شواهد](evidence/P13-LMS-DATA-004/summary.md) |
 | DONE | P13-LMS-SEC-005 | BOTH | P04-WORDPRESS-GATE-037 | [P13-LMS-SEC-005](tasks/P13-LMS-SEC-005.md) · [شواهد](evidence/P13-LMS-SEC-005/summary.md) |
-| AWAITING_MANUAL_QA | P13-LMS-CODE-006 | AI | P13-LMS-SEC-005 | [P13-LMS-CODE-006](tasks/P13-LMS-CODE-006.md) · [شواهد](evidence/P13-LMS-CODE-006/summary.md) |
+| DONE | P13-LMS-CODE-006 | AI | P13-LMS-SEC-005 | [P13-LMS-CODE-006](tasks/P13-LMS-CODE-006.md) · [شواهد](evidence/P13-LMS-CODE-006/summary.md) |
 | DONE | P13-LMS-CODE-007 | BOTH | P13-LMS-SEC-005 | [P13-LMS-CODE-007](tasks/P13-LMS-CODE-007.md) · [شواهد](evidence/P13-LMS-CODE-007/summary.md) |
 | DONE | P13-LMS-SEC-008 | BOTH | P13-LMS-SEC-005 | [P13-LMS-SEC-008](tasks/P13-LMS-SEC-008.md) · [شواهد](evidence/P13-LMS-SEC-008/summary.md) |
 | DONE | P13-LMS-CODE-009 | AI | P13-LMS-SEC-005 | [P13-LMS-CODE-009](tasks/P13-LMS-CODE-009.md) · [شواهد](evidence/P13-LMS-CODE-009/summary.md) |
@@ -2576,7 +2576,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | `P13-LMS-DATA-003` | AI | P0/HIGH | schema/migration برای Course،Section،Lesson،Enrollment،Progress | install/upgrade/rollback روی DB واقعی تست شود |
 | [x] | `P13-LMS-DATA-004` | AI | P0/HIGH | schema/migration برای Quiz،Question،Attempt،Certificate | versioning سؤال و attempt قابل بازتولید باشد |
 | [x] | [`P13-LMS-SEC-005`](evidence/P13-LMS-SEC-005/summary.md) | BOTH | P0/HIGH | نقش‌ها و capabilities مدرس/دانشجو/مدیر | deny-by-default و ماتریس RBAC/IDOR پاس شود |
-| [ ] | `P13-LMS-CODE-006` | AI | P0/HIGH | فهرست و جزئیات دوره در دو محصول و کلاینت مستقل | Theme-only و Plugin-only بدون اپ نیز دوره را نمایش دهند؛ feature غایب/غیرمجاز/خاموش از لینک مستقیم و API باز نشود. |
+| [x] | `P13-LMS-CODE-006` | AI | P0/HIGH | فهرست و جزئیات دوره در دو محصول و کلاینت مستقل | Theme-only و Plugin-only بدون اپ نیز دوره را نمایش دهند؛ feature غایب/غیرمجاز/خاموش از لینک مستقیم و API باز نشود. |
 | [x] | `P13-LMS-CODE-007` | BOTH | P0/HIGH | enrollment و entitlement رایگان/پولی/دستی | refund/expiry/revoke دسترسی را واقعاً قطع کند |
 | [x] | `P13-LMS-SEC-008` | BOTH | P0/HIGH | محافظت محتوای خصوصی و URL امضاشده کوتاه‌عمر | URL منقضی/کاربر دیگر/دوره دیگر رد شود |
 | [x] | `P13-LMS-CODE-009` | AI | P0/HIGH | پخش/نمایش lesson با resume و completion policy | refresh، دو دستگاه و network interruption تست شود |

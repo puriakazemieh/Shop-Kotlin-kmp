@@ -1,0 +1,9 @@
+theme enabled app catalog and detail 200; direct catalog visible
+theme disabled no client requests; direct REST 403 and page 404
+theme unlicensed no client requests; direct REST 403 and page 404
+plugin enabled app catalog and detail 200; direct catalog visible
+plugin disabled no client requests; direct REST 403 and page 404
+plugin unlicensed no client requests; direct REST 403 and page 404
+both enabled app catalog and detail 200; direct catalog visible
+both disabled no client requests; direct REST 403 and page 404
+both unlicensed no client requests; direct REST 403 and page 404

@@ -52,12 +52,14 @@ import com.kazemieh.designsystem.AppTheme
 import com.kazemieh.designsystem.responsiveMaxWidth
 import com.kazemieh.designsystem.FontSize
 import com.kazemieh.designsystem.Radius
+import com.kazemieh.designsystem.Resources
 import com.kazemieh.designsystem.messagebar.ContentWithMessageBar
 import com.kazemieh.designsystem.messagebar.rememberMessageBarState
 import com.kazemieh.details.component.ProductReviewsSection
 import com.kazemieh.domain.academy.CourseDetail
 import com.kazemieh.domain.academy.Lesson
 import kotlinx.coroutines.flow.collectLatest
+import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -219,7 +221,12 @@ private fun CourseHeader(course: CourseDetail) {
                     contentScale = ContentScale.Crop
                 )
             } else {
-                Text("🎓", fontSize = FontSize.EXTRA_LARGE)
+                Icon(
+                    painter = painterResource(Resources.Icon.Book),
+                    contentDescription = null,
+                    modifier = Modifier.size(40.dp),
+                    tint = colors.onSurfaceVariant,
+                )
             }
         }
         Spacer(Modifier.height(14.dp))

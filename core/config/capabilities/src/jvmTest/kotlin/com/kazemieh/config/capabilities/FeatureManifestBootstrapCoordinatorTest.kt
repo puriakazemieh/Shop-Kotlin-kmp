@@ -21,6 +21,27 @@ class FeatureManifestBootstrapCoordinatorTest {
     }
 
     @Test
+    fun `academy requires a remote grant and compiled support`() = runBlocking {
+        suspend fun load(compiled: Boolean, granted: Boolean, status: Int = 200): ResolvedFeatures {
+            val supported = setOf("content.blog") + if (compiled) setOf("academy.core") else emptySet()
+            val ceiling = CompiledFeatureCeiling(supported)
+            val body = payload.replace("\"content.blog\":true", "\"content.blog\":true,\"academy.core\":$granted")
+            val transport = RemoteManifestTransport { RemoteManifestResponse(status, body, null) }
+            val remote = RemoteFeatureManifestClient(profile, "tenant-1", transport, ceiling = ceiling)
+            val cache = InMemoryLastKnownGoodManifestCache(ceiling = ceiling)
+            return when (val state = FeatureManifestBootstrapCoordinator(local, remote, cache, namespace, { 100L }).load()) {
+                is ManifestBootstrapState.Ready -> state.features
+                is ManifestBootstrapState.Error -> state.features
+                ManifestBootstrapState.Loading -> error("Expected a completed manifest result")
+            }
+        }
+        assertTrue(load(compiled = true, granted = true).isEnabled("academy.core"))
+        assertFalse(load(compiled = false, granted = true).isEnabled("academy.core"))
+        assertFalse(load(compiled = true, granted = false).isEnabled("academy.core"))
+        assertFalse(load(compiled = true, granted = true, status = 503).isEnabled("academy.core"))
+    }
+
+    @Test
     fun `remote failure keeps safe local fallback and retry only calls remote`() = runBlocking {
         var calls = 0
         val client = client(RemoteManifestTransport { calls++; RemoteManifestResponse(503, "", null) })
