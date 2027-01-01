@@ -22,7 +22,7 @@
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۶ | ۱۴ |
-| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۴۷ | ۲۵ |
+| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۴۸ | ۲۴ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۱ | ۳۰ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۲ | ۲۰ |
@@ -982,7 +982,7 @@
 | DONE | P14-QA-AUTO-024 | AI | P14-CLINIC-DATA-023 | [P14-QA-AUTO-024](tasks/P14-QA-AUTO-024.md) · [شواهد](evidence/P14-QA-AUTO-024/summary.md) |
 | DONE | P14-QA-AUTO-025 | AI | P14-QA-AUTO-024 | [P14-QA-AUTO-025](tasks/P14-QA-AUTO-025.md) · [شواهد](evidence/P14-QA-AUTO-025/summary.md) |
 | DONE | P14-CLINIC-QA-025A01 | AI | P14-QA-AUTO-025 | [P14-CLINIC-QA-025A01](tasks/P14-CLINIC-QA-025A01.md) · [شواهد](evidence/P14-CLINIC-QA-025A01/summary.md) |
-| TODO | P14-CLINIC-QA-025A | AI | P14-CLINIC-QA-025A01 | [P14-CLINIC-QA-025A](tasks/P14-CLINIC-QA-025A.md) |
+| DONE | P14-CLINIC-QA-025A | AI | P14-CLINIC-QA-025A01 | [P14-CLINIC-QA-025A](tasks/P14-CLINIC-QA-025A.md) · [شواهد](evidence/P14-CLINIC-QA-025A/summary.md) |
 | TODO | P14-CLINIC-QA-025B | AI | P14-CLINIC-QA-025A | [P14-CLINIC-QA-025B](tasks/P14-CLINIC-QA-025B.md) |
 | TODO | P14-QA-MANUAL-026 | HUMAN | P14-CLINIC-QA-025B | [P14-QA-MANUAL-026](tasks/P14-QA-MANUAL-026.md) |
 | TODO | P14-SECURITY-SEC-027 | EXTERNAL | P14-QA-MANUAL-026 | [P14-SECURITY-SEC-027](tasks/P14-SECURITY-SEC-027.md) |
@@ -4518,7 +4518,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 
 ## راهنمای پیگیری مالک و تیم در ۲۰۲۷/۰۱/۰۱
 
-این نمایه عکس لحظه‌ای از ۱۷۳ کارت فازها و یک ممیزی مستقل است. وضعیت جاری و وابستگی‌ها را در [صف](#queue) بخوانید. هر شناسه به کارت و معیارهای آن می‌رسد. تحویل ورودی مالک فقط مسیر اجرا را باز می‌کند. برای بستن کارت، نسخه، محیط، گام‌ها، نتیجهٔ واقعی و شواهد پالایش‌شده را ثبت و معیارهای همان کارت را بررسی کنید. کلید، هویت مشتری، دادهٔ سلامت و قرارداد خام در مخزن یا چت قرار نگیرد.
+این نمایه عکس لحظه‌ای از ۱۷۲ کارت فازها و یک ممیزی مستقل است. وضعیت جاری و وابستگی‌ها را در [صف](#queue) بخوانید. هر شناسه به کارت و معیارهای آن می‌رسد. تحویل ورودی مالک فقط مسیر اجرا را باز می‌کند. برای بستن کارت، نسخه، محیط، گام‌ها، نتیجهٔ واقعی و شواهد پالایش‌شده را ثبت و معیارهای همان کارت را بررسی کنید. کلید، هویت مشتری، دادهٔ سلامت و قرارداد خام در مخزن یا چت قرار نگیرد.
 
 | مسئول پیگیری | اقدام و مدرک لازم | کارت‌های مرتبط |
 |---|---|---|
@@ -4549,7 +4549,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 | مرکز و تیم | سرویس جلسه و اسکنر مجاز را در آزمایشگاه معرفی کنید. جداسازی رزرو و پرونده، رد فایل هنگام قطع اسکنر، انقضا، حذف خودکار و لغو نشست را با داده ساختگی نشان دهید. | [P14-CLINIC-DATA-005](tasks/P14-CLINIC-DATA-005.md)، [P14-CLINIC-CODE-010](tasks/P14-CLINIC-CODE-010.md)، [P14-CLINIC-SEC-011](tasks/P14-CLINIC-SEC-011.md)، [P14-CLINIC-CODE-033](tasks/P14-CLINIC-CODE-033.md) |
 | متولی داده | سیاست نگهداری و منع حذف قانونی را ثبت کنید. با داده ساختگی چرخش کلید، خروجی، اصلاح، حذف از چرخهٔ پشتیبان و تمرین رخداد را مستند کنید. | [P14-CLINIC-SEC-020](tasks/P14-CLINIC-SEC-020.md)، [P14-CLINIC-PRIVACY-021](tasks/P14-CLINIC-PRIVACY-021.md)، [P14-CLINIC-OPS-022](tasks/P14-CLINIC-OPS-022.md) |
 | تیم کلینیک | هزینهٔ جست‌وجوی مالک نوبت، فهرست پیام، شمارش وضعیت و پیام‌های مدیریت را پیش و پس از تغییر با دادهٔ حجیم و کنترل نقش بسنجید. | [P14-CLINIC-PERF-CODE-034B](tasks/P14-CLINIC-PERF-CODE-034B.md)، [P14-CLINIC-PERF-CODE-034C](tasks/P14-CLINIC-PERF-CODE-034C.md)، [P14-CLINIC-PERF-CODE-034D](tasks/P14-CLINIC-PERF-CODE-034D.md) |
-| تیم آزمون | رزرو هم‌زمان، امتیازدهی، نقش و رابطه، خطای دسترس‌پذیری و آزادسازی قفل با لغو را روی HTTP و دو بسته بررسی کنید. | [P14-CLINIC-QA-025A](tasks/P14-CLINIC-QA-025A.md)، [P14-CLINIC-QA-025B](tasks/P14-CLINIC-QA-025B.md)، [P14-QA-MANUAL-026](tasks/P14-QA-MANUAL-026.md) |
+| تیم آزمون | رزرو هم‌زمان، امتیازدهی، نقش و رابطه، خطای دسترس‌پذیری و آزادسازی قفل با لغو را روی HTTP و دو بسته بررسی کنید. | [P14-CLINIC-QA-025B](tasks/P14-CLINIC-QA-025B.md)، [P14-QA-MANUAL-026](tasks/P14-QA-MANUAL-026.md) |
 | مرکز و ارزیاب | گزارش مستقل، راهنمای نقش‌ها و بازیابی و مجوز پایلوت محدود لازم است. پس از تأییدها با ۲ تا ۳ مرکز واجد شرایط پذیرش بگیرید. | [P14-SECURITY-SEC-027](tasks/P14-SECURITY-SEC-027.md)، [P14-CLINIC-BIZ-029](tasks/P14-CLINIC-BIZ-029.md)، [P14-CLINIC-BIZ-030](tasks/P14-CLINIC-BIZ-030.md)، [P14-CLINIC-DOC-031](tasks/P14-CLINIC-DOC-031.md)، [P14-CLINIC-GATE-032](tasks/P14-CLINIC-GATE-032.md) |
 | مالک و بازبین سرور | هزینه و مسئول استقرار، تفکیک مشتریان و حدود پشتیبانی مشخص شود. موجودی کد و شکاف‌ها را بازبینی و تصمیم معماری را ثبت کنید. | [P15-SPRING-BIZ-001](tasks/P15-SPRING-BIZ-001.md)، [P15-SPRING-DISC-002](tasks/P15-SPRING-DISC-002.md)، [P15-SPRING-ADR-003](tasks/P15-SPRING-ADR-003.md) |
 | تیم داده | روی کپی مجاز و پالایش‌شده با پشتیبان، ارتقا و بازیابی Flyway را تمرین کنید. سازگاری API، Manifest، قیود و تراکنش‌ها را بسنجید. | [P15-SPRING-API-004](tasks/P15-SPRING-API-004.md)، [P15-SPRING-CODE-005](tasks/P15-SPRING-CODE-005.md)، [P15-SPRING-DATA-006](tasks/P15-SPRING-DATA-006.md)، [P15-SPRING-DATA-007](tasks/P15-SPRING-DATA-007.md) |
