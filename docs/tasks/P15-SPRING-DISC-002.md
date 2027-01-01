@@ -46,12 +46,13 @@ P15-SPRING-DISC-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: IN_REVIEW
+- با مجوز مالک، بررسی محلی نسخهٔ موجود مستقل از تصمیم تجاری انجام می‌شود. تأیید تجاری پیش‌نیاز 003 باقی است.
 - Phase/Area/Type: P15 / SPRING / DISC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P15-SPRING-BIZ-001
+- Depends on: P03-MANIFEST-GATE-022
 - Blocks: P15-SPRING-ADR-003
 - Requirement source: Master checklist row P15-SPRING-DISC-002 و Source audit بخش SPRING
 
@@ -67,7 +68,7 @@ baseline کد،dependency،endpoint،schema و gap inventory
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P15-SPRING-BIZ-001
+- Dependencyها: P03-MANIFEST-GATE-022
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -118,11 +119,6 @@ baseline کد،dependency،endpoint،schema و gap inventory
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P15-SPRING-DISC-002/summary.md)
+- Final status: IN_REVIEW

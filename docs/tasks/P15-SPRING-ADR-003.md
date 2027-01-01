@@ -51,7 +51,7 @@ P15-SPRING-ADR-003
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P15-SPRING-DISC-002
+- Depends on: P15-SPRING-BIZ-001, P15-SPRING-DISC-002
 - Blocks: P15-SPRING-API-004
 - Requirement source: Master checklist row P15-SPRING-ADR-003 و Source audit بخش SPRING
 
@@ -67,7 +67,7 @@ Auth/Catalog/Order/Payment/LMS/Clinic مرز روشن
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P15-SPRING-DISC-002
+- Dependencyها: P15-SPRING-BIZ-001, P15-SPRING-DISC-002
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
