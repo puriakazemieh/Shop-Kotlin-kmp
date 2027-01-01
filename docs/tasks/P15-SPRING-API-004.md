@@ -48,13 +48,20 @@ P15-SPRING-API-004
 
 - Status: TODO
 - Phase/Area/Type: P15 / SPRING / API
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / XL (تقسیم‌شده)
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P15-SPRING-ADR-003
+- Depends on: P15-SPRING-ADR-003, P15-SPRING-API-004D
 - Blocks: P15-SPRING-CODE-005
 - Requirement source: Master checklist row P15-SPRING-API-004 و Source audit بخش SPRING
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
+
+## زیرکارهای ترتیبی
+
+1. [P15-SPRING-API-004A](P15-SPRING-API-004A.md) اختلاف شکل status را طبق قرارداد موجود اصلاح می‌کند. این اصلاح به مدل میزبانی یا تصمیم تجاری وابسته نیست.
+2. [P15-SPRING-API-004B](P15-SPRING-API-004B.md) هویت، manifest و محتوای عمومی را مقایسه می‌کند.
+3. [P15-SPRING-API-004C](P15-SPRING-API-004C.md) مقایسهٔ فروشگاه، سفارش و پرداخت را انجام می‌دهد.
+4. [P15-SPRING-API-004D](P15-SPRING-API-004D.md) مقایسهٔ آموزش، کلینیک و مدیریت را کامل می‌کند. پذیرش یکپارچه در کارت مادر است.
 
 ## هدف قابل اندازه‌گیری
 OpenAPI و contract diff برای عملیات اعلام‌شده KMP با WordPress Shared Core تهیه شود؛ Theme-only/Plugin-only/both سه mode یک provider WordPress باشند. این diff باید route/method، schema موفق و خطا، status HTTP عددی، `errorCode` ثابت، paging، idempotency، authentication و capability denial را مقایسه کند. mismatch نباید با fallback UI یا fixture سبز پنهان شود.
@@ -68,7 +75,7 @@ endpoint/schema/auth/error/paging/idempotency و capability version یکسان؛
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P15-SPRING-ADR-003
+- Dependencyها: P15-SPRING-ADR-003, P15-SPRING-API-004D
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

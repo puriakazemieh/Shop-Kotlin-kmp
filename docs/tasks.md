@@ -23,7 +23,7 @@
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۶ | ۱۴ |
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۵۳ | ۲۳ |
-| ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۲ | ۳۰ |
+| ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۳ | ۳۳ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۴ | ۲۱ |
 | ۱۸ · پذیرش نهایی استقلال بسته‌ها و چهار کلاینت | [صف](#queue-18) | [معیارها](#criteria-18) | [طبق کارت فاز](#queue-18) | ۰ | ۵ |
@@ -1005,7 +1005,11 @@
 | AWAITING_MANUAL_QA | P15-SPRING-BIZ-001 | HUMAN | P03-MANIFEST-GATE-022 | [P15-SPRING-BIZ-001](tasks/P15-SPRING-BIZ-001.md) · [شواهد](evidence/P15-SPRING-BIZ-001/summary.md) |
 | IN_REVIEW | P15-SPRING-DISC-002 | BOTH | P03-MANIFEST-GATE-022 | [P15-SPRING-DISC-002](tasks/P15-SPRING-DISC-002.md) · [شواهد](evidence/P15-SPRING-DISC-002/summary.md) |
 | TODO | P15-SPRING-ADR-003 | BOTH | P15-SPRING-BIZ-001, P15-SPRING-DISC-002 | [P15-SPRING-ADR-003](tasks/P15-SPRING-ADR-003.md) |
-| TODO | P15-SPRING-API-004 | BOTH | P15-SPRING-ADR-003 | [P15-SPRING-API-004](tasks/P15-SPRING-API-004.md) |
+| TODO | P15-SPRING-API-004 | BOTH | P15-SPRING-ADR-003, P15-SPRING-API-004D | [P15-SPRING-API-004](tasks/P15-SPRING-API-004.md) |
+| DONE | P15-SPRING-API-004A | AI | P03-MANIFEST-GATE-022 | [P15-SPRING-API-004A](tasks/P15-SPRING-API-004A.md) · [شواهد](evidence/P15-SPRING-API-004A/summary.md) |
+| TODO | P15-SPRING-API-004B | AI | P15-SPRING-ADR-003, P15-SPRING-API-004A | [P15-SPRING-API-004B](tasks/P15-SPRING-API-004B.md) |
+| TODO | P15-SPRING-API-004C | AI | P15-SPRING-API-004B | [P15-SPRING-API-004C](tasks/P15-SPRING-API-004C.md) |
+| TODO | P15-SPRING-API-004D | AI | P15-SPRING-API-004C | [P15-SPRING-API-004D](tasks/P15-SPRING-API-004D.md) |
 | TODO | P15-SPRING-CODE-005 | AI | P15-SPRING-API-004 | [P15-SPRING-CODE-005](tasks/P15-SPRING-CODE-005.md) |
 | DONE | P15-SPRING-DATA-006A | AI | P03-MANIFEST-GATE-022 | [P15-SPRING-DATA-006A](tasks/P15-SPRING-DATA-006A.md) · [شواهد](evidence/P15-SPRING-DATA-006A/summary.md) |
 | DONE | P15-SPRING-DATA-006B | AI | P15-SPRING-DATA-006A | [P15-SPRING-DATA-006B](tasks/P15-SPRING-DATA-006B.md) · [شواهد](evidence/P15-SPRING-DATA-006B/summary.md) |
@@ -4526,7 +4530,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 
 ## راهنمای پیگیری مالک و تیم در ۲۰۲۷/۰۱/۰۱
 
-این نمایه عکس لحظه‌ای از ۱۷۲ کارت فازها و یک ممیزی مستقل است. وضعیت جاری و وابستگی‌ها را در [صف](#queue) بخوانید. هر شناسه به کارت و معیارهای آن می‌رسد. تحویل ورودی مالک فقط مسیر اجرا را باز می‌کند. برای بستن کارت، نسخه، محیط، گام‌ها، نتیجهٔ واقعی و شواهد پالایش‌شده را ثبت و معیارهای همان کارت را بررسی کنید. کلید، هویت مشتری، دادهٔ سلامت و قرارداد خام در مخزن یا چت قرار نگیرد.
+این نمایه عکس لحظه‌ای از ۱۷۵ کارت فازها و یک ممیزی مستقل است. وضعیت جاری و وابستگی‌ها را در [صف](#queue) بخوانید. هر شناسه به کارت و معیارهای آن می‌رسد. تحویل ورودی مالک فقط مسیر اجرا را باز می‌کند. برای بستن کارت، نسخه، محیط، گام‌ها، نتیجهٔ واقعی و شواهد پالایش‌شده را ثبت و معیارهای همان کارت را بررسی کنید. کلید، هویت مشتری، دادهٔ سلامت و قرارداد خام در مخزن یا چت قرار نگیرد.
 
 | مسئول پیگیری | اقدام و مدرک لازم | کارت‌های مرتبط |
 |---|---|---|
@@ -4561,6 +4565,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 | مرکز و ارزیاب | گزارش مستقل، راهنمای نقش‌ها و بازیابی و مجوز پایلوت محدود لازم است. پس از تأییدها با ۲ تا ۳ مرکز واجد شرایط پذیرش بگیرید. | [P14-SECURITY-SEC-027](tasks/P14-SECURITY-SEC-027.md)، [P14-CLINIC-BIZ-029](tasks/P14-CLINIC-BIZ-029.md)، [P14-CLINIC-BIZ-030](tasks/P14-CLINIC-BIZ-030.md)، [P14-CLINIC-DOC-031](tasks/P14-CLINIC-DOC-031.md)، [P14-CLINIC-GATE-032](tasks/P14-CLINIC-GATE-032.md) |
 | مالک و بازبین سرور | هزینه و مسئول استقرار، تفکیک مشتریان و حدود پشتیبانی مشخص شود. موجودی کد و شکاف‌ها را بازبینی و تصمیم معماری را ثبت کنید. | [P15-SPRING-BIZ-001](tasks/P15-SPRING-BIZ-001.md)، [P15-SPRING-DISC-002](tasks/P15-SPRING-DISC-002.md)، [P15-SPRING-ADR-003](tasks/P15-SPRING-ADR-003.md) |
 | تیم داده | روی کپی مجاز و پالایش‌شده با پشتیبان، ارتقا و بازیابی Flyway را تمرین کنید. سازگاری API، Manifest، قیود و تراکنش‌ها را بسنجید. | [P15-SPRING-API-004](tasks/P15-SPRING-API-004.md)، [P15-SPRING-CODE-005](tasks/P15-SPRING-CODE-005.md)، [P15-SPRING-DATA-006](tasks/P15-SPRING-DATA-006.md)، [P15-SPRING-DATA-007](tasks/P15-SPRING-DATA-007.md) |
+| تیم قرارداد API | هویت و manifest، فروشگاه و سپس API آموزش و کلینیک را در همین ترتیب مقایسه کنید. | [P15-SPRING-API-004B](tasks/P15-SPRING-API-004B.md)، [P15-SPRING-API-004C](tasks/P15-SPRING-API-004C.md)، [P15-SPRING-API-004D](tasks/P15-SPRING-API-004D.md) |
 | تیم سرور | مجوز و نشست، محدودیت درخواست، اتمی بودن سفارش و پرداخت، اعلان و فایل خصوصی را با نقش‌ها و مشتریان مستقل و آزمون شکست بررسی کنید. | [P15-SPRING-SEC-008](tasks/P15-SPRING-SEC-008.md)، [P15-SPRING-SEC-009](tasks/P15-SPRING-SEC-009.md)، [P15-SPRING-SEC-010](tasks/P15-SPRING-SEC-010.md)، [P15-SPRING-CODE-011](tasks/P15-SPRING-CODE-011.md)، [P15-SPRING-CODE-012](tasks/P15-SPRING-CODE-012.md)، [P15-SPRING-CODE-013](tasks/P15-SPRING-CODE-013.md)، [P15-SPRING-SEC-014](tasks/P15-SPRING-SEC-014.md)، [P15-SPRING-CODE-015](tasks/P15-SPRING-CODE-015.md) |
 | زیرساخت | محیط آزمایشی با خزانه، پایش، هشدار، بازیابی نقطه‌ای، تصویر قابل بازتولید و دستور استقرار فراهم و آزمایش شود. | [P15-SPRING-OPS-016](tasks/P15-SPRING-OPS-016.md)، [P15-SPRING-OPS-017](tasks/P15-SPRING-OPS-017.md)، [P15-SPRING-OPS-018](tasks/P15-SPRING-OPS-018.md)، [P15-SPRING-OPS-019](tasks/P15-SPRING-OPS-019.md)، [P15-SPRING-OPS-020](tasks/P15-SPRING-OPS-020.md)، [P15-SPRING-OPS-021](tasks/P15-SPRING-OPS-021.md) |
 | تیم و ارزیاب مستقل | گزارش یکپارچگی، بار، خرابی، ارزیابی مستقل، کلاینت واقعی و تمرین بازگشت، بازیابی و تعویض کلید لازم است. | [P15-QA-AUTO-022](tasks/P15-QA-AUTO-022.md)، [P15-QA-AUTO-023](tasks/P15-QA-AUTO-023.md)، [P15-SECURITY-SEC-024](tasks/P15-SECURITY-SEC-024.md)، [P15-QA-MANUAL-025](tasks/P15-QA-MANUAL-025.md)، [P15-SPRING-OPS-026](tasks/P15-SPRING-OPS-026.md) |
