@@ -7,7 +7,7 @@
 ```text
 نقش تو Implementer و Verifier این Task است.
 Repository: D:\Android\AndroidStudioProjects\kmp-shop
-Master checklist: D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+Master checklist: docs/tasks.md#acceptance
 Source audit: D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
 Task ID: P04-WORDPRESS-CODE-026
 قبل از تغییر AGENTS.md،Task/dependency/scope/acceptance،git status و baseline را بخوان/اجرا کن.

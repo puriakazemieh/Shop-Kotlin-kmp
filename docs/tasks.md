@@ -4,29 +4,29 @@
 
 وضعیت هر کارت را از ستون Status در صف بخوانید. تیک معیارها به همان کارت مربوط است. تیک یک آزمون دستی تنها نتیجهٔ همان سناریو در محیط ثبت‌شده است. برای انتشار، وضعیت گیت و شواهد نسخهٔ مورد عرضه را بررسی کنید. فهرست‌های شروع و گزارش‌های تاریخ‌دار قبلی سابقهٔ تصمیم‌گیری‌اند.
 
-برای اجرای هر کارت، ابتدا متن کامل کارت و [قرارداد محصولات](INDEPENDENT_PRODUCTS_SPEC_FA.md) را بخوانید. در کارت‌های قدیمی، ارجاع به چک‌لیست مادر و راهنمای دستی به بخش‌های همین سند اشاره دارد. شواهد هر کارت در پیوند کنار شناسه یا بخش تکمیل کارت قرار دارند. برای کارهای مستقل، اولین کارت مجاز را طبق ترتیب صف ادامه دهید.
+برای اجرای هر کارت، ابتدا متن کامل کارت و [قرارداد محصولات](INDEPENDENT_PRODUCTS_SPEC_FA.md) را بخوانید. شمارهٔ فازها ثابت است تا پیوند شواهد و پیش‌نیازها حفظ شود. ستون باز همهٔ وضعیت‌های غیر از DONE را دربرمی‌گیرد. پس از تغییر صف، آمار را با `python3 tools/check_carmilla_reference.py --refresh` به‌روز کنید. شواهد هر کارت در پیوند کنار شناسه یا بخش تکمیل کارت قرار دارند. برای کارهای مستقل، اولین کارت مجاز را طبق ترتیب صف ادامه دهید.
 
-| فاز و دامنه | اجرا | پذیرش | آزمون دستی |
-|---|---|---|---|
-| ۰۰ · کنترل پروژه، Baseline، QA و Business Foundation | [صف](#queue-00) | [معیارها](#criteria-00) | [سناریوها](#manual-00) |
-| ۰۱ · Stop-Ship Security و صحت تراکنش | [صف](#queue-01) | [معیارها](#criteria-01) | [سناریوها](#manual-01) |
-| ۰۲ · Engineering Foundation و Quality Harness | [صف](#queue-02) | [معیارها](#criteria-02) | [سناریوها](#manual-02) |
-| ۰۳ · دو پروفایل داده، BuildSpec مستقل و Manifest مؤثر انتها‌به‌انتها | [صف](#queue-03) | [معیارها](#criteria-03) | [سناریوها](#manual-03) |
-| ۰۴ · پوسته و افزونه مستقل، فروش قابلیت‌ها و سازگاری نصب هم‌زمان | [صف](#queue-04) | [معیارها](#criteria-04) | [سناریوها](#manual-04) |
-| ۰۵ · Payment Platform، زرین‌پال، BNPL و بانک مستقیم | [صف](#queue-05) | [معیارها](#criteria-05) | [سناریوها](#manual-05) |
-| ۰۶ · SMS، Email، Generic HTTP و Secret Management | [صف](#queue-06) | [معیارها](#criteria-06) | [سناریوها](#manual-06) |
-| ۰۷ · Seed Pack، Import/Export و Customer Migration | [صف](#queue-07) | [معیارها](#criteria-07) | [سناریوها](#manual-07) |
-| ۰۸ · Web و PWA مستقل با دو پروفایل داده | [صف](#queue-08) | [معیارها](#criteria-08) | [سناریوها](#manual-08) |
-| ۰۹ · Regression کامل، Observability و Closed Beta مرحله‌ای | [صف](#queue-09) | [معیارها](#criteria-09) | [سناریوها](#manual-09) |
-| ۱۰ · انتشار محدود WordPress/PWA، Marketplace و Partner Pilot | [صف](#queue-10) | [معیارها](#criteria-10) | [سناریوها](#manual-10) |
-| ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) |
-| ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) |
-| ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) |
-| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) |
-| ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) |
-| ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) |
-| ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) |
-| ۱۸ · پذیرش نهایی استقلال بسته‌ها و چهار کلاینت | [صف](#queue-18) | [معیارها](#criteria-18) | [طبق کارت فاز](#queue-18) |
+| فاز و دامنه | اجرا | پذیرش | آزمون دستی | انجام‌شده | باز |
+|---|---|---|---|---:|---:|
+| ۰۰ · کنترل پروژه، Baseline، QA و Business Foundation | [صف](#queue-00) | [معیارها](#criteria-00) | [سناریوها](#manual-00) | ۸۳ | ۰ |
+| ۰۱ · Stop-Ship Security و صحت تراکنش | [صف](#queue-01) | [معیارها](#criteria-01) | [سناریوها](#manual-01) | ۴۱ | ۰ |
+| ۰۲ · Engineering Foundation و Quality Harness | [صف](#queue-02) | [معیارها](#criteria-02) | [سناریوها](#manual-02) | ۱۵۰ | ۰ |
+| ۰۳ · دو پروفایل داده، BuildSpec مستقل و Manifest مؤثر انتها‌به‌انتها | [صف](#queue-03) | [معیارها](#criteria-03) | [سناریوها](#manual-03) | ۴۰ | ۰ |
+| ۰۴ · پوسته و افزونه مستقل، فروش قابلیت‌ها و سازگاری نصب هم‌زمان | [صف](#queue-04) | [معیارها](#criteria-04) | [سناریوها](#manual-04) | ۸۵ | ۲ |
+| ۰۵ · Payment Platform، زرین‌پال، BNPL و بانک مستقیم | [صف](#queue-05) | [معیارها](#criteria-05) | [سناریوها](#manual-05) | ۲۳ | ۴ |
+| ۰۶ · SMS، Email، Generic HTTP و Secret Management | [صف](#queue-06) | [معیارها](#criteria-06) | [سناریوها](#manual-06) | ۱۶ | ۰ |
+| ۰۷ · Seed Pack، Import/Export و Customer Migration | [صف](#queue-07) | [معیارها](#criteria-07) | [سناریوها](#manual-07) | ۳۰ | ۰ |
+| ۰۸ · Web و PWA مستقل با دو پروفایل داده | [صف](#queue-08) | [معیارها](#criteria-08) | [سناریوها](#manual-08) | ۲۵ | ۰ |
+| ۰۹ · Regression کامل، Observability و Closed Beta مرحله‌ای | [صف](#queue-09) | [معیارها](#criteria-09) | [سناریوها](#manual-09) | ۲۲ | ۱ |
+| ۱۰ · انتشار محدود WordPress/PWA، Marketplace و Partner Pilot | [صف](#queue-10) | [معیارها](#criteria-10) | [سناریوها](#manual-10) | ۵ | ۱۹ |
+| ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
+| ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۷ | ۱۸ |
+| ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۴ | ۱۶ |
+| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۲۵ | ۲۹ |
+| ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۰ | ۳۰ |
+| ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
+| ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۱ | ۲۱ |
+| ۱۸ · پذیرش نهایی استقلال بسته‌ها و چهار کلاینت | [صف](#queue-18) | [معیارها](#criteria-18) | [طبق کارت فاز](#queue-18) | ۰ | ۵ |
 
 <a id="queue"></a>
 
@@ -52,7 +52,7 @@
 1. برای شروع هر کارت، اولین ردیف READY را طبق ترتیب صف انتخاب کن.
 2. اگر READY نیست، آخرین فعالیت و وابستگی‌ها را بررسی کن. اولین کارت مجاز در محدوده را به ترتیب صف READY و اجرا کن. مانع واقعی را ثبت کن و کار مستقل بعدی را ادامه بده.
 3. فایل docs/tasks/<TASK-ID>.md و docs/INDEPENDENT_PRODUCTS_SPEC_FA.md را کامل بخوان؛Prompt کارت همراه قرارداد فعال مرجع اجرا است.
-4. بدون Evidence و گذر از معیارهای پذیرش،Master checklist را DONE نکن. اگر AI سناریوی کامل را در محیط نماینده اجرا و نتیجه واقعی را با شواهد بازتولیدپذیر بررسی کرد، می‌تواند QA فنی را تأیید و Task را DONE کند؛ تست واحد یا فراخوانی مستقیم تابع به‌تنهایی جای تست HTTP/UI یا مهاجرت را نمی‌گیرد.
+4. بدون Evidence و گذر از معیارهای پذیرش،معیار پذیرش همین فایل را DONE نکن. اگر AI سناریوی کامل را در محیط نماینده اجرا و نتیجه واقعی را با شواهد بازتولیدپذیر بررسی کرد، می‌تواند QA فنی را تأیید و Task را DONE کند؛ تست واحد یا فراخوانی مستقیم تابع به‌تنهایی جای تست HTTP/UI یا مهاجرت را نمی‌گیرد.
 5. تأیید مالک را فقط برای تصمیم تجاری، Gate صریح مالک، تجربه‌ای که AI واقعاً نمی‌تواند بسنجد، حساب/دستگاه خارجی، داده/عملیات production یا محیط در دسترس‌نبوده لازم بدان؛ عبارت قدیمی «تست دستی/تأیید مالک» بدون نیاز انسانی مشخص، مانع اتمام QA فنیِ کامل توسط AI نیست. اگر اقدام انسانی واقعاً لازم است،مراحل دقیق،محیط،داده و انتظار را به فارسی همین‌جا در چت بگو و Status را AWAITING_MANUAL_QA یا BLOCKED بگذار.
 6. پس از تکمیل واقعی،فقط row همین Task و Completion record کارت را به‌روزرسانی کن؛سپس اگر dependency پاس است،Task بعدی را READY کن.
 7. تغییرات کاربر را حفظ کن.
@@ -174,70 +174,70 @@
 
 | Status | Task ID | Owner | Depends on | کارت |
 |---|---|---|---|---|
-| DONE | P00-PWA-AUTH-CODE-020 | AI | P00-QA-MANUAL-018 | [P00-PWA-AUTH-CODE-020](tasks/P00-PWA-AUTH-CODE-020.md) · [شواهد](evidence/P00-PWA-AUTH-CODE-020) |
-| DONE | P00-PWA-AUTH-WP-021A | AI | P00-PWA-AUTH-CODE-020 | [P00-PWA-AUTH-WP-021A](tasks/P00-PWA-AUTH-WP-021A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021A) |
-| DONE | P00-PWA-AUTH-WP-021B | AI | P00-PWA-AUTH-WP-021A | [P00-PWA-AUTH-WP-021B](tasks/P00-PWA-AUTH-WP-021B.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021B) |
-| DONE | P00-PWA-AUTH-WP-021C01 | AI | P00-PWA-AUTH-WP-021B | [P00-PWA-AUTH-WP-021C01](tasks/P00-PWA-AUTH-WP-021C01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C01) |
-| DONE | P00-PWA-AUTH-WP-021C02 | AI | P00-PWA-AUTH-WP-021C01 | [P00-PWA-AUTH-WP-021C02](tasks/P00-PWA-AUTH-WP-021C02.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C02) |
-| DONE | P00-PWA-AUTH-WP-021C03 | AI | P00-PWA-AUTH-WP-021C02 | [P00-PWA-AUTH-WP-021C03](tasks/P00-PWA-AUTH-WP-021C03.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C03) |
-| DONE | P00-PWA-AUTH-WP-021C04A | AI | P00-PWA-AUTH-WP-021C03 | [P00-PWA-AUTH-WP-021C04A](tasks/P00-PWA-AUTH-WP-021C04A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04A) |
-| DONE | P00-PWA-AUTH-WP-021C04B01 | AI | P00-PWA-AUTH-WP-021C04A | [P00-PWA-AUTH-WP-021C04B01](tasks/P00-PWA-AUTH-WP-021C04B01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B01) |
-| DONE | P00-PWA-AUTH-WP-021C04B02 | AI | P00-PWA-AUTH-WP-021C04B01 | [P00-PWA-AUTH-WP-021C04B02](tasks/P00-PWA-AUTH-WP-021C04B02.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B02) |
-| DONE | P00-PWA-AUTH-WP-021C04B03A | AI | P00-PWA-AUTH-WP-021C04B02 | [P00-PWA-AUTH-WP-021C04B03A](tasks/P00-PWA-AUTH-WP-021C04B03A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03A) |
-| DONE | P00-PWA-AUTH-WP-021C04B03B | AI | P00-PWA-AUTH-WP-021C04B03A | [P00-PWA-AUTH-WP-021C04B03B](tasks/P00-PWA-AUTH-WP-021C04B03B.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03B) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C01 | AI | P00-PWA-AUTH-WP-021C04B03B | [P00-PWA-AUTH-WP-021C04B03C01](tasks/P00-PWA-AUTH-WP-021C04B03C01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C01) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02A | AI | P00-PWA-AUTH-WP-021C04B03C01 | [P00-PWA-AUTH-WP-021C04B03C02A](tasks/P00-PWA-AUTH-WP-021C04B03C02A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02A) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02B | AI | P00-PWA-AUTH-WP-021C04B03C02A | [P00-PWA-AUTH-WP-021C04B03C02B](tasks/P00-PWA-AUTH-WP-021C04B03C02B.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02B) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02C | AI | P00-PWA-AUTH-WP-021C04B03C02B | [P00-PWA-AUTH-WP-021C04B03C02C](tasks/P00-PWA-AUTH-WP-021C04B03C02C.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02C) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02D | AI | P00-PWA-AUTH-WP-021C04B03C02C | [P00-PWA-AUTH-WP-021C04B03C02D](tasks/P00-PWA-AUTH-WP-021C04B03C02D.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02D) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02E | AI | P00-PWA-AUTH-WP-021C04B03C02C, P00-PWA-AUTH-WP-021C04B03C02D | [P00-PWA-AUTH-WP-021C04B03C02E](tasks/P00-PWA-AUTH-WP-021C04B03C02E.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02E) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02F | AI | P00-PWA-AUTH-WP-021C04B03C02D, P00-PWA-AUTH-WP-021C04B03C02E | [P00-PWA-AUTH-WP-021C04B03C02F](tasks/P00-PWA-AUTH-WP-021C04B03C02F.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02F) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02G | AI | P00-PWA-AUTH-WP-021C04B03C02F | [P00-PWA-AUTH-WP-021C04B03C02G](tasks/P00-PWA-AUTH-WP-021C04B03C02G.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02G) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02H | AI | P00-PWA-AUTH-WP-021C04B03C02G, P00-PWA-AUTH-WP-021C04B03C02C | [P00-PWA-AUTH-WP-021C04B03C02H](tasks/P00-PWA-AUTH-WP-021C04B03C02H.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02H) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02I | AI | P00-PWA-AUTH-WP-021C04B03C02H | [P00-PWA-AUTH-WP-021C04B03C02I](tasks/P00-PWA-AUTH-WP-021C04B03C02I.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02I) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02J | BOTH | P00-PWA-AUTH-WP-021C04B03C02I | [P00-PWA-AUTH-WP-021C04B03C02J](tasks/P00-PWA-AUTH-WP-021C04B03C02J.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02J) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C02 | BOTH | P00-PWA-AUTH-WP-021C04B03C01, P00-PWA-AUTH-WP-021C04B03C02A, P00-PWA-AUTH-WP-021C04B03C02B, P00-PWA-AUTH-WP-021C04B03C02C, P00-PWA-AUTH-WP-021C04B03C02D, P00-PWA-AUTH-WP-021C04B03C02E, P00-PWA-AUTH-WP-021C04B03C02F | [P00-PWA-AUTH-WP-021C04B03C02](tasks/P00-PWA-AUTH-WP-021C04B03C02.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02) |
-| DONE | P00-PWA-AUTH-WP-021C04B03C | AI | P00-PWA-AUTH-WP-021C04B03C02 | [P00-PWA-AUTH-WP-021C04B03C](tasks/P00-PWA-AUTH-WP-021C04B03C.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C) |
-| DONE | P00-PWA-AUTH-WP-021C04B03D | AI | P00-PWA-AUTH-WP-021C04B03C | [P00-PWA-AUTH-WP-021C04B03D](tasks/P00-PWA-AUTH-WP-021C04B03D.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03D) |
-| DONE | P00-PWA-AUTH-WP-021C04B03D01 | BOTH | P00-PWA-AUTH-WP-021C04B03D | [P00-PWA-AUTH-WP-021C04B03D01](tasks/P00-PWA-AUTH-WP-021C04B03D01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03D01) |
-| DONE | P00-PWA-AUTH-WP-021C04B03 | AI | P00-PWA-AUTH-WP-021C04B03D | [P00-PWA-AUTH-WP-021C04B03](tasks/P00-PWA-AUTH-WP-021C04B03.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03) |
-| DONE | P00-PWA-AUTH-WP-021C04B04A | AI | P00-PWA-AUTH-WP-021C04B02 | [P00-PWA-AUTH-WP-021C04B04A](tasks/P00-PWA-AUTH-WP-021C04B04A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B04A) |
-| DONE | P00-PWA-AUTH-WP-021C04B04 | BOTH | P00-PWA-AUTH-WP-021C04B03 | [P00-PWA-AUTH-WP-021C04B04](tasks/P00-PWA-AUTH-WP-021C04B04.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B04) |
-| DONE | P00-PWA-AUTH-WP-021C04B05 | AI | P00-PWA-AUTH-WP-021C04B04 | [P00-PWA-AUTH-WP-021C04B05](tasks/P00-PWA-AUTH-WP-021C04B05.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B05) |
-| DONE | P00-PWA-AUTH-WP-021C04B06 | AI | P00-PWA-AUTH-WP-021C04B05 | [P00-PWA-AUTH-WP-021C04B06](tasks/P00-PWA-AUTH-WP-021C04B06.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B06) |
-| DONE | P00-PWA-AUTH-WP-021C04B | AI | P00-PWA-AUTH-WP-021C04B06 | [P00-PWA-AUTH-WP-021C04B](tasks/P00-PWA-AUTH-WP-021C04B.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B) |
-| DONE | P00-PWA-AUTH-WP-021C04C01 | AI | P00-PWA-AUTH-WP-021A | [P00-PWA-AUTH-WP-021C04C01](tasks/P00-PWA-AUTH-WP-021C04C01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04C01) |
-| DONE | P00-PWA-AUTH-WP-021C04C02 | AI | P00-PWA-AUTH-WP-021C04C01 | [P00-PWA-AUTH-WP-021C04C02](tasks/P00-PWA-AUTH-WP-021C04C02.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04C02) |
-| DONE | P00-PWA-AUTH-WP-021C04C03 | BOTH | P00-PWA-AUTH-WP-021C04C | [P00-PWA-AUTH-WP-021C04C03](tasks/P00-PWA-AUTH-WP-021C04C03.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04C03) |
-| DONE | P00-PWA-AUTH-WP-021C04C | AI | P00-PWA-AUTH-WP-021C04B | [P00-PWA-AUTH-WP-021C04C](tasks/P00-PWA-AUTH-WP-021C04C.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04C) |
-| DONE | P00-PWA-AUTH-WP-021C04D | AI | P00-PWA-AUTH-WP-021C04C | [P00-PWA-AUTH-WP-021C04D](tasks/P00-PWA-AUTH-WP-021C04D.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04D) |
-| DONE | P00-PWA-AUTH-WP-021C04 | AI | P00-PWA-AUTH-WP-021C04D | [P00-PWA-AUTH-WP-021C04](tasks/P00-PWA-AUTH-WP-021C04.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04) |
-| DONE | P00-PWA-AUTH-WP-021C05A | AI | P00-PWA-AUTH-WP-021C02, P00-PWA-AUTH-WP-021C03, P00-PWA-AUTH-WP-021C04A | [P00-PWA-AUTH-WP-021C05A](tasks/P00-PWA-AUTH-WP-021C05A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C05A) |
-| DONE | P00-PWA-AUTH-WP-021C05B01 | AI | P00-PWA-AUTH-WP-021A | [P00-PWA-AUTH-WP-021C05B01](tasks/P00-PWA-AUTH-WP-021C05B01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C05B01) |
-| DONE | P00-PWA-AUTH-WP-021C05 | AI | P00-PWA-AUTH-WP-021C04 | [P00-PWA-AUTH-WP-021C05](tasks/P00-PWA-AUTH-WP-021C05.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C05) |
-| DONE | P00-PWA-AUTH-WP-021C06 | BOTH | P00-PWA-AUTH-WP-021C05 | [P00-PWA-AUTH-WP-021C06](tasks/P00-PWA-AUTH-WP-021C06.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C06) |
-| DONE | P00-PWA-AUTH-WP-021C07 | BOTH | P00-PWA-AUTH-WP-021C07C | [P00-PWA-AUTH-WP-021C07](tasks/P00-PWA-AUTH-WP-021C07.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C07) |
-| DONE | P00-PWA-AUTH-WP-021C07A | AI | P00-PWA-AUTH-WP-021C06 | [P00-PWA-AUTH-WP-021C07A](tasks/P00-PWA-AUTH-WP-021C07A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C07A) |
-| DONE | P00-PWA-AUTH-WP-021C07B | AI | P00-PWA-AUTH-WP-021C07A | [P00-PWA-AUTH-WP-021C07B](tasks/P00-PWA-AUTH-WP-021C07B.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C07B) |
-| DONE | P00-PWA-AUTH-WP-021C07C | BOTH | P00-PWA-AUTH-WP-021C07B | [P00-PWA-AUTH-WP-021C07C](tasks/P00-PWA-AUTH-WP-021C07C.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C07C) |
-| DONE | P00-PWA-AUTH-WP-021C08 | AI | P00-PWA-AUTH-WP-021C07 | [P00-PWA-AUTH-WP-021C08](tasks/P00-PWA-AUTH-WP-021C08.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C08) |
-| DONE | P00-PWA-AUTH-WP-021C | BOTH | P00-PWA-AUTH-WP-021C08 | [P00-PWA-AUTH-WP-021C](tasks/P00-PWA-AUTH-WP-021C.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C) |
-| DONE | P00-PWA-AUTH-WP-021 | AI | P00-PWA-AUTH-WP-021C | [P00-PWA-AUTH-WP-021](tasks/P00-PWA-AUTH-WP-021.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021) |
-| DONE | P00-PWA-AUTH-WEB-022A | BOTH | P00-PWA-AUTH-WP-021C07C | [P00-PWA-AUTH-WEB-022A](tasks/P00-PWA-AUTH-WEB-022A.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022A) |
-| DONE | P00-PWA-AUTH-WEB-022B | BOTH | P00-PWA-AUTH-WEB-022A | [P00-PWA-AUTH-WEB-022B](tasks/P00-PWA-AUTH-WEB-022B.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022B) |
-| DONE | P00-PWA-AUTH-WEB-022C | BOTH | P00-PWA-AUTH-WEB-022B | [P00-PWA-AUTH-WEB-022C](tasks/P00-PWA-AUTH-WEB-022C.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022C) |
-| DONE | P00-PWA-AUTH-WEB-022D | BOTH | P00-PWA-AUTH-WEB-022C | [P00-PWA-AUTH-WEB-022D](tasks/P00-PWA-AUTH-WEB-022D.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022D) |
-| DONE | P00-PWA-AUTH-WEB-022E | AI | P00-PWA-AUTH-WEB-022D | [P00-PWA-AUTH-WEB-022E](tasks/P00-PWA-AUTH-WEB-022E.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022E) |
-| DONE | P00-PWA-AUTH-WEB-022 | AI | P00-PWA-AUTH-WEB-022F, P00-PWA-AUTH-WEB-022G, P00-PWA-AUTH-WEB-022H | [P00-PWA-AUTH-WEB-022](tasks/P00-PWA-AUTH-WEB-022.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022) |
-| DONE | P00-PWA-AUTH-WEB-022F | BOTH | P00-PWA-AUTH-WP-021 | [P00-PWA-AUTH-WEB-022F](tasks/P00-PWA-AUTH-WEB-022F.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022F) |
-| DONE | P00-PWA-AUTH-WEB-022G | AI | P00-PWA-AUTH-WEB-022F | [P00-PWA-AUTH-WEB-022G](tasks/P00-PWA-AUTH-WEB-022G.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022G) |
-| DONE | P00-PWA-AUTH-WEB-022H | AI | P00-PWA-AUTH-WEB-022G | [P00-PWA-AUTH-WEB-022H](tasks/P00-PWA-AUTH-WEB-022H.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022H) |
-| DONE | P00-PWA-AUTH-QA-023 | BOTH | P00-PWA-AUTH-WEB-022 | [P00-PWA-AUTH-QA-023](tasks/P00-PWA-AUTH-QA-023.md) · [شواهد](evidence/P00-PWA-AUTH-QA-023) |
-| DONE | P00-API-ERROR-CONTRACT-028 | BOTH | P00-PWA-AUTH-CODE-020 | [P00-API-ERROR-CONTRACT-028](tasks/P00-API-ERROR-CONTRACT-028.md) · [شواهد](evidence/P00-API-ERROR-CONTRACT-028) |
-| DONE | P00-QA-COMPAT-024 | AI | P00-QA-MANUAL-018 | [P00-QA-COMPAT-024](tasks/P00-QA-COMPAT-024.md) · [شواهد](evidence/P00-QA-COMPAT-024) |
-| DONE | P00-QA-COMPAT-025 | AI | P00-QA-COMPAT-024 | [P00-QA-COMPAT-025](tasks/P00-QA-COMPAT-025.md) · [شواهد](evidence/P00-QA-COMPAT-025) |
-| DONE | P00-QA-COMPAT-026 | AI | P00-QA-COMPAT-024, P00-QA-COMPAT-025 | [P00-QA-COMPAT-026](tasks/P00-QA-COMPAT-026.md) · [شواهد](evidence/P00-QA-COMPAT-026) |
-| DONE | P00-QA-COMPAT-027 | BOTH | P00-QA-COMPAT-026 | [P00-QA-COMPAT-027](tasks/P00-QA-COMPAT-027.md) · [شواهد](evidence/P00-QA-COMPAT-027) |
+| DONE | P00-PWA-AUTH-CODE-020 | AI | P00-QA-MANUAL-018 | [P00-PWA-AUTH-CODE-020](tasks/P00-PWA-AUTH-CODE-020.md) · [شواهد](evidence/P00-PWA-AUTH-CODE-020/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021A | AI | P00-PWA-AUTH-CODE-020 | [P00-PWA-AUTH-WP-021A](tasks/P00-PWA-AUTH-WP-021A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021A/security-contract.md) |
+| DONE | P00-PWA-AUTH-WP-021B | AI | P00-PWA-AUTH-WP-021A | [P00-PWA-AUTH-WP-021B](tasks/P00-PWA-AUTH-WP-021B.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021B/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C01 | AI | P00-PWA-AUTH-WP-021B | [P00-PWA-AUTH-WP-021C01](tasks/P00-PWA-AUTH-WP-021C01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C01/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C02 | AI | P00-PWA-AUTH-WP-021C01 | [P00-PWA-AUTH-WP-021C02](tasks/P00-PWA-AUTH-WP-021C02.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C02/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C03 | AI | P00-PWA-AUTH-WP-021C02 | [P00-PWA-AUTH-WP-021C03](tasks/P00-PWA-AUTH-WP-021C03.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C03/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04A | AI | P00-PWA-AUTH-WP-021C03 | [P00-PWA-AUTH-WP-021C04A](tasks/P00-PWA-AUTH-WP-021C04A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04A/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B01 | AI | P00-PWA-AUTH-WP-021C04A | [P00-PWA-AUTH-WP-021C04B01](tasks/P00-PWA-AUTH-WP-021C04B01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B01/inventory.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B02 | AI | P00-PWA-AUTH-WP-021C04B01 | [P00-PWA-AUTH-WP-021C04B02](tasks/P00-PWA-AUTH-WP-021C04B02.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B02/identity-contract.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03A | AI | P00-PWA-AUTH-WP-021C04B02 | [P00-PWA-AUTH-WP-021C04B03A](tasks/P00-PWA-AUTH-WP-021C04B03A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03A/insert-experiment.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03B | AI | P00-PWA-AUTH-WP-021C04B03A | [P00-PWA-AUTH-WP-021C04B03B](tasks/P00-PWA-AUTH-WP-021C04B03B.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03B/lifecycle-experiment.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C01 | AI | P00-PWA-AUTH-WP-021C04B03B | [P00-PWA-AUTH-WP-021C04B03C01](tasks/P00-PWA-AUTH-WP-021C04B03C01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C01/shared-reference-experiment.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02A | AI | P00-PWA-AUTH-WP-021C04B03C01 | [P00-PWA-AUTH-WP-021C04B03C02A](tasks/P00-PWA-AUTH-WP-021C04B03C02A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02A/managed-deletion.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02B | AI | P00-PWA-AUTH-WP-021C04B03C02A | [P00-PWA-AUTH-WP-021C04B03C02B](tasks/P00-PWA-AUTH-WP-021C04B03C02B.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02B/identity-lifecycle-comparison.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02C | AI | P00-PWA-AUTH-WP-021C04B03C02B | [P00-PWA-AUTH-WP-021C04B03C02C](tasks/P00-PWA-AUTH-WP-021C04B03C02C.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02C/native-deletion-observer.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02D | AI | P00-PWA-AUTH-WP-021C04B03C02C | [P00-PWA-AUTH-WP-021C04B03C02D](tasks/P00-PWA-AUTH-WP-021C04B03C02D.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02D/synthetic-recovery.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02E | AI | P00-PWA-AUTH-WP-021C04B03C02C, P00-PWA-AUTH-WP-021C04B03C02D | [P00-PWA-AUTH-WP-021C04B03C02E](tasks/P00-PWA-AUTH-WP-021C04B03C02E.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02E/synthetic-incident.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02F | AI | P00-PWA-AUTH-WP-021C04B03C02D, P00-PWA-AUTH-WP-021C04B03C02E | [P00-PWA-AUTH-WP-021C04B03C02F](tasks/P00-PWA-AUTH-WP-021C04B03C02F.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02F/incident-access.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02G | AI | P00-PWA-AUTH-WP-021C04B03C02F | [P00-PWA-AUTH-WP-021C04B03C02G](tasks/P00-PWA-AUTH-WP-021C04B03C02G.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02G/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02H | AI | P00-PWA-AUTH-WP-021C04B03C02G, P00-PWA-AUTH-WP-021C04B03C02C | [P00-PWA-AUTH-WP-021C04B03C02H](tasks/P00-PWA-AUTH-WP-021C04B03C02H.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02H/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02I | AI | P00-PWA-AUTH-WP-021C04B03C02H | [P00-PWA-AUTH-WP-021C04B03C02I](tasks/P00-PWA-AUTH-WP-021C04B03C02I.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02I/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02J | BOTH | P00-PWA-AUTH-WP-021C04B03C02I | [P00-PWA-AUTH-WP-021C04B03C02J](tasks/P00-PWA-AUTH-WP-021C04B03C02J.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C02J/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C02 | BOTH | P00-PWA-AUTH-WP-021C04B03C01, P00-PWA-AUTH-WP-021C04B03C02A, P00-PWA-AUTH-WP-021C04B03C02B, P00-PWA-AUTH-WP-021C04B03C02C, P00-PWA-AUTH-WP-021C04B03C02D, P00-PWA-AUTH-WP-021C04B03C02E, P00-PWA-AUTH-WP-021C04B03C02F | [P00-PWA-AUTH-WP-021C04B03C02](tasks/P00-PWA-AUTH-WP-021C04B03C02.md) · [concurrency-and-failure](evidence/P00-PWA-AUTH-WP-021C04B03C02/concurrency-and-failure.md) · [managed-deletion](evidence/P00-PWA-AUTH-WP-021C04B03C02/managed-deletion.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03C | AI | P00-PWA-AUTH-WP-021C04B03C02 | [P00-PWA-AUTH-WP-021C04B03C](tasks/P00-PWA-AUTH-WP-021C04B03C.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03C/mobile-baseline.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03D | AI | P00-PWA-AUTH-WP-021C04B03C | [P00-PWA-AUTH-WP-021C04B03D](tasks/P00-PWA-AUTH-WP-021C04B03D.md) · [composite-reassessment](evidence/P00-PWA-AUTH-WP-021C04B03D/composite-reassessment.md) · [supported-writer-preparation](evidence/P00-PWA-AUTH-WP-021C04B03D/supported-writer-preparation.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03D01 | BOTH | P00-PWA-AUTH-WP-021C04B03D | [P00-PWA-AUTH-WP-021C04B03D01](tasks/P00-PWA-AUTH-WP-021C04B03D01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B03D01/pwa-registration-route-and-ui-2026-10-20.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B03 | AI | P00-PWA-AUTH-WP-021C04B03D | [P00-PWA-AUTH-WP-021C04B03](tasks/P00-PWA-AUTH-WP-021C04B03.md) · [completion](evidence/P00-PWA-AUTH-WP-021C04B03/completion.md) · [scope-review](evidence/P00-PWA-AUTH-WP-021C04B03/scope-review.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B04A | AI | P00-PWA-AUTH-WP-021C04B02 | [P00-PWA-AUTH-WP-021C04B04A](tasks/P00-PWA-AUTH-WP-021C04B04A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B04A/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B04 | BOTH | P00-PWA-AUTH-WP-021C04B03 | [P00-PWA-AUTH-WP-021C04B04](tasks/P00-PWA-AUTH-WP-021C04B04.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B04/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B05 | AI | P00-PWA-AUTH-WP-021C04B04 | [P00-PWA-AUTH-WP-021C04B05](tasks/P00-PWA-AUTH-WP-021C04B05.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B05/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B06 | AI | P00-PWA-AUTH-WP-021C04B05 | [P00-PWA-AUTH-WP-021C04B06](tasks/P00-PWA-AUTH-WP-021C04B06.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B06/reconciliation.md) |
+| DONE | P00-PWA-AUTH-WP-021C04B | AI | P00-PWA-AUTH-WP-021C04B06 | [P00-PWA-AUTH-WP-021C04B](tasks/P00-PWA-AUTH-WP-021C04B.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04B/identity-race.md) |
+| DONE | P00-PWA-AUTH-WP-021C04C01 | AI | P00-PWA-AUTH-WP-021A | [P00-PWA-AUTH-WP-021C04C01](tasks/P00-PWA-AUTH-WP-021C04C01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04C01/otp-concurrency.md) |
+| DONE | P00-PWA-AUTH-WP-021C04C02 | AI | P00-PWA-AUTH-WP-021C04C01 | [P00-PWA-AUTH-WP-021C04C02](tasks/P00-PWA-AUTH-WP-021C04C02.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04C02/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04C03 | BOTH | P00-PWA-AUTH-WP-021C04C | [P00-PWA-AUTH-WP-021C04C03](tasks/P00-PWA-AUTH-WP-021C04C03.md) · [local-sink-verification](evidence/P00-PWA-AUTH-WP-021C04C03/local-sink-verification.md) · [otp-error-message-remediation-2026-10-20](evidence/P00-PWA-AUTH-WP-021C04C03/otp-error-message-remediation-2026-10-20.md) |
+| DONE | P00-PWA-AUTH-WP-021C04C | AI | P00-PWA-AUTH-WP-021C04B | [P00-PWA-AUTH-WP-021C04C](tasks/P00-PWA-AUTH-WP-021C04C.md) · [pwa-guarded-otp-route-2026-10-20](evidence/P00-PWA-AUTH-WP-021C04C/pwa-guarded-otp-route-2026-10-20.md) · [verification](evidence/P00-PWA-AUTH-WP-021C04C/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C04D | AI | P00-PWA-AUTH-WP-021C04C | [P00-PWA-AUTH-WP-021C04D](tasks/P00-PWA-AUTH-WP-021C04D.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04D/reconciliation.md) |
+| DONE | P00-PWA-AUTH-WP-021C04 | AI | P00-PWA-AUTH-WP-021C04D | [P00-PWA-AUTH-WP-021C04](tasks/P00-PWA-AUTH-WP-021C04.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C04/scope-review.md) |
+| DONE | P00-PWA-AUTH-WP-021C05A | AI | P00-PWA-AUTH-WP-021C02, P00-PWA-AUTH-WP-021C03, P00-PWA-AUTH-WP-021C04A | [P00-PWA-AUTH-WP-021C05A](tasks/P00-PWA-AUTH-WP-021C05A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C05A/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C05B01 | AI | P00-PWA-AUTH-WP-021A | [P00-PWA-AUTH-WP-021C05B01](tasks/P00-PWA-AUTH-WP-021C05B01.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C05B01/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C05 | AI | P00-PWA-AUTH-WP-021C04 | [P00-PWA-AUTH-WP-021C05](tasks/P00-PWA-AUTH-WP-021C05.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C05/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C06 | BOTH | P00-PWA-AUTH-WP-021C05 | [P00-PWA-AUTH-WP-021C06](tasks/P00-PWA-AUTH-WP-021C06.md) · [recovery](evidence/P00-PWA-AUTH-WP-021C06/recovery.md) · [verification](evidence/P00-PWA-AUTH-WP-021C06/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C07 | BOTH | P00-PWA-AUTH-WP-021C07C | [P00-PWA-AUTH-WP-021C07](tasks/P00-PWA-AUTH-WP-021C07.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C07/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C07A | AI | P00-PWA-AUTH-WP-021C06 | [P00-PWA-AUTH-WP-021C07A](tasks/P00-PWA-AUTH-WP-021C07A.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C07A/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C07B | AI | P00-PWA-AUTH-WP-021C07A | [P00-PWA-AUTH-WP-021C07B](tasks/P00-PWA-AUTH-WP-021C07B.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C07B/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C07C | BOTH | P00-PWA-AUTH-WP-021C07B | [P00-PWA-AUTH-WP-021C07C](tasks/P00-PWA-AUTH-WP-021C07C.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C07C/verification.md) |
+| DONE | P00-PWA-AUTH-WP-021C08 | AI | P00-PWA-AUTH-WP-021C07 | [P00-PWA-AUTH-WP-021C08](tasks/P00-PWA-AUTH-WP-021C08.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C08/evidence-map.md) |
+| DONE | P00-PWA-AUTH-WP-021C | BOTH | P00-PWA-AUTH-WP-021C08 | [P00-PWA-AUTH-WP-021C](tasks/P00-PWA-AUTH-WP-021C.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021C/scope-review.md) |
+| DONE | P00-PWA-AUTH-WP-021 | AI | P00-PWA-AUTH-WP-021C | [P00-PWA-AUTH-WP-021](tasks/P00-PWA-AUTH-WP-021.md) · [شواهد](evidence/P00-PWA-AUTH-WP-021/scope-review.md) |
+| DONE | P00-PWA-AUTH-WEB-022A | BOTH | P00-PWA-AUTH-WP-021C07C | [P00-PWA-AUTH-WEB-022A](tasks/P00-PWA-AUTH-WEB-022A.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022A/verification.md) |
+| DONE | P00-PWA-AUTH-WEB-022B | BOTH | P00-PWA-AUTH-WEB-022A | [P00-PWA-AUTH-WEB-022B](tasks/P00-PWA-AUTH-WEB-022B.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022B/verification.md) |
+| DONE | P00-PWA-AUTH-WEB-022C | BOTH | P00-PWA-AUTH-WEB-022B | [P00-PWA-AUTH-WEB-022C](tasks/P00-PWA-AUTH-WEB-022C.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022C/verification.md) |
+| DONE | P00-PWA-AUTH-WEB-022D | BOTH | P00-PWA-AUTH-WEB-022C | [P00-PWA-AUTH-WEB-022D](tasks/P00-PWA-AUTH-WEB-022D.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022D/verification.md) |
+| DONE | P00-PWA-AUTH-WEB-022E | AI | P00-PWA-AUTH-WEB-022D | [P00-PWA-AUTH-WEB-022E](tasks/P00-PWA-AUTH-WEB-022E.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022E/verification.md) |
+| DONE | P00-PWA-AUTH-WEB-022 | AI | P00-PWA-AUTH-WEB-022F, P00-PWA-AUTH-WEB-022G, P00-PWA-AUTH-WEB-022H | [P00-PWA-AUTH-WEB-022](tasks/P00-PWA-AUTH-WEB-022.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022/evidence-map.md) |
+| DONE | P00-PWA-AUTH-WEB-022F | BOTH | P00-PWA-AUTH-WP-021 | [P00-PWA-AUTH-WEB-022F](tasks/P00-PWA-AUTH-WEB-022F.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022F/evidence-map.md) |
+| DONE | P00-PWA-AUTH-WEB-022G | AI | P00-PWA-AUTH-WEB-022F | [P00-PWA-AUTH-WEB-022G](tasks/P00-PWA-AUTH-WEB-022G.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022G/evidence-map.md) |
+| DONE | P00-PWA-AUTH-WEB-022H | AI | P00-PWA-AUTH-WEB-022G | [P00-PWA-AUTH-WEB-022H](tasks/P00-PWA-AUTH-WEB-022H.md) · [شواهد](evidence/P00-PWA-AUTH-WEB-022H/evidence-map.md) |
+| DONE | P00-PWA-AUTH-QA-023 | BOTH | P00-PWA-AUTH-WEB-022 | [P00-PWA-AUTH-QA-023](tasks/P00-PWA-AUTH-QA-023.md) · [شواهد](evidence/P00-PWA-AUTH-QA-023/evidence-map.md) |
+| DONE | P00-API-ERROR-CONTRACT-028 | BOTH | P00-PWA-AUTH-CODE-020 | [P00-API-ERROR-CONTRACT-028](tasks/P00-API-ERROR-CONTRACT-028.md) · [شواهد](evidence/P00-API-ERROR-CONTRACT-028/verification.md) |
+| DONE | P00-QA-COMPAT-024 | AI | P00-QA-MANUAL-018 | [P00-QA-COMPAT-024](tasks/P00-QA-COMPAT-024.md) · [شواهد](evidence/P00-QA-COMPAT-024/verification.md) |
+| DONE | P00-QA-COMPAT-025 | AI | P00-QA-COMPAT-024 | [P00-QA-COMPAT-025](tasks/P00-QA-COMPAT-025.md) · [شواهد](evidence/P00-QA-COMPAT-025/verification.md) |
+| DONE | P00-QA-COMPAT-026 | AI | P00-QA-COMPAT-024, P00-QA-COMPAT-025 | [P00-QA-COMPAT-026](tasks/P00-QA-COMPAT-026.md) · [شواهد](evidence/P00-QA-COMPAT-026/verification.md) |
+| DONE | P00-QA-COMPAT-027 | BOTH | P00-QA-COMPAT-026 | [P00-QA-COMPAT-027](tasks/P00-QA-COMPAT-027.md) · [شواهد](evidence/P00-QA-COMPAT-027/verification.md) |
 | DONE | P00-PROGRAM-DISC-001 | BOTH | — | [P00-PROGRAM-DISC-001](tasks/P00-PROGRAM-DISC-001.md) · [شواهد](evidence/P00-PROGRAM-DISC-001/summary.md) |
 | DONE | P00-PROGRAM-DISC-002 | BOTH | P00-PROGRAM-DISC-001 | [P00-PROGRAM-DISC-002](tasks/P00-PROGRAM-DISC-002.md) · [شواهد](evidence/P00-PROGRAM-DISC-002/summary.md) |
 | DONE | P00-PROGRAM-ADR-003 | BOTH | P00-PROGRAM-DISC-002 | [P00-PROGRAM-ADR-003](tasks/P00-PROGRAM-ADR-003.md) · [شواهد](evidence/P00-PROGRAM-ADR-003/summary.md) |
@@ -255,7 +255,7 @@
 | DONE | P00-BUSINESS-BIZ-015 | HUMAN | P00-OBSERVABILITY-ADR-014 | [P00-BUSINESS-BIZ-015](tasks/P00-BUSINESS-BIZ-015.md) · [شواهد](evidence/P00-BUSINESS-BIZ-015/summary.md) |
 | DONE | P00-BUSINESS-BIZ-016 | HUMAN | P00-BUSINESS-BIZ-015 | [P00-BUSINESS-BIZ-016](tasks/P00-BUSINESS-BIZ-016.md) · [مستند بررسی](business/LEADS_PARTNERS.md) |
 | DONE | P00-BUSINESS-BIZ-017 | HUMAN/EXTERNAL | P00-BUSINESS-BIZ-016 | [P00-BUSINESS-BIZ-017](tasks/P00-BUSINESS-BIZ-017.md) · [مستند بررسی](business/MARKETPLACE_TERMS.md) |
-| DONE | P00-QA-MANUAL-018 | BOTH | P00-BUSINESS-BIZ-017 | [P00-QA-MANUAL-018](tasks/P00-QA-MANUAL-018.md) · [شواهد](evidence/P00-QA-MANUAL-018) |
+| DONE | P00-QA-MANUAL-018 | BOTH | P00-BUSINESS-BIZ-017 | [P00-QA-MANUAL-018](tasks/P00-QA-MANUAL-018.md) · [backend-profiles-20261014](evidence/P00-QA-MANUAL-018/backend-profiles-20261014.md) · [business-validity-20261014](evidence/P00-QA-MANUAL-018/business-validity-20261014.md) · [inventory-20261014](evidence/P00-QA-MANUAL-018/inventory-20261014.md) · [ios-status-20261014](evidence/P00-QA-MANUAL-018/ios-status-20261014.md) · [pwa-auth-error-and-session-gap-20261020](evidence/P00-QA-MANUAL-018/pwa-auth-error-and-session-gap-20261020.md) · [pwa-commerce-fixture-20261020](evidence/P00-QA-MANUAL-018/pwa-commerce-fixture-20261020.md) · [reference-environments-20261014](evidence/P00-QA-MANUAL-018/reference-environments-20261014.md) · [revalidation-20261014](evidence/P00-QA-MANUAL-018/revalidation-20261014.md) · [secret-scan-20261014](evidence/P00-QA-MANUAL-018/secret-scan-20261014.md) · [web-smoke-20261014](evidence/P00-QA-MANUAL-018/web-smoke-20261014.md) · [wordpress-compatibility-20261014](evidence/P00-QA-MANUAL-018/wordpress-compatibility-20261014.md) |
 | DONE | P00-PROGRAM-GATE-019 | HUMAN | P00-QA-MANUAL-018 | [P00-PROGRAM-GATE-019](tasks/P00-PROGRAM-GATE-019.md) · [شواهد](evidence/P00-PROGRAM-GATE-019/summary.md) |
 
 <a id="queue-01"></a>
@@ -266,44 +266,44 @@
 
 | Status | Task ID | Owner | Depends on | کارت |
 |---|---|---|---|---|
-| DONE | P01-SECURITY-DISC-001 | BOTH | P00-PROGRAM-GATE-019 | [P01-SECURITY-DISC-001](tasks/P01-SECURITY-DISC-001.md) · [مستند بررسی](tasks/P01-SECURITY-DISC-001.md) |
-| DONE | P01-SECURITY-OPS-002 | HUMAN | P01-SECURITY-DISC-001 | [P01-SECURITY-OPS-002](tasks/P01-SECURITY-OPS-002.md) · [شواهد](evidence/P01-SECURITY-OPS-002) |
+| DONE | P01-SECURITY-DISC-001 | BOTH | P00-PROGRAM-GATE-019 | [P01-SECURITY-DISC-001](tasks/P01-SECURITY-DISC-001.md) · [گزارش تکمیل](tasks/P01-SECURITY-DISC-001.md#completion-record) |
+| DONE | P01-SECURITY-OPS-002 | HUMAN | P01-SECURITY-DISC-001 | [P01-SECURITY-OPS-002](tasks/P01-SECURITY-OPS-002.md) · [MANUAL_QA](evidence/P01-SECURITY-OPS-002/MANUAL_QA.md) · [revalidation-20261027](evidence/P01-SECURITY-OPS-002/revalidation-20261027.md) |
 | DONE | P01-QA-OPS-003A01 | AI | P01-SECURITY-OPS-002 | [P01-QA-OPS-003A01](tasks/P01-QA-OPS-003A01.md) · [شواهد](evidence/P01-QA-OPS-003A01/summary.md) |
 | DONE | P01-QA-OPS-003A02 | AI | P01-QA-OPS-003A01 | [P01-QA-OPS-003A02](tasks/P01-QA-OPS-003A02.md) · [شواهد](evidence/P01-QA-OPS-003A02/summary.md) |
 | DONE | P01-QA-OPS-003A | AI | P01-SECURITY-OPS-002 | [P01-QA-OPS-003A](tasks/P01-QA-OPS-003A.md) · [مستند بررسی](evidence/P01-QA-OPS-003A02/summary.md) |
-| DONE | P01-SECURITY-CODE-003 | AI | P01-QA-OPS-003A02 | [P01-SECURITY-CODE-003](tasks/P01-SECURITY-CODE-003.md) · [شواهد](evidence/P01-SECURITY-CODE-003) |
-| DONE | P01-SECURITY-CODE-004 | BOTH | P01-SECURITY-CODE-003 | [P01-SECURITY-CODE-004](tasks/P01-SECURITY-CODE-004.md) · [شواهد](evidence/P01-SECURITY-CODE-004) |
-| DONE | P01-SECURITY-CODE-005 | BOTH | P01-SECURITY-CODE-004 | [P01-SECURITY-CODE-005](tasks/P01-SECURITY-CODE-005.md) · [شواهد](evidence/P01-SECURITY-CODE-005) |
+| DONE | P01-SECURITY-CODE-003 | AI | P01-QA-OPS-003A02 | [P01-SECURITY-CODE-003](tasks/P01-SECURITY-CODE-003.md) · [RESULTS](evidence/P01-SECURITY-CODE-003/RESULTS.md) · [manual-qa-20261028](evidence/P01-SECURITY-CODE-003/manual-qa-20261028.md) · [revalidation-20261027](evidence/P01-SECURITY-CODE-003/revalidation-20261027.md) |
+| DONE | P01-SECURITY-CODE-004 | BOTH | P01-SECURITY-CODE-003 | [P01-SECURITY-CODE-004](tasks/P01-SECURITY-CODE-004.md) · [RESULTS](evidence/P01-SECURITY-CODE-004/RESULTS.md) · [manual-qa-20261028](evidence/P01-SECURITY-CODE-004/manual-qa-20261028.md) |
+| DONE | P01-SECURITY-CODE-005 | BOTH | P01-SECURITY-CODE-004 | [P01-SECURITY-CODE-005](tasks/P01-SECURITY-CODE-005.md) · [شواهد](evidence/P01-SECURITY-CODE-005/platform-scope-transfer-20261028.md) |
 | DONE | P01-SECURITY-CODE-005A | AI | P01-SECURITY-CODE-004 | [P01-SECURITY-CODE-005A](tasks/P01-SECURITY-CODE-005A.md) · [مستند بررسی](../core/data/src/androidMain/kotlin/com/kazemieh/data/local/SettingsFactory.android.kt) |
-| DONE | P01-SECURITY-CODE-005B | AI | P01-SECURITY-CODE-005A | [P01-SECURITY-CODE-005B](tasks/P01-SECURITY-CODE-005B.md) · [شواهد](evidence/P01-SECURITY-CODE-005B) |
-| DONE | P01-SECURITY-CODE-005C | BOTH | P01-SECURITY-CODE-005B | [P01-SECURITY-CODE-005C](tasks/P01-SECURITY-CODE-005C.md) · [شواهد](evidence/P01-SECURITY-CODE-005C) |
-| DONE | P01-SECURITY-CODE-005D | AI | P01-SECURITY-CODE-005C | [P01-SECURITY-CODE-005D](tasks/P01-SECURITY-CODE-005D.md) · [شواهد](evidence/P01-SECURITY-CODE-005D) |
-| DONE | P01-SECURITY-ADR-030 | BOTH | P01-SECURITY-CODE-005D | [P01-SECURITY-ADR-030](tasks/P01-SECURITY-ADR-030.md) · [شواهد](evidence/P01-SECURITY-ADR-030) |
-| DONE | P01-SECURITY-CODE-005E | AI | P01-SECURITY-CODE-005D | [P01-SECURITY-CODE-005E](tasks/P01-SECURITY-CODE-005E.md) · [شواهد](evidence/P01-SECURITY-CODE-005E) |
-| DONE | P01-SECURITY-CODE-006 | AI | P01-SECURITY-CODE-005 | [P01-SECURITY-CODE-006](tasks/P01-SECURITY-CODE-006.md) · [شواهد](evidence/P01-SECURITY-CODE-006) |
-| DONE | P01-PAYMENT-CODE-007 | BOTH | P01-SECURITY-CODE-006 | [P01-PAYMENT-CODE-007](tasks/P01-PAYMENT-CODE-007.md) · [شواهد](evidence/P01-PAYMENT-CODE-007) |
-| DONE | P01-PAYMENT-CODE-008 | BOTH | P01-PAYMENT-CODE-007 | [P01-PAYMENT-CODE-008](tasks/P01-PAYMENT-CODE-008.md) · [شواهد](evidence/P01-PAYMENT-CODE-008) |
-| DONE | P01-PAYMENT-CODE-009 | BOTH | P01-PAYMENT-CODE-008 | [P01-PAYMENT-CODE-009](tasks/P01-PAYMENT-CODE-009.md) · [شواهد](evidence/P01-PAYMENT-CODE-009) |
-| DONE | P01-WPPLUGIN-SEC-010 | BOTH | P01-PAYMENT-CODE-009 | [P01-WPPLUGIN-SEC-010](tasks/P01-WPPLUGIN-SEC-010.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-010) |
-| DONE | P01-WPPLUGIN-SEC-011 | BOTH | P01-WPPLUGIN-SEC-010 | [P01-WPPLUGIN-SEC-011](tasks/P01-WPPLUGIN-SEC-011.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-011) |
-| DONE | P01-WPPLUGIN-SEC-012 | BOTH | P01-WPPLUGIN-SEC-011 | [P01-WPPLUGIN-SEC-012](tasks/P01-WPPLUGIN-SEC-012.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-012) |
-| DONE | P01-WPPLUGIN-SEC-013 | BOTH | P01-WPPLUGIN-SEC-012 | [P01-WPPLUGIN-SEC-013](tasks/P01-WPPLUGIN-SEC-013.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-013) |
-| DONE | P01-WPPLUGIN-SEC-014 | BOTH | P01-WPPLUGIN-SEC-013 | [P01-WPPLUGIN-SEC-014](tasks/P01-WPPLUGIN-SEC-014.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-014) |
-| DONE | P01-WPPLUGIN-CODE-015 | BOTH | P01-WPPLUGIN-SEC-014 | [P01-WPPLUGIN-CODE-015](tasks/P01-WPPLUGIN-CODE-015.md) · [شواهد](evidence/P01-WPPLUGIN-CODE-015) |
-| DONE | P01-WPPLUGIN-CODE-016 | BOTH | P01-WPPLUGIN-CODE-015 | [P01-WPPLUGIN-CODE-016](tasks/P01-WPPLUGIN-CODE-016.md) · [شواهد](evidence/P01-WPPLUGIN-CODE-016) |
-| DONE | P01-PAYMENT-SEC-017 | BOTH | P01-WPPLUGIN-CODE-016 | [P01-PAYMENT-SEC-017](tasks/P01-PAYMENT-SEC-017.md) · [شواهد](evidence/P01-PAYMENT-SEC-017) |
-| DONE | P01-WPPLUGIN-SEC-018 | BOTH | P01-PAYMENT-SEC-017 | [P01-WPPLUGIN-SEC-018](tasks/P01-WPPLUGIN-SEC-018.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-018) |
-| DONE | P01-SECURITY-CODE-019 | AI | P01-WPPLUGIN-SEC-018 | [P01-SECURITY-CODE-019](tasks/P01-SECURITY-CODE-019.md) · [شواهد](evidence/P01-SECURITY-CODE-019) |
-| DONE | P01-QA-AUTO-020 | AI | P01-SECURITY-CODE-019 | [P01-QA-AUTO-020](tasks/P01-QA-AUTO-020.md) · [شواهد](evidence/P01-QA-AUTO-020) |
-| DONE | P01-QA-MANUAL-021 | HUMAN | P01-QA-AUTO-020 | [P01-QA-MANUAL-021](tasks/P01-QA-MANUAL-021.md) · [شواهد](evidence/P01-QA-MANUAL-021) |
-| DONE | P01-SPRING-SEC-024 | BOTH | P01-QA-MANUAL-021 | [P01-SPRING-SEC-024](tasks/P01-SPRING-SEC-024.md) · [شواهد](evidence/P01-SPRING-SEC-024) |
-| DONE | P01-SPRING-SEC-025 | BOTH | P01-SPRING-SEC-024 | [P01-SPRING-SEC-025](tasks/P01-SPRING-SEC-025.md) · [شواهد](evidence/P01-SPRING-SEC-025) |
-| DONE | P01-SPRING-SEC-026 | BOTH | P01-SPRING-SEC-025 | [P01-SPRING-SEC-026](tasks/P01-SPRING-SEC-026.md) · [شواهد](evidence/P01-SPRING-SEC-026) |
-| DONE | P01-SPRING-DATA-027 | BOTH | P01-SPRING-SEC-026 | [P01-SPRING-DATA-027](tasks/P01-SPRING-DATA-027.md) · [شواهد](evidence/P01-SPRING-DATA-027) |
-| DONE | P01-WPPLUGIN-DATA-028 | BOTH | P01-SPRING-DATA-027 | [P01-WPPLUGIN-DATA-028](tasks/P01-WPPLUGIN-DATA-028.md) · [شواهد](evidence/P01-WPPLUGIN-DATA-028) |
-| DONE | P01-WPPLUGIN-ARCH-029 | BOTH | P01-WPPLUGIN-DATA-028 | [P01-WPPLUGIN-ARCH-029](tasks/P01-WPPLUGIN-ARCH-029.md) · [شواهد](evidence/P01-WPPLUGIN-ARCH-029) |
-| DONE | P01-SECURITY-SEC-022 | BOTH | P01-WPPLUGIN-ARCH-029 | [P01-SECURITY-SEC-022](tasks/P01-SECURITY-SEC-022.md) · [شواهد](evidence/P01-SECURITY-SEC-022) |
-| DONE | P01-SECURITY-GATE-023 | HUMAN | P01-SECURITY-SEC-022 | [P01-SECURITY-GATE-023](tasks/P01-SECURITY-GATE-023.md) · [شواهد](evidence/P01-SECURITY-GATE-023) |
+| DONE | P01-SECURITY-CODE-005B | AI | P01-SECURITY-CODE-005A | [P01-SECURITY-CODE-005B](tasks/P01-SECURITY-CODE-005B.md) · [شواهد](evidence/P01-SECURITY-CODE-005B/deferral-decision-20261028.md) |
+| DONE | P01-SECURITY-CODE-005C | BOTH | P01-SECURITY-CODE-005B | [P01-SECURITY-CODE-005C](tasks/P01-SECURITY-CODE-005C.md) · [deferral-decision-20261028](evidence/P01-SECURITY-CODE-005C/deferral-decision-20261028.md) · [verification](evidence/P01-SECURITY-CODE-005C/verification.md) |
+| DONE | P01-SECURITY-CODE-005D | AI | P01-SECURITY-CODE-005C | [P01-SECURITY-CODE-005D](tasks/P01-SECURITY-CODE-005D.md) · [verification-20261028](evidence/P01-SECURITY-CODE-005D/verification-20261028.md) · [verification](evidence/P01-SECURITY-CODE-005D/verification.md) |
+| DONE | P01-SECURITY-ADR-030 | BOTH | P01-SECURITY-CODE-005D | [P01-SECURITY-ADR-030](tasks/P01-SECURITY-ADR-030.md) · [شواهد](evidence/P01-SECURITY-ADR-030/decision-20261028.md) |
+| DONE | P01-SECURITY-CODE-005E | AI | P01-SECURITY-CODE-005D | [P01-SECURITY-CODE-005E](tasks/P01-SECURITY-CODE-005E.md) · [شواهد](evidence/P01-SECURITY-CODE-005E/verification.md) |
+| DONE | P01-SECURITY-CODE-006 | AI | P01-SECURITY-CODE-005 | [P01-SECURITY-CODE-006](tasks/P01-SECURITY-CODE-006.md) · [EVIDENCE](evidence/P01-SECURITY-CODE-006/EVIDENCE.md) · [evidence-map](evidence/P01-SECURITY-CODE-006/evidence-map.md) |
+| DONE | P01-PAYMENT-CODE-007 | BOTH | P01-SECURITY-CODE-006 | [P01-PAYMENT-CODE-007](tasks/P01-PAYMENT-CODE-007.md) · [EVIDENCE](evidence/P01-PAYMENT-CODE-007/EVIDENCE.md) · [platform-scope-transfer-20261028](evidence/P01-PAYMENT-CODE-007/platform-scope-transfer-20261028.md) |
+| DONE | P01-PAYMENT-CODE-008 | BOTH | P01-PAYMENT-CODE-007 | [P01-PAYMENT-CODE-008](tasks/P01-PAYMENT-CODE-008.md) · [شواهد](evidence/P01-PAYMENT-CODE-008/EVIDENCE.md) |
+| DONE | P01-PAYMENT-CODE-009 | BOTH | P01-PAYMENT-CODE-008 | [P01-PAYMENT-CODE-009](tasks/P01-PAYMENT-CODE-009.md) · [شواهد](evidence/P01-PAYMENT-CODE-009/EVIDENCE.md) |
+| DONE | P01-WPPLUGIN-SEC-010 | BOTH | P01-PAYMENT-CODE-009 | [P01-WPPLUGIN-SEC-010](tasks/P01-WPPLUGIN-SEC-010.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-010/EVIDENCE.md) |
+| DONE | P01-WPPLUGIN-SEC-011 | BOTH | P01-WPPLUGIN-SEC-010 | [P01-WPPLUGIN-SEC-011](tasks/P01-WPPLUGIN-SEC-011.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-011/EVIDENCE.md) |
+| DONE | P01-WPPLUGIN-SEC-012 | BOTH | P01-WPPLUGIN-SEC-011 | [P01-WPPLUGIN-SEC-012](tasks/P01-WPPLUGIN-SEC-012.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-012/EVIDENCE.md) |
+| DONE | P01-WPPLUGIN-SEC-013 | BOTH | P01-WPPLUGIN-SEC-012 | [P01-WPPLUGIN-SEC-013](tasks/P01-WPPLUGIN-SEC-013.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-013/EVIDENCE.md) |
+| DONE | P01-WPPLUGIN-SEC-014 | BOTH | P01-WPPLUGIN-SEC-013 | [P01-WPPLUGIN-SEC-014](tasks/P01-WPPLUGIN-SEC-014.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-014/EVIDENCE.md) |
+| DONE | P01-WPPLUGIN-CODE-015 | BOTH | P01-WPPLUGIN-SEC-014 | [P01-WPPLUGIN-CODE-015](tasks/P01-WPPLUGIN-CODE-015.md) · [شواهد](evidence/P01-WPPLUGIN-CODE-015/EVIDENCE.md) |
+| DONE | P01-WPPLUGIN-CODE-016 | BOTH | P01-WPPLUGIN-CODE-015 | [P01-WPPLUGIN-CODE-016](tasks/P01-WPPLUGIN-CODE-016.md) · [شواهد](evidence/P01-WPPLUGIN-CODE-016/EVIDENCE.md) |
+| DONE | P01-PAYMENT-SEC-017 | BOTH | P01-WPPLUGIN-CODE-016 | [P01-PAYMENT-SEC-017](tasks/P01-PAYMENT-SEC-017.md) · [شواهد](evidence/P01-PAYMENT-SEC-017/EVIDENCE.md) |
+| DONE | P01-WPPLUGIN-SEC-018 | BOTH | P01-PAYMENT-SEC-017 | [P01-WPPLUGIN-SEC-018](tasks/P01-WPPLUGIN-SEC-018.md) · [شواهد](evidence/P01-WPPLUGIN-SEC-018/EVIDENCE.md) |
+| DONE | P01-SECURITY-CODE-019 | AI | P01-WPPLUGIN-SEC-018 | [P01-SECURITY-CODE-019](tasks/P01-SECURITY-CODE-019.md) · [شواهد](evidence/P01-SECURITY-CODE-019/EVIDENCE.md) |
+| DONE | P01-QA-AUTO-020 | AI | P01-SECURITY-CODE-019 | [P01-QA-AUTO-020](tasks/P01-QA-AUTO-020.md) · [شواهد](evidence/P01-QA-AUTO-020/EVIDENCE.md) |
+| DONE | P01-QA-MANUAL-021 | HUMAN | P01-QA-AUTO-020 | [P01-QA-MANUAL-021](tasks/P01-QA-MANUAL-021.md) · [شواهد](evidence/P01-QA-MANUAL-021/EVIDENCE.md) |
+| DONE | P01-SPRING-SEC-024 | BOTH | P01-QA-MANUAL-021 | [P01-SPRING-SEC-024](tasks/P01-SPRING-SEC-024.md) · [شواهد](evidence/P01-SPRING-SEC-024/EVIDENCE.md) |
+| DONE | P01-SPRING-SEC-025 | BOTH | P01-SPRING-SEC-024 | [P01-SPRING-SEC-025](tasks/P01-SPRING-SEC-025.md) · [شواهد](evidence/P01-SPRING-SEC-025/EVIDENCE.md) |
+| DONE | P01-SPRING-SEC-026 | BOTH | P01-SPRING-SEC-025 | [P01-SPRING-SEC-026](tasks/P01-SPRING-SEC-026.md) · [شواهد](evidence/P01-SPRING-SEC-026/EVIDENCE.md) |
+| DONE | P01-SPRING-DATA-027 | BOTH | P01-SPRING-SEC-026 | [P01-SPRING-DATA-027](tasks/P01-SPRING-DATA-027.md) · [شواهد](evidence/P01-SPRING-DATA-027/EVIDENCE.md) |
+| DONE | P01-WPPLUGIN-DATA-028 | BOTH | P01-SPRING-DATA-027 | [P01-WPPLUGIN-DATA-028](tasks/P01-WPPLUGIN-DATA-028.md) · [شواهد](evidence/P01-WPPLUGIN-DATA-028/EVIDENCE.md) |
+| DONE | P01-WPPLUGIN-ARCH-029 | BOTH | P01-WPPLUGIN-DATA-028 | [P01-WPPLUGIN-ARCH-029](tasks/P01-WPPLUGIN-ARCH-029.md) · [شواهد](evidence/P01-WPPLUGIN-ARCH-029/EVIDENCE.md) |
+| DONE | P01-SECURITY-SEC-022 | BOTH | P01-WPPLUGIN-ARCH-029 | [P01-SECURITY-SEC-022](tasks/P01-SECURITY-SEC-022.md) · [شواهد](evidence/P01-SECURITY-SEC-022/EVIDENCE.md) |
+| DONE | P01-SECURITY-GATE-023 | HUMAN | P01-SECURITY-SEC-022 | [P01-SECURITY-GATE-023](tasks/P01-SECURITY-GATE-023.md) · [شواهد](evidence/P01-SECURITY-GATE-023/EVIDENCE.md) |
 
 <a id="queue-02"></a>
 
@@ -313,80 +313,80 @@
 
 | Status | Task ID | Owner | Depends on | کارت |
 |--------|---|---|---|---|
-| DONE   | P02-CORE-DISC-001 | AI | P01-SECURITY-GATE-023 | [P02-CORE-DISC-001](tasks/P02-CORE-DISC-001.md) · [شواهد](evidence/P02-CORE-DISC-001) |
-| DONE   | P02-CORE-CODE-002 | AI | P02-CORE-DISC-001 | [P02-CORE-CODE-002](tasks/P02-CORE-CODE-002.md) · [شواهد](evidence/P02-CORE-CODE-002) |
-| DONE   | P02-CORE-ADR-003 | BOTH | P02-CORE-CODE-002 | [P02-CORE-ADR-003](tasks/P02-CORE-ADR-003.md) · [شواهد](evidence/P02-CORE-ADR-003) |
-| DONE   | P02-CORE-CODE-004 | AI | P02-CORE-ADR-003 | [P02-CORE-CODE-004](tasks/P02-CORE-CODE-004.md) · [شواهد](evidence/P02-CORE-CODE-004) |
-| DONE   | P02-CORE-CODE-005A | AI | P02-CORE-CODE-004 | [P02-CORE-CODE-005A](tasks/P02-CORE-CODE-005A.md) · [شواهد](evidence/P02-CORE-CODE-005A) |
-| DONE   | P02-CORE-CODE-005B | AI | P02-CORE-CODE-005A | [P02-CORE-CODE-005B](tasks/P02-CORE-CODE-005B.md) · [شواهد](evidence/P02-CORE-CODE-005B) |
-| DONE   | P02-CORE-CODE-005C | AI | P02-CORE-CODE-005B | [P02-CORE-CODE-005C](tasks/P02-CORE-CODE-005C.md) · [شواهد](evidence/P02-CORE-CODE-005C) |
-| DONE | P02-QA-CODE-006 | AI | P02-CORE-CODE-005C | [P02-QA-CODE-006](tasks/P02-QA-CODE-006.md) · [شواهد](evidence/P02-QA-CODE-006) |
-| DONE | P02-QA-CODE-007A | AI | P02-QA-CODE-006 | [P02-QA-CODE-007A](tasks/P02-QA-CODE-007A.md) · [شواهد](evidence/P02-QA-CODE-007A) |
-| DONE | P02-QA-CODE-007B1 | AI | P02-QA-CODE-007A | [P02-QA-CODE-007B1](tasks/P02-QA-CODE-007B1.md) · [شواهد](evidence/P02-QA-CODE-007B1) |
-| DONE | P02-QA-CODE-007B | AI | P02-QA-CODE-007B1 | [P02-QA-CODE-007B](tasks/P02-QA-CODE-007B.md) · [شواهد](evidence/P02-QA-CODE-007B) |
-| DONE | P02-QA-CODE-007C1 | AI | P02-QA-CODE-007B | [P02-QA-CODE-007C1](tasks/P02-QA-CODE-007C1.md) · [شواهد](evidence/P02-QA-CODE-007C1) |
-| DONE | P02-QA-CODE-007C2 | AI | P02-QA-CODE-007C1 | [P02-QA-CODE-007C2](tasks/P02-QA-CODE-007C2.md) · [شواهد](evidence/P02-QA-CODE-007C2) |
-| DONE | P02-QA-CODE-007C3 | AI | P02-QA-CODE-007C2 | [P02-QA-CODE-007C3](tasks/P02-QA-CODE-007C3.md) · [شواهد](evidence/P02-QA-CODE-007C3) |
-| DONE | P02-QA-CODE-007C4 | AI | P02-QA-CODE-007C3 | [P02-QA-CODE-007C4](tasks/P02-QA-CODE-007C4.md) · [شواهد](evidence/P02-QA-CODE-007C4) |
-| DONE | P02-QA-CODE-007C5 | AI | P02-QA-CODE-007C4 | [P02-QA-CODE-007C5](tasks/P02-QA-CODE-007C5.md) · [شواهد](evidence/P02-QA-CODE-007C5) |
-| DONE | P02-QA-CODE-007C6A | AI | P02-QA-CODE-007C5 | [P02-QA-CODE-007C6A](tasks/P02-QA-CODE-007C6A.md) · [شواهد](evidence/P02-QA-CODE-007C6A) |
-| DONE | P02-QA-CODE-007C6B | AI | P02-QA-CODE-007C6A | [P02-QA-CODE-007C6B](tasks/P02-QA-CODE-007C6B.md) · [شواهد](evidence/P02-QA-CODE-007C6B) |
-| DONE | P02-QA-CODE-007C6 | AI | P02-QA-CODE-007C6B | [P02-QA-CODE-007C6](tasks/P02-QA-CODE-007C6.md) · [شواهد](evidence/P02-QA-CODE-007C6) |
-| DONE | P02-QA-CODE-007C | AI | P02-QA-CODE-007C6 | [P02-QA-CODE-007C](tasks/P02-QA-CODE-007C.md) · [شواهد](evidence/P02-QA-CODE-007C) |
-| DONE | P02-QA-CODE-007 | AI | P02-QA-CODE-007C | [P02-QA-CODE-007](tasks/P02-QA-CODE-007.md) · [شواهد](evidence/P02-QA-CODE-007) |
-| DONE   | P02-QA-CODE-008 | AI | P02-QA-CODE-007 | [P02-QA-CODE-008](tasks/P02-QA-CODE-008.md) · [شواهد](evidence/P02-QA-CODE-008) |
-| DONE | P02-CI-CODE-009A | AI | P02-QA-CODE-008 | [P02-CI-CODE-009A](tasks/P02-CI-CODE-009A.md) · [شواهد](evidence/P02-CI-CODE-009A) |
-| DONE | P02-CI-CODE-009B | AI | P02-CI-CODE-009A | [P02-CI-CODE-009B](tasks/P02-CI-CODE-009B.md) · [شواهد](evidence/P02-CI-CODE-009B) |
-| DONE | P02-CI-CODE-009 | AI | P02-CI-CODE-009B | [P02-CI-CODE-009](tasks/P02-CI-CODE-009.md) · [شواهد](evidence/P02-CI-CODE-009) |
-| DONE | P02-CI-CODE-010A | AI | P02-CI-CODE-009 | [P02-CI-CODE-010A](tasks/P02-CI-CODE-010A.md) · [شواهد](evidence/P02-CI-CODE-010A) |
-| DONE | P02-CI-CODE-010B | AI | P02-CI-CODE-010A | [P02-CI-CODE-010B](tasks/P02-CI-CODE-010B.md) · [شواهد](evidence/P02-CI-CODE-010B) |
-| DONE | P02-CI-CODE-010C1 | AI | P02-CI-CODE-010B | [P02-CI-CODE-010C1](tasks/P02-CI-CODE-010C1.md) · [شواهد](evidence/P02-CI-CODE-010C1) |
-| DONE | P02-SEC-CODE-010C1A | AI | P02-CI-CODE-010C1 | [P02-SEC-CODE-010C1A](tasks/P02-SEC-CODE-010C1A.md) · [شواهد](evidence/P02-SEC-CODE-010C1A) |
-| DONE | P02-SEC-CODE-010C1B | AI | P02-CI-CODE-010C1 | [P02-SEC-CODE-010C1B](tasks/P02-SEC-CODE-010C1B.md) · [شواهد](evidence/P02-SEC-CODE-010C1B) |
-| DONE | P02-CI-CODE-010C2A | AI | P02-SEC-CODE-010C1A, P02-SEC-CODE-010C1B | [P02-CI-CODE-010C2A](tasks/P02-CI-CODE-010C2A.md) · [شواهد](evidence/P02-CI-CODE-010C2A) |
-| DONE | P02-CI-CODE-010C2B1 | AI | P02-CI-CODE-010C2A | [P02-CI-CODE-010C2B1](tasks/P02-CI-CODE-010C2B1.md) · [شواهد](evidence/P02-CI-CODE-010C2B1) |
-| DONE | P02-SEC-CODE-010C2B1A | AI | P02-CI-CODE-010C2B1 | [P02-SEC-CODE-010C2B1A](tasks/P02-SEC-CODE-010C2B1A.md) · [شواهد](evidence/P02-SEC-CODE-010C2B1A) |
-| DONE | P02-CI-CODE-010C2B2 | AI | P02-CI-CODE-010C2B1 | [P02-CI-CODE-010C2B2](tasks/P02-CI-CODE-010C2B2.md) · [شواهد](evidence/P02-CI-CODE-010C2B2) |
-| DONE | P02-SEC-CODE-010C2B2A1 | AI | P02-CI-CODE-010C2B2 | [P02-SEC-CODE-010C2B2A1](tasks/P02-SEC-CODE-010C2B2A1.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A1) |
-| DONE | P02-SEC-CODE-010C2B2A2 | AI | P02-SEC-CODE-010C2B2A1 | [P02-SEC-CODE-010C2B2A2](tasks/P02-SEC-CODE-010C2B2A2.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2) |
-| DONE | P02-SEC-DISC-010C2B2A2A | AI | P02-SEC-CODE-010C2B2A1 | [P02-SEC-DISC-010C2B2A2A](tasks/P02-SEC-DISC-010C2B2A2A.md) · [شواهد](evidence/P02-SEC-DISC-010C2B2A2A) |
-| DONE | P02-SEC-CODE-010C2B2A2B | AI | P02-SEC-DISC-010C2B2A2A | [P02-SEC-CODE-010C2B2A2B](tasks/P02-SEC-CODE-010C2B2A2B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B) |
-| DONE | P02-SEC-CODE-010C2B2A2B1 | AI | P02-SEC-DISC-010C2B2A2A | [P02-SEC-CODE-010C2B2A2B1](tasks/P02-SEC-CODE-010C2B2A2B1.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B1) |
-| DONE | P02-SEC-CODE-010C2B2A2B2 | AI | P02-SEC-CODE-010C2B2A2B1 | [P02-SEC-CODE-010C2B2A2B2](tasks/P02-SEC-CODE-010C2B2A2B2.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B2) |
-| DONE | P02-SEC-CODE-010C2B2A2B2A | AI | P02-SEC-CODE-010C2B2A2B1 | [P02-SEC-CODE-010C2B2A2B2A](tasks/P02-SEC-CODE-010C2B2A2B2A.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B2A) |
-| DONE | P02-SEC-CODE-010C2B2A2B2B | AI | P02-SEC-CODE-010C2B2A2B2A | [P02-SEC-CODE-010C2B2A2B2B](tasks/P02-SEC-CODE-010C2B2A2B2B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B2B) |
-| DONE | P02-SEC-REVIEW-010C2B2A2B2D | AI | P02-SEC-CODE-010C2B2A2B2B | [P02-SEC-REVIEW-010C2B2A2B2D](tasks/P02-SEC-REVIEW-010C2B2A2B2D.md) · [شواهد](evidence/P02-SEC-REVIEW-010C2B2A2B2D) |
-| DONE | P02-SEC-CODE-010C2B2A2B2E | AI | P02-SEC-CODE-010C2B2A2B3 | [P02-SEC-CODE-010C2B2A2B2E](tasks/P02-SEC-CODE-010C2B2A2B2E.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B2E) |
-| DONE | P02-SEC-QA-010C2B2A2B2C | AI | P02-SEC-CODE-010C2B2A2B2E | [P02-SEC-QA-010C2B2A2B2C](tasks/P02-SEC-QA-010C2B2A2B2C.md) · [شواهد](evidence/P02-SEC-QA-010C2B2A2B2C) |
-| DONE | P02-SEC-CODE-010C2B2A2B3 | AI | P02-SEC-CODE-010C2B2A2B2B | [P02-SEC-CODE-010C2B2A2B3](tasks/P02-SEC-CODE-010C2B2A2B3.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B3) |
-| DONE | P02-SEC-QA-010C2B2A2C | AI | P02-SEC-CODE-010C2B2A2B | [P02-SEC-QA-010C2B2A2C](tasks/P02-SEC-QA-010C2B2A2C.md) · [شواهد](evidence/P02-SEC-QA-010C2B2A2C) |
-| DONE | P02-SEC-CODE-010C2B2B | AI | P02-CI-CODE-010C2B2 | [P02-SEC-CODE-010C2B2B](tasks/P02-SEC-CODE-010C2B2B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2B) |
-| DONE | P02-CI-CODE-010C2B3 | AI | P02-CI-CODE-010C2B2 | [P02-CI-CODE-010C2B3](tasks/P02-CI-CODE-010C2B3.md) · [شواهد](evidence/P02-CI-CODE-010C2B3) |
-| DONE | P02-SEC-CODE-010C2B3A1 | AI | P02-CI-CODE-010C2B3 | [P02-SEC-CODE-010C2B3A1](tasks/P02-SEC-CODE-010C2B3A1.md) · [شواهد](evidence/P02-SEC-CODE-010C2B3A1) |
-| DONE | P02-SEC-REVIEW-010C2B3A2A | AI | P02-CI-CODE-010C2B3 | [P02-SEC-REVIEW-010C2B3A2A](tasks/P02-SEC-REVIEW-010C2B3A2A.md) · [شواهد](evidence/P02-SEC-REVIEW-010C2B3A2A) |
-| DONE | P02-SEC-CODE-010C2B3A2B | AI | P02-SEC-REVIEW-010C2B3A2A | [P02-SEC-CODE-010C2B3A2B](tasks/P02-SEC-CODE-010C2B3A2B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B3A2B) |
-| DONE | P02-SEC-CODE-010C2B3A3 | AI | P02-CI-CODE-010C2B3 | [P02-SEC-CODE-010C2B3A3](tasks/P02-SEC-CODE-010C2B3A3.md) · [شواهد](evidence/P02-SEC-CODE-010C2B3A3) |
-| DONE | P02-PERF-REVIEW-010C2B3B1 | AI | P02-CI-CODE-010C2B3 | [P02-PERF-REVIEW-010C2B3B1](tasks/P02-PERF-REVIEW-010C2B3B1.md) · [شواهد](evidence/P02-PERF-REVIEW-010C2B3B1) |
-| DONE | P02-PERF-DISC-010C2B3B1A | AI | P02-PERF-REVIEW-010C2B3B1 | [P02-PERF-DISC-010C2B3B1A](tasks/P02-PERF-DISC-010C2B3B1A.md) · [شواهد](evidence/P02-PERF-DISC-010C2B3B1A) |
-| DONE | P02-PERF-REVIEW-010C2B3B2 | AI | P02-PERF-REVIEW-010C2B3B1 | [P02-PERF-REVIEW-010C2B3B2](tasks/P02-PERF-REVIEW-010C2B3B2.md) · [شواهد](evidence/P02-PERF-REVIEW-010C2B3B2) |
-| DONE | P02-PERF-REVIEW-010C2B3B3 | AI | P02-PERF-REVIEW-010C2B3B2 | [P02-PERF-REVIEW-010C2B3B3](tasks/P02-PERF-REVIEW-010C2B3B3.md) · [شواهد](evidence/P02-PERF-REVIEW-010C2B3B3) |
-| DONE | P02-CI-CODE-010C2B4 | AI | P02-CI-CODE-010C2B3 | [P02-CI-CODE-010C2B4](tasks/P02-CI-CODE-010C2B4.md) · [شواهد](evidence/P02-CI-CODE-010C2B4) |
-| DONE | P02-SEC-CODE-010C2B4A | AI | P02-CI-CODE-010C2B4 | [P02-SEC-CODE-010C2B4A](tasks/P02-SEC-CODE-010C2B4A.md) · [شواهد](evidence/P02-SEC-CODE-010C2B4A) |
-| DONE | P02-SEC-CODE-010C2B4B | AI | P02-SEC-CODE-010C2B4A | [P02-SEC-CODE-010C2B4B](tasks/P02-SEC-CODE-010C2B4B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B4B) |
-| DONE | P02-PERF-REVIEW-010C2B4C | AI | P02-SEC-CODE-010C2B4B | [P02-PERF-REVIEW-010C2B4C](tasks/P02-PERF-REVIEW-010C2B4C.md) · [شواهد](evidence/P02-PERF-REVIEW-010C2B4C) |
-| DONE | P02-PERF-REVIEW-010C2B4D | AI | P02-PERF-REVIEW-010C2B4C | [P02-PERF-REVIEW-010C2B4D](tasks/P02-PERF-REVIEW-010C2B4D.md) · [شواهد](evidence/P02-PERF-REVIEW-010C2B4D) |
-| DONE | P02-CI-CODE-010C2B5 | AI | P02-PERF-REVIEW-010C2B4D | [P02-CI-CODE-010C2B5](tasks/P02-CI-CODE-010C2B5.md) · [شواهد](evidence/P02-CI-CODE-010C2B5) |
-| DONE | P02-SEC-CODE-010C2B5A | AI | P02-CI-CODE-010C2B5 | [P02-SEC-CODE-010C2B5A](tasks/P02-SEC-CODE-010C2B5A.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5A) |
-| DONE | P02-SEC-CODE-010C2B5B | AI | P02-SEC-CODE-010C2B5A | [P02-SEC-CODE-010C2B5B](tasks/P02-SEC-CODE-010C2B5B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5B) |
-| DONE | P02-SEC-CODE-010C2B5C | AI | P02-SEC-CODE-010C2B5B | [P02-SEC-CODE-010C2B5C](tasks/P02-SEC-CODE-010C2B5C.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5C) |
-| DONE | P02-SEC-CODE-010C2B5D1 | AI | P02-SEC-CODE-010C2B5C | [P02-SEC-CODE-010C2B5D1](tasks/P02-SEC-CODE-010C2B5D1.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5D1) |
-| DONE | P02-SEC-CODE-010C2B5D2 | AI | P02-SEC-CODE-010C2B5D1 | [P02-SEC-CODE-010C2B5D2](tasks/P02-SEC-CODE-010C2B5D2.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5D2) |
-| DONE | P02-SEC-CODE-010C2B5D3 | AI | P02-SEC-CODE-010C2B5D2 | [P02-SEC-CODE-010C2B5D3](tasks/P02-SEC-CODE-010C2B5D3.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5D3) |
-| DONE | P02-SEC-CODE-010C2B5D | AI | P02-SEC-CODE-010C2B5D3 | [P02-SEC-CODE-010C2B5D](tasks/P02-SEC-CODE-010C2B5D.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5D) |
-| DONE | P02-CI-CODE-010C2B6 | AI | P02-SEC-CODE-010C2B5D | [P02-CI-CODE-010C2B6](tasks/P02-CI-CODE-010C2B6.md) · [شواهد](evidence/P02-CI-CODE-010C2B6) |
-| DONE | P02-CI-CODE-010C2C | AI | P02-CI-CODE-010C2B6 | [P02-CI-CODE-010C2C](tasks/P02-CI-CODE-010C2C.md) · [شواهد](evidence/P02-CI-CODE-010C2C) |
-| DONE | P02-CI-CODE-010C2D | AI | P02-CI-CODE-010C2C | [P02-CI-CODE-010C2D](tasks/P02-CI-CODE-010C2D.md) · [شواهد](evidence/P02-CI-CODE-010C2D) |
-| DONE | P02-CI-CODE-010C2 | AI | P02-CI-CODE-010C2D | [P02-CI-CODE-010C2](tasks/P02-CI-CODE-010C2.md) · [شواهد](evidence/P02-CI-CODE-010C2) |
+| DONE   | P02-CORE-DISC-001 | AI | P01-SECURITY-GATE-023 | [P02-CORE-DISC-001](tasks/P02-CORE-DISC-001.md) · [شواهد](evidence/P02-CORE-DISC-001/EVIDENCE.md) |
+| DONE   | P02-CORE-CODE-002 | AI | P02-CORE-DISC-001 | [P02-CORE-CODE-002](tasks/P02-CORE-CODE-002.md) · [شواهد](evidence/P02-CORE-CODE-002/EVIDENCE.md) |
+| DONE   | P02-CORE-ADR-003 | BOTH | P02-CORE-CODE-002 | [P02-CORE-ADR-003](tasks/P02-CORE-ADR-003.md) · [شواهد](evidence/P02-CORE-ADR-003/EVIDENCE.md) |
+| DONE   | P02-CORE-CODE-004 | AI | P02-CORE-ADR-003 | [P02-CORE-CODE-004](tasks/P02-CORE-CODE-004.md) · [شواهد](evidence/P02-CORE-CODE-004/EVIDENCE.md) |
+| DONE   | P02-CORE-CODE-005A | AI | P02-CORE-CODE-004 | [P02-CORE-CODE-005A](tasks/P02-CORE-CODE-005A.md) · [شواهد](evidence/P02-CORE-CODE-005A/EVIDENCE.md) |
+| DONE   | P02-CORE-CODE-005B | AI | P02-CORE-CODE-005A | [P02-CORE-CODE-005B](tasks/P02-CORE-CODE-005B.md) · [شواهد](evidence/P02-CORE-CODE-005B/EVIDENCE.md) |
+| DONE   | P02-CORE-CODE-005C | AI | P02-CORE-CODE-005B | [P02-CORE-CODE-005C](tasks/P02-CORE-CODE-005C.md) · [شواهد](evidence/P02-CORE-CODE-005C/EVIDENCE.md) |
+| DONE | P02-QA-CODE-006 | AI | P02-CORE-CODE-005C | [P02-QA-CODE-006](tasks/P02-QA-CODE-006.md) · [EVIDENCE](evidence/P02-QA-CODE-006/EVIDENCE.md) · [verification-20261028](evidence/P02-QA-CODE-006/verification-20261028.md) |
+| DONE | P02-QA-CODE-007A | AI | P02-QA-CODE-006 | [P02-QA-CODE-007A](tasks/P02-QA-CODE-007A.md) · [شواهد](evidence/P02-QA-CODE-007A/inventory-20261031.md) |
+| DONE | P02-QA-CODE-007B1 | AI | P02-QA-CODE-007A | [P02-QA-CODE-007B1](tasks/P02-QA-CODE-007B1.md) · [شواهد](evidence/P02-QA-CODE-007B1/verification-20261031.md) |
+| DONE | P02-QA-CODE-007B | AI | P02-QA-CODE-007B1 | [P02-QA-CODE-007B](tasks/P02-QA-CODE-007B.md) · [شواهد](evidence/P02-QA-CODE-007B/checkpoint-20261031.md) |
+| DONE | P02-QA-CODE-007C1 | AI | P02-QA-CODE-007B | [P02-QA-CODE-007C1](tasks/P02-QA-CODE-007C1.md) · [شواهد](evidence/P02-QA-CODE-007C1/checkpoint-20261031.md) |
+| DONE | P02-QA-CODE-007C2 | AI | P02-QA-CODE-007C1 | [P02-QA-CODE-007C2](tasks/P02-QA-CODE-007C2.md) · [شواهد](evidence/P02-QA-CODE-007C2/checkpoint-20261031.md) |
+| DONE | P02-QA-CODE-007C3 | AI | P02-QA-CODE-007C2 | [P02-QA-CODE-007C3](tasks/P02-QA-CODE-007C3.md) · [شواهد](evidence/P02-QA-CODE-007C3/checkpoint-20261031.md) |
+| DONE | P02-QA-CODE-007C4 | AI | P02-QA-CODE-007C3 | [P02-QA-CODE-007C4](tasks/P02-QA-CODE-007C4.md) · [شواهد](evidence/P02-QA-CODE-007C4/checkpoint-20261031.md) |
+| DONE | P02-QA-CODE-007C5 | AI | P02-QA-CODE-007C4 | [P02-QA-CODE-007C5](tasks/P02-QA-CODE-007C5.md) · [شواهد](evidence/P02-QA-CODE-007C5/checkpoint-20261031.md) |
+| DONE | P02-QA-CODE-007C6A | AI | P02-QA-CODE-007C5 | [P02-QA-CODE-007C6A](tasks/P02-QA-CODE-007C6A.md) · [شواهد](evidence/P02-QA-CODE-007C6A/checkpoint-20261031.md) |
+| DONE | P02-QA-CODE-007C6B | AI | P02-QA-CODE-007C6A | [P02-QA-CODE-007C6B](tasks/P02-QA-CODE-007C6B.md) · [شواهد](evidence/P02-QA-CODE-007C6B/checkpoint-20261031.md) |
+| DONE | P02-QA-CODE-007C6 | AI | P02-QA-CODE-007C6B | [P02-QA-CODE-007C6](tasks/P02-QA-CODE-007C6.md) · [decomposition-20261031](evidence/P02-QA-CODE-007C6/decomposition-20261031.md) · [verification-20261031](evidence/P02-QA-CODE-007C6/verification-20261031.md) |
+| DONE | P02-QA-CODE-007C | AI | P02-QA-CODE-007C6 | [P02-QA-CODE-007C](tasks/P02-QA-CODE-007C.md) · [decomposition-20261031](evidence/P02-QA-CODE-007C/decomposition-20261031.md) · [verification-20261031](evidence/P02-QA-CODE-007C/verification-20261031.md) |
+| DONE | P02-QA-CODE-007 | AI | P02-QA-CODE-007C | [P02-QA-CODE-007](tasks/P02-QA-CODE-007.md) · [EVIDENCE](evidence/P02-QA-CODE-007/EVIDENCE.md) · [scope-review-20261028](evidence/P02-QA-CODE-007/scope-review-20261028.md) · [verification-20261031](evidence/P02-QA-CODE-007/verification-20261031.md) |
+| DONE   | P02-QA-CODE-008 | AI | P02-QA-CODE-007 | [P02-QA-CODE-008](tasks/P02-QA-CODE-008.md) · [شواهد](evidence/P02-QA-CODE-008/EVIDENCE.md) |
+| DONE | P02-CI-CODE-009A | AI | P02-QA-CODE-008 | [P02-CI-CODE-009A](tasks/P02-CI-CODE-009A.md) · [شواهد](evidence/P02-CI-CODE-009A/checkpoint-20261031.md) |
+| DONE | P02-CI-CODE-009B | AI | P02-CI-CODE-009A | [P02-CI-CODE-009B](tasks/P02-CI-CODE-009B.md) · [شواهد](evidence/P02-CI-CODE-009B/verification-20261031.md) |
+| DONE | P02-CI-CODE-009 | AI | P02-CI-CODE-009B | [P02-CI-CODE-009](tasks/P02-CI-CODE-009.md) · [EVIDENCE](evidence/P02-CI-CODE-009/EVIDENCE.md) · [decomposition-20261031](evidence/P02-CI-CODE-009/decomposition-20261031.md) · [verification-20261031](evidence/P02-CI-CODE-009/verification-20261031.md) |
+| DONE | P02-CI-CODE-010A | AI | P02-CI-CODE-009 | [P02-CI-CODE-010A](tasks/P02-CI-CODE-010A.md) · [شواهد](evidence/P02-CI-CODE-010A/checkpoint-20261031.md) |
+| DONE | P02-CI-CODE-010B | AI | P02-CI-CODE-010A | [P02-CI-CODE-010B](tasks/P02-CI-CODE-010B.md) · [شواهد](evidence/P02-CI-CODE-010B/checkpoint-20261031.md) |
+| DONE | P02-CI-CODE-010C1 | AI | P02-CI-CODE-010B | [P02-CI-CODE-010C1](tasks/P02-CI-CODE-010C1.md) · [شواهد](evidence/P02-CI-CODE-010C1/triage-20261031.md) |
+| DONE | P02-SEC-CODE-010C1A | AI | P02-CI-CODE-010C1 | [P02-SEC-CODE-010C1A](tasks/P02-SEC-CODE-010C1A.md) · [شواهد](evidence/P02-SEC-CODE-010C1A/verification.md) |
+| DONE | P02-SEC-CODE-010C1B | AI | P02-CI-CODE-010C1 | [P02-SEC-CODE-010C1B](tasks/P02-SEC-CODE-010C1B.md) · [شواهد](evidence/P02-SEC-CODE-010C1B/verification.md) |
+| DONE | P02-CI-CODE-010C2A | AI | P02-SEC-CODE-010C1A, P02-SEC-CODE-010C1B | [P02-CI-CODE-010C2A](tasks/P02-CI-CODE-010C2A.md) · [شواهد](evidence/P02-CI-CODE-010C2A/detekt-baseline-20261101.md) |
+| DONE | P02-CI-CODE-010C2B1 | AI | P02-CI-CODE-010C2A | [P02-CI-CODE-010C2B1](tasks/P02-CI-CODE-010C2B1.md) · [شواهد](evidence/P02-CI-CODE-010C2B1/triage-20261101.md) |
+| DONE | P02-SEC-CODE-010C2B1A | AI | P02-CI-CODE-010C2B1 | [P02-SEC-CODE-010C2B1A](tasks/P02-SEC-CODE-010C2B1A.md) · [شواهد](evidence/P02-SEC-CODE-010C2B1A/qa-20261101.md) |
+| DONE | P02-CI-CODE-010C2B2 | AI | P02-CI-CODE-010C2B1 | [P02-CI-CODE-010C2B2](tasks/P02-CI-CODE-010C2B2.md) · [شواهد](evidence/P02-CI-CODE-010C2B2/triage-20261101.md) |
+| DONE | P02-SEC-CODE-010C2B2A1 | AI | P02-CI-CODE-010C2B2 | [P02-SEC-CODE-010C2B2A1](tasks/P02-SEC-CODE-010C2B2A1.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A1/qa-20261101.md) |
+| DONE | P02-SEC-CODE-010C2B2A2 | AI | P02-SEC-CODE-010C2B2A1 | [P02-SEC-CODE-010C2B2A2](tasks/P02-SEC-CODE-010C2B2A2.md) · [blocker](evidence/P02-SEC-CODE-010C2B2A2/blocker.md) · [verification](evidence/P02-SEC-CODE-010C2B2A2/verification.md) |
+| DONE | P02-SEC-DISC-010C2B2A2A | AI | P02-SEC-CODE-010C2B2A1 | [P02-SEC-DISC-010C2B2A2A](tasks/P02-SEC-DISC-010C2B2A2A.md) · [شواهد](evidence/P02-SEC-DISC-010C2B2A2A/design.md) |
+| DONE | P02-SEC-CODE-010C2B2A2B | AI | P02-SEC-DISC-010C2B2A2A | [P02-SEC-CODE-010C2B2A2B](tasks/P02-SEC-CODE-010C2B2A2B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B/verification.md) |
+| DONE | P02-SEC-CODE-010C2B2A2B1 | AI | P02-SEC-DISC-010C2B2A2A | [P02-SEC-CODE-010C2B2A2B1](tasks/P02-SEC-CODE-010C2B2A2B1.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B1/verification.md) |
+| DONE | P02-SEC-CODE-010C2B2A2B2 | AI | P02-SEC-CODE-010C2B2A2B1 | [P02-SEC-CODE-010C2B2A2B2](tasks/P02-SEC-CODE-010C2B2A2B2.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B2/verification.md) |
+| DONE | P02-SEC-CODE-010C2B2A2B2A | AI | P02-SEC-CODE-010C2B2A2B1 | [P02-SEC-CODE-010C2B2A2B2A](tasks/P02-SEC-CODE-010C2B2A2B2A.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B2A/verification.md) |
+| DONE | P02-SEC-CODE-010C2B2A2B2B | AI | P02-SEC-CODE-010C2B2A2B2A | [P02-SEC-CODE-010C2B2A2B2B](tasks/P02-SEC-CODE-010C2B2A2B2B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B2B/verification.md) |
+| DONE | P02-SEC-REVIEW-010C2B2A2B2D | AI | P02-SEC-CODE-010C2B2A2B2B | [P02-SEC-REVIEW-010C2B2A2B2D](tasks/P02-SEC-REVIEW-010C2B2A2B2D.md) · [شواهد](evidence/P02-SEC-REVIEW-010C2B2A2B2D/design.md) |
+| DONE | P02-SEC-CODE-010C2B2A2B2E | AI | P02-SEC-CODE-010C2B2A2B3 | [P02-SEC-CODE-010C2B2A2B2E](tasks/P02-SEC-CODE-010C2B2A2B2E.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B2E/verification.md) |
+| DONE | P02-SEC-QA-010C2B2A2B2C | AI | P02-SEC-CODE-010C2B2A2B2E | [P02-SEC-QA-010C2B2A2B2C](tasks/P02-SEC-QA-010C2B2A2B2C.md) · [native-compatibility-failure](evidence/P02-SEC-QA-010C2B2A2B2C/native-compatibility-failure.md) · [verification](evidence/P02-SEC-QA-010C2B2A2B2C/verification.md) |
+| DONE | P02-SEC-CODE-010C2B2A2B3 | AI | P02-SEC-CODE-010C2B2A2B2B | [P02-SEC-CODE-010C2B2A2B3](tasks/P02-SEC-CODE-010C2B2A2B3.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2A2B3/verification.md) |
+| DONE | P02-SEC-QA-010C2B2A2C | AI | P02-SEC-CODE-010C2B2A2B | [P02-SEC-QA-010C2B2A2C](tasks/P02-SEC-QA-010C2B2A2C.md) · [شواهد](evidence/P02-SEC-QA-010C2B2A2C/verification.md) |
+| DONE | P02-SEC-CODE-010C2B2B | AI | P02-CI-CODE-010C2B2 | [P02-SEC-CODE-010C2B2B](tasks/P02-SEC-CODE-010C2B2B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B2B/qa-20261101.md) |
+| DONE | P02-CI-CODE-010C2B3 | AI | P02-CI-CODE-010C2B2 | [P02-CI-CODE-010C2B3](tasks/P02-CI-CODE-010C2B3.md) · [شواهد](evidence/P02-CI-CODE-010C2B3/triage-20261101.md) |
+| DONE | P02-SEC-CODE-010C2B3A1 | AI | P02-CI-CODE-010C2B3 | [P02-SEC-CODE-010C2B3A1](tasks/P02-SEC-CODE-010C2B3A1.md) · [شواهد](evidence/P02-SEC-CODE-010C2B3A1/verification.md) |
+| DONE | P02-SEC-REVIEW-010C2B3A2A | AI | P02-CI-CODE-010C2B3 | [P02-SEC-REVIEW-010C2B3A2A](tasks/P02-SEC-REVIEW-010C2B3A2A.md) · [شواهد](evidence/P02-SEC-REVIEW-010C2B3A2A/verification.md) |
+| DONE | P02-SEC-CODE-010C2B3A2B | AI | P02-SEC-REVIEW-010C2B3A2A | [P02-SEC-CODE-010C2B3A2B](tasks/P02-SEC-CODE-010C2B3A2B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B3A2B/verification.md) |
+| DONE | P02-SEC-CODE-010C2B3A3 | AI | P02-CI-CODE-010C2B3 | [P02-SEC-CODE-010C2B3A3](tasks/P02-SEC-CODE-010C2B3A3.md) · [شواهد](evidence/P02-SEC-CODE-010C2B3A3/verification.md) |
+| DONE | P02-PERF-REVIEW-010C2B3B1 | AI | P02-CI-CODE-010C2B3 | [P02-PERF-REVIEW-010C2B3B1](tasks/P02-PERF-REVIEW-010C2B3B1.md) · [شواهد](evidence/P02-PERF-REVIEW-010C2B3B1/verification.md) |
+| DONE | P02-PERF-DISC-010C2B3B1A | AI | P02-PERF-REVIEW-010C2B3B1 | [P02-PERF-DISC-010C2B3B1A](tasks/P02-PERF-DISC-010C2B3B1A.md) · [شواهد](evidence/P02-PERF-DISC-010C2B3B1A/decision.md) |
+| DONE | P02-PERF-REVIEW-010C2B3B2 | AI | P02-PERF-REVIEW-010C2B3B1 | [P02-PERF-REVIEW-010C2B3B2](tasks/P02-PERF-REVIEW-010C2B3B2.md) · [شواهد](evidence/P02-PERF-REVIEW-010C2B3B2/verification.md) |
+| DONE | P02-PERF-REVIEW-010C2B3B3 | AI | P02-PERF-REVIEW-010C2B3B2 | [P02-PERF-REVIEW-010C2B3B3](tasks/P02-PERF-REVIEW-010C2B3B3.md) · [شواهد](evidence/P02-PERF-REVIEW-010C2B3B3/verification.md) |
+| DONE | P02-CI-CODE-010C2B4 | AI | P02-CI-CODE-010C2B3 | [P02-CI-CODE-010C2B4](tasks/P02-CI-CODE-010C2B4.md) · [شواهد](evidence/P02-CI-CODE-010C2B4/triage.md) |
+| DONE | P02-SEC-CODE-010C2B4A | AI | P02-CI-CODE-010C2B4 | [P02-SEC-CODE-010C2B4A](tasks/P02-SEC-CODE-010C2B4A.md) · [شواهد](evidence/P02-SEC-CODE-010C2B4A/verification.md) |
+| DONE | P02-SEC-CODE-010C2B4B | AI | P02-SEC-CODE-010C2B4A | [P02-SEC-CODE-010C2B4B](tasks/P02-SEC-CODE-010C2B4B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B4B/verification.md) |
+| DONE | P02-PERF-REVIEW-010C2B4C | AI | P02-SEC-CODE-010C2B4B | [P02-PERF-REVIEW-010C2B4C](tasks/P02-PERF-REVIEW-010C2B4C.md) · [شواهد](evidence/P02-PERF-REVIEW-010C2B4C/verification.md) |
+| DONE | P02-PERF-REVIEW-010C2B4D | AI | P02-PERF-REVIEW-010C2B4C | [P02-PERF-REVIEW-010C2B4D](tasks/P02-PERF-REVIEW-010C2B4D.md) · [شواهد](evidence/P02-PERF-REVIEW-010C2B4D/verification.md) |
+| DONE | P02-CI-CODE-010C2B5 | AI | P02-PERF-REVIEW-010C2B4D | [P02-CI-CODE-010C2B5](tasks/P02-CI-CODE-010C2B5.md) · [شواهد](evidence/P02-CI-CODE-010C2B5/triage.md) |
+| DONE | P02-SEC-CODE-010C2B5A | AI | P02-CI-CODE-010C2B5 | [P02-SEC-CODE-010C2B5A](tasks/P02-SEC-CODE-010C2B5A.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5A/verification.md) |
+| DONE | P02-SEC-CODE-010C2B5B | AI | P02-SEC-CODE-010C2B5A | [P02-SEC-CODE-010C2B5B](tasks/P02-SEC-CODE-010C2B5B.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5B/verification.md) |
+| DONE | P02-SEC-CODE-010C2B5C | AI | P02-SEC-CODE-010C2B5B | [P02-SEC-CODE-010C2B5C](tasks/P02-SEC-CODE-010C2B5C.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5C/verification.md) |
+| DONE | P02-SEC-CODE-010C2B5D1 | AI | P02-SEC-CODE-010C2B5C | [P02-SEC-CODE-010C2B5D1](tasks/P02-SEC-CODE-010C2B5D1.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5D1/verification.md) |
+| DONE | P02-SEC-CODE-010C2B5D2 | AI | P02-SEC-CODE-010C2B5D1 | [P02-SEC-CODE-010C2B5D2](tasks/P02-SEC-CODE-010C2B5D2.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5D2/verification.md) |
+| DONE | P02-SEC-CODE-010C2B5D3 | AI | P02-SEC-CODE-010C2B5D2 | [P02-SEC-CODE-010C2B5D3](tasks/P02-SEC-CODE-010C2B5D3.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5D3/verification.md) |
+| DONE | P02-SEC-CODE-010C2B5D | AI | P02-SEC-CODE-010C2B5D3 | [P02-SEC-CODE-010C2B5D](tasks/P02-SEC-CODE-010C2B5D.md) · [شواهد](evidence/P02-SEC-CODE-010C2B5D/verification.md) |
+| DONE | P02-CI-CODE-010C2B6 | AI | P02-SEC-CODE-010C2B5D | [P02-CI-CODE-010C2B6](tasks/P02-CI-CODE-010C2B6.md) · [شواهد](evidence/P02-CI-CODE-010C2B6/triage.md) |
+| DONE | P02-CI-CODE-010C2C | AI | P02-CI-CODE-010C2B6 | [P02-CI-CODE-010C2C](tasks/P02-CI-CODE-010C2C.md) · [شواهد](evidence/P02-CI-CODE-010C2C/verification.md) |
+| DONE | P02-CI-CODE-010C2D | AI | P02-CI-CODE-010C2C | [P02-CI-CODE-010C2D](tasks/P02-CI-CODE-010C2D.md) · [blocker](evidence/P02-CI-CODE-010C2D/blocker.md) · [phase-triage-20261109](evidence/P02-CI-CODE-010C2D/phase-triage-20261109.md) · [remote-ci](evidence/P02-CI-CODE-010C2D/remote-ci.md) |
+| DONE | P02-CI-CODE-010C2 | AI | P02-CI-CODE-010C2D | [P02-CI-CODE-010C2](tasks/P02-CI-CODE-010C2.md) · [size-gate-20261101](evidence/P02-CI-CODE-010C2/size-gate-20261101.md) · [verification](evidence/P02-CI-CODE-010C2/verification.md) |
 | DONE | P02-CI-CODE-010C3A | AI | P02-CI-CODE-010C2 | [P02-CI-CODE-010C3A](tasks/P02-CI-CODE-010C3A.md) · [شواهد](evidence/P02-CI-CODE-010C3A/summary.md) |
 | DONE | P02-CI-CODE-010C3A1 | AI | P02-CI-CODE-010C3A | [P02-CI-CODE-010C3A1](tasks/P02-CI-CODE-010C3A1.md) · [شواهد](evidence/P02-CI-CODE-010C3A1/summary.md) |
 | DONE | P02-CI-CODE-010C3B1A1 | AI | P02-CI-CODE-010C3A1 | [P02-CI-CODE-010C3B1A1](tasks/P02-CI-CODE-010C3B1A1.md) · [شواهد](evidence/P02-CI-CODE-010C3B1A1/summary.md) |
@@ -424,7 +424,7 @@
 | DONE | P02-CI-CODE-010C3C4B | AI | P02-SEC-CODE-010C3C4A | [P02-CI-CODE-010C3C4B](tasks/P02-CI-CODE-010C3C4B.md) · [شواهد](evidence/P02-CI-CODE-010C3C4B/summary.md) |
 | DONE | P02-SEC-CODE-010C3C4C | AI | P02-CI-CODE-010C3C4B | [P02-SEC-CODE-010C3C4C](tasks/P02-SEC-CODE-010C3C4C.md) · [شواهد](evidence/P02-SEC-CODE-010C3C4C/summary.md) |
 | DONE | P02-CI-CODE-010C3C4D | AI | P02-SEC-CODE-010C3C4A, P02-CI-CODE-010C3C4B, P02-SEC-CODE-010C3C4C | [P02-CI-CODE-010C3C4D](tasks/P02-CI-CODE-010C3C4D.md) · [شواهد](evidence/P02-CI-CODE-010C3C4D/summary.md) |
-| DONE | P02-CI-CODE-010C3C | AI | P02-CI-CODE-010C3C3, P02-CI-CODE-010C3C4D, P02-SEC-CODE-010C3B2E1 | [P02-CI-CODE-010C3C](tasks/P02-CI-CODE-010C3C.md) · [شواهد](evidence/P02-CI-CODE-010C3C) |
+| DONE | P02-CI-CODE-010C3C | AI | P02-CI-CODE-010C3C3, P02-CI-CODE-010C3C4D, P02-SEC-CODE-010C3B2E1 | [P02-CI-CODE-010C3C](tasks/P02-CI-CODE-010C3C.md) · [blocker-20261110](evidence/P02-CI-CODE-010C3C/blocker-20261110.md) · [size-gate-20261110](evidence/P02-CI-CODE-010C3C/size-gate-20261110.md) |
 | DONE | P02-CI-CODE-010C3D | AI | P02-CI-CODE-010C3A1 | [P02-CI-CODE-010C3D](tasks/P02-CI-CODE-010C3D.md) · [شواهد](evidence/P02-CI-CODE-010C3D/summary.md) |
 | DONE | P02-SEC-CODE-010C3D1 | AI | P02-CI-CODE-010C3D | [P02-SEC-CODE-010C3D1](tasks/P02-SEC-CODE-010C3D1.md) · [شواهد](evidence/P02-SEC-CODE-010C3D1/summary.md) |
 | DONE | P02-THEME-CODE-010C3D2 | AI | P02-SEC-CODE-010C3D1 | [P02-THEME-CODE-010C3D2](tasks/P02-THEME-CODE-010C3D2.md) · [شواهد](evidence/P02-THEME-CODE-010C3D2/summary.md) |
@@ -436,7 +436,7 @@
 | DONE | P02-CI-CODE-010C | AI | P02-CI-CODE-010C4 | [P02-CI-CODE-010C](tasks/P02-CI-CODE-010C.md) · [شواهد](evidence/P02-CI-CODE-010C/summary.md) |
 | DONE | P02-CI-CODE-010 | AI | P02-CI-CODE-010C, P02-T05-FOLLOWUP-CLINIC, P02-T05-FOLLOWUP-MIGRATION-IMPORT, P02-T05-FOLLOWUP-WP-COMPAT-I18N, P02-T05-FOLLOWUP-SLOW-QUERIES | [P02-CI-CODE-010](tasks/P02-CI-CODE-010.md) · [شواهد](evidence/P02-CI-CODE-010/summary.md) |
 | DONE | P02-CI-CODE-011 | AI | P02-CI-CODE-010 | [P02-CI-CODE-011](tasks/P02-CI-CODE-011.md) · [شواهد](evidence/P02-CI-CODE-011/summary.md) |
-| DONE   | P02-ARCH-ADR-012 | BOTH | P02-CI-CODE-011 | [P02-ARCH-ADR-012](tasks/P02-ARCH-ADR-012.md) · [شواهد](evidence/P02-ARCH-ADR-012) |
+| DONE   | P02-ARCH-ADR-012 | BOTH | P02-CI-CODE-011 | [P02-ARCH-ADR-012](tasks/P02-ARCH-ADR-012.md) · [شواهد](evidence/P02-ARCH-ADR-012/ADR-002-Android-App-Shell-AGP9.md) |
 | DONE | P02-ARCH-CODE-013 | BOTH | P02-ARCH-ADR-012 | [P02-ARCH-CODE-013](tasks/P02-ARCH-CODE-013.md) · [شواهد](evidence/P02-ARCH-CODE-013/summary.md) |
 | DONE   | P02-ARCH-CODE-014 | AI | P02-ARCH-CODE-013 | [P02-ARCH-CODE-014](tasks/P02-ARCH-CODE-014.md) · [شواهد](evidence/P02-ARCH-CODE-014/summary.md) |
 | DONE | P02-CORE-CODE-015 | AI | P02-CORE-CODE-015A, P02-CORE-CODE-015B | [P02-CORE-CODE-015](tasks/P02-CORE-CODE-015.md) · [شواهد](evidence/P02-CORE-CODE-015/summary.md) |
@@ -1091,7 +1091,7 @@
 
 ## کنترل‌های دائمی CT و CB
 
-این‌ها فقط وقتی READY می‌شوند که Gate mapping در Master checklist آن‌ها را لازم کرده یا کاربر صریحاً انتخابشان کند.
+این‌ها فقط وقتی READY می‌شوند که گیت مربوط در بخش پذیرش آن‌ها را لازم کرده یا کاربر صریحاً انتخابشان کند.
 
 - TODO — [CB-BRAND-BIZ-029](tasks/CB-BRAND-BIZ-029.md) — naming،positioning،proof و ادعاهای قابل اثبات
 - TODO — [CB-CHANNEL-BIZ-009](tasks/CB-CHANNEL-BIZ-009.md) — دریافت قوانین جاری ژاکت و راست‌چین از منبع رسمی
@@ -3638,7 +3638,7 @@ Final status:
 | P01 | ۳۸ `DONE` در سطح routing/baseline | تمام ۳۸ تسک صف فاز ۰۱ بسته شدند و انتقال کنترل‌ها به فازهای مالک در `docs/evidence/P01-PLATFORM-SCOPE-TRANSFER-20261028/summary.md` مستند شد | در P01 کار اجرایی باقی نمانده و صف `DONE` است؛ شواهد اجرایی امنیت/پرداخت به تناسب پیشرفت فازهای مقصد ارزیابی می‌شوند |
 | P02 | ۱۵۰ `DONE` و ۰ `TODO` | هر ۸ کارت باز ممیزی ۲۷ دسامبر با اصلاح `architectureCheck` و قفل `eol=lf` در `.gitattributes` بسته شدند و PR #45 (`6247868e`) ۳۶/۳۶ سبز شد. | گیت جاری و تاریخی `PASS`؛ ۴ استثنای معماری در `P09-QA-GATE-018` ردیابی می‌شوند. [شواهد گیت](evidence/P02-CORE-GATE-018/summary-20261227.md) |
 | P03 | ۴۰ کارت `DONE` و ۰ کارت `TODO` | هر ۹ کارت باز ممیزی ۲۶ دسامبر با PR #46 (`b7e3b13f` — ۳۶/۳۶ سبز)، تأیید مالک `018` و QA زندهٔ ۳ حالت WordPress (`30/30 PASS`) بسته شدند. | گیت جاری `PASS`؛ [شواهد گیت](evidence/P03-MANIFEST-GATE-022/summary-20261227.md) |
-| P04 | ۸۲ `DONE` و ۵ `BLOCKED` | Theme، Plugin و co-install با ZIP و checksum مستقل تأیید شدند | `PASS` در دامنهٔ پایه. [شواهد](evidence/P04-WORDPRESS-GATE-037/summary.md) |
+| P04 | ۸۵ `DONE` و ۲ `BLOCKED` | Theme، Plugin و co-install با ZIP و checksum مستقل تأیید شدند | `PASS` در دامنهٔ پایه. [شواهد](evidence/P04-WORDPRESS-GATE-037/summary.md) |
 | P05 | ۲۳ `DONE` و ۴ `BLOCKED` | Core و زرین‌پال در سه حالت میزبان تأیید شدند | گیت Core `PASS`؛ دیجی‌پی، اسنپ‌پی و SEP تعلیق‌شده و غیرفعال. [شواهد](evidence/P05-PAYMENT-GATE-024/summary.md) |
 | P06 | ۱۶ `DONE` | چک‌های Docker و فرم زندهٔ WordPress پاس شدند | `PASS` برای پیام‌رسانی مشترک با provider شبیه‌سازی‌شده در sandbox. [شواهد](evidence/P06-MESSAGE-GATE-016/summary.md) |
 | P07 | ۳۰ `DONE` | Seed/Import و مهاجرت با دادهٔ مصنوعی ارزیابی شدند | هر دو گیت `PASS` در دامنهٔ فنی. [Gate A](evidence/P07-SEED-GATE-026/summary.md) · [Gate B](evidence/P07-MIGRATION-GATE-027/summary.md) |

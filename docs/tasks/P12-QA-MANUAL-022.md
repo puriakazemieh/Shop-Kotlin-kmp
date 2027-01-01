@@ -28,7 +28,6 @@
 - `docs/evidence/P12-QA-MANUAL-022/**`
 - `docs/tasks/P12-QA-MANUAL-022.md`
 - `docs/tasks.md`
-- `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`
 
 - مستندات قرارداد مرتبط و `docs/evidence/P12-QA-MANUAL-022/**`؛ row/card/checklist همین Task.
 

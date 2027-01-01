@@ -5,7 +5,7 @@
 ```text
 Ù†Ù‚Ø´ ØªÙˆ Implementer Ùˆ Verifier ÙÙ‚Ø· Ù‡Ù…ÛŒÙ† Task Ø§Ø³Øª.
 Repository: D:\Android\AndroidStudioProjects\kmp-shop
-Master checklist: D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+Master checklist: docs/tasks.md#acceptance
 Source audit: D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
 Task ID: P04-WPTHEME-CODE-025
 
