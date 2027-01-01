@@ -149,7 +149,7 @@
 | DONE | ZH-DELIVERY-004 | AI | ZH-QA-003 | [ZH-DELIVERY-004](tasks/ZH-DELIVERY-004.md) · [شواهد](evidence/ZH-DELIVERY-004/summary.md) |
 | DONE | ZH-CART-005A | AI | ZH-DELIVERY-004 | [ZH-CART-005A](tasks/ZH-CART-005A.md) · [شواهد](evidence/ZH-CART-005A/summary.md) |
 | DONE | ZH-DEMO-005 | AI | ZH-CART-005A | [ZH-DEMO-005](tasks/ZH-DEMO-005.md) · [شواهد](evidence/ZH-DEMO-005/summary.md) |
-| BLOCKED | AUDIT-P04-POLICY | AI | AUDIT-P07-PREPARE | [AUDIT-P04-POLICY](tasks/AUDIT-P04-POLICY.md) · [شواهد](evidence/AUDIT-P04-POLICY/summary.md) |
+| DONE | AUDIT-P04-POLICY | AI | AUDIT-P07-PREPARE | [AUDIT-P04-POLICY](tasks/AUDIT-P04-POLICY.md) · [شواهد](evidence/AUDIT-P04-POLICY/summary.md) |
 | DONE | AUDIT-P08-UPDATE | AI | AUDIT-PWA-MANIFEST | [AUDIT-P08-UPDATE](tasks/AUDIT-P08-UPDATE.md) · [شواهد](evidence/AUDIT-P08-UPDATE/summary.md) |
 | DONE | AUDIT-00-10-FOLLOWUP | AI | AUDIT-P08-UPDATE | [AUDIT-00-10-FOLLOWUP](tasks/AUDIT-00-10-FOLLOWUP.md) · [شواهد](evidence/AUDIT-00-10-FOLLOWUP/summary.md) |
 | DONE | AUDIT-P08-CDP | AI | AUDIT-00-10-FOLLOWUP | [AUDIT-P08-CDP](tasks/AUDIT-P08-CDP.md) · [شواهد](evidence/AUDIT-P08-CDP/summary.md) |

@@ -18,16 +18,28 @@ final class AcademyQuizSchema {
 		global $wpdb;
 		$p = self::prefix();
 		$tables = [
-			'quiz' => 'revision char(64) NOT NULL, course_id bigint unsigned NOT NULL, lesson_no int NOT NULL, threshold tinyint unsigned NOT NULL, question_count int unsigned NOT NULL, PRIMARY KEY (revision), KEY course (course_id,lesson_no)',
-			'question' => 'revision char(64) NOT NULL, ordinal int unsigned NOT NULL, body longtext NOT NULL, PRIMARY KEY (revision,ordinal)',
-			'attempt' => 'request_id char(36) NOT NULL, student_id bigint unsigned NOT NULL, revision char(64) NOT NULL, answers longtext NOT NULL, score tinyint unsigned NOT NULL, PRIMARY KEY (request_id), KEY history (student_id,revision)',
-			'certificate' => 'course_id bigint unsigned NOT NULL, student_id bigint unsigned NOT NULL, number_hash char(64) NOT NULL, issued_at varchar(40) NOT NULL, PRIMARY KEY (course_id,student_id), UNIQUE KEY number_key (number_hash)',
+			$p . 'quiz' => $wpdb->prepare(
+				'CREATE TABLE IF NOT EXISTS %i (revision char(64) NOT NULL, course_id bigint unsigned NOT NULL, lesson_no int NOT NULL, threshold tinyint unsigned NOT NULL, question_count int unsigned NOT NULL, PRIMARY KEY (revision), KEY course (course_id,lesson_no)) ENGINE=InnoDB',
+				$p . 'quiz'
+			),
+			$p . 'question' => $wpdb->prepare(
+				'CREATE TABLE IF NOT EXISTS %i (revision char(64) NOT NULL, ordinal int unsigned NOT NULL, body longtext NOT NULL, PRIMARY KEY (revision,ordinal)) ENGINE=InnoDB',
+				$p . 'question'
+			),
+			$p . 'attempt' => $wpdb->prepare(
+				'CREATE TABLE IF NOT EXISTS %i (request_id char(36) NOT NULL, student_id bigint unsigned NOT NULL, revision char(64) NOT NULL, answers longtext NOT NULL, score tinyint unsigned NOT NULL, PRIMARY KEY (request_id), KEY history (student_id,revision)) ENGINE=InnoDB',
+				$p . 'attempt'
+			),
+			$p . 'certificate' => $wpdb->prepare(
+				'CREATE TABLE IF NOT EXISTS %i (course_id bigint unsigned NOT NULL, student_id bigint unsigned NOT NULL, number_hash char(64) NOT NULL, issued_at varchar(40) NOT NULL, PRIMARY KEY (course_id,student_id), UNIQUE KEY number_key (number_hash)) ENGINE=InnoDB',
+				$p . 'certificate'
+			),
 		];
-		foreach ( $tables as $name => $definition ) {
-			if ( false === $wpdb->query( "CREATE TABLE IF NOT EXISTS $p$name ($definition) ENGINE=InnoDB " . $wpdb->get_charset_collate() ) ) {
+		foreach ( $tables as $table => $create ) {
+			if ( false === $wpdb->query( $create . ' ' . $wpdb->get_charset_collate() ) ) {
 				throw new \RuntimeException( 'Quiz archive installation failed.' );
 			}
-			$status = $wpdb->get_row( $wpdb->prepare( 'SHOW TABLE STATUS WHERE Name = %s', $p . $name ) );
+			$status = $wpdb->get_row( $wpdb->prepare( 'SHOW TABLE STATUS WHERE Name = %s', $table ) );
 			if ( ! $status || 'InnoDB' !== $status->Engine ) {
 				throw new \RuntimeException( 'InnoDB required.' );
 			}
