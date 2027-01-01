@@ -1,6 +1,6 @@
 # P14-CLINIC-SEC-020D — گردش کلید و ثبت رویدادهای دسترسی
 
-- Status: TODO
+- Status: READY
 - Depends on: P14-CLINIC-SEC-020C
 - Parent: P14-CLINIC-SEC-020
 - Size: M

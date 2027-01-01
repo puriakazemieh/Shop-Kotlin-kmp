@@ -22,7 +22,7 @@
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۷ | ۱۸ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۴ | ۱۶ |
-| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۳۳ | ۳۱ |
+| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۳۴ | ۳۰ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۰ | ۳۰ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۱ | ۲۱ |
@@ -961,8 +961,8 @@
 | DONE | P14-CLINIC-SEC-020C2B | BOTH | P14-CLINIC-SEC-020C2A | [P14-CLINIC-SEC-020C2B](tasks/P14-CLINIC-SEC-020C2B.md) · [شواهد](evidence/P14-CLINIC-SEC-020C2B/summary.md) |
 | DONE | P14-CLINIC-SEC-020C2 | BOTH | P14-CLINIC-SEC-020C2B | [P14-CLINIC-SEC-020C2](tasks/P14-CLINIC-SEC-020C2.md) · [شواهد](evidence/P14-CLINIC-SEC-020C2/summary.md) |
 | DONE | P14-CLINIC-SEC-020C3 | BOTH | P14-CLINIC-SEC-020C2 | [P14-CLINIC-SEC-020C3](tasks/P14-CLINIC-SEC-020C3.md) · [شواهد](evidence/P14-CLINIC-SEC-020C3/summary.md) |
-| READY | P14-CLINIC-SEC-020C | BOTH | P14-CLINIC-SEC-020C3 | [P14-CLINIC-SEC-020C](tasks/P14-CLINIC-SEC-020C.md) |
-| TODO | P14-CLINIC-SEC-020D | BOTH | P14-CLINIC-SEC-020C | [P14-CLINIC-SEC-020D](tasks/P14-CLINIC-SEC-020D.md) |
+| DONE | P14-CLINIC-SEC-020C | BOTH | P14-CLINIC-SEC-020C3 | [P14-CLINIC-SEC-020C](tasks/P14-CLINIC-SEC-020C.md) · [شواهد](evidence/P14-CLINIC-SEC-020C/summary.md) |
+| READY | P14-CLINIC-SEC-020D | BOTH | P14-CLINIC-SEC-020C | [P14-CLINIC-SEC-020D](tasks/P14-CLINIC-SEC-020D.md) |
 | TODO | P14-CLINIC-SEC-020E | BOTH | P14-CLINIC-SEC-020D | [P14-CLINIC-SEC-020E](tasks/P14-CLINIC-SEC-020E.md) |
 | TODO | P14-CLINIC-SEC-020 | BOTH | P14-CLINIC-SEC-020E | [P14-CLINIC-SEC-020](tasks/P14-CLINIC-SEC-020.md) |
 | TODO | P14-CLINIC-PRIVACY-021 | BOTH | P14-CLINIC-SEC-020 | [P14-CLINIC-PRIVACY-021](tasks/P14-CLINIC-PRIVACY-021.md) |
@@ -2667,7 +2667,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P14-CLINIC-SEC-020C2B`](evidence/P14-CLINIC-SEC-020C2B/summary.md) | BOTH | P0/HIGH | مدیریت پرونده | برچسب و درخواست تغییر، نمایه و دسترسی مدیر |
 | [x] | [`P14-CLINIC-SEC-020C2`](evidence/P14-CLINIC-SEC-020C2/summary.md) | BOTH | P0/HIGH | پرونده شخصی | خلق، دفترچه، تکلیف، برچسب و درخواست تغییر، کنترل مالک و خروجی |
 | [x] | [`P14-CLINIC-SEC-020C3`](evidence/P14-CLINIC-SEC-020C3/summary.md) | BOTH | P0/HIGH | نتایج آزمون | ثبت و تفسیر، جداسازی کاربر، همزمانی و خروجی مجاز |
-| [ ] | `P14-CLINIC-SEC-020C` | BOTH | P0/HIGH | حفاظت داده‌های بالینی ذخیره شده در وردپرس | آزمون نتایج، یادداشت و تکلیف و خلق و نوبت، جداسازی مالک و خروجی مجاز |
+| [x] | [`P14-CLINIC-SEC-020C`](evidence/P14-CLINIC-SEC-020C/summary.md) | BOTH | P0/HIGH | حفاظت داده‌های بالینی ذخیره شده در وردپرس | آزمون نتایج، یادداشت و تکلیف و خلق و نوبت، جداسازی مالک و خروجی مجاز |
 | [ ] | `P14-CLINIC-SEC-020D` | BOTH | P0/HIGH | گردش کلید و ثبت رویدادهای دسترسی | بازیابی با کلید قبلی، نوشتن با کلید جدید، رد دسترسی و گزارش بدون محتوای سلامت |
 | [ ] | `P14-CLINIC-SEC-020E` | BOTH | P0/HIGH | آزمون پشتیبان، بازگردانی و خروجی کلینیک | بازیابی از پشتیبان آزمایشی، جدایی کلید، اثبات نبود محتوای باز در لاگ و کنترل خروجی |
 | [ ] | `P14-CLINIC-SEC-020` | BOTH | P0/HIGH | encryption at rest/in transit،key rotation و audit | backup/export/log نیز پوشش داده شود |
