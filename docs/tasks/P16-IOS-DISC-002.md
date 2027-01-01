@@ -46,7 +46,7 @@ P16-IOS-DISC-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: IN_REVIEW
+- Status: DONE
 - با مجوز مالک، بررسی محلی نسخهٔ موجود مستقل از تصمیم تجاری انجام می‌شود. تأیید تجاری پیش‌نیاز 003 باقی است.
 - Phase/Area/Type: P16 / IOS / DISC
 - Priority/Risk/Size: P0/HIGH / M
@@ -103,10 +103,10 @@ baseline با commit/Xcode/SDK ثبت شود
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -124,4 +124,5 @@ baseline با commit/Xcode/SDK ثبت شود
 ## Completion record
 
 - ۲۰۲۷/۰۱/۰۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P16-IOS-DISC-002/summary.md)
-- Final status: IN_REVIEW
+- ۲۰۲۷/۰۱/۰۱ · بازبینی Codex · ساخت و اجرای baseline روی iPhone 17 Pro شبیه‌سازی‌شده تأیید شد. [نتیجه](../evidence/P16-IOS-DISC-002/summary.md#review-20270101)
+- Final status: DONE

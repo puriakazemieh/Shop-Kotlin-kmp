@@ -24,7 +24,7 @@
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۲۰ | ۱۰ |
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۵۵ | ۲۱ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۴ | ۳۲ |
-| ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
+| ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۳ | ۲۳ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۴ | ۲۱ |
 | ۱۸ · پذیرش نهایی استقلال بسته‌ها و چهار کلاینت | [صف](#queue-18) | [معیارها](#criteria-18) | [طبق کارت فاز](#queue-18) | ۰ | ۵ |
 
@@ -1048,7 +1048,7 @@
 | DONE | P16-IOS-CODE-001A | AI | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018 | [P16-IOS-CODE-001A](tasks/P16-IOS-CODE-001A.md) · [شواهد](evidence/P16-IOS-CODE-001A/summary.md) |
 | DONE | P16-IOS-CODE-001B | AI | P16-IOS-CODE-001A | [P16-IOS-CODE-001B](tasks/P16-IOS-CODE-001B.md) · [شواهد](evidence/P16-IOS-CODE-001B/summary.md) |
 | AWAITING_MANUAL_QA | P16-IOS-BIZ-001 | HUMAN | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P16-IOS-CODE-001A, P16-IOS-CODE-001B | [P16-IOS-BIZ-001](tasks/P16-IOS-BIZ-001.md) · [شواهد](evidence/P16-IOS-BIZ-001/summary.md) |
-| IN_REVIEW | P16-IOS-DISC-002 | BOTH | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P16-IOS-CODE-001A, P16-IOS-CODE-001B | [P16-IOS-DISC-002](tasks/P16-IOS-DISC-002.md) · [شواهد](evidence/P16-IOS-DISC-002/summary.md) |
+| DONE | P16-IOS-DISC-002 | BOTH | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P16-IOS-CODE-001A, P16-IOS-CODE-001B | [P16-IOS-DISC-002](tasks/P16-IOS-DISC-002.md) · [شواهد](evidence/P16-IOS-DISC-002/summary.md) |
 | IN_REVIEW | P16-IOS-ADR-003 | BOTH | P03-MANIFEST-GATE-022 | [P16-IOS-ADR-003](tasks/P16-IOS-ADR-003.md) · [شواهد](evidence/P16-IOS-ADR-003/summary.md) |
 | TODO | P16-IOS-CODE-004 | AI | P16-IOS-ADR-003 | [P16-IOS-CODE-004](tasks/P16-IOS-CODE-004.md) |
 | TODO | P16-IOS-OPS-005 | BOTH | P16-IOS-CODE-004 | [P16-IOS-OPS-005](tasks/P16-IOS-OPS-005.md) |
@@ -2831,7 +2831,7 @@ P15 علاوه بر سرور، شاهد واقعی Android/Web/PWA متصل به
 | انجام | Task ID | مجری | اولویت/ریسک | کار و خروجی | اعتبارسنجی |
 |---|---|---|---|---|---|
 | [ ] | `P16-IOS-BIZ-001` | HUMAN | P0/HIGH | بودجه، حساب و دامنه تحویل iOS مستقل | مالک حساب/کلید، تیم اجرا، هزینه سال اول و دامنه پشتیبانی روشن؛ blocker منابع ثبت شود و جایگزین ادعای آماده‌بودن نشود. |
-| [ ] | `P16-IOS-DISC-002` | BOTH | P0/HIGH | audit target فعلی،interop،dependency و build blockers | baseline با commit/Xcode/SDK ثبت شود |
+| [x] | `P16-IOS-DISC-002` | BOTH | P0/HIGH | audit target فعلی،interop،dependency و build blockers | baseline با commit/Xcode/SDK ثبت شود |
 | [ ] | `P16-IOS-ADR-003` | BOTH | P0/HIGH | ADR lifecycle/navigation/native integration | مرز shared/native و non-goal روشن |
 | [ ] | `P16-IOS-CODE-004` | AI | P0/HIGH | iOS مستقل با BuildSpec و دو BackendProfile | دو tenant بدون source fork؛ fixture و اتصال واقعی جدا؛ feature ceiling و secure origin رعایت شود؛ امضای target در pipeline خودش. |
 | [ ] | `P16-IOS-OPS-005` | BOTH | P0/HIGH | Bundle ID،team،provisioning و signing ownership | archive/sign/install و recovery runbook |
