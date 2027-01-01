@@ -1,0 +1,10 @@
+host,template,status,heading,price,header,footer
+both,default,200,1,1,1,1
+both,elementor_canvas,200,1,1,0,0
+both,elementor_header_footer,200,1,1,1,1
+theme,default,200,1,1,1,1
+theme,elementor_canvas,200,1,1,0,0
+theme,elementor_header_footer,200,1,1,1,1
+plugin,default,200,1,1,0,0
+plugin,elementor_canvas,200,1,1,0,0
+plugin,elementor_header_footer,200,1,1,1,1

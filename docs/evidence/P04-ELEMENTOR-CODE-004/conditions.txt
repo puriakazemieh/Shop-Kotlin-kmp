@@ -1,0 +1,13 @@
+host condition page HTTP header footer heading price themeHeader themeFooter rtlMarkers
+theme only5 5 200 1 1 1 1 0 0 2
+theme only5 2 200 0 0 0 0 1 1 2
+theme off 5 200 0 0 1 1 1 1 2
+theme off 2 200 0 0 0 0 1 1 2
+both only5 5 200 1 1 1 1 0 0 2
+both only5 2 200 0 0 0 0 1 1 2
+both off 5 200 0 0 1 1 1 1 2
+both off 2 200 0 0 0 0 1 1 2
+plugin only5 5 200 0 0 1 1 0 0 1
+plugin only5 2 200 0 0 0 0 0 0 1
+plugin off 5 200 0 0 1 1 0 0 1
+plugin off 2 200 0 0 0 0 0 0 1
