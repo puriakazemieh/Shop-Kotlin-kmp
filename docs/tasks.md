@@ -22,7 +22,7 @@
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۷ | ۱۸ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۴ | ۱۶ |
-| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۲۵ | ۲۹ |
+| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۲۶ | ۲۸ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۰ | ۳۰ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۱ | ۲۱ |
@@ -953,8 +953,8 @@
 | DONE | P14-CLINIC-CODE-017C | BOTH | P14-CLINIC-CODE-017B | [P14-CLINIC-CODE-017C](tasks/P14-CLINIC-CODE-017C.md) · [شواهد](evidence/P14-CLINIC-CODE-017C/summary.md) |
 | DONE | P14-CLINIC-CODE-017 | BOTH | P14-CLINIC-CODE-017C | [P14-CLINIC-CODE-017](tasks/P14-CLINIC-CODE-017.md) · [شواهد](evidence/P14-CLINIC-CODE-017/summary.md) |
 | AWAITING_MANUAL_QA | P14-CLINIC-SAFETY-018 | HUMAN/EXTERNAL | P14-CLINIC-CODE-017 | [P14-CLINIC-SAFETY-018](tasks/P14-CLINIC-SAFETY-018.md) · [شواهد](evidence/P14-CLINIC-SAFETY-018/summary.md) |
-| READY | P14-MESSAGE-SEC-019 | BOTH | P14-CLINIC-CODE-017 | [P14-MESSAGE-SEC-019](tasks/P14-MESSAGE-SEC-019.md) |
-| TODO | P14-CLINIC-SEC-020 | BOTH | P14-MESSAGE-SEC-019 | [P14-CLINIC-SEC-020](tasks/P14-CLINIC-SEC-020.md) |
+| DONE | P14-MESSAGE-SEC-019 | BOTH | P14-CLINIC-CODE-017 | [P14-MESSAGE-SEC-019](tasks/P14-MESSAGE-SEC-019.md) · [شواهد](evidence/P14-MESSAGE-SEC-019/summary.md) |
+| READY | P14-CLINIC-SEC-020 | BOTH | P14-MESSAGE-SEC-019 | [P14-CLINIC-SEC-020](tasks/P14-CLINIC-SEC-020.md) |
 | TODO | P14-CLINIC-PRIVACY-021 | BOTH | P14-CLINIC-SEC-020 | [P14-CLINIC-PRIVACY-021](tasks/P14-CLINIC-PRIVACY-021.md) |
 | TODO | P14-CLINIC-OPS-022 | BOTH | P14-CLINIC-PRIVACY-021 | [P14-CLINIC-OPS-022](tasks/P14-CLINIC-OPS-022.md) |
 | TODO | P14-CLINIC-DATA-023 | AI | P14-CLINIC-OPS-022 | [P14-CLINIC-DATA-023](tasks/P14-CLINIC-DATA-023.md) |
@@ -2649,7 +2649,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P14-CLINIC-CODE-017C`](evidence/P14-CLINIC-CODE-017C/summary.md) | BOTH | P1/HIGH | انتقال رضایت صریح اشتراک یادداشت از KMP | آزمون JSON برای ثبت خصوصی و اشتراک انتخابی و ساخت JVM و JS |
 | [x] | [`P14-CLINIC-CODE-017`](evidence/P14-CLINIC-CODE-017/summary.md) | BOTH | P1/HIGH | journal/mood/homework فقط در صورت Scope | consent،private-by-default،export/delete تست شود |
 | [ ] | `P14-CLINIC-SAFETY-018` | HUMAN/EXTERNAL | P0/HIGH | crisis/emergency flow و محدودیت خدمت | متن/مسیر ارجاع محلی و عدم اتکای صرف به اپ |
-| [ ] | `P14-MESSAGE-SEC-019` | BOTH | P0/HIGH | پیامک/email/push کمینه و بدون جزئیات حساس | lock-screen/log/provider payload بازبینی شود |
+| [x] | [`P14-MESSAGE-SEC-019`](evidence/P14-MESSAGE-SEC-019/summary.md) | BOTH | P0/HIGH | پیامک/email/push کمینه و بدون جزئیات حساس | lock-screen/log/provider payload بازبینی شود |
 | [ ] | `P14-CLINIC-SEC-020` | BOTH | P0/HIGH | encryption at rest/in transit،key rotation و audit | backup/export/log نیز پوشش داده شود |
 | [ ] | `P14-CLINIC-PRIVACY-021` | BOTH | P0/HIGH | export/correction/delete/retention/legal-hold workflow | درخواست آزمایشی end-to-end و audit evidence |
 | [ ] | `P14-CLINIC-OPS-022` | BOTH | P0/HIGH | incident playbook برای افشا/دسترسی اشتباه | tabletop drill با زمان و owner ثبت شود |
