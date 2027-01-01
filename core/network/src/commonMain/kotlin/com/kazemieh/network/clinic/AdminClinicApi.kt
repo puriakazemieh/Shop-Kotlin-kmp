@@ -24,6 +24,7 @@ interface AdminClinicApi {
     suspend fun reviewSwitchRequest(id: Long, request: AdminReviewSwitchRequestDto): AdminSwitchRequestResponse
 
     suspend fun listMessagesWithPatient(therapistId: Long, userId: Long): List<ClinicMessageResponse>
+    suspend fun listPatientMessagePage(therapistId: Long, userId: Long, cursor: String?): ClinicMessagePageResponse
     suspend fun sendMessageToPatient(therapistId: Long, userId: Long, request: SendMessageRequestDto): ClinicMessageResponse
 
     suspend fun listHomeworkForPatient(therapistId: Long, userId: Long): List<HomeworkResponse>

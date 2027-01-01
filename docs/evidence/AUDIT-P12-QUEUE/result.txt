@@ -1,0 +1,13 @@
+Eligible P14-CLINIC-DISC-001
+Eligible P15-SPRING-BIZ-001
+Eligible P16-IOS-BIZ-001
+Eligible P17-DESKTOP-BIZ-001
+11 {'DONE': 4, 'BLOCKED': 1, 'TODO': 20}
+12 {'TODO': 25}
+13 {'READY': 1, 'TODO': 28}
+14 {'TODO': 39}
+15 {'TODO': 30}
+16 {'TODO': 24}
+17 {'TODO': 21}
+18 {'TODO': 5}
+198 cards, acyclic, discrepancies []

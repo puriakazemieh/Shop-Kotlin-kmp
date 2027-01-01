@@ -20,9 +20,9 @@ $stories = ( carmilla_feature_enabled( 'stories' ) && post_type_exists( 'cb_stor
 	: array();
 
 /* hero copy */
-$hero_badge = get_theme_mod( 'carmilla_hero_badge', 'کالکشن جدید رسید ✦' );
-$hero_title = get_theme_mod( 'carmilla_hero_title', "جدیدترین‌ها\nبا تخفیف ویژه" );
-$hero_sub   = get_theme_mod( 'carmilla_hero_sub', 'برترین محصولات فصل را با ارسال رایگان سفارش دهید.' );
+$hero_badge = get_theme_mod( 'carmilla_hero_badge', 'فروشگاه' );
+$hero_title = get_theme_mod( 'carmilla_hero_title', "جدیدترین‌های فروشگاه" );
+$hero_sub   = get_theme_mod( 'carmilla_hero_sub', 'مشخصات و قیمت محصولات را پیش از خرید بررسی کنید.' );
 $shop_url   = $woo ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
 
 /* ring palette for stories */
@@ -96,11 +96,7 @@ $rings = array( 'linear-gradient(45deg,#B08D57,#E7A93B)', 'linear-gradient(45deg
 			<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;color:#fff;">
 				<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
 					<div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:clamp(16px,2.5vw,20px);"><span style="font-size:22px;">⚡</span> پیشنهاد شگفت‌انگیز</div>
-					<div style="display:flex;align-items:center;gap:5px;direction:ltr;">
-						<span id="cb-h" style="background:rgba(255,255,255,.18);min-width:32px;text-align:center;padding:5px 7px;border-radius:9px;font-weight:700;font-size:14px;">۰۰</span><span style="font-weight:800;">:</span>
-						<span id="cb-m" style="background:rgba(255,255,255,.18);min-width:32px;text-align:center;padding:5px 7px;border-radius:9px;font-weight:700;font-size:14px;">۰۰</span><span style="font-weight:800;">:</span>
-						<span id="cb-s" style="background:rgba(255,255,255,.18);min-width:32px;text-align:center;padding:5px 7px;border-radius:9px;font-weight:700;font-size:14px;">۰۰</span>
-					</div>
+					<?php carmilla_offer_timer( carmilla_offer_deadline( $deal_ids ) ); ?>
 				</div>
 				<a href="<?php echo esc_url( add_query_arg( 'on_sale', '1', $shop_url ) ); ?>" style="font-size:12.5px;font-weight:600;opacity:.92;color:#fff;">مشاهده همه ‹</a>
 			</div>
@@ -108,7 +104,7 @@ $rings = array( 'linear-gradient(45deg,#B08D57,#E7A93B)', 'linear-gradient(45deg
 				<?php foreach ( $deal_ids as $pid ) :
 					$p = wc_get_product( $pid );
 					if ( ! $p ) { continue; }
-					$reg = (float) $p->get_regular_price(); $sale = (float) wc_get_price_to_display( $p );
+					$reg = (float) wc_get_price_to_display( $p, array( 'price' => (float) $p->get_regular_price() ) ); $sale = (float) wc_get_price_to_display( $p );
 					$off = ( $reg > 0 && $sale < $reg ) ? round( ( ( $reg - $sale ) / $reg ) * 100 ) : 0;
 					$pimg = get_the_post_thumbnail_url( $pid, 'woocommerce_thumbnail' );
 					?>
@@ -119,16 +115,13 @@ $rings = array( 'linear-gradient(45deg,#B08D57,#E7A93B)', 'linear-gradient(45deg
 						<div style="font-size:12px;font-weight:500;color:var(--ink);height:34px;overflow:hidden;line-height:1.5;"><?php echo esc_html( $p->get_name() ); ?></div>
 						<div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;">
 							<div>
-								<div style="font-size:11px;color:var(--ink-soft);text-decoration:line-through;"><?php echo esc_html( carmilla_dc_num( $reg ) ); ?></div>
-								<div style="font-size:13px;font-weight:800;color:var(--ink);"><?php echo esc_html( carmilla_dc_num( $sale ) ); ?></div>
+								<div style="font-size:13px;font-weight:800;color:var(--ink);"><?php echo wp_kses_post( $p->get_price_html() ); ?></div>
 							</div>
-							<div style="font-size:9px;color:var(--ink-soft);">تومان</div>
 						</div>
 					</a>
 				<?php endforeach; ?>
 			</div>
 		</div>
-		<script>(function(){var end=new Date();end.setHours(23,59,59,999);function fa(n){return String(n).padStart(2,'0').replace(/[0-9]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d];});}function tick(){var d=Math.max(0,(end-new Date())/1000);var h=Math.floor(d/3600),m=Math.floor(d%3600/60),s=Math.floor(d%60);var H=document.getElementById('cb-h');if(H){H.textContent=fa(h);document.getElementById('cb-m').textContent=fa(m);document.getElementById('cb-s').textContent=fa(s);}}tick();setInterval(tick,1000);})();</script>
 		<?php endif; ?>
 
 		<!-- new arrivals -->
@@ -199,27 +192,6 @@ $rings = array( 'linear-gradient(45deg,#B08D57,#E7A93B)', 'linear-gradient(45deg
 	</div>
 	<?php endif; ?>
 
-	<!-- trust -->
-	<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:38px;padding-top:30px;border-top:1px solid var(--line);">
-		<?php
-		$trust = array(
-			array( 'M20 6L9 17l-5-5', 'ضمانت اصالت', 'کالای اورجینال' ),
-			array( 'M3 7h13v10H3z M16 10h3l2 3v4h-5', 'ارسال سریع', 'تحویل درب منزل' ),
-			array( 'M12 2a10 10 0 100 20 10 10 0 000-20 M12 6v6l4 2', 'پشتیبانی ۲۴/۷', 'همیشه در دسترس' ),
-			array( 'M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z M3 10h18', 'پرداخت امن', 'درگاه معتبر' ),
-		);
-		foreach ( $trust as $t ) : ?>
-			<div style="display:flex;align-items:center;gap:13px;">
-				<div style="width:46px;height:46px;border-radius:13px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);flex-shrink:0;">
-					<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="<?php echo esc_attr( $t[0] ); ?>"/></svg>
-				</div>
-				<div>
-					<div style="font-size:13px;font-weight:700;color:var(--ink);"><?php echo esc_html( $t[1] ); ?></div>
-					<div style="font-size:11px;color:var(--ink-soft);margin-top:3px;"><?php echo esc_html( $t[2] ); ?></div>
-				</div>
-			</div>
-		<?php endforeach; ?>
-	</div>
 
 </div>
 <?php

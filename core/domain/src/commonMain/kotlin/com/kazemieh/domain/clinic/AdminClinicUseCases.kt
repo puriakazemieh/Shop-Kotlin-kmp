@@ -74,6 +74,8 @@ class ReviewSwitchRequestUseCase(private val repository: AdminClinicRepository) 
 
 class GetAdminMessagesUseCase(private val repository: AdminClinicRepository) {
     suspend operator fun invoke(therapistId: Long, userId: Long) = repository.listMessagesWithPatient(therapistId, userId)
+    suspend fun page(therapistId: Long, userId: Long, cursor: String? = null) =
+        repository.listPatientMessagePage(therapistId, userId, cursor)
 }
 
 class SendAdminMessageUseCase(private val repository: AdminClinicRepository) {

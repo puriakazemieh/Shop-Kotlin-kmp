@@ -1,0 +1,2 @@
+f93da66a958d2b45993b3d9d2ce6a329712ff1cf87bc00358240fce1f3973650  ../Shop-Kotlin-Spring-Boot/build/libs/Shop-0.0.1-SNAPSHOT.jar
+c3939323dfb16fbf67efa9eb2069d31ba1dcb947d5ffa6d9ea4816e317c729f0  composeApp/build/compose/binaries/main/app/com.kazemieh.shop.app/Contents/MacOS/com.kazemieh.shop

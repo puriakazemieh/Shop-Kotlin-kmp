@@ -3,13 +3,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -25,7 +25,6 @@ P05-PAYMENT-GATE-027
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -36,7 +35,6 @@ P05-PAYMENT-GATE-027
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -48,7 +46,7 @@ P05-PAYMENT-GATE-027
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P05 / PAYMENT / GATE
 - Priority/Risk/Size: P2/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN/EXTERNAL
@@ -134,3 +132,6 @@ terminal contract+sandbox/callback/verify/refund/settlement/kill-switch
 - Evidence paths:
 - Remaining risks/blockers:
 - Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P05-PAYMENT-GATE-027/summary.md)
+- Final status: BLOCKED

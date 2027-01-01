@@ -1,0 +1,18 @@
+HTTP 200 /api/therapists
+PASS HTTP GET /api/therapists reports free slot for therapist
+HTTP 200 /api/therapists/qa-avail-http-e26049db81
+PASS HTTP GET /api/therapists/{slug} returns available slot in slots list
+HTTP 200 /api/clinic/therapist-match/submit
+PASS HTTP POST /api/clinic/therapist-match/submit returns therapist with free slot
+HTTP 200 /api/therapists/qa-avail-http-e26049db81
+PASS HTTP GET /api/therapists/{slug} hides booked slot (count = 0)
+HTTP 503 /api/therapists
+PASS HTTP GET /api/therapists fails closed on DB error (HTTP 503 AVAILABILITY_UNAVAILABLE)
+HTTP 503 /api/therapists/qa-avail-http-e26049db81
+PASS HTTP GET /api/therapists/{slug} fails closed on DB error (HTTP 503 AVAILABILITY_UNAVAILABLE)
+HTTP 503 /api/clinic/therapist-match/submit
+PASS HTTP POST /api/clinic/therapist-match/submit fails closed on DB error (HTTP 503 AVAILABILITY_UNAVAILABLE)
+HTTP 200 /api/therapists/qa-avail-http-e26049db81
+PASS HTTP GET /api/therapists/{slug} recovers healthy availability after fault removal
+PASS Synthetic fixtures cleaned up completely
+Failures: 0.

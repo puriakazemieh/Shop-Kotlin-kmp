@@ -140,13 +140,14 @@ add_action( 'after_setup_theme', 'carmilla_setup' );
 function carmilla_enqueue_assets() {
 	$dir = get_template_directory_uri();
 	$ver = CARMILLA_THEME_VERSION;
+	$has_shop_assets = is_file( get_template_directory() . '/inc/woocommerce.php' );
 
 	wp_enqueue_style( 'carmilla-tokens', $dir . '/assets/css/tokens.css', array(), $ver );
 	wp_enqueue_style( 'carmilla-base', $dir . '/assets/css/base.css', array( 'carmilla-tokens' ), $ver );
 	wp_enqueue_style( 'carmilla-components', $dir . '/assets/css/components.css', array( 'carmilla-base' ), $ver );
 	// Shared layer for the DC (Design-Compose) faithful templates (reset, utilities, keyframes).
 	wp_enqueue_style( 'carmilla-dc', $dir . '/assets/css/dc.css', array( 'carmilla-components' ), $ver );
-	if ( class_exists( 'WooCommerce' ) ) {
+	if ( $has_shop_assets && class_exists( 'WooCommerce' ) ) {
 		wp_enqueue_style( 'carmilla-woo', $dir . '/assets/css/woocommerce.css', array( 'carmilla-components' ), $ver );
 	}
 
@@ -169,7 +170,7 @@ function carmilla_enqueue_assets() {
 	);
 
 	// Product comparison (toggles on cards/single + the compare page). Woo only.
-	if ( class_exists( 'WooCommerce' ) ) {
+	if ( $has_shop_assets && class_exists( 'WooCommerce' ) ) {
 		wp_enqueue_script( 'carmilla-compare', $dir . '/assets/js/compare.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-compare', 'CarmillaData', $carmilla_common );
 
@@ -183,7 +184,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Account extras: returns, recurring orders, settings theme toggle.
-	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+	if ( $has_shop_assets && function_exists( 'is_account_page' ) && is_account_page() ) {
 		wp_enqueue_script( 'carmilla-orders-extra', $dir . '/assets/js/orders-extra.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-orders-extra', 'CarmillaData', $carmilla_common );
 	}
@@ -197,13 +198,13 @@ function carmilla_enqueue_assets() {
 			$needs_academy = true;
 		}
 	}
-	if ( $needs_academy ) {
+	if ( is_file( get_template_directory() . '/assets/js/academy.js' ) && $needs_academy ) {
 		wp_enqueue_script( 'carmilla-academy', $dir . '/assets/js/academy.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-academy', 'CarmillaData', $carmilla_common );
 	}
 
 	// Shopping assistant — only where the [carmilla_assistant] shortcode is used.
-	if ( class_exists( 'WooCommerce' ) && is_singular() ) {
+	if ( $has_shop_assets && class_exists( 'WooCommerce' ) && is_singular() ) {
 		$post = get_post();
 		if ( $post && has_shortcode( $post->post_content, 'carmilla_assistant' ) ) {
 			wp_enqueue_script( 'carmilla-assistant', $dir . '/assets/js/assistant.js', array(), $ver, true );
@@ -214,7 +215,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Product Q&A (theme REST + JS) on single product pages.
-	if ( function_exists( 'is_product' ) && is_product() ) {
+	if ( $has_shop_assets && function_exists( 'is_product' ) && is_product() ) {
 		wp_enqueue_script( 'carmilla-product-qna', $dir . '/assets/js/product-qna.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-product-qna', 'CarmillaData', array(
 			'restUrl'  => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
@@ -225,7 +226,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Course player (theme REST + JS).
-	if ( is_singular( 'cb_course' ) ) {
+	if ( is_file( get_template_directory() . '/assets/js/course-learn.js' ) && is_singular( 'cb_course' ) ) {
 		wp_enqueue_script( 'carmilla-course-learn', $dir . '/assets/js/course-learn.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-course-learn', 'CarmillaData', array(
 			'restUrl'  => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
@@ -235,7 +236,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Therapist match on the therapist archive.
-	if ( is_post_type_archive( 'cb_therapist' ) ) {
+	if ( is_file( get_template_directory() . '/assets/js/therapist-match.js' ) && is_post_type_archive( 'cb_therapist' ) ) {
 		wp_enqueue_script( 'carmilla-therapist-match', $dir . '/assets/js/therapist-match.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-therapist-match', 'CarmillaData', array(
 			'restUrl' => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
@@ -246,7 +247,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Clinic file + appointments tabs on the account page.
-	if ( function_exists( 'is_account_page' ) && is_account_page() ) {
+	if ( is_file( get_template_directory() . '/assets/js/clinic.js' ) && function_exists( 'is_account_page' ) && is_account_page() ) {
 		wp_enqueue_script( 'carmilla-clinic', $dir . '/assets/js/clinic.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-clinic', 'CarmillaData', $carmilla_common );
 		wp_enqueue_script( 'carmilla-appointments', $dir . '/assets/js/appointments.js', array(), $ver, true );
@@ -254,7 +255,7 @@ function carmilla_enqueue_assets() {
 	}
 
 	// Appointment booking (theme REST + JS).
-	if ( is_singular( 'cb_therapist' ) ) {
+	if ( is_file( get_template_directory() . '/assets/js/booking.js' ) && is_singular( 'cb_therapist' ) ) {
 		wp_enqueue_script( 'carmilla-booking', $dir . '/assets/js/booking.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-booking', 'CarmillaData', array(
 			'restUrl'  => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
@@ -264,17 +265,8 @@ function carmilla_enqueue_assets() {
 		) );
 	}
 
-	// Take-test screen (theme REST + JS).
-	if ( is_singular( 'cb_psychtest' ) ) {
-		wp_enqueue_script( 'carmilla-psychtest', $dir . '/assets/js/psychtest.js', array(), $ver, true );
-		wp_localize_script( 'carmilla-psychtest', 'CarmillaData', array(
-			'restUrl' => esc_url_raw( rest_url( 'carmilla/v1/' ) ),
-			'nonce'   => wp_create_nonce( 'wp_rest' ),
-		) );
-	}
-
 	// Interactive course-requests screen (theme REST + JS).
-	if ( is_post_type_archive( 'cb_course_request' ) ) {
+	if ( is_file( get_template_directory() . '/assets/js/course-requests.js' ) && is_post_type_archive( 'cb_course_request' ) ) {
 		wp_enqueue_script( 'carmilla-course-requests', $dir . '/assets/js/course-requests.js', array(), $ver, true );
 		wp_localize_script( 'carmilla-course-requests', 'CarmillaData', array(
 			'restUrl'  => esc_url_raw( rest_url( 'carmilla/v1/' ) ),

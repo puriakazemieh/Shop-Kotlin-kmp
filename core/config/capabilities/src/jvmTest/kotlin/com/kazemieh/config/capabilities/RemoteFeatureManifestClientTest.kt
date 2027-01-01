@@ -292,6 +292,32 @@ class RemoteFeatureManifestClientTest {
             assertTrue(invalidMin is RemoteManifestFetchResult.Failure)
         }
 
+    @Test
+    fun `WordPress host flags cannot grant client capabilities or bypass unknown feature checks`() = runBlocking {
+        suspend fun fetch(kind: BackendKind, extra: String): RemoteManifestFetchResult {
+            val payload = validPayload().replace("WORDPRESS", kind.name)
+                .replace("\"commerce.core\":true", "\"commerce.core\":false,$extra")
+            return RemoteFeatureManifestClient(
+                profile = profile.copy(kind = kind, wordPressHostMode = null),
+                expectedTenantId = "tenant-1",
+                transport = RemoteManifestTransport { RemoteManifestResponse(200, payload, null) },
+                ceiling = defaultCeiling(),
+            ).fetch()
+        }
+
+        val hostFlags = """"theme.base":true,"shop":true,"commerce.wallet":true,"builder.target.web":true,"academy.core":true"""
+        val result = fetch(BackendKind.WORDPRESS, hostFlags)
+        assertTrue(result is RemoteManifestFetchResult.Success)
+        assertTrue(result.features.isEnabled("content.blog"))
+        assertTrue("shop" !in result.manifest.features)
+        assertEquals(false, result.features.isEnabled("commerce.core"))
+        assertEquals(false, result.features.isEnabled("commerce.physical"))
+        assertEquals(false, result.features.isEnabled("wallet"))
+        assertEquals(false, result.features.isEnabled("academy.core"))
+        assertTrue(fetch(BackendKind.SPRING, hostFlags) is RemoteManifestFetchResult.Failure)
+        assertTrue(fetch(BackendKind.WORDPRESS, "$hostFlags,\"builder.unknown\":true") is RemoteManifestFetchResult.Failure)
+    }
+
     private fun defaultCeiling() =
         CompiledFeatureCeiling(
             setOf("content.blog", "commerce.core", "commerce.physical", "commerce.digital", "wallet"),

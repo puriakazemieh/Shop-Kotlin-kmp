@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( __NAMESPACE__ . '\CourseEnrollmentService', false ) ) {
 
+require_once __DIR__ . '/AcademyNotices.php';
+
 /**
  * Canonical Shared Course Enrollment & Progress Service.
  *
@@ -19,14 +21,7 @@ if ( ! class_exists( __NAMESPACE__ . '\CourseEnrollmentService', false ) ) {
 class CourseEnrollmentService {
 
 	public static function is_enrolled( int $course_id, int $user_id ): bool {
-		if ( $user_id <= 0 ) {
-			return false;
-		}
-		$slug = (string) get_post_meta( $course_id, 'cb_product_slug', true );
-		if ( '' !== $slug ) {
-			return CourseCatalogService::is_course_accessible( $course_id, $user_id );
-		}
-		return is_array( get_user_meta( $user_id, "cb_course_prog_{$course_id}", true ) );
+		return CourseCatalogService::is_course_accessible( $course_id, $user_id );
 	}
 
 	/**
@@ -66,13 +61,18 @@ class CourseEnrollmentService {
 		}
 
 		$slug = (string) get_post_meta( $course_id, 'cb_product_slug', true );
-		if ( '' !== $slug && ! CourseCatalogService::is_course_accessible( $course_id, $user_id ) ) {
+		$policy = get_user_meta( $user_id, "cb_course_policy_{$course_id}", true );
+		$paid = '' !== $slug || (float) get_post_meta( $course_id, 'cb_price', true ) > 0;
+		if ( ! CourseCatalogService::is_enabled() || ( ( $paid || '' !== $policy ) && ! self::is_enrolled( $course_id, $user_id ) ) ) {
 			return new \WP_Error( 'ENROLLMENT_REQUIRED', 'برای ثبت‌نام در این دوره ابتدا باید آن را تهیه کنید.', [ 'status' => 403 ] );
 		}
 
 		$done = get_user_meta( $user_id, "cb_course_prog_{$course_id}", true );
 		if ( ! is_array( $done ) ) {
-			update_user_meta( $user_id, "cb_course_prog_{$course_id}", [] );
+			if ( ! update_user_meta( $user_id, "cb_course_prog_{$course_id}", [] ) ) {
+				return new \WP_Error( 'ENROLLMENT_FAILED', 'ثبت‌نام ذخیره نشد.', [ 'status' => 503 ] );
+			}
+			AcademyNotices::registered( $user_id, $course_id );
 		}
 
 		return CourseCatalogService::detail_dto( $course, $user_id );
@@ -83,7 +83,7 @@ class CourseEnrollmentService {
 	 *
 	 * @return array<string, mixed>|\WP_Error
 	 */
-	public static function update_lesson_progress( int $lesson_id, int $user_id, ?bool $completed ) {
+	public static function update_lesson_progress( int $lesson_id, int $user_id, ?bool $completed, ?int $position = null ) {
 		if ( $user_id <= 0 ) {
 			return new \WP_Error( 'UNAUTHORIZED', 'لطفاً وارد حساب کاربری خود شوید.', [ 'status' => 401 ] );
 		}
@@ -99,23 +99,59 @@ class CourseEnrollmentService {
 			return new \WP_Error( 'NOT_FOUND', 'درس یافت نشد', [ 'status' => 404 ] );
 		}
 
-		$is_free = ! empty( $lessons[ $index ]['free'] );
-		if ( ! $is_free && ! CourseCatalogService::is_course_accessible( $course_id, $user_id ) ) {
+		if ( ! self::is_enrolled( $course_id, $user_id ) ) {
 			return new \WP_Error( 'ENROLLMENT_REQUIRED', 'دسترسی به پیشرفت این درس نیازمند ثبت‌نام در دوره است.', [ 'status' => 403 ] );
 		}
 
-		$done = get_user_meta( $user_id, "cb_course_prog_{$course_id}", true );
-		$done = is_array( $done ) ? array_map( 'intval', $done ) : [];
+		if ( null !== $position && ( $position < 0 || $position > 604800 ) ) {
+			return new \WP_Error( 'INVALID_POSITION', 'زمان درس معتبر نیست.', [ 'status' => 400 ] );
+		}
+		// Completions share one array across lessons. Serialize the entire course
+		// and discard the request-local snapshot read during authorization.
+		global $wpdb;
+		$lock = 'cb_progress_' . md5( $wpdb->usermeta . ':' . $user_id . ':' . $course_id );
+		if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 2)', $lock ) ) ) {
+			return new \WP_Error( 'PROGRESS_CONFLICT', 'ذخیره پیشرفت را دوباره امتحان کنید.', [ 'status' => 409 ] );
+		}
+		try {
+			wp_cache_delete( $user_id, 'user_meta' );
+			if ( ! self::is_enrolled( $course_id, $user_id ) ) {
+				return new \WP_Error( 'ENROLLMENT_REQUIRED', 'ثبت‌نام معتبر نیست.', [ 'status' => 403 ] );
+			}
+			return self::merge_progress( $course_id, $lesson_id, $user_id, $index, count( $lessons ), $completed, $position );
+		} finally {
+			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) );
+		}
+	}
 
+	private static function merge_progress( int $course_id, int $lesson_id, int $user_id, int $index, int $total, ?bool $completed, ?int $position ) {
+		$key = "cb_course_prog_{$course_id}";
+		$position_key = "cb_lesson_position_{$lesson_id}";
+		// A late heartbeat must not clear completion or rewind another device.
+		$done = get_user_meta( $user_id, $key, true );
+		$done = is_array( $done ) ? array_map( 'intval', $done ) : [];
+		// Unversioned false is an observation, never an explicit reset.
 		if ( true === $completed && ! in_array( $index, $done, true ) ) {
 			$done[] = $index;
-		} elseif ( false === $completed ) {
-			$done = array_values( array_diff( $done, [ $index ] ) );
+			update_user_meta( $user_id, $key, array_values( $done ) );
+			if ( array_values( $done ) !== get_user_meta( $user_id, $key, true ) ) {
+				return new \WP_Error( 'PROGRESS_CONFLICT', 'وضعیت درس تغییر کرد.', [ 'status' => 409 ] );
+			}
+			if ( count( $done ) === $total ) {
+				AcademyNotices::queue( $user_id, $course_id, 'completed' );
+			}
+		}
+		if ( in_array( $index, $done, true ) ) {
+			delete_user_meta( $user_id, $position_key );
+		} elseif ( null !== $position ) {
+			$before = get_user_meta( $user_id, $position_key, true );
+			if ( $position > (int) $before && ! update_user_meta( $user_id, $position_key, $position, $before ) ) {
+				if ( $position > (int) get_user_meta( $user_id, $position_key, true ) ) {
+					return new \WP_Error( 'POSITION_CONFLICT', 'ذخیره زمان را دوباره امتحان کنید.', [ 'status' => 409 ] );
+				}
+			}
 		}
 
-		update_user_meta( $user_id, "cb_course_prog_{$course_id}", array_values( $done ) );
-
-		$total = count( $lessons );
 		return [
 			'courseId'         => $course_id,
 			'totalLessons'     => $total,

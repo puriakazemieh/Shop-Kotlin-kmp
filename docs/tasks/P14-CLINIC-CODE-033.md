@@ -7,13 +7,15 @@
 نقش: Implementer و Verifier فقط همین کارت. ابتدا `docs/tasks.md`، AGENTS.md، این کارت و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md` را کامل بخوان. فقط اولین READY مجاز است. این کارت نیازمندی مصوب مالک محصول را اجرا می‌کند؛ تصمیم استقلال دو محصول را دوباره به پرسش انتخاب محصول تبدیل نکن.
 
 - Repository: `D:/Android/AndroidStudioProjects/kmp-shop`
-- Status: TODO
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P14 / CLINIC / CODE
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: BOTH
 - Completion authority: مطابق نوع خروجی؛ UI/network/migration با تأیید انسانی
-- Depends on: P14-CLINIC-DATA-005, P04-ENTITLEMENT-DATA-039
-- Blocks: P14-CLINIC-CODE-006
+- Depends on: P14-CLINIC-CODE-033A, P14-CLINIC-CODE-033B, P14-CLINIC-CODE-033C
+- مراحل مستقل 033A و 033B و 033C پیش از آزمون تطبیق نهایی هر دو میزبان و کلاینت انجام می‌شوند.
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. تفکیک فنی روی دو نصب آزمایشی 005 ممکن است. پذیرش مهاجرت مشتری در 032 باقی ماند.
+- Blocks: P14-CLINIC-GATE-032
 - Requirement source: درخواست مالک محصول 2026-09-06، ADR-006 و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md`
 - Planned at: `6499f9b0`؛ قبل از اجرا drift و تغییرات کاربر را بررسی کن.
 
@@ -81,13 +83,6 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 
 ## Completion record
 
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/build/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO
-
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P14-CLINIC-CODE-033/summary.md)
+- Final status: AWAITING_MANUAL_QA
 </div>

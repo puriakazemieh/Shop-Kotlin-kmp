@@ -1,0 +1,42 @@
+2a986ef5fd1c7571f16df05b946dfa64cc991e889fea5794d31a5a88d9d8e84a  composeApp/build/dist/js/productionExecutable/composeApp.js
+wp 192 PASS
+wp 512 PASS
+spring 192 PASS
+spring 512 PASS
+wp []
+spring []
+/offline.html 200
+/icon-192.png 200
+/app-config-wp.json 200
+/sw-wp.js 200
+PASS 159.0.8154.113 http://127.0.0.1:18771/?utm_source=smoke
+1080 admin/orders PASS 159.0.8154.113
+1080 checkout PASS 159.0.8154.113
+390 admin/orders PASS 159.0.8154.113
+390 checkout PASS 159.0.8154.113
+1200 [ 'خانه', 'جستجو', 'پروفایل' ]
+focus [ 'BODY', 'CANVAS' ]
+390 [ 'خانه', 'جستجو', 'پروفایل' ]
+focus [ 'BODY', 'CANVAS' ]
+spring academy /api/v1/manifest login and reload PASS
+wp carmila /wp-json/carmilla/v1/client-manifest login and reload PASS
+wp 7 activated
+wp root, index, public fallback, POST 503, online return PASS
+spring 7 activated
+spring root, index, public fallback, POST 503, online return PASS
+manifest [ 200, 200 ] page errors []
+WordPress subdirectory and guest reload PASS
+manifest [ 200, 200 ] page errors []
+WordPress subdirectory and guest reload PASS
+manifest [ 200, 200 ] page errors []
+WordPress subdirectory and guest reload PASS
+wp v13 PASS prompts 0 reloads 0
+wp v13-qa PASS prompts 1 reloads 1
+wp v13 PASS prompts 2 reloads 2
+spring v9 PASS prompts 0 reloads 0
+spring v9-qa PASS prompts 1 reloads 1
+spring v9 PASS prompts 2 reloads 2
+wp []
+spring []
+wp []
+spring []

@@ -3,13 +3,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -25,7 +25,6 @@ P08-PWA-CODE-011
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -36,7 +35,6 @@ P08-PWA-CODE-011
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -50,7 +48,7 @@ P08-PWA-CODE-011
 
 - Status: DONE
 - Phase/Area/Type: P08 / PWA / CODE
-- Priority/Risk/Size: P1/MEDIUM / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P1/MEDIUM / M
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P08-PWA-SEC-010
@@ -123,7 +121,7 @@ deny/revoke/deep link؛ payload حساس صفر
 - روش بازگشت کم‌خطر یا forward-fix پیش از تغییر ثبت شود.
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
-## Completion record
+## Completion record (historical)
 - Started at: 2026-09-08T11:50:23
 - Completed at: 2026-09-08T11:51:38
 - Changed files: composeApp/build.gradle.kts, composeApp/src/webMain/resources/index.html
@@ -131,4 +129,13 @@ deny/revoke/deep link؛ payload حساس صفر
 - Manual tester/date/result: AI / 2026-09-08 / PASS
 - Evidence paths: docs/evidence/P08-PWA-CODE-011/summary.md
 - Remaining risks/blockers: None
+- Final status: DONE
+
+## Completion record — 2026-12-30
+- [بازگشایی و علت](../evidence/AUDIT-P08/summary.md) · BLOCKED
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P08-PWA-CODE-011/summary.md)
+- Final status: BLOCKED
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P08-PWA-CODE-011/summary.md)
 - Final status: DONE

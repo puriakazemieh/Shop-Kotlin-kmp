@@ -1,0 +1,6 @@
+wp initial HTTP 201
+wp browser receipt and internal destination PASS
+wp revoked HTTP 410
+spring initial HTTP 201
+spring browser receipt and internal destination PASS
+spring revoked HTTP 410

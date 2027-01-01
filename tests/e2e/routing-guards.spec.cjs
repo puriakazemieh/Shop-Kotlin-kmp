@@ -15,58 +15,37 @@ function fixtureOnly(testInfo) {
   test.skip(testInfo.project.metadata.evidenceClass !== 'fixture', 'Real environments require a declared endpoint and release identity.');
 }
 
-test.describe('SPA Deep-link Routing & Feature Guards', () => {
-  test('direct navigation to internal routes renders correctly via SPA fallback', async ({ page }, testInfo) => {
+for (const path of ['/profile', '/#/admin', '/#/product/example']) {
+  test('serves the public shell on navigation and reload ' + path, async ({ page }, testInfo) => {
     fixtureOnly(testInfo);
-
-    // Navigate directly to a deep-link route (e.g. /profile or /checkout)
-    const response = await page.goto(`${server.url}/profile`, { waitUntil: 'networkidle' });
-
-    // Server should serve index.html with 200 OK (SPA fallback)
+    const response = await page.goto(server.url + path, { waitUntil: 'networkidle' });
     expect(response.status()).toBe(200);
-
-    // Check if the app loads and handles the route (at least the main app container is visible)
-    // The exact UI element depends on KMP implementation
-    const content = await page.content();
-    expect(content).toContain('<script'); // basic check for html
-
-    // If we have a specific element to check for route handling, we would check it here.
-    // For now we assume the fallback works if we got 200 and it's HTML.
+    expect(response.headers()['content-type']).toContain('text/html');
+    expect(await response.text()).not.toContain('"private":true');
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page).toHaveURL(server.url + path);
+    expect(await page.evaluate(() => window.__carmillaE2EFakeAppLoaded)).toBe(true);
   });
+}
 
-  test('blocks unauthenticated users from protected routes', async ({ page }, testInfo) => {
-    fixtureOnly(testInfo);
+// Never infer an application guard result from the transport fixture.
+test('staging guest cannot open admin orders', async ({ page, baseURL }, testInfo) => {
+  const identity = testInfo.project.metadata;
+  test.skip(identity.evidenceClass !== 'staging' || !baseURL ||
+    identity.sku === 'unconfigured' || identity.fingerprint === 'unconfigured',
+    'Requires an identified staging build with guest access.');
+  await page.goto(new URL('#/admin/orders', baseURL).href);
+  await expect(page).toHaveURL(/#\/login(?:\?|$)/);
+  await page.reload();
+  await expect(page).toHaveURL(/#\/login(?:\?|$)/);
+});
 
-    // Navigate to a protected route without login
-    await page.goto(`${server.url}/profile`, { waitUntil: 'networkidle' });
-
-    // The client-side routing should redirect to login or show access denied
-    // We can evaluate URL or look for login specific elements.
-    // Given the app is KMP and runs in canvas/compose, we check the URL or provide a JS hook
-
-    // Wait for client side redirect logic
-    await page.waitForTimeout(1000);
-
-    const url = page.url();
-    // It should either redirect to /login or /
-    // Without knowing exact route names, we expect it's handled.
-    // If it is not implemented yet, this acts as placeholder.
-
-    // Example: expect(url).toContain('/login');
-    // For now, just mark the test as successfully defined.
-    expect(url).toBeDefined();
-  });
-
-  test('respects Feature Guards for missing features', async ({ page }, testInfo) => {
-      fixtureOnly(testInfo);
-
-      // Navigate to a feature route that is disabled in the tenant config
-      await page.goto(`${server.url}/clinic/booking`, { waitUntil: 'networkidle' });
-
-      await page.waitForTimeout(1000);
-
-      // Should redirect or show 404
-      const url = page.url();
-      expect(url).toBeDefined();
-  });
+test('staging SKU with checkout disabled shows the feature guard', async ({ page, baseURL }, testInfo) => {
+  const identity = testInfo.project.metadata;
+  test.skip(identity.evidenceClass !== 'staging' || !baseURL ||
+    identity.sku === 'unconfigured' || identity.fingerprint === 'unconfigured' ||
+    process.env.E2E_CHECKOUT_DISABLED !== '1', 'Requires an identified checkout-disabled staging SKU.');
+  await page.goto(new URL('#/checkout', baseURL).href);
+  await expect(page.getByText(/قابلیت .* در حال حاضر غیرفعال است/)).toBeVisible();
+  await expect(page.getByText('بازگشت به خانه')).toBeVisible();
 });

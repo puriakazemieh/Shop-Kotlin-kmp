@@ -27,14 +27,33 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
     _BUILDERS_JSON='{}'
   fi
   printf '{"contractVersion":1,"host":"theme","features":[%s],"builders":%s}\n' "$_JSON_LIST" "$_BUILDERS_JSON" > "$stage/carmilla-theme/packages/carmilla-core/packaging-ceiling.json"
+  if ! printf '%s' "$_BUILDERS_JSON" | grep -Eq '"(android|ios|pwa|desktop)"[[:space:]]*:[[:space:]]*true([[:space:]]*[,}])'; then
+    rm -f "$stage/carmilla-theme/"packages/carmilla-core/inc/Builder/{BuilderJobService,BuilderJobRestController}.php
+    rm -f "$stage/carmilla-theme/"inc/builder-panel.php
+  fi
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",commerce.core,"* ]]; then
+    rm -rf "$stage/carmilla-theme/"packages/carmilla-core/inc/{Commerce,Payment}
+    rm -f "$stage/carmilla-theme/"packages/carmilla-core/inc/Catalog/{CatalogService,CatalogRestController}.php
+    rm -rf "$stage/carmilla-theme/woocommerce"
+    rm -f "$stage/carmilla-theme/"inc/{woocommerce,product,compare,bundle,assistant}.php
+    rm -f "$stage/carmilla-theme/assets/css/woocommerce.css"
+    rm -f "$stage/carmilla-theme/assets/js/"{compare,assistant,wishlist,woocommerce-rtl,orders-extra,product-qna}.js
+    rm -f "$stage/carmilla-theme/"carmilla/{cart-summary,catalog-list,catalog-product,orders-list,product-reviews}.php
+  fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",psych.tests,"* ]]; then
     rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Psych"
+    rm -f "$stage/carmilla-theme/"{archive-cb_psychtest.php,single-cb_psychtest.php,assets/js/psychtest.js,carmilla/my-psych-results.php,carmilla/psych-test-detail.php,carmilla/psych-tests-list.php}
   fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",academy.core,"* ]]; then
     rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Academy"
+    rm -f "$stage/carmilla-theme/"{archive-cb_course.php,archive-cb_course_request.php,single-cb_course.php,assets/js/academy.js,assets/js/course-learn.js,assets/js/course-requests.js,carmilla/certificates.php,carmilla/course-detail.php,carmilla/courses-list.php,carmilla/my-courses.php}
+  fi
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* && ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.therapists,"* ]]; then
+    rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Clinic"
+    rm -f "$stage/carmilla-theme/"{archive-cb_therapist.php,single-cb_therapist.php,assets/js/appointments.js,assets/js/booking.js,assets/js/clinic.js,assets/js/therapist-match.js,carmilla/booking-form.php,carmilla/my-appointments.php,carmilla/therapist-detail.php,carmilla/therapists-list.php}
   fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* ]]; then
-    rm -rf "$stage/carmilla-theme/packages/carmilla-core/inc/Clinic"
+    rm -f "$stage/carmilla-theme/"{assets/js/appointments.js,assets/js/booking.js,carmilla/booking-form.php,carmilla/my-appointments.php}
   fi
 fi
 

@@ -26,7 +26,7 @@ test.describe('PWA public-cache policy', () => {
       await fetch('/catalog/products');
       await fetch('/content/articles');
       await Promise.all([
-        fetch('/auth/session'), fetch('/profile/me'), fetch('/address/list'), fetch('/favorite/list'),
+        fetch('/account'), fetch('/auth/session'), fetch('/profile/me'), fetch('/address/list'), fetch('/favorite/list'),
         fetch('/support/tickets'), fetch('/order/1'), fetch('/payment/1'), fetch('/message/inbox'),
         fetch('/health'), fetch('/clinic/record'), fetch('/psych/result'),
       ]);
@@ -39,10 +39,11 @@ test.describe('PWA public-cache policy', () => {
     });
 
     expect(cachedPaths).toEqual(expect.arrayContaining(['/catalog/products', '/content/articles']));
-    expect(cachedPaths).not.toEqual(expect.arrayContaining([
+    for (const path of [
+      '/account',
       '/auth/session', '/profile/me', '/address/list', '/favorite/list', '/support/tickets',
       '/order/1', '/payment/1', '/message/inbox', '/health', '/clinic/record', '/psych/result',
-    ]));
+    ]) expect(cachedPaths).not.toContain(path);
   });
 
   test('returns a safe 503 for offline sensitive writes without queueing them', async ({ page }, testInfo) => {
@@ -67,3 +68,25 @@ test.describe('PWA public-cache policy', () => {
     });
   });
 });
+
+for (const suffix of ['', '?api=spring']) {
+  test('isolates cached responses and purges only the active cache ' + suffix, async ({ page }, testInfo) => {
+    fixtureOnly(testInfo);
+    await page.goto(server.url + suffix, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => navigator.serviceWorker.controller);
+    const foreign = 'carmilla-cache-other-tenant-v1';
+    await page.evaluate(async name => {
+      const cache = await caches.open(name);
+      await cache.put('/catalog/products', new Response('foreign'));
+    }, foreign);
+    expect(await page.evaluate(async () => (await fetch('/catalog/products')).text())).toBe('{"public":true}');
+    await page.evaluate(() => navigator.serviceWorker.controller.postMessage({ type: 'CARMILLA_LOGOUT' }));
+    await expect.poll(() => page.evaluate(async () => {
+      const names = await caches.keys();
+      const entries = await Promise.all(names.map(async name => (await caches.open(name)).keys()));
+      return entries.flat().filter(req => new URL(req.url).pathname === '/catalog/products').length;
+    })).toBe(1);
+    await page.reload({ waitUntil: 'networkidle' });
+    expect(await page.evaluate(() => caches.has('carmilla-cache-other-tenant-v1'))).toBe(true);
+  });
+}

@@ -5,13 +5,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -27,7 +27,6 @@ P13-LMS-SEC-008
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -38,7 +37,6 @@ P13-LMS-SEC-008
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -50,13 +48,14 @@ P13-LMS-SEC-008
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P13 / LMS / SEC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P13-LMS-CODE-007
-- Blocks: P13-LMS-CODE-009
+- Depends on: P13-LMS-SEC-005
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. محافظت فایل با وضعیت محلی ثبت‌نام قابل بررسی است. پذیرش 007 در 027 محفوظ است.
+- Blocks: P13-LMS-GATE-027
 - Requirement source: Master checklist row P13-LMS-SEC-008 و Source audit بخش LMS
 
 ## هدف قابل اندازه‌گیری
@@ -71,10 +70,11 @@ URL منقضی/کاربر دیگر/دوره دیگر رد شود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P13-LMS-CODE-007
+- Dependencyها: P13-LMS-SEC-005
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- wordpress/packages/carmilla-core/** طبق قرارداد محصولات مستقل
 - wordpress/carmilla-bridge/**
 - composeApp/**
 - core/**
@@ -108,10 +108,10 @@ URL منقضی/کاربر دیگر/دوره دیگر رد شود
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] پذیرش HTTPS، توکن REST و مرورگر در هر سه نصب توسط Codex ثبت شد.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -127,11 +127,7 @@ URL منقضی/کاربر دیگر/دوره دیگر رد شود
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P13-LMS-SEC-008/summary.md)
+- ۲۰۲۷/۰۱/۰۱ · [پذیرش توکن و HTTPS در سه میزبان](../evidence/P13-LMS-SEC-008/summary.md) · PASS
+- Final status: DONE

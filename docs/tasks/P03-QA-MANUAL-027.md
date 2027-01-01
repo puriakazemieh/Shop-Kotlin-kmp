@@ -28,7 +28,6 @@
 - `docs/evidence/P03-QA-MANUAL-027/**`
 - `docs/tasks/P03-QA-MANUAL-027.md`
 - `docs/tasks.md`
-- `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`
 
 - مستندات قرارداد مرتبط و `docs/evidence/P03-QA-MANUAL-027/**`؛ row/card/checklist همین Task.
 

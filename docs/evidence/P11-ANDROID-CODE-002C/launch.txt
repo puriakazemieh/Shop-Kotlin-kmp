@@ -1,0 +1,20 @@
+BUILD SUCCESSFUL in 1m 35s
+897 actionable tasks: 171 executed, 1 from cache, 725 up-to-date
+BUILD SUCCESSFUL in 46s
+897 actionable tasks: 71 executed, 8 from cache, 818 up-to-date
+WORDPRESS carmila
+Success
+Status: ok
+TotalTime: 23737
+WORDPRESS academy
+Success
+Status: ok
+TotalTime: 7787
+SPRING carmila
+Success
+Status: ok
+TotalTime: 6149
+SPRING academy
+Success
+Status: ok
+TotalTime: 30370

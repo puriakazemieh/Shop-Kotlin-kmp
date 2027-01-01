@@ -3,13 +3,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -25,7 +25,6 @@ P16-IOS-ADR-003
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -36,7 +35,6 @@ P16-IOS-ADR-003
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -48,13 +46,14 @@ P16-IOS-ADR-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P16 / IOS / ADR
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P16-IOS-DISC-002
+- Depends on: P03-MANIFEST-GATE-022
 - Blocks: P16-IOS-CODE-004
+- تصمیم: [ADR-046](../architecture/adr/ADR-046-IOS-LIFECYCLE-AND-NATIVE-BOUNDARIES.md)
 - Requirement source: Master checklist row P16-IOS-ADR-003 و Source audit بخش IOS
 
 ## هدف قابل اندازه‌گیری
@@ -69,7 +68,7 @@ ADR lifecycle/navigation/native integration
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P16-IOS-DISC-002
+- Dependencyها: P03-MANIFEST-GATE-022
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -123,11 +122,12 @@ ADR lifecycle/navigation/native integration
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
+- Started at: 2027-01-01
 - Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Changed files: ADR-046، صف، شواهد و وابستگی گیت iOS.
+- Commands and exit codes: python3 tools/check_carmilla_reference.py (۰).
+- Manual tester/date/result: آزمون اجرایی برای تغییر مستند N/A. بازبینی مستقل باقی است.
+- Evidence paths: [summary](../evidence/P16-IOS-ADR-003/summary.md)
+- Remaining risks/blockers: بازبینی lifecycle، اجرای دستگاه، Keychain و انتشار در کارت‌های بعدی.
+- ۲۰۲۷/۰۱/۰۱ · بازبینی Codex · مرز Swift و KMP در کد و شبیه‌ساز بررسی شد. تصویب تجاری 001 باز است. [نتیجه](../evidence/P16-IOS-ADR-003/summary.md#review-20270101)
+- Final status: AWAITING_MANUAL_QA

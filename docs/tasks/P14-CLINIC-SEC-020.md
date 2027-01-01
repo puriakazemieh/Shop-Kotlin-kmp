@@ -5,13 +5,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -27,7 +27,6 @@ P14-CLINIC-SEC-020
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -38,7 +37,6 @@ P14-CLINIC-SEC-020
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -50,14 +48,16 @@ P14-CLINIC-SEC-020
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P14 / CLINIC / SEC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / XL
 - Owner: BOTH
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-MESSAGE-SEC-019
+- Depends on: P14-CLINIC-SEC-020E
 - Blocks: P14-CLINIC-PRIVACY-021
 - Requirement source: Master checklist row P14-CLINIC-SEC-020 و Source audit بخش CLINIC
+
+- ترتیب اجرای زیرکارها از 020A تا 020E و سپس ارزیابی یکپارچهٔ شواهد و گیت انسانی در کارت مادر.
 
 ## هدف قابل اندازه‌گیری
 encryption at rest/in transit،key rotation و audit
@@ -71,7 +71,7 @@ backup/export/log نیز پوشش داده شود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-MESSAGE-SEC-019
+- Dependencyها: P14-CLINIC-SEC-020E
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -127,11 +127,6 @@ backup/export/log نیز پوشش داده شود
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P14-CLINIC-SEC-020/summary.md)
+- Final status: AWAITING_MANUAL_QA

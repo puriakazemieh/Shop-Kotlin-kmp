@@ -3,13 +3,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -25,7 +25,6 @@ P13-LMS-GATE-027
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -36,7 +35,6 @@ P13-LMS-GATE-027
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -53,7 +51,7 @@ P13-LMS-GATE-027
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P13-LMS-DOC-026
+- Depends on: P13-LMS-DOC-026, P13-LMS-DISC-001, P13-LMS-ADR-002, P13-LMS-DATA-003, P13-LMS-DATA-004, P13-LMS-CODE-006, P13-LMS-CODE-007, P13-LMS-SEC-008, P13-LMS-CODE-009, P13-LMS-PERF-CODE-029, P13-LMS-CODE-028, P13-LMS-LEGAL-020, P13-QA-AUTO-021, P13-QA-AUTO-021A, P13-QA-MANUAL-022, P13-QA-MANUAL-023, P13-LMS-BIZ-024, P13-LMS-BIZ-025
 - Blocks: P18-QA-AUTO-001
 - Requirement source: Master checklist row P13-LMS-GATE-027 و Source audit بخش LMS
 
@@ -69,7 +67,7 @@ Gate عرضه Add-on آموزشی
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P13-LMS-DOC-026
+- Dependencyها: P13-LMS-DOC-026, P13-LMS-DISC-001, P13-LMS-ADR-002, P13-LMS-DATA-003, P13-LMS-DATA-004, P13-LMS-CODE-006, P13-LMS-CODE-007, P13-LMS-SEC-008, P13-LMS-CODE-009, P13-LMS-PERF-CODE-029, P13-LMS-CODE-028, P13-LMS-LEGAL-020, P13-QA-AUTO-021, P13-QA-AUTO-021A, P13-QA-MANUAL-022, P13-QA-MANUAL-023, P13-LMS-BIZ-024, P13-LMS-BIZ-025
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

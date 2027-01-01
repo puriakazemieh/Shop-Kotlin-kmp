@@ -38,6 +38,8 @@ class AppointmentBookingRestController {
 		}
 
 		self::$registered = true;
+		require_once __DIR__ . '/SessionMessages.php';
+		SessionMessages::routes();
 		$login            = [ self::class, 'require_login' ];
 		$admin            = [ AppointmentBookingService::class, 'can_manage_appointments' ];
 
@@ -48,9 +50,27 @@ class AppointmentBookingRestController {
 			'permission_callback' => $login,
 		] );
 
+		RestInfrastructure::register_route( '/api/clinic/holds', [
+			'methods'             => 'POST',
+			'callback'            => [ self::class, 'hold' ],
+			'permission_callback' => $login,
+		] );
+
 		RestInfrastructure::register_route( '/api/clinic/appointments', [
 			'methods'             => 'POST',
 			'callback'            => [ self::class, 'book' ],
+			'permission_callback' => $login,
+		] );
+
+		RestInfrastructure::register_route( '/api/clinic/appointments/(?P<id>\d+)/join', [
+			'methods'             => 'POST',
+			'callback'            => [ self::class, 'join' ],
+			'permission_callback' => $login,
+		] );
+
+		RestInfrastructure::register_route( '/api/clinic/appointments/(?P<id>\d+)/reschedule', [
+			'methods'             => 'POST',
+			'callback'            => [ self::class, 'reschedule' ],
 			'permission_callback' => $login,
 		] );
 
@@ -97,6 +117,12 @@ class AppointmentBookingRestController {
 			'permission_callback' => $admin,
 		] );
 
+		RestInfrastructure::register_route( '/api/admin/therapists/appointments/(?P<id>\d+)/no-show', [
+			'methods'             => 'POST',
+			'callback'            => [ self::class, 'admin_no_show' ],
+			'permission_callback' => $admin,
+		] );
+
 		RestInfrastructure::register_route( '/api/admin/therapists/appointments/(?P<id>\d+)/complete', [
 			'methods'             => 'POST',
 			'callback'            => [ self::class, 'admin_complete' ],
@@ -115,6 +141,11 @@ class AppointmentBookingRestController {
 		return new \WP_REST_Response( AppointmentBookingService::my_appointments( get_current_user_id() ), 200 );
 	}
 
+	public static function hold( \WP_REST_Request $request ): \WP_REST_Response {
+		$res = AppointmentBookingService::book( get_current_user_id(), $request->get_params(), true );
+		return self::to_response( $res, 201, (string) $request->get_route() );
+	}
+
 	public static function book( \WP_REST_Request $request ): \WP_REST_Response {
 		$params = $request->get_json_params();
 		if ( ! is_array( $params ) || empty( $params ) ) {
@@ -122,6 +153,21 @@ class AppointmentBookingRestController {
 		}
 		$res = AppointmentBookingService::book( get_current_user_id(), is_array( $params ) ? $params : [] );
 		return self::to_response( $res, 201, (string) $request->get_route() );
+	}
+
+	public static function join( \WP_REST_Request $request ): \WP_REST_Response {
+		$grant = SessionAccess::issue( (int) $request->get_url_params()['id'] );
+		$response = $grant ? new \WP_REST_Response( $grant, 200 )
+			: RestInfrastructure::error_response( 'NOT_FOUND', 'ورود به جلسه در دسترس نیست.', 404, (string) $request->get_route() );
+		$response->header( 'Cache-Control', 'private, no-store' );
+		$response->header( 'Referrer-Policy', 'no-referrer' );
+		return $response;
+	}
+
+	public static function reschedule( \WP_REST_Request $request ): \WP_REST_Response {
+		$id = (int) $request->get_url_params()['id'];
+		$result = AppointmentBookingService::book( get_current_user_id(), $request->get_params(), false, $id );
+		return self::to_response( $result, 200, (string) $request->get_route() );
 	}
 
 	public static function cancel( \WP_REST_Request $request ): \WP_REST_Response {
@@ -146,6 +192,13 @@ class AppointmentBookingRestController {
 			$params = $request->get_params();
 		}
 		$res = AppointmentBookingService::admin_confirm_appointment( (int) $request['id'], is_array( $params ) ? $params : [] );
+		return is_wp_error( $res )
+			? self::to_response( $res, 404, (string) $request->get_route() )
+			: new \WP_REST_Response( null, 200 );
+	}
+
+	public static function admin_no_show( \WP_REST_Request $request ): \WP_REST_Response {
+		$res = AppointmentBookingService::admin_no_show( (int) $request['id'] );
 		return is_wp_error( $res )
 			? self::to_response( $res, 404, (string) $request->get_route() )
 			: new \WP_REST_Response( null, 200 );

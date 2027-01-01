@@ -1,0 +1,15 @@
+theme
+27 HTTP role checks OK
+12 HTTP checks OK
+46 private messaging checks OK
+P04-WORDPRESS-CODE-029: 21 passed, 0 failed.
+plugin
+27 HTTP role checks OK
+12 HTTP checks OK
+46 private messaging checks OK
+P04-WORDPRESS-CODE-029: 21 passed, 0 failed.
+both
+27 HTTP role checks OK
+12 HTTP checks OK
+46 private messaging checks OK
+P04-WORDPRESS-CODE-029: 21 passed, 0 failed.

@@ -7,6 +7,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( __NAMESPACE__ . '\CourseCatalogService', false ) ) {
 
+require_once __DIR__ . '/LessonMedia.php';
+require_once __DIR__ . '/AcademyPanel.php';
+
 /**
  * Canonical Shared Course Catalog & Lesson Content Service.
  *
@@ -24,17 +27,60 @@ class CourseCatalogService {
 	public const LESSON_BASE = 100000;
 
 	public static function is_enabled(): bool {
-		if ( class_exists( '\Carmilla_Kernel' ) && \Carmilla_Kernel::is_booted() ) {
-			return \Carmilla_Kernel::is_feature_active( 'academy.core' );
+		$claims = get_option( 'carmilla_license_claims' );
+		if ( ! is_array( $claims ) || empty( $claims ) || ! class_exists( '\Carmilla_Kernel' )
+			|| ! \Carmilla_Kernel::is_booted() || ! class_exists( '\Carmilla\Core\Entitlement\FeatureLifecycleService' ) ) {
+			return false;
+		}
+		foreach ( [ 'academy.core', 'academy.courses' ] as $feature ) {
+			if ( ! \Carmilla_Kernel::is_feature_active( $feature )
+				|| ! \Carmilla\Core\Entitlement\FeatureLifecycleService::evaluate_gate( $feature )['allowed'] ) {
+				return false;
+			}
 		}
 		return true;
 	}
 
-	public static function can_manage_courses(): bool {
-		return current_user_can( 'manage_options' )
-			|| current_user_can( 'carmilla_manage_courses' )
-			|| current_user_can( 'carmilla_edit_courses' )
-			|| current_user_can( 'edit_others_posts' );
+	public static function can_manage_courses( ?\WP_REST_Request $request = null ): bool {
+		if ( ! is_user_logged_in() ) {
+			return false;
+		}
+		if ( current_user_can( 'manage_options' ) ) {
+			return true;
+		}
+		if ( $request && 'DELETE' === $request->get_method() ) {
+			return current_user_can( 'carmilla_manage_courses' ) && current_user_can( 'carmilla_delete_courses' );
+		}
+		if ( current_user_can( 'carmilla_manage_courses' ) ) {
+			return true;
+		}
+		if ( ! $request || ! current_user_can( 'carmilla_edit_courses' ) ) {
+			return false;
+		}
+
+		// An instructor edits assigned content only. Bind the effective ID to the route.
+		$id = (int) ( $request->get_url_params()['id'] ?? 0 );
+		if ( $id < 1 || ! is_scalar( $request['id'] ) || (string) $id !== (string) $request['id'] ) {
+			return false;
+		}
+		$course = get_post( $id );
+		if ( ! $course || 'cb_course' !== $course->post_type || (int) $course->post_author !== get_current_user_id() ) {
+			return false;
+		}
+		$path = '/carmilla/v1/api/admin/courses/' . $id;
+		$route = rtrim( $request->get_route(), '/' );
+		$method = $request->get_method();
+		if ( $route === $path . '/quiz' ) {
+			return in_array( $method, [ 'POST', 'PUT' ], true );
+		}
+		if ( $route === $path . '/lessons' ) {
+			return 'POST' === $method;
+		}
+		if ( $route !== $path || ! in_array( $method, [ 'GET', 'PUT' ], true ) ) {
+			return false;
+		}
+		$fields = [ 'id', 'title', 'description', 'level', 'format', 'duration', 'syllabus', '_wpnonce', '_locale' ];
+		return 'GET' === $method || ! array_diff( array_keys( $request->get_params() ), $fields );
 	}
 
 	public static function lesson_id( int $course_id, int $index ): int {
@@ -73,20 +119,64 @@ class CourseCatalogService {
 	 * Paid courses (cb_product_slug set) require authenticated user + purchase or explicit enrollment.
 	 */
 	public static function is_course_accessible( int $course_id, int $user_id ): bool {
-		$slug = (string) get_post_meta( $course_id, 'cb_product_slug', true );
-		if ( '' === $slug ) {
-			return true; // Free course.
-		}
-		if ( $user_id <= 0 ) {
+		if ( $course_id < 1 || $user_id < 1 || 'cb_course' !== get_post_type( $course_id )
+			|| 'publish' !== get_post_status( $course_id ) || ! self::is_enabled() ) {
 			return false;
 		}
-		if ( get_user_meta( $user_id, "cb_course_enrolled_{$course_id}", true ) ) {
-			return true;
+		$policy = get_user_meta( $user_id, "cb_course_policy_{$course_id}", true );
+		if ( '' !== $policy ) {
+			return is_array( $policy ) && 'grant' === ( $policy['action'] ?? '' )
+				&& is_int( $policy['until'] ?? null ) && $policy['until'] > time();
 		}
-		if ( function_exists( 'wc_customer_bought_product' ) ) {
-			$pid = self::product_id_for( $course_id );
-			if ( $pid > 0 ) {
-				return (bool) wc_customer_bought_product( '', $user_id, $pid );
+		$slug = (string) get_post_meta( $course_id, 'cb_product_slug', true );
+		if ( '' === $slug ) {
+			return (float) get_post_meta( $course_id, 'cb_price', true ) <= 0
+				&& is_array( get_user_meta( $user_id, "cb_course_prog_{$course_id}", true ) );
+		}
+
+		$grant = get_user_meta( $user_id, "cb_course_enrolled_{$course_id}", true );
+		if ( '1' === $grant ) {
+			return true; // Explicit legacy manual grant.
+		}
+		if ( is_array( $grant ) && ! empty( $grant['intentId'] ) && ! empty( $grant['grantedAt'] ) ) {
+			// The payment outbox withdraws this record on reversal. Also check Woo synchronously.
+			$order_id = (int) ( $grant['orderId'] ?? 0 );
+			if ( 0 === $order_id ) {
+				return true;
+			}
+			return $order_id > 0 && function_exists( 'wc_get_order' )
+				&& self::paid_item( wc_get_order( $order_id ), $user_id, self::product_id_for( $course_id ) );
+		}
+
+		$product = self::product_id_for( $course_id );
+		if ( '' !== $grant || ! $product || ! function_exists( 'wc_get_orders' )
+			|| ! wc_customer_bought_product( '', $user_id, $product ) ) {
+			return false;
+		}
+		// A cached purchase indicator is insufficient after a refund.
+		$page = 1;
+		do {
+			$orders = wc_get_orders( [
+				'customer_id' => $user_id, 'status' => wc_get_is_paid_statuses(),
+				'limit' => 25, 'page' => $page, 'paginate' => true,
+			] );
+			foreach ( $orders->orders as $order ) {
+				if ( self::paid_item( $order, $user_id, $product ) ) {
+					return true;
+				}
+			}
+		} while ( ++$page <= $orders->max_num_pages );
+		return false;
+	}
+
+	private static function paid_item( $order, int $student, int $product ): bool {
+		if ( ! ( $order instanceof \WC_Order ) || ! $product || (int) $order->get_customer_id() !== $student
+			|| ! $order->is_paid() || $order->get_total_refunded() > 0 ) {
+			return false;
+		}
+		foreach ( $order->get_items() as $item ) {
+			if ( (int) $item->get_product_id() === $product && $item->get_quantity() > 0 ) {
+				return true;
 			}
 		}
 		return false;
@@ -106,7 +196,7 @@ class CourseCatalogService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function list_courses( int $user_id = 0, array $params = [] ): array {
-		$statuses = ! empty( $params['include_drafts'] ) ? [ 'publish', 'draft', 'pending', 'private' ] : [ 'publish' ];
+		$statuses = ! empty( $params['include_drafts'] ) && self::can_manage_courses() ? [ 'publish', 'draft', 'pending', 'private' ] : [ 'publish' ];
 		$posts    = get_posts( [
 			'post_type'   => 'cb_course',
 			'post_status' => $statuses,
@@ -167,7 +257,7 @@ class CourseCatalogService {
 			'post_type'    => 'cb_course',
 			'post_title'   => sanitize_text_field( $title ),
 			'post_content' => wp_kses_post( (string) ( $data['description'] ?? '' ) ),
-			'post_status'  => 'publish',
+			'post_status'  => 'draft' === ( $data['status'] ?? '' ) ? 'draft' : 'publish',
 		];
 		if ( ! empty( $data['slug'] ) ) {
 			$insert['post_name'] = sanitize_title( (string) $data['slug'] );
@@ -338,18 +428,36 @@ class CourseCatalogService {
 		$lesson_dtos = [];
 
 		foreach ( $lessons as $idx => $l ) {
-			$open          = $l['free'] || $access;
 			$files         = (array) get_post_meta( $id, 'cb_lesson_files_' . $idx, true );
 			$quiz          = get_post_meta( $id, 'cb_lesson_quiz_' . $idx, true );
+			$lid = self::lesson_id( $id, $idx );
+			$video = $l['free'] ? $l['url'] : null;
+			$resources = [];
+			if ( $access && ! $l['free'] ) {
+				$video = LessonMedia::link( $user_id, $lid, 0, $l['url'] );
+			}
+			foreach ( array_values( $files ) as $offset => $file ) {
+				if ( ! is_array( $file ) || empty( $file['url'] ) || ! is_string( $file['url'] ) ) {
+					continue;
+				}
+				$url = $l['free'] ? $file['url'] : null;
+				if ( $access && ! $l['free'] ) {
+					$url = LessonMedia::link( $user_id, $lid, $offset + 1, $file['url'] );
+				}
+				if ( $url ) {
+					$resources[] = [ 'url' => $url, 'name' => (string) ( $file['name'] ?? '' ), 'sizeLabel' => $file['sizeLabel'] ?? null ];
+				}
+			}
 			$lesson_dtos[] = [
 				'id'                  => self::lesson_id( $id, $idx ),
 				'title'               => $l['title'],
 				'durationSeconds'     => 0,
 				'freePreview'         => $l['free'],
-				'videoUrl'            => $open ? ( $l['url'] ?: null ) : null,
+				'videoUrl'            => $video ?: null,
 				'completed'           => in_array( $idx, $done, true ),
-				'lastPositionSeconds' => 0,
-				'resourceFiles'       => $open ? array_values( $files ) : [],
+				'lastPositionSeconds' => $access && ! in_array( $idx, $done, true )
+					? (int) get_user_meta( $user_id, "cb_lesson_position_{$lid}", true ) : 0,
+				'resourceFiles'       => $resources,
 				'hasQuiz'             => is_array( $quiz ) && ! empty( $quiz['questions'] ),
 			];
 		}

@@ -1,0 +1,191 @@
+2027-01-01 | KMP 373849ef + SessionMessages route registration fix | Spring 7cc7572
+WordPress 7.2 / WooCommerce 8.5.2 / PHP 8.3.38 / MariaDB 10.11
+
+Artifact fingerprints
+5a0f3010211a661b8c859bf995b27d21aa04d597ad18259e704734eb48446a5c theme-1.zip
+380b52b49673fcdfb79cb44efa6376db15558c16da0c6ff58e6445f237d9a417 theme-2.zip
+572bd3eda650bf476e83fd2b65122d1a3de74137ea3fa6ee366e7934c4156a60 theme-3.zip
+4a71fa67ae01a46f8383134b2de2a891597ce17125ccf701655704cb33b07ed3 theme-4.zip
+6e1052a41caf00b3ca5fe09230a827a1ba57a9ac817b1762effa5a99a060722f plugin-1.zip
+ec606d4fa367e866e59fb89d560de703a80bf52ac006f7ae8e0ea87c5960b6c0 plugin-2.zip
+97f0d5269df07ceadf9063d66d6234f4e66e2821feb37a4057895b559fb4d186 plugin-3.zip
+80a500da368fd103ba308a5998bcf5dd7ece483abc8c9f81c5c270eac205b799 plugin-4.zip
+820f756fbbbad51c49c44881965f7cd9f0d910672122a7845e4072e315a43e60 bridge-rebuild.zip
+ad11b1136223a9ef7b63fd487b57c62925bb49058e0f10e54c56ee5324f628ec theme-rebuild.zip
+9471e41cdadae3a884e69ed321f6fcf9751d5a3fc0f472a57de273537f5b0b19 Shop-0.0.1-SNAPSHOT.jar
+5b2b62c1623e073b0363da495104a2053b65112538cd1f90db44e167c4058fe1 composeApp-jvm-6c271716315d75df4d8458dc3c08d.jar
+
+Booking isolation and migration
+Initial restricted ZIP: private routes were still registered.
+clean plugin schema and HTTPS passed
+clean theme schema and HTTPS passed
+clean both schema and HTTPS passed
+legacy theme schema and HTTPS passed
+legacy plugin schema and HTTPS passed
+legacy both schema and HTTPS passed
+restored legacy id=12 appointment=222
+indexes=PRIMARY
+restore clean booking tables=0
+legacy conflict: automatic repair refused, both rows retained
+clean theme
+identity, timezone, replay, duplicate, private boundaries OK
+enabled 200 OK
+disabled 403 OK
+base 403 OK
+restored 200 OK
+clean plugin
+identity, timezone, replay, duplicate, private boundaries OK
+enabled 200 OK
+disabled 403 OK
+base 403 OK
+restored 200 OK
+clean both
+identity, timezone, replay, duplicate, private boundaries OK
+enabled 200 OK
+disabled 403 OK
+base 403 OK
+restored 200 OK
+legacy theme
+identity, timezone, replay, duplicate, private boundaries OK
+enabled 200 OK
+disabled 403 OK
+base 403 OK
+restored 200 OK
+legacy plugin
+identity, timezone, replay, duplicate, private boundaries OK
+enabled 200 OK
+disabled 403 OK
+base 403 OK
+restored 200 OK
+legacy both
+identity, timezone, replay, duplicate, private boundaries OK
+enabled 200 OK
+disabled 403 OK
+base 403 OK
+restored 200 OK
+
+Four SKU levels and three host modes
+scope 1 theme exit=0
+scope 1 plugin exit=0
+scope 1 both exit=0
+scope 2 theme exit=0
+scope 2 plugin exit=0
+scope 2 both exit=0
+scope 3 theme exit=0
+scope 3 plugin exit=0
+scope 3 both exit=0
+scope 4 theme exit=0
+scope 4 plugin exit=0
+scope 4 both exit=0
+theme 1 manifest, detail, HTML and POST OK
+plugin 1 manifest, detail, HTML and POST OK
+both 1 manifest, detail, HTML and POST OK
+theme 2 manifest, detail, HTML and POST OK
+plugin 2 manifest, detail, HTML and POST OK
+both 2 manifest, detail, HTML and POST OK
+theme 3 manifest, detail, HTML and POST OK
+plugin 3 manifest, detail, HTML and POST OK
+both 3 manifest, detail, HTML and POST OK
+theme 4 manifest, detail, HTML and POST OK
+plugin 4 manifest, detail, HTML and POST OK
+both 4 manifest, detail, HTML and POST OK
+
+Full WordPress consultation/booking tests
+theme access exit=0
+theme form exit=0
+theme qa034b05-messages exit=0
+theme qa034d04 exit=0
+theme test-therapist-catalog-028 exit=0
+theme test-appointment-booking-028a exit=0
+theme test-psych-test-029 exit=0
+plugin access exit=0
+plugin form exit=0
+plugin qa034b05-messages exit=0
+plugin qa034d04 exit=0
+plugin test-therapist-catalog-028 exit=0
+plugin test-appointment-booking-028a exit=0
+plugin test-psych-test-029 exit=0
+both access exit=0
+both form exit=0
+both qa034b05-messages exit=0
+both qa034d04 exit=0
+both test-therapist-catalog-028 exit=0
+both test-appointment-booking-028a exit=0
+both test-psych-test-029 exit=0
+020B exit=0
+020E exit=0
+real-clock cron expiry exit=0
+theme
+21 HTTP meeting checks OK
+7 appointment page and form checks passed
+Therapist Catalog 028 QA: 11 passed, 0 failed.
+P04-WORDPRESS-CODE-028A: 20 passed, 0 failed.
+P04-WORDPRESS-CODE-029: 20 passed, 0 failed.
+patient: 46 private messaging checks OK, 9 successful page samples, 18 MiB peak PHP, 73.989 ms median HTTPS
+staff: 48 private messaging checks OK, 7 successful page samples, 18 MiB peak PHP, 82.792 ms median HTTPS
+plugin
+21 HTTP meeting checks OK
+7 appointment page and form checks passed
+Therapist Catalog 028 QA: 11 passed, 0 failed.
+P04-WORDPRESS-CODE-028A: 20 passed, 0 failed.
+P04-WORDPRESS-CODE-029: 20 passed, 0 failed.
+patient: 46 private messaging checks OK, 9 successful page samples, 18 MiB peak PHP, 64.344 ms median HTTPS
+staff: 48 private messaging checks OK, 7 successful page samples, 18 MiB peak PHP, 139.443 ms median HTTPS
+both
+21 HTTP meeting checks OK
+7 appointment page and form checks passed
+Therapist Catalog 028 QA: 11 passed, 0 failed.
+P04-WORDPRESS-CODE-028A: 20 passed, 0 failed.
+P04-WORDPRESS-CODE-029: 20 passed, 0 failed.
+patient: 46 private messaging checks OK, 9 successful page samples, 18 MiB peak PHP, 122.231 ms median HTTPS
+staff: 48 private messaging checks OK, 7 successful page samples, 18 MiB peak PHP, 98.470 ms median HTTPS
+
+Private transport, files, sample restore and expiry
+clinic/therapists/1/messages HTTP 403 CLINIC_HTTPS_REQUIRED
+clinic/therapists/1/messages/file HTTP 403 CLINIC_HTTPS_REQUIRED
+admin/therapists/1/patients/2/messages HTTP 403 CLINIC_HTTPS_REQUIRED
+plugin
+26 private messaging checks OK
+19 HTTP uploads, scheduled cleanup, expiry OK
+theme
+26 private messaging checks OK
+19 HTTP uploads, scheduled cleanup, expiry OK
+both
+26 private messaging checks OK
+19 HTTP uploads, scheduled cleanup, expiry OK
+plugin
+7 HTTP restore and export checks OK
+5 HTTP restore and export checks OK
+theme
+7 HTTP restore and export checks OK
+both
+7 HTTP restore and export checks OK
+5 HTTP restore and export checks OK
+No marker in container output
+Both files exist, both events scheduled. Waiting for expiry.
+Both files removed before GET
+20 HTTP real clock expiry OK
+plugin
+7 HTTP rotation and audit checks OK
+both
+7 HTTP rotation and audit checks OK
+
+Spring and KMP
+Spring Testcontainers/PostgreSQL 15: 4 tests, 0 failures, 0 errors, 0 skipped
+300 HTTP pages, 30000 unique expected IDs, stable repeat and scoped cursors
+->  Index Scan using idx_clinic_messages_thread_page on clinic_messages  (cost=0.41..6.18 rows=1 width=66) (actual time=0.070..0.124 rows=101 loops=1)
+Execution Time: 0.255 ms
+spring BUILD SUCCESSFUL in 30s
+spring-jar BUILD SUCCESSFUL in 4s
+gradle BUILD SUCCESSFUL in 10s
+desktop-dist BUILD SUCCESSFUL in 21s
+safety-ui-build BUILD SUCCESSFUL in 33s
+
+Safety screen in Chrome: four services and Iran scope; intercepted dialer URI and fallback; no call.
+Offline contacts, fallback copy and navigation wiring OK
+
+Plugin Check 2.1.0 (full Bridge)
+before {'ERROR': 38, 'WARNING': 485}
+after {'ERROR': 38, 'WARNING': 485}
+Additional findings by file, severity and code: 0
+Removed findings by file, severity and code: 0

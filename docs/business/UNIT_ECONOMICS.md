@@ -1,13 +1,7 @@
 # Carmilla Product SKUs & Unit Economics | محصولات و محاسبات اقتصادی کارمیلا
 
 > Task ID: P00-BUSINESS-BIZ-015
-> Status: FINALIZED | وضعیت: نهایی شده
-> Currency: Tomans (IRT) | واحد پولی: تومان
-
-This document outlines the finalized pricing and unit economics based on current market research on Zhaket and Rastchin.
-این سند بر اساس تحقیقات بازار در ژاکت و راست‌چین، قیمت‌گذاری و اقتصاد واحد نهایی پروژه را توصیف می‌کند.
-
----
+> سناریوهای تاریخی به تومان برای مقایسه داخلی. ارقام بازار و قیمت نهایی برای انتشار تأیید نشده‌اند.
 
 ## 1. Product SKU List | ۱. فهرست محصولات
 
@@ -22,38 +16,13 @@ This document outlines the finalized pricing and unit economics based on current
 
 ---
 
-## 2. Support & Refund Terms | ۲. شرایط پشتیبانی و مرجوعی
+## مدل سناریوی ژاکت
 
-### 2.1 Support SLA | پشتیبانی
-- **Bug Fixes (Sev0/1)**: 24-48 hours | **رفع باگ‌های حیاتی**: ۲۴ تا ۴۸ ساعت
-- **General Queries**: 72 hours | **پاسخگویی عمومی**: ۷۲ ساعت
-- **Initial Support**: 6 Months (Marketplace Standard) | **پشتیبانی اولیه**: ۶ ماه (استاندارد مارکت‌پلیس)
+[مبنای پشتیبانی، بازگشت و تسویه](MARKETPLACE_TERMS.md) جایگزین فرض قبلی پاسخ ۷۲ ساعته شده است. قیمت را با هزینه پشتیبانی شش ماه، تخفیف کمپین و سناریوی زیان بررسی کنید. محاسبه‌گر هزینه ثابت، مالیات عملکرد و زمان وصول وجه را برآورد نمی‌کند. هزینه متغیر را برای هر سفارش ثبت‌شده و ذخیره مرجوعی را به‌صورت درصد سفارش‌های کاملاً مستردشده وارد کنید. فرض بازگشت کارمزد باید صریح باشد.
 
-### 2.2 Refund Policy | مرجوعی
-- **Valid Conditions**: Failure to resolve technical bugs within 72h, or feature mismatch with description.
-- **شرایط مجاز**: عدم رفع باگ فنی ظرف ۷۲ ساعت، یا عدم تطابق ویژگی‌ها با توضیحات محصول.
-- **Non-Refundable**: Change of mind, theme installation on incompatible/modified host, service starting for Android build.
-- **غیرقابل بازگشت**: انصراف سلیقه‌ای، نصب روی هاست ناسازگار، شروع فرآیند بیلد برای سرویس اندروید.
+    python3 tools/zhaket/margin.py --price 690000 --discount 10 --fee 20 --fee-tax 10 --refund 5 --cost 50000 --fee-returned yes
 
----
-
-## 3. Unit Economics (Per Sale) | ۳. اقتصاد واحد (به‌ازای هر فروش)
-
-*Assumes Exclusive Sale on Zhaket/Rastchin (20% Commission).*
-*فرض بر فروش انحصاری در ژاکت/راست‌چین (۲۰٪ کمیسیون).*
-
-| Parameter | Theme (IRT) | PWA Bundle (IRT) | Android Service (IRT) |
-|---|---|---|---|
-| **Gross Price** | **690,000** | **1,250,000** | **2,900,000** |
-| قیمت ناخالص | ۶۹۰,۰۰۰ | ۱,۲۵۰,۰۰۰ | ۲,۹۰۰,۰۰۰ |
-| **Marketplace Fee (20%)** | -138,000 | -250,000 | -580,000 |
-| سهم مارکت‌پلیس (۲۰٪) | ۱۳۸,۰۰۰- | ۲۵۰,۰۰۰- | ۵۸۰,۰۰۰- |
-| **Avg Support Cost** | -50,000 | -100,000 | -300,000 |
-| میانگین هزینه پشتیبانی | ۵۰,۰۰۰- | ۱۰۰,۰۰۰- | ۳۰۰,۰۰۰- |
-| **Net Contribution** | **502,000** | **900,000** | **2,020,000** |
-| **حاشیه سود خالص** | **۵۰۲,۰۰۰** | **۹۰۰,۰۰۰** | **۲,۰۲۰,۰۰۰** |
-
----
+این مثال ساختگی است. سهم و مالیات کارمزد را جدا وارد کنید. اگر سهم اعلامی شامل مالیات است، نرخ مالیات اضافه را صفر بگذارید. حاشیه غیرمثبت نشانه نیاز به تغییر قیمت، تخفیف یا هزینه است.
 
 ## 4. Long-term Roadmap Pricing | ۴. نقشه راه قیمت‌گذاری بلندمدت
 - **LMS Add-on**: +350,000 IRT | **افزونه آموزشگاه**: +۳۵۰,۰۰۰ تومان

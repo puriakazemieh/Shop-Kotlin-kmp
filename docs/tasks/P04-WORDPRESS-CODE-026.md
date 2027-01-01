@@ -5,16 +5,16 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 Repository: D:\Android\AndroidStudioProjects\kmp-shop
-Master checklist: D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+Master checklist: docs/tasks.md#acceptance
 Source audit: D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
 Task ID: P04-WORDPRESS-CODE-026
 قبل از تغییر AGENTS.md،Task/dependency/scope/acceptance،git status و baseline را بخوان/اجرا کن.
 اگر Size بزرگ‌تر از M شد اجرا نکن و child Task پیشنهاد بده.
-فقط همین Task،کمترین diff و Allowed scope؛dependency/API جانبی،secret،داده واقعی،production و deploy ممنوع.
+محدودهٔ مجاز کارت و کمترین diff؛dependency/API جانبی،secret،داده واقعی،production و deploy ممنوع.
 ابتدا characterization test؛همه verificationها واقعی؛تست دستی اجرا‌نشده تیک نخورد و Status AWAITING_MANUAL_QA باشد.
-بدون Evidence DONE نکن؛فقط همین Task را به‌روزرسانی کن و به Task بعدی نرو.
+بدون Evidence DONE نکن؛فقط همین Task را به‌روزرسانی کن.
 شرایط توقف: تداخل کاربر،baseline failure،contract نامشخص،migration مخرب یا نیاز خارج Scope.
 پاسخ نهایی: Outcome،Changed files،Tests،Manual QA،Acceptance،Evidence،Checklist،Risks،Rollback.
 ```

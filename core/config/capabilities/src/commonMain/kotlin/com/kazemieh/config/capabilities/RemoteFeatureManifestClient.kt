@@ -67,6 +67,25 @@ class KtorRemoteManifestTransport(private val client: HttpClient) : RemoteManife
     }
 }
 
+// Host metadata and legacy aliases emitted alongside canonical client features by
+// CapabilityResolver::resolve_effective. Never infer a grant from an alias. Keep
+// unknown keys for FeatureCatalog to reject, including future WordPress keys.
+private val wordPressHostFlagsV1 = setOf(
+    "academy.certificates", "academy.courses", "academy.quizzes",
+    "banners", "blog", "builder.android",
+    "builder.config", "builder.core", "builder.desktop",
+    "builder.ios", "builder.pwa", "builder.target.android",
+    "builder.target.desktop", "builder.target.ios", "builder.target.pwa",
+    "builder.target.web", "builder.ui", "builder.web",
+    "clinic", "clinic.private_records", "clinic.psych", "clinic.sessions",
+    "commerce.cart", "commerce.payment",
+    "commerce.wallet", "consultation.core", "content.banners",
+    "content.core", "content.stories", "content.support",
+    "courses", "plugin.base", "psych.results",
+    "psychtests", "shop", "stories",
+    "theme.base",
+)
+
 @Serializable
 private data class RemoteFeatureManifestPayload(
     val schemaVersion: Int,
@@ -87,7 +106,7 @@ private data class RemoteFeatureManifestPayload(
             manifestVersion = manifestVersion,
             backendKind = BackendKind.valueOf(backendProfile),
             tenantId = tenantId,
-            features = features,
+            features = if (backendProfile == BackendKind.WORDPRESS.name) features - wordPressHostFlagsV1 else features,
         )
 }
 

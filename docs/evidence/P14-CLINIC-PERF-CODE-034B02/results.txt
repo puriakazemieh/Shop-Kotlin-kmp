@@ -1,0 +1,5 @@
+70:    2027-01-01T09:26:22.175+03:30  INFO 40489 --- [Shop] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - clinic message page index"
+102:    300 HTTP pages, 30000 unique expected IDs, stable repeat and scoped cursors
+105:      ->  Index Scan using idx_clinic_messages_thread_page on clinic_messages  (cost=0.41..6.18 rows=1 width=66) (actual time=0.015..0.032 rows=101 loops=1)
+Migrating schema "clinic_page_upgrade" to version "3 - clinic message page index"
+147:BUILD SUCCESSFUL in 16s

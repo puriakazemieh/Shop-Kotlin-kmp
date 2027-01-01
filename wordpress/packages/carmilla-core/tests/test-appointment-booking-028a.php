@@ -78,6 +78,7 @@ try {
 	) );
 	assert_028a( is_array( $t ) && ! empty( $t['id'] ), 'Therapist created for 028A' );
 	$tid                  = (int) $t['id'];
+	wp_update_post( [ 'ID' => $tid, 'post_status' => 'publish' ] );
 	$created_therapists[] = $tid;
 	$slot_id_1            = (int) $t['slots'][0]['id'];
 

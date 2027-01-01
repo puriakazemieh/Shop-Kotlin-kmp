@@ -2,6 +2,8 @@ package com.kazemieh.academy.quiz
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.kazemieh.common.AnalyticsEvent
+import com.kazemieh.common.Telemetry
 import com.kazemieh.common.AppResult
 import com.kazemieh.domain.academy.GetQuizUseCase
 import com.kazemieh.domain.academy.Quiz
@@ -66,7 +68,13 @@ class CourseQuizViewModel(
         _state.update { it.copy(submitting = true) }
         viewModelScope.launch {
             when (val r = submitQuizUseCase(courseId, _state.value.answers)) {
-                is AppResult.Success -> _state.update { it.copy(submitting = false, result = r.data) }
+                is AppResult.Success -> {
+                    Telemetry.logEvent(AnalyticsEvent("academy_quiz"))
+                    if (r.data.passed && !r.data.certificateNumber.isNullOrBlank() && _state.value.quiz?.alreadyPassed == false) {
+                        Telemetry.logEvent(AnalyticsEvent("academy_certificate"))
+                    }
+                    _state.update { it.copy(submitting = false, result = r.data) }
+                }
                 is AppResult.Error -> {
                     _state.update { it.copy(submitting = false) }
                     _effect.send(CourseQuizEffect.ShowError(r.message))

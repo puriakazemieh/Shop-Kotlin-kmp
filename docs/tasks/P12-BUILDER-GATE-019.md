@@ -3,13 +3,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -25,7 +25,6 @@ P12-BUILDER-GATE-019
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -36,7 +35,6 @@ P12-BUILDER-GATE-019
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -53,7 +51,7 @@ P12-BUILDER-GATE-019
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P12-BUILDER-BIZ-018
+- Depends on: P12-BUILDER-BIZ-018, P12-BUILDER-ADR-001, P12-BUILDER-BIZ-014, P12-QA-MANUAL-022, P12-STOREFRONT-DESIGN-023, P12-FEATURE-LIFECYCLE-024, P12-CLIENT-HOST-ADAPTER-025
 - Blocks: P15-BUILDER-CODE-030, P16-BUILDER-CODE-024, P17-BUILDER-CODE-020, P18-QA-AUTO-001
 - Requirement source: Master checklist row P12-BUILDER-GATE-019 و Source audit بخش BUILDER
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -70,7 +68,7 @@ isolation/reliability/delivery/economics و artifact واقعی قابل است�
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P12-BUILDER-BIZ-018
+- Dependencyها: P12-BUILDER-BIZ-018, P12-BUILDER-ADR-001, P12-BUILDER-BIZ-014, P12-QA-MANUAL-022, P12-STOREFRONT-DESIGN-023, P12-FEATURE-LIFECYCLE-024, P12-CLIENT-HOST-ADAPTER-025
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

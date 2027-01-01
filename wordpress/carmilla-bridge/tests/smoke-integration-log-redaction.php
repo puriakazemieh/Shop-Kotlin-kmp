@@ -38,7 +38,7 @@ register_shutdown_function( static function () use ( $mode, $log, &$die ): void 
     $sensitive = '09123456789|synthetic-body|provider-secret';
     $clean = ! preg_match( "/$sensitive/", $logged . $die . $GLOBALS['redirect'] );
     $ok = $clean && ( $mode === 'success'
-        ? ( CB_Mail_Adapter::$sent && str_contains( $GLOBALS['redirect'], 'status=success' ) && $logged === '' && $die === '' )
+        ? ( CB_Mail_Adapter::$sent && false !== strpos( $GLOBALS['redirect'], 'status=success' ) && $logged === '' && $die === '' )
         : ( $GLOBALS['redirect'] === '' && $die === 'Failed to send test message.' && $logged === '' ) );
     echo $ok ? "PASS $mode\n" : "FAIL $mode\n";
     if ( ! $ok ) { exit( 1 ); }

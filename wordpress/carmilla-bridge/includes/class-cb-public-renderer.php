@@ -579,7 +579,7 @@ class Carmilla_Bridge_Public_Renderer {
 			<ul class="carmilla-public-surface__list">
 				<?php foreach ( $courses as $c ) : ?>
 					<li data-course-id="<?php echo esc_attr( (string) ( $c['id'] ?? 0 ) ); ?>">
-						<strong><?php echo esc_html( (string) ( $c['title'] ?? '' ) ); ?></strong>
+						<a href="<?php echo esc_url( get_permalink( (int) $c['id'] ) ); ?>"><strong><?php echo esc_html( (string) ( $c['title'] ?? '' ) ); ?></strong></a>
 					</li>
 				<?php endforeach; ?>
 			</ul>
@@ -837,6 +837,15 @@ class Carmilla_Bridge_Public_Renderer {
 			return '<div class="carmilla-public-surface">' . esc_html( $t->get_error_message() ) . '</div>';
 		}
 
+		if ( \Carmilla\Core\Clinic\SessionCredit::required( (int) $t['id'] )
+			&& ! \Carmilla\Core\Clinic\SessionCredit::available( (int) $t['id'], get_current_user_id(), true ) ) {
+			$product = (int) ( $t['productId'] ?? 0 );
+			$link = $product && 'publish' === get_post_status( $product ) ? get_permalink( $product ) : '';
+			return '<div class="carmilla-public-surface" data-carmilla-surface="session-credit">'
+				. esc_html__( 'برای ثبت نوبت با حساب خریدار وارد شوید و اعتبار جلسه تهیه کنید.', 'carmilla-bridge' )
+				. ( $link ? ' <a href="' . esc_url( $link ) . '">' . esc_html__( 'خرید اعتبار جلسه', 'carmilla-bridge' ) . '</a>' : '' )
+				. '</div>';
+		}
 		$override_tpl = locate_template( array( 'carmilla/booking-form.php', 'carmilla-booking-form.php' ) );
 		$override_tpl = apply_filters( 'carmilla_booking_form_template', $override_tpl, $t );
 		if ( is_string( $override_tpl ) && ! empty( $override_tpl ) && file_exists( $override_tpl ) ) {
@@ -907,6 +916,9 @@ class Carmilla_Bridge_Public_Renderer {
 						<strong><?php echo esc_html( (string) ( $a['therapistName'] ?? '' ) ); ?></strong>
 						<span>(<?php echo esc_html( (string) ( $a['dayLabel'] ?? '' ) . ' ' . (string) ( $a['timeLabel'] ?? '' ) ); ?>)</span>
 						<em><?php echo esc_html( (string) ( $a['status'] ?? '' ) ); ?></em>
+						<?php if ( ! empty( $a['canJoin'] ) && is_callable( [ \Carmilla\Core\Clinic\SessionAccess::class, 'render_form' ] ) ) {
+							\Carmilla\Core\Clinic\SessionAccess::render_form( (int) $a['id'] );
+						} ?>
 					</li>
 				<?php endforeach; ?>
 			</ul>
@@ -987,17 +999,7 @@ class Carmilla_Bridge_Public_Renderer {
 		?>
 		<section class="carmilla-public-surface" dir="<?php echo esc_attr( $dir ); ?>" data-carmilla-surface="psych-test-form" data-test-id="<?php echo esc_attr( (string) ( $t['id'] ?? 0 ) ); ?>">
 			<h2 class="carmilla-public-surface__title"><?php echo esc_html( (string) ( $t['title'] ?? '' ) ); ?></h2>
-			<form class="carmilla-public-surface__form" method="post" action="<?php echo esc_url( rest_url( 'carmilla/v1/api/psych-tests/' . (int) ( $t['id'] ?? 0 ) . '/submit' ) ); ?>">
-				<?php foreach ( $questions as $q ) : ?>
-					<fieldset>
-						<legend><?php echo esc_html( (string) ( $q['text'] ?? '' ) ); ?></legend>
-						<?php foreach ( (array) ( $q['options'] ?? array() ) as $oi => $o ) : ?>
-							<label><input type="radio" name="q<?php echo esc_attr( (string) ( $q['index'] ?? 0 ) ); ?>" value="<?php echo esc_attr( (string) $oi ); ?>" required /> <?php echo esc_html( (string) ( $o['text'] ?? '' ) ); ?></label>
-						<?php endforeach; ?>
-					</fieldset>
-				<?php endforeach; ?>
-				<button type="submit" class="carmilla-public-surface__btn"><?php echo esc_html__( 'ثبت پاسخ و مشاهده نتیجه', 'carmilla-bridge' ); ?></button>
-			</form>
+			<?php \Carmilla\Core\Psych\QuestionnaireForm::render( (int) $t['id'] ); ?>
 		</section>
 		<?php
 		return (string) ob_get_clean();

@@ -19,62 +19,43 @@ test.describe('Offline Fallback & Service Worker Update Lifecycle', () => {
   test('serves cached fallback when offline', async ({ page, context }, testInfo) => {
     fixtureOnly(testInfo);
 
-    // Go to server to register SW and cache resources
     await page.goto(server.url, { waitUntil: 'networkidle' });
-
-    // Ensure service worker is registered and activated
+    await page.waitForFunction(() => navigator.serviceWorker.controller);
     await page.evaluate(async () => {
-      const registration = await navigator.serviceWorker.ready;
-      return registration.active !== null;
+      await fetch('/catalog/products');
+      navigator.serviceWorker.controller.postMessage({ type: 'CARMILLA_LOGOUT' });
     });
-
-    // Simulate offline mode
+    await expect.poll(() => page.evaluate(async () => !!(await caches.match('/catalog/products')))).toBe(false);
     await context.setOffline(true);
-
-    // Reload the page and ensure it still loads via service worker fallback
-    const response = await page.goto(server.url, { waitUntil: 'commit' });
-
-    // In playwright, if offline and SW handles it, response might be null or handled
-    // We can check if a specific offline fallback element is present or the page didn't crash
-    const isOfflineAvailable = await page.evaluate(() => {
-        // App might show an offline indicator, or simply load from cache
-        return true;
-    });
-    expect(isOfflineAvailable).toBe(true);
+    // Chromium can still give the worker a live network after the page goes offline.
+    server.setNetworkAvailable(false);
+    let response;
+    try {
+      response = await page.goto(server.url + '/uncached-public-page');
+    } finally {
+      server.setNetworkAvailable(true);
+    }
+    expect(response.fromServiceWorker()).toBe(true);
+    expect(response.ok()).toBe(true);
+    await expect(page.getByRole('heading', { name: 'شما آفلاین هستید' })).toBeVisible();
   });
 
-  test('handles updatefound and SKIP_WAITING flow', async ({ page }, testInfo) => {
+  test('prompts before replacing a live worker and reloads once', async ({ page }, testInfo) => {
     fixtureOnly(testInfo);
-
     await page.goto(server.url, { waitUntil: 'networkidle' });
-
-    // Mock the service worker update flow
-    const updateTriggered = await page.evaluate(async () => {
-      // Typically, an app listens to updatefound on registration
-      // Since we can't easily deploy a new SW from here, we simulate it
-      let skipWaitingCalled = false;
-      const fakeRegistration = {
-        waiting: {
-            postMessage: (msg) => {
-                if (msg && msg.type === 'SKIP_WAITING') {
-                    skipWaitingCalled = true;
-                }
-            }
-        }
-      };
-
-      // Assume the app has a function to trigger update
-      if (typeof window.triggerSwUpdatePrompt === 'function') {
-          window.triggerSwUpdatePrompt(fakeRegistration);
-          return true; // We triggered it, but we can't easily assert UI if we don't know it
-      }
-
-      return false; // Not implemented yet
+    await page.waitForFunction(() => navigator.serviceWorker.controller);
+    await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.ready;
+      registration.addEventListener('updatefound', () => sessionStorage.setItem('found', 'yes'));
+      navigator.serviceWorker.addEventListener('controllerchange', () => sessionStorage.setItem('changed', 'yes'));
     });
-
-    if (!updateTriggered) {
-        console.log("No hook to trigger SW update prompt. Test acts as a specification placeholder.");
-    }
-    expect(true).toBe(true);
+    server.changeWorker();
+    const dialog = page.waitForEvent('dialog');
+    await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); });
+    const prompt = await dialog;
+    expect(prompt.type()).toBe('confirm');
+    await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), prompt.accept()]);
+    expect(await page.evaluate(() => [sessionStorage.found, sessionStorage.changed])).toEqual(['yes', 'yes']);
+    expect(await page.evaluate(async () => (await navigator.serviceWorker.ready).waiting)).toBeNull();
   });
 });

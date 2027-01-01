@@ -12,6 +12,14 @@ import kotlin.test.assertTrue
 
 class FeatureRouteGuardTest {
     @Test
+    fun bookingCannotOpenPrivateRoutes() {
+        val guard = FeatureRouteGuard(ResolvedFeatures.fromMap(mapOf("clinic.booking" to true)))
+        for (route in listOf("MessagingThread", "Journal", "MoodCheckIn", "Homework")) {
+            assertTrue(guard.checkRoute(route) is RouteGuardDecision.Blocked)
+        }
+    }
+
+    @Test
     fun `disabled direct route is blocked while home and enabled route pass`() {
         val store =
             DefaultEffectiveFeatureStore(
@@ -64,7 +72,7 @@ class FeatureRouteGuardTest {
 
         val blockedClinic = guard.checkRoute(Screen.TherapistCatalog)
         assertTrue(blockedClinic is RouteGuardDecision.Blocked)
-        assertEquals("clinic.booking", blockedClinic.featureId)
+        assertEquals("clinic.therapists", blockedClinic.featureId)
 
         val blockedAppointment = guard.checkRoute(Screen.MyAppointments)
         assertTrue(blockedAppointment is RouteGuardDecision.Blocked)
@@ -125,6 +133,7 @@ class FeatureRouteGuardTest {
                         "commerce.core" to false,
                         "academy.core" to false,
                         "clinic.booking" to true,
+                        "clinic.therapists" to true,
                     ),
                 ),
             )

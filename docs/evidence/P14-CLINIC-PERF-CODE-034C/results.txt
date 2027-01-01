@@ -1,0 +1,13 @@
+30 legacy rows
+{"commentmeta_queries":0,"milliseconds":142.163}
+{"commentmeta_queries":0,"milliseconds":100.501}
+{"commentmeta_queries":0,"milliseconds":109.865}
+3000 legacy rows
+{"commentmeta_queries":0,"milliseconds":128.798}
+{"commentmeta_queries":0,"milliseconds":149.89}
+{"commentmeta_queries":0,"milliseconds":119.541}
+30000 legacy rows
+{"commentmeta_queries":0,"milliseconds":67.342}
+{"commentmeta_queries":0,"milliseconds":78.723}
+{"commentmeta_queries":0,"milliseconds":89.571}
+35 private messaging checks OK

@@ -25,6 +25,10 @@ class PsychTestApiImpl(
         client.get("api/my-psych-tests/$userTestId/questions")
     }
 
+    override suspend fun saveDraft(userTestId: Long, request: SubmitTestRequestDto): DraftReceipt = safeApiCallRaw {
+        client.post("api/my-psych-tests/$userTestId/draft") { setBody(request) }
+    }
+
     override suspend fun submit(userTestId: Long, request: SubmitTestRequestDto): UserPsychTestResponse = safeApiCallRaw {
         client.post("api/my-psych-tests/$userTestId/submit") { setBody(request) }
     }

@@ -1,6 +1,6 @@
 # P04-ELEMENTOR-CODE-004 — مکان‌های هدر و فوتر
 
-- Status: TODO
+- Status: DONE
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
 - Depends on: P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025
@@ -21,6 +21,6 @@
 
 ## Completion record
 
-- Started / completed: — / —
-- Changed files / commands / results: —
-- Evidence / limitations / final status: — / — / TODO
+- [نتیجه و مانع اجرای کامل](../evidence/P04-ELEMENTOR-CODE-004/summary.md)
+- ۲۰۲۷/۰۱/۰۱ · [آزمون محلی نسخه ارسالی ۳.۷.۲](../evidence/P04-ELEMENTOR-CODE-004/summary.md#pro372) با مجوز تست مالک. تأیید نسخه‌های دیگر یا عرضه تجاری خارج از این نتیجه است.
+- Final status: DONE

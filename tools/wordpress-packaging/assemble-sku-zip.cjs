@@ -37,7 +37,22 @@ const SKU_CATALOG = {
   },
   sku_clinic_booking: {
     host: 'both',
-    features: ['clinic.booking'],
+    features: ['clinic.booking', 'clinic.therapists'],
+    builders: [],
+  },
+  sku_clinic_therapists: {
+    host: 'both',
+    features: ['clinic.therapists'],
+    builders: [],
+  },
+  sku_clinic_consultation: {
+    host: 'both',
+    features: ['clinic.consultation'],
+    builders: [],
+  },
+  sku_clinic_records: {
+    host: 'both',
+    features: ['clinic.records'],
     builders: [],
   },
   sku_psych: {
@@ -87,7 +102,8 @@ function resolveSkuClosure(host, skus) {
   const builders = { android: false, ios: false, pwa: false, desktop: false };
 
   for (const sku of normalized) {
-    const def = SKU_CATALOG[sku];
+    const canonical = sku === 'sku_clinic' ? 'sku_clinic_booking' : sku;
+    const def = Object.hasOwn(SKU_CATALOG, canonical) && SKU_CATALOG[canonical];
     if (!def) {
       throw new Error(`Unknown SKU: ${sku}`);
     }
@@ -96,6 +112,14 @@ function resolveSkuClosure(host, skus) {
     }
     for (const f of def.features) featureSet.add(f);
     for (const b of def.builders) builders[b] = true;
+  }
+
+  // Private add-ons must never implicitly purchase a prerequisite.
+  if (featureSet.has('clinic.consultation') && !featureSet.has('clinic.booking')) {
+    throw new Error('sku_clinic_consultation requires sku_clinic_booking');
+  }
+  if (featureSet.has('clinic.records') && !featureSet.has('clinic.consultation')) {
+    throw new Error('sku_clinic_records requires sku_clinic_consultation');
   }
 
   // Dependency closure: base + content.core always present; builder pairing APIs are core services

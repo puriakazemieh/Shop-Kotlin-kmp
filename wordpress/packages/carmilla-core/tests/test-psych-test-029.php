@@ -76,6 +76,7 @@ try {
 	$req_auto = new WP_REST_Request( 'POST', '/carmilla/v1/api/admin/psych-tests' );
 	$req_auto->set_header( 'content-type', 'application/json' );
 	$req_auto->set_body( wp_json_encode( array(
+		'registry'   => [ 'owner' => 'QA', 'license' => 'synthetic', 'version' => 'v1', 'norm' => 'test', 'locale' => 'fa-IR' ],
 		'title'      => 'تست خلق آزمایشی ۰۲۹',
 		'slug'       => 'qa-psych-auto-029',
 		'resultMode' => 'AUTO',
@@ -109,6 +110,7 @@ try {
 	$req_cns = new WP_REST_Request( 'POST', '/carmilla/v1/api/admin/psych-tests' );
 	$req_cns->set_header( 'content-type', 'application/json' );
 	$req_cns->set_body( wp_json_encode( array(
+		'registry'   => [ 'owner' => 'QA', 'license' => 'synthetic', 'version' => 'v1', 'norm' => 'test', 'locale' => 'fa-IR' ],
 		'title'      => 'تست تفسیری آزمایشی ۰۲۹',
 		'slug'       => 'qa-psych-counselor-029',
 		'resultMode' => 'COUNSELOR',
@@ -183,6 +185,7 @@ try {
 	assert_029( 200 === $res_sub_cns->get_status() && 'AWAITING_INTERPRETATION' === ( $res_sub_cns->get_data()['status'] ?? '' ), 'COUNSELOR test enters AWAITING_INTERPRETATION' );
 
 	wp_set_current_user( $admin_id );
+	update_user_meta( $u1_id, '_carmilla_psych_reviewer_' . get_current_blog_id() . '_' . $cns_attempt_id, $admin_id );
 	$res_pend = $server->dispatch( new WP_REST_Request( 'GET', '/carmilla/v1/api/admin/psych-tests/pending-interpretations' ) );
 	assert_029( 200 === $res_pend->get_status() && is_array( $res_pend->get_data() ) && count( $res_pend->get_data() ) >= 1, 'Admin sees pending interpretation' );
 

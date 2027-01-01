@@ -1,0 +1,61 @@
+Success
+Success
+Verified theme 1.0.0
+theme
+Status: ok
+safe False nodes 6
+Verified plugin 1.0.0
+plugin
+Status: ok
+safe False nodes 6
+Verified co-install 1.0.0
+both
+Status: ok
+safe False nodes 6
+spring
+Status: ok
+safe False nodes 5
+wrong
+Status: ok
+safe True nodes 7
+recovery
+Status: ok
+safe False nodes 5
+Success
+Success
+Verified theme 1.0.0
+Course route denied with 403
+theme
+Status: ok
+safe False nodes 5
+Verified plugin 1.0.0
+Course route denied with 403
+plugin
+Status: ok
+safe False nodes 5
+Verified co-install 1.0.0
+Course route denied with 403
+both
+Status: ok
+safe False nodes 5
+spring
+Status: ok
+safe False nodes 6
+wrong
+Status: ok
+safe True nodes 8
+recovery
+Status: ok
+safe False nodes 6
+device-store-a theme
+device-store-a plugin
+device-store-a co-install
+device-school-b spring-fixture
+different-account spring-fixture
+device-school-b spring-fixture
+device-store-a theme
+device-store-a plugin
+device-store-a co-install
+device-school-b spring-fixture
+different-account spring-fixture
+device-school-b spring-fixture

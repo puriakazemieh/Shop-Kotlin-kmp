@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( __NAMESPACE__ . '\BuilderJobService', false ) ) {
 
+require_once __DIR__ . '/BuilderPreview.php';
+
 /**
  * Shared App Builder Job Lifecycle & Mock Runner Contract Service.
  *
@@ -54,6 +56,11 @@ class BuilderJobService {
 			return new \WP_Error( 'BUILDER_TARGET_NOT_ENTITLED', 'این هدف ساخت خریداری یا فعال نشده است.', [ 'status' => 403 ] );
 		}
 
+		$spec = BuilderPreview::resolve( $target, $params );
+		if ( is_wp_error( $spec ) ) {
+			return $spec;
+		}
+
 		$idempotency_key = trim( (string) ( $params['idempotencyKey'] ?? '' ) );
 		if ( '' === $idempotency_key ) {
 			$idempotency_key = 'job_' . bin2hex( random_bytes( 12 ) );
@@ -67,6 +74,9 @@ class BuilderJobService {
 				&& ( $existing['idempotencyKey'] ?? '' ) === $idempotency_key
 				&& 'CANCELLED' !== ( $existing['status'] ?? '' )
 			) {
+				if ( isset( $existing['preview'] ) && $existing['preview'] !== $spec ) {
+					return new \WP_Error( 'BUILDER_KEY_CONFLICT', 'مشخصات درخواست قبلی متفاوت است.', [ 'status' => 409 ] );
+				}
 				$existing['idempotentReplay'] = true;
 				return $existing;
 			}
@@ -80,6 +90,7 @@ class BuilderJobService {
 			'siteId'           => $site_id,
 			'hostMode'         => $identity['hostMode'],
 			'target'           => $target,
+			'preview'          => $spec,
 			'status'           => 'QUEUED',
 			'attempt'          => 1,
 			'idempotencyKey'   => $idempotency_key,

@@ -21,3 +21,6 @@
 - Evidence: `docs/evidence/P10-PWA-SEC-024/summary.md`.
 - Remaining: run `curl -I https://<domain>/` on the real staging/production reverse proxy.
 - Final status: AWAITING_MANUAL_QA
+
+- ۲۰۲۶-۱۲-۳۰ · [بررسی جاری و شرط پذیرش](../evidence/P10-PWA-SEC-024/summary.md)
+- Final status: AWAITING_MANUAL_QA

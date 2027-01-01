@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BrandTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/brand_primary</item>
+        <item name="android:colorPrimary">@color/brand_primary</item>
+        <item name="android:windowBackground">@drawable/brand_launch</item>
+        <item name="android:windowSplashScreenBackground">@android:color/white</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_carmilla</item>
+    </style>
+</resources>

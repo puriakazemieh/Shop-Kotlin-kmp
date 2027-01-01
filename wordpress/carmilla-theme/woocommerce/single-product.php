@@ -27,7 +27,7 @@ while ( have_posts() ) :
 	$rcount    = (int) $product->get_review_count();
 	$in_stock  = $product->is_in_stock();
 	$stock_qty = $product->get_stock_quantity();
-	$reg       = (float) $product->get_regular_price();
+	$reg       = (float) wc_get_price_to_display( $product, array( 'price' => (float) $product->get_regular_price() ) );
 	$price     = (float) wc_get_price_to_display( $product );
 	$has_off   = $product->is_on_sale() && $reg > 0 && $price < $reg;
 	$off_pct   = $has_off ? round( ( ( $reg - $price ) / $reg ) * 100 ) : 0;
@@ -84,8 +84,7 @@ while ( have_posts() ) :
 				<div style="background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:22px;">
 					<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px;">
 						<div>
-							<?php if ( $has_off ) : ?><div style="font-size:13px;color:var(--ink-soft);text-decoration:line-through;margin-bottom:3px;"><?php echo esc_html( carmilla_dc_num( $reg ) ); ?> تومان</div><?php endif; ?>
-							<div style="font-size:24px;font-weight:800;color:var(--ink);"><?php echo esc_html( carmilla_dc_num( $price ) ); ?> <span style="font-size:13px;font-weight:600;color:var(--ink-soft);">تومان</span></div>
+							<div style="font-size:24px;font-weight:800;color:var(--ink);"><?php echo wp_kses_post( $product->get_price_html() ); ?></div>
 						</div>
 						<?php if ( ! $in_stock ) : ?>
 							<div style="display:flex;align-items:center;gap:6px;background:rgba(216,69,59,.1);color:var(--sale);font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:11px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg> ناموجود</div>
@@ -94,36 +93,17 @@ while ( have_posts() ) :
 
 					<?php if ( $in_stock ) : ?>
 						<?php if ( $product->is_type( 'simple' ) ) : ?>
-							<form action="<?php echo esc_url( $cart_url ); ?>" method="get" style="display:flex;gap:11px;align-items:stretch;">
+							<form action="<?php echo esc_url( $cart_url ); ?>" method="post" style="display:flex;gap:11px;align-items:stretch;">
 								<input type="hidden" name="add-to-cart" value="<?php echo esc_attr( $id ); ?>">
 								<input type="number" name="quantity" value="1" min="1" aria-label="<?php esc_attr_e( 'تعداد', 'carmilla' ); ?>" style="width:64px;text-align:center;border:1px solid var(--line);border-radius:13px;font-weight:700;font-size:15px;font-family:inherit;background:var(--surface);color:var(--ink);">
 								<button type="submit" style="flex:1;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;padding:15px;border-radius:14px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.6 9H7.5z M6 6L5 3H2"/></svg> افزودن به سبد</button>
-								<a href="<?php echo esc_url( add_query_arg( 'add-to-cart', $id, wc_get_checkout_url() ) ); ?>" style="flex:1;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;padding:15px;border-radius:14px;text-align:center;">خرید فوری</a>
+								<button type="submit" formaction="<?php echo esc_url( wc_get_checkout_url() ); ?>" style="flex:1;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;padding:15px;border-radius:14px;text-align:center;cursor:pointer;border:0;font-family:inherit;">خرید فوری</button>
 								<a href="<?php echo esc_url( add_query_arg( 'cb_wish', $id, get_permalink() ) ); ?>" aria-label="<?php esc_attr_e( 'افزودن به علاقه‌مندی‌ها', 'carmilla' ); ?>" style="width:52px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;color:<?php echo $wished ? 'var(--sale)' : 'var(--ink-soft)'; ?>;flex-shrink:0;"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="<?php echo $wished ? 'var(--sale)' : 'none'; ?>" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.4-9A5 5 0 0112 5a5 5 0 019.4 7C19 16.4 12 21 12 21z"/></svg></a>
 							</form>
 						<?php else : ?>
 							<?php woocommerce_template_single_add_to_cart(); ?>
 						<?php endif; ?>
 					<?php endif; ?>
-				</div>
-
-				<!-- delivery estimate -->
-				<div style="background:var(--accent-soft);border-radius:16px;padding:14px 16px;margin-bottom:16px;">
-					<div style="display:flex;align-items:center;gap:11px;">
-						<div style="width:38px;height:38px;border-radius:11px;background:var(--surface);display:grid;place-items:center;color:var(--accent);flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 4h13v11H1z"/><path d="M14 8h4l3 3v4h-7"/><circle cx="6" cy="18.5" r="1.6"/><circle cx="17.5" cy="18.5" r="1.6"/></svg></div>
-						<div style="flex:1;min-width:0;">
-							<div style="font-size:13px;font-weight:700;color:var(--ink);">ارسال سریع به سراسر کشور</div>
-							<div style="font-size:11.5px;color:var(--ink-soft);margin-top:2px;">تحویل درب منزل توسط پیک</div>
-						</div>
-						<div style="background:var(--surface);color:var(--accent);font-size:12px;font-weight:700;padding:6px 12px;border-radius:10px;white-space:nowrap;">۲ تا ۳ روز</div>
-					</div>
-				</div>
-
-				<!-- service badges -->
-				<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;">
-					<div style="text-align:center;padding:14px 6px;border:1px solid var(--line);border-radius:14px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" style="margin-bottom:6px;"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg><div style="font-size:10.5px;color:var(--ink-soft);font-weight:600;">ضمانت اصالت</div></div>
-					<div style="text-align:center;padding:14px 6px;border:1px solid var(--line);border-radius:14px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" style="margin-bottom:6px;"><path d="M3 12a9 9 0 109-9 M3 4v5h5"/></svg><div style="font-size:10.5px;color:var(--ink-soft);font-weight:600;">۷ روز بازگشت</div></div>
-					<div style="text-align:center;padding:14px 6px;border:1px solid var(--line);border-radius:14px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" style="margin-bottom:6px;"><path d="M1 3h15v13H1z M16 8h4l3 3v5h-7"/></svg><div style="font-size:10.5px;color:var(--ink-soft);font-weight:600;">ارسال سریع</div></div>
 				</div>
 
 				<?php if ( $product->get_description() ) : ?>

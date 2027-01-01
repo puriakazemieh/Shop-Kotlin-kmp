@@ -1,0 +1,8 @@
+beforeProject { p ->
+    if (p.path == ':androidApp') {
+        p.afterEvaluate {
+            p.android.sourceSets.androidTest.java.srcDir(p.rootProject.file("docs/evidence/P11-OBSERVABILITY-CODE-010/probe"))
+            p.android.defaultConfig.testInstrumentationRunner = "com.kazemieh.shop.TelemetryProbe"
+        }
+    }
+}

@@ -27,3 +27,18 @@
 
 ## Scope Boundaries / Limitations
 - Next queued task: `P04-ENTITLEMENT-CODE-044`.
+
+## ۲۰۲۶-۱۲-۳۰ · بازگشایی، اصلاح و بازآزمایی
+
+از مبنای 87c66653 در macOS با Docker، Python و Node اجرا شد. با دستور زیر برای هرکدام از دو میزبان و ۱۶ ترکیب انتخاب هدف، دو ZIP ساخته شد. هر ۳۲ جفت بایت یکسان و ۳۲ هش متمایز داشتند. CRC، SHA-256، نام محصول، SKU، features، builders، وجود Pairing، غیبت Jobs در پایه و حذف پنج پوشهٔ ماژول انتخاب‌نشده آزموده شد. [هش‌ها](verified-builds.txt)
+
+    python3 docs/evidence/P04-CI-CODE-043/recheck.py
+    node tools/wordpress-packaging/test-sku-packager.cjs
+    docker compose -f tools/test-env/docker-compose.yml config --quiet
+    git diff --check
+
+همه با خروجی صفر. ۳۸ آزمون Node و lint تعداد ۴۴۳ فایل در PHP 7.4 موفق بود. هر دو اسکریپت build-*-zip.sh نیز بدون SKU برای کنترل بستهٔ توسعه exit 0 داشتند. در workflow، ورودی skus قبلاً نادیده گرفته می‌شد. اکنون بدون انتخاب، فقط پایه و فایل inventory ساخته می‌شود. در اجرای محلی بخش build استخراج‌شده از YAML با نسخه‌های هدر به جای grep -P در macOS، پایه، آموزش و فروشگاه همراه PWA برای هر دو میزبان با هش مطابق inventory تأیید و SKU ناشناخته رد شد. اجرای Hosted CI انجام نشده است.
+
+نصب افزونهٔ پایه روی جداول تازه با Twenty Twenty-Four، Kernel=1 و مانیفست ۲۰۰ بود. نصب پوستهٔ پایه با Woo فعال طبق [آزمون پوسته](../AUDIT-P10-WOO/summary.md) موفق بود. [کنترلرهای Bridge](../AUDIT-P10-ZIP/summary.md)، [فایل‌های Theme](../AUDIT-P10-THEME/summary.md)، [فروش و پرداخت](../AUDIT-P10-COMMERCE/summary.md)، [ماتریس نصب هم‌زمان](../AUDIT-P10-BUILDER/summary.md) و [حقوق هدف](../AUDIT-P04-BUILDER-RIGHTS/summary.md) جدا ثبت شده‌اند. روی بستهٔ کامل آزمون 043 با پنج پاس و آزمایش منفی با یک شکست مورد انتظار اجرا شد.
+
+این پذیرش محدود به بسته‌ساز و ماژول‌های تعریف‌شده است. کد عمومی آداپترها و هسته میان بسته‌ها مشترک است. تغییر ZIP نصب دارای سفارش به پایه، ساخت واقعی اپ، ارتقای داغ، تحویل مشتری و انتشار در دامنهٔ این تست نیستند.

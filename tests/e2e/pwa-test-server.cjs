@@ -18,6 +18,7 @@ function startPwaTestServer() {
   ]);
   const csp = policyFromIndex(index, /http-equiv="Content-Security-Policy" content="([^"]+)"/);
   const referrerPolicy = policyFromIndex(index, /<meta name="referrer" content="([^"]+)"/);
+  let revision = 0;
   let networkAvailable = true;
 
   const server = http.createServer((request, response) => {
@@ -38,13 +39,18 @@ function startPwaTestServer() {
       response.end(manifests.get(pathname));
       return;
     }
+    if (pathname === '/offline.html') {
+      response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      response.end(fs.readFileSync(path.resolve(resourceDir, '../../webMain/resources/offline.html')));
+      return;
+    }
     if (pathname === '/sw-wp.js' || pathname === '/sw-spring.js') {
       response.writeHead(200, {
         'Content-Type': 'text/javascript; charset=utf-8',
         'Service-Worker-Allowed': '/',
         'Cache-Control': 'no-store',
       });
-      response.end(fs.readFileSync(path.join(generatedPwaDir, pathname.slice(1)), 'utf8'));
+      response.end(fs.readFileSync(path.join(generatedPwaDir, pathname.slice(1)), 'utf8') + '\n// revision ' + revision);
       return;
     }
     if (pathname === '/app-config-wp.json' || pathname === '/app-config-spring.json') {
@@ -97,6 +103,7 @@ function startPwaTestServer() {
       const { port } = server.address();
       resolve({
         url: `http://127.0.0.1:${port}`,
+        changeWorker: () => { revision++; },
         setNetworkAvailable: (available) => { networkAvailable = available; },
         close: () => new Promise((done) => server.close(done)),
       });

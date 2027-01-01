@@ -62,6 +62,58 @@ try {
   const acadList = listEntries(acadZip);
   const combList = listEntries(combZip);
   const plugList = listEntries(plugZip);
+  const readPluginCore = (file) => execFileSync('bash', ['-c',
+    `unzip -p "${toBash(plugZip)}" "carmilla-bridge/packages/carmilla-core/inc/${file}.php"`], { encoding: 'utf8' });
+  for (const file of ['Adapter/WooCompat', 'Lifecycle/LifecycleManager', 'Rest/RestInfrastructure']) {
+    const source = readPluginCore(file);
+    check(source.includes(", 'carmilla' )") && !/strpos.*'carmilla-bridge'/.test(source),
+      `${file} keeps the Carmilla theme prefix`);
+  }
+  check(readPluginCore('Privacy/PrivacyManager').includes("__( 'Carmilla Personal Data Anonymizer', 'carmilla-bridge' )"),
+    'Plugin ZIP uses its own text domain for shared translations');
+
+  check(!/(cb_(course|psychtest|therapist)|academy\.js|clinic\.js|booking-form|appointments|psych-test|course-detail|certificates\.php)/.test(baseList), 'Base theme has no optional templates or scripts');
+  const psychEntries = [
+    'carmilla-theme/archive-cb_psychtest.php',
+    'carmilla-theme/single-cb_psychtest.php',
+    'carmilla-theme/carmilla/psych-test-detail.php',
+    'carmilla-theme/packages/carmilla-core/inc/Psych/QuestionnaireForm.php',
+  ];
+  check(acadList.includes('assets/js/academy.js') && acadList.includes('single-cb_course.php')
+    && psychEntries.every((entry) => !acadList.includes(entry)), 'Academy theme keeps its own files');
+  check(psychEntries.every((entry) => combList.includes(entry))
+    && !combList.includes('assets/js/clinic.js'), 'Combined theme includes only selected verticals');
+  for (const [host, entries] of [['theme', baseList], ['plugin', plugList]]) {
+    check(!/inc\/(Payment|Commerce)\/|Catalog\/CatalogService|class-cb-(payment|cart|order)-controller/.test(entries),
+      host + ' excludes commerce and payment implementations from base');
+    check(!entries.includes('BuilderJob') && !entries.includes('builder-panel.php') && entries.includes('BuilderPairingService.php'),
+      host + ' excludes jobs but keeps pairing without builder targets');
+    for (const target of ['android', 'ios', 'pwa', 'desktop']) {
+      const zip = path.join(tmpDir, host + '-' + target + '.zip');
+      assembleZip({ host, skus: ['sku_' + host + '_base', 'sku_builder_' + target], outZip: zip });
+      const selected = listEntries(zip);
+      const flags = readCeiling(zip, host === 'theme' ? 'carmilla-theme' : 'carmilla-bridge').builders;
+      check(selected.includes('BuilderJobService.php') && selected.includes('builder-panel.php') &&
+        flags[target] && Object.values(flags).filter(Boolean).length === 1, host + ' selects only ' + target);
+    }
+    const shop = path.join(tmpDir, host + '-shop.zip');
+    assembleZip({ host, skus: ['sku_' + host + '_base', 'sku_commerce'], outZip: shop });
+    const files = listEntries(shop);
+    if (host === 'theme') {
+      for (const entry of ['woocommerce/archive-product.php', 'inc/product.php', 'assets/css/woocommerce.css', 'assets/js/compare.js']) {
+        check(!entries.includes(entry) && files.includes(entry), 'Shop-only theme resource: ' + entry);
+      }
+    }
+    check(files.includes('inc/Commerce/CartOrderService.php') && files.includes('inc/Payment/PaymentCoreService.php'),
+      host + ' includes cart and payment for commerce');
+  }
+  const pluginAcademy = path.join(tmpDir, 'plugin-academy.zip');
+  assembleZip({ host: 'plugin', skus: ['sku_plugin_base', 'sku_academy'], outZip: pluginAcademy });
+  const pluginAcademyList = listEntries(pluginAcademy);
+  check(!/class-cb-(academy|course-request|clinic|admin-clinic|psychtest)-controller/.test(plugList), 'Base has no optional controllers');
+  check(!/seeds\/(academy|clinic|psych|all)-/.test(plugList), 'Base has no optional seed packs');
+  check(pluginAcademyList.includes('class-cb-academy-controller.php') && pluginAcademyList.includes('seeds/academy-fa-v1.json')
+    && !pluginAcademyList.includes('class-cb-clinic-controller.php'), 'Plugin academy includes only selected vertical');
 
   const combCeiling = readCeiling(combZip, 'carmilla-theme');
   check(combCeiling.builders && combCeiling.builders.android === true && combCeiling.builders.ios === false, 'Combined ZIP packaging-ceiling.json is valid JSON with expected builders');

@@ -238,6 +238,8 @@ class RestInfrastructure {
      * @return array
      */
     public static function get_manifest_payload(): array {
+        // Keep the full response hash stable for five minutes without caching feature decisions.
+        $issued_at = intdiv( time(), 300 ) * 300;
         $provider_meta = self::get_provider_metadata();
         
         $features = [];
@@ -258,8 +260,8 @@ class RestInfrastructure {
             'providerMetadata'  => $provider_meta,
             'tenantId'          => function_exists( 'get_current_blog_id' ) ? sanitize_key( (string) get_option( 'cb_manifest_tenant_id', get_current_blog_id() ) ) : '1',
             'minimumAppVersion' => function_exists( 'get_option' ) ? (string) get_option( 'cb_manifest_min_client', '1.0.0' ) : '1.0.0',
-            'issuedAt'          => gmdate( 'c' ),
-            'expiresAt'         => gmdate( 'c', time() + ( defined( 'DAY_IN_SECONDS' ) ? DAY_IN_SECONDS : 86400 ) ),
+            'issuedAt'          => gmdate( 'c', $issued_at ),
+            'expiresAt'         => gmdate( 'c', $issued_at + ( defined( 'DAY_IN_SECONDS' ) ? DAY_IN_SECONDS : 86400 ) ),
             'features'          => $features,
         ];
     }
@@ -539,12 +541,25 @@ class RestInfrastructure {
             return null;
         }
 
+        if (preg_match('~^/api/(?:clinic/therapists/[^/]+|admin/therapists/[^/]+/patients/[^/]+)/(?:messages|messaging-status)(?:/|$)~i', $path)) {
+            return 'clinic.consultation';
+        }
+        // Match specific clinical routes before the public directory and scheduling prefixes.
+        if (preg_match('~^/api/admin/therapists/appointments/[^/]+/notes(?:/|$)|^/api/admin/therapists/[^/]+/patients(?:/|$)|^/api/clinic/(?:mood-checkins|journal|homework)(?:/|$)~i', $path)) {
+            return 'clinic.records';
+        }
+        if (preg_match('~^/api/clinic/appointments/[^/]+/join(?:/|$)|^/api/(?:admin/)?clinic/(?:therapists|switch-requests|therapist-match)(?:/|$)|^/api/admin/therapists/match-questions(?:/|$)|^/api/admin/organizations/[^/]+/clinic-seats(?:/|$)~i', $path)) {
+            return 'clinic.consultation';
+        }
+        if (preg_match('~^/api/admin/therapists/(?:appointments(?:/|$)|[^/]+/slots(?:/|$))~i', $path)) {
+            return 'clinic.booking';
+        }
         $map = [
             '/api/admin/psych-tests' => 'psych.tests',
             '/api/psych-tests'       => 'psych.tests',
             '/api/my-psych-tests'    => 'psych.tests',
-            '/api/admin/therapists'  => 'clinic.booking',
-            '/api/therapists'        => 'clinic.booking',
+            '/api/admin/therapists'  => 'clinic.therapists',
+            '/api/therapists'        => 'clinic.therapists',
             '/api/clinic'            => 'clinic.booking',
             '/api/admin/courses'     => 'academy.core',
             '/api/courses'           => 'academy.core',
@@ -589,6 +604,38 @@ class RestInfrastructure {
         return null;
     }
 
+    private static function private_clinic_request( $request, string $method ): bool {
+        $route = strtolower( (string) $request->get_route() );
+        $prefix = '/' . self::NAMESPACE . '/api/';
+        if ( 0 === strpos( $route, $prefix ) ) {
+            $path = substr( $route, strlen( $prefix ) );
+            $private = preg_match( '~^(?:clinic|my-psych-tests|admin/(?:clinic|therapists|psych-tests|organizations/[^/]+/clinic-seats))(?:/|$)~', $path );
+            $catalog_write = ! in_array( strtoupper( $method ), [ 'GET', 'HEAD', 'OPTIONS' ], true )
+                && preg_match( '~^(?:psych-tests|therapists)(?:/|$)~', $path );
+            return $private || $catalog_write;
+        }
+        return false;
+    }
+
+    private static function record_clinic_access( $request, $result ): void {
+        if ( ! ( $request instanceof \WP_REST_Request ) || ! ( $result instanceof \WP_REST_Response )
+            || ! self::private_clinic_request( $request, $request->get_method() ) ) {
+            return;
+        }
+        // Never persist request paths, identifiers, bodies, headers or response text.
+        $event = [
+            'time'      => time(),
+            'operation' => in_array( $request->get_method(), [ 'GET', 'HEAD', 'OPTIONS' ], true ) ? 'read' : 'write',
+            'status'    => (int) $result->get_status(),
+        ];
+        // A bounded local diagnostic history. Durable collectors can subscribe separately.
+        $history = get_option( 'carmilla_clinic_audit', [] );
+        $history = is_array( $history ) ? array_slice( $history, -99 ) : [];
+        $history[] = $event;
+        update_option( 'carmilla_clinic_audit', $history, false );
+        do_action( 'carmilla_clinic_access', $event );
+    }
+
     /**
      * Enforce the manifest policy at the REST dispatch boundary.
      * Dispatches HTTP 403 FEATURE_DISABLED if the feature is inactive.
@@ -602,6 +649,24 @@ class RestInfrastructure {
         }
 
         $method  = method_exists( $request, 'get_method' ) ? (string) $request->get_method() : '';
+        // Require the server's TLS signal, never a client-supplied forwarding header.
+        // Local CLI dispatch has no network transport. Keep public catalog reads available.
+        if ( 'cli' !== PHP_SAPI && self::private_clinic_request( $request, $method ) ) {
+            // Some wp-config templates copy X-Forwarded-Proto to HTTPS for every peer.
+            // On a proxied non-TLS port require an explicitly configured upstream address.
+            $tls = is_ssl();
+            if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && 443 !== filter_var( wp_unslash( $_SERVER['SERVER_PORT'] ?? '' ), FILTER_VALIDATE_INT ) ) {
+                $peer = filter_var( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ), FILTER_VALIDATE_IP );
+                $tls = $tls && $peer && 'https' === sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) )
+                    && defined( 'CARMILLA_TRUSTED_TLS_PROXIES' )
+                    && is_array( CARMILLA_TRUSTED_TLS_PROXIES )
+                    && in_array( $peer, CARMILLA_TRUSTED_TLS_PROXIES, true );
+            }
+            if ( ! $tls ) {
+                return new \WP_Error( 'CLINIC_HTTPS_REQUIRED', __( 'برای دسترسی به این بخش از HTTPS استفاده کنید.', 'carmilla' ), [ 'status' => 403 ] );
+            }
+        }
+
         $feature = self::feature_for_route( $request->get_route(), $method );
         if ( $feature === null ) {
             return $result;
@@ -612,6 +677,11 @@ class RestInfrastructure {
             $active = \Carmilla_Kernel::is_feature_active( $feature );
         } elseif ( class_exists( '\Carmilla\Core\Catalog\CapabilityResolver' ) ) {
             $active = \Carmilla\Core\Catalog\CapabilityResolver::is_feature_active( $feature );
+        }
+
+        if ( $active && 'academy.core' === $feature ) {
+            $active = class_exists( '\Carmilla\Core\Academy\CourseCatalogService' )
+                && \Carmilla\Core\Academy\CourseCatalogService::is_enabled();
         }
 
         if ( $active ) {
@@ -668,6 +738,7 @@ class RestInfrastructure {
      * Injects diagnostic provider headers into outgoing REST responses.
      */
     public static function add_provider_headers( $result, $server, $request ) {
+        self::record_clinic_access( $request, $result );
         if ( is_object( $result ) && method_exists( $result, 'header' ) ) {
             $mode = self::get_provider_mode();
             $result->header( 'X-Carmilla-Provider-Mode', $mode );

@@ -1,9 +1,10 @@
 # P04-ELEMENTOR-CODE-005 — منوهای وردپرس
 
-- Status: TODO
+- Status: DONE
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
-- Depends on: P04-ELEMENTOR-CODE-004
+- Depends on: P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025
+- آزمون مستقل fallback مجاز است. پذیرش ترکیب Pro نیازمند تکمیل کارت قبلی است.
 - منبع: [برنامه Elementor](../ELEMENTOR_INTEGRATION_PLAN_FA.md) و قرارداد فعال محصولات مستقل.
 
 ## محدوده و خروجی
@@ -21,6 +22,6 @@
 
 ## Completion record
 
-- Started / completed: — / —
-- Changed files / commands / results: —
-- Evidence / limitations / final status: — / — / TODO
+- [نتیجه و مانع اجرای کامل](../evidence/P04-ELEMENTOR-CODE-005/summary.md)
+- ۲۰۲۷/۰۱/۰۱ · [آزمون محلی نسخه ارسالی ۳.۷.۲](../evidence/P04-ELEMENTOR-CODE-005/summary.md#pro372) با مجوز تست مالک. تأیید نسخه‌های دیگر یا عرضه تجاری خارج از این نتیجه است.
+- Final status: DONE

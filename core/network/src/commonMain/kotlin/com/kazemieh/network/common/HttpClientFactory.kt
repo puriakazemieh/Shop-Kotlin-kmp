@@ -52,6 +52,11 @@ object HttpClientFactory {
             }
 
             install(Logging) {
+                filter {
+                    val path = it.url.build().encodedPath
+                    !path.contains("/clinic/") && !path.contains("/admin/therapists") &&
+                        !path.contains("psych-tests")
+                }
                 logger = object : Logger {
                     override fun log(message: String) {
                         if (isDebugLoggingEnabled) message.redactedForLog().ld("ktor")
@@ -200,6 +205,12 @@ val FeatureGuardPlugin = createClientPlugin("FeatureGuardPlugin", ::FeatureGuard
         val featureId = when {
             path.contains("/api/admin") -> "admin.mobile"
             path.contains("/api/academy") || path.contains("/api/courses") -> "academy.core"
+            path.contains("/api/therapists/") || path.endsWith("/api/therapists") -> "clinic.therapists"
+            path.contains("/api/clinic/therapists/") &&
+                (path.contains("/messages") || path.contains("/messaging-status")) -> "clinic.messaging"
+            path.contains("/api/clinic/appointments/") && path.endsWith("/join") -> "clinic.consultation"
+            path.contains("/api/clinic/mood-checkins") || path.contains("/api/clinic/journal") ||
+                path.contains("/api/clinic/homework") -> "clinic.records"
             path.contains("/api/clinic") || path.contains("/api/appointments") || path.contains("/api/therapist") -> "clinic.booking"
             path.contains("/api/psych") || path.contains("/api/my-psych-tests") -> "psych.tests"
             path.contains("/api/cart") || path.contains("/api/order") || path.contains("/api/products") || path.contains("/api/bundle") || path.contains("/api/catalog") -> "commerce.core"

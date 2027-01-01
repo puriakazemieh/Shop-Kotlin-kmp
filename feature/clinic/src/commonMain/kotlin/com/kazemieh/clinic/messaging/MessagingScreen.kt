@@ -29,6 +29,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -64,7 +65,7 @@ fun MessagingScreen(
     val state by viewModel.state.collectAsState()
     val colors = AppTheme.colors
     val messageBarState = rememberMessageBarState()
-    var draft by remember { mutableStateOf("") }
+    var draft by remember(therapistId) { mutableStateOf("") }
     val listState = rememberLazyListState()
 
     LaunchedEffect(therapistId) { viewModel.load(therapistId) }
@@ -75,8 +76,10 @@ fun MessagingScreen(
             }
         }
     }
-    LaunchedEffect(state.messages.size) {
-        if (state.messages.isNotEmpty()) listState.animateScrollToItem(state.messages.size - 1)
+    LaunchedEffect(therapistId, state.messages.lastOrNull()?.id) {
+        if (state.messages.isNotEmpty()) {
+            listState.animateScrollToItem(state.messages.lastIndex + if (state.nextCursor != null) 1 else 0)
+        }
     }
 
     Scaffold(
@@ -115,6 +118,10 @@ fun MessagingScreen(
                     when {
                         state.isLoading && state.messages.isEmpty() ->
                             CircularProgressIndicator(Modifier.align(Alignment.Center), color = colors.primary)
+                        state.loadFailed -> TextButton(
+                            onClick = { viewModel.load(therapistId) },
+                            modifier = Modifier.align(Alignment.Center)
+                        ) { Text("تلاش دوباره برای دریافت پیام‌ها") }
                         state.messages.isEmpty() -> Text(
                             "هنوز پیامی رد و بدل نشده. اولین پیام را بفرست.",
                             modifier = Modifier.align(Alignment.Center).padding(24.dp),
@@ -126,7 +133,18 @@ fun MessagingScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                             contentPadding = PaddingValues(vertical = 12.dp)
                         ) {
-                            items(state.messages) { message -> MessageBubble(message) }
+                            if (state.nextCursor != null) {
+                                item(key = "load-older") {
+                                    TextButton(
+                                        onClick = viewModel::loadOlder,
+                                        enabled = !state.isLoadingOlder,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Text(if (state.isLoadingOlder) "در حال دریافت…" else "نمایش پیام‌های قدیمی‌تر")
+                                    }
+                                }
+                            }
+                            items(state.messages, key = { it.id }) { message -> MessageBubble(message) }
                         }
                     }
                 }
@@ -152,7 +170,7 @@ fun MessagingScreen(
                     )
                     Spacer(Modifier.width(8.dp))
                     IconButton(
-                        enabled = draft.isNotBlank() && !state.isSending,
+                        enabled = draft.isNotBlank() && !state.isSending && !state.isLoading && !state.loadFailed,
                         onClick = { viewModel.send(draft); draft = "" }
                     ) {
                         Icon(

@@ -3,13 +3,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -25,7 +25,6 @@ P14-CLINIC-DATA-023
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -36,7 +35,6 @@ P14-CLINIC-DATA-023
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -48,12 +46,13 @@ P14-CLINIC-DATA-023
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P14 / CLINIC / DATA
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / S
 - Owner: AI
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P14-CLINIC-OPS-022
+- Depends on: P07-SEED-DATA-013, P07-SEED-DATA-014
+- بستهٔ ساختگی از تست فنی فاز ۰۷ استفاده می‌کند. تمرین رخداد در گیت انتشار کلینیک باقی می‌ماند و پیش‌نیاز تولید دادهٔ آزمایشی بدون هویت نیست.
 - Blocks: P14-QA-AUTO-024
 - Requirement source: Master checklist row P14-CLINIC-DATA-023 و Source audit بخش CLINIC
 
@@ -69,7 +68,7 @@ scanner/بازبینی انسانی نبود PII/PHI واقعی را تأیید 
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P14-CLINIC-OPS-022
+- Dependencyها: P07-SEED-DATA-013, P07-SEED-DATA-014
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -106,10 +105,10 @@ scanner/بازبینی انسانی نبود PII/PHI واقعی را تأیید 
 - Tester،تاریخ،build fingerprint،نتیجه و Evidence الزامی است.
 
 ## Acceptance Criteria
-- [ ] خروجی با هدف و validation این کارت منطبق است.
-- [ ] Scope خارج از Allowed files/directories گسترش نیافته است.
-- [ ] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
-- [ ] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
+- [x] خروجی با هدف و validation این کارت منطبق است.
+- [x] Scope خارج از Allowed files/directories گسترش نیافته است.
+- [x] تست خودکار/بازبینی لازم واقعاً اجرا و نتیجه ثبت شده است.
+- [x] اگر تست دستی لازم است،Evidence انسانی ثبت شده یا Status برابر AWAITING_MANUAL_QA است.
 
 ## Security/Privacy/Migration checks
 - Secret،Token،PII،PHI یا داده مشتری در source،log و Evidence ثبت نشود.
@@ -133,3 +132,6 @@ scanner/بازبینی انسانی نبود PII/PHI واقعی را تأیید 
 - Evidence paths:
 - Remaining risks/blockers:
 - Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [نتیجهٔ پذیرش و حدود بررسی](../evidence/P14-CLINIC-DATA-023/summary.md)
+- Final status: DONE

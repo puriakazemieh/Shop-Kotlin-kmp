@@ -1,0 +1,24 @@
+both
+profile 200
+5 guest 302 editorConfig=0
+5 subscriber 302 editorConfig=0
+12 guest 302 editorConfig=0
+12 subscriber 302 editorConfig=0
+13 guest 302 editorConfig=0
+13 subscriber 302 editorConfig=0
+plugin
+profile 200
+5 guest 302 editorConfig=0
+5 subscriber 302 editorConfig=0
+12 guest 302 editorConfig=0
+12 subscriber 302 editorConfig=0
+13 guest 302 editorConfig=0
+13 subscriber 302 editorConfig=0
+theme
+profile 200
+5 guest 302 editorConfig=0
+5 subscriber 302 editorConfig=0
+12 guest 302 editorConfig=0
+12 subscriber 302 editorConfig=0
+13 guest 302 editorConfig=0
+13 subscriber 302 editorConfig=0

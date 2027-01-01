@@ -75,7 +75,7 @@ function Manual-Test-Lines($Task) {
     return @($lines)
 }
 
-$master = Join-Path $RepositoryRoot 'docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md'
+$master = Join-Path $RepositoryRoot 'docs\tasks.md'
 $tasksDirectory = Join-Path $RepositoryRoot 'docs\tasks'
 $indexPath = Join-Path $RepositoryRoot 'docs\tasks.md'
 $summaryPath = Join-Path $RepositoryRoot 'docs\PHASE_SUMMARY_FA.md'
@@ -84,6 +84,10 @@ if (((Test-Path -LiteralPath $tasksDirectory) -or (Test-Path -LiteralPath $index
     throw 'Generated task files already exist. Do not overwrite active Status/Evidence; use -Overwrite only before execution begins.'
 }
 
+# This legacy bootstrapper reconstructs the entire queue and overwrites verified cards.
+if (Select-String -LiteralPath $master -SimpleMatch '<a id="acceptance">' -Quiet) {
+    throw 'Unified reference detected. Update the queue and card together. Bulk regeneration would erase verified work.'
+}
 $lines = Get-Content -LiteralPath $master -Encoding UTF8
 $records = New-Object System.Collections.Generic.List[object]
 $phases = @{}
@@ -224,13 +228,13 @@ foreach ($task in $records) {
     [void]$card.AppendLine('## Prompt اجرای همین Task')
     [void]$card.AppendLine()
     [void]$card.AppendLine($fence + 'text')
-    [void]$card.AppendLine('نقش تو Implementer و Verifier فقط همین Task است.')
+    [void]$card.AppendLine('نقش تو Implementer و Verifier این Task است.')
     [void]$card.AppendLine()
     [void]$card.AppendLine('Repository:')
     [void]$card.AppendLine('D:\Android\AndroidStudioProjects\kmp-shop')
     [void]$card.AppendLine()
     [void]$card.AppendLine('Master checklist:')
-    [void]$card.AppendLine('D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md')
+    [void]$card.AppendLine('D:\Android\AndroidStudioProjects\kmp-shop\docs\tasks.md')
     [void]$card.AppendLine()
     [void]$card.AppendLine('Source audit:')
     [void]$card.AppendLine('D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md')
@@ -243,10 +247,10 @@ foreach ($task in $records) {
     [void]$card.AppendLine('2. Task، dependency، scope، acceptance و source reference را کامل بخوان.')
     [void]$card.AppendLine('3. git status را بررسی و تغییرات موجود کاربر را حفظ کن.')
     [void]$card.AppendLine('4. baseline test مشخص‌شده را اجرا کن.')
-    [void]$card.AppendLine('5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.')
+    [void]$card.AppendLine('5. کار بزرگ‌تر از M را خودکار به کارت‌های مرتب XS/S/M با محدوده، پیش‌نیاز، معیار پذیرش و شواهد تقسیم کن و اولین کارت مجاز را READY و اجرا کن.')
     [void]$card.AppendLine()
     [void]$card.AppendLine('قواعد:')
-    foreach ($rule in @('فقط همین Task را انجام بده.','کمترین diff لازم را بساز.','خارج از Allowed scope تغییر نده.','dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.','secret یا داده واقعی ایجاد/ثبت نکن.','deploy/publish/production/payment واقعی انجام نده مگر Task صریح و تأییدشده باشد.','ابتدا تست شکست یا characterization مناسب را اضافه کن.','همه commandهای verification را واقعاً اجرا کن.','تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.','بدون Evidence Task را DONE نکن.','فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.','به Task بعدی نرو.')) { [void]$card.AppendLine('- ' + $rule) }
+    foreach ($rule in @('کمترین diff لازم را بساز.','خارج از Allowed scope تغییر نده.','dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.','secret یا داده واقعی ایجاد/ثبت نکن.','deploy/publish/production/payment واقعی انجام نده مگر Task صریح و تأییدشده باشد.','ابتدا تست شکست یا characterization مناسب را اضافه کن.','همه commandهای verification را واقعاً اجرا کن.','تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.','بدون Evidence Task را DONE نکن.','فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.')) { [void]$card.AppendLine('- ' + $rule) }
     [void]$card.AppendLine()
     [void]$card.AppendLine('شرایط توقف:')
     foreach ($stop in @('تداخل با تغییرات حل‌نشده کاربر','نبود credential/contract/تصمیم ضروری','نیاز به عملیات مخرب یا Production','baseline failure مرتبط','نیاز به تغییر contract خارج از Scope')) { [void]$card.AppendLine('- ' + $stop) }
@@ -290,7 +294,7 @@ foreach ($task in $records) {
     [void]$card.AppendLine('## مراحل پیاده‌سازی')
     [void]$card.AppendLine('1. بخش ' + $task.Phase + ' در Master checklist و Source audit مرتبط را بخوان.')
     [void]$card.AppendLine('2. وضعیت موجود و baseline محدود به Scope را کشف و ثبت کن.')
-    [void]$card.AppendLine('3. Size را تعیین کن؛ اگر بزرگ‌تر از M است child Task پیشنهاد بده و متوقف شو.')
+    [void]$card.AppendLine('3. Size را تعیین کن؛ اگر بزرگ‌تر از M است، خودکار خرد کن و اولین زیرکار مجاز را READY و اجرا کن.')
     [void]$card.AppendLine('4. characterization/test منفی لازم را اضافه کن یا دلیل مستند نبود آن را ثبت کن.')
     [void]$card.AppendLine('5. فقط تغییر لازم برای هدف را پیاده‌سازی کن.')
     [void]$card.AppendLine('6. validation و تست‌ها را اجرا،Evidence را ذخیره و Status صحیح را ثبت کن.')
@@ -326,14 +330,14 @@ $index = New-Object System.Text.StringBuilder
 [void]$index.AppendLine('## Prompt اولیه برای AI')
 [void]$index.AppendLine()
 [void]$index.AppendLine($fence + 'text')
-[void]$index.AppendLine('این فایل فقط صف اجرای Taskها است. دقیقاً یک Task را در هر نوبت انجام بده.')
-[void]$index.AppendLine('1. اولین ردیف READY را پیدا کن.')
-[void]$index.AppendLine('2. اگر READY وجود ندارد،Task دلخواه از TODO انتخاب نکن؛dependencyها و آخرین Task را بررسی و Blocker را گزارش کن.')
+[void]$index.AppendLine('این فایل صف اجرای Taskها است.')
+[void]$index.AppendLine('1. برای شروع هر کارت، اولین ردیف READY را طبق ترتیب صف انتخاب کن.')
+[void]$index.AppendLine('2. اگر READY نیست، آخرین فعالیت و وابستگی‌ها را بررسی کن. اولین کارت مجاز در محدوده را به ترتیب صف READY و اجرا کن. مانع واقعی را ثبت کن و کار مستقل بعدی را ادامه بده.')
 [void]$index.AppendLine('3. فایل docs/tasks/<TASK-ID>.md را کامل بخوان؛Prompt ابتدای همان کارت مرجع اجرا است.')
-[void]$index.AppendLine('4. فقط همان کارت را اجرا کن. بدون Evidence یا تست دستی انسانی،Master checklist را DONE نکن.')
+[void]$index.AppendLine('4. بدون Evidence و گذر از معیارهای پذیرش،Master checklist را DONE نکن.')
 [void]$index.AppendLine('5. اگر اقدام انسانی/خارجی لازم است،مراحل دقیق،محیط،داده و انتظار را به کاربر بگو و Status را AWAITING_MANUAL_QA یا BLOCKED بگذار.')
 [void]$index.AppendLine('6. پس از تکمیل واقعی،فقط row همین Task و Completion record کارت را به‌روزرسانی کن؛سپس اگر dependency پاس است،Task بعدی را READY کن.')
-[void]$index.AppendLine('7. به Task بعدی نرو و تغییرات کاربر را حفظ کن.')
+[void]$index.AppendLine('7. تغییرات کاربر را حفظ کن.')
 [void]$index.AppendLine($fence)
 [void]$index.AppendLine()
 [void]$index.AppendLine('## وضعیت‌ها')

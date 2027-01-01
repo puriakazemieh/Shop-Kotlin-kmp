@@ -1,0 +1,29 @@
+beforeProject { p ->
+    if (p.path == ':androidApp') {
+        p.pluginManager.withPlugin('com.android.application') {
+            def variants = []
+            p.androidComponents.onVariants(p.androidComponents.selector().all()) { v ->
+                variants.add([v.name, v.applicationId, v.outputs.first().versionCode, v.outputs.first().versionName])
+            }
+            p.tasks.register('checkLegacyIds') {
+                doLast {
+                    def expected = ['carmila','atris','chronos','academy','psych','wp']
+                    def ids = [:]
+                    variants.each { row ->
+                        def (name, app, code, version) = row
+                        def brand = name.replaceFirst(/(Debug|Release)$/, '')
+                        assert brand in expected
+                        def suffix = brand == 'carmila' ? '' : '.' + brand
+                        assert app.get() == 'com.kazemieh.shop' + suffix
+                        assert code.get() >= 1
+                        ids[name] = app.get()
+                        println([name, app.get(), code.get(), version.get()].join(' '))
+                    }
+                    assert ids.keySet() == expected.collectMany { [it+'Debug',it+'Release'] }.toSet()
+                    assert ids.values().toSet().size() == 6
+                    println 'release signing configured = ' + (p.android.buildTypes.release.signingConfig != null)
+                }
+            }
+        }
+    }
+}

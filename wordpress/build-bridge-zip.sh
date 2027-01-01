@@ -13,9 +13,12 @@ mkdir -p "$stage/carmilla-bridge/packages"
 rm -rf "$stage/carmilla-bridge/packages/carmilla-core"
 cp -R packages/carmilla-core "$stage/carmilla-bridge/packages/carmilla-core"
 
+# Ship the same player with each independent host, inside the Academy ceiling.
+cp carmilla-theme/assets/js/course-learn.js "$stage/carmilla-bridge/packages/carmilla-core/inc/Academy/course-learn.js"
+
 # Align bundled shared-core text domain to 'carmilla-bridge' in the standalone plugin package.
 find "$stage/carmilla-bridge/packages/carmilla-core" -maxdepth 4 -type f -name '*.php' ! -path '*/tests/*' -print0 \
-  | xargs -0 perl -0777 -i -pe "s/,\s*'carmilla'\s*\)/, 'carmilla-bridge' )/g"
+  | xargs -0 perl -0777 -i -pe 's{\b(?:__|_e|esc_html__|esc_attr__|esc_html_e|esc_attr_e)\s*\(\s*\x27(?:\\.|[^\\\x27])*\x27\s*,\s*\x27\Kcarmilla(?=\x27\s*\))}{carmilla-bridge}g'
 if [ -d "$stage/carmilla-bridge/packages/carmilla-core/languages" ]; then
   for _lang_f in "$stage/carmilla-bridge/packages/carmilla-core/languages"/carmilla-core-* "$stage/carmilla-bridge/packages/carmilla-core/languages"/carmilla-*; do
     [ -e "$_lang_f" ] || continue
@@ -42,14 +45,38 @@ if [ -n "${CARMILLA_PACKAGED_FEATURES:-}" ]; then
     _BUILDERS_JSON='{}'
   fi
   printf '{"contractVersion":1,"host":"plugin","features":[%s],"builders":%s}\n' "$_JSON_LIST" "$_BUILDERS_JSON" > "$stage/carmilla-bridge/packages/carmilla-core/packaging-ceiling.json"
+  if ! printf '%s' "$_BUILDERS_JSON" | grep -Eq '"(android|ios|pwa|desktop)"[[:space:]]*:[[:space:]]*true([[:space:]]*[,}])'; then
+    rm -f "$stage/carmilla-bridge/"packages/carmilla-core/inc/Builder/{BuilderJobService,BuilderJobRestController}.php
+    rm -f "$stage/carmilla-bridge/"includes/class-cb-builder-panel.php
+  fi
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",commerce.core,"* ]]; then
+    rm -rf "$stage/carmilla-bridge/"packages/carmilla-core/inc/{Commerce,Payment}
+    rm -f "$stage/carmilla-bridge/"packages/carmilla-core/inc/Catalog/{CatalogService,CatalogRestController}.php
+    rm -f "$stage/carmilla-bridge/"includes/class-cb-{catalog,cart,order,payment,bundle,admin,admin-product,admin-b2b,admin-bundle}-controller.php
+    rm -f "$stage/carmilla-bridge/"seeds/{shop,all}-fa-v1.json
+  fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",psych.tests,"* ]]; then
     rm -rf "$stage/carmilla-bridge/packages/carmilla-core/inc/Psych"
+    rm -f "$stage/carmilla-bridge/includes/class-cb-psychtest-controller.php"
+    rm -f "$stage/carmilla-bridge/seeds/psych-synthetic-fa-v1.json" "$stage/carmilla-bridge/seeds/all-fa-v1.json"
   fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",academy.core,"* ]]; then
     rm -rf "$stage/carmilla-bridge/packages/carmilla-core/inc/Academy"
+    rm -f "$stage/carmilla-bridge/includes/class-cb-academy-controller.php"
+    rm -f "$stage/carmilla-bridge/includes/class-cb-course-request-controller.php"
+    rm -f "$stage/carmilla-bridge/seeds/academy-fa-v1.json" "$stage/carmilla-bridge/seeds/all-fa-v1.json"
+  fi
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* && ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.therapists,"* ]]; then
+    rm -rf "$stage/carmilla-bridge/packages/carmilla-core/inc/Clinic"
+  fi
+  # Booking routes live in the shared kernel. Exclude legacy clinical endpoints
+  # from scheduling-only packages, including profile notes and journals.
+  if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* || ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.consultation,"* ]]; then
+    rm -f "$stage/carmilla-bridge/includes/class-cb-clinic-controller.php"
+    rm -f "$stage/carmilla-bridge/includes/class-cb-admin-clinic-controller.php"
   fi
   if [[ ",$CARMILLA_PACKAGED_FEATURES," != *",clinic.booking,"* ]]; then
-    rm -rf "$stage/carmilla-bridge/packages/carmilla-core/inc/Clinic"
+    rm -f "$stage/carmilla-bridge/seeds/clinic-public-fa-v1.json" "$stage/carmilla-bridge/seeds/all-fa-v1.json"
   fi
 fi
 

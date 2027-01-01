@@ -35,6 +35,12 @@ class Carmilla_Importer {
         $manifest = json_decode(file_get_contents($real_path), true);
         $chunks = $manifest['chunks'] ?? [];
 
+        foreach ($chunks as $i => $chunk) {
+            if (strpos((string) ($chunk['schema'] ?? ''), 'academy_') === 0) {
+                $chunks[$i]['pack_id'] = $manifest['pack_id'] ?? '';
+            }
+        }
+
         if (!empty($manifest['includes'])) {
             $dir = dirname($real_path);
             foreach ((array)$manifest['includes'] as $inc) {
@@ -47,6 +53,50 @@ class Carmilla_Importer {
         return $chunks;
     }
 
+    /** Keep the academy journal separate from generic option/post cursors. */
+    private function academy_batch(bool $dry_run, bool $rollback) {
+        $chunks = $this->manifest['chunks'];
+        $academy = array_filter($chunks, static function ($chunk) {
+            return ($chunk['pack_id'] ?? '') === 'academy-fa-v1'
+                && ($chunk['feature'] ?? '') === 'academy.core'
+                && strpos((string) ($chunk['schema'] ?? ''), 'academy_') === 0;
+        });
+        if (!$academy) {
+            return null;
+        }
+        $rest = array_diff_key($chunks, $academy);
+        $class = '\Carmilla\Core\Academy\AcademySeed';
+        $active = class_exists('\Carmilla\Core\Academy\CourseCatalogService')
+            && \Carmilla\Core\Academy\CourseCatalogService::is_enabled();
+        if (!$active || !current_user_can('manage_options')) {
+            if ($dry_run && !current_user_can('manage_options')) {
+                return null; // Existing read-only feature simulation.
+            }
+            $result = $rollback ? ['deleted' => 0, 'skipped_modified' => 0]
+                : ['create' => 0, 'update' => 0, 'skip' => count($academy), 'conflict' => 0];
+        } else {
+            require_once dirname(__DIR__) . '/Academy/AcademySeed.php';
+            $result = $class::run($academy, $dry_run, $rollback);
+        }
+        if (!$rest || is_wp_error($result) || !empty($result['conflict'])) {
+            return $result;
+        }
+        $other = clone $this;
+        foreach ($rest as $index => $item) {
+            $rest[$index]['id'] = $this->chunk_state_key($item, $index);
+            $rest[$index]['checksum'] = $item['checksum'] ?? md5(json_encode($item));
+        }
+        $other->manifest['chunks'] = array_values($rest);
+        $more = $rollback ? $other->rollback_import() : $other->process_import($dry_run);
+        if (is_wp_error($more)) {
+            return $more;
+        }
+        foreach ($more as $key => $value) {
+            $result[$key] += $value;
+        }
+        return $result;
+    }
+
     /**
      * Executes the import based on the provided JSON manifest.
      * @param bool $dry_run If true, only calculates counts without executing.
@@ -55,6 +105,11 @@ class Carmilla_Importer {
     public function process_import(bool $dry_run = false) {
         if (empty($this->manifest) || !isset($this->manifest['chunks'])) {
             return new \WP_Error('invalid_manifest', 'Manifest is missing or invalid.');
+        }
+
+        $batch = $this->academy_batch($dry_run, false);
+        if (null !== $batch) {
+            return $batch;
         }
 
         if (!$dry_run) {
@@ -315,6 +370,11 @@ class Carmilla_Importer {
     public function rollback_import() {
         if (empty($this->manifest) || !isset($this->manifest['chunks'])) {
             return new \WP_Error('invalid_manifest', 'Manifest is missing or invalid.');
+        }
+
+        $batch = $this->academy_batch(false, true);
+        if (null !== $batch) {
+            return $batch;
         }
 
         global $wpdb;

@@ -1,13 +1,14 @@
 package com.kazemieh.shop
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeViewport
 import com.kazemieh.common.PaymentEventBus
 import com.kazemieh.common.PaymentRedirectLinkParser
 import com.kazemieh.common.TokenExpiredEventBus
 import com.kazemieh.common.AuthState
+import com.kazemieh.main.component.LocalNavigationFocus
 import kotlinx.browser.window
-import org.w3c.dom.url.URLSearchParams
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collectLatest
@@ -18,8 +19,14 @@ fun main() {
     initKoin(sku = sku, apiBaseUrlOverride = apiOverride, telemetryClient = "pwa")
     handleWebDeepLink()
     handleWebLogoutPurge()
+    val reportFocus: (String, Boolean) -> Unit = { title, focused ->
+        val bridge = window.asDynamic().carmillaNavigationFocus
+        if (bridge != null) bridge(title, focused)
+    }
     ComposeViewport {
-        App()
+        CompositionLocalProvider(LocalNavigationFocus provides reportFocus) {
+            App()
+        }
     }
 }
 
@@ -28,14 +35,8 @@ private fun handleWebLogoutPurge() {
         TokenExpiredEventBus.events.collectLatest { state ->
             if (state == AuthState.Unauthenticated) {
                 try {
-                    val caches = window.asDynamic().caches
-                    if (caches != null) {
-                        caches.keys().then { keys: Array<String> ->
-                            keys.forEach { key ->
-                                caches.delete(key)
-                            }
-                        }
-                    }
+                    val worker = window.navigator.asDynamic().serviceWorker?.controller
+                    worker?.postMessage(js("({type: 'CARMILLA_LOGOUT'})"))
                 } catch (e: Exception) {
                     console.log("Failed to clear SW caches on logout: " + e.message)
                 }
@@ -45,11 +46,7 @@ private fun handleWebLogoutPurge() {
 }
 
 private fun resolveSkuAndApi(): Pair<String, String?> {
-    val params = URLSearchParams(window.location.search)
-    val queryApi = params.get("api")?.takeIf { it.isNotBlank() }
-        ?: params.get("wpApi")?.takeIf { it.isNotBlank() }
-
-    // In production, app-config.json sets window.appConfig
+    // The bootstrap validates URL overrides. A profile selector is never an API URL.
     val appConfig = window.asDynamic().appConfig
     
     val sku = if (appConfig != null) {
@@ -64,16 +61,7 @@ private fun resolveSkuAndApi(): Pair<String, String?> {
         null
     }
 
-    val isLocalhost = window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1"
-    
-    // In release, untrusted query parameter origin overrides (?api= / ?wpApi=) are completely ignored.
-    val api = if (isLocalhost) {
-        queryApi ?: configApi
-    } else {
-        configApi
-    }
-    
-    return Pair(sku, api)
+    return Pair(sku, configApi)
 }
 
 private fun handleWebDeepLink() {

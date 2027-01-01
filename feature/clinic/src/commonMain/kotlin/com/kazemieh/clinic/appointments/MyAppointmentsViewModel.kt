@@ -6,6 +6,7 @@ import com.kazemieh.common.AppResult
 import com.kazemieh.domain.clinic.Appointment
 import com.kazemieh.domain.clinic.CancelAppointmentUseCase
 import com.kazemieh.domain.clinic.GetMyAppointmentsUseCase
+import com.kazemieh.domain.clinic.JoinSessionUseCase
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,11 +24,13 @@ data class MyAppointmentsState(
 )
 
 sealed interface MyAppointmentsEffect {
+    class OpenSession(val url: String) : MyAppointmentsEffect
     data class ShowError(val message: Any) : MyAppointmentsEffect
 }
 
 class MyAppointmentsViewModel(
     private val getMyAppointmentsUseCase: GetMyAppointmentsUseCase,
+    private val joinSessionUseCase: JoinSessionUseCase,
     private val cancelAppointmentUseCase: CancelAppointmentUseCase
 ) : ViewModel() {
 
@@ -47,6 +50,23 @@ class MyAppointmentsViewModel(
                     _effect.send(MyAppointmentsEffect.ShowError(result.message))
                 }
                 else -> {}
+            }
+        }
+    }
+
+    private var joining = false
+
+    fun join(id: Long) {
+        if (joining || state.value.appointments.none { it.id == id && it.canJoin }) return
+        joining = true
+        viewModelScope.launch {
+            try {
+                when (val result = joinSessionUseCase(id)) {
+                    is AppResult.Success -> _effect.trySend(MyAppointmentsEffect.OpenSession(result.data))
+                    else -> _effect.send(MyAppointmentsEffect.ShowError("ورود به جلسه در دسترس نیست."))
+                }
+            } finally {
+                joining = false
             }
         }
     }

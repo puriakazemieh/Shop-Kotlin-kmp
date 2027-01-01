@@ -1,9 +1,10 @@
 # P04-ELEMENTOR-ADR-002 — قرارداد معماری و همگام‌سازی
 
-- Status: TODO
+- Status: DONE
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
-- Depends on: P04-ELEMENTOR-DISC-001
+- Depends on: AUDIT-WEB-DIST, P04-WPTHEME-CODE-025
+- ورودی محلی: [ماتریس Free](../evidence/P04-ELEMENTOR-DISC-001/matrix.md). موجودی Pro برای گیت نهایی لازم است.
 - منبع: [برنامه Elementor](../ELEMENTOR_INTEGRATION_PLAN_FA.md) و قرارداد فعال محصولات مستقل.
 
 ## محدوده و خروجی
@@ -21,6 +22,5 @@
 
 ## Completion record
 
-- Started / completed: — / —
-- Changed files / commands / results: —
-- Evidence / limitations / final status: — / — / TODO
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P04-ELEMENTOR-ADR-002/summary.md)
+- Final status: DONE

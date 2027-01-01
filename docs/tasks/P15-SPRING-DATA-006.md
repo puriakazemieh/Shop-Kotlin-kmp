@@ -3,13 +3,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -25,7 +25,6 @@ P15-SPRING-DATA-006
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -36,7 +35,6 @@ P15-SPRING-DATA-006
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -50,12 +48,17 @@ P15-SPRING-DATA-006
 
 - Status: TODO
 - Phase/Area/Type: P15 / SPRING / DATA
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / L
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P15-SPRING-CODE-005
+- Depends on: P15-SPRING-CODE-005, P15-SPRING-DATA-006A, P15-SPRING-DATA-006B
 - Blocks: P15-SPRING-DATA-007
 - Requirement source: Master checklist row P15-SPRING-DATA-006 و Source audit بخش SPRING
+
+## زیرکارهای آزمون
+
+- [P15-SPRING-DATA-006A](P15-SPRING-DATA-006A.md) روی پایگاه تازه Flyway و اعتبارسنجی طرح‌واره را اجرا می‌کند.
+- [P15-SPRING-DATA-006B](P15-SPRING-DATA-006B.md) ارتقا و بازگشت را روی snapshot کاملاً مصنوعی تمرین می‌کند. پذیرش snapshot مجازِ محیط هدف و تأیید مسئول داده در این کارت مادر باقی می‌ماند.
 
 ## هدف قابل اندازه‌گیری
 PostgreSQL production profile و Flyway-only migration
@@ -69,7 +72,7 @@ fresh/upgrade/rollback-plan روی snapshot
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P15-SPRING-CODE-005
+- Dependencyها: P15-SPRING-CODE-005, P15-SPRING-DATA-006A, P15-SPRING-DATA-006B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

@@ -15,6 +15,7 @@ import com.kazemieh.domain.order.GetOrderUseCase
 import com.kazemieh.domain.order.OrderRepository
 import com.kazemieh.domain.payment.GetPaymentSessionStatusUseCase
 import com.kazemieh.domain.payment.PaymentRepository
+import com.kazemieh.domain.payment.RequestPaymentUseCase
 import com.kazemieh.network.common.ApiConfig
 import com.kazemieh.network.di.networkModule
 import com.sun.net.httpserver.HttpExchange
@@ -224,4 +225,37 @@ class HostedRedirectOpaqueSessionTest {
             assertTrue("Authoritative VERIFIED session must succeed", paidState.result is AppResult.Success)
             assertEquals("Cart must be cleared once after authoritative verify", 1, cartClearCount)
         }
+    @Test
+    fun hostedRequestOnlyAcceptsSupportedProviderDestinations() = runBlocking {
+        val request = RequestPaymentUseCase(setupKoin().get())
+        val destination = java.util.concurrent.atomic.AtomicReference("")
+        val bodies = java.util.concurrent.ConcurrentLinkedQueue<String>()
+        server.createContext("/api/payment/request") { exchange ->
+            exchange.use {
+                bodies.add(it.requestMethod + ":" + it.requestBody.bufferedReader().readText())
+                val url = destination.get()
+                val bytes = """{"paymentUrl":"$url"}""".toByteArray()
+                it.responseHeaders.set("Content-Type", "application/json")
+                it.sendResponseHeaders(if (url.isEmpty()) 403 else 200, bytes.size.toLong())
+                it.responseBody.write(bytes)
+            }
+        }
+        for (host in listOf("sandbox", "payment", "www")) {
+            destination.set("https://$host.zarinpal.com/pg/StartPay/Test_123")
+            assertEquals(AppResult.Success(destination.get()), request(901))
+        }
+        for (host in listOf("payment.zarinpal.com.evil.test", "payment.zarinpal.com@evil.test", "evil.test")) {
+            destination.set("https://$host/pg/StartPay/Test_123")
+            assertTrue(request(901) is AppResult.Error)
+        }
+        for (url in listOf("", "http://payment.zarinpal.com/pg/StartPay/Test_123",
+            "https://payment.zarinpal.com/pg/StartPay/../redirect",
+            "https://payment.zarinpal.com/pg/StartPay/Test?next=evil")) {
+            destination.set(url)
+            assertTrue(request(901) is AppResult.Error)
+        }
+        assertTrue(request(0) is AppResult.Error)
+        assertEquals(10, bodies.size)
+        assertTrue(bodies.all { it.startsWith("POST:") && it.contains("901") && !it.contains("merchant", true) })
+    }
 }

@@ -1,0 +1,20 @@
+# ارزیابی خروجی بهینه اندروید
+
+۳۰ دسامبر ۲۰۲۶ · Codex · 84aa0c99 · macOS arm64، AGP 8.11.2 و Kotlin 2.3.0. در شروع minify خاموش بود و mapping وجود نداشت. فایل APK شامل baseline.prof و baseline.profm کتابخانه‌ها بود. ورودی جدید androidOptimizeRelease به صورت پیش‌فرض غیرفعال است. تنظیم true برای آزمون هم‌زمان R8 و کاهش منابع استفاده می‌شود. در بازگشت این ورودی را حذف و خروجی را بازسازی کنید.
+
+    ./gradlew --offline --max-workers=2 -I "$INIT" -Dorg.gradle.jvmargs="-Xmx4g -XX:ActiveProcessorCount=3" :composeApp:compileKotlinJvm :androidApp:assembleCarmilaRelease :androidApp:bundleCarmilaRelease -PandroidOptimizeRelease=true
+    python3 docs/evidence/P11-ANDROID-CODE-005/retain.py "$MAP" "$SIGNED_APK" "$SIGNED_AAB" "$PRIVATE_DIR"
+
+INIT همان آینه محلی کارت 003 است. برای Compose mapping فایل‌های Kotlin stdlib 2.1.21 و ASM و ASM Tree 9.7 در آینه کامل شدند. JARها با SHA-256 مخزن تطبیق دارند. APK حدود ۲۱ به ۴٫۸ مگابایت رسید. با کلید محلی دو روزه بیرون از مخزن روی کپی، apksigner برای APK و jarsigner برای AAB اجرا شد. bundletool 1.18.1 از classpath پلاگین با validate و build-apks --mode=universal و aapt2 از build-tools 36.0.0 و همان کلید اجرا شد. [APK مستقیم](shrunk.png) و [خروجی AAB](from-aab.png) روی AVD آزمایشی 37.1 با adb install -r و am start -W -n com.kazemieh.shop/com.kazemieh.shop.MainActivity هر دو Success، Status ok و پردازه زنده داشتند. صفحه برند و خطای تنظیمات سرور مشاهده شد.
+
+MAP فایل androidApp/build/outputs/mapping/carmilaRelease/mapping.txt است. PRIVATE_DIR پوشه بیرون مخزن با دسترسی 0700 است. نگهداری برای هر نسخه تا پایان پشتیبانی و رسیدگی به خطاها در محل خصوصی الزامی است. ابزار، محتویات DEX هر دو خروجی، پروفایل و mapping داخل AAB را تطبیق داد و با شناسه SHA-256 بسته، نسخه مستقل mapping را ذخیره کرد. [هش‌ها](checksums.json) مربوط به نمونه‌های امضاشده آزمایشی هستند. اجرای com.android.tools.r8.retrace.Retrace با فایل نگهداری‌شده و فریم ساختگی R7.a.&lt;init&gt;(SourceFile:1) مسیر AndroidProductConfig.kt:8 را بازیابی کرد. ابزار، مالکیت گواهی تولید را تأیید نمی‌کند.
+
+مانع واقعی انتشار بهینه [حداقل R8 برای Kotlin 2.3](https://developer.android.com/build/kotlin-support) است. نسخه 8.11.26 هنگام خواندن metadata هشدار داد. نسخه 8.13.19 یا سازگارتر لازم است. این کارت اجازه ارتقای وابستگی را نمی‌دهد. پس از ارتقای مستقل زنجیره ساخت، همین آزمایش‌ها باید بدون هشدار metadata تکرار شوند. تا آن زمان برای انتشار از خروجی این آزمایش استفاده نشود.
+
+## بازآزمایی ۱ ژانویهٔ ۲۰۲۷ با R8 8.13.19
+
+- ساخت آزمایشی روی `1b58a626` با Gradle 8.14.3، Java 21، AGP 8.11.2 و Kotlin 2.3.0 انجام شد. مطابق [جدول رسمی سازگاری Kotlin](https://developer.android.com/build/kotlin-support) و [روش جایگزینی R8](https://r8.googlesource.com/r8/+/8420500147f6d46916966f141d4a30b49593b497)، فقط مقدار `androidOptimizeRelease=true` نسخهٔ 8.13.19 را روی classpath افزونه انتخاب می‌کند. SHA-256 خود JAR و POM ثبت شده است. برای بازگشت، تنظیم opt-in را از فرمان ساخت حذف کنید.
+- فرمان ساخت مندرج در بالای همین گزارش موفق شد و `minifyCarmilaReleaseWithR8` واقعاً اجرا شد. بعد از حذف مسیر آینه از تنظیمات آزمایشی و تزریق Google Maven cache از Gradle init خارج مخزن، ساخت APK و AAB دوباره با تنظیمات نهایی و خروجی صفر انجام شد. dependency verification فعال بود. marker در mapping نسخهٔ 8.13.19 را نشان داد و هشدار ناسازگاری metadata قبلی در ساخت دیده نشد.
+- APK و AAB با کلید موقت دو روزه امضا شدند. Bundletool 1.18.1 پس از `validate` از AAB فایل universal APK را ساخت. روی AVD خواندنی Pixel_10a با Android 17، fingerprint برابر `google/sdk_gphone16k_arm64/emu64a16k:17/CP31.260623.009/15923651:user/dev-keys`، هر دو مسیر با `adb install -r` و `am start -W` موفق شدند. هر دو اجرا صفحهٔ [برند و وضعیت امن شبکه](r8-81319-install.png) را نشان دادند و پردازه بعد از پنج ثانیه فعال بود.
+- `retain.py` امضاها، برابری DEXها، برابری mapping در AAB و فایل نگهداری‌شده، و وجود `baseline.prof` و `baseline.profm` را تأیید کرد. [هش بسته‌های آزمایشی](r8-81319-checksums.json). Retrace روی فریم مصنوعی `sg.a.<init>(SourceFile:1)` فایل `AndroidProductConfig.kt:8` را بازیابی کرد.
+- این آزمون پذیرش فنی ساخت و نصب را می‌بندد. راستی‌آزمایی کلید انتشار، سرور استیج و گیت عرضه در کارت‌های جداگانه است.

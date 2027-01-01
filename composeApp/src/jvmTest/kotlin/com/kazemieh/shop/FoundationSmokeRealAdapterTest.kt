@@ -352,6 +352,7 @@ class FoundationSmokeRealAdapterTest {
                     "availableQty": ${item.availableQty},
                     "savedForLater": false,
                     "active": true,
+                    ${if (item.qty == 2) "\"itemKind\": \"physical\"," else ""}
                     "lineTotal": ${item.price * item.qty}
                 }
                 """.trimIndent()
@@ -534,6 +535,7 @@ class FoundationSmokeRealAdapterTest {
             assertTrue(addResult is AppResult.Success)
             val cartAfterAdd = getCartUseCase.getLatestCart()
             assertEquals(2, cartAfterAdd.totalQty)
+            assertEquals("physical", cartAfterAdd.items.single().itemKind)
             assertEquals(400000.0, cartAfterAdd.subtotal, 0.01)
 
             // 3. Update quantity (qty = 3) via real HTTP PATCH /api/cart/items/1
@@ -541,6 +543,7 @@ class FoundationSmokeRealAdapterTest {
             assertTrue(updateResult is AppResult.Success)
             val cartAfterUpdate = getCartUseCase.getLatestCart()
             assertEquals(3, cartAfterUpdate.totalQty)
+            assertTrue(cartAfterUpdate.items.single().itemKind == null)
             assertEquals(600000.0, cartAfterUpdate.total, 0.01)
 
             // 4. Checkout route

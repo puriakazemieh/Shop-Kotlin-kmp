@@ -32,3 +32,19 @@ Not required for this fixture-only automated test task. The future manual PWA ta
 - The source currently declares security policies as HTML metadata. This task prevents regressions in those source declarations, but a production host must independently emit and validate response headers during release QA.
 - No staging/production environment identity was supplied, so these tests intentionally do not claim real-environment coverage.
 - Roll back by reverting this task's commit. No database, customer data, server configuration, or production state changed.
+
+## ۲۰۲۶-۱۲-۳۰ · Chrome / macOS · 97124518
+
+کنترل CSP و Referrer-Policy و دو هشدار FCP/LCP. با تأخیر شبکهٔ ۳ ثانیه و ورودی مصنوعی، ۳۰۰۰ بدون هشدار و ۳۰۰۱ با هشدار بود. اندازه‌گیری زمان واقعی برنامهٔ کامل انجام نشده است.
+
+
+    E2E_BROWSER_CHANNEL=chrome node_modules/.bin/playwright test security-performance --config=playwright.config.cjs --project=fake-desktop --project=fake-mobile --workers=2
+
+  ✓  1 [fake-desktop] › security-performance.spec.cjs:18:1 › serves the configured CSP and Referrer-Policy (1.1s)
+  ✓  3 [fake-mobile] › security-performance.spec.cjs:18:1 › serves the configured CSP and Referrer-Policy (1.5s)
+  ✓  2 [fake-desktop] › security-performance.spec.cjs:27:1 › reports FCP and LCP entries above the 3000ms budget on a throttled connection (10.6s)
+  ✓  4 [fake-mobile] › security-performance.spec.cjs:27:1 › reports FCP and LCP entries above the 3000ms budget on a throttled connection (10.4s)
+
+  4 passed (16.2s)
+  4 passed (17.7s)
+محیط محلی با دادهٔ مصنوعی و worker تولیدشده در generatePwaFiles. این اجرا گیت انتشار نیست.

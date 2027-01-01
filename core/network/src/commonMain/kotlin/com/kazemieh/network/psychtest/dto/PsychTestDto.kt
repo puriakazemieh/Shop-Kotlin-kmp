@@ -52,8 +52,13 @@ data class PsychTestDetailResponse(
     val resultMode: String,
     val questions: List<TestQuestionResponse>,
     val owned: Boolean,
-    val productId: Long? = null
+    val productId: Long? = null,
+    val draftAnswers: Map<Int, Int>? = null,
+    val attemptStatus: String? = null
 )
+
+@Serializable
+data class DraftReceipt(val saved: Boolean)
 
 @Serializable
 data class UserPsychTestResponse(

@@ -12,8 +12,8 @@
 - Priority/Risk/Size: P0 / HIGH / M
 - Owner: HUMAN
 - Completion authority: مطابق نوع خروجی؛ UI/network/migration با تأیید انسانی
-- Depends on: P12-QA-AUTO-016, P12-BUILDER-CODE-021
-- Blocks: P12-SECURITY-SEC-017
+- Depends on: P12-QA-AUTO-016, P12-BUILDER-CODE-021, P12-BUILDER-DATA-002, P12-BUILDER-CODE-003, P12-BUILDER-CODE-004, P12-BUILDER-OPS-006, P12-BUILDER-CODE-008, P12-BUILDER-CODE-020, P11-ANDROID-GATE-021, P12-BUILDER-CODE-012
+- Blocks: P12-BUILDER-GATE-019
 - Requirement source: درخواست مالک محصول 2026-09-06، ADR-006 و `docs/INDEPENDENT_PRODUCTS_SPEC_FA.md`
 - Planned at: `6499f9b0`؛ قبل از اجرا drift و تغییرات کاربر را بررسی کن.
 
@@ -28,7 +28,6 @@
 - `docs/evidence/P12-QA-MANUAL-022/**`
 - `docs/tasks/P12-QA-MANUAL-022.md`
 - `docs/tasks.md`
-- `docs/MASTER_IMPLEMENTATION_CHECKLIST_FA.md`
 
 - مستندات قرارداد مرتبط و `docs/evidence/P12-QA-MANUAL-022/**`؛ row/card/checklist همین Task.
 

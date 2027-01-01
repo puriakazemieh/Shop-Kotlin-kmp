@@ -34,6 +34,7 @@ $orig_features = get_option( 'cb_manifest_features', null );
 update_option( 'cb_manifest_features', array(
 	'theme.base'   => true,
 	'academy.core' => true,
+	'academy.courses' => true,
 ) );
 Carmilla_Kernel::resolve_features();
 
@@ -71,11 +72,13 @@ try {
 	) );
 	assert_027b( is_array( $upsert ) && ! empty( $upsert['ok'] ), 'Admin upserted course quiz' );
 
+	\Carmilla\Core\Academy\CourseEnrollmentService::enroll( $cid, $user_id );
+
 	// 2. Get quiz does NOT leak correct answer flags
 	wp_set_current_user( $user_id );
 	$quiz = CourseQuizService::get_course_quiz( $cid, $user_id );
 	assert_027b( is_array( $quiz ) && 2 === count( $quiz['questions'] ), 'get_course_quiz returns 2 questions' );
-	assert_027b( null === $quiz['questions'][0]['options'][1]['correct'], 'get_course_quiz does NOT leak correct answer flag' );
+	assert_027b( ! array_key_exists( 'correct', $quiz['questions'][0]['options'][1] ), 'get_course_quiz does NOT leak correct answer flag' );
 
 	// 3. Submit passing answers -> issues certificate
 	$sub1 = CourseQuizService::submit_course_quiz( $cid, $user_id, array( '0' => 1, '1' => 0 ) );

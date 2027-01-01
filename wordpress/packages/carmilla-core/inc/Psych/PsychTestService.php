@@ -5,6 +5,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Carmilla\Core\Clinic\ClinicalList;
+
+require_once __DIR__ . '/../Clinic/ClinicalList.php';
+require_once __DIR__ . '/QuestionnaireRegistry.php';
+require_once __DIR__ . '/QuestionnaireForm.php';
+
 if ( ! class_exists( __NAMESPACE__ . '\PsychTestService', false ) ) {
 
 /**
@@ -132,7 +138,7 @@ class PsychTestService {
 	public static function max_score( array $questions ): int {
 		$max = 0;
 		foreach ( $questions as $q ) {
-			$best = 0;
+			$best = (int) ( $q['options'][0]['score'] ?? 0 );
 			foreach ( $q['options'] as $o ) {
 				$best = max( $best, (int) $o['score'] );
 			}
@@ -220,8 +226,12 @@ class PsychTestService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function public_questions( int $test_id ): array {
+		return self::redact_questions( self::questions( $test_id ) );
+	}
+
+	private static function redact_questions( array $questions ): array {
 		$out = [];
-		foreach ( self::questions( $test_id ) as $q ) {
+		foreach ( $questions as $q ) {
 			$opts = [];
 			foreach ( $q['options'] as $o ) {
 				$opts[] = [ 'text' => $o['text'], 'score' => null ];
@@ -276,15 +286,15 @@ class PsychTestService {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function raw_attempts( int $uid ): array {
-		$v = get_user_meta( $uid, 'cb_psych_attempts', true );
-		return is_array( $v ) ? array_values( $v ) : [];
+		return ( new ClinicalList( $uid, 'cb_psych_attempts' ) )->rows() ?? [];
 	}
 
 	/**
 	 * @param array<int, array<string, mixed>> $list
 	 */
-	private static function save_attempts( int $uid, array $list ): void {
-		update_user_meta( $uid, 'cb_psych_attempts', array_values( $list ) );
+	private static function save_attempts( int $uid, array $list, array $before ): bool {
+		$store = new ClinicalList( $uid, 'cb_psych_attempts' );
+		return $before === $store->rows() && $store->save( $list );
 	}
 
 	private static function next_attempt_id( int $uid ): int {
@@ -298,17 +308,30 @@ class PsychTestService {
 	 *
 	 * @return array<int, array<string, mixed>>
 	 */
-	public static function my_tests( int $uid ): array {
+	public static function my_tests( int $uid, int $only = 0 ): array {
 		if ( $uid < 1 ) {
 			return [];
 		}
-		$attempts = self::raw_attempts( $uid );
-		$posts    = get_posts( [ 'post_type' => 'cb_psychtest', 'post_status' => 'publish', 'numberposts' => 100 ] );
+		$attempts = ( new ClinicalList( $uid, 'cb_psych_attempts' ) )->rows();
+		if ( null === $attempts ) {
+			return [];
+		}
+		$original = $attempts;
+		$args = [ 'post_type' => 'cb_psychtest', 'post_status' => 'publish', 'numberposts' => 100 ];
+		if ( $only > 0 ) {
+			$args['include'] = [ $only ];
+		}
+		$posts = get_posts( $args );
 		$known    = array_map( static function ( $a ) { return (int) ( $a['testId'] ?? 0 ); }, $attempts );
 		foreach ( $posts as $t ) {
 			$id = (int) $t->ID;
 			if ( self::is_owned( $id, $uid ) && ! in_array( $id, $known, true ) ) {
+				$version = QuestionnaireRegistry::freeze( $id );
+				if ( null === $version ) {
+					continue;
+				}
 				$attempts[] = [
+					'questionnaireVersion' => $version,
 					'id'             => self::next_attempt_id( $uid ),
 					'testId'         => $id,
 					'testTitle'      => get_the_title( $t ),
@@ -320,7 +343,11 @@ class PsychTestService {
 				];
 			}
 		}
-		self::save_attempts( $uid, $attempts );
+		if ( count( $known ) !== count( $attempts ) ) {
+			if ( ! self::save_attempts( $uid, $attempts, $original ) ) {
+				return [];
+			}
+		}
 		return array_map( [ self::class, 'attempt_dto' ], $attempts );
 	}
 
@@ -339,7 +366,18 @@ class PsychTestService {
 				if ( ! $t || 'cb_psychtest' !== $t->post_type ) {
 					return new \WP_Error( 'NOT_FOUND', 'تست یافت نشد', [ 'status' => 404 ] );
 				}
-				return self::detail_dto( $t, $uid );
+				$snapshot = QuestionnaireRegistry::read( $a );
+				if ( ! $snapshot || 'publish' !== $t->post_status || ! self::is_owned( $t->ID, $uid ) ) {
+					return new \WP_Error( 'UNAVAILABLE', 'نسخه در دسترس نیست.', [ 'status' => 409 ] );
+				}
+				$dto = self::detail_dto( $t, $uid );
+				$dto['title'] = $snapshot['title'];
+				$dto['resultMode'] = $snapshot['mode'];
+				$dto['questionnaireVersion'] = $snapshot['version'];
+				$dto['questions'] = self::redact_questions( $snapshot['questions'] );
+				$dto['draftAnswers'] = (object) ( $a['draftAnswers'] ?? [] );
+				$dto['attemptStatus'] = $a['status'] ?? 'UNKNOWN';
+				return $dto;
 			}
 		}
 		return new \WP_Error( 'NOT_FOUND', 'آزمون یافت نشد', [ 'status' => 404 ] );
@@ -360,6 +398,40 @@ class PsychTestService {
 			}
 		}
 		return new \WP_Error( 'NOT_FOUND', 'نتیجه آزمون یافت نشد', [ 'status' => 404 ] );
+	}
+
+	private static function valid_choices( array $questions, array $answers, bool $partial ): bool {
+		if ( ! $questions || ( ! $partial && count( $questions ) !== count( $answers ) ) ) {
+			return false;
+		}
+		foreach ( $answers as $index => $choice ) {
+			if ( ! is_int( $index ) || ! is_int( $choice ) || ! isset( $questions[ $index ]['options'][ $choice ] ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	public static function save_draft( int $attempt_id, int $uid, array $answers ) {
+		$detail = self::attempt_questions( $attempt_id, $uid );
+		if ( is_wp_error( $detail ) ) {
+			return $detail;
+		}
+		if ( ! self::valid_choices( $detail['questions'], $answers, true ) ) {
+			return new \WP_Error( 'INVALID_CHOICES', 'گزینه نامعتبر است.', [ 'status' => 422 ] );
+		}
+		$before = self::raw_attempts( $uid );
+		foreach ( $before as $index => $row ) {
+			if ( (int) $row['id'] !== $attempt_id || 'IN_PROGRESS' !== $row['status'] ) {
+				continue;
+			}
+			$after = $before;
+			$after[ $index ]['draftAnswers'] = $answers;
+			if ( $before === $after || self::save_attempts( $uid, $after, $before ) ) {
+				return [ 'saved' => true ];
+			}
+		}
+		return new \WP_Error( 'CONFLICT', 'وضعیت آزمون تغییر کرده است.', [ 'status' => 409 ] );
 	}
 
 	/**
@@ -385,20 +457,35 @@ class PsychTestService {
 		}
 
 		$test_id   = (int) $attempts[ $idx ]['testId'];
-		$questions = self::questions( $test_id );
+		$snapshot = QuestionnaireRegistry::read( $attempts[ $idx ] );
+		if ( ! $snapshot || 'cb_psychtest' !== get_post_type( $test_id ) || 'publish' !== get_post_status( $test_id )
+			|| ! self::is_owned( $test_id, $uid ) ) {
+			return new \WP_Error( 'UNAVAILABLE', 'نسخه در دسترس نیست.', [ 'status' => 409 ] );
+		}
+		$questions = $snapshot['questions'];
+		if ( 'IN_PROGRESS' !== ( $attempts[ $idx ]['status'] ?? '' ) ) {
+			return new \WP_Error( 'ALREADY_SUBMITTED', 'پاسخ قبلاً ثبت شده است.', [ 'status' => 409 ] );
+		}
+		if ( ! self::valid_choices( $questions, $answers, false ) ) {
+			return new \WP_Error( 'INVALID_CHOICES', 'برای هر پرسش یک گزینه معتبر انتخاب کنید.', [ 'status' => 422 ] );
+		}
+		$before = $attempts;
+		unset( $attempts[ $idx ]['draftAnswers'] );
 		$score     = self::score_answers( $questions, $answers );
-		$mode      = self::result_mode( $test_id );
+		$mode      = $snapshot['mode'];
 
 		if ( 'AUTO' === $mode ) {
 			$attempts[ $idx ]['status']         = 'COMPLETED';
-			$attempts[ $idx ]['interpretation'] = self::interpret( self::ranges( $test_id ), $score );
+			$attempts[ $idx ]['interpretation'] = self::interpret( $snapshot['ranges'], $score );
 		} else {
 			$attempts[ $idx ]['status']         = 'AWAITING_INTERPRETATION';
 			$attempts[ $idx ]['interpretation'] = null;
 		}
 		$attempts[ $idx ]['completedAt'] = gmdate( 'c' );
 		$attempts[ $idx ]['totalScore']  = $score;
-		self::save_attempts( $uid, $attempts );
+		if ( ! self::save_attempts( $uid, $attempts, $before ) ) {
+			return new \WP_Error( 'CONFLICT', 'وضعیت آزمون تغییر کرده است.', [ 'status' => 409 ] );
+		}
 
 		return self::attempt_dto( $attempts[ $idx ] );
 	}
@@ -425,16 +512,25 @@ class PsychTestService {
 			return new \WP_Error( 'FORBIDDEN', 'ابتدا این تست را خریداری کنید', [ 'status' => 403 ] );
 		}
 
-		$attempts = self::raw_attempts( $uid );
+		$attempts = ( new ClinicalList( $uid, 'cb_psych_attempts' ) )->rows();
+		if ( null === $attempts ) {
+			return new \WP_Error( 'CLINIC_STORAGE_UNAVAILABLE', 'پرونده در دسترس نیست.', [ 'status' => 503 ] );
+		}
+		$original = $attempts;
 		$idx      = null;
 		foreach ( $attempts as $i => $a ) {
-			if ( (int) ( $a['testId'] ?? 0 ) === $test_id ) {
+			if ( (int) ( $a['testId'] ?? 0 ) === $test_id && 'IN_PROGRESS' === ( $a['status'] ?? '' ) ) {
 				$idx = $i;
 				break;
 			}
 		}
 		if ( null === $idx ) {
+			$version = QuestionnaireRegistry::freeze( $test_id );
+			if ( null === $version ) {
+				return new \WP_Error( 'UNAVAILABLE', 'نسخه در دسترس نیست.', [ 'status' => 409 ] );
+			}
 			$attempts[] = [
+				'questionnaireVersion' => $version,
 				'id'             => self::next_attempt_id( $uid ),
 				'testId'         => $test_id,
 				'testTitle'      => get_the_title( $t ),
@@ -444,15 +540,21 @@ class PsychTestService {
 				'interpretation' => null,
 				'completedAt'    => null,
 			];
-			self::save_attempts( $uid, $attempts );
+			if ( ! self::save_attempts( $uid, $attempts, $original ) ) {
+				return new \WP_Error( 'CONFLICT', 'وضعیت آزمون تغییر کرده است.', [ 'status' => 409 ] );
+			}
 		}
 		$attempt_id = (int) ( $attempts[ $idx ?? ( count( $attempts ) - 1 ) ]['id'] );
 		$dto        = self::submit_attempt( $attempt_id, $uid, $answers );
 		if ( is_wp_error( $dto ) ) {
 			return $dto;
 		}
+		if ( null === $dto['totalScore'] ) {
+			return $dto;
+		}
 		$dto['score']    = $dto['totalScore'];
-		$dto['maxScore'] = self::max_score( self::questions( $test_id ) );
+		$snapshot = QuestionnaireRegistry::read( $attempts[ $idx ?? ( count( $attempts ) - 1 ) ] );
+		$dto['maxScore'] = self::max_score( $snapshot['questions'] );
 		return $dto;
 	}
 
@@ -514,58 +616,86 @@ class PsychTestService {
 	/**
 	 * @return array<int, array<string, mixed>>
 	 */
+	public static function can_review(): bool {
+		return current_user_can( 'manage_options' ) || current_user_can( 'carmilla_edit_appointments' );
+	}
+
+	private static function review_owners( int $attempt_id = 0 ): array {
+		$prefix = '_carmilla_psych_reviewer_' . get_current_blog_id() . '_';
+		return get_users( [
+			'number' => $attempt_id ? 2 : 500,
+			'meta_query' => [
+				[
+					'key' => $attempt_id ? $prefix . $attempt_id : $prefix,
+					'compare_key' => $attempt_id ? '=' : 'LIKE',
+					'value' => get_current_user_id(),
+				],
+			],
+		] );
+	}
+
 	public static function pending_interpretations(): array {
-		$users = get_users( [ 'meta_key' => 'cb_psych_attempts', 'number' => 500 ] );
-		$out   = [];
-		foreach ( $users as $u ) {
-			foreach ( self::raw_attempts( (int) $u->ID ) as $a ) {
-				if ( ( $a['status'] ?? '' ) === 'AWAITING_INTERPRETATION' ) {
-					$a['userId']   = (int) $u->ID;
-					$a['userName'] = $u->display_name;
-					$out[]         = $a;
+		$out = [];
+		if ( ! self::can_review() ) {
+			return [];
+		}
+		foreach ( self::review_owners() as $user ) {
+			foreach ( self::raw_attempts( (int) $user->ID ) as $row ) {
+				if ( self::assigned( (int) $user->ID, $row ) ) {
+					$out[] = self::attempt_dto( $row ) + [ 'userId' => (int) $user->ID, 'userName' => $user->display_name ];
+					$out[ count( $out ) - 1 ]['totalScore'] = $row['totalScore'] ?? null;
 				}
 			}
 		}
 		return $out;
 	}
 
-	/**
-	 * @return true|\WP_Error
-	 */
-	public static function interpret_attempt( int $attempt_id, string $text ) {
-		$text     = sanitize_textarea_field( $text );
-		$owner_id = class_exists( '\Carmilla\Core\Admin\AdminItemOwnershipIndex' )
-			? \Carmilla\Core\Admin\AdminItemOwnershipIndex::resolve_owner(
-				\Carmilla\Core\Admin\AdminItemOwnershipIndex::TYPE_PSYCH_ATTEMPT,
-				$attempt_id,
-				true
-			)
-			: null;
+	private static function assigned( int $owner, array $row ): bool {
+		$id = (int) ( $row['id'] ?? 0 );
+		$viewer = get_current_user_id();
+		return $viewer > 0 && $viewer !== $owner && $id > 0
+			&& 'AWAITING_INTERPRETATION' === ( $row['status'] ?? '' )
+			&& 'COUNSELOR' === ( $row['resultMode'] ?? '' )
+			&& $viewer === (int) get_user_meta( $owner, '_carmilla_psych_reviewer_' . get_current_blog_id() . '_' . $id, true )
+			&& null !== QuestionnaireRegistry::read( $row );
+	}
 
-		if ( null !== $owner_id ) {
-			$list    = self::raw_attempts( $owner_id );
-			$changed = false;
-			foreach ( $list as &$a ) {
-				if ( (int) ( $a['id'] ?? 0 ) === $attempt_id ) {
-					$a['interpretation'] = $text;
-					$a['status']         = 'COMPLETED';
-					$changed             = true;
-				}
+	public static function interpret_attempt( int $attempt_id, string $text ) {
+		$text = sanitize_textarea_field( $text );
+		$missing = new \WP_Error( 'NOT_FOUND', 'آزمون یافت نشد', [ 'status' => 404 ] );
+		if ( ! self::can_review() || '' === $text || $attempt_id < 1 ) {
+			return $missing;
+		}
+		// Legacy attempt numbers are per user. Never select an arbitrary owner on collision.
+		$owners = self::review_owners( $attempt_id );
+		if ( count( $owners ) !== 1 ) {
+			return $missing;
+		}
+		$owner = (int) $owners[0]->ID;
+		$rows = self::raw_attempts( $owner );
+		foreach ( $rows as $index => $row ) {
+			if ( (int) $row['id'] !== $attempt_id || ! self::assigned( $owner, $row ) ) {
+				continue;
 			}
-			unset( $a );
-			if ( $changed ) {
-				self::save_attempts( $owner_id, $list );
+			$next = $rows;
+			$next[ $index ]['interpretation'] = $text;
+			$next[ $index ]['reviewedBy'] = get_current_user_id();
+			$next[ $index ]['status'] = 'COMPLETED';
+			if ( self::save_attempts( $owner, $next, $rows ) ) {
+				delete_user_meta( $owner, '_carmilla_psych_reviewer_' . get_current_blog_id() . '_' . $attempt_id, get_current_user_id() );
 				return true;
 			}
 		}
-
-		return new \WP_Error( 'NOT_FOUND', 'آزمون یافت نشد', [ 'status' => 404 ] );
+		return $missing;
 	}
 
 	/**
 	 * @param array<string, mixed> $b
 	 */
 	private static function apply_test_meta( int $id, array $b ): void {
+		if ( array_key_exists( 'registry', $b ) ) {
+			QuestionnaireRegistry::configure( $id, $b['registry'] );
+		}
 		if ( isset( $b['resultMode'] ) ) {
 			update_post_meta( $id, 'cb_result_mode', strtoupper( (string) $b['resultMode'] ) === 'COUNSELOR' ? 'COUNSELOR' : 'AUTO' );
 		}
@@ -636,14 +766,17 @@ class PsychTestService {
 	 * @return array<string, mixed>
 	 */
 	private static function attempt_dto( array $a ): array {
+		$released = 'COMPLETED' === ( $a['status'] ?? '' )
+			&& ( 'AUTO' === ( $a['resultMode'] ?? '' ) || ! empty( $a['reviewedBy'] ) );
 		return [
+			'questionnaireVersion' => $a['questionnaireVersion'] ?? null,
 			'id'             => (int) ( $a['id'] ?? 0 ),
 			'testId'         => (int) ( $a['testId'] ?? 0 ),
 			'testTitle'      => (string) ( $a['testTitle'] ?? '' ),
 			'status'         => (string) ( $a['status'] ?? 'IN_PROGRESS' ),
 			'resultMode'     => (string) ( $a['resultMode'] ?? 'AUTO' ),
-			'totalScore'     => $a['totalScore'] ?? null,
-			'interpretation' => $a['interpretation'] ?? null,
+			'totalScore'     => $released ? ( $a['totalScore'] ?? null ) : null,
+			'interpretation' => $released ? ( $a['interpretation'] ?? null ) : null,
 			'completedAt'    => $a['completedAt'] ?? null,
 		];
 	}

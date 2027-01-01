@@ -30,15 +30,7 @@ add_action( 'elementor/theme/register_locations', function ( $manager ) {
 } );
 
 /* Everything below needs Elementor core. */
-add_action( 'elementor/init', function () {
-
-	// ---- widget category -------------------------------------------------
-	add_action( 'elementor/elements/categories_registered', function ( $manager ) {
-		$manager->add_category( 'carmilla', array(
-			'title' => __( 'کارمیلا', 'carmilla' ),
-			'icon'  => 'fa fa-star',
-		) );
-	} );
+add_action( 'carmilla/elementor/ready', function () {
 
 	// ---- widgets ---------------------------------------------------------
 	add_action( 'elementor/widgets/register', function ( $manager ) {
@@ -55,16 +47,26 @@ add_action( 'elementor/init', function () {
 
 		$manager->register( new \Carmilla_El_Hero() );
 		$manager->register( new \Carmilla_El_Button() );
-		if ( class_exists( 'WooCommerce' ) ) {
+		if ( class_exists( 'WooCommerce' ) && Carmilla_Kernel::is_feature_active( 'commerce.core' ) ) {
 			$manager->register( new \Carmilla_El_Products() );
 			$manager->register( new \Carmilla_El_Deals() );
 			$manager->register( new \Carmilla_El_Categories() );
 		}
-		$manager->register( new \Carmilla_El_Courses() );
-		$manager->register( new \Carmilla_El_Therapists() );
-		$manager->register( new \Carmilla_El_Psychtests() );
-		$manager->register( new \Carmilla_El_Posts() );
-		$manager->register( new \Carmilla_El_Stories() );
+		if ( Carmilla_Kernel::is_feature_active( 'academy.courses' ) ) {
+			$manager->register( new \Carmilla_El_Courses() );
+		}
+		if ( Carmilla_Kernel::is_feature_active( 'clinic.therapists' ) ) {
+			$manager->register( new \Carmilla_El_Therapists() );
+		}
+		if ( Carmilla_Kernel::is_feature_active( 'psych.tests' ) ) {
+			$manager->register( new \Carmilla_El_Psychtests() );
+		}
+		if ( Carmilla_Kernel::is_feature_active( 'content.core' ) ) {
+			$manager->register( new \Carmilla_El_Posts() );
+		}
+		if ( Carmilla_Kernel::is_feature_active( 'content.stories' ) ) {
+			$manager->register( new \Carmilla_El_Stories() );
+		}
 	} );
 
 	// ---- theme tokens inside the editor & preview ------------------------
@@ -84,7 +86,7 @@ add_action( 'elementor/init', function () {
  * version, and again whenever the customizer brand colors are saved.
  */
 function carmilla_elementor_sync_defaults() {
-	if ( ! class_exists( '\Elementor\Plugin' ) ) {
+	if ( ! did_action( 'carmilla/elementor/ready' ) ) {
 		return;
 	}
 	// Inherit theme fonts/colors (only set when the site owner hasn't chosen).
@@ -120,7 +122,7 @@ function carmilla_elementor_sync_defaults() {
 
 add_action( 'admin_init', function () {
 	$flag = 'carmilla_elementor_synced_' . wp_get_theme()->get( 'Version' );
-	if ( get_option( $flag ) ) {
+	if ( ! did_action( 'carmilla/elementor/ready' ) || get_option( $flag ) ) {
 		return;
 	}
 	carmilla_elementor_sync_defaults();

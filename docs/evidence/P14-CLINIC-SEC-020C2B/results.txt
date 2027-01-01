@@ -1,0 +1,4 @@
+plugin
+14 HTTP checks OK
+both
+14 HTTP checks OK

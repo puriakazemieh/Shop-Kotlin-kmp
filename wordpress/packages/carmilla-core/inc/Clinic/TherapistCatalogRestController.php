@@ -68,20 +68,20 @@ class TherapistCatalogRestController {
 		] );
 	}
 
-	public static function list_therapists(): \WP_REST_Response {
-		return new \WP_REST_Response( TherapistCatalogService::list_therapists( false ), 200 );
+	public static function list_therapists( \WP_REST_Request $request ): \WP_REST_Response {
+		return self::to_response( TherapistCatalogService::list_therapists( false, true ), 200, (string) $request->get_route() );
 	}
 
-	public static function admin_list_therapists(): \WP_REST_Response {
-		return new \WP_REST_Response( TherapistCatalogService::list_therapists( true ), 200 );
+	public static function admin_list_therapists( \WP_REST_Request $request ): \WP_REST_Response {
+		return self::to_response( TherapistCatalogService::list_therapists( true, true ), 200, (string) $request->get_route() );
 	}
 
 	public static function therapist_detail( \WP_REST_Request $request ) {
-		return self::to_response( TherapistCatalogService::get_therapist_detail( (string) $request['slug'], [ 'publish' ] ), 200, (string) $request->get_route() );
+		return self::to_response( TherapistCatalogService::get_therapist_detail( (string) $request['slug'], [ 'publish' ], true ), 200, (string) $request->get_route() );
 	}
 
 	public static function admin_therapist_detail( \WP_REST_Request $request ) {
-		return self::to_response( TherapistCatalogService::get_therapist_detail( (int) $request['id'], [ 'publish', 'draft', 'pending', 'private' ] ), 200, (string) $request->get_route() );
+		return self::to_response( TherapistCatalogService::get_therapist_detail( (int) $request['id'], [ 'publish', 'draft', 'pending', 'private' ], true ), 200, (string) $request->get_route() );
 	}
 
 	public static function create_therapist( \WP_REST_Request $request ) {
@@ -98,7 +98,7 @@ class TherapistCatalogRestController {
 	}
 
 	public static function therapist_slots( \WP_REST_Request $request ) {
-		return new \WP_REST_Response( TherapistCatalogService::slot_dtos( (int) $request['id'] ), 200 );
+		return self::to_response( TherapistCatalogService::slot_dtos( (int) $request['id'], true ), 200, (string) $request->get_route() );
 	}
 
 	public static function add_slot( \WP_REST_Request $request ) {

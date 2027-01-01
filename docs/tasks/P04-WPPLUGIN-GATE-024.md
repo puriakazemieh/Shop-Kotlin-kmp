@@ -5,16 +5,16 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 Repository: D:\Android\AndroidStudioProjects\kmp-shop
-Master checklist: D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+Master checklist: docs/tasks.md#acceptance
 Source audit: D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
 Task ID: P04-WPPLUGIN-GATE-024
 
 قبل از تغییر AGENTS.md،Task و dependencyها را بخوان؛git status و baseline evidence را ثبت کن.
 فقط Gate را ارزیابی کن؛کد،dependency،contract،production و داده واقعی را تغییر نده.
 هر معیار فاقد Evidence برابر FAIL/NOT_EVALUATED است؛تست دستی اجرا‌نشده را تیک نزن.
-بدون authority انسانی DONE نکن و به Task بعدی نرو.
+بدون authority انسانی DONE نکن.
 پاسخ نهایی: Outcome،Evidence reviewed،Manual QA،Acceptance،Checklist change،Risks و Rollback.
 ```
 

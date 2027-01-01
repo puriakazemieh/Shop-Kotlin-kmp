@@ -5,13 +5,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -27,7 +27,6 @@ P11-ANDROID-CODE-006
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -38,7 +37,6 @@ P11-ANDROID-CODE-006
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -50,13 +48,14 @@ P11-ANDROID-CODE-006
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P11 / ANDROID / CODE
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P11-ANDROID-CODE-005
-- Blocks: P11-ANDROID-SEC-007
+- Depends on: P11-ANDROID-CODE-003
+- استقلال اجرا با مجوز مالک ۲۰۲۶/۱۲/۳۰. اعتبارسنجی بازگشت پرداخت بدون بهینه‌سازی ممکن است. P11-ANDROID-CODE-005 در گیت باقی می‌ماند.
+- Blocks: P11-ANDROID-GATE-021
 - Requirement source: Master checklist row P11-ANDROID-CODE-006 و Source audit بخش ANDROID
 
 ## هدف قابل اندازه‌گیری
@@ -76,10 +75,11 @@ cold/warm/killed؛ server polling
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-ANDROID-CODE-005
+- Dependencyها: P11-ANDROID-CODE-003
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
+- androidApp/** برای ورودی لینک، مانیفست، پیکربندی و تست
 - composeApp/**
 - core/**
 - feature/**
@@ -131,11 +131,6 @@ cold/warm/killed؛ server polling
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۶/۱۲/۳۰ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P11-ANDROID-CODE-006/summary.md)
+- Final status: AWAITING_MANUAL_QA

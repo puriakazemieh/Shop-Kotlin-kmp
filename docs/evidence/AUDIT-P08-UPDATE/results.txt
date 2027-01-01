@@ -1,0 +1,6 @@
+wp v13 PASS prompts 0 reloads 0
+wp v13-qa PASS prompts 1 reloads 1
+wp v13 PASS prompts 2 reloads 2
+spring v9 PASS prompts 0 reloads 0
+spring v9-qa PASS prompts 1 reloads 1
+spring v9 PASS prompts 2 reloads 2

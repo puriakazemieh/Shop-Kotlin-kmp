@@ -81,7 +81,7 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 - بازگشت: diff محدود همین کارت یا artifact قبلی سازگار؛ پیش از migration snapshot و forward-fix؛ rollback هرگز حذف اطلاعات یا downgrade ناسازگار schema نباشد.
 - نگه‌داری: تغییر بعدی SKU/feature/host/target باید fixture و ماتریس همین قرارداد را به‌روز کند.
 
-## Completion record
+## Completion record (historical)
 
 - Started at: 2026-11-29T16:10:34+03:30
 - Completed at: 2026-11-29T16:14:55+03:30
@@ -93,3 +93,9 @@ Expected: فرمان‌های مربوط exit 0 و گزارش رفتار معی�
 - Final status: DONE
 
 </div>
+
+## Completion record — 2026-12-30
+- [علت بازگشایی](../evidence/AUDIT-P10/summary.md) · TODO
+
+- 2026-12-30 — [نتیجه و محدودیت ممیزی](../evidence/P04-CI-CODE-043/summary.md)
+- Final status: DONE

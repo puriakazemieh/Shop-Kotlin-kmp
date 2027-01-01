@@ -11,6 +11,53 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Only show a shared timer when the displayed offers have one real deadline. */
+function carmilla_offer_deadline( $ids, $configured = '' ) {
+	if ( '' !== $configured ) {
+		$date = date_create_immutable_from_format( '!Y-m-d H:i', $configured, wp_timezone() );
+		if ( ! $date || $date->format( 'Y-m-d H:i' ) !== $configured ) {
+			return 0;
+		}
+		return $date->getTimestamp() > time() ? $date->getTimestamp() : 0;
+	}
+
+	$end = 0;
+	foreach ( $ids as $id ) {
+		$product = wc_get_product( $id );
+		$date    = $product && $product->is_on_sale() ? $product->get_date_on_sale_to() : null;
+		if ( ! $date || $date->getTimestamp() <= time() || ( $end && $end !== $date->getTimestamp() ) ) {
+			return 0;
+		}
+		$end = $date->getTimestamp();
+	}
+	return $end;
+}
+
+/** One countdown per strip, independent of browser timezone and widget IDs. */
+function carmilla_offer_timer( $end ) {
+	if ( ! $end ) {
+		return;
+	}
+	?>
+	<span dir="ltr" style="font-variant-numeric:tabular-nums;font-weight:700" hidden></span>
+	<script>
+	(function (node, end) {
+		function tick() {
+			if (!node.isConnected) return;
+			var left = Math.ceil((end - Date.now()) / 1000);
+			node.hidden = left <= 0;
+			if (node.hidden) return;
+			node.textContent = [Math.floor(left / 3600), Math.floor(left / 60) % 60, left % 60]
+				.map(function (v) { return String(v).padStart(2, '0'); })
+				.join(':').replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+			setTimeout(tick, 1000);
+		}
+		tick();
+	})(document.currentScript.previousElementSibling, <?php echo (int) $end; ?> * 1000);
+	</script>
+	<?php
+}
+
 // "Only discounted" filter for the shop/category archive (?on_sale=1).
 add_action( 'woocommerce_product_query', function ( $q ) {
 	if ( is_admin() || ! isset( $_GET['on_sale'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -97,7 +144,6 @@ function carmilla_dc_product_card( $product ) {
 
 	$reg  = (float) $product->get_regular_price();
 	$sale = (float) $product->get_sale_price();
-	$price = (float) wc_get_price_to_display( $product );
 	$has_off = $product->is_on_sale() && $reg > 0 && $sale > 0 && $sale < $reg;
 	$off_pct = $has_off ? round( ( ( $reg - $sale ) / $reg ) * 100 ) : 0;
 
@@ -143,8 +189,7 @@ function carmilla_dc_product_card( $product ) {
 			<?php else : ?><div style="height:9px"></div><?php endif; ?>
 			<div style="display:flex;align-items:flex-end;justify-content:space-between;">
 				<div>
-					<?php if ( $has_off ) : ?><div style="font-size:11px;color:var(--ink-soft);text-decoration:line-through;"><?php echo esc_html( carmilla_dc_num( $reg ) ); ?></div><?php endif; ?>
-					<div style="font-size:15px;font-weight:800;color:var(--ink);"><?php echo esc_html( carmilla_dc_num( $price ) ); ?> <span style="font-size:10px;font-weight:500;color:var(--ink-soft);">تومان</span></div>
+					<div style="font-size:15px;font-weight:800;color:var(--ink);"><?php echo wp_kses_post( $product->get_price_html() ); ?></div>
 				</div>
 				<?php if ( $in_stock ) : ?>
 				<a href="<?php echo $add_url; // phpcs:ignore ?>" aria-label="<?php echo esc_attr( sprintf( __( 'افزودن %s به سبد خرید', 'carmilla' ), $name ) ); ?>" style="position:relative;z-index:3;width:34px;height:34px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent);flex-shrink:0;">

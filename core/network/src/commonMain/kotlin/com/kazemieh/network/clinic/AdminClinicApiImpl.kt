@@ -85,6 +85,16 @@ class AdminClinicApiImpl(
         client.get("api/admin/therapists/$therapistId/patients/$userId/messages")
     }
 
+    override suspend fun listPatientMessagePage(
+        therapistId: Long,
+        userId: Long,
+        cursor: String?,
+    ): ClinicMessagePageResponse = safeApiCallRaw {
+        client.get("api/admin/therapists/$therapistId/patients/$userId/messages/page") {
+            if (cursor != null) parameter("cursor", cursor)
+        }
+    }
+
     override suspend fun sendMessageToPatient(therapistId: Long, userId: Long, request: SendMessageRequestDto): ClinicMessageResponse = safeApiCallRaw {
         client.post("api/admin/therapists/$therapistId/patients/$userId/messages") { setBody(request) }
     }

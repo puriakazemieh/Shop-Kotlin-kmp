@@ -16,6 +16,10 @@ class GetUserTestQuestionsUseCase(private val repository: PsychTestRepository) {
     suspend operator fun invoke(userTestId: Long) = repository.getUserTestQuestions(userTestId)
 }
 
+class SavePsychDraftUseCase(private val repository: PsychTestRepository) {
+    suspend operator fun invoke(id: Long, answers: Map<Int, Int>) = repository.saveDraft(id, answers)
+}
+
 class SubmitPsychTestUseCase(private val repository: PsychTestRepository) {
     suspend operator fun invoke(userTestId: Long, answers: Map<Int, Int>) = repository.submit(userTestId, answers)
 }

@@ -1,0 +1,50 @@
+plugin zoom
+document 200
+script 200
+media 206
+texttrack 200
+guest captions denied 403
+fetch 200
+bounds [ 85.8515625, 471.046875, 489.0625, 533.0625, 550, 0 ]
+RTL, 200%, keyboard, Chrome AX, completion OK
+plugin rtl
+document 200
+script 200
+media 206
+fetch 200
+bounds [ 28.796875, 331.203125, 675.265625, 774.265625, 840, 0 ]
+RTL, 200%, keyboard, Chrome AX, completion OK
+theme zoom
+document 200
+script 200
+media 206
+texttrack 200
+guest captions denied 403
+fetch 200
+bounds [ 20.4765625, 491.5234375, 233.0703125, 317.0703125, 450, 0 ]
+RTL, 200%, keyboard, Chrome AX, completion OK
+theme rtl
+document 200
+script 200
+media 206
+fetch 200
+bounds [ 14.390625, 345.609375, 447.84375, 643.84375, 740, 0 ]
+RTL, 200%, keyboard, Chrome AX, completion OK
+both zoom
+document 200
+script 200
+media 206
+texttrack 200
+guest captions denied 403
+fetch 200
+bounds [ 20.4765625, 491.5234375, 233.0703125, 317.0703125, 450, 0 ]
+RTL, 200%, keyboard, Chrome AX, completion OK
+both rtl
+document 200
+script 200
+media 206
+fetch 200
+bounds [ 14.390625, 345.609375, 447.84375, 643.84375, 740, 0 ]
+RTL, 200%, keyboard, Chrome AX, completion OK
+1c710685796ddfdb644ef72c60d8551188992b22ac8836009b1d2bd6a7593674  bridge.zip
+a5ae57996429eb038aff49803e2399b79e09ba60e1fb8931b6f525ca732615ad  theme.zip

@@ -148,33 +148,63 @@ class Carmilla_Bridge_Plugin {
 		( new CB_Manifest_Controller() )->register_routes();
 		( new CB_Telemetry_Controller() )->register_routes();
 		( new CB_Auth_Controller() )->register_routes();
-		( new CB_Catalog_Controller() )->register_routes();
+		if ( class_exists( 'CB_Catalog_Controller', false ) ) {
+			( new CB_Catalog_Controller() )->register_routes();
+		}
 		( new CB_Blog_Controller() )->register_routes();
 		( new CB_Media_Controller() )->register_routes();
 		// Phase 2: full commerce.
-		( new CB_Cart_Controller() )->register_routes();
-		( new CB_Order_Controller() )->register_routes();
-		( new CB_Payment_Controller() )->register_routes();
+		if ( class_exists( 'CB_Cart_Controller', false ) ) {
+			( new CB_Cart_Controller() )->register_routes();
+		}
+		if ( class_exists( 'CB_Order_Controller', false ) ) {
+			( new CB_Order_Controller() )->register_routes();
+		}
+		if ( class_exists( 'CB_Payment_Controller', false ) ) {
+			( new CB_Payment_Controller() )->register_routes();
+		}
 		( new CB_Account_Controller() )->register_routes();
 		( new CB_Interaction_Controller() )->register_routes();
 		// Phase 3 & 4: LMS, Clinic, Psych tests (Disabled by default until Phase 13/14).
 		if ( apply_filters( 'carmilla_bridge_enable_health_lms', false ) ) {
-			( new CB_Academy_Controller() )->register_routes();
-			( new CB_Clinic_Controller() )->register_routes();
-			( new CB_Psychtest_Controller() )->register_routes();
-			( new CB_Course_Request_Controller() )->register_routes();
-			( new CB_Admin_Clinic_Controller() )->register_routes();
+			$optional = array( 'CB_Academy_Controller', 'CB_Clinic_Controller', 'CB_Psychtest_Controller', 'CB_Course_Request_Controller', 'CB_Admin_Clinic_Controller' );
+			foreach ( $optional as $controller ) {
+				if ( class_exists( $controller, false ) ) {
+					( new $controller() )->register_routes();
+				}
+			}
+		} elseif ( has_filter( 'carmilla_bridge_enable_health_lms' ) ) {
+			// An explicit opt-out must also cover admin routes registered by the shared kernel.
+			add_filter( 'rest_endpoints', static function ( $routes ) {
+				$prefix = '/' . CB_REST_NAMESPACE . '/api/admin/';
+				foreach ( array_keys( $routes ) as $route ) {
+					if ( 0 === strpos( $route, $prefix ) && preg_match( '~^(academy|courses|clinic|therapists|psych-tests)(/|$)~', substr( $route, strlen( $prefix ) ) ) ) {
+						unset( $routes[ $route ] );
+					}
+				}
+				return $routes;
+			} );
 		}
 		( new CB_Extras_Controller() )->register_routes();
 		( new CB_Support_Controller() )->register_routes();
-		( new CB_Bundle_Controller() )->register_routes();
+		if ( class_exists( 'CB_Bundle_Controller', false ) ) {
+			( new CB_Bundle_Controller() )->register_routes();
+		}
 		( new CB_Story_Controller() )->register_routes();
 		// Phase 6: admin panel.
-		( new CB_Admin_Controller() )->register_routes();
+		if ( class_exists( 'CB_Admin_Controller', false ) ) {
+			( new CB_Admin_Controller() )->register_routes();
+		}
 		( new CB_Admin_Content_Controller() )->register_routes();
-		( new CB_Admin_Product_Controller() )->register_routes();
-		( new CB_Admin_B2B_Controller() )->register_routes();
-		( new CB_Admin_Bundle_Controller() )->register_routes();
+		if ( class_exists( 'CB_Admin_Product_Controller', false ) ) {
+			( new CB_Admin_Product_Controller() )->register_routes();
+		}
+		if ( class_exists( 'CB_Admin_B2B_Controller', false ) ) {
+			( new CB_Admin_B2B_Controller() )->register_routes();
+		}
+		if ( class_exists( 'CB_Admin_Bundle_Controller', false ) ) {
+			( new CB_Admin_Bundle_Controller() )->register_routes();
+		}
 	}
 
 	/**

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای {{title}}</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;print-color-adjust:exact}
+body{background:#eff3f6;color:#172545;margin:0;font:16px/1.95 Tahoma,Arial,sans-serif}
+section{max-width:210mm;margin:auto;background:white;padding:7%}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:#126455;font-weight:bold}
+header{border-bottom:2px solid;padding-bottom:12px}
+footer{border-top:1px solid #cfdad9;padding-top:12px;margin-top:25px;font-size:14px}
+h1{font-size:31px;line-height:1.5;margin:24px 0 10px}
+h2{font-size:20px;color:#126455;margin:19px 0 3px}
+p{margin:4px 0 10px}
+aside,nav{background:#eaf5f1;padding:12px 18px;border-radius:8px;margin:16px 0}
+nav{background:#172545;color:#fff;text-align:center;font-weight:bold}
+code,bdi{direction:ltr;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+code{font:14px/1.7 monospace;color:#164f60;background:#eef2f6;padding:2px 5px;border-radius:3px}
+@media print{section+section{font-size:15px;line-height:1.68}section+section h2{margin-top:13px}section{position:relative;height:296mm;padding:15mm 18mm;break-after:page}section:last-child{break-after:auto}footer{position:absolute;bottom:12mm;left:18mm;right:18mm}}
+</style>
+<section>
+<header><span>کارمیلا ‌ / ‌ {{title}}</span><bdi>CARMILLA &nbsp; {{version}}</bdi></header>
+<h1>نصب روی وردپرس فارسی</h1>
+<p>از فایل‌ها و پایگاه داده پشتیبان بگیرید و امکان بازیابی را امتحان کنید. ابتدا روی نسخه آزمایشی سایت کار کنید. فایل تحویل را فقط یک بار از حالت فشرده خارج کنید. فایل زیر باید فشرده بماند.</p>
+<aside dir="ltr">{{folder}} &nbsp; / &nbsp; <strong>{{zip}}</strong></aside>
+<h2>۱ ‌ · ‌ آماده‌سازی میزبان</h2>
+<p>برای نصب جدید، هاست لینوکسی با HTTPS، وردپرس فارسی به‌روز، دسترسی REST، حافظه وردپرس دست‌کم ۲۵۶ مگابایت، <bdi>PHP 8.3+</bdi> و <bdi>MariaDB 10.11+</bdi> یا <bdi>MySQL 8.4+</bdi> در نظر بگیرید. از تنظیمات عمومی، زبان سایت را فارسی کنید.</p>
+<h2>۲ ‌ · ‌ نصب از پیشخوان</h2>
+<nav>پیشخوان ‌ ← ‌ {{menu}} ‌ ← ‌ افزودن ‌ ← ‌ بارگذاری {{type}}</nav>
+<p>فایل بالا را انتخاب کنید و «نصب» و سپس «فعال‌سازی» را بزنید. {{independent}} برای امکانات فروشگاه، ووکامرس را جداگانه از مخزن وردپرس نصب کنید و از بخش به‌روزرسانی‌ها ترجمه‌ها را به‌روز کنید.</p>
+<h2>روش جایگزین با مدیریت فایل یا FileZilla</h2>
+<p>با مشخصات اتصال امن SFTP هاست وارد شوید. فایل نصب را روی رایانه باز کنید و پوشه داخلی را با همه محتویات در مسیر زیر نسبت به ریشه وردپرس قرار دهید. نام پوشه نباید دو بار تکرار شود.</p>
+<code>{{path}}</code>
+<p>سپس در بخش «{{menu}}» محصول را فعال کنید. اگر وردپرس فایل را نمی‌شناسد، مسیر بالا را کنترل کنید. لازم نیست دسترسی نوشتن همگانی بدهید.</p>
+<footer><span>راهنمای نصب و نگهداری</span><span>۱ ‌ / ‌ ۲</span></footer>
+</section>
+<section>
+<header><span>کارمیلا ‌ / ‌ {{title}}</span><bdi>CARMILLA &nbsp; {{version}}</bdi></header>
+{{usage}}
+<h2>به‌روزرسانی و بازگشت</h2>
+<p>نسخه فعلی و پشتیبان کامل را نگه دارید. فایل نصب نسخه جدید را از خرید ژاکت بردارید. در محیط آزمایشی از همان مسیر بارگذاری، نام و نسخه را مقایسه کنید و جایگزینی نسخه فعلی را بپذیرید. در نصب دستی، پوشه قدیمی را بیرون از ریشه عمومی نگه دارید و پوشه جدید را کامل منتقل کنید. فایل‌های دو نسخه را با هم ادغام نکنید.</p>
+<p>کش را پاک و بررسی بالا را تکرار کنید. در صورت خطا {{rollback}} اگر داده تغییر کرده، پیش از بازیابی با مدیر سایت هماهنگ کنید تا سفارش تازه از بین نرود.</p>
+<aside><strong>درخواست پشتیبانی در ژاکت</strong><br>از پنل خرید تیکت بفرستید. نسخه محصول، وردپرس، ووکامرس و PHP، مراحل تکرار خطا و تصویر بدون اطلاعات خصوصی را ضمیمه کنید. گذرواژه، کوکی، کلید و اطلاعات مشتری را ارسال نکنید.</aside>
+<footer><span>راهنمای نصب و نگهداری</span><span>۲ ‌ / ‌ ۲</span></footer>
+</section>
+</html>

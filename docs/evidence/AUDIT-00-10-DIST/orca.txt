@@ -1,0 +1,29 @@
+Wed Dec 30 13:49:42 UTC 2026
+push button جستجو
+push button خانه
+push button جستجو
+push button پروفایل
+push button جستجو
+13:49:35.957422 - SPEECH OUTPUT: 'جستجو'{'established': False}
+13:49:36.058629 - SPEECH OUTPUT: 'خانه'{'established': False}
+13:49:36.158508 - SPEECH OUTPUT: 'پروفایل'{'established': False}
+13:49:44.296787 - SPEECH OUTPUT: 'خانه'{'established': False}
+13:49:45.651578 - SPEECH OUTPUT: 'جستجو push button.'{'established': False}
+13:49:45.764614 - SPEECH OUTPUT: 'جستجو'{'established': False}
+13:49:47.532543 - SPEECH OUTPUT: 'پروفایل'{'established': False}
+13:49:48.470798 - SPEECH OUTPUT: 'left shift ' {'established': False}
+13:49:49.217452 - SPEECH OUTPUT: 'جستجو'{'established': False}
+13:49:50.010008 - SPEECH OUTPUT: 'return ' {'established': False}
+Wed Dec 30 13:50:07 UTC 2026
+push button خانه
+push button جستجو
+push button پروفایل
+push button جستجو
+13:50:00.667321 - SPEECH OUTPUT: 'خانه'{'established': False}
+13:50:09.423936 - SPEECH OUTPUT: 'خانه'{'established': False}
+13:50:11.061974 - SPEECH OUTPUT: 'جستجو'{'established': False}
+13:50:12.663058 - SPEECH OUTPUT: 'پروفایل'{'established': False}
+13:50:13.634356 - SPEECH OUTPUT: 'left shift ' {'established': False}
+13:50:14.067577 - SPEECH OUTPUT: 'جستجو'{'established': False}
+13:50:15.175895 - SPEECH OUTPUT: 'return ' {'established': False}
+13:50:15.998805 - SPEECH OUTPUT: 'جستجوهای پرطرفدار'{'established': False}

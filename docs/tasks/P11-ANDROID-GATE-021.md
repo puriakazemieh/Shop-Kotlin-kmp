@@ -3,13 +3,13 @@
 ## Prompt اجرای همین Task
 
 ```text
-نقش تو Implementer و Verifier فقط همین Task است.
+نقش تو Implementer و Verifier این Task است.
 
 Repository:
 D:\Android\AndroidStudioProjects\kmp-shop
 
 Master checklist:
-D:\Android\AndroidStudioProjects\kmp-shop\docs\MASTER_IMPLEMENTATION_CHECKLIST_FA.md
+docs/tasks.md#acceptance
 
 Source audit:
 D:\Android\AndroidStudioProjects\kmp-shop\docs\PROJECT_AUDIT_AND_PUBLICATION_PLAN_FA.md
@@ -25,7 +25,6 @@ P11-ANDROID-GATE-021
 5. اگر Task بزرگ‌تر از M یا مبهم است، اجرا نکن؛ آن را به Taskهای کوچک‌تر پیشنهاد بده.
 
 قواعد:
-- فقط همین Task را انجام بده.
 - کمترین diff لازم را بساز.
 - خارج از Allowed scope تغییر نده.
 - dependency upgrade،refactor جانبی یا تغییر API contract انجام نده.
@@ -36,7 +35,6 @@ P11-ANDROID-GATE-021
 - تست دستی اجرا‌نشده را تیک نزن و وضعیت را AWAITING_MANUAL_QA بگذار.
 - بدون Evidence Task را DONE نکن.
 - فقط checkbox/status/evidence همین Task را به‌روزرسانی کن.
-- به Task بعدی نرو.
 
 شرایط توقف:
 - تداخل با تغییرات حل‌نشده کاربر
@@ -53,8 +51,8 @@ P11-ANDROID-GATE-021
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P11-OBSERVABILITY-BIZ-020
-- Blocks: P12-BUILDER-ADR-001, P12-BUILDER-CODE-021, P18-QA-AUTO-001
+- Depends on: P11-OBSERVABILITY-BIZ-020, P11-ANDROID-CODE-002, P11-ANDROID-SEC-004, P11-ANDROID-CODE-005, P11-ANDROID-CODE-006, P11-ANDROID-DOC-012, P11-ANDROID-OPS-013, P11-QA-MANUAL-015, P11-QA-MANUAL-016
+- Blocks: P12-QA-MANUAL-022, P18-QA-AUTO-001
 - Requirement source: Master checklist row P11-ANDROID-GATE-021 و Source audit بخش ANDROID
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
 
@@ -70,7 +68,7 @@ P11-ANDROID-GATE-021
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P11-OBSERVABILITY-BIZ-020
+- Dependencyها: P11-OBSERVABILITY-BIZ-020, P11-ANDROID-CODE-002, P11-ANDROID-SEC-004, P11-ANDROID-CODE-005, P11-ANDROID-CODE-006, P11-ANDROID-DOC-012, P11-ANDROID-OPS-013, P11-QA-MANUAL-015, P11-QA-MANUAL-016
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

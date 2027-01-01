@@ -1,0 +1,252 @@
+2027-01-01 / e7731111 / WordPress 7.2 / PHP 8.3.38 / WooCommerce 8.5.2 / MariaDB 10.11
+
+WordPress package fingerprints
+86999fb65e930b68675f02322b955abe473f5f2d9a65b50508211acff16cb371 theme.zip
+0e4fd518e93515f9f72afb2e76ff080e5a7539a5330f8822ec838b6491404a16 bridge.zip
+f8a06a21d8144546f89a4d160f0abfa3f0dea283803e1cc994213e093c31cc17 elementor.zip
+
+Backup restored into a separate database before test writes
+New academy tables before migration: 0
+Original synthetic Woo product: 1
+
+WordPress acceptance matrix
+theme check exit=0
+theme quiz exit=0
+theme http exit=0
+theme enrollment exit=0
+theme media exit=0
+theme signup exit=0
+theme browser exit=0
+theme panel exit=0
+theme zoom exit=0
+theme rtl exit=0
+plugin check exit=0
+plugin quiz exit=0
+plugin http exit=0
+plugin enrollment exit=0
+plugin media exit=0
+plugin signup exit=0
+plugin browser exit=0
+plugin panel exit=0
+plugin zoom exit=0
+plugin rtl exit=0
+both check exit=0
+both quiz exit=0
+both http exit=0
+both enrollment exit=0
+both media exit=0
+both signup exit=0
+both browser exit=0
+both panel exit=0
+both zoom exit=0
+both rtl exit=0
+theme enrollment-http exit=0
+plugin enrollment-http exit=0
+both enrollment-http exit=0
+theme web exit=0
+theme pwa exit=0
+plugin web exit=0
+plugin pwa exit=0
+both web exit=0
+both pwa exit=0
+
+WordPress theme
+install, upgrade, repeat, rollback, empty enrollment OK
+version, replay, deduplication, conflict, certificate OK
+licensed OK
+disabled OK
+unlicensed OK
+missing OK
+Apache REST grant HTTP 403
+Apache REST grant HTTP 400
+Apache REST grant HTTP 200
+Apache REST reset HTTP 200
+Apache REST revoke HTTP 200
+Apache REST reset HTTP 200
+free, manual, expiry, Woo, revoke, refund and preservation OK
+11 HTTP media checks OK
+catalog, enrollment, playback, saved completion OK
+two sessions, resume, interruption, retry and completion OK
+draft, edit, publish 2, lessons, quiz, grant, teacher, student, trash OK
+guest captions denied 403
+RTL, 200%, keyboard, Chrome AX, completion OK
+RTL, 200%, keyboard, Chrome AX, completion OK
+Course Catalog 027 QA: 16 passed, 0 failed.
+Course Enrollment 027A QA: 10 passed, 0 failed.
+Course Quiz 027B QA: 11 passed, 0 failed.
+Compose web
+setup
+expired
+unauthorized
+media 403
+offline
+play
+media 206
+seek
+complete
+Chrome Compose playback, pause, seek, resume, expiry, denied, offline retry, ended OK
+Compose pwa
+setup
+expired
+unauthorized
+media 403
+offline
+play
+media 206
+seek
+complete
+Chrome Compose playback, pause, seek, resume, expiry, denied, offline retry, ended OK
+
+WordPress plugin
+install, upgrade, repeat, rollback, empty enrollment OK
+version, replay, deduplication, conflict, certificate OK
+licensed OK
+disabled OK
+unlicensed OK
+missing OK
+Apache REST grant HTTP 403
+Apache REST grant HTTP 400
+Apache REST grant HTTP 200
+Apache REST reset HTTP 200
+Apache REST revoke HTTP 200
+Apache REST reset HTTP 200
+free, manual, expiry, Woo, revoke, refund and preservation OK
+11 HTTP media checks OK
+catalog, enrollment, playback, saved completion OK
+two sessions, resume, interruption, retry and completion OK
+draft, edit, publish 2, lessons, quiz, grant, teacher, student, trash OK
+guest captions denied 403
+RTL, 200%, keyboard, Chrome AX, completion OK
+RTL, 200%, keyboard, Chrome AX, completion OK
+Course Catalog 027 QA: 16 passed, 0 failed.
+Course Enrollment 027A QA: 10 passed, 0 failed.
+Course Quiz 027B QA: 11 passed, 0 failed.
+Compose web
+setup
+expired
+unauthorized
+media 403
+offline
+play
+media 206
+seek
+complete
+Chrome Compose playback, pause, seek, resume, expiry, denied, offline retry, ended OK
+Compose pwa
+setup
+expired
+unauthorized
+media 403
+offline
+play
+media 206
+seek
+complete
+Chrome Compose playback, pause, seek, resume, expiry, denied, offline retry, ended OK
+
+WordPress both
+install, upgrade, repeat, rollback, empty enrollment OK
+version, replay, deduplication, conflict, certificate OK
+licensed OK
+disabled OK
+unlicensed OK
+missing OK
+Apache REST grant HTTP 403
+Apache REST grant HTTP 400
+Apache REST grant HTTP 200
+Apache REST reset HTTP 200
+Apache REST revoke HTTP 200
+Apache REST reset HTTP 200
+free, manual, expiry, Woo, revoke, refund and preservation OK
+11 HTTP media checks OK
+catalog, enrollment, playback, saved completion OK
+two sessions, resume, interruption, retry and completion OK
+draft, edit, publish 2, lessons, quiz, grant, teacher, student, trash OK
+guest captions denied 403
+RTL, 200%, keyboard, Chrome AX, completion OK
+RTL, 200%, keyboard, Chrome AX, completion OK
+Course Catalog 027 QA: 16 passed, 0 failed.
+Course Enrollment 027A QA: 10 passed, 0 failed.
+Course Quiz 027B QA: 11 passed, 0 failed.
+Compose web
+setup
+expired
+unauthorized
+media 403
+offline
+play
+media 206
+seek
+complete
+Chrome Compose playback, pause, seek, resume, expiry, denied, offline retry, ended OK
+Compose pwa
+setup
+expired
+unauthorized
+media 403
+offline
+play
+media 206
+seek
+complete
+Chrome Compose playback, pause, seek, resume, expiry, denied, offline retry, ended OK
+
+Compose player bundle + WordPress service worker
+1e29f52b5a138f18615b2ef65cd12ceae2d9b3456356601551c29d3c8edfebae composeApp.js
+6d9096072317ead0ddea07760e0b90ff168196785208d98dbb500278474fc189 sw-wp.js
+
+Gradle baseline and demo bundle
+BUILD SUCCESSFUL in 50s
+302 actionable tasks: 34 executed, 268 up-to-date
+BUILD SUCCESSFUL in 2m 11s
+240 actionable tasks: 202 executed, 29 from cache, 9 up-to-date
+AcademyOperationalGuardTest: 5 tests, 0 failures, 0 errors
+
+Independent installation with the counterpart directory absent
+theme signup other-package-absent exit=0
+theme panel other-package-absent exit=0
+plugin signup other-package-absent exit=0
+plugin panel other-package-absent exit=0
+
+Rebuilt WordPress packages with Elementor lesson URL protection
+bd52745bf2d2b9c871c9d2b21072d04d36d2818ff31d70f74fac0a3f5223307e theme-lesson-fix.zip
+01bdad39f6d8e19441e4a5ff32440fd9f97c60d928c2f8cba98b524d415071ec bridge-lesson-fix.zip
+
+Patched theme
+licensed Elementor HTTP 200; course rendered=1
+guest preview only; authorized protected lesson HTTP 206 no-store
+disabled Elementor HTTP 200; course rendered=0
+unlicensed Elementor HTTP 200; course rendered=0
+missing Elementor HTTP 200; course rendered=0
+11 HTTP media checks OK
+licensed OK
+disabled OK
+unlicensed OK
+missing OK
+
+Patched plugin
+licensed Elementor HTTP 200; course rendered=1
+guest preview only; authorized protected lesson HTTP 206 no-store
+disabled Elementor HTTP 200; course rendered=0
+unlicensed Elementor HTTP 200; course rendered=0
+missing Elementor HTTP 200; course rendered=0
+11 HTTP media checks OK
+licensed OK
+disabled OK
+unlicensed OK
+missing OK
+
+Patched both
+licensed Elementor HTTP 200; course rendered=1
+guest preview only; authorized protected lesson HTTP 206 no-store
+disabled Elementor HTTP 200; course rendered=0
+unlicensed Elementor HTTP 200; course rendered=0
+missing Elementor HTTP 200; course rendered=0
+11 HTTP media checks OK
+licensed OK
+disabled OK
+unlicensed OK
+missing OK
+
+PHP 7.4 lint: passed
+Plugin Check 2.1.0: before and after 38 errors and 485 warnings; no change by file, severity and code.

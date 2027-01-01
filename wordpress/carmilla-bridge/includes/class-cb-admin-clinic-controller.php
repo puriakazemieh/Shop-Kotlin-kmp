@@ -32,15 +32,11 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients', array( 'methods' => 'GET', 'callback' => array( $this, 'list_patients' ), 'permission_callback' => $admin ) );
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)', array( 'methods' => 'GET', 'callback' => array( $this, 'patient_file' ), 'permission_callback' => $admin ) );
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/tags', array( 'methods' => 'PUT', 'callback' => array( $this, 'set_tags' ), 'permission_callback' => $admin ) );
-		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/messages', array(
-			array( 'methods' => 'GET', 'callback' => array( $this, 'list_messages' ), 'permission_callback' => $admin ),
-			array( 'methods' => 'POST', 'callback' => array( $this, 'send_message' ), 'permission_callback' => $admin ),
-		) );
 		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/homework', array(
-			array( 'methods' => 'GET', 'callback' => array( $this, 'list_homework' ), 'permission_callback' => $admin ),
-			array( 'methods' => 'POST', 'callback' => array( $this, 'assign_homework' ), 'permission_callback' => $admin ),
+			array( 'methods' => 'GET', 'callback' => array( $this, 'list_homework' ), 'permission_callback' => array( $this, 'may_access_records' ) ),
+			array( 'methods' => 'POST', 'callback' => array( $this, 'assign_homework' ), 'permission_callback' => array( $this, 'may_access_records' ) ),
 		) );
-		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/journal', array( 'methods' => 'GET', 'callback' => array( $this, 'shared_journal' ), 'permission_callback' => $admin ) );
+		register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/patients/(?P<uid>\d+)/journal', array( 'methods' => 'GET', 'callback' => array( $this, 'shared_journal' ), 'permission_callback' => array( $this, 'may_access_records' ) ) );
 
 		register_rest_route( $ns, '/api/admin/therapists/match-questions', array(
 			array( 'methods' => 'GET', 'callback' => array( $this, 'list_match_questions' ), 'permission_callback' => $admin ),
@@ -55,29 +51,6 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 		register_rest_route( $ns, '/api/admin/organizations/(?P<id>\d+)/clinic-seats/assign', array( 'methods' => 'POST', 'callback' => array( $this, 'assign_clinic_seat' ), 'permission_callback' => $admin ) );
 	}
 
-	// ---- appointment notes --------------------------------------------------
-
-	public function list_notes( WP_REST_Request $request ): WP_REST_Response {
-		$aid  = (int) $request['aid'];
-		$list = (array) get_post_meta( $aid, 'cb_notes_list', true );
-		return carmilla_bridge_response( array_values( $list ) );
-	}
-
-	public function add_note( WP_REST_Request $request ): WP_REST_Response {
-		$aid  = (int) $request['aid'];
-		$list = array_values( (array) get_post_meta( $aid, 'cb_notes_list', true ) );
-		$note = array(
-			'id'            => count( $list ) + 1,
-			'appointmentId' => $aid,
-			'counselorId'   => get_current_user_id(),
-			'note'          => sanitize_textarea_field( (string) ( $request->get_json_params()['note'] ?? '' ) ),
-			'createdAt'     => gmdate( 'c' ),
-		);
-		$list[] = $note;
-		update_post_meta( $aid, 'cb_notes_list', $list );
-		return carmilla_bridge_response( array( 'id' => $note['id'] ), 201 );
-	}
-
 	// ---- patients -----------------------------------------------------------
 
 	/** Appointment posts for a therapist. */
@@ -86,8 +59,7 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 	}
 
 	private function tags( int $tid, int $uid ): array {
-		$v = get_user_meta( $uid, "cb_patient_tags_$tid", true );
-		return is_array( $v ) ? array_values( $v ) : array();
+		return ( new \Carmilla\Core\Clinic\ClinicalList( $uid, "cb_patient_tags_$tid" ) )->rows() ?? [];
 	}
 
 	public function list_patients( WP_REST_Request $request ): WP_REST_Response {
@@ -135,19 +107,8 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 				'status'    => get_post_meta( $p->ID, 'cb_status', true ) ?: 'PENDING',
 				'dayLabel'  => gmdate( 'Y-m-d', $ts ),
 				'timeLabel' => gmdate( 'H:i', $ts ),
-				'notes'     => array_values( (array) get_post_meta( $p->ID, 'cb_notes_list', true ) ),
+				'notes'     => array(),
 			);
-		}
-		$tests = array();
-		foreach ( (array) get_user_meta( $uid, 'cb_psych_attempts', true ) as $a ) {
-			if ( ( $a['status'] ?? '' ) === 'COMPLETED' ) {
-				$tests[] = array(
-					'testTitle'      => (string) ( $a['testTitle'] ?? '' ),
-					'totalScore'     => isset( $a['totalScore'] ) ? (int) $a['totalScore'] : null,
-					'interpretation' => $a['interpretation'] ?? null,
-					'completedAt'    => $a['completedAt'] ?? null,
-				);
-			}
 		}
 		return carmilla_bridge_response( array(
 			'userId'       => $uid,
@@ -155,7 +116,7 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 			'therapistId'  => $tid,
 			'tags'         => $this->tags( $tid, $uid ),
 			'appointments' => $appointments,
-			'testResults'  => $tests,
+			'testResults'  => array(),
 		) );
 	}
 
@@ -163,58 +124,65 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 		$tid  = (int) $request['id'];
 		$uid  = (int) $request['uid'];
 		$tags = array_map( 'sanitize_text_field', (array) ( $request->get_json_params()['tags'] ?? array() ) );
-		update_user_meta( $uid, "cb_patient_tags_$tid", array_values( $tags ) );
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, "cb_patient_tags_$tid" );
+		if ( ! $records->save( $tags ) ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
 		return carmilla_bridge_response( null, 200 );
-	}
-
-	// ---- messaging with a patient (cb_msg comments on the therapist) --------
-
-	public function list_messages( WP_REST_Request $request ): WP_REST_Response {
-		$tid = (int) $request['id'];
-		$uid = (int) $request['uid'];
-		$out = array();
-		foreach ( get_comments( array( 'post_id' => $tid, 'type' => 'cb_msg', 'meta_key' => 'cb_user_id', 'meta_value' => $uid, 'status' => 'approve', 'orderby' => 'comment_date_gmt', 'order' => 'ASC' ) ) as $c ) {
-			$out[] = array(
-				'id'         => (int) $c->comment_ID,
-				'senderType' => user_can( (int) $c->user_id, 'edit_posts' ) ? 'THERAPIST' : 'PATIENT',
-				'body'       => $c->comment_content,
-				'createdAt'  => carmilla_bridge_iso( $c->comment_date_gmt ),
-			);
-		}
-		return carmilla_bridge_response( $out );
-	}
-
-	public function send_message( WP_REST_Request $request ): WP_REST_Response {
-		$tid  = (int) $request['id'];
-		$uid  = (int) $request['uid'];
-		$body = sanitize_textarea_field( (string) ( $request->get_json_params()['body'] ?? '' ) );
-		if ( $body === '' ) {
-			return carmilla_bridge_error( 'متن پیام خالی است', 400, 'EMPTY', 'api/admin/therapists' );
-		}
-		$me  = wp_get_current_user();
-		$cid = wp_insert_comment( array( 'comment_post_ID' => $tid, 'comment_type' => 'cb_msg', 'comment_content' => $body, 'user_id' => $me->ID, 'comment_author' => $me->display_name, 'comment_approved' => 1 ) );
-		add_comment_meta( $cid, 'cb_user_id', $uid ); // thread belongs to the patient
-		return carmilla_bridge_response( array( 'id' => (int) $cid, 'senderType' => 'THERAPIST', 'body' => $body, 'createdAt' => gmdate( 'c' ) ), 201 );
 	}
 
 	// ---- homework / journal -------------------------------------------------
 
+	public static function record_relationship( int $tid, int $uid ): bool {
+		if ( $tid < 1 || $uid < 1 || 'cb_therapist' !== get_post_type( $tid )
+			|| 'publish' !== get_post_status( $tid ) || ! \Carmilla_Kernel::is_feature_active( 'clinic.records' ) ) {
+			return false;
+		}
+		return (bool) get_posts( array(
+			'post_type' => 'cb_appointment', 'post_status' => 'publish', 'fields' => 'ids',
+			'numberposts' => 1,
+			'meta_query' => array(
+				array( 'key' => 'cb_user_id', 'value' => $uid ),
+				array( 'key' => 'cb_therapist_id', 'value' => $tid ),
+				array( 'key' => 'cb_status', 'value' => 'CONFIRMED' ),
+			),
+		) );
+	}
+
+	public function may_access_records( WP_REST_Request $request ): bool {
+		$params = $request->get_url_params();
+		$tid    = (int) $params['id'];
+		$uid    = (int) $params['uid'];
+		$staff  = get_post_meta( $tid, '_carmilla_therapist_ids', true );
+		return get_current_user_id() !== $uid && current_user_can( 'carmilla_edit_appointments' )
+			&& is_array( $staff ) && in_array( get_current_user_id(), $staff, true )
+			&& self::record_relationship( $tid, $uid );
+	}
+
 	public function list_homework( WP_REST_Request $request ): WP_REST_Response {
-		$tid = (int) $request['id'];
-		$uid = (int) $request['uid'];
-		$out = array_values( array_filter( (array) get_user_meta( $uid, 'cb_homework', true ), function ( $h ) use ( $tid ) {
+		$tid = (int) $request->get_url_params()['id'];
+		$uid = (int) $request->get_url_params()['uid'];
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, 'cb_homework' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		$out = array_values( array_filter( $records->rows(), function ( $h ) use ( $tid ) {
 			return (int) ( $h['therapistId'] ?? 0 ) === $tid;
 		} ) );
 		return carmilla_bridge_response( $out );
 	}
 
 	public function assign_homework( WP_REST_Request $request ): WP_REST_Response {
-		$tid  = (int) $request['id'];
-		$uid  = (int) $request['uid'];
+		$tid  = (int) $request->get_url_params()['id'];
+		$uid  = (int) $request->get_url_params()['uid'];
 		$b    = $request->get_json_params();
-		$list = array_values( (array) get_user_meta( $uid, 'cb_homework', true ) );
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, 'cb_homework' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		$list = array_values( array_filter( $records->rows(), 'is_array' ) );
 		$hw   = array(
-			'id'            => count( $list ) + 1,
+			'id'            => 1 + max( array_merge( array( 0 ), array_map( 'intval', array_column( $list, 'id' ) ) ) ),
 			'therapistId'   => $tid,
 			'therapistName' => get_the_title( $tid ),
 			'title'         => sanitize_text_field( (string) ( $b['title'] ?? '' ) ),
@@ -225,15 +193,21 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 			'createdAt'     => gmdate( 'c' ),
 		);
 		$list[] = $hw;
-		update_user_meta( $uid, 'cb_homework', $list );
+		if ( ! $records->save( $list ) ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
 		return carmilla_bridge_response( $hw, 201 );
 	}
 
 	public function shared_journal( WP_REST_Request $request ): WP_REST_Response {
-		$tid = (int) $request['id'];
-		$uid = (int) $request['uid'];
-		$out = array_values( array_filter( (array) get_user_meta( $uid, 'cb_journal', true ), function ( $j ) use ( $tid ) {
-			return (int) ( $j['sharedWithTherapistId'] ?? 0 ) === $tid;
+		$tid = (int) $request->get_url_params()['id'];
+		$uid = (int) $request->get_url_params()['uid'];
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, 'cb_journal' );
+		if ( null === $records->rows() ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		$out = array_values( array_filter( $records->rows(), function ( $j ) use ( $tid ) {
+			return true === ( $j['shareConsent'] ?? false ) && (int) ( $j['sharedWithTherapistId'] ?? 0 ) === $tid;
 		} ) );
 		return carmilla_bridge_response( $out );
 	}

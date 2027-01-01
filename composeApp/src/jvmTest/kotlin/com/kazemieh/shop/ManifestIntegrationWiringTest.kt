@@ -309,6 +309,7 @@ class ManifestIntegrationWiringTest {
             "academy.core" to enabled,
             "academy.quiz" to enabled,
             "academy.certificate" to enabled,
+            "clinic.therapists" to enabled,
             "clinic.booking" to enabled,
             "clinic.messaging" to enabled,
             "psych.tests" to enabled,
@@ -344,6 +345,11 @@ class ManifestIntegrationWiringTest {
         )
         assertTrue(
             routeGuard.checkRoute(Screen.TherapistCatalog).let {
+                it is RouteGuardDecision.Blocked && it.featureId == "clinic.therapists"
+            },
+        )
+        assertTrue(
+            routeGuard.checkRoute(Screen.MyAppointments).let {
                 it is RouteGuardDecision.Blocked && it.featureId == "clinic.booking"
             },
         )
@@ -373,6 +379,7 @@ class ManifestIntegrationWiringTest {
         assertEquals(RouteGuardDecision.Allowed, routeGuard.checkRoute(Screen.Cart))
         assertEquals(RouteGuardDecision.Allowed, routeGuard.checkRoute(Screen.CourseCatalog))
         assertEquals(RouteGuardDecision.Allowed, routeGuard.checkRoute(Screen.TherapistCatalog))
+        assertEquals(RouteGuardDecision.Allowed, routeGuard.checkRoute(Screen.MyAppointments))
         assertEquals(RouteGuardDecision.Allowed, routeGuard.checkRoute(Screen.PsychTestCatalog))
 
         assertIs<AppResult.Success<*>>(koin.get<CartRepository>().getCart().first { it !is AppResult.Loading })
@@ -610,7 +617,9 @@ class ManifestIntegrationWiringTest {
             assertTrue(blockedAcademy is RouteGuardDecision.Blocked && blockedAcademy.featureId == "academy.core")
 
             val blockedClinic = routeGuard.checkRoute(Screen.TherapistCatalog)
-            assertTrue(blockedClinic is RouteGuardDecision.Blocked && blockedClinic.featureId == "clinic.booking")
+            assertTrue(blockedClinic is RouteGuardDecision.Blocked && blockedClinic.featureId == "clinic.therapists")
+            val blockedBooking = routeGuard.checkRoute(Screen.MyAppointments)
+            assertTrue(blockedBooking is RouteGuardDecision.Blocked && blockedBooking.featureId == "clinic.booking")
 
             val blockedPsych = routeGuard.checkRoute(Screen.PsychTestCatalog)
             assertTrue(blockedPsych is RouteGuardDecision.Blocked && blockedPsych.featureId == "psych.tests")

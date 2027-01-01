@@ -27,6 +27,7 @@ namespace {
     function esc_sql( $value ) { return addslashes( $value ); }
     function wp_json_encode( $value, $flags = 0 ) { return json_encode( $value, $flags ); }
     function get_attached_file() { return false; }
+    function wp_delete_file( $file ) { unlink( $file ); }
 }
 namespace Carmilla\Bridge\Migration {
     // Inject one write failure after the first encrypted temp file was written.

@@ -1,0 +1,24 @@
+theme
+owner range 206
+other course owner range 206
+anonymous 403
+other authenticated account 403
+other course binding 403
+expired legitimate URL 403
+public path 404
+plugin
+owner range 206
+other course owner range 206
+anonymous 403
+other authenticated account 403
+other course binding 403
+expired legitimate URL 403
+public path 404
+both
+owner range 206
+other course owner range 206
+anonymous 403
+other authenticated account 403
+other course binding 403
+expired legitimate URL 403
+public path 404

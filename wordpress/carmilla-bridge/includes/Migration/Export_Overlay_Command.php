@@ -49,13 +49,18 @@ class Export_Overlay_Command {
         }
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- CLI overlay export query prepared immediately above.
         $records = $wpdb->get_results( $sql );
-        if ( null === $records ) {
-            \WP_CLI::error( 'Could not select records for overlay export: ' . $wpdb->last_error );
+        if ( ! is_array( $records ) || ! empty( $wpdb->last_error ) ) {
+            \WP_CLI::error( 'Could not select records for overlay export.' );
             return;
         }
 
         $payload = '';
         foreach ( $records as $post ) {
+            $meta = self::exportable_meta( (int) $post->ID, $wpdb );
+            if ( null === $meta ) {
+                \WP_CLI::error( 'Could not read overlay metadata.' );
+                return;
+            }
             $record = array(
                 'id'         => (int) $post->ID,
                 'title'      => $post->post_title,
@@ -64,18 +69,44 @@ class Export_Overlay_Command {
                 'status'     => $post->post_status,
                 'parent_id'  => (int) $post->post_parent,
                 'is_overlay' => true,
-                'meta'       => self::exportable_meta( (int) $post->ID, $wpdb ),
+                'meta'       => $meta,
             );
-            $payload .= wp_json_encode( $record, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "\n";
+            $line = wp_json_encode( $record, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+            if ( false === $line ) {
+                \WP_CLI::error( 'Could not encode overlay record.' );
+                return;
+            }
+            $payload .= $line . "\n";
         }
 
         $output_file = trailingslashit( $output_dir ) . 'customer-overlay.enc';
-        file_put_contents( $output_file, Migration_Crypto::encrypt_payload( $payload, $encryption_key, $customer_uuid, $expiry ), LOCK_EX );
+        $temp = null;
+        $published = false;
+        try {
+            $encrypted = Migration_Crypto::encrypt_payload( $payload, $encryption_key, $customer_uuid, $expiry );
+            $temp = $output_file . '.' . bin2hex( random_bytes( 8 ) ) . '.tmp';
+            if ( strlen( $encrypted ) === @file_put_contents( $temp, $encrypted, LOCK_EX ) ) {
+                $published = @rename( $temp, $output_file );
+            }
+        } catch ( \Throwable $error ) {
+            $published = false;
+        } finally {
+            if ( ! $published && null !== $temp && file_exists( $temp ) ) {
+                wp_delete_file( $temp );
+            }
+        }
+        if ( ! $published ) {
+            \WP_CLI::error( 'Could not publish encrypted overlay. Check the key, expiry and output directory.' );
+            return;
+        }
         \WP_CLI::success( 'Encrypted ' . count( $records ) . " overlay records to: {$output_file}" );
     }
 
-    private static function exportable_meta( int $post_id, $wpdb ): array {
+    private static function exportable_meta( int $post_id, $wpdb ): ?array {
         $rows = $wpdb->get_results( $wpdb->prepare( "SELECT meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id = %d", $post_id ) );
+        if ( ! is_array( $rows ) || ! empty( $wpdb->last_error ) ) {
+            return null;
+        }
         $meta = array();
         foreach ( $rows as $row ) {
             if ( ! Migration_Config::is_denied_meta_key( $row->meta_key ) ) {

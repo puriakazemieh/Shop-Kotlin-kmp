@@ -212,6 +212,19 @@ class CapabilityResolver {
             }
         }
 
+        if (is_array($admin_input)) {
+            // Existing booking sites had one switch for both directory and scheduling.
+            if (!array_key_exists('clinic.therapists', $admin_input) && isset($admin_input['clinic.booking'])) {
+                $admin_input['clinic.therapists'] = $admin_input['clinic.booking'] === true;
+            }
+            foreach (EntitlementSchema::FEATURE_ALIASES as $alias => $target) {
+                if (strpos($target, 'clinic.') === 0 && array_key_exists($alias, $admin_input)) {
+                    $admin_input[$target] = $admin_input[$alias] === true
+                        && (!array_key_exists($target, $admin_input) || $admin_input[$target] === true);
+                }
+            }
+        }
+
         foreach ($manifest as $f_id => $meta) {
             $canonical_f = EntitlementSchema::resolve_feature_id($f_id);
             if (!empty($admin_input) && is_array($admin_input)) {
@@ -483,7 +496,7 @@ class CapabilityResolver {
         $deps['commerce.digital']  = ['commerce.core'];
         $deps['academy.quiz']       = ['academy.core'];
         $deps['academy.certificate']= ['academy.core'];
-        $deps['clinic.messaging']   = ['clinic.booking'];
+        $deps['clinic.messaging']   = ['clinic.consultation'];
         $deps['wallet']             = ['commerce.core'];
 
         return $deps;
@@ -567,7 +580,7 @@ class CapabilityResolver {
                 'expected_statuses' => [
                     'clinic.booking'    => self::STATUS_DISABLED_BY_ADMIN,
                     'psych.tests'       => self::STATUS_DISABLED_BY_ADMIN,
-                    'clinic.therapists' => self::STATUS_PREREQUISITE_MISSING,
+                    'clinic.therapists' => self::STATUS_ACTIVE,
                 ],
             ],
             'missing_woocommerce' => [

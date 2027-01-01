@@ -1,6 +1,6 @@
 # P14-CLINIC-PERF-CODE-034A — Bound appointment ownership lookup
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P14 / Clinic / CODE
 - Priority/Risk/Size: P2 / MEDIUM / M
 - Owner: AI
@@ -13,4 +13,7 @@ Optimize `CB_Clinic_Controller::my_appointments` so lookup for a user does not s
 
 ## Completion record
 
-- Final status: TODO
+- Final status: READY
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [نتیجهٔ پذیرش و حدود بررسی](../evidence/P14-CLINIC-PERF-CODE-034A/summary.md)
+- Final status: DONE

@@ -5,6 +5,7 @@
  * unpackaged paid modules cannot be loaded/enabled while core Builder APIs
  * remain available.
  *
+ * Run on the full development installation including Academy, not a commerce-only ZIP.
  * Run inside Docker:
  *   docker exec test-env-wordpress-test-1 php /var/www/html/wp-content/plugins/carmilla-bridge/packages/carmilla-core/tests/test-sku-packager-043.php
  */
@@ -71,5 +72,5 @@ try {
 	@unlink( $tmp_acad );
 }
 
-echo "P04-CI-CODE-043 (WP Runtime): $passed passed, 0 failed.\n";
+echo "P04-CI-CODE-043 (WP Runtime): $passed passed, $failed failed.\n";
 exit( $failed > 0 ? 1 : 0 );

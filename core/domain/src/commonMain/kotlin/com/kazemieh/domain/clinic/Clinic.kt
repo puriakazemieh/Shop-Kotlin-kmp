@@ -116,10 +116,16 @@ data class ClinicMessage(
     val createdAt: String?
 )
 
+data class ClinicMessagePage(
+    val items: List<ClinicMessage>,
+    val nextCursor: String?
+)
+
 data class MessagingPlanStatus(
     val therapistId: Long,
     val active: Boolean,
-    val freeMessagesRemaining: Int
+    val freeMessagesRemaining: Int,
+    val messagePageSchemaVersion: Int? = null
 )
 
 // ---------- تکلیف/تمرینِ بینِ‌جلسه‌ای (Phase Y) ----------

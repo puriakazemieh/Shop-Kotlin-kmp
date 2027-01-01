@@ -7,6 +7,7 @@ interface ClinicRepository {
     suspend fun getTherapist(slug: String): AppResult<TherapistDetail>
     suspend fun getMyAppointments(): AppResult<List<Appointment>>
     suspend fun book(slotId: Long, notes: String?): AppResult<Appointment>
+    suspend fun joinSession(appointmentId: Long): AppResult<String>
     suspend fun cancel(appointmentId: Long): AppResult<Unit>
     suspend fun getReceipt(appointmentId: Long): AppResult<SessionReceipt>
     suspend fun submitMood(moodScore: Int, note: String?): AppResult<MoodCheckIn>
@@ -15,6 +16,7 @@ interface ClinicRepository {
     suspend fun getMySwitchRequests(): AppResult<List<SwitchRequest>>
 
     suspend fun listMessages(therapistId: Long): AppResult<List<ClinicMessage>>
+    suspend fun listMessagePage(therapistId: Long, cursor: String?): AppResult<ClinicMessagePage>
     suspend fun sendMessage(therapistId: Long, body: String): AppResult<ClinicMessage>
     suspend fun messagingStatus(therapistId: Long): AppResult<MessagingPlanStatus>
 

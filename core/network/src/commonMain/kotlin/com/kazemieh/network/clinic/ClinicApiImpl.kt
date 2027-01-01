@@ -27,6 +27,18 @@ class ClinicApiImpl(
         }
     }
 
+    @OptIn(kotlin.time.ExperimentalTime::class)
+    override suspend fun joinSession(appointmentId: Long): String {
+        val grant = safeApiCallRaw<ConsultationGrant> {
+            client.post("api/clinic/appointments/$appointmentId/join")
+        }
+        val remaining = grant.expiresAt - kotlin.time.Clock.System.now().epochSeconds
+        require(!grant.recording && remaining in 1L..120L)
+        require(grant.url.startsWith("https://") && grant.url.none { it <= ' ' || it == '\\' })
+        require(grant.url.removePrefix("https://").substringBefore('/').matches(Regex("[a-zA-Z0-9.-]+")))
+        return grant.url
+    }
+
     override suspend fun cancel(appointmentId: Long): Unit = safeApiCallRaw {
         client.post("api/clinic/appointments/$appointmentId/cancel")
     }
@@ -53,6 +65,12 @@ class ClinicApiImpl(
 
     override suspend fun listMessages(therapistId: Long): List<ClinicMessageResponse> = safeApiCallRaw {
         client.get("api/clinic/therapists/$therapistId/messages")
+    }
+
+    override suspend fun listMessagePage(therapistId: Long, cursor: String?): ClinicMessagePageResponse = safeApiCallRaw {
+        client.get("api/clinic/therapists/$therapistId/messages/page") {
+            if (cursor != null) parameter("cursor", cursor)
+        }
     }
 
     override suspend fun sendMessage(therapistId: Long, request: SendMessageRequestDto): ClinicMessageResponse = safeApiCallRaw {

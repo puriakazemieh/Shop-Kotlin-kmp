@@ -33,6 +33,12 @@ class FeatureManifestBootstrapCoordinator(
         require(cacheTtlMillis > 0) { "Manifest cache TTL must be positive." }
     }
 
+    // Academy is provisioned by the validated manifest and its compiled ceiling.
+    // Keep the local fallback limited to the built-in startup capabilities.
+    private val remoteAllowedFeatures = ResolvedFeatures.fromMap(
+        localFeatures.asMap() + ("academy.core" to localFeatures.isEnabled("content.blog"))
+    )
+
     var state: ManifestBootstrapState = ManifestBootstrapState.Loading
         private set
 
@@ -48,19 +54,19 @@ class FeatureManifestBootstrapCoordinator(
             is RemoteManifestFetchResult.Success -> {
                 val now = nowEpochMillis()
                 cache.write(namespace, result.manifest, result.etag, now + cacheTtlMillis, now)
-                val remoteFeatures = result.features.restrictedTo(localFeatures)
+                val remoteFeatures = result.features.restrictedTo(remoteAllowedFeatures)
                 val effectiveFeatures = shadowMode?.observe(localFeatures, remoteFeatures, result.manifest.manifestVersion)
                     ?: remoteFeatures
                 ManifestBootstrapState.Ready(effectiveFeatures, ManifestBootstrapSource.REMOTE, result.etag)
             }
             is RemoteManifestFetchResult.NotModified -> {
                 cached?.let {
-                    ManifestBootstrapState.Ready(cache.resolve(it).restrictedTo(localFeatures), ManifestBootstrapSource.LAST_KNOWN_GOOD, it.etag)
+                    ManifestBootstrapState.Ready(cache.resolve(it).restrictedTo(remoteAllowedFeatures), ManifestBootstrapSource.LAST_KNOWN_GOOD, it.etag)
                 } ?: ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, "Remote manifest not modified without valid cache.")
             }
             is RemoteManifestFetchResult.Failure -> {
                 cached?.let {
-                    ManifestBootstrapState.Error(cache.resolve(it).restrictedTo(localFeatures), ManifestBootstrapSource.LAST_KNOWN_GOOD, result.reason)
+                    ManifestBootstrapState.Error(cache.resolve(it).restrictedTo(remoteAllowedFeatures), ManifestBootstrapSource.LAST_KNOWN_GOOD, result.reason)
                 } ?: ManifestBootstrapState.Error(localFeatures, ManifestBootstrapSource.LOCAL, result.reason)
             }
         }

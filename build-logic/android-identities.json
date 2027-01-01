@@ -1,0 +1,44 @@
+{
+  "carmila": {
+    "label": "Carmila Shop",
+    "primary": "#7B1E3A",
+    "applicationId": "com.kazemieh.shop",
+    "versionName": "1.0",
+    "versionCode": 1
+  },
+  "atris": {
+    "label": "Atris",
+    "primary": "#006A60",
+    "applicationId": "com.kazemieh.shop.atris",
+    "versionName": "1.0-atris",
+    "versionCode": 1
+  },
+  "chronos": {
+    "label": "Chronos",
+    "primary": "#314B88",
+    "applicationId": "com.kazemieh.shop.chronos",
+    "versionName": "1.0-chronos",
+    "versionCode": 1
+  },
+  "academy": {
+    "label": "Academy",
+    "primary": "#5B4094",
+    "applicationId": "com.kazemieh.shop.academy",
+    "versionName": "1.0-academy",
+    "versionCode": 1
+  },
+  "psych": {
+    "label": "Psych",
+    "primary": "#206442",
+    "applicationId": "com.kazemieh.shop.psych",
+    "versionName": "1.0-psych",
+    "versionCode": 1
+  },
+  "wp": {
+    "label": "WordPress Theme",
+    "primary": "#12648A",
+    "applicationId": "com.kazemieh.shop.wp",
+    "versionName": "1.0-wp",
+    "versionCode": 1
+  }
+}

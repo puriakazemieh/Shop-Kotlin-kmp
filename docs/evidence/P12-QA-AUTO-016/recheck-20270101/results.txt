@@ -1,0 +1,51 @@
+Builder and adapter suites
+----------------------------------------------------------------------
+Ran 39 tests in 1.314s
+
+OK
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+WordPress from ZIPs and browser
+8d3261219361ed06d75b2f945e8937386a379c1ae75a56ad521aa615c43a960a  theme.zip
+2e9dc118962a9d1faba9e0c8e63f42558b932ce9ad2731de2d82e4fc0d708d70  bridge.zip
+theme wizard, brand saved, preview, unpurchased iOS disabled, job labeled MOCK_RUNNER PASS
+theme HTTP manifest, storefront product and canonical price PASS
+theme real admin toggle OFF -> HTTP 403 -> ON -> same Woo record PASS
+plugin wizard, brand saved, preview, unpurchased iOS disabled, job labeled MOCK_RUNNER PASS
+plugin HTTP manifest, storefront product and canonical price PASS
+plugin real admin toggle OFF -> HTTP 403 -> ON -> same Woo record PASS
+both wizard, brand saved, preview, unpurchased iOS disabled, job labeled MOCK_RUNNER PASS
+both HTTP manifest, storefront product and canonical price PASS
+both real admin toggle OFF -> HTTP 403 -> ON -> same Woo record PASS
+theme browser requests /wp-json/carmilla/v1/api/auth/web/refresh 404, /wp-json/carmilla/v1/api/banners 200, /wp-json/carmilla/v1/api/blogs 200, /wp-json/carmilla/v1/api/campaigns/active 200, /wp-json/carmilla/v1/api/cart 401, /wp-json/carmilla/v1/api/categories 200, /wp-json/carmilla/v1/api/products 200, /wp-json/carmilla/v1/api/recently-viewed 404, /wp-json/carmilla/v1/api/stories 404, /wp-json/carmilla/v1/client-manifest 200 validated manifest, woo-product
+plugin browser requests /wp-json/carmilla/v1/api/auth/web/refresh 404, /wp-json/carmilla/v1/api/banners 200, /wp-json/carmilla/v1/api/blogs 200, /wp-json/carmilla/v1/api/campaigns/active 200, /wp-json/carmilla/v1/api/cart 401, /wp-json/carmilla/v1/api/categories 200, /wp-json/carmilla/v1/api/products 200, /wp-json/carmilla/v1/api/recently-viewed 401, /wp-json/carmilla/v1/api/stories 200, /wp-json/carmilla/v1/client-manifest 200 validated manifest, woo-product
+both browser requests /wp-json/carmilla/v1/api/auth/web/refresh 404, /wp-json/carmilla/v1/api/banners 200, /wp-json/carmilla/v1/api/blogs 200, /wp-json/carmilla/v1/api/campaigns/active 200, /wp-json/carmilla/v1/api/cart 401, /wp-json/carmilla/v1/api/categories 200, /wp-json/carmilla/v1/api/products 200, /wp-json/carmilla/v1/api/recently-viewed 401, /wp-json/carmilla/v1/api/stories 200, /wp-json/carmilla/v1/client-manifest 200 validated manifest, woo-product
+theme theme verified
+plugin plugin verified
+co-install theme verified
+co-install plugin verified
+
+Worker fixture and archive tests
+parallel isolation, fresh workspace and timeout OK
+oversized output stopped
+WEB / profile, canvas, scope OK
+PWA /shop/ profile, canvas, scope OK
+WEB 0d9865b177915879791b5c740473248abb3c88f92ca6b99e607f3aebcb18a977
+PWA d36e1f55c05393f8ec7579ff5bf93ab1fade00cd834f5ad9419e31d7ad3a49d8
+
+Signed archives and Android emulator
+c79b5a560c5c69e0a08e4ccf1e07d3b1b924198b82bae3ec0973fa48976112b4  .artifacts/builder/P12-QA-AUTO-016/signed2.apk
+7a01d8149e8365e656849771408f33bd967afef052ba91c7db07f35f7dc08a95  .artifacts/builder/P12-QA-AUTO-016/signed2.aab
+
+jar verified.
+
+Warning:
+adb -s emulator-5588 install -r signed2.apk: Success
+Component: org.example.shop12/com.kazemieh.shop.MainActivity
+LaunchState: COLD
+Status: ok
+versionCode=2 minSdk=24 targetSdk=36
+versionName=1.0.2

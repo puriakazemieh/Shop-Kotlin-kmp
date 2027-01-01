@@ -123,7 +123,7 @@ class NavigationCharacterizationTest {
 
         val blockedClinic = guard.checkRoute("com.kazemieh.common.Screen.TherapistCatalog")
         assertTrue(blockedClinic is RouteGuardDecision.Blocked)
-        assertEquals("clinic.booking", (blockedClinic as RouteGuardDecision.Blocked).featureId)
+        assertEquals("clinic.therapists", (blockedClinic as RouteGuardDecision.Blocked).featureId)
 
         val blockedPsych = guard.checkRoute("com.kazemieh.common.Screen.PsychTestCatalog")
         assertTrue(blockedPsych is RouteGuardDecision.Blocked)

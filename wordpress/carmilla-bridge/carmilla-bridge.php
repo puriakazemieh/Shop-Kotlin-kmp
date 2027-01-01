@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Carmilla Bridge
  * Plugin URI:        https://github.com/puriakazemieh/Shop-Kotlin-kmp
- * Description:       REST bridge that exposes WordPress + WooCommerce content. Includes Shared Core for headless support.
+ * Description:       افزونه مستقل کارمیلا برای دسترسی به محتوای وردپرس از طریق REST. قابلیت‌های فروشگاهی به بسته فروشگاهی و ووکامرس نیاز دارند.
  * Version:           1.0.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
@@ -40,7 +40,9 @@ if ( class_exists( '\Carmilla\Core\Lifecycle\LifecycleManager' ) ) {
 }
 
 // 3. Initialize Plugin-specific functionality
-require_once plugin_dir_path( __FILE__ ) . 'includes/class-cb-builder-panel.php';
+if ( is_file( plugin_dir_path( __FILE__ ) . 'includes/class-cb-builder-panel.php' ) ) {
+    require_once plugin_dir_path( __FILE__ ) . 'includes/class-cb-builder-panel.php';
+}
 
 add_action('plugins_loaded', 'carmilla_bridge_init');
 function carmilla_bridge_init() {

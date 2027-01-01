@@ -22,14 +22,18 @@ class Carmilla_Bridge_CPT {
 		register_post_type( 'cb_story', self::args( 'Story', 'Stories', 'dashicons-format-image', array( 'title', 'thumbnail' ) ) );
 		register_post_type( 'cb_banner', self::args( 'Banner', 'Banners', 'dashicons-images-alt2', array( 'title', 'thumbnail' ) ) );
 		register_post_type( 'cb_campaign', self::args( 'Campaign', 'Campaigns', 'dashicons-megaphone', array( 'title', 'thumbnail' ) ) );
+		// The public plugin surface uses shortcodes. Let the theme own archive URLs when active.
+		if ( ! function_exists( 'carmilla_register_post_types' ) && ! post_type_exists( 'cb_course' )
+			&& class_exists( '\Carmilla\Core\Academy\CourseCatalogService' )
+			&& \Carmilla\Core\Academy\CourseCatalogService::is_enabled() ) {
+			$args = self::args( 'Course', 'Courses', 'dashicons-welcome-learn-more', array( 'title', 'editor', 'thumbnail' ) );
+			$args['show_in_rest'] = false;
+			register_post_type( 'cb_course', $args );
+		}
 		if ( apply_filters( 'carmilla_bridge_enable_health_lms', false ) ) {
-			// Academy course. Guarded so it coexists with the Carmilla theme's own
-			// cb_course registration (whichever loads first wins; meta keys match).
-			if ( ! post_type_exists( 'cb_course' ) ) {
-				register_post_type( 'cb_course', self::args( 'Course', 'Courses', 'dashicons-welcome-learn-more', array( 'title', 'editor', 'thumbnail' ) ) );
-			}
 			// Clinic + psych test (guarded, theme-aligned meta).
-			if ( ! post_type_exists( 'cb_therapist' ) ) {
+			if ( ! post_type_exists( 'cb_therapist' ) && class_exists( '\Carmilla\Core\Clinic\TherapistCatalogService' )
+				&& \Carmilla\Core\Clinic\TherapistCatalogService::is_enabled() ) {
 				register_post_type( 'cb_therapist', self::args( 'Therapist', 'Therapists', 'dashicons-heart', array( 'title', 'editor', 'thumbnail' ) ) );
 			}
 			if ( ! post_type_exists( 'cb_psychtest' ) ) {

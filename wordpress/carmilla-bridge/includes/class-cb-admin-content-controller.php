@@ -19,91 +19,82 @@ class Carmilla_Bridge_Admin_Content_Controller {
 		$admin = array( 'CB_Plugin', 'require_admin' );
 		// Phase 3 & 4: LMS, Clinic, Psych tests (Disabled by default until Phase 13/14).
 		if ( apply_filters( 'carmilla_bridge_enable_health_lms', false ) ) {
-			// Courses.
-			register_rest_route( $ns, '/api/admin/courses', array(
-				array( 'methods' => 'GET', 'callback' => array( $this, 'list_courses' ), 'permission_callback' => $admin ),
-				array( 'methods' => 'POST', 'callback' => array( $this, 'create_course' ), 'permission_callback' => $admin ),
-			) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)', array(
-				array( 'methods' => 'GET', 'callback' => array( $this, 'course_detail' ), 'permission_callback' => $admin ),
-				array( 'methods' => array( 'PUT', 'POST' ), 'callback' => array( $this, 'update_course' ), 'permission_callback' => $admin ),
-				array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_course' ), 'permission_callback' => $admin ),
-			) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/quiz', array( 'methods' => array( 'PUT', 'POST' ), 'callback' => array( $this, 'upsert_course_quiz' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/lessons', array( 'methods' => 'POST', 'callback' => array( $this, 'add_lesson' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/courses/media/upload', array( 'methods' => 'POST', 'callback' => array( $this, 'upload_media' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/sections', array( 'methods' => 'POST', 'callback' => array( $this, 'add_section' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/sections/(?P<sid>\d+)/lessons', array( 'methods' => 'POST', 'callback' => array( $this, 'add_section_lesson' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/lessons/(?P<lid>\d+)/files', array(
-				array( 'methods' => 'POST', 'callback' => array( $this, 'add_lesson_file' ), 'permission_callback' => $admin ),
-			) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/lessons/(?P<lid>\d+)/files/link', array( 'methods' => 'POST', 'callback' => array( $this, 'add_lesson_file_link' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/lessons/(?P<lid>\d+)/files/(?P<index>\d+)', array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_lesson_file' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/lessons/(?P<lid>\d+)/quiz', array(
-				array( 'methods' => array( 'PUT', 'POST' ), 'callback' => array( $this, 'upsert_lesson_quiz' ), 'permission_callback' => $admin ),
-				array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_lesson_quiz' ), 'permission_callback' => $admin ),
-			) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/projects', array( 'methods' => 'GET', 'callback' => array( $this, 'course_projects' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/waitlist', array( 'methods' => 'GET', 'callback' => array( $this, 'course_waitlist' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/waitlist/notify-next', array( 'methods' => 'POST', 'callback' => array( $this, 'notify_next' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/courses/projects/(?P<sid>\d+)/review', array( 'methods' => 'POST', 'callback' => array( $this, 'review_project' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/academy/refund-requests', array( 'methods' => 'GET', 'callback' => array( $this, 'refund_requests' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/academy/refund-requests/(?P<id>\d+)/review', array( 'methods' => 'POST', 'callback' => array( $this, 'review_refund' ), 'permission_callback' => $admin ) );
-
-			// Therapists.
-			if ( ! class_exists( '\Carmilla\Core\Clinic\TherapistCatalogRestController' ) ) {
-				register_rest_route( $ns, '/api/admin/therapists', array(
-					array( 'methods' => 'GET', 'callback' => array( $this, 'list_therapists' ), 'permission_callback' => $admin ),
-					array( 'methods' => 'POST', 'callback' => array( $this, 'create_therapist' ), 'permission_callback' => $admin ),
+			if ( class_exists( 'CB_Academy_Controller', false ) ) {
+				// Courses.
+				register_rest_route( $ns, '/api/admin/courses', array(
+					array( 'methods' => 'GET', 'callback' => array( $this, 'list_courses' ), 'permission_callback' => $admin ),
+					array( 'methods' => 'POST', 'callback' => array( $this, 'create_course' ), 'permission_callback' => $admin ),
 				) );
-				register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)', array(
-					array( 'methods' => 'GET', 'callback' => array( $this, 'therapist_detail' ), 'permission_callback' => $admin ),
-					array( 'methods' => array( 'PUT', 'POST' ), 'callback' => array( $this, 'update_therapist' ), 'permission_callback' => $admin ),
-					array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_therapist' ), 'permission_callback' => $admin ),
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)', array(
+					array( 'methods' => 'GET', 'callback' => array( $this, 'course_detail' ), 'permission_callback' => $admin ),
+					array( 'methods' => array( 'PUT', 'POST' ), 'callback' => array( $this, 'update_course' ), 'permission_callback' => $admin ),
+					array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_course' ), 'permission_callback' => $admin ),
 				) );
-				register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/slots', array(
-					array( 'methods' => 'GET', 'callback' => array( $this, 'therapist_slots' ), 'permission_callback' => $admin ),
-					array( 'methods' => 'POST', 'callback' => array( $this, 'add_slot' ), 'permission_callback' => $admin ),
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/quiz', array( 'methods' => array( 'PUT', 'POST' ), 'callback' => array( $this, 'upsert_course_quiz' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/lessons', array( 'methods' => 'POST', 'callback' => array( $this, 'add_lesson' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/courses/media/upload', array( 'methods' => 'POST', 'callback' => array( $this, 'upload_media' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/sections', array( 'methods' => 'POST', 'callback' => array( $this, 'add_section' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/sections/(?P<sid>\d+)/lessons', array( 'methods' => 'POST', 'callback' => array( $this, 'add_section_lesson' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/lessons/(?P<lid>\d+)/files', array(
+					array( 'methods' => 'POST', 'callback' => array( $this, 'add_lesson_file' ), 'permission_callback' => $admin ),
 				) );
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/lessons/(?P<lid>\d+)/files/link', array( 'methods' => 'POST', 'callback' => array( $this, 'add_lesson_file_link' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/lessons/(?P<lid>\d+)/files/(?P<index>\d+)', array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_lesson_file' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/lessons/(?P<lid>\d+)/quiz', array(
+					array( 'methods' => array( 'PUT', 'POST' ), 'callback' => array( $this, 'upsert_lesson_quiz' ), 'permission_callback' => $admin ),
+					array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_lesson_quiz' ), 'permission_callback' => $admin ),
+				) );
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/projects', array( 'methods' => 'GET', 'callback' => array( $this, 'course_projects' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/waitlist', array( 'methods' => 'GET', 'callback' => array( $this, 'course_waitlist' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/courses/(?P<id>\d+)/waitlist/notify-next', array( 'methods' => 'POST', 'callback' => array( $this, 'notify_next' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/courses/projects/(?P<sid>\d+)/review', array( 'methods' => 'POST', 'callback' => array( $this, 'review_project' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/academy/refund-requests', array( 'methods' => 'GET', 'callback' => array( $this, 'refund_requests' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/academy/refund-requests/(?P<id>\d+)/review', array( 'methods' => 'POST', 'callback' => array( $this, 'review_refund' ), 'permission_callback' => $admin ) );
 			}
-			register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/generate-slots', array( 'methods' => 'POST', 'callback' => array( $this, 'generate_slots' ), 'permission_callback' => $admin ) );
-			
-			// Psych tests.
-			if ( ! class_exists( '\Carmilla\Core\Psych\PsychTestRestController' ) ) {
-				register_rest_route( $ns, '/api/admin/psych-tests', array(
-					array( 'methods' => 'GET', 'callback' => array( $this, 'list_tests' ), 'permission_callback' => $admin ),
-					array( 'methods' => 'POST', 'callback' => array( $this, 'create_test' ), 'permission_callback' => $admin ),
-				) );
-				register_rest_route( $ns, '/api/admin/psych-tests/(?P<id>\d+)', array(
-					array( 'methods' => 'GET', 'callback' => array( $this, 'test_detail' ), 'permission_callback' => $admin ),
-					array( 'methods' => array( 'PUT', 'POST' ), 'callback' => array( $this, 'update_test' ), 'permission_callback' => $admin ),
-					array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_test' ), 'permission_callback' => $admin ),
-				) );
-				register_rest_route( $ns, '/api/admin/psych-tests/pending-interpretations', array( 'methods' => 'GET', 'callback' => array( $this, 'pending_interpretations' ), 'permission_callback' => $admin ) );
-				register_rest_route( $ns, '/api/admin/psych-tests/user-tests/(?P<uid>\d+)/interpret', array( 'methods' => 'POST', 'callback' => array( $this, 'interpret' ), 'permission_callback' => $admin ) );
+			if ( class_exists( 'CB_Clinic_Controller', false ) ) {
+				// Therapists.
+				if ( ! class_exists( '\Carmilla\Core\Clinic\TherapistCatalogRestController' ) ) {
+					register_rest_route( $ns, '/api/admin/therapists', array(
+						array( 'methods' => 'GET', 'callback' => array( $this, 'list_therapists' ), 'permission_callback' => $admin ),
+						array( 'methods' => 'POST', 'callback' => array( $this, 'create_therapist' ), 'permission_callback' => $admin ),
+					) );
+					register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)', array(
+						array( 'methods' => 'GET', 'callback' => array( $this, 'therapist_detail' ), 'permission_callback' => $admin ),
+						array( 'methods' => array( 'PUT', 'POST' ), 'callback' => array( $this, 'update_therapist' ), 'permission_callback' => $admin ),
+						array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_therapist' ), 'permission_callback' => $admin ),
+					) );
+					register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/slots', array(
+						array( 'methods' => 'GET', 'callback' => array( $this, 'therapist_slots' ), 'permission_callback' => $admin ),
+						array( 'methods' => 'POST', 'callback' => array( $this, 'add_slot' ), 'permission_callback' => $admin ),
+					) );
+				}
+				register_rest_route( $ns, '/api/admin/therapists/(?P<id>\d+)/generate-slots', array( 'methods' => 'POST', 'callback' => array( $this, 'generate_slots' ), 'permission_callback' => $admin ) );
 			}
-		}
-		if ( ! class_exists( '\Carmilla\Core\Clinic\AppointmentBookingRestController' ) ) {
-			register_rest_route( $ns, '/api/admin/therapists/appointments', array( 'methods' => 'GET', 'callback' => '__return_empty_array', 'permission_callback' => '__return_false' ) );
-			register_rest_route( $ns, '/api/admin/therapists/appointments/(?P<id>\d+)/confirm', array( 'methods' => 'POST', 'callback' => '__return_empty_array', 'permission_callback' => '__return_false' ) );
-			register_rest_route( $ns, '/api/admin/therapists/appointments/(?P<id>\d+)/complete', array( 'methods' => 'POST', 'callback' => '__return_empty_array', 'permission_callback' => '__return_false' ) );
-		}
-		register_rest_route( $ns, '/api/admin/clinic/switch-requests', array( 'methods' => 'GET', 'callback' => array( $this, 'switch_requests' ), 'permission_callback' => $admin ) );
-		register_rest_route( $ns, '/api/admin/clinic/switch-requests/(?P<id>\d+)/review', array( 'methods' => 'POST', 'callback' => array( $this, 'review_switch' ), 'permission_callback' => $admin ) );
-
-		// Psych tests.
-		if ( ! class_exists( '\Carmilla\Core\Psych\PsychTestRestController' ) ) {
-			register_rest_route( $ns, '/api/admin/psych-tests', array(
-				array( 'methods' => 'GET', 'callback' => array( $this, 'list_tests' ), 'permission_callback' => $admin ),
-				array( 'methods' => 'POST', 'callback' => array( $this, 'create_test' ), 'permission_callback' => $admin ),
-			) );
-			register_rest_route( $ns, '/api/admin/psych-tests/(?P<id>\d+)', array(
-				array( 'methods' => 'GET', 'callback' => array( $this, 'test_detail' ), 'permission_callback' => $admin ),
-				array( 'methods' => 'PATCH', 'callback' => array( $this, 'update_test' ), 'permission_callback' => $admin ),
-				array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_test' ), 'permission_callback' => $admin ),
-			) );
-			register_rest_route( $ns, '/api/admin/psych-tests/pending-interpretations', array( 'methods' => 'GET', 'callback' => array( $this, 'pending_interpretations' ), 'permission_callback' => $admin ) );
-			register_rest_route( $ns, '/api/admin/psych-tests/user-tests/(?P<uid>\d+)/interpret', array( 'methods' => 'POST', 'callback' => array( $this, 'interpret' ), 'permission_callback' => $admin ) );
+			if ( class_exists( 'CB_Psychtest_Controller', false ) ) {
+				// Psych tests.
+				if ( ! class_exists( '\Carmilla\Core\Psych\PsychTestRestController' ) ) {
+					register_rest_route( $ns, '/api/admin/psych-tests', array(
+						array( 'methods' => 'GET', 'callback' => array( $this, 'list_tests' ), 'permission_callback' => $admin ),
+						array( 'methods' => 'POST', 'callback' => array( $this, 'create_test' ), 'permission_callback' => $admin ),
+					) );
+					register_rest_route( $ns, '/api/admin/psych-tests/(?P<id>\d+)', array(
+						array( 'methods' => 'GET', 'callback' => array( $this, 'test_detail' ), 'permission_callback' => $admin ),
+						array( 'methods' => array( 'PUT', 'POST' ), 'callback' => array( $this, 'update_test' ), 'permission_callback' => $admin ),
+						array( 'methods' => 'DELETE', 'callback' => array( $this, 'delete_test' ), 'permission_callback' => $admin ),
+					) );
+					register_rest_route( $ns, '/api/admin/psych-tests/pending-interpretations', array( 'methods' => 'GET', 'callback' => array( $this, 'pending_interpretations' ), 'permission_callback' => $admin ) );
+					register_rest_route( $ns, '/api/admin/psych-tests/user-tests/(?P<uid>\d+)/interpret', array( 'methods' => 'POST', 'callback' => array( $this, 'interpret' ), 'permission_callback' => $admin ) );
+				}
+			}
+			if ( class_exists( 'CB_Clinic_Controller', false ) ) {
+				if ( ! class_exists( '\Carmilla\Core\Clinic\AppointmentBookingRestController' ) ) {
+					register_rest_route( $ns, '/api/admin/therapists/appointments', array( 'methods' => 'GET', 'callback' => '__return_empty_array', 'permission_callback' => '__return_false' ) );
+					register_rest_route( $ns, '/api/admin/therapists/appointments/(?P<id>\d+)/confirm', array( 'methods' => 'POST', 'callback' => '__return_empty_array', 'permission_callback' => '__return_false' ) );
+					register_rest_route( $ns, '/api/admin/therapists/appointments/(?P<id>\d+)/complete', array( 'methods' => 'POST', 'callback' => '__return_empty_array', 'permission_callback' => '__return_false' ) );
+				}
+				register_rest_route( $ns, '/api/admin/clinic/switch-requests', array( 'methods' => 'GET', 'callback' => array( $this, 'switch_requests' ), 'permission_callback' => array( 'CB_Plugin', 'require_health_admin' ) ) );
+				register_rest_route( $ns, '/api/admin/clinic/switch-requests/(?P<id>\d+)/review', array( 'methods' => 'POST', 'callback' => array( $this, 'review_switch' ), 'permission_callback' => array( 'CB_Plugin', 'require_health_admin' ) ) );
+			}
 		}
 
 		// Stories.
@@ -450,7 +441,7 @@ class Carmilla_Bridge_Admin_Content_Controller {
 				'dayLabel'     => gmdate( 'Y-m-d', $ts ),
 				'timeLabel'    => gmdate( 'H:i', $ts ),
 				'videoRoomUrl' => get_post_meta( $p->ID, 'cb_video_url', true ) ?: null,
-				'notes'        => get_post_meta( $p->ID, 'cb_notes', true ) ?: null,
+				'notes'        => null,
 				'mode'         => get_post_meta( $tid, 'cb_mode', true ) ?: 'ONLINE',
 			);
 		}
@@ -641,12 +632,21 @@ class Carmilla_Bridge_Admin_Content_Controller {
 				$page,
 				$per_page
 			);
-			return \Carmilla\Core\Rest\RestInfrastructure::paginated_response( $res['items'], $res['total'], $res['page'], $res['perPage'] );
+			$items = [];
+			$users = [];
+			foreach ( $res['items'] as $item ) {
+				$uid = $item['userId'];
+				$users[ $uid ] = $users[ $uid ] ?? ( new \Carmilla\Core\Clinic\TherapistSwitch( $uid ) )->entries();
+				if ( isset( $users[ $uid ][ $item['id'] ] ) ) {
+					$items[] = $users[ $uid ][ $item['id'] ] + [ 'userId' => $uid, 'userName' => $item['userName'] ];
+				}
+			}
+			return \Carmilla\Core\Rest\RestInfrastructure::paginated_response( $items, $res['total'], $res['page'], $res['perPage'] );
 		}
 		$users = get_users( array( 'meta_key' => 'cb_switch_requests', 'number' => 500 ) );
 		$out   = array();
 		foreach ( $users as $u ) {
-			foreach ( (array) get_user_meta( $u->ID, 'cb_switch_requests', true ) as $r ) {
+			foreach ( ( new \Carmilla\Core\Clinic\TherapistSwitch( $u->ID ) )->entries() ?? [] as $r ) {
 				$r['userId']   = (int) $u->ID;
 				$r['userName'] = $u->display_name;
 				$out[]         = $r;
@@ -656,7 +656,23 @@ class Carmilla_Bridge_Admin_Content_Controller {
 	}
 
 	public function review_switch( WP_REST_Request $request ): WP_REST_Response {
-		return $this->review_user_meta_list( 'cb_switch_requests', (int) $request['id'], $request, 'api/admin/clinic/switch-requests' );
+		$id = (int) $request->get_url_params()['id'];
+		$uid = \Carmilla\Core\Admin\AdminItemOwnershipIndex::resolve_owner(
+			\Carmilla\Core\Admin\AdminItemOwnershipIndex::TYPE_THERAPIST_SWITCH, $id, true
+		);
+		$requests = new \Carmilla\Core\Clinic\TherapistSwitch( (int) $uid );
+		$entry = $requests->entries()[ $id ] ?? null;
+		if ( ! $entry ) {
+			return carmilla_bridge_error( 'یافت نشد', 404, 'NOT_FOUND', 'api/admin/clinic/switch-requests' );
+		}
+		$body = $request->get_json_params();
+		$entry['status'] = ! empty( $body['approve'] ) ? 'APPROVED' : 'REJECTED';
+		$entry['adminNote'] = isset( $body['adminNote'] ) ? sanitize_text_field( (string) $body['adminNote'] ) : null;
+		$entry['resolvedAt'] = gmdate( 'c' );
+		if ( ! $requests->save( $entry ) ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	// ---- psych tests --------------------------------------------------------

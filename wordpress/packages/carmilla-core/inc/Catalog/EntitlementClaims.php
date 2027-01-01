@@ -263,20 +263,28 @@ class EntitlementClaims {
             }
         }
 
-        // 2. Direct features specification (e.g. from bundle JSON in spec)
-        if (!empty($claims['features']) && is_array($claims['features'])) {
-            foreach ($claims['features'] as $f_key => $is_enabled) {
-                $canonical_f = EntitlementSchema::resolve_feature_id($f_key);
-                $active_features[$canonical_f] = (bool) $is_enabled;
+        // Overrides take precedence. Within each source a clinical denial beats aliases.
+        foreach (['features', 'features_override'] as $source) {
+            if (!isset($claims[$source]) || !is_array($claims[$source])) {
+                continue;
             }
+            $layer = [];
+            foreach ($claims[$source] as $key => $value) {
+                $canonical = EntitlementSchema::resolve_feature_id($key);
+                if (strpos($canonical, 'clinic.') === 0 && isset($layer[$canonical]) && !$layer[$canonical]) {
+                    continue;
+                }
+                $layer[$canonical] = (bool) $value;
+            }
+            $active_features = array_replace($active_features, $layer);
         }
 
-        // 3. Apply manual overrides if present
-        if (!empty($claims['features_override']) && is_array($claims['features_override'])) {
-            foreach ($claims['features_override'] as $f_id => $val) {
-                $canonical_f = EntitlementSchema::resolve_feature_id($f_id);
-                $active_features[$canonical_f] = (bool) $val;
-            }
+        // A private add-on cannot grant a missing clinical prerequisite.
+        if (empty($active_features['clinic.booking'])) {
+            $active_features['clinic.consultation'] = false;
+        }
+        if (empty($active_features['clinic.consultation'])) {
+            $active_features['clinic.records'] = false;
         }
 
         // 4. Compute complete dependency closure and normalize builder targets

@@ -162,7 +162,7 @@ fun MainGraphScreen(
     // نوارِ بالا بر اساسِ تبِ فعال — در هر دو چیدمان مشترک است
     val topBar: @Composable () -> Unit = {
         when (selectedDestination) {
-            BottomBarDestination.ProductsOverview -> HomeTopBar()
+            BottomBarDestination.ProductsOverview -> HomeTopBar(brand = brand)
             // صفحه‌ی جستجو هدر و فیلدِ جستجوی خودش را دارد
             BottomBarDestination.Search -> {}
             else -> TitleTopBar(title = stringResource(selectedDestination.title))
@@ -210,7 +210,7 @@ fun MainGraphScreen(
                     flags =
                         MoreScreenFlags(
                             showAcademy = features.isEnabled("academy.core"),
-                            showClinic = features.isEnabled("clinic.booking"),
+                            showClinic = features.isEnabled("clinic.therapists") || features.isEnabled("clinic.booking"),
                             showPsychTests = features.isEnabled("psych.tests"),
                             showComparison = features.isEnabled("commerce.physical"),
                             showFreeCourses = features.isEnabled("academy.core"),

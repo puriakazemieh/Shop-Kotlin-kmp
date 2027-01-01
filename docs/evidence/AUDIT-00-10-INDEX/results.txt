@@ -1,0 +1,28 @@
+543 {'DONE': 509, 'BLOCKED': 1, 'TODO': 19, 'AWAITING_MANUAL_QA': 14}
+P00- {'DONE': 83}
+P01- {'DONE': 38}
+P02- {'DONE': 150}
+P03- {'DONE': 40}
+P04- {'DONE': 75, 'TODO': 12}
+P05- {'DONE': 23, 'BLOCKED': 1, 'TODO': 3}
+P06- {'DONE': 16}
+P07- {'DONE': 30}
+P08- {'DONE': 25}
+P09- {'DONE': 23}
+P10- {'AWAITING_MANUAL_QA': 14, 'DONE': 6, 'TODO': 4}
+Check alternate evidence P00-BUSINESS-BIZ-016
+Check alternate evidence P00-BUSINESS-BIZ-017
+Check alternate evidence P01-SECURITY-DISC-001
+Check alternate evidence P01-QA-OPS-003A
+Check alternate evidence P01-SECURITY-CODE-005A
+Check alternate evidence P08-QA-AUTO-015D
+Check alternate evidence P08-QA-AUTO-015E
+Check alternate evidence P08-QA-AUTO-015F
+Check alternate evidence P08-PWA-OPS-018
+Check alternate evidence P09-TELEMETRY-ADR-019
+Check dependency P10-WPTHEME-DOC-004 P10-BUSINESS-BIZ-003 AWAITING_MANUAL_QA
+Check dependency P10-BUSINESS-OPS-008 P10-BUSINESS-DOC-007 AWAITING_MANUAL_QA
+tasks.md 1013 lines
+MASTER_IMPLEMENTATION_CHECKLIST_FA.md 2339 lines
+Check row 1050 P08-QA-AUTO-015 x None
+راهنمای جامع تست دستی فازهای ۰۰ تا ۱۰.md 873 lines

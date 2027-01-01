@@ -1,9 +1,10 @@
 # P04-ELEMENTOR-CODE-006 — مگامنو
 
-- Status: TODO
+- Status: BLOCKED
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
-- Depends on: P04-ELEMENTOR-CODE-005
+- Depends on: P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025
+- آزمون مستقل fallback مجاز است. پذیرش ترکیب Pro نیازمند تکمیل کارت قبلی است.
 - منبع: [برنامه Elementor](../ELEMENTOR_INTEGRATION_PLAN_FA.md) و قرارداد فعال محصولات مستقل.
 
 ## محدوده و خروجی
@@ -21,6 +22,6 @@
 
 ## Completion record
 
-- Started / completed: — / —
-- Changed files / commands / results: —
-- Evidence / limitations / final status: — / — / TODO
+- [نتیجه و مانع اجرای کامل](../evidence/P04-ELEMENTOR-CODE-006/summary.md)
+- ۲۰۲۷/۰۱/۰۱ · [آزمون مجدد Pro 3.7.2 و محدودیت نسخه](../evidence/P04-ELEMENTOR-CODE-006/summary.md)
+- Final status: BLOCKED

@@ -31,12 +31,15 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class ClinicOperationalGuardTest {
     private lateinit var server: HttpServer
     private val requestCount = AtomicInteger(0)
     private val requestHeadersList = mutableListOf<Map<String, String>>()
+    private val lastQuery = java.util.concurrent.atomic.AtomicReference<String?>()
+
     private val originalBaseUrl = ApiConfig.baseUrlOverride
 
     private val namespace =
@@ -69,17 +72,33 @@ class ClinicOperationalGuardTest {
                 "{\"id\":1,\"name\":\"Dr. Sara\",\"slug\":\"sample-therapist\",\"specialty\":\"CBT\",\"sessionPr" +
                     "ice\":500000.0,\"sessionDurationMinutes\":50,\"slots\":[]}"
             path.contains("/api/therapists") -> """[]"""
-            path.contains("/api/clinic/my-appointments") -> """[]"""
+            path.endsWith("/appointments/1/join") ->
+                """{"url":"https://meet.example.invalid/session","recording":false,"expiresAt":${System.currentTimeMillis()/1000 + 60}}"""
+            path.endsWith("/appointments/2/join") ->
+                """{"url":"https://meet.example.invalid/session","recording":false,"expiresAt":1}"""
+            path.endsWith("/appointments/3/join") ->
+                """{"url":"tel:123","recording":false,"expiresAt":${System.currentTimeMillis()/1000 + 60}}"""
+            path.contains("/api/clinic/my-appointments") ->
+                """[{"id":1,"therapistName":"Test","status":"CONFIRMED","dayLabel":"day","timeLabel":"time",
+                    "videoRoomUrl":"https://example.invalid","canJoin":true,"notes":"private"}]"""
             path.contains("/api/clinic/appointments/1/receipt") ->
                 "{\"appointmentId\":1,\"patientName\":\"Ali\",\"therapistName\":\"Dr. Sara\",\"therapistSpec" +
                     "ialty\":\"CBT\",\"sessionMode\":\"ONLINE\",\"sessionDate\":\"2026-11-22\",\"sessionDurationM" +
                     "inutes\":50,\"amountPaid\":500000.0}"
+            path.endsWith("/api/clinic/therapists/1/messages/page") ->
+                """{"items":[{"id":9,"senderType":"PATIENT","body":"Synthetic"}],"nextCursor":"12:9","schemaVersion":1}"""
+            path.endsWith("/api/clinic/therapists/2/messages/page") ->
+                """{"items":[],"nextCursor":"123","schemaVersion":2}"""
+            path.endsWith("/api/clinic/therapists/2/messaging-status") ->
+                """{"therapistId":2,"active":true,"freeMessagesRemaining":5,"messagePageSchemaVersion":1}"""
             path.contains("/api/clinic/therapists/1/messages") -> """[]"""
             path.contains("/api/clinic/therapists/1/messaging-status") ->
                 """{"therapistId":1,"active":true,"freeMessagesRemaining":5}"""
             path.contains("/api/clinic/homework") -> """[]"""
             path.contains("/api/clinic/journal") -> """[]"""
             path.contains("/api/clinic/therapist-match/questions") -> """[]"""
+            path.endsWith("/api/admin/therapists/1/patients/2/messages/page") ->
+                """{"items":[{"id":8,"senderType":"THERAPIST","body":"Synthetic"}],"nextCursor":"12:8","schemaVersion":1}"""
             path.contains("/api/admin/therapists/1/patients/2/messages") -> """[]"""
             path.contains("/api/admin/therapists/appointments") -> """[]"""
             path.contains("/api/admin/therapists") -> """[]"""
@@ -110,13 +129,16 @@ class ClinicOperationalGuardTest {
         server.createContext("/") { exchange ->
             requestCount.incrementAndGet()
             val path = exchange.requestURI.path
+            lastQuery.set(exchange.requestURI.query)
             val headersMap = exchange.requestHeaders.entries.associate { (k, v) -> k to v.joinToString(",") }
             synchronized(requestHeadersList) {
                 requestHeadersList.add(headersMap)
             }
 
             val (status, responseBody) =
-                if (isForbiddenAppointmentPath(path)) {
+                if (path.endsWith("/api/admin/therapists/1/patients/3/messages/page")) {
+                    403 to """{"message":"Access denied"}"""
+                } else if (isForbiddenAppointmentPath(path)) {
                     403 to """{"message":"Access denied: appointment belongs to another patient"}"""
                 } else {
                     200 to resolveClinicResponseBody(path)
@@ -157,14 +179,14 @@ class ClinicOperationalGuardTest {
             val clinicRepo = koin.get<ClinicRepository>()
             val adminClinicRepo = koin.get<AdminClinicRepository>()
 
-            assertBlockedByFeature(clinicRepo.getTherapists(), "clinic.booking", "getTherapists")
-            assertBlockedByFeature(clinicRepo.getTherapist("sample-therapist"), "clinic.booking", "getTherapist")
+            assertBlockedByFeature(clinicRepo.getTherapists(), "clinic.therapists", "getTherapists")
+            assertBlockedByFeature(clinicRepo.getTherapist("sample-therapist"), "clinic.therapists", "getTherapist")
             assertBlockedByFeature(clinicRepo.getMyAppointments(), "clinic.booking", "getMyAppointments")
             assertBlockedByFeature(clinicRepo.listMessages(1L), "clinic.messaging", "listMessages")
-            assertBlockedByFeature(clinicRepo.myHomework(), "clinic.booking", "myHomework")
-            assertBlockedByFeature(clinicRepo.myJournal(), "clinic.booking", "myJournal")
+            assertBlockedByFeature(clinicRepo.myHomework(), "clinic.records", "myHomework")
+            assertBlockedByFeature(clinicRepo.myJournal(), "clinic.records", "myJournal")
             assertBlockedByFeature(clinicRepo.matchQuestions(), "clinic.booking", "matchQuestions")
-            assertBlockedByFeature(adminClinicRepo.listTherapists(), "clinic.booking", "Admin listTherapists")
+            assertBlockedByFeature(adminClinicRepo.listTherapists(), "clinic.therapists", "Admin listTherapists")
             assertBlockedByFeature(adminClinicRepo.listAppointments(), "clinic.booking", "Admin listAppointments")
             assertBlockedByFeature(
                 adminClinicRepo.listMessagesWithPatient(1L, 2L),
@@ -182,7 +204,10 @@ class ClinicOperationalGuardTest {
                         mapOf(
                             "admin.mobile" to true,
                             "clinic.booking" to true,
+                            "clinic.therapists" to true,
                             "clinic.messaging" to true,
+                            "clinic.consultation" to true,
+                            "clinic.records" to true,
                         ),
                     ),
                 )
@@ -204,16 +229,24 @@ class ClinicOperationalGuardTest {
             val clinicRepo = koin.get<ClinicRepository>()
             val adminClinicRepo = koin.get<AdminClinicRepository>()
 
-            assertForwarded(clinicRepo.getTherapists(), 1, "clinic.booking getTherapists")
-            assertForwarded(clinicRepo.getMyAppointments(), 2, "clinic.booking getMyAppointments")
+            assertForwarded(clinicRepo.getTherapists(), 1, "clinic.therapists getTherapists")
+            val legacy = clinicRepo.getMyAppointments()
+            assertForwarded(legacy, 2, "clinic.booking getMyAppointments")
+            assertIs<AppResult.Success<*>>(legacy)
+            val visit = (legacy.data as List<*>).single() as com.kazemieh.domain.clinic.Appointment
+            assertTrue(visit.videoRoomUrl == null && !visit.canJoin)
             assertForwarded(clinicRepo.listMessages(1L), 3, "clinic.messaging listMessages")
-            assertForwarded(clinicRepo.myHomework(), 4, "clinic.booking myHomework")
-            assertForwarded(adminClinicRepo.listTherapists(), 5, "clinic.booking admin listTherapists")
+            assertForwarded(clinicRepo.myHomework(), 4, "clinic.records myHomework")
+            assertForwarded(adminClinicRepo.listTherapists(), 5, "clinic.therapists admin listTherapists")
             assertForwarded(
                 adminClinicRepo.listMessagesWithPatient(1L, 2L),
                 6,
                 "clinic.messaging admin listMessagesWithPatient",
             )
+            assertForwarded(clinicRepo.joinSession(1L), 7, "clinic.consultation")
+            assertIs<AppResult.Error>(clinicRepo.joinSession(2L))
+            assertIs<AppResult.Error>(clinicRepo.joinSession(3L))
+            assertEquals(9, requestCount.get())
         }
 
     private fun assertForwarded(
@@ -244,6 +277,7 @@ class ClinicOperationalGuardTest {
                     ResolvedFeatures.fromMap(
                         mapOf(
                             "clinic.booking" to true,
+                            "clinic.therapists" to true,
                             "clinic.messaging" to false,
                         ),
                     ),
@@ -262,11 +296,18 @@ class ClinicOperationalGuardTest {
             val clinicRepo = koin.get<ClinicRepository>()
             val adminClinicRepo = koin.get<AdminClinicRepository>()
 
-            assertForwarded(clinicRepo.getTherapists(), 1, "clinic.booking getTherapists")
+            assertForwarded(clinicRepo.getTherapists(), 1, "clinic.therapists getTherapists")
+            assertBlockedAtCount(clinicRepo.joinSession(1L), "clinic.consultation", 1)
+            assertBlockedAtCount(clinicRepo.myJournal(), "clinic.records", 1)
+            assertBlockedAtCount(adminClinicRepo.listPatientNotes(1L), "clinic.records", 1)
             assertBlockedAtCount(clinicRepo.listMessages(1L), "clinic.messaging", 1)
             assertBlockedAtCount(clinicRepo.sendMessage(1L, "Hello doctor"), "clinic.messaging", 1)
             assertBlockedAtCount(clinicRepo.messagingStatus(1L), "clinic.messaging", 1)
             assertBlockedAtCount(adminClinicRepo.listMessagesWithPatient(1L, 2L), "clinic.messaging", 1)
+            val response = clinicRepo.getMyAppointments()
+            assertIs<AppResult.Success<*>>(response)
+            val appointment = (response.data as List<*>).single() as com.kazemieh.domain.clinic.Appointment
+            assertTrue(appointment.notes == null && appointment.videoRoomUrl == null && !appointment.canJoin)
         }
 
     @Test
@@ -278,7 +319,10 @@ class ClinicOperationalGuardTest {
                         mapOf(
                             "admin.mobile" to true,
                             "clinic.booking" to true,
+                            "clinic.therapists" to true,
                             "clinic.messaging" to true,
+                            "clinic.consultation" to true,
+                            "clinic.records" to true,
                         ),
                     ),
                 )
@@ -368,7 +412,10 @@ class ClinicOperationalGuardTest {
                     ResolvedFeatures.fromMap(
                         mapOf(
                             "clinic.booking" to true,
+                            "clinic.therapists" to true,
                             "clinic.messaging" to true,
+                            "clinic.consultation" to true,
+                            "clinic.records" to true,
                         ),
                     ),
                     ManifestBootstrapSource.REMOTE,
@@ -385,4 +432,57 @@ class ClinicOperationalGuardTest {
                 "After dynamic store update, subsequent call must reach transport (count=1)",
             )
         }
+
+    @Test
+    fun patientMessagePageHonorsTheExistingFeatureGuardAndValidatesTheSchema() = runBlocking {
+        val store = DefaultEffectiveFeatureStore(
+            ResolvedFeatures.fromMap(mapOf("clinic.messaging" to true)),
+        )
+        val koin = createKoin(
+            module {
+                single<EffectiveFeatureStore> { store }
+                single { FeatureUseCaseGuard(store) }
+                single { namespace }
+                single<AssetUrlResolver> { testAssetUrlResolver }
+            },
+        )
+        val repository = koin.get<ClinicRepository>()
+        assertNull(assertIs<AppResult.Success<*>>(repository.messagingStatus(1L)).let {
+            (it.data as com.kazemieh.domain.clinic.MessagingPlanStatus).messagePageSchemaVersion
+        })
+        val capability = assertIs<AppResult.Success<*>>(repository.messagingStatus(2L))
+        assertEquals(1, (capability.data as com.kazemieh.domain.clinic.MessagingPlanStatus).messagePageSchemaVersion)
+        val response = assertIs<AppResult.Success<*>>(repository.listMessagePage(1L, "12:10"))
+        val page = response.data as com.kazemieh.domain.clinic.ClinicMessagePage
+        assertEquals("12:9", page.nextCursor)
+        assertEquals(9L, page.items.single().id)
+        assertEquals("cursor=12:10", lastQuery.get())
+        assertIs<AppResult.Error>(repository.listMessagePage(2L, null))
+        assertEquals(4, requestCount.get())
+    }
+
+    @Test
+    fun administrationPageKeepsLegacyReadsAndDoesNotRetryDeniedPages() = runBlocking {
+        val store = DefaultEffectiveFeatureStore(ResolvedFeatures.fromMap(mapOf("admin.mobile" to true, "clinic.messaging" to true)))
+        val koin = createKoin(
+            module {
+                single<EffectiveFeatureStore> { store }
+                single { FeatureUseCaseGuard(store) }
+                single { namespace }
+                single<AssetUrlResolver> { testAssetUrlResolver }
+            },
+        )
+        koin.get<TokenManager>().saveTokens("synthetic-admin-bearer-token", "synthetic-admin-refresh-token")
+        val repository = koin.get<AdminClinicRepository>()
+        val old = assertIs<AppResult.Success<*>>(repository.listMessagesWithPatient(1L, 2L))
+        assertEquals(emptyList<Any>(), old.data)
+        val result = assertIs<AppResult.Success<*>>(repository.listPatientMessagePage(1L, 2L, "12:10"))
+        val page = result.data as com.kazemieh.domain.clinic.ClinicMessagePage
+        assertEquals(8L, page.items.single().id)
+        assertEquals("12:8", page.nextCursor)
+        assertEquals("cursor=12:10", lastQuery.get())
+        val denied = assertIs<AppResult.Error>(repository.listPatientMessagePage(1L, 3L, null))
+        assertEquals(403, denied.code)
+        assertEquals(3, requestCount.get())
+    }
 }

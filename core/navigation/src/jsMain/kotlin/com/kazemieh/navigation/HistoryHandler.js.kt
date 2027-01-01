@@ -27,7 +27,9 @@ actual fun BindBrowserHistory(navController: NavController) {
             
             // Only push if the hash actually changed to avoid infinite loops
             if (currentHash != newHash) {
-                window.history.pushState(null, "", window.location.pathname + newHash)
+                // Keep only the backend selector, never payment or credential parameters.
+                val profile = if (URLSearchParams(window.location.search).get("api") == "spring") "?api=spring" else ""
+                window.history.pushState(null, "", window.location.pathname + profile + newHash)
             }
         }
     }

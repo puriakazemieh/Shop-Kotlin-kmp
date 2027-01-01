@@ -23,6 +23,15 @@ if (!function_exists('get_site_url')) {
     }
 }
 
+// Standalone CLI loads the shared kernel, including modules that register WP hooks.
+// This suite checks catalog data only. WordPress dispatch is covered on real hosts.
+if (PHP_SAPI === 'cli' && !function_exists('add_action')) {
+    function add_action($hook, $callback, $priority = 10, $accepted_args = 1) { return true; }
+}
+if (PHP_SAPI === 'cli' && !function_exists('add_filter')) {
+    function add_filter($hook, $callback, $priority = 10, $accepted_args = 1) { return true; }
+}
+
 require_once dirname(__DIR__) . '/Carmilla_Kernel.php';
 
 use Carmilla\Core\Catalog\EntitlementSchema;
@@ -105,6 +114,13 @@ assert_test($resolved_booking['clinic.therapists'] === true, 'clinic.therapists 
 assert_test($resolved_booking['psych.tests'] === false, 'psych.tests is strictly FALSE in Booking package');
 assert_test($resolved_booking['psych.results'] === false, 'psych.results is strictly FALSE in Booking package');
 
+assert_test($resolved_booking['clinic.consultation'] === false, 'Booking does not grant consultation');
+assert_test($resolved_booking['clinic.records'] === false, 'Booking does not grant records');
+assert_test($catalog_json['skus']['sku_clinic_booking']['features'] === $skus['sku_clinic_booking']['features'], 'Booking coverage agrees across catalog and PHP');
+foreach (['clinic.sessions', 'consultation.core', 'clinic.private_records', 'clinic.psych'] as $alias) {
+    assert_test(EntitlementSchema::resolve_feature_id($alias) === $catalog_json['aliases'][$alias], 'Clinic alias agrees with catalog: ' . $alias);
+}
+
 // Check Psych package independence
 $psych_claims = [
     'license_key' => 'fixture-psych',
@@ -168,10 +184,19 @@ $legacy_alias_claims = [
     'status'      => 'active',
     'site_url'    => 'https://example.com',
     'features_override' => [
+        'clinic.booking'    => true,
         'consultation.core' => true,
         'builder.ui'        => true
     ]
 ];
+$no_booking = EntitlementClaims::resolve_effective_features(['features' => ['consultation.core' => true]]);
+assert_test(!$no_booking['clinic.booking'] && !$no_booking['clinic.consultation'], 'An alias cannot grant booking');
+$records = EntitlementClaims::resolve_effective_features(['skus' => ['sku_clinic_booking', 'sku_clinic_consultation', 'sku_clinic_records']]);
+assert_test($records['clinic.records'] === true, 'Records require explicit purchase and both prerequisites');
+foreach (['features', 'features_override'] as $source) {
+    $conflict = EntitlementClaims::resolve_effective_features([$source => ['clinic.booking' => true, 'clinic.consultation' => false, 'clinic.sessions' => true]]);
+    assert_test(!$conflict['clinic.consultation'], 'Explicit denial survives a conflicting legacy alias in ' . $source);
+}
 $resolved_alias = EntitlementClaims::resolve_effective_features($legacy_alias_claims);
 assert_test($resolved_alias['clinic.consultation'] === true, 'consultation.core override activates clinic.consultation');
 assert_test($resolved_alias['builder.core'] === true, 'builder.ui override activates builder.core');

@@ -891,6 +891,15 @@ class ThemeHostAdapter {
 		if ( is_wp_error( $t ) ) {
 			return '<div class="card">' . esc_html( $t->get_error_message() ) . '</div>';
 		}
+		if ( \Carmilla\Core\Clinic\SessionCredit::required( (int) $t['id'] )
+			&& ! \Carmilla\Core\Clinic\SessionCredit::available( (int) $t['id'], get_current_user_id(), true ) ) {
+			$product = (int) ( $t['productId'] ?? 0 );
+			$link = $product && 'publish' === get_post_status( $product ) ? get_permalink( $product ) : '';
+			return '<div class="carmilla-public-surface" data-carmilla-surface="session-credit">'
+				. esc_html__( 'برای ثبت نوبت با حساب خریدار وارد شوید و اعتبار جلسه تهیه کنید.', 'carmilla' )
+				. ( $link ? ' <a href="' . esc_url( $link ) . '">' . esc_html__( 'خرید اعتبار جلسه', 'carmilla' ) . '</a>' : '' )
+				. '</div>';
+		}
 		$carmilla_therapist_data = $t;
 		$tpl = locate_template( [ 'carmilla/booking-form.php', 'carmilla-booking-form.php' ] );
 		if ( is_string( $tpl ) && '' !== $tpl && file_exists( $tpl ) ) {

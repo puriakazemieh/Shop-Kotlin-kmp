@@ -24,6 +24,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -106,7 +107,19 @@ fun TakeTestScreen(
                         )
                     }
                     item {
-                        val enabled = viewModel.allAnswered() && !state.submitting
+                        if (test.draftAnswers != null) {
+                            TextButton(
+                                onClick = viewModel::saveDraft,
+                                enabled = !state.saving && !state.submitting && !state.saved
+                            ) {
+                                Text(when {
+                                    state.saving -> "در حال ذخیره…"
+                                    state.saved -> "پاسخ‌ها ذخیره شدند"
+                                    else -> "ذخیره برای ادامه در فرصتی دیگر"
+                                })
+                            }
+                        }
+                        val enabled = viewModel.allAnswered() && !state.submitting && !state.saving
                         Text(
                             if (state.submitting) "در حالِ ارسال…" else "ثبتِ پاسخ‌ها",
                             modifier = Modifier

@@ -13,6 +13,7 @@ import com.kazemieh.domain.clinic.AdminSwitchRequest
 import com.kazemieh.domain.clinic.AdminTherapistParams
 import com.kazemieh.domain.clinic.AdminTherapistUpdateParams
 import com.kazemieh.domain.clinic.ClinicMessage
+import com.kazemieh.domain.clinic.ClinicMessagePage
 import com.kazemieh.domain.clinic.ClinicOrgSeat
 import com.kazemieh.domain.clinic.Homework
 import com.kazemieh.domain.clinic.HomeworkStatus
@@ -56,17 +57,23 @@ import com.kazemieh.network.common.safeApiCall
 
 class AdminClinicRepositoryImpl(
     private val api: AdminClinicApi,
-    private val guard: FeatureUseCaseGuard? = null,
+    guard: FeatureUseCaseGuard? = null,
 ) : AdminClinicRepository {
+    private val guard = guard ?: FeatureUseCaseGuard(
+        com.kazemieh.config.capabilities.DefaultEffectiveFeatureStore(
+            com.kazemieh.config.capabilities.ResolvedFeatures.fromMap(emptyMap()),
+        ),
+    )
+
     override suspend fun listTherapists(): AppResult<List<TherapistSummary>> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.therapists") {
             safeApiCall {
                 api.listTherapists().map { it.toDomain() }
             }
         }
 
     override suspend fun createTherapist(params: AdminTherapistParams): AppResult<Long> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.therapists") {
             safeApiCall {
                 api.createTherapist(
                     AdminCreateTherapistRequestDto(
@@ -91,7 +98,7 @@ class AdminClinicRepositoryImpl(
         id: Long,
         params: AdminTherapistUpdateParams,
     ): AppResult<Unit> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.therapists") {
             safeApiCall {
                 api.updateTherapist(
                     id,
@@ -110,7 +117,7 @@ class AdminClinicRepositoryImpl(
         }
 
     override suspend fun deleteTherapist(id: Long): AppResult<Unit> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.therapists") {
             safeApiCall {
                 api.deleteTherapist(id)
             }
@@ -176,7 +183,8 @@ class AdminClinicRepositoryImpl(
     ): AppResult<Unit> =
         guard.guardOrError("clinic.booking") {
             safeApiCall {
-                api.confirmAppointment(id, AdminConfirmAppointmentRequestDto(videoRoomUrl = videoRoomUrl))
+                val room = videoRoomUrl.takeIf { guard.isEnabled("clinic.consultation") }.orEmpty()
+                api.confirmAppointment(id, AdminConfirmAppointmentRequestDto(videoRoomUrl = room))
             }
         }
 
@@ -188,7 +196,7 @@ class AdminClinicRepositoryImpl(
         }
 
     override suspend fun listPatientNotes(appointmentId: Long): AppResult<List<PatientNote>> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.listPatientNotes(appointmentId).map { it.toDomain() }
             }
@@ -198,14 +206,14 @@ class AdminClinicRepositoryImpl(
         appointmentId: Long,
         note: String,
     ): AppResult<Long> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.addPatientNote(appointmentId, AdminAddPatientNoteRequestDto(note = note))
             }
         }
 
     override suspend fun listPatients(therapistId: Long): AppResult<List<AdminPatientSummary>> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.listPatients(therapistId).map { it.toDomain() }
             }
@@ -216,7 +224,7 @@ class AdminClinicRepositoryImpl(
         userId: Long,
         tags: List<String>,
     ): AppResult<Unit> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.setPatientTags(therapistId, userId, AdminSetPatientTagsRequestDto(tags = tags))
             }
@@ -226,7 +234,7 @@ class AdminClinicRepositoryImpl(
         therapistId: Long,
         userId: Long,
     ): AppResult<PatientFile> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 val r = api.getPatientFile(therapistId, userId)
                 PatientFile(
@@ -235,7 +243,7 @@ class AdminClinicRepositoryImpl(
                     therapistId = r.therapistId,
                     tags = r.tags,
                     appointments = r.appointments.map { it.toDomain() },
-                    testResults = r.testResults.map { it.toDomain() },
+                    testResults = if (guard.isEnabled("psych.tests")) r.testResults.map { it.toDomain() } else emptyList(),
                 )
             }
         }
@@ -272,6 +280,21 @@ class AdminClinicRepositoryImpl(
             }
         }
 
+    override suspend fun listPatientMessagePage(
+        therapistId: Long,
+        userId: Long,
+        cursor: String?,
+    ): AppResult<ClinicMessagePage> =
+        guard.guardOrError("clinic.messaging") {
+            safeApiCall {
+                val page = api.listPatientMessagePage(therapistId, userId, cursor)
+                require(page.schemaVersion == 1 && page.items.size <= 100 && (page.nextCursor == null || page.nextCursor != cursor)) {
+                    "Unsupported clinic message page"
+                }
+                ClinicMessagePage(page.items.map { it.toDomain() }, page.nextCursor)
+            }
+        }
+
     override suspend fun sendMessageToPatient(
         therapistId: Long,
         userId: Long,
@@ -287,7 +310,7 @@ class AdminClinicRepositoryImpl(
         therapistId: Long,
         userId: Long,
     ): AppResult<List<Homework>> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.listHomeworkForPatient(therapistId, userId).map { it.toDomain() }
             }
@@ -300,7 +323,7 @@ class AdminClinicRepositoryImpl(
         description: String?,
         dueDate: String?,
     ): AppResult<Homework> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api
                     .assignHomework(
@@ -315,7 +338,7 @@ class AdminClinicRepositoryImpl(
         therapistId: Long,
         userId: Long,
     ): AppResult<List<JournalEntry>> =
-        guard.guardOrError("clinic.booking") {
+        guard.guardOrError("clinic.records") {
             safeApiCall {
                 api.sharedJournal(therapistId, userId).map { it.toDomain() }
             }
@@ -555,8 +578,8 @@ class AdminClinicRepositoryImpl(
                 },
             dayLabel = dayLabel,
             timeLabel = timeLabel,
-            videoRoomUrl = videoRoomUrl,
-            notes = notes,
+            videoRoomUrl = videoRoomUrl.takeIf { guard.isEnabled("clinic.consultation") },
+            notes = notes.takeIf { guard.isEnabled("clinic.records") },
             mode = mode,
         )
 }

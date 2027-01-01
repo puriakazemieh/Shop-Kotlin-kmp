@@ -51,6 +51,13 @@ class PsychTestRepositoryImpl(
             }
         }
 
+    override suspend fun saveDraft(userTestId: Long, answers: Map<Int, Int>): AppResult<Unit> =
+        guard.guardOrError("psych.tests") {
+            safeApiCall {
+                check(api.saveDraft(userTestId, SubmitTestRequestDto(answers)).saved)
+            }
+        }
+
     override suspend fun submit(userTestId: Long, answers: Map<Int, Int>): AppResult<UserPsychTest> =
         guard.guardOrError("psych.tests") {
             safeApiCall {
@@ -68,6 +75,9 @@ class PsychTestRepositoryImpl(
         id = id, title = title, slug = slug, description = description, price = price,
         discountedPrice = discountedPrice, resultMode = TestResultMode.from(resultMode),
         owned = owned, productId = productId,
+        draftAnswers = draftAnswers?.takeIf { attemptStatus == "IN_PROGRESS" }?.filter { (index, choice) ->
+            questions.any { it.index == index && choice in it.options.indices }
+        },
         questions = questions.map { q ->
             TestQuestion(index = q.index, text = q.text, options = q.options.map { TestOption(it.text) })
         }

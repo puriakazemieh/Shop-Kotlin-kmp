@@ -1,0 +1,284 @@
+{
+  "additional_custom_breakpoints": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "atomic_widgets": {
+    "both-free": false,
+    "both-pro": false,
+    "both-wc": false,
+    "plugin-free": false,
+    "plugin-pro": false,
+    "plugin-wc": false,
+    "theme-free": false,
+    "theme-pro": false,
+    "theme-wc": false
+  },
+  "container": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "e_css_smooth_scroll": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "e_element_cache": {
+    "both-free": false,
+    "both-pro": false,
+    "both-wc": false,
+    "plugin-free": false,
+    "plugin-pro": false,
+    "plugin-wc": false,
+    "theme-free": false,
+    "theme-pro": false,
+    "theme-wc": false
+  },
+  "e_font_icon_svg": {
+    "both-free": false,
+    "both-pro": false,
+    "both-wc": false,
+    "plugin-free": false,
+    "plugin-pro": false,
+    "plugin-wc": false,
+    "theme-free": false,
+    "theme-pro": false,
+    "theme-wc": false
+  },
+  "e_nested_atomic_repeaters": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "e_onboarding": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "e_optimized_control_loading": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "e_optimized_css_loading": {
+    "both-free": false,
+    "both-pro": false,
+    "both-wc": false,
+    "plugin-free": false,
+    "plugin-pro": false,
+    "plugin-wc": false,
+    "theme-free": false,
+    "theme-pro": false,
+    "theme-wc": false
+  },
+  "e_optimized_markup": {
+    "both-free": false,
+    "both-pro": false,
+    "both-wc": false,
+    "plugin-free": false,
+    "plugin-pro": false,
+    "plugin-wc": false,
+    "theme-free": false,
+    "theme-pro": false,
+    "theme-wc": false
+  },
+  "e_scroll_snap": {
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "e_swiper_css_conditional_loading": {
+    "both-free": false,
+    "both-pro": false,
+    "both-wc": false,
+    "plugin-free": false,
+    "plugin-pro": false,
+    "plugin-wc": false,
+    "theme-free": false,
+    "theme-pro": false,
+    "theme-wc": false
+  },
+  "e_swiper_latest": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "editor_events": {
+    "both-free": false,
+    "both-pro": false,
+    "both-wc": false,
+    "plugin-free": false,
+    "plugin-pro": false,
+    "plugin-wc": false,
+    "theme-free": false,
+    "theme-pro": false,
+    "theme-wc": false
+  },
+  "editor_v2": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "floating-buttons": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "form-submissions": {
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "home_screen": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "landing-pages": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "launchpad-checklist": {
+    "both-free": false,
+    "both-pro": false,
+    "both-wc": false,
+    "plugin-free": false,
+    "plugin-pro": false,
+    "plugin-wc": false,
+    "theme-free": false,
+    "theme-pro": false,
+    "theme-wc": false
+  },
+  "link-in-bio": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "nested-elements": {
+    "both-free": true,
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-free": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-free": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "notes": {
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "page-transitions": {
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-pro": true,
+    "theme-wc": true
+  },
+  "pages_panel": {
+    "both-free": false,
+    "both-pro": false,
+    "both-wc": false,
+    "plugin-free": false,
+    "plugin-pro": false,
+    "plugin-wc": false,
+    "theme-free": false,
+    "theme-pro": false,
+    "theme-wc": false
+  },
+  "theme_builder_v2": {
+    "both-pro": true,
+    "both-wc": true,
+    "plugin-pro": true,
+    "plugin-wc": true,
+    "theme-pro": true,
+    "theme-wc": true
+  }
+}

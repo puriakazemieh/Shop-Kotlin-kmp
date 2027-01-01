@@ -1,5 +1,7 @@
 package com.kazemieh.network.clinic.dto
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -51,6 +53,9 @@ data class BookAppointmentRequestDto(
     val slotId: Long,
     val notes: String? = null
 )
+
+@Serializable
+class ConsultationGrant(val url: String, val expiresAt: Long, val recording: Boolean)
 
 @Serializable
 data class AppointmentResponse(
@@ -130,10 +135,18 @@ data class ClinicMessageResponse(
 )
 
 @Serializable
+data class ClinicMessagePageResponse(
+    val items: List<ClinicMessageResponse>,
+    val nextCursor: String? = null,
+    val schemaVersion: Int
+)
+
+@Serializable
 data class MessagingPlanStatusResponse(
     val therapistId: Long,
     val active: Boolean,
-    val freeMessagesRemaining: Int
+    val freeMessagesRemaining: Int,
+    val messagePageSchemaVersion: Int? = null
 )
 
 // ---------- تکلیف/تمرینِ بینِ‌جلسه‌ای (Phase Y) ----------
@@ -162,7 +175,12 @@ data class HomeworkResponse(
 data class JournalEntryRequestDto(
     val content: String,
     val sharedWithTherapistId: Long? = null
-)
+) {
+    // The journal screen passes a recipient only after the user opts in.
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault
+    val shareConsent: Boolean = sharedWithTherapistId != null && sharedWithTherapistId > 0
+}
 
 @Serializable
 data class JournalEntryResponse(

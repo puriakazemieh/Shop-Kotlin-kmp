@@ -2,14 +2,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@drawable/ic_carmilla"
         android:label="@string/app_name"
         android:roundIcon="@drawable/ic_carmilla"
         android:supportsRtl="true"
         android:name="com.kazemieh.shop.ShopApplication"
         android:usesCleartextTraffic="false"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@style/BrandTheme">
+        <meta-data android:name="com.kazemieh.shop.BUILD_RECEIPT" android:value="${buildReceipt}" />
         <activity
             android:exported="true"
             android:name="com.kazemieh.shop.MainActivity"
@@ -27,7 +30,26 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="myapp" android:host="payment-result" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="carmilla" android:host="payment" android:path="/result" />
+            </intent-filter>
         </activity>
+        <activity-alias
+            android:name="com.kazemieh.shop.PaymentLink"
+            android:targetActivity="com.kazemieh.shop.MainActivity"
+            android:exported="true"
+            android:enabled="${paymentEnabled}">
+            <intent-filter android:autoVerify="${paymentEnabled}">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="${paymentHost}"
+                    android:path="/wp-json/carmilla/v1/api/payments/result" />
+            </intent-filter>
+        </activity-alias>
     </application>
 
 </manifest>

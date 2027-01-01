@@ -1,0 +1,4 @@
+wp both browser notifications verified
+wp denied, local push, safe targets, empty unsubscribe PASS
+spring both browser notifications verified
+spring denied, local push, safe targets, empty unsubscribe PASS

@@ -10,6 +10,9 @@ import com.kazemieh.profile.WalletScreen
 import com.kazemieh.profile.ReferralScreen
 import com.kazemieh.profile.MembershipScreen
 import com.kazemieh.settings.SettingsScreen
+import com.kazemieh.config.capabilities.BackendProfile
+import com.kazemieh.config.capabilities.accountRightsUrl
+import org.koin.compose.koinInject
 import com.kazemieh.profile.ProfileScreen
 import com.kazemieh.profile.FavoritesScreen
 import com.kazemieh.profile.club.CustomerClubScreen
@@ -138,7 +141,7 @@ fun NavGraphBuilder.profileNavGraph(navController: NavController) {
         }
 
         composable<Screen.Settings> {
-            SettingsScreen {
+            SettingsScreen(accountRightsUrl = koinInject<BackendProfile>().accountRightsUrl()) {
                 navController.navigateBack()
             }
         }

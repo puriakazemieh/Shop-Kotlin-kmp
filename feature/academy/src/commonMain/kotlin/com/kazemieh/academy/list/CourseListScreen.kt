@@ -42,8 +42,10 @@ import com.kazemieh.designsystem.AppTheme
 import com.kazemieh.designsystem.responsiveMaxWidth
 import com.kazemieh.designsystem.FontSize
 import com.kazemieh.designsystem.Radius
+import com.kazemieh.designsystem.Resources
 import com.kazemieh.domain.academy.CourseSummary
 import com.seiko.imageloader.rememberImagePainter
+import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -224,7 +226,12 @@ private fun CourseRow(course: CourseSummary, onClick: () -> Unit, onInstructorCl
                         contentScale = ContentScale.Crop
                     )
                 } else {
-                    Text("🎓", fontSize = FontSize.LARGE)
+                    Icon(
+                        painter = painterResource(Resources.Icon.Book),
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                        tint = colors.onSurfaceVariant,
+                    )
                 }
             }
         }

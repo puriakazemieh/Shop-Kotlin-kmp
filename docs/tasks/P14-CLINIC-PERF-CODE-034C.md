@@ -1,10 +1,11 @@
 # P14-CLINIC-PERF-CODE-034C — Optimize clinic message status count
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P14 / Clinic / CODE
 - Priority/Risk/Size: P2 / MEDIUM / S
 - Owner: AI
-- Depends on: P14-CLINIC-PERF-CODE-034B
+- Depends on: P14-CLINIC-PERF-CODE-034B04B
+- سنجش مستقل endpoint وضعیت WordPress به پذیرش کلاینت در 034B05 وابسته نیست. قرارداد تاریخی پیام‌های commentmeta با SessionMessages مقایسه شود و وضعیت مجاز جلسه و پاسخ کنونی حفظ شوند.
 
 ## Scope and acceptance
 
@@ -12,4 +13,7 @@ Make `CB_Clinic_Controller::messaging_status` count accurately for the authorize
 
 ## Completion record
 
-- Final status: TODO
+- Final status: READY
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [نتیجهٔ پذیرش و حدود بررسی](../evidence/P14-CLINIC-PERF-CODE-034C/summary.md)
+- Final status: DONE

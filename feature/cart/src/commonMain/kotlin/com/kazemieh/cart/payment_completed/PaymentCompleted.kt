@@ -19,6 +19,7 @@ import com.kazemieh.designsystem.component.InfoCard
 import com.kazemieh.designsystem.component.LoadingCard
 import com.kazemieh.designsystem.component.PrimaryButton
 import com.kazemieh.designsystem.util.DisplayResult
+import com.kazemieh.designsystem.util.anyToString
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -65,7 +66,7 @@ fun PaymentCompleted(
             onError = { message ->
                 PaymentResultContent(
                     title = stringResource(Resources.String.Oops),
-                    subtitle = message.toString(),
+                    subtitle = anyToString(message),
                     image = Resources.Image.Cat,
                     onBack = { viewModel.handleIntent(PaymentIntent.OnBackClick) },
                 )

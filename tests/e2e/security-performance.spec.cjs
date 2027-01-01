@@ -43,7 +43,7 @@ test('reports FCP and LCP entries above the 3000ms budget on a throttled connect
         const entry = options.type === 'largest-contentful-paint'
           ? { name: 'largest-contentful-paint', entryType: 'largest-contentful-paint', startTime: 3001 }
           : { name: 'first-contentful-paint', entryType: 'paint', startTime: 3001 };
-        queueMicrotask(() => this.callback({ getEntries: () => [entry] }));
+        queueMicrotask(() => this.callback({ getEntries: () => [{ ...entry, startTime: 3000 }, entry] }));
       }
     }
     window.PerformanceObserver = SlowPerformanceObserver;
