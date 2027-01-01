@@ -23,7 +23,7 @@
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۲۰ | ۱۰ |
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۵۵ | ۲۱ |
-| ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۳ | ۳۳ |
+| ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۴ | ۳۲ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۴ | ۲۱ |
 | ۱۸ · پذیرش نهایی استقلال بسته‌ها و چهار کلاینت | [صف](#queue-18) | [معیارها](#criteria-18) | [طبق کارت فاز](#queue-18) | ۰ | ۵ |
@@ -1003,7 +1003,7 @@
 | Status | Task ID | Owner | Depends on | کارت |
 |---|---|---|---|---|
 | AWAITING_MANUAL_QA | P15-SPRING-BIZ-001 | HUMAN | P03-MANIFEST-GATE-022 | [P15-SPRING-BIZ-001](tasks/P15-SPRING-BIZ-001.md) · [شواهد](evidence/P15-SPRING-BIZ-001/summary.md) |
-| IN_REVIEW | P15-SPRING-DISC-002 | BOTH | P03-MANIFEST-GATE-022 | [P15-SPRING-DISC-002](tasks/P15-SPRING-DISC-002.md) · [شواهد](evidence/P15-SPRING-DISC-002/summary.md) |
+| DONE | P15-SPRING-DISC-002 | BOTH | P03-MANIFEST-GATE-022 | [P15-SPRING-DISC-002](tasks/P15-SPRING-DISC-002.md) · [شواهد](evidence/P15-SPRING-DISC-002/summary.md) |
 | IN_REVIEW | P15-SPRING-ADR-003 | BOTH | P03-MANIFEST-GATE-022 | [P15-SPRING-ADR-003](tasks/P15-SPRING-ADR-003.md) · [شواهد](evidence/P15-SPRING-ADR-003/summary.md) |
 | TODO | P15-SPRING-API-004 | BOTH | P15-SPRING-ADR-003, P15-SPRING-API-004D | [P15-SPRING-API-004](tasks/P15-SPRING-API-004.md) |
 | DONE | P15-SPRING-API-004A | AI | P03-MANIFEST-GATE-022 | [P15-SPRING-API-004A](tasks/P15-SPRING-API-004A.md) · [شواهد](evidence/P15-SPRING-API-004A/summary.md) |
@@ -2760,7 +2760,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | انجام | Task ID | مجری | اولویت/ریسک | کار و خروجی | اعتبارسنجی |
 |---|---|---|---|---|---|
 | [ ] | `P15-SPRING-BIZ-001` | HUMAN | P0/HIGH | مدل استقرار و اقتصاد backend مستقل Spring | تعهد و contribution margin مستند؛ مدل self-host/managed و support روشن؛ نبود WordPress یا خرید ZIP مانع پروژه Spring نباشد. |
-| [ ] | `P15-SPRING-DISC-002` | BOTH | P0/HIGH | baseline کد،dependency،endpoint،schema و gap inventory | گزارش reproducible با commit SHA |
+| [x] | `P15-SPRING-DISC-002` | BOTH | P0/HIGH | baseline کد،dependency،endpoint،schema و gap inventory | گزارش reproducible با commit SHA |
 | [ ] | `P15-SPRING-ADR-003` | BOTH | P0/HIGH | ADR modular monolith،tenant model و bounded contextها | Auth/Catalog/Order/Payment/LMS/Clinic مرز روشن |
 | [ ] | `P15-SPRING-API-004` | BOTH | P0/HIGH | قرارداد مشترک API Spring و WordPress با parity واقعی | endpoint/schema/auth/error/paging/idempotency و capability version یکسان؛ stub یا endpoint غایب به‌عنوان parity تولیدی پذیرفته نشود. |
 | [ ] | `P15-SPRING-CODE-005` | AI | P0/HIGH | Manifest سرور مستقل با schema و entitlement مشترک | schema/compatibility و version negotiation؛ feature فراتر از بسته/مجوز رد؛ هیچ WordPress pairing برای دریافت داده لازم نباشد. |
