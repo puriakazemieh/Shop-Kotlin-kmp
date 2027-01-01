@@ -46,12 +46,13 @@ P17-DESKTOP-DISC-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: IN_REVIEW
+- با مجوز مالک، بررسی محلی نسخهٔ موجود مستقل از تصمیم تجاری انجام می‌شود. تأیید تجاری پیش‌نیاز 003 باقی است.
 - Phase/Area/Type: P17 / DESKTOP / DISC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P17-DESKTOP-BIZ-001
+- Depends on: P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P17-DESKTOP-OPS-001A
 - Blocks: P17-DESKTOP-ADR-003
 - Requirement source: Master checklist row P17-DESKTOP-DISC-002 و Source audit بخش DESKTOP
 
@@ -67,7 +68,7 @@ baseline برای هر OS منتخب
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P17-DESKTOP-BIZ-001
+- Dependencyها: P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P17-DESKTOP-OPS-001A
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -120,11 +121,6 @@ baseline برای هر OS منتخب
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P17-DESKTOP-DISC-002/summary.md)
+- Final status: IN_REVIEW

@@ -51,7 +51,7 @@ P17-DESKTOP-ADR-003
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P17-DESKTOP-DISC-002
+- Depends on: P17-DESKTOP-BIZ-001, P17-DESKTOP-DISC-002
 - Blocks: P17-DESKTOP-CODE-004
 - Requirement source: Master checklist row P17-DESKTOP-ADR-003 و Source audit بخش DESKTOP
 
@@ -67,7 +67,7 @@ scope و EOL روشن
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P17-DESKTOP-DISC-002
+- Dependencyها: P17-DESKTOP-BIZ-001, P17-DESKTOP-DISC-002
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

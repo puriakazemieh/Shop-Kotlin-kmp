@@ -52,7 +52,7 @@ P17-DESKTOP-BIZ-001
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
 - Depends on: P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P17-DESKTOP-OPS-001A
-- Blocks: P17-DESKTOP-DISC-002
+- Blocks: P17-DESKTOP-ADR-003
 - Requirement source: Master checklist row P17-DESKTOP-BIZ-001 و Source audit بخش DESKTOP
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
 
