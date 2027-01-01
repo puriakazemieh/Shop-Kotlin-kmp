@@ -97,6 +97,8 @@ class ClinicOperationalGuardTest {
             path.contains("/api/clinic/homework") -> """[]"""
             path.contains("/api/clinic/journal") -> """[]"""
             path.contains("/api/clinic/therapist-match/questions") -> """[]"""
+            path.endsWith("/api/admin/therapists/1/patients/2/messages/page") ->
+                """{"items":[{"id":8,"senderType":"THERAPIST","body":"Synthetic"}],"nextCursor":"12:8","schemaVersion":1}"""
             path.contains("/api/admin/therapists/1/patients/2/messages") -> """[]"""
             path.contains("/api/admin/therapists/appointments") -> """[]"""
             path.contains("/api/admin/therapists") -> """[]"""
@@ -134,7 +136,9 @@ class ClinicOperationalGuardTest {
             }
 
             val (status, responseBody) =
-                if (isForbiddenAppointmentPath(path)) {
+                if (path.endsWith("/api/admin/therapists/1/patients/3/messages/page")) {
+                    403 to """{"message":"Access denied"}"""
+                } else if (isForbiddenAppointmentPath(path)) {
                     403 to """{"message":"Access denied: appointment belongs to another patient"}"""
                 } else {
                     200 to resolveClinicResponseBody(path)
@@ -455,5 +459,30 @@ class ClinicOperationalGuardTest {
         assertEquals("cursor=12:10", lastQuery.get())
         assertIs<AppResult.Error>(repository.listMessagePage(2L, null))
         assertEquals(4, requestCount.get())
+    }
+
+    @Test
+    fun administrationPageKeepsLegacyReadsAndDoesNotRetryDeniedPages() = runBlocking {
+        val store = DefaultEffectiveFeatureStore(ResolvedFeatures.fromMap(mapOf("admin.mobile" to true, "clinic.messaging" to true)))
+        val koin = createKoin(
+            module {
+                single<EffectiveFeatureStore> { store }
+                single { FeatureUseCaseGuard(store) }
+                single { namespace }
+                single<AssetUrlResolver> { testAssetUrlResolver }
+            },
+        )
+        koin.get<TokenManager>().saveTokens("synthetic-admin-bearer-token", "synthetic-admin-refresh-token")
+        val repository = koin.get<AdminClinicRepository>()
+        val old = assertIs<AppResult.Success<*>>(repository.listMessagesWithPatient(1L, 2L))
+        assertEquals(emptyList<Any>(), old.data)
+        val result = assertIs<AppResult.Success<*>>(repository.listPatientMessagePage(1L, 2L, "12:10"))
+        val page = result.data as com.kazemieh.domain.clinic.ClinicMessagePage
+        assertEquals(8L, page.items.single().id)
+        assertEquals("12:8", page.nextCursor)
+        assertEquals("cursor=12:10", lastQuery.get())
+        val denied = assertIs<AppResult.Error>(repository.listPatientMessagePage(1L, 3L, null))
+        assertEquals(403, denied.code)
+        assertEquals(3, requestCount.get())
     }
 }

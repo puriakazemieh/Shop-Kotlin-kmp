@@ -157,6 +157,7 @@ interface AdminClinicRepository {
 
     // ---- پیام‌رسانی/تکلیف/ژورنالِ به‌اشتراک‌گذاشته‌شده (به‌عنوانِ درمانگر) ----
     suspend fun listMessagesWithPatient(therapistId: Long, userId: Long): AppResult<List<ClinicMessage>>
+    suspend fun listPatientMessagePage(therapistId: Long, userId: Long, cursor: String?): AppResult<ClinicMessagePage>
     suspend fun sendMessageToPatient(therapistId: Long, userId: Long, body: String): AppResult<ClinicMessage>
     suspend fun listHomeworkForPatient(therapistId: Long, userId: Long): AppResult<List<Homework>>
     suspend fun assignHomework(therapistId: Long, userId: Long, title: String, description: String?, dueDate: String?): AppResult<Homework>

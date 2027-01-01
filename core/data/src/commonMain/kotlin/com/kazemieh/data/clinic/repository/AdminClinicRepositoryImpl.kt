@@ -13,6 +13,7 @@ import com.kazemieh.domain.clinic.AdminSwitchRequest
 import com.kazemieh.domain.clinic.AdminTherapistParams
 import com.kazemieh.domain.clinic.AdminTherapistUpdateParams
 import com.kazemieh.domain.clinic.ClinicMessage
+import com.kazemieh.domain.clinic.ClinicMessagePage
 import com.kazemieh.domain.clinic.ClinicOrgSeat
 import com.kazemieh.domain.clinic.Homework
 import com.kazemieh.domain.clinic.HomeworkStatus
@@ -276,6 +277,21 @@ class AdminClinicRepositoryImpl(
         guard.guardOrError("clinic.messaging") {
             safeApiCall {
                 api.listMessagesWithPatient(therapistId, userId).map { it.toDomain() }
+            }
+        }
+
+    override suspend fun listPatientMessagePage(
+        therapistId: Long,
+        userId: Long,
+        cursor: String?,
+    ): AppResult<ClinicMessagePage> =
+        guard.guardOrError("clinic.messaging") {
+            safeApiCall {
+                val page = api.listPatientMessagePage(therapistId, userId, cursor)
+                require(page.schemaVersion == 1 && page.items.size <= 100 && (page.nextCursor == null || page.nextCursor != cursor)) {
+                    "Unsupported clinic message page"
+                }
+                ClinicMessagePage(page.items.map { it.toDomain() }, page.nextCursor)
             }
         }
 

@@ -1,6 +1,6 @@
 # P14-CLINIC-PERF-CODE-034D03 — قرارداد صفحه‌بندی پیام مدیر در KMP
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P14 / Clinic / CODE
 - Priority/Risk/Size: P2 / HIGH / M
 - Owner: AI
@@ -16,4 +16,7 @@
 
 ## Completion record
 
-- Final status: TODO
+- Final status: READY
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [نتیجهٔ پذیرش و حدود بررسی](../evidence/P14-CLINIC-PERF-CODE-034D03/summary.md)
+- Final status: DONE
