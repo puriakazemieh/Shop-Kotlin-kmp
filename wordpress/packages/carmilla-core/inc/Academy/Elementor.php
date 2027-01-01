@@ -2,6 +2,7 @@
 namespace Carmilla\Core\Adapter;
 
 use Carmilla\Core\Academy\CourseCatalogService;
+use Carmilla\Core\Academy\LessonMedia;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -63,10 +64,14 @@ final class CourseLessonsWidget extends AcademyWidget {
         if ( ! $this->visible( $id ) ) {
             return;
         }
-        $allowed = CourseCatalogService::is_course_accessible( $id, get_current_user_id() );
+        $viewer = get_current_user_id();
+        $allowed = CourseCatalogService::is_course_accessible( $id, $viewer );
         echo '<ol aria-label="' . esc_attr( $label ?: self::TITLE ) . '">';
-        foreach ( CourseCatalogService::parse_lessons( $id ) as $lesson ) {
-            $url = $allowed || $lesson['free'] ? esc_url_raw( $lesson['url'], [ 'https', 'http' ] ) : '';
+        foreach ( CourseCatalogService::parse_lessons( $id ) as $index => $lesson ) {
+            $url = $lesson['free'] ? esc_url_raw( $lesson['url'], [ 'https', 'http' ] ) : '';
+            if ( $allowed && ! $lesson['free'] ) {
+                $url = LessonMedia::link( $viewer, CourseCatalogService::lesson_id( $id, $index ), 0, $lesson['url'] );
+            }
             if ( $url ) {
                 printf( '<li><a rel="noreferrer" href="%s">%s</a></li>', esc_url( $url, [ 'https', 'http' ] ), esc_html( $lesson['title'] ) );
             } else {
