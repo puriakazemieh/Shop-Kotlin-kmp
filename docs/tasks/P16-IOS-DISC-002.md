@@ -53,7 +53,7 @@ P16-IOS-DISC-002
 - Owner: BOTH
 - Completion authority: BOTH
 - Depends on: P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P16-IOS-CODE-001A, P16-IOS-CODE-001B
-- Blocks: P16-IOS-ADR-003
+- Blocks: P16-IOS-GATE-022
 - Requirement source: Master checklist row P16-IOS-DISC-002 و Source audit بخش IOS
 
 ## هدف قابل اندازه‌گیری

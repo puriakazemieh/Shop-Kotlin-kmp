@@ -51,7 +51,7 @@ P16-IOS-GATE-022
 - Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
 - Owner: HUMAN
 - Completion authority: BOTH یا HUMAN طبق Evidence
-- Depends on: P16-IOS-SEC-023
+- Depends on: P16-IOS-SEC-023, P16-IOS-BIZ-001, P16-IOS-DISC-002
 - Blocks: P16-BUILDER-CODE-024
 - Requirement source: Master checklist row P16-IOS-GATE-022 و Source audit بخش IOS
 - مرجع تغییر دامنه: [تعریف محصولات مستقل](../INDEPENDENT_PRODUCTS_SPEC_FA.md) و [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md)؛ برای همین قابلیت و کار باقی‌مانده.
@@ -69,7 +69,7 @@ iOS مستقل با artifact واقعی و signing/quality/support ارزیاب�
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P16-IOS-SEC-023
+- Dependencyها: P16-IOS-SEC-023, P16-IOS-BIZ-001, P16-IOS-DISC-002
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

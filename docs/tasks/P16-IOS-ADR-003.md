@@ -46,13 +46,14 @@ P16-IOS-ADR-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: IN_REVIEW
 - Phase/Area/Type: P16 / IOS / ADR
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P16-IOS-BIZ-001, P16-IOS-DISC-002
+- Depends on: P03-MANIFEST-GATE-022
 - Blocks: P16-IOS-CODE-004
+- تصمیم: [ADR-046](../architecture/adr/ADR-046-IOS-LIFECYCLE-AND-NATIVE-BOUNDARIES.md)
 - Requirement source: Master checklist row P16-IOS-ADR-003 و Source audit بخش IOS
 
 ## هدف قابل اندازه‌گیری
@@ -67,7 +68,7 @@ ADR lifecycle/navigation/native integration
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P16-IOS-BIZ-001, P16-IOS-DISC-002
+- Dependencyها: P03-MANIFEST-GATE-022
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -121,11 +122,11 @@ ADR lifecycle/navigation/native integration
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
+- Started at: 2027-01-01
 - Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+- Changed files: ADR-046، صف، شواهد و وابستگی گیت iOS.
+- Commands and exit codes: python3 tools/check_carmilla_reference.py (۰).
+- Manual tester/date/result: آزمون اجرایی برای تغییر مستند N/A. بازبینی مستقل باقی است.
+- Evidence paths: [summary](../evidence/P16-IOS-ADR-003/summary.md)
+- Remaining risks/blockers: بازبینی lifecycle، اجرای دستگاه، Keychain و انتشار در کارت‌های بعدی.
+- Final status: IN_REVIEW

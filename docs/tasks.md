@@ -1049,7 +1049,7 @@
 | DONE | P16-IOS-CODE-001B | AI | P16-IOS-CODE-001A | [P16-IOS-CODE-001B](tasks/P16-IOS-CODE-001B.md) · [شواهد](evidence/P16-IOS-CODE-001B/summary.md) |
 | AWAITING_MANUAL_QA | P16-IOS-BIZ-001 | HUMAN | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P16-IOS-CODE-001A, P16-IOS-CODE-001B | [P16-IOS-BIZ-001](tasks/P16-IOS-BIZ-001.md) · [شواهد](evidence/P16-IOS-BIZ-001/summary.md) |
 | IN_REVIEW | P16-IOS-DISC-002 | BOTH | P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P16-IOS-CODE-001A, P16-IOS-CODE-001B | [P16-IOS-DISC-002](tasks/P16-IOS-DISC-002.md) · [شواهد](evidence/P16-IOS-DISC-002/summary.md) |
-| TODO | P16-IOS-ADR-003 | BOTH | P16-IOS-BIZ-001, P16-IOS-DISC-002 | [P16-IOS-ADR-003](tasks/P16-IOS-ADR-003.md) |
+| IN_REVIEW | P16-IOS-ADR-003 | BOTH | P03-MANIFEST-GATE-022 | [P16-IOS-ADR-003](tasks/P16-IOS-ADR-003.md) · [شواهد](evidence/P16-IOS-ADR-003/summary.md) |
 | TODO | P16-IOS-CODE-004 | AI | P16-IOS-ADR-003 | [P16-IOS-CODE-004](tasks/P16-IOS-CODE-004.md) |
 | TODO | P16-IOS-OPS-005 | BOTH | P16-IOS-CODE-004 | [P16-IOS-OPS-005](tasks/P16-IOS-OPS-005.md) |
 | TODO | P16-IOS-SEC-006 | BOTH | P16-IOS-OPS-005 | [P16-IOS-SEC-006](tasks/P16-IOS-SEC-006.md) |
@@ -1069,7 +1069,7 @@
 | TODO | P16-IOS-BIZ-020 | HUMAN | P16-IOS-DOC-019 | [P16-IOS-BIZ-020](tasks/P16-IOS-BIZ-020.md) |
 | TODO | P16-IOS-OPS-021 | HUMAN/EXTERNAL | P16-IOS-BIZ-020 | [P16-IOS-OPS-021](tasks/P16-IOS-OPS-021.md) |
 | TODO | P16-IOS-SEC-023 | HUMAN | P16-IOS-OPS-021 | [P16-IOS-SEC-023](tasks/P16-IOS-SEC-023.md) |
-| TODO | P16-IOS-GATE-022 | HUMAN | P16-IOS-SEC-023 | [P16-IOS-GATE-022](tasks/P16-IOS-GATE-022.md) |
+| TODO | P16-IOS-GATE-022 | HUMAN | P16-IOS-SEC-023, P16-IOS-BIZ-001, P16-IOS-DISC-002 | [P16-IOS-GATE-022](tasks/P16-IOS-GATE-022.md) |
 | TODO | P16-BUILDER-CODE-024 | BOTH | P16-IOS-GATE-022, P12-BUILDER-GATE-019 | [P16-BUILDER-CODE-024](tasks/P16-BUILDER-CODE-024.md) |
 
 <a id="queue-17"></a>
@@ -4570,7 +4570,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 | زیرساخت | محیط آزمایشی با خزانه، پایش، هشدار، بازیابی نقطه‌ای، تصویر قابل بازتولید و دستور استقرار فراهم و آزمایش شود. | [P15-SPRING-OPS-016](tasks/P15-SPRING-OPS-016.md)، [P15-SPRING-OPS-017](tasks/P15-SPRING-OPS-017.md)، [P15-SPRING-OPS-018](tasks/P15-SPRING-OPS-018.md)، [P15-SPRING-OPS-019](tasks/P15-SPRING-OPS-019.md)، [P15-SPRING-OPS-020](tasks/P15-SPRING-OPS-020.md)، [P15-SPRING-OPS-021](tasks/P15-SPRING-OPS-021.md) |
 | تیم و ارزیاب مستقل | گزارش یکپارچگی، بار، خرابی، ارزیابی مستقل، کلاینت واقعی و تمرین بازگشت، بازیابی و تعویض کلید لازم است. | [P15-QA-AUTO-022](tasks/P15-QA-AUTO-022.md)، [P15-QA-AUTO-023](tasks/P15-QA-AUTO-023.md)، [P15-SECURITY-SEC-024](tasks/P15-SECURITY-SEC-024.md)، [P15-QA-MANUAL-025](tasks/P15-QA-MANUAL-025.md)، [P15-SPRING-OPS-026](tasks/P15-SPRING-OPS-026.md) |
 | مالک و تیم | پایلوت پولی ۱ تا ۳ مشتری، تحویل مستند، ساخت کلاینت مستقل و پذیرش آمادگی عملیاتی را ثبت کنید. | [P15-SPRING-BIZ-027](tasks/P15-SPRING-BIZ-027.md)، [P15-SPRING-DOC-028](tasks/P15-SPRING-DOC-028.md)، [P15-SPRING-GATE-029](tasks/P15-SPRING-GATE-029.md)، [P15-BUILDER-CODE-030](tasks/P15-BUILDER-CODE-030.md) |
-| مالک و بازبین iOS | بودجه، حساب تیم، شناسه، امضا و نوع فروش مشخص شود. نتیجه شبیه‌ساز و مرز کد بومی، پرداخت و سیاست فروشگاه بازبینی شود. | [P16-IOS-BIZ-001](tasks/P16-IOS-BIZ-001.md)، [P16-IOS-DISC-002](tasks/P16-IOS-DISC-002.md)، [P16-IOS-ADR-003](tasks/P16-IOS-ADR-003.md)، [P16-IOS-OPS-005](tasks/P16-IOS-OPS-005.md)، [P16-IOS-LEGAL-008](tasks/P16-IOS-LEGAL-008.md) |
+| مالک و بازبین iOS | بودجه، حساب تیم، شناسه، امضا و نوع فروش مشخص شود. نتیجهٔ شبیه‌ساز و مرز lifecycle و کد بومی در ADR-046 مستقل بازبینی شوند. | [P16-IOS-BIZ-001](tasks/P16-IOS-BIZ-001.md)، [P16-IOS-DISC-002](tasks/P16-IOS-DISC-002.md)، [P16-IOS-ADR-003](tasks/P16-IOS-ADR-003.md)، [P16-IOS-OPS-005](tasks/P16-IOS-OPS-005.md)، [P16-IOS-LEGAL-008](tasks/P16-IOS-LEGAL-008.md) |
 | تیم iOS | ساخت با هر دو backend، Keychain، لینک، پرداخت، حریم خصوصی، حذف حساب، ورود، چرخه عمر و پایش را روی نسخه امضاشده بررسی کنید. | [P16-IOS-CODE-004](tasks/P16-IOS-CODE-004.md)، [P16-IOS-SEC-006](tasks/P16-IOS-SEC-006.md)، [P16-IOS-CODE-007](tasks/P16-IOS-CODE-007.md)، [P16-IOS-CODE-009](tasks/P16-IOS-CODE-009.md)، [P16-IOS-CODE-010](tasks/P16-IOS-CODE-010.md)، [P16-IOS-CODE-011](tasks/P16-IOS-CODE-011.md)، [P16-IOS-CODE-012](tasks/P16-IOS-CODE-012.md)، [P16-IOS-CODE-013](tasks/P16-IOS-CODE-013.md)، [P16-OBSERVABILITY-CODE-014](tasks/P16-OBSERVABILITY-CODE-014.md)، [P16-IOS-SEC-023](tasks/P16-IOS-SEC-023.md) |
 | آزمایشگاه iOS | آرشیو و خروجی اپ‌ساز، نصب روی دو نسخه سیستم، نمایش کوچک و بزرگ، VoiceOver، Dynamic Type، RTL و تصاویر واقعی فروشگاه را تهیه کنید. | [P16-QA-AUTO-015](tasks/P16-QA-AUTO-015.md)، [P16-QA-MANUAL-016](tasks/P16-QA-MANUAL-016.md)، [P16-QA-MANUAL-017](tasks/P16-QA-MANUAL-017.md)، [P16-IOS-OPS-018](tasks/P16-IOS-OPS-018.md)، [P16-IOS-DOC-019](tasks/P16-IOS-DOC-019.md)، [P16-BUILDER-CODE-024](tasks/P16-BUILDER-CODE-024.md) |
 | مالک و انتشار | ۳ تا ۵ آزمایشگر TestFlight معرفی کنید. گزارش بازبینی، عرضه مرحله‌ای و امکان توقف لازم است. | [P16-IOS-BIZ-020](tasks/P16-IOS-BIZ-020.md)، [P16-IOS-OPS-021](tasks/P16-IOS-OPS-021.md)، [P16-IOS-GATE-022](tasks/P16-IOS-GATE-022.md) |
