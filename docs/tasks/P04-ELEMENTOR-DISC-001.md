@@ -1,6 +1,6 @@
 # P04-ELEMENTOR-DISC-001 — کشف و ماتریس پوشش
 
-- Status: BLOCKED
+- Status: DONE
 - Size: M حداکثر؛ اگر بزرگ‌تر یا مبهم شد پیش از اجرا تفکیک و متوقف شود.
 - Owner: AI
 - Depends on: P04-WPTHEME-CODE-025, AUDIT-WEB-DIST
@@ -26,4 +26,5 @@
 - ۲۰۲۶-۱۲-۳۰، ثبت در سه ترکیب و بررسی editor انجام شد. تطبیق نسخهٔ Pro بدون نصب مجاز ممکن نیست.
 
 - [نتیجه و مانع اجرای کامل](../evidence/P04-ELEMENTOR-DISC-001/summary.md)
-- Final status: BLOCKED
+- ۲۰۲۷/۰۱/۰۱ · [آزمون محلی نسخه ارسالی ۳.۷.۲](../evidence/P04-ELEMENTOR-DISC-001/summary.md#pro372) با مجوز تست مالک. تأیید نسخه‌های دیگر یا عرضه تجاری خارج از این نتیجه است.
+- Final status: DONE

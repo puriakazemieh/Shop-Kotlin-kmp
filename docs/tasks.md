@@ -797,7 +797,7 @@
 
 | Status | Task ID | Owner | Depends on | کارت |
 |---|---|---|---|---|
-| BLOCKED | P04-ELEMENTOR-DISC-001 | AI | P04-WPTHEME-CODE-025, AUDIT-WEB-DIST | [P04-ELEMENTOR-DISC-001](tasks/P04-ELEMENTOR-DISC-001.md) · [شواهد](evidence/P04-ELEMENTOR-DISC-001/summary.md) |
+| DONE | P04-ELEMENTOR-DISC-001 | AI | P04-WPTHEME-CODE-025, AUDIT-WEB-DIST | [P04-ELEMENTOR-DISC-001](tasks/P04-ELEMENTOR-DISC-001.md) · [شواهد](evidence/P04-ELEMENTOR-DISC-001/summary.md) |
 | DONE | P04-ELEMENTOR-ADR-002 | AI | AUDIT-WEB-DIST, P04-WPTHEME-CODE-025 | [P04-ELEMENTOR-ADR-002](tasks/P04-ELEMENTOR-ADR-002.md) · [شواهد](evidence/P04-ELEMENTOR-ADR-002/summary.md) |
 | DONE | P04-ELEMENTOR-CODE-003 | AI | P04-ELEMENTOR-ADR-002 | [P04-ELEMENTOR-CODE-003](tasks/P04-ELEMENTOR-CODE-003.md) · [شواهد](evidence/P04-ELEMENTOR-CODE-003/summary.md) |
 | BLOCKED | P04-ELEMENTOR-CODE-004 | AI | P04-ELEMENTOR-CODE-003, P04-WPTHEME-CODE-025 | [P04-ELEMENTOR-CODE-004](tasks/P04-ELEMENTOR-CODE-004.md) · [شواهد](evidence/P04-ELEMENTOR-CODE-004/summary.md) |
@@ -2001,7 +2001,7 @@ Theme بدون Bridge تمام featureهای موجود پروژه را مطاب
 
 | بررسی | کارت | موضوع | وضعیت و شواهد |
 |---|---|---|---|
-| [ ] | `P04-ELEMENTOR-DISC-001` | کشف و ماتریس پوشش | [BLOCKED](evidence/P04-ELEMENTOR-DISC-001/summary.md) |
+| [x] | `P04-ELEMENTOR-DISC-001` | کشف و ماتریس پوشش | [DONE](evidence/P04-ELEMENTOR-DISC-001/summary.md) |
 | [x] | `P04-ELEMENTOR-ADR-002` | قرارداد معماری و همگام‌سازی | [DONE](evidence/P04-ELEMENTOR-ADR-002/summary.md) |
 | [x] | `P04-ELEMENTOR-CODE-003` | adapter مستقل | [DONE](evidence/P04-ELEMENTOR-CODE-003/summary.md) |
 | [ ] | `P04-ELEMENTOR-CODE-004` | مکان‌های هدر و فوتر | [BLOCKED](evidence/P04-ELEMENTOR-CODE-004/summary.md) |
