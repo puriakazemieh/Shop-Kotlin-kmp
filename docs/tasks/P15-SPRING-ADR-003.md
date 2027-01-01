@@ -46,7 +46,7 @@ P15-SPRING-ADR-003
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: IN_REVIEW
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P15 / SPRING / ADR
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
@@ -126,4 +126,5 @@ Auth/Catalog/Order/Payment/LMS/Clinic مرز روشن
 - Manual tester/date/result: اجرای نرم‌افزار برای تغییر مستندات N/A. بازبینی مستقل باقی است.
 - Evidence paths: [summary](../evidence/P15-SPRING-ADR-003/summary.md)
 - Remaining risks/blockers: بازبینی مستقل ADR و پذیرش استقرار دو tenant در مراحل QA.
-- Final status: IN_REVIEW
+- ۲۰۲۷/۰۱/۰۱ · بازبینی Codex · مرز دامنه‌ها و طرح tenant بررسی و خلأ manifest ثبت شد. تصمیم تجاری 001 باز است. [نتیجه](../evidence/P15-SPRING-ADR-003/summary.md#review-20270101)
+- Final status: AWAITING_MANUAL_QA
