@@ -21,6 +21,7 @@ final class SessionMessages {
 		];
 		foreach ( [ $patient, $staff ] as $path ) {
 			RestInfrastructure::register_route( $path . '/messages', $args );
+			RestInfrastructure::register_route( $path . '/messages/page', [ 'methods' => 'GET' ] + $args );
 			RestInfrastructure::register_route( $path . '/messages/file', [ 'callback' => [ SessionFiles::class, 'dispatch' ] ] + $args );
 		}
 		RestInfrastructure::register_route( $patient . '/messaging-status', [ 'methods' => 'GET' ] + $args );
@@ -96,6 +97,24 @@ final class SessionMessages {
 		if ( ! ClinicalStorage::available() ) {
 			return self::response( null, 503 );
 		}
+		$page = str_ends_with( rtrim( $request->get_route(), '/' ), '/messages/page' );
+		$limit = 50;
+		$before = null;
+		if ( $page ) {
+			$query = $request->get_query_params();
+			$limit = filter_var( $query['limit'] ?? '50', FILTER_VALIDATE_INT, [
+				'options' => [ 'min_range' => 1, 'max_range' => 100 ],
+			] );
+			$cursor = $query['cursor'] ?? null;
+			if ( false === $limit || ( null !== $cursor && ( ! is_string( $cursor )
+				|| ! preg_match( '/^([1-9][0-9]{0,18}):([1-9][0-9]{0,2})$/D', $cursor, $parts )
+				|| (string) $id !== $parts[1] || (int) $parts[2] > 200 ) ) ) {
+				return self::response( null, 400 );
+			}
+			if ( null !== $cursor ) {
+				$before = (int) $parts[2];
+			}
+		}
 		$write = 'POST' === $request->get_method();
 		if ( $write ) {
 			$data = $request->get_json_params();
@@ -133,13 +152,33 @@ final class SessionMessages {
 				if ( ! $files->exists( $file ) ) {
 					break;
 				}
-				if ( ! $write ) {
+				if ( ! $write && ! $page ) {
 					$row = ClinicalStorage::open( (string) $files->get_contents( $file ), basename( $dir ) . '/' . basename( $file ) );
 					if ( ! is_array( $row ) || $seq !== ( $row['id'] ?? 0 ) ) {
 						return self::response( null, 503 );
 					}
 					$rows[] = $row;
 				}
+			}
+			if ( $page ) {
+				if ( null !== $before && $before >= $seq ) {
+					return self::response( null, 400 );
+				}
+				$end = ( $before ?? $seq ) - 1;
+				$start = max( 1, $end - $limit + 1 );
+				for ( $position = $start; $position <= $end; ++$position ) {
+					$name = $position . '.json';
+					$row = ClinicalStorage::open( (string) $files->get_contents( $dir . '/' . $name ), basename( $dir ) . '/' . $name );
+					if ( ! is_array( $row ) || $position !== ( $row['id'] ?? 0 ) ) {
+						return self::response( null, 503 );
+					}
+					$rows[] = $row;
+				}
+				return self::response( [
+					'items' => $rows,
+					'nextCursor' => $start > 1 ? $id . ':' . $start : null,
+					'schemaVersion' => 1,
+				], 200 );
 			}
 			if ( ! $write ) {
 				return self::response( $rows, 200 );
