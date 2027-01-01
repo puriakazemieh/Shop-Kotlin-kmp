@@ -21,7 +21,7 @@
 | ۱۰ · انتشار محدود WordPress/PWA، Marketplace و Partner Pilot | [صف](#queue-10) | [معیارها](#criteria-10) | [سناریوها](#manual-10) | ۵ | ۱۹ |
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
-| ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۵ | ۱۵ |
+| ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۶ | ۱۴ |
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۳۶ | ۲۸ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۱ | ۳۰ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
@@ -883,7 +883,7 @@
 | Status | Task ID | Owner | Depends on | کارت |
 |---|---|---|---|---|
 | DONE | P13-LMS-DISC-001 | HUMAN | P04-WORDPRESS-GATE-037, P05-PAYMENT-GATE-024, P07-SEED-GATE-026 | [P13-LMS-DISC-001](tasks/P13-LMS-DISC-001.md) · [شواهد](evidence/P13-LMS-DISC-001/summary.md) |
-| AWAITING_MANUAL_QA | P13-LMS-ADR-002 | BOTH | P04-WORDPRESS-GATE-037, P05-PAYMENT-GATE-024, P07-SEED-GATE-026 | [P13-LMS-ADR-002](tasks/P13-LMS-ADR-002.md) · [شواهد](evidence/P13-LMS-ADR-002/summary.md) |
+| DONE | P13-LMS-ADR-002 | BOTH | P04-WORDPRESS-GATE-037, P05-PAYMENT-GATE-024, P07-SEED-GATE-026 | [P13-LMS-ADR-002](tasks/P13-LMS-ADR-002.md) · [شواهد](evidence/P13-LMS-ADR-002/summary.md) |
 | AWAITING_MANUAL_QA | P13-LMS-DATA-003 | AI | P04-WORDPRESS-GATE-037 | [P13-LMS-DATA-003](tasks/P13-LMS-DATA-003.md) · [شواهد](evidence/P13-LMS-DATA-003/summary.md) |
 | AWAITING_MANUAL_QA | P13-LMS-DATA-004 | AI | P04-WORDPRESS-GATE-037 | [P13-LMS-DATA-004](tasks/P13-LMS-DATA-004.md) · [شواهد](evidence/P13-LMS-DATA-004/summary.md) |
 | DONE | P13-LMS-SEC-005 | BOTH | P04-WORDPRESS-GATE-037 | [P13-LMS-SEC-005](tasks/P13-LMS-SEC-005.md) · [شواهد](evidence/P13-LMS-SEC-005/summary.md) |
@@ -2550,7 +2550,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | انجام | Task ID | مجری | اولویت/ریسک | کار و خروجی | اعتبارسنجی |
 |---|---|---|---|---|---|
 | [x] | [`P13-LMS-DISC-001`](evidence/P13-LMS-DISC-001/summary.md) | HUMAN | P0/HIGH | Scope نسخه اول: course/lesson/quiz/certificate؛ ثبت non-goalها | Product brief و سناریوهای پولی/رایگان تأیید شود |
-| [ ] | `P13-LMS-ADR-002` | BOTH | P0/HIGH | مالکیت canonical آموزش و مجوز بسته مستقل | نقشه entity/API/role/SKU و frontend هر میزبان؛ قرارداد backend Spring هم‌معنا؛ UI-only بودن Theme یا اجبار Plugin در قرارداد نباشد. |
+| [x] | [`P13-LMS-ADR-002`](evidence/P13-LMS-ADR-002/summary.md) | BOTH | P0/HIGH | مالکیت canonical آموزش و مجوز بسته مستقل | نقشه entity/API/role/SKU و frontend هر میزبان؛ قرارداد backend Spring هم‌معنا؛ UI-only بودن Theme یا اجبار Plugin در قرارداد نباشد. |
 | [ ] | `P13-LMS-DATA-003` | AI | P0/HIGH | schema/migration برای Course،Section،Lesson،Enrollment،Progress | install/upgrade/rollback روی DB واقعی تست شود |
 | [ ] | `P13-LMS-DATA-004` | AI | P0/HIGH | schema/migration برای Quiz،Question،Attempt،Certificate | versioning سؤال و attempt قابل بازتولید باشد |
 | [x] | [`P13-LMS-SEC-005`](evidence/P13-LMS-SEC-005/summary.md) | BOTH | P0/HIGH | نقش‌ها و capabilities مدرس/دانشجو/مدیر | deny-by-default و ماتریس RBAC/IDOR پاس شود |
