@@ -23,7 +23,7 @@
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۷ | ۱۸ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۴ | ۱۶ |
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۳۶ | ۲۸ |
-| ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۰ | ۳۰ |
+| ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۱ | ۳۰ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۱ | ۲۱ |
 | ۱۸ · پذیرش نهایی استقلال بسته‌ها و چهار کلاینت | [صف](#queue-18) | [معیارها](#criteria-18) | [طبق کارت فاز](#queue-18) | ۰ | ۵ |
@@ -995,7 +995,8 @@
 | TODO | P15-SPRING-ADR-003 | BOTH | P15-SPRING-BIZ-001, P15-SPRING-DISC-002 | [P15-SPRING-ADR-003](tasks/P15-SPRING-ADR-003.md) |
 | TODO | P15-SPRING-API-004 | BOTH | P15-SPRING-ADR-003 | [P15-SPRING-API-004](tasks/P15-SPRING-API-004.md) |
 | TODO | P15-SPRING-CODE-005 | AI | P15-SPRING-API-004 | [P15-SPRING-CODE-005](tasks/P15-SPRING-CODE-005.md) |
-| TODO | P15-SPRING-DATA-006 | BOTH | P15-SPRING-CODE-005 | [P15-SPRING-DATA-006](tasks/P15-SPRING-DATA-006.md) |
+| DONE | P15-SPRING-DATA-006A | AI | P03-MANIFEST-GATE-022 | [P15-SPRING-DATA-006A](tasks/P15-SPRING-DATA-006A.md) · [شواهد](evidence/P15-SPRING-DATA-006A/summary.md) |
+| TODO | P15-SPRING-DATA-006 | BOTH | P15-SPRING-CODE-005, P15-SPRING-DATA-006A | [P15-SPRING-DATA-006](tasks/P15-SPRING-DATA-006.md) |
 | TODO | P15-SPRING-DATA-007 | BOTH | P15-SPRING-DATA-006 | [P15-SPRING-DATA-007](tasks/P15-SPRING-DATA-007.md) |
 | TODO | P15-SPRING-SEC-008 | BOTH | P15-SPRING-DATA-007 | [P15-SPRING-SEC-008](tasks/P15-SPRING-SEC-008.md) |
 | TODO | P15-SPRING-SEC-009 | BOTH | P15-SPRING-SEC-008 | [P15-SPRING-SEC-009](tasks/P15-SPRING-SEC-009.md) |
@@ -2743,6 +2744,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [ ] | `P15-SPRING-ADR-003` | BOTH | P0/HIGH | ADR modular monolith،tenant model و bounded contextها | Auth/Catalog/Order/Payment/LMS/Clinic مرز روشن |
 | [ ] | `P15-SPRING-API-004` | BOTH | P0/HIGH | قرارداد مشترک API Spring و WordPress با parity واقعی | endpoint/schema/auth/error/paging/idempotency و capability version یکسان؛ stub یا endpoint غایب به‌عنوان parity تولیدی پذیرفته نشود. |
 | [ ] | `P15-SPRING-CODE-005` | AI | P0/HIGH | Manifest سرور مستقل با schema و entitlement مشترک | schema/compatibility و version negotiation؛ feature فراتر از بسته/مجوز رد؛ هیچ WordPress pairing برای دریافت داده لازم نباشد. |
+| [x] | [`P15-SPRING-DATA-006A`](evidence/P15-SPRING-DATA-006A/summary.md) | AI | P0/HIGH | اجرای Flyway روی PostgreSQL تازه | V1 و V2 با validate و بدون ساخت Hibernate |
 | [ ] | `P15-SPRING-DATA-006` | BOTH | P0/HIGH | PostgreSQL production profile و Flyway-only migration | fresh/upgrade/rollback-plan روی snapshot |
 | [ ] | `P15-SPRING-DATA-007` | BOTH | P0/HIGH | constraints/index/transaction boundary و timezone policy | query plan،race و integrity tests |
 | [ ] | `P15-SPRING-SEC-008` | BOTH | P0/HIGH | JWT access/refresh rotation،revocation و session/device policy | theft/reuse/expiry/logout-all tests |

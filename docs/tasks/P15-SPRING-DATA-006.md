@@ -48,10 +48,10 @@ P15-SPRING-DATA-006
 
 - Status: TODO
 - Phase/Area/Type: P15 / SPRING / DATA
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / L
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P15-SPRING-CODE-005
+- Depends on: P15-SPRING-CODE-005, P15-SPRING-DATA-006A
 - Blocks: P15-SPRING-DATA-007
 - Requirement source: Master checklist row P15-SPRING-DATA-006 و Source audit بخش SPRING
 
@@ -67,7 +67,7 @@ fresh/upgrade/rollback-plan روی snapshot
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P15-SPRING-CODE-005
+- Dependencyها: P15-SPRING-CODE-005, P15-SPRING-DATA-006A
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
