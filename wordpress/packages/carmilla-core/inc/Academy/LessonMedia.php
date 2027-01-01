@@ -71,7 +71,7 @@ final class LessonMedia {
 		header( 'Cache-Control: private, no-store, max-age=0' );
 		header( 'Referrer-Policy: no-referrer' );
 		header( 'X-Content-Type-Options: nosniff' );
-		$user = get_current_user_id();
+		$user = (int) \Carmilla\Core\Rest\RestInfrastructure::authenticate_bearer( get_current_user_id() );
 		$lesson = (int) filter_input( INPUT_GET, 'lesson', FILTER_VALIDATE_INT );
 		$slot = filter_input( INPUT_GET, 'slot', FILTER_VALIDATE_INT );
 		$until = (int) filter_input( INPUT_GET, 'until', FILTER_VALIDATE_INT );
