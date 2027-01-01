@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 require_once __DIR__ . '/ClinicalStorage.php';
+require_once __DIR__ . '/TherapistSwitch.php';
 
 if ( ! class_exists( __NAMESPACE__ . '\ClinicalList', false ) ) {
 final class ClinicalList {

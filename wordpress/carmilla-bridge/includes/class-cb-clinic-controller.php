@@ -428,9 +428,8 @@ class Carmilla_Bridge_Clinic_Controller {
 		$body = $request->get_json_params();
 		$from = (int) ( $body['fromTherapistId'] ?? 0 );
 		$to   = isset( $body['toTherapistId'] ) ? (int) $body['toTherapistId'] : null;
-		$list = $this->user_list( $uid, 'cb_switch_requests' );
+		$requests = new \Carmilla\Core\Clinic\TherapistSwitch( $uid );
 		$entry = array(
-			'id'               => $this->next_seq( $uid, 'cb_switch_seq' ),
 			'fromTherapistId'  => $from,
 			'fromTherapistName' => get_the_title( $from ),
 			'toTherapistId'    => $to,
@@ -440,13 +439,19 @@ class Carmilla_Bridge_Clinic_Controller {
 			'adminNote'        => null,
 			'createdAt'        => gmdate( 'c' ),
 		);
-		array_unshift( $list, $entry );
-		update_user_meta( $uid, 'cb_switch_requests', $list );
+		$entry = $requests->submit( $entry );
+		if ( null === $entry ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
 		return carmilla_bridge_response( $entry, 201 );
 	}
 
 	public function my_switches(): WP_REST_Response {
-		return carmilla_bridge_response( $this->user_list( get_current_user_id(), 'cb_switch_requests' ) );
+		$rows = ( new \Carmilla\Core\Clinic\TherapistSwitch( get_current_user_id() ) )->entries();
+		if ( null === $rows ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		return carmilla_bridge_response( array_values( $rows ) );
 	}
 
 	// ---- therapist match ----------------------------------------------------
@@ -488,11 +493,6 @@ class Carmilla_Bridge_Clinic_Controller {
 	}
 
 	// ---- small user-list helpers -------------------------------------------
-
-	private function user_list( int $uid, string $key ): array {
-		$v = get_user_meta( $uid, $key, true );
-		return is_array( $v ) ? array_values( $v ) : array();
-	}
 
 	private function next_seq( int $uid, string $key ): int {
 		$n = (int) get_user_meta( $uid, $key, true ) + 1;

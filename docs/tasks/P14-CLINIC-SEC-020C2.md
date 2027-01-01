@@ -1,6 +1,6 @@
 # P14-CLINIC-SEC-020C2 — پرونده شخصی
 
-- Status: TODO
+- Status: READY
 - Depends on: P14-CLINIC-SEC-020C2B
 - Parent: P14-CLINIC-SEC-020C
 - Size: L

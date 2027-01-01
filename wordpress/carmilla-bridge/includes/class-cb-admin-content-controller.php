@@ -92,8 +92,8 @@ class Carmilla_Bridge_Admin_Content_Controller {
 					register_rest_route( $ns, '/api/admin/therapists/appointments/(?P<id>\d+)/confirm', array( 'methods' => 'POST', 'callback' => '__return_empty_array', 'permission_callback' => '__return_false' ) );
 					register_rest_route( $ns, '/api/admin/therapists/appointments/(?P<id>\d+)/complete', array( 'methods' => 'POST', 'callback' => '__return_empty_array', 'permission_callback' => '__return_false' ) );
 				}
-				register_rest_route( $ns, '/api/admin/clinic/switch-requests', array( 'methods' => 'GET', 'callback' => array( $this, 'switch_requests' ), 'permission_callback' => $admin ) );
-				register_rest_route( $ns, '/api/admin/clinic/switch-requests/(?P<id>\d+)/review', array( 'methods' => 'POST', 'callback' => array( $this, 'review_switch' ), 'permission_callback' => $admin ) );
+				register_rest_route( $ns, '/api/admin/clinic/switch-requests', array( 'methods' => 'GET', 'callback' => array( $this, 'switch_requests' ), 'permission_callback' => array( 'CB_Plugin', 'require_health_admin' ) ) );
+				register_rest_route( $ns, '/api/admin/clinic/switch-requests/(?P<id>\d+)/review', array( 'methods' => 'POST', 'callback' => array( $this, 'review_switch' ), 'permission_callback' => array( 'CB_Plugin', 'require_health_admin' ) ) );
 			}
 		}
 
@@ -632,12 +632,21 @@ class Carmilla_Bridge_Admin_Content_Controller {
 				$page,
 				$per_page
 			);
-			return \Carmilla\Core\Rest\RestInfrastructure::paginated_response( $res['items'], $res['total'], $res['page'], $res['perPage'] );
+			$items = [];
+			$users = [];
+			foreach ( $res['items'] as $item ) {
+				$uid = $item['userId'];
+				$users[ $uid ] = $users[ $uid ] ?? ( new \Carmilla\Core\Clinic\TherapistSwitch( $uid ) )->entries();
+				if ( isset( $users[ $uid ][ $item['id'] ] ) ) {
+					$items[] = $users[ $uid ][ $item['id'] ] + [ 'userId' => $uid, 'userName' => $item['userName'] ];
+				}
+			}
+			return \Carmilla\Core\Rest\RestInfrastructure::paginated_response( $items, $res['total'], $res['page'], $res['perPage'] );
 		}
 		$users = get_users( array( 'meta_key' => 'cb_switch_requests', 'number' => 500 ) );
 		$out   = array();
 		foreach ( $users as $u ) {
-			foreach ( (array) get_user_meta( $u->ID, 'cb_switch_requests', true ) as $r ) {
+			foreach ( ( new \Carmilla\Core\Clinic\TherapistSwitch( $u->ID ) )->entries() ?? [] as $r ) {
 				$r['userId']   = (int) $u->ID;
 				$r['userName'] = $u->display_name;
 				$out[]         = $r;
@@ -647,7 +656,23 @@ class Carmilla_Bridge_Admin_Content_Controller {
 	}
 
 	public function review_switch( WP_REST_Request $request ): WP_REST_Response {
-		return $this->review_user_meta_list( 'cb_switch_requests', (int) $request['id'], $request, 'api/admin/clinic/switch-requests' );
+		$id = (int) $request->get_url_params()['id'];
+		$uid = \Carmilla\Core\Admin\AdminItemOwnershipIndex::resolve_owner(
+			\Carmilla\Core\Admin\AdminItemOwnershipIndex::TYPE_THERAPIST_SWITCH, $id, true
+		);
+		$requests = new \Carmilla\Core\Clinic\TherapistSwitch( (int) $uid );
+		$entry = $requests->entries()[ $id ] ?? null;
+		if ( ! $entry ) {
+			return carmilla_bridge_error( 'یافت نشد', 404, 'NOT_FOUND', 'api/admin/clinic/switch-requests' );
+		}
+		$body = $request->get_json_params();
+		$entry['status'] = ! empty( $body['approve'] ) ? 'APPROVED' : 'REJECTED';
+		$entry['adminNote'] = isset( $body['adminNote'] ) ? sanitize_text_field( (string) $body['adminNote'] ) : null;
+		$entry['resolvedAt'] = gmdate( 'c' );
+		if ( ! $requests->save( $entry ) ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
+		return carmilla_bridge_response( null, 200 );
 	}
 
 	// ---- psych tests --------------------------------------------------------

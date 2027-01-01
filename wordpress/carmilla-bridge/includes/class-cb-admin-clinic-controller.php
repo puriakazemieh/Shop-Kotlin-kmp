@@ -59,8 +59,7 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 	}
 
 	private function tags( int $tid, int $uid ): array {
-		$v = get_user_meta( $uid, "cb_patient_tags_$tid", true );
-		return is_array( $v ) ? array_values( $v ) : array();
+		return ( new \Carmilla\Core\Clinic\ClinicalList( $uid, "cb_patient_tags_$tid" ) )->rows() ?? [];
 	}
 
 	public function list_patients( WP_REST_Request $request ): WP_REST_Response {
@@ -125,7 +124,10 @@ class Carmilla_Bridge_Admin_Clinic_Controller {
 		$tid  = (int) $request['id'];
 		$uid  = (int) $request['uid'];
 		$tags = array_map( 'sanitize_text_field', (array) ( $request->get_json_params()['tags'] ?? array() ) );
-		update_user_meta( $uid, "cb_patient_tags_$tid", array_values( $tags ) );
+		$records = new \Carmilla\Core\Clinic\ClinicalList( $uid, "cb_patient_tags_$tid" );
+		if ( ! $records->save( $tags ) ) {
+			return carmilla_bridge_error( 'پرونده در دسترس نیست', 503, 'CLINIC_STORAGE_UNAVAILABLE', 'api/clinic' );
+		}
 		return carmilla_bridge_response( null, 200 );
 	}
 
