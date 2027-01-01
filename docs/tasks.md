@@ -885,7 +885,7 @@
 | DONE | P13-LMS-DISC-001 | HUMAN | P04-WORDPRESS-GATE-037, P05-PAYMENT-GATE-024, P07-SEED-GATE-026 | [P13-LMS-DISC-001](tasks/P13-LMS-DISC-001.md) · [شواهد](evidence/P13-LMS-DISC-001/summary.md) |
 | DONE | P13-LMS-ADR-002 | BOTH | P04-WORDPRESS-GATE-037, P05-PAYMENT-GATE-024, P07-SEED-GATE-026 | [P13-LMS-ADR-002](tasks/P13-LMS-ADR-002.md) · [شواهد](evidence/P13-LMS-ADR-002/summary.md) |
 | DONE | P13-LMS-DATA-003 | AI | P04-WORDPRESS-GATE-037 | [P13-LMS-DATA-003](tasks/P13-LMS-DATA-003.md) · [شواهد](evidence/P13-LMS-DATA-003/summary.md) |
-| AWAITING_MANUAL_QA | P13-LMS-DATA-004 | AI | P04-WORDPRESS-GATE-037 | [P13-LMS-DATA-004](tasks/P13-LMS-DATA-004.md) · [شواهد](evidence/P13-LMS-DATA-004/summary.md) |
+| DONE | P13-LMS-DATA-004 | AI | P04-WORDPRESS-GATE-037 | [P13-LMS-DATA-004](tasks/P13-LMS-DATA-004.md) · [شواهد](evidence/P13-LMS-DATA-004/summary.md) |
 | DONE | P13-LMS-SEC-005 | BOTH | P04-WORDPRESS-GATE-037 | [P13-LMS-SEC-005](tasks/P13-LMS-SEC-005.md) · [شواهد](evidence/P13-LMS-SEC-005/summary.md) |
 | AWAITING_MANUAL_QA | P13-LMS-CODE-006 | AI | P13-LMS-SEC-005 | [P13-LMS-CODE-006](tasks/P13-LMS-CODE-006.md) · [شواهد](evidence/P13-LMS-CODE-006/summary.md) |
 | AWAITING_MANUAL_QA | P13-LMS-CODE-007 | BOTH | P13-LMS-SEC-005 | [P13-LMS-CODE-007](tasks/P13-LMS-CODE-007.md) · [شواهد](evidence/P13-LMS-CODE-007/summary.md) |
@@ -2572,7 +2572,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [x] | [`P13-LMS-DISC-001`](evidence/P13-LMS-DISC-001/summary.md) | HUMAN | P0/HIGH | Scope نسخه اول: course/lesson/quiz/certificate؛ ثبت non-goalها | Product brief و سناریوهای پولی/رایگان تأیید شود |
 | [x] | [`P13-LMS-ADR-002`](evidence/P13-LMS-ADR-002/summary.md) | BOTH | P0/HIGH | مالکیت canonical آموزش و مجوز بسته مستقل | نقشه entity/API/role/SKU و frontend هر میزبان؛ قرارداد backend Spring هم‌معنا؛ UI-only بودن Theme یا اجبار Plugin در قرارداد نباشد. |
 | [x] | `P13-LMS-DATA-003` | AI | P0/HIGH | schema/migration برای Course،Section،Lesson،Enrollment،Progress | install/upgrade/rollback روی DB واقعی تست شود |
-| [ ] | `P13-LMS-DATA-004` | AI | P0/HIGH | schema/migration برای Quiz،Question،Attempt،Certificate | versioning سؤال و attempt قابل بازتولید باشد |
+| [x] | `P13-LMS-DATA-004` | AI | P0/HIGH | schema/migration برای Quiz،Question،Attempt،Certificate | versioning سؤال و attempt قابل بازتولید باشد |
 | [x] | [`P13-LMS-SEC-005`](evidence/P13-LMS-SEC-005/summary.md) | BOTH | P0/HIGH | نقش‌ها و capabilities مدرس/دانشجو/مدیر | deny-by-default و ماتریس RBAC/IDOR پاس شود |
 | [ ] | `P13-LMS-CODE-006` | AI | P0/HIGH | فهرست و جزئیات دوره در دو محصول و کلاینت مستقل | Theme-only و Plugin-only بدون اپ نیز دوره را نمایش دهند؛ feature غایب/غیرمجاز/خاموش از لینک مستقیم و API باز نشود. |
 | [ ] | `P13-LMS-CODE-007` | BOTH | P0/HIGH | enrollment و entitlement رایگان/پولی/دستی | refund/expiry/revoke دسترسی را واقعاً قطع کند |
