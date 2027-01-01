@@ -135,10 +135,18 @@ data class ClinicMessageResponse(
 )
 
 @Serializable
+data class ClinicMessagePageResponse(
+    val items: List<ClinicMessageResponse>,
+    val nextCursor: String? = null,
+    val schemaVersion: Int
+)
+
+@Serializable
 data class MessagingPlanStatusResponse(
     val therapistId: Long,
     val active: Boolean,
-    val freeMessagesRemaining: Int
+    val freeMessagesRemaining: Int,
+    val messagePageSchemaVersion: Int? = null
 )
 
 // ---------- تکلیف/تمرینِ بینِ‌جلسه‌ای (Phase Y) ----------

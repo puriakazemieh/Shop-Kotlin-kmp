@@ -31,12 +31,15 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class ClinicOperationalGuardTest {
     private lateinit var server: HttpServer
     private val requestCount = AtomicInteger(0)
     private val requestHeadersList = mutableListOf<Map<String, String>>()
+    private val lastQuery = java.util.concurrent.atomic.AtomicReference<String?>()
+
     private val originalBaseUrl = ApiConfig.baseUrlOverride
 
     private val namespace =
@@ -82,6 +85,12 @@ class ClinicOperationalGuardTest {
                 "{\"appointmentId\":1,\"patientName\":\"Ali\",\"therapistName\":\"Dr. Sara\",\"therapistSpec" +
                     "ialty\":\"CBT\",\"sessionMode\":\"ONLINE\",\"sessionDate\":\"2026-11-22\",\"sessionDurationM" +
                     "inutes\":50,\"amountPaid\":500000.0}"
+            path.endsWith("/api/clinic/therapists/1/messages/page") ->
+                """{"items":[{"id":9,"senderType":"PATIENT","body":"Synthetic"}],"nextCursor":"12:9","schemaVersion":1}"""
+            path.endsWith("/api/clinic/therapists/2/messages/page") ->
+                """{"items":[],"nextCursor":"123","schemaVersion":2}"""
+            path.endsWith("/api/clinic/therapists/2/messaging-status") ->
+                """{"therapistId":2,"active":true,"freeMessagesRemaining":5,"messagePageSchemaVersion":1}"""
             path.contains("/api/clinic/therapists/1/messages") -> """[]"""
             path.contains("/api/clinic/therapists/1/messaging-status") ->
                 """{"therapistId":1,"active":true,"freeMessagesRemaining":5}"""
@@ -118,6 +127,7 @@ class ClinicOperationalGuardTest {
         server.createContext("/") { exchange ->
             requestCount.incrementAndGet()
             val path = exchange.requestURI.path
+            lastQuery.set(exchange.requestURI.query)
             val headersMap = exchange.requestHeaders.entries.associate { (k, v) -> k to v.joinToString(",") }
             synchronized(requestHeadersList) {
                 requestHeadersList.add(headersMap)
@@ -418,4 +428,32 @@ class ClinicOperationalGuardTest {
                 "After dynamic store update, subsequent call must reach transport (count=1)",
             )
         }
+
+    @Test
+    fun patientMessagePageHonorsTheExistingFeatureGuardAndValidatesTheSchema() = runBlocking {
+        val store = DefaultEffectiveFeatureStore(
+            ResolvedFeatures.fromMap(mapOf("clinic.messaging" to true)),
+        )
+        val koin = createKoin(
+            module {
+                single<EffectiveFeatureStore> { store }
+                single { FeatureUseCaseGuard(store) }
+                single { namespace }
+                single<AssetUrlResolver> { testAssetUrlResolver }
+            },
+        )
+        val repository = koin.get<ClinicRepository>()
+        assertNull(assertIs<AppResult.Success<*>>(repository.messagingStatus(1L)).let {
+            (it.data as com.kazemieh.domain.clinic.MessagingPlanStatus).messagePageSchemaVersion
+        })
+        val capability = assertIs<AppResult.Success<*>>(repository.messagingStatus(2L))
+        assertEquals(1, (capability.data as com.kazemieh.domain.clinic.MessagingPlanStatus).messagePageSchemaVersion)
+        val response = assertIs<AppResult.Success<*>>(repository.listMessagePage(1L, "12:10"))
+        val page = response.data as com.kazemieh.domain.clinic.ClinicMessagePage
+        assertEquals("12:9", page.nextCursor)
+        assertEquals(9L, page.items.single().id)
+        assertEquals("cursor=12:10", lastQuery.get())
+        assertIs<AppResult.Error>(repository.listMessagePage(2L, null))
+        assertEquals(4, requestCount.get())
+    }
 }

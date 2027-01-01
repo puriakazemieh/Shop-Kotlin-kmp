@@ -22,7 +22,7 @@
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۶ | ۱۴ |
-| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۴۳ | ۲۸ |
+| ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۴۴ | ۲۷ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۱ | ۳۰ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۲ | ۲۰ |
@@ -975,7 +975,7 @@
 | DONE | P14-CLINIC-PERF-CODE-034B03 | AI | P14-CLINIC-PERF-CODE-034B02 | [P14-CLINIC-PERF-CODE-034B03](tasks/P14-CLINIC-PERF-CODE-034B03.md) · [شواهد](evidence/P14-CLINIC-PERF-CODE-034B03/summary.md) |
 | DONE | P14-CLINIC-PERF-CODE-034B04A | AI | P14-CLINIC-PERF-CODE-034B03 | [P14-CLINIC-PERF-CODE-034B04A](tasks/P14-CLINIC-PERF-CODE-034B04A.md) · [شواهد](evidence/P14-CLINIC-PERF-CODE-034B04A/summary.md) |
 | DONE | P14-CLINIC-PERF-CODE-034B04B | AI | P14-CLINIC-PERF-CODE-034B04A | [P14-CLINIC-PERF-CODE-034B04B](tasks/P14-CLINIC-PERF-CODE-034B04B.md) · [شواهد](evidence/P14-CLINIC-PERF-CODE-034B04B/summary.md) |
-| TODO | P14-CLINIC-PERF-CODE-034B04 | AI | P14-CLINIC-PERF-CODE-034B04B | [P14-CLINIC-PERF-CODE-034B04](tasks/P14-CLINIC-PERF-CODE-034B04.md) |
+| DONE | P14-CLINIC-PERF-CODE-034B04 | AI | P14-CLINIC-PERF-CODE-034B04B | [P14-CLINIC-PERF-CODE-034B04](tasks/P14-CLINIC-PERF-CODE-034B04.md) · [شواهد](evidence/P14-CLINIC-PERF-CODE-034B04/summary.md) |
 | TODO | P14-CLINIC-PERF-CODE-034B05 | AI | P14-CLINIC-PERF-CODE-034B04 | [P14-CLINIC-PERF-CODE-034B05](tasks/P14-CLINIC-PERF-CODE-034B05.md) |
 | TODO | P14-CLINIC-PERF-CODE-034C | AI | P14-CLINIC-PERF-CODE-034B | [P14-CLINIC-PERF-CODE-034C](tasks/P14-CLINIC-PERF-CODE-034C.md) |
 | TODO | P14-CLINIC-PERF-CODE-034D | AI | P14-CLINIC-PERF-CODE-034C | [P14-CLINIC-PERF-CODE-034D](tasks/P14-CLINIC-PERF-CODE-034D.md) |
@@ -4517,7 +4517,7 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 
 ## راهنمای پیگیری مالک و تیم در ۲۰۲۷/۰۱/۰۱
 
-این نمایه عکس لحظه‌ای از ۱۷۶ کارت فازها و یک ممیزی مستقل است. وضعیت جاری و وابستگی‌ها را در [صف](#queue) بخوانید. هر شناسه به کارت و معیارهای آن می‌رسد. تحویل ورودی مالک فقط مسیر اجرا را باز می‌کند. برای بستن کارت، نسخه، محیط، گام‌ها، نتیجهٔ واقعی و شواهد پالایش‌شده را ثبت و معیارهای همان کارت را بررسی کنید. کلید، هویت مشتری، دادهٔ سلامت و قرارداد خام در مخزن یا چت قرار نگیرد.
+این نمایه عکس لحظه‌ای از ۱۷۵ کارت فازها و یک ممیزی مستقل است. وضعیت جاری و وابستگی‌ها را در [صف](#queue) بخوانید. هر شناسه به کارت و معیارهای آن می‌رسد. تحویل ورودی مالک فقط مسیر اجرا را باز می‌کند. برای بستن کارت، نسخه، محیط، گام‌ها، نتیجهٔ واقعی و شواهد پالایش‌شده را ثبت و معیارهای همان کارت را بررسی کنید. کلید، هویت مشتری، دادهٔ سلامت و قرارداد خام در مخزن یا چت قرار نگیرد.
 
 | مسئول پیگیری | اقدام و مدرک لازم | کارت‌های مرتبط |
 |---|---|---|
@@ -4564,4 +4564,4 @@ npx serve composeApp/build/dist/js/productionExecutable -p 8080
 | تیم دسکتاپ | بسته بومی دو backend، خزانه، بازگشت پرداخت، فایل و درس، به‌روزرسانی امضاشده، پایش و اتصال اپ‌ساز را در هر سیستم هدف بیازمایید. | [P17-DESKTOP-CODE-004](tasks/P17-DESKTOP-CODE-004.md)، [P17-DESKTOP-SEC-005](tasks/P17-DESKTOP-SEC-005.md)، [P17-DESKTOP-CODE-006](tasks/P17-DESKTOP-CODE-006.md)، [P17-DESKTOP-CODE-007](tasks/P17-DESKTOP-CODE-007.md)، [P17-DESKTOP-CODE-008](tasks/P17-DESKTOP-CODE-008.md)، [P17-DESKTOP-OPS-009](tasks/P17-DESKTOP-OPS-009.md)، [P17-DESKTOP-OPS-011](tasks/P17-DESKTOP-OPS-011.md)، [P17-OBSERVABILITY-CODE-012](tasks/P17-OBSERVABILITY-CODE-012.md)، [P17-BUILDER-CODE-020](tasks/P17-BUILDER-CODE-020.md)، [P17-DESKTOP-CODE-021](tasks/P17-DESKTOP-CODE-021.md) |
 | آزمایشگاه و مالک | نصب، ارتقا، بازگشت، آفلاین، صفحه‌خوان، DPI، درگاه دانلود و پشتیبانی را بررسی کنید. پایلوت قراردادی ۱ تا ۳ مشتری و پذیرش ثبت شود. | [P17-QA-AUTO-013](tasks/P17-QA-AUTO-013.md)، [P17-QA-MANUAL-014](tasks/P17-QA-MANUAL-014.md)، [P17-QA-MANUAL-015](tasks/P17-QA-MANUAL-015.md)، [P17-DESKTOP-OPS-016](tasks/P17-DESKTOP-OPS-016.md)، [P17-DESKTOP-BIZ-017](tasks/P17-DESKTOP-BIZ-017.md)، [P17-DESKTOP-DOC-018](tasks/P17-DESKTOP-DOC-018.md)، [P17-DESKTOP-GATE-019](tasks/P17-DESKTOP-GATE-019.md) |
 | تیم پذیرش و مالک | پس از تکمیل پیش‌نیازها، هر دو بسته را مستقل با چهار بیلدر و هر چهار کلاینت را با Spring و سه حالت وردپرس بیازمایید. نسخه، مدرک هر ترکیب و تصمیم نهایی سه خانواده ثبت شود. | [P18-QA-AUTO-001](tasks/P18-QA-AUTO-001.md)، [P18-QA-MANUAL-002](tasks/P18-QA-MANUAL-002.md)، [P18-QA-MANUAL-003](tasks/P18-QA-MANUAL-003.md)، [P18-QA-MANUAL-004](tasks/P18-QA-MANUAL-004.md)، [P18-PRODUCT-GATE-005](tasks/P18-PRODUCT-GATE-005.md) |
-| تیم وردپرس، Spring و کلاینت | با صفحه‌بندی، تاریخچهٔ قدیمی قابل دسترس بماند. هر پیاده‌سازی و نتیجهٔ پذیرش با دادهٔ ساختگی ثبت شود. | [P14-CLINIC-PERF-CODE-034B04](tasks/P14-CLINIC-PERF-CODE-034B04.md)، [P14-CLINIC-PERF-CODE-034B05](tasks/P14-CLINIC-PERF-CODE-034B05.md) |
+| تیم وردپرس، Spring و کلاینت | با صفحه‌بندی، تاریخچهٔ قدیمی قابل دسترس بماند. هر پیاده‌سازی و نتیجهٔ پذیرش با دادهٔ ساختگی ثبت شود. | [P14-CLINIC-PERF-CODE-034B05](tasks/P14-CLINIC-PERF-CODE-034B05.md) |

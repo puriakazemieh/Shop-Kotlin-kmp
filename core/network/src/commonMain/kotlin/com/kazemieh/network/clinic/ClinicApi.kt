@@ -16,6 +16,7 @@ interface ClinicApi {
     suspend fun getMySwitchRequests(): List<SwitchRequestResponse>
 
     suspend fun listMessages(therapistId: Long): List<ClinicMessageResponse>
+    suspend fun listMessagePage(therapistId: Long, cursor: String?): ClinicMessagePageResponse
     suspend fun sendMessage(therapistId: Long, request: SendMessageRequestDto): ClinicMessageResponse
     suspend fun messagingStatus(therapistId: Long): MessagingPlanStatusResponse
 

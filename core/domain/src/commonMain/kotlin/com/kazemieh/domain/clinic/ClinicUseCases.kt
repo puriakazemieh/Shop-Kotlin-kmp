@@ -47,6 +47,7 @@ class GetMySwitchRequestsUseCase(private val repository: ClinicRepository) {
 
 class GetClinicMessagesUseCase(private val repository: ClinicRepository) {
     suspend operator fun invoke(therapistId: Long) = repository.listMessages(therapistId)
+    suspend fun page(therapistId: Long, cursor: String? = null) = repository.listMessagePage(therapistId, cursor)
 }
 
 class SendClinicMessageUseCase(private val repository: ClinicRepository) {

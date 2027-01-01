@@ -7,6 +7,7 @@ import com.kazemieh.domain.clinic.Appointment
 import com.kazemieh.domain.clinic.AppointmentStatus
 import com.kazemieh.domain.clinic.AvailabilitySlot
 import com.kazemieh.domain.clinic.ClinicMessage
+import com.kazemieh.domain.clinic.ClinicMessagePage
 import com.kazemieh.domain.clinic.ClinicRepository
 import com.kazemieh.domain.clinic.Homework
 import com.kazemieh.domain.clinic.HomeworkStatus
@@ -153,6 +154,17 @@ class ClinicRepositoryImpl(
             }
         }
 
+    override suspend fun listMessagePage(therapistId: Long, cursor: String?): AppResult<ClinicMessagePage> =
+        guard.guardOrError("clinic.messaging") {
+            safeApiCall {
+                val page = api.listMessagePage(therapistId, cursor)
+                require(page.schemaVersion == 1 && page.items.size <= 100 && (page.nextCursor == null || page.nextCursor != cursor)) {
+                    "Unsupported clinic message page"
+                }
+                ClinicMessagePage(page.items.map { it.toDomain() }, page.nextCursor)
+            }
+        }
+
     override suspend fun sendMessage(
         therapistId: Long,
         body: String,
@@ -240,6 +252,7 @@ class ClinicRepositoryImpl(
             therapistId = therapistId,
             active = active,
             freeMessagesRemaining = freeMessagesRemaining,
+            messagePageSchemaVersion = messagePageSchemaVersion,
         )
 
     private fun HomeworkResponse.toDomain() =

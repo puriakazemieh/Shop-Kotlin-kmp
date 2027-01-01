@@ -186,6 +186,7 @@ kotlin {
 
         jvmTest.dependencies {
             implementation(kotlin("test"))
+            implementation("org.jetbrains.compose.ui:ui-test:${libs.versions.composeMultiplatform.get()}")
             implementation(libs.koin.compose.viewmodel)
         }
 

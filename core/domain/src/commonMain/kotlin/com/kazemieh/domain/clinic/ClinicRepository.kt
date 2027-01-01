@@ -16,6 +16,7 @@ interface ClinicRepository {
     suspend fun getMySwitchRequests(): AppResult<List<SwitchRequest>>
 
     suspend fun listMessages(therapistId: Long): AppResult<List<ClinicMessage>>
+    suspend fun listMessagePage(therapistId: Long, cursor: String?): AppResult<ClinicMessagePage>
     suspend fun sendMessage(therapistId: Long, body: String): AppResult<ClinicMessage>
     suspend fun messagingStatus(therapistId: Long): AppResult<MessagingPlanStatus>
 
