@@ -73,9 +73,16 @@ try {
     'Plugin ZIP uses its own text domain for shared translations');
 
   check(!/(cb_(course|psychtest|therapist)|academy\.js|clinic\.js|booking-form|appointments|psych-test|course-detail|certificates\.php)/.test(baseList), 'Base theme has no optional templates or scripts');
+  const psychEntries = [
+    'carmilla-theme/archive-cb_psychtest.php',
+    'carmilla-theme/single-cb_psychtest.php',
+    'carmilla-theme/carmilla/psych-test-detail.php',
+    'carmilla-theme/packages/carmilla-core/inc/Psych/QuestionnaireForm.php',
+  ];
   check(acadList.includes('assets/js/academy.js') && acadList.includes('single-cb_course.php')
-    && !acadList.includes('assets/js/psychtest.js'), 'Academy theme keeps its own files');
-  check(combList.includes('assets/js/psychtest.js') && !combList.includes('assets/js/clinic.js'), 'Combined theme includes only selected verticals');
+    && psychEntries.every((entry) => !acadList.includes(entry)), 'Academy theme keeps its own files');
+  check(psychEntries.every((entry) => combList.includes(entry))
+    && !combList.includes('assets/js/clinic.js'), 'Combined theme includes only selected verticals');
   for (const [host, entries] of [['theme', baseList], ['plugin', plugList]]) {
     check(!/inc\/(Payment|Commerce)\/|Catalog\/CatalogService|class-cb-(payment|cart|order)-controller/.test(entries),
       host + ' excludes commerce and payment implementations from base');
