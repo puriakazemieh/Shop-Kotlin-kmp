@@ -1,0 +1,12 @@
+HTTP 401 /api/clinic/appointments/2019/cancel
+PASS HTTP unauthenticated request is denied (401/403) and state preserved
+HTTP 404 /api/clinic/appointments/2019/cancel
+PASS HTTP cross-patient cancellation is rejected (404 NOT_FOUND) and state preserved
+HTTP 503 /api/clinic/appointments/2019/cancel
+PASS HTTP slot-delete failure fails closed (HTTP 503 CANCELLATION_UNAVAILABLE) with rollback preserving PENDING status and lock
+HTTP 200 /api/clinic/appointments/2019/cancel
+PASS HTTP healthy cancellation succeeds (HTTP 200), updates status to CANCELLED and releases lock
+HTTP 200 /api/clinic/appointments/2019/cancel
+PASS HTTP repeat cancellation is idempotent (HTTP 200)
+PASS Synthetic fixtures cleaned up completely
+Failures: 0.
