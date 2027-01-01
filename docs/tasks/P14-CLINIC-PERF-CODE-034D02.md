@@ -1,6 +1,6 @@
 # P14-CLINIC-PERF-CODE-034D02 — صفحه‌بندی پیام کارکنان در WordPress
 
-- Status: TODO
+- Status: DONE
 - Phase/Area/Type: P14 / Clinic / QA
 - Priority/Risk/Size: P2 / HIGH / S
 - Owner: AI
@@ -16,4 +16,7 @@
 
 ## Completion record
 
-- Final status: TODO
+- Final status: READY
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [نتیجهٔ پذیرش و حدود بررسی](../evidence/P14-CLINIC-PERF-CODE-034D02/summary.md)
+- Final status: DONE
