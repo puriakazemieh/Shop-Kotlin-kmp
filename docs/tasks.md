@@ -18,7 +18,7 @@
 | ۰۷ · Seed Pack، Import/Export و Customer Migration | [صف](#queue-07) | [معیارها](#criteria-07) | [سناریوها](#manual-07) | ۳۰ | ۰ |
 | ۰۸ · Web و PWA مستقل با دو پروفایل داده | [صف](#queue-08) | [معیارها](#criteria-08) | [سناریوها](#manual-08) | ۲۵ | ۰ |
 | ۰۹ · Regression کامل، Observability و Closed Beta مرحله‌ای | [صف](#queue-09) | [معیارها](#criteria-09) | [سناریوها](#manual-09) | ۲۲ | ۱ |
-| ۱۰ · انتشار محدود WordPress/PWA، Marketplace و Partner Pilot | [صف](#queue-10) | [معیارها](#criteria-10) | [سناریوها](#manual-10) | ۵ | ۱۹ |
+| ۱۰ · انتشار محدود WordPress/PWA، Marketplace و Partner Pilot | [صف](#queue-10) | [معیارها](#criteria-10) | [سناریوها](#manual-10) | ۶ | ۱۹ |
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۶ | ۱۱ |
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۲۰ | ۱۰ |
@@ -774,6 +774,7 @@
 | DONE | P10-BUSINESS-DOC-006 | BOTH | P10-WPPLUGIN-DOC-005 | [P10-BUSINESS-DOC-006](tasks/P10-BUSINESS-DOC-006.md) · [شواهد](evidence/P10-BUSINESS-DOC-006/summary.md) |
 | AWAITING_MANUAL_QA | P10-BUSINESS-DOC-007 | HUMAN | P10-BUSINESS-DOC-006 | [P10-BUSINESS-DOC-007](tasks/P10-BUSINESS-DOC-007.md) · [شواهد](evidence/P10-BUSINESS-DOC-007/summary.md) |
 | BLOCKED | P10-BUSINESS-OPS-008 | BOTH | P10-BUSINESS-DOC-007 | [P10-BUSINESS-OPS-008](tasks/P10-BUSINESS-OPS-008.md) · [شواهد](evidence/P10-BUSINESS-OPS-008/summary.md) |
+| DONE | P10-BUSINESS-OPS-008A | AI | P10-BUSINESS-DOC-007 | [P10-BUSINESS-OPS-008A](tasks/P10-BUSINESS-OPS-008A.md) · [شواهد](evidence/P10-BUSINESS-OPS-008A/summary.md) |
 | BLOCKED | P10-CI-OPS-009 | BOTH | P10-BUSINESS-OPS-008 | [P10-CI-OPS-009](tasks/P10-CI-OPS-009.md) · [شواهد](evidence/P10-CI-OPS-009/summary.md) |
 | AWAITING_MANUAL_QA | P10-BUSINESS-OPS-010 | HUMAN | P10-CI-OPS-009 | [P10-BUSINESS-OPS-010](tasks/P10-BUSINESS-OPS-010.md) · [شواهد](evidence/P10-BUSINESS-OPS-010/summary.md) |
 | AWAITING_MANUAL_QA | P10-BUSINESS-BIZ-011 | HUMAN/EXTERNAL | P10-BUSINESS-OPS-010 | [P10-BUSINESS-BIZ-011](tasks/P10-BUSINESS-BIZ-011.md) · [شواهد](evidence/P10-BUSINESS-BIZ-011/summary.md) |

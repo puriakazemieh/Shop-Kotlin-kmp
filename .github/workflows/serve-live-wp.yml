@@ -69,8 +69,11 @@ jobs:
           $WP config create --dbname=wordpress --dbuser=root --dbpass=root --dbhost=127.0.0.1:3306
           # Install with the PUBLIC tunnel URL so all links/redirects match what
           # a visitor (and the Kotlin web) actually uses.
+          wp_admin_password="$(openssl rand -hex 32)"
+          echo "::add-mask::$wp_admin_password"
           $WP core install --url="$WP_URL" --title="Carmilla Demo" \
-            --admin_user=admin --admin_password=admin123 --admin_email=demo@example.com --skip-email
+            --admin_user=admin --admin_password="$wp_admin_password" --admin_email=demo@example.com --skip-email
+          unset wp_admin_password
           ln -s "$GITHUB_WORKSPACE/wordpress/carmilla-bridge" "$WP_PATH/wp-content/plugins/carmilla-bridge"
           ln -s "$GITHUB_WORKSPACE/wordpress/carmilla-theme"  "$WP_PATH/wp-content/themes/carmilla-theme"
           bash .github/ci/seed-wordpress.sh
@@ -95,7 +98,6 @@ jobs:
           {
             echo "run_id: ${GITHUB_RUN_ID}"
             echo "wordpress_url: ${WP_URL}"
-            echo "wp_admin: ${WP_URL}/wp-admin (admin / admin123)"
             echo "rest_base: ${WP_URL}/wp-json/carmilla/v1/"
             echo "web_url: ${WEB_URL}"
             echo "status: wordpress-live-web-building"
@@ -172,7 +174,6 @@ jobs:
           {
             echo "run_id: ${GITHUB_RUN_ID}"
             echo "wordpress_url: ${WP_URL}"
-            echo "wp_admin: ${WP_URL}/wp-admin (admin / admin123)"
             echo "rest_base: ${WP_URL}/wp-json/carmilla/v1/"
             echo "web_url: ${WEB_URL}"
             echo "status: live"
@@ -194,7 +195,6 @@ jobs:
             echo ""
             echo "**Kotlin web (open this):** ${WEB_URL}"
             echo "**WordPress site (theme):** ${WP_URL}"
-            echo "**wp-admin:** ${WP_URL}/wp-admin (admin / admin123)"
             echo "**REST base:** ${WP_URL}/wp-json/carmilla/v1/"
           } >> "$GITHUB_STEP_SUMMARY"
           echo "WEB => ${WEB_URL}"
