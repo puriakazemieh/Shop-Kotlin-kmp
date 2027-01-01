@@ -51,9 +51,14 @@ P15-SPRING-DATA-006
 - Priority/Risk/Size: P0/HIGH / L
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P15-SPRING-CODE-005, P15-SPRING-DATA-006A
+- Depends on: P15-SPRING-CODE-005, P15-SPRING-DATA-006A, P15-SPRING-DATA-006B
 - Blocks: P15-SPRING-DATA-007
 - Requirement source: Master checklist row P15-SPRING-DATA-006 و Source audit بخش SPRING
+
+## زیرکارهای آزمون
+
+- [P15-SPRING-DATA-006A](P15-SPRING-DATA-006A.md) روی پایگاه تازه Flyway و اعتبارسنجی طرح‌واره را اجرا می‌کند.
+- [P15-SPRING-DATA-006B](P15-SPRING-DATA-006B.md) ارتقا و بازگشت را روی snapshot کاملاً مصنوعی تمرین می‌کند. پذیرش snapshot مجازِ محیط هدف و تأیید مسئول داده در این کارت مادر باقی می‌ماند.
 
 ## هدف قابل اندازه‌گیری
 PostgreSQL production profile و Flyway-only migration
@@ -67,7 +72,7 @@ fresh/upgrade/rollback-plan روی snapshot
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P15-SPRING-CODE-005, P15-SPRING-DATA-006A
+- Dependencyها: P15-SPRING-CODE-005, P15-SPRING-DATA-006A, P15-SPRING-DATA-006B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories

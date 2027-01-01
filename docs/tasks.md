@@ -23,7 +23,7 @@
 | ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۶ | ۱۴ |
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۵۳ | ۲۳ |
-| ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۱ | ۳۰ |
+| ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۲ | ۳۰ |
 | ۱۶ · iOS مستقل و اتصال اپ‌ساز | [صف](#queue-16) | [معیارها](#criteria-16) | [طبق کارت فاز](#queue-16) | ۲ | ۲۴ |
 | ۱۷ · Desktop مستقل و اتصال اپ‌ساز | [صف](#queue-17) | [معیارها](#criteria-17) | [طبق کارت فاز](#queue-17) | ۴ | ۲۱ |
 | ۱۸ · پذیرش نهایی استقلال بسته‌ها و چهار کلاینت | [صف](#queue-18) | [معیارها](#criteria-18) | [طبق کارت فاز](#queue-18) | ۰ | ۵ |
@@ -1008,7 +1008,8 @@
 | TODO | P15-SPRING-API-004 | BOTH | P15-SPRING-ADR-003 | [P15-SPRING-API-004](tasks/P15-SPRING-API-004.md) |
 | TODO | P15-SPRING-CODE-005 | AI | P15-SPRING-API-004 | [P15-SPRING-CODE-005](tasks/P15-SPRING-CODE-005.md) |
 | DONE | P15-SPRING-DATA-006A | AI | P03-MANIFEST-GATE-022 | [P15-SPRING-DATA-006A](tasks/P15-SPRING-DATA-006A.md) · [شواهد](evidence/P15-SPRING-DATA-006A/summary.md) |
-| TODO | P15-SPRING-DATA-006 | BOTH | P15-SPRING-CODE-005, P15-SPRING-DATA-006A | [P15-SPRING-DATA-006](tasks/P15-SPRING-DATA-006.md) |
+| DONE | P15-SPRING-DATA-006B | AI | P15-SPRING-DATA-006A | [P15-SPRING-DATA-006B](tasks/P15-SPRING-DATA-006B.md) · [شواهد](evidence/P15-SPRING-DATA-006B/summary.md) |
+| TODO | P15-SPRING-DATA-006 | BOTH | P15-SPRING-CODE-005, P15-SPRING-DATA-006A, P15-SPRING-DATA-006B | [P15-SPRING-DATA-006](tasks/P15-SPRING-DATA-006.md) |
 | TODO | P15-SPRING-DATA-007 | BOTH | P15-SPRING-DATA-006 | [P15-SPRING-DATA-007](tasks/P15-SPRING-DATA-007.md) |
 | TODO | P15-SPRING-SEC-008 | BOTH | P15-SPRING-DATA-007 | [P15-SPRING-SEC-008](tasks/P15-SPRING-SEC-008.md) |
 | TODO | P15-SPRING-SEC-009 | BOTH | P15-SPRING-SEC-008 | [P15-SPRING-SEC-009](tasks/P15-SPRING-SEC-009.md) |
