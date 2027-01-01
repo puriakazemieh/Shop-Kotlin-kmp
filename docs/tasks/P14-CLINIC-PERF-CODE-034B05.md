@@ -1,6 +1,6 @@
 # P14-CLINIC-PERF-CODE-034B05 — پذیرش سراسری مسیر خواندن پیام
 
-- Status: TODO
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P14 / Clinic / QA
 - Priority/Risk/Size: P2 / HIGH / M
 - Owner: AI
@@ -17,3 +17,6 @@
 ## Completion record
 
 - Final status: TODO
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [آزمون‌های انجام‌شده و شرط پذیرش](../evidence/P14-CLINIC-PERF-CODE-034B05/summary.md)
+- Final status: AWAITING_MANUAL_QA

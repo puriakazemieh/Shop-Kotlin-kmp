@@ -1,0 +1,9 @@
+theme
+46 private messaging checks OK
+[{"peak_bytes":18874368,"items":33,"ms":100.637},{"peak_bytes":18874368,"items":33,"ms":103.648},{"peak_bytes":18874368,"items":33,"ms":103.495},{"peak_bytes":18874368,"items":33,"ms":80.964},{"peak_bytes":18874368,"items":33,"ms":79.964},{"peak_bytes":18874368,"items":33,"ms":68.84},{"peak_bytes":18874368,"items":33,"ms":93.463},{"peak_bytes":18874368,"items":33,"ms":76.071},{"peak_bytes":18874368,"items":2,"ms":82.206}]
+plugin
+46 private messaging checks OK
+[{"peak_bytes":18874368,"items":33,"ms":87.825},{"peak_bytes":18874368,"items":33,"ms":95.677},{"peak_bytes":18874368,"items":33,"ms":133.637},{"peak_bytes":18874368,"items":33,"ms":102.279},{"peak_bytes":18874368,"items":33,"ms":94.746},{"peak_bytes":18874368,"items":33,"ms":99.388},{"peak_bytes":18874368,"items":33,"ms":87.17},{"peak_bytes":18874368,"items":33,"ms":82.444},{"peak_bytes":18874368,"items":2,"ms":82.009}]
+both
+46 private messaging checks OK
+[{"peak_bytes":18874368,"items":33,"ms":87.459},{"peak_bytes":18874368,"items":33,"ms":97.541},{"peak_bytes":18874368,"items":33,"ms":106.031},{"peak_bytes":18874368,"items":33,"ms":111.542},{"peak_bytes":18874368,"items":33,"ms":99.831},{"peak_bytes":18874368,"items":33,"ms":87.182},{"peak_bytes":18874368,"items":33,"ms":68.511},{"peak_bytes":18874368,"items":33,"ms":92.12},{"peak_bytes":18874368,"items":2,"ms":82.234}]
