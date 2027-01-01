@@ -1,0 +1,9 @@
+theme
+48 private messaging checks OK
+[{"peak_bytes":18874368,"items":33,"ms":79.716},{"peak_bytes":18874368,"items":33,"ms":79.037},{"peak_bytes":18874368,"items":33,"ms":77.731},{"peak_bytes":18874368,"items":33,"ms":91.686},{"peak_bytes":18874368,"items":33,"ms":79.921},{"peak_bytes":18874368,"items":33,"ms":97.962},{"peak_bytes":18874368,"items":2,"ms":86.244}]
+plugin
+48 private messaging checks OK
+[{"peak_bytes":18874368,"items":33,"ms":53.706},{"peak_bytes":18874368,"items":33,"ms":72.062},{"peak_bytes":18874368,"items":33,"ms":54.583},{"peak_bytes":18874368,"items":33,"ms":55.032},{"peak_bytes":18874368,"items":33,"ms":53.656},{"peak_bytes":18874368,"items":33,"ms":56.513},{"peak_bytes":18874368,"items":2,"ms":58.123}]
+both
+48 private messaging checks OK
+[{"peak_bytes":18874368,"items":33,"ms":51.815},{"peak_bytes":18874368,"items":33,"ms":82.892},{"peak_bytes":18874368,"items":33,"ms":50.974},{"peak_bytes":18874368,"items":33,"ms":53.312},{"peak_bytes":18874368,"items":33,"ms":52.718},{"peak_bytes":18874368,"items":33,"ms":52.181},{"peak_bytes":18874368,"items":2,"ms":53.493}]

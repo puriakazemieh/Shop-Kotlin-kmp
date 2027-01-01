@@ -1,6 +1,6 @@
 # P14-CLINIC-PERF-CODE-034D04 — پذیرش خروجی پیام‌های مدیریت
 
-- Status: TODO
+- Status: AWAITING_MANUAL_QA
 - Phase/Area/Type: P14 / Clinic / QA
 - Priority/Risk/Size: P2 / HIGH / M
 - Owner: AI
@@ -16,4 +16,7 @@
 
 ## Completion record
 
-- Final status: TODO
+- Final status: READY
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [شواهد و شرایط پذیرش](../evidence/P14-CLINIC-PERF-CODE-034D04/summary.md)
+- Final status: AWAITING_MANUAL_QA
