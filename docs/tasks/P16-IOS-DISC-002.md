@@ -46,12 +46,13 @@ P16-IOS-DISC-002
 پاسخ نهایی: Outcome،Changed files،Automated tests،Manual test status،Acceptance Criteria،Evidence paths،Checklist status change،Remaining risks/blockers و Rollback instructions.
 ```
 
-- Status: TODO
+- Status: IN_REVIEW
+- با مجوز مالک، بررسی محلی نسخهٔ موجود مستقل از تصمیم تجاری انجام می‌شود. تأیید تجاری پیش‌نیاز 003 باقی است.
 - Phase/Area/Type: P16 / IOS / DISC
-- Priority/Risk/Size: P0/HIGH / UNASSESSED (قبل از READY تعیین شود)
+- Priority/Risk/Size: P0/HIGH / M
 - Owner: BOTH
 - Completion authority: BOTH
-- Depends on: P16-IOS-BIZ-001
+- Depends on: P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P16-IOS-CODE-001A, P16-IOS-CODE-001B
 - Blocks: P16-IOS-ADR-003
 - Requirement source: Master checklist row P16-IOS-DISC-002 و Source audit بخش IOS
 
@@ -67,7 +68,7 @@ baseline با commit/Xcode/SDK ثبت شود
 
 ## Preconditions
 - Status باید READY باشد؛ TODO مجوز اجرا نیست.
-- Dependencyها: P16-IOS-BIZ-001
+- Dependencyها: P03-MANIFEST-GATE-022, P05-PAYMENT-GATE-024, P09-QA-GATE-018, P16-IOS-CODE-001A, P16-IOS-CODE-001B
 - git status و baseline پیش از تغییر ثبت شوند.
 
 ## Allowed files/directories
@@ -121,11 +122,6 @@ baseline با commit/Xcode/SDK ثبت شود
 - Migration/Payment/Secret/Health بدون backup و تأیید انسانی DONE نمی‌شود.
 
 ## Completion record
-- Started at:
-- Completed at:
-- Changed files:
-- Commands and exit codes:
-- Manual tester/date/result:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO | CODE_COMPLETE | AWAITING_MANUAL_QA | IN_REVIEW | DONE | BLOCKED
+
+- ۲۰۲۷/۰۱/۰۱ · Codex · [تغییرات، آزمون، محدودیت و بازگشت](../evidence/P16-IOS-DISC-002/summary.md)
+- Final status: IN_REVIEW
