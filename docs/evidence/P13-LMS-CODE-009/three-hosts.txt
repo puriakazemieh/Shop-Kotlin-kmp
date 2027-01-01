@@ -1,0 +1,42 @@
+theme
+document 200
+script 200
+media 206
+fetch 200
+document 200
+script 200
+document 200
+script 200
+media 206
+fetch 200
+document 200
+script 200
+two sessions, resume, interruption, retry and completion OK
+plugin
+document 200
+script 200
+media 206
+fetch 200
+document 200
+script 200
+document 200
+script 200
+media 206
+fetch 200
+document 200
+script 200
+two sessions, resume, interruption, retry and completion OK
+both
+document 200
+script 200
+media 206
+fetch 200
+document 200
+script 200
+document 200
+script 200
+media 206
+fetch 200
+document 200
+script 200
+two sessions, resume, interruption, retry and completion OK
