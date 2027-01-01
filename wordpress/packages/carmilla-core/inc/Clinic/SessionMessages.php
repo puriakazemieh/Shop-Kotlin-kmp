@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/ClinicalStorage.php';
+
 if ( ! class_exists( __NAMESPACE__ . '\SessionMessages', false ) ) {
 final class SessionMessages {
 	public static function routes(): void {
@@ -91,6 +93,9 @@ final class SessionMessages {
 		if ( str_ends_with( rtrim( $request->get_route(), '/' ), '/messaging-status' ) ) {
 			return self::response( [ 'therapistId' => (int) $params['id'], 'active' => true, 'freeMessagesRemaining' => 0 ], 200 );
 		}
+		if ( ! ClinicalStorage::available() ) {
+			return self::response( null, 503 );
+		}
 		$write = 'POST' === $request->get_method();
 		if ( $write ) {
 			$data = $request->get_json_params();
@@ -129,7 +134,7 @@ final class SessionMessages {
 					break;
 				}
 				if ( ! $write ) {
-					$row = json_decode( (string) $files->get_contents( $file ), true );
+					$row = ClinicalStorage::open( (string) $files->get_contents( $file ), basename( $dir ) . '/' . basename( $file ) );
 					if ( ! is_array( $row ) || $seq !== ( $row['id'] ?? 0 ) ) {
 						return self::response( null, 503 );
 					}
@@ -147,7 +152,8 @@ final class SessionMessages {
 				'body' => $body, 'createdAt' => gmdate( 'c' ),
 			];
 			$temp = $lock . '/pending';
-			if ( ! $files->put_contents( $temp, wp_json_encode( $row ), 0600 ) || ! $files->move( $temp, $file, false ) ) {
+			$sealed = ClinicalStorage::seal( $row, basename( $dir ) . '/' . basename( $file ) );
+			if ( null === $sealed || ! $files->put_contents( $temp, $sealed, 0600 ) || ! $files->move( $temp, $file, false ) ) {
 				return self::response( null, 503 );
 			}
 			return self::response( $row, 201 );

@@ -35,8 +35,12 @@ final class SessionFiles {
 			return;
 		}
 		try {
-			$data = json_decode( (string) $files->get_contents( $path ), true );
-			if ( ( $data['expiresAt'] ?? 0 ) <= time() ) {
+			$data = ClinicalStorage::open( (string) $files->get_contents( $path ), basename( $path ) );
+			if ( ! isset( $data['expiresAt'] ) ) {
+				wp_schedule_single_event( time() + HOUR_IN_SECONDS, self::CLEANUP, [ $id, $role ] );
+				return;
+			}
+			if ( $data['expiresAt'] <= time() ) {
 				$files->delete( $path );
 			}
 		} finally {
@@ -55,14 +59,20 @@ final class SessionFiles {
 			return SessionMessages::response();
 		}
 		$files = self::files();
+		if ( ! ClinicalStorage::available() ) {
+			return SessionMessages::response( null, 503 );
+		}
 		$lock = $path . '.busy';
 		if ( ! $files->mkdir( $lock, 0700 ) ) {
 			return SessionMessages::response( null, 409 );
 		}
 		try {
 			if ( $files->exists( $path ) ) {
-				$data = json_decode( (string) $files->get_contents( $path ), true );
-				if ( ( $data['expiresAt'] ?? 0 ) > time() ) {
+				$data = ClinicalStorage::open( (string) $files->get_contents( $path ), basename( $path ) );
+				if ( ! isset( $data['expiresAt'] ) ) {
+					return SessionMessages::response( null, 503 );
+				}
+				if ( $data['expiresAt'] > time() ) {
 					if ( $write ) {
 						return SessionMessages::response( null, 409 );
 					}
@@ -106,8 +116,9 @@ final class SessionFiles {
 			}
 			$meta = [ 'mime' => $mime, 'expiresAt' => $expiry ];
 			$data = $meta + [ 'base64' => base64_encode( $bytes ) ];
-			if ( ! wp_schedule_single_event( $expiry, self::CLEANUP, [ $id, $role ] )
-				|| ! $files->put_contents( $lock . '/pending', wp_json_encode( $data ), 0600 )
+			$sealed = ClinicalStorage::seal( $data, basename( $path ) );
+			if ( null === $sealed || ! wp_schedule_single_event( $expiry, self::CLEANUP, [ $id, $role ] )
+				|| ! $files->put_contents( $lock . '/pending', $sealed, 0600 )
 				|| ! $files->move( $lock . '/pending', $path, false ) ) {
 				return SessionMessages::response( null, 503 );
 			}
