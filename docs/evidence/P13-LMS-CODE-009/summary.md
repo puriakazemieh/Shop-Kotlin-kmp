@@ -31,3 +31,15 @@ QA_FIXTURE_PREFIX=qa-manual- NODE_PATH="$PWD/node_modules" node docs/evidence/P1
 حالت mobile emulation در نشست دوم قالب timeout داشت. صفحهٔ قالب در نمای باریک با فهرست محدود منابع خارج از قاب بود. این نتیجه به بازیابی درس در دو مرورگر محدود است و پذیرش رابط موبایل و قطع واقعی شبکه روی دو دستگاه در محیط کامل HTTPS باز است. دستگاه واقعی باید با حساب ساختگی روی صفحهٔ دوره به ثانیهٔ ۳ برسد، در حالت آفلاین توقف کند، پس از اتصال و refresh همان موقعیت را حفظ کند و در دستگاه دوم فقط یک ثبت تکمیل ایجاد شود. بازگشت با revert تغییرات ابزار QA انجام می‌شود.
 
 [بازآزمون فاز ۱۳ در ۱ ژانویهٔ ۲۰۲۷](../P13-QA-MANUAL-022/recheck-20270101/summary.md).
+
+## پذیرش مستقیم صفحهٔ واقعی با HTTPS محلی
+
+۱ ژانویهٔ ۲۰۲۷، Codex، مبنا `11a3c7b4`. WordPress 7.2، PHP 8.3، MariaDB 10.11، macOS arm64 و Chrome. بسته‌ها با اسکریپت‌های رسمی مخزن ساخته شدند. SHA-256 پوسته `e7d15d84df0dfd3f83e91bdc878123fc33728ecf4d0966237a67ecbd10373d85` و افزونه `dc22d969ad45f555b64ce7077b700bf28e79d1840936bc3c8226ce9160b491fd` است.
+
+صفحهٔ کامل Apache با CSS و JavaScript محصول از راه HTTPS محلی در دو فرایند مستقل مرورگر اجرا شد. مرورگر دوم مشخصات لمسی و viewport گوشی Pixel 7 را شبیه‌سازی کرد. ارتباط فرایند اول با قابلیت Offline مرورگر قطع شد و همان درخواست عقب‌افتاده پس از آنلاین‌شدن از سرور ۲۰۰ گرفت. هر سه حالت، بارگذاری مستقیم صفحه، دریافت واقعی رسانه با ۲۰۶، ذخیرهٔ ثانیهٔ ۳، بازیابی بعد از refresh و در نشست مستقل دوم و ثبت تنها یک تکمیل را پاس کردند. در هر سه، عرض محتوا و viewport موبایل برابر ۴۱۲ پیکسل بود. [خروجی پالایش‌شده](https-results.txt) و [صفحهٔ بازیابی روی موبایل شبیه‌سازی‌شده](https-resume-mobile.png).
+
+برای بازتولید، یک WordPress یک‌بارمصرف با نام `queue-<id>-wp`، دو ZIP، WooCommerce، پوستهٔ Twenty Twenty-Four، permalink فعال و Home/SiteURL برابر `https://localhost:18443` آماده کنید. برای میزبان فعال، claims آزمایشی مطابق [fixture میزبان](../P12-FEATURE-LIFECYCLE-024/check.php) و toggleهای `academy.core` و `academy.courses` را تنظیم کنید. `CARMILLA_LESSON_ROOT` برابر `/tmp/qa-media`، ویدئوی مصنوعی هشت‌ثانیه‌ای در `/tmp/qa.webm` و WP-CLI در `/tmp/wp-cli.phar` باشند. فایل [آماده‌سازی درس](https-seed.php) را با نام `/tmp/queue-seed.php` کپی کنید.
+
+از یک پوشهٔ موقت حاوی `tls.crt` و `tls.key` محلی، `node /path/to/https-proxy.cjs /path/to/port` را اجرا کنید. فایل port باید شمارهٔ فقط‌محلی پورت Apache را داشته باشد. برای هر حالت `theme/plugin/both`، [switch.php](../P11-ANDROID-OPS-017/switch.php) را اجرا کنید، rewrite وردپرس را تازه کنید و از ریشهٔ مخزن `node docs/evidence/P13-LMS-CODE-009/https-browser.cjs "$CONTAINER"` را اجرا کنید. بررسی PHP lint و Node syntax موفق بود. آزمون بر بستر TLS محلی با گواهی آزمایش و شبیه‌سازی کنترل‌شدهٔ دستگاه/قطع اتصال انجام شد. گواهی انتشار یا شبکهٔ اپراتور تلفن در گیت مجزا قرار دارد.
+
+بیلد پایهٔ `:composeApp:compileKotlinJvm` با Gradle آفلاین و آینهٔ محلی Android خروجی صفر داشت.
