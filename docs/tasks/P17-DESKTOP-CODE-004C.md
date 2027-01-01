@@ -1,6 +1,6 @@
 # P17-DESKTOP-CODE-004C — آزمون بسته و میزبان واقعی
 
-- Status: TODO
+- Status: BLOCKED
 - Phase/Area/Type: P17 / DESKTOP / CODE
 - Priority/Risk/Size: P0/HIGH / M
 - Owner: AI
@@ -12,7 +12,7 @@
 
 بستهٔ همین کلاینت روی اهداف مصوب و backend مستقیم Spring و سه ترکیب وردپرس آزمایش شود. مراحل نصب، نسخه و تنظیمات مصنوعی ثبت شوند.
 
-دامنهٔ فایل‌ها: composeApp/**، در B همچنین core/** در مسیر نشست و پیکربندی، docs/** برای صف و شواهد. [قرارداد محصولات](../INDEPENDENT_PRODUCTS_SPEC_FA.md)، [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md) و RTK اعمال می‌شوند. از secret، دادهٔ واقعی، انتشار و تغییر Production استفاده نشود.
+دامنهٔ فایل‌ها: composeApp/** و docs/** برای artifact، صف و شواهد. [قرارداد محصولات](../INDEPENDENT_PRODUCTS_SPEC_FA.md)، [ADR-006](../architecture/adr/ADR-006-INDEPENDENT-PRODUCTS-AND-ENTITLEMENTS.md) و RTK اعمال می‌شوند. از secret، دادهٔ واقعی، انتشار و تغییر Production استفاده نشود.
 
 ## Acceptance Criteria
 
@@ -27,7 +27,7 @@
 
 - Started at:
 - Completed at:
-- Commands and exit codes:
-- Evidence paths:
-- Remaining risks/blockers:
-- Final status: TODO
+- Commands and exit codes: بررسی میزبان و Docker (۰)، اجرای تکمیلی دو بستهٔ macOS با override معتبر loopback (۰).
+- Evidence paths: [summary](../evidence/P17-DESKTOP-CODE-004C/summary.md)
+- Remaining risks/blockers: بازبینی مستقل 002 و ADR، نبود میزبان Windows 11 x64 و Ubuntu 24.04 x64، ماتریس اتصال بسته به چهار ترکیب واقعی.
+- Final status: BLOCKED
