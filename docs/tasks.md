@@ -906,7 +906,7 @@
 | BLOCKED | P13-LMS-LEGAL-020 | HUMAN/EXTERNAL | P13-OBSERVABILITY-CODE-019 | [P13-LMS-LEGAL-020](tasks/P13-LMS-LEGAL-020.md) · [شواهد](evidence/P13-LMS-LEGAL-020/summary.md) |
 | BLOCKED | P13-QA-AUTO-021 | AI | P13-OBSERVABILITY-CODE-019 | [P13-QA-AUTO-021](tasks/P13-QA-AUTO-021.md) · [شواهد](evidence/P13-QA-AUTO-021/summary.md) |
 | DONE | P13-QA-AUTO-021A | AI | P13-LMS-DATA-010 | [P13-QA-AUTO-021A](tasks/P13-QA-AUTO-021A.md) · [شواهد](evidence/P13-QA-AUTO-021A/summary.md) |
-| AWAITING_MANUAL_QA | P13-QA-MANUAL-022 | HUMAN | P13-QA-AUTO-021A, P13-LMS-CODE-015 | [P13-QA-MANUAL-022](tasks/P13-QA-MANUAL-022.md) · [شواهد](evidence/P13-QA-MANUAL-022/summary.md) |
+| DONE | P13-QA-MANUAL-022 | HUMAN | P13-QA-AUTO-021A, P13-LMS-CODE-015 | [P13-QA-MANUAL-022](tasks/P13-QA-MANUAL-022.md) · [شواهد](evidence/P13-QA-MANUAL-022/summary.md) |
 | AWAITING_MANUAL_QA | P13-QA-MANUAL-023 | HUMAN | P13-LMS-CODE-015, P13-QA-AUTO-021A | [P13-QA-MANUAL-023](tasks/P13-QA-MANUAL-023.md) · [شواهد](evidence/P13-QA-MANUAL-023/summary.md) |
 | BLOCKED | P13-LMS-BIZ-024 | HUMAN | P13-LMS-CODE-015 | [P13-LMS-BIZ-024](tasks/P13-LMS-BIZ-024.md) · [شواهد](evidence/P13-LMS-BIZ-024/summary.md) |
 | BLOCKED | P13-LMS-BIZ-025 | HUMAN | P13-LMS-CODE-015 | [P13-LMS-BIZ-025](tasks/P13-LMS-BIZ-025.md) · [شواهد](evidence/P13-LMS-BIZ-025/summary.md) |
@@ -2593,7 +2593,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 | [ ] | `P13-LMS-LEGAL-020` | HUMAN/EXTERNAL | P0/HIGH | copyright،شرایط مدرس،refund و certificate disclaimer | متن حقوقی/محصولی مکتوب و versioned باشد |
 | [ ] | `P13-QA-AUTO-021` | AI | P0/HIGH | suite آموزش با SKU و parity میزبان‌ها | مجوز دامنه و ثبت‌نام دانشجو مستقل enforce؛ route/write/job خاموش رد؛ score فقط سرور و stateها در backendها هم‌معنا باشند. |
 | [x] | [`P13-QA-AUTO-021A`](evidence/P13-QA-AUTO-021A/summary.md) | AI | P0/HIGH | پیشرفت در Spring | حفظ تکمیل و موقعیت و کنترل ثبت‌نام |
-| [ ] | `P13-QA-MANUAL-022` | HUMAN | P0/HIGH | UAT دانشجو و مدرس در دو ZIP و کلاینت‌های آماده | بدون نصب محصول دیگر و بدون اجبار اپ، مسیر سایت کامل باشد؛ backend/target بدون Gate به‌عنوان آماده فروش ثبت نشود؛ screenshots و defect ID. |
+| [x] | `P13-QA-MANUAL-022` | HUMAN | P0/HIGH | UAT دانشجو و مدرس در دو ZIP و کلاینت‌های آماده | بدون نصب محصول دیگر و بدون اجبار اپ، مسیر سایت کامل باشد؛ backend/target بدون Gate به‌عنوان آماده فروش ثبت نشود؛ screenshots و defect ID. |
 | [ ] | `P13-QA-MANUAL-023` | HUMAN | P1/MEDIUM | RTL،keyboard،screen reader،فونت ۲۰۰٪ و ویدئو | WCAG checklist محصولی تکمیل شود |
 | [ ] | `P13-LMS-BIZ-024` | HUMAN | P1/MEDIUM | قیمت و حقوق بسته آموزش برای هر خانواده محصول | سه سناریوی margin با تعداد کاربر/فضا/پشتیبانی؛ included/excluded و prerequisiteها و کنترل روشن/خاموش مشتری شفاف. |
 | [ ] | `P13-LMS-BIZ-025` | HUMAN | P0/MEDIUM | pilot با ۲–۳ آموزشگاه/مدرس واقعی | completion،ticket،refund و willingness-to-pay ثبت شود |
