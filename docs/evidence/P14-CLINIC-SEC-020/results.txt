@@ -1,0 +1,55 @@
+020B
+plugin
+26 private messaging checks OK
+19 HTTP uploads, scheduled cleanup, expiry OK
+theme
+26 private messaging checks OK
+19 HTTP uploads, scheduled cleanup, expiry OK
+both
+26 private messaging checks OK
+19 HTTP uploads, scheduled cleanup, expiry OK
+020C1
+plugin
+12 HTTP checks, WXR, privacy export, protected meta OK
+theme
+12 HTTP checks, WXR, privacy export, protected meta OK
+both
+12 HTTP checks, WXR, privacy export, protected meta OK
+020C2A
+plugin
+24 HTTP checks OK
+both
+24 HTTP checks OK
+020C2B
+plugin
+14 HTTP checks OK
+both
+14 HTTP checks OK
+020C3
+plugin
+20 draft, validation and scoring HTTP checks OK
+15 review checks OK
+8 HTTP registry checks OK
+theme
+20 draft, validation and scoring HTTP checks OK
+15 review checks OK
+8 HTTP registry checks OK
+both
+20 draft, validation and scoring HTTP checks OK
+15 review checks OK
+8 HTTP registry checks OK
+020D
+plugin
+7 HTTP rotation and audit checks OK
+both
+7 HTTP rotation and audit checks OK
+020E
+plugin
+7 HTTP restore and export checks OK
+5 HTTP restore and export checks OK
+theme
+7 HTTP restore and export checks OK
+both
+7 HTTP restore and export checks OK
+5 HTTP restore and export checks OK
+No marker in container output

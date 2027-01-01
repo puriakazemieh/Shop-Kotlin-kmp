@@ -14,8 +14,14 @@ if ! test -e /dev/shm/qa020-key-b; then
  chown www-data /dev/shm/qa020-key-b
 fi'
 docker exec "$n" cat "$mu" | cmp - docs/evidence/P14-CLINIC-SEC-020B/keys.php
-trap 'docker cp docs/evidence/P14-CLINIC-SEC-020B/keys.php "$n:$mu"' EXIT
-docker cp "$e/keys.php" "$n:$mu"
+# Apache may cache the previous key provider between consecutive test suites.
+install_test_provider() {
+ docker cp "$1" "$n:$mu"
+ docker exec "$n" apachectl -k graceful
+ sleep 3
+}
+trap 'install_test_provider docs/evidence/P14-CLINIC-SEC-020B/keys.php' EXIT
+install_test_provider "$e/keys.php"
 python3 "$e/fixture.py" | docker exec -i "$n" sh -ec 'cat >/tmp/qa20d.php'
 docker exec "$n" sh -ec '
 mu=wp-content/mu-plugins/qa020d-records.php
