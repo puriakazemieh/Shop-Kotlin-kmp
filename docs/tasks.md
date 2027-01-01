@@ -20,7 +20,7 @@
 | ۰۹ · Regression کامل، Observability و Closed Beta مرحله‌ای | [صف](#queue-09) | [معیارها](#criteria-09) | [سناریوها](#manual-09) | ۲۲ | ۱ |
 | ۱۰ · انتشار محدود WordPress/PWA، Marketplace و Partner Pilot | [صف](#queue-10) | [معیارها](#criteria-10) | [سناریوها](#manual-10) | ۵ | ۱۹ |
 | ۱۱ · Android مستقل با دو پروفایل و تحویل مدیریت‌شده | [صف](#queue-11) | [معیارها](#criteria-11) | [طبق کارت فاز](#queue-11) | ۱۵ | ۱۲ |
-| ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۷ | ۱۸ |
+| ۱۲ · اپ‌ساز قابل خرید از هر دو میزبان؛ خروجی واقعی Android و Web/PWA | [صف](#queue-12) | [معیارها](#criteria-12) | [طبق کارت فاز](#queue-12) | ۸ | ۱۷ |
 | ۱۳ · بسته آموزشی/LMS | [صف](#queue-13) | [معیارها](#criteria-13) | [طبق کارت فاز](#queue-13) | ۱۴ | ۱۶ |
 | ۱۴ · بسته کلینیک/مشاوره و تست‌های روان‌شناختی | [صف](#queue-14) | [معیارها](#criteria-14) | [طبق کارت فاز](#queue-14) | ۳۶ | ۲۸ |
 | ۱۵ · سرور Spring مستقل و کلاینت‌های بدون نیاز به WordPress | [صف](#queue-15) | [معیارها](#criteria-15) | [طبق کارت فاز](#queue-15) | ۱ | ۳۰ |
@@ -850,7 +850,7 @@
 
 | Status | Task ID | Owner | Depends on | کارت |
 |---|---|---|---|---|
-| AWAITING_MANUAL_QA | P12-BUILDER-ADR-001 | BOTH | P04-WORDPRESS-GATE-037 | [P12-BUILDER-ADR-001](tasks/P12-BUILDER-ADR-001.md) · [شواهد](evidence/P12-BUILDER-ADR-001/summary.md) |
+| DONE | P12-BUILDER-ADR-001 | BOTH | P04-WORDPRESS-GATE-037 | [P12-BUILDER-ADR-001](tasks/P12-BUILDER-ADR-001.md) · [شواهد](evidence/P12-BUILDER-ADR-001/summary.md) |
 | AWAITING_MANUAL_QA | P12-BUILDER-DATA-002 | BOTH | P04-WORDPRESS-GATE-037 | [P12-BUILDER-DATA-002](tasks/P12-BUILDER-DATA-002.md) · [شواهد](evidence/P12-BUILDER-DATA-002/summary.md) |
 | AWAITING_MANUAL_QA | P12-BUILDER-CODE-003 | BOTH | P04-WORDPRESS-GATE-037 | [P12-BUILDER-CODE-003](tasks/P12-BUILDER-CODE-003.md) · [شواهد](evidence/P12-BUILDER-CODE-003/summary.md) |
 | AWAITING_MANUAL_QA | P12-BUILDER-CODE-004 | AI | P04-WORDPRESS-GATE-037 | [P12-BUILDER-CODE-004](tasks/P12-BUILDER-CODE-004.md) · [شواهد](evidence/P12-BUILDER-CODE-004/summary.md) |
@@ -2486,7 +2486,7 @@ App Builder قبل از این موارد شروع نمی‌شود:
 
 | انجام | Task ID | مجری | اولویت/ریسک | کار و خروجی | اعتبارسنجی |
 |---|---|---|---|---|---|
-| [ ] | `P12-BUILDER-ADR-001` | BOTH | P0/HIGH | قرارداد Builder دو میزبان و ورودی مستقل پروژه | trust boundary و API نسخه‌دار؛ Gradle/Xcode/signing key در WordPress صفر؛ سرویس ساخت با backend داده Spring یک مفهوم فرض نشود. |
+| [x] | [`P12-BUILDER-ADR-001`](evidence/P12-BUILDER-ADR-001/summary.md) | BOTH | P0/HIGH | قرارداد Builder دو میزبان و ورودی مستقل پروژه | trust boundary و API نسخه‌دار؛ Gradle/Xcode/signing key در WordPress صفر؛ سرویس ساخت با backend داده Spring یک مفهوم فرض نشود. |
 | [ ] | `P12-BUILDER-DATA-002` | BOTH | P0/HIGH | مدل پروژه، BuildJob و entitlement با منشأ محصول | site/project binding و provenance؛ idempotency/audit؛ نصب هم‌زمان یا ارسال JSON feature مجوز تازه ایجاد نکند. |
 | [ ] | `P12-BUILDER-CODE-003` | BOTH | P0/HIGH | pairing مستقل هر WordPress host و احراز پروژه | SSRF/tenant binding/replay/expiry tests؛ نبود Bridge مانع Theme و نبود Carmilla Theme مانع Plugin نشود. |
 | [ ] | `P12-BUILDER-CODE-004` | AI | P0/MEDIUM | wizard ساخت با target و قابلیت‌های واقعاً خریداری‌شده | preview BuildSpec و هزینه/اعتبار؛ وضعیت آزمایشی یا آماده ساخت صادقانه؛ iOS/Desktop تا runner و Gate مربوط آماده تحویل نشان داده نشوند. |
